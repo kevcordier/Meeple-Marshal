@@ -1,0 +1,24 @@
+# German translation of the Rise of Ix core steps, keyed by the ids of modules/tech-tiles/setup.yml.
+steps:
+  setup:
+    title: Aufstieg von Ix
+    text: |
+      - Falte die **CHOAM-Auflage** in der Mitte und lege sie nur auf die obere rechte Ecke des Spielplans: Sie fügt
+        die Schifffahrtsleiste, Interstellare Schifffahrt und Schmuggel hinzu und verdeckt Versammlungshalle und
+        Unterstützung sammeln.
+      - Lege den **Ix-Spielplan** neben den Spielplan. Mische die **18 Technologieplättchen** verdeckt zu 3 Stapeln
+        zu je 6 auf seinen Feldern und decke jeweils das oberste Plättchen jedes Stapels auf.
+      - Auf diesen Spielplänen sind keine Beobachtungsposten aufgedruckt: Spielt so, als hätte jeder einen, der eine
+        verbunden mit Interstellare Schifffahrt und Schmuggel, der andere mit Technologieverhandlung und Schlachtschiff.
+      - Mische die **17 Intrigen-** und **35 Imperiumkarten** von Aufstieg von Ix in ihre Stapel, bevor ihr die
+        Imperium-Reihe bildet. Lasst die Konfliktkarten von Aufstieg von Ix weg (empfohlen: Sie erschweren das Paaren von
+        Schlachtsymbolen).
+      - Alle nehmen sich ihre **2 Schlachtschiffe** (in den Vorrat) und stellen ihre **Frachter**-Scheibe auf das
+        unterste Feld der Schifffahrtsleiste.
+  rivals:
+    title: Rivalen und Aufstieg von Ix
+    text: >
+      Mische die 9 Karten von Haus Hagal aus Aufstieg von Ix in den Stapel von Haus Hagal. Solo: Entferne die
+      2 mit 2P markierten Schlachtschiff-Karten. Zu zweit: Entferne die 4 mit 1P markierten Karten
+      (2 Schlachtschiff, 2 Technologieverhandlung). Prinz Rhombur Vernius und Vicomte Hundro Moritani können auch
+      als Solo-Rivalen verwendet werden.

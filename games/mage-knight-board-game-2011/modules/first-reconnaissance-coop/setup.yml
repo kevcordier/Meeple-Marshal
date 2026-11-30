@@ -1,0 +1,16 @@
+# First Reconnaissance (cooperative) (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "First Reconnaissance (cooperative): map"
+    text: |-
+      - **Length**: 3 rounds (2 Days, 1 Night). **Map**: wedge with no limitations.
+      - **Tiles**: 8 / 9 / 11 Countryside (2 / 3 / 4 players), 1 Core city, 2 Core non-city. The city cannot be conquered nor entered.
+      - Gain 1 Fame per tile revealed; no Elite Units; reveal Spells and Advanced Actions only when first needed.
+    after: tiles
+  - id: rules
+    title: "First Reconnaissance (cooperative): rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day, remove one Tactic used by a player; team rules (one team).
+      - **End**: when the city is revealed, everyone has one last turn (the game ends at once if the round ends).
+    after: first-round

@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "Éclair en solo : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Carte** : en coin. **Tuiles** : 6 Campagne, 1 Centrale avec cité (**niveau 6**), 1 sans cité.
+      - **Règles Éclair** : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par niveau gagné, un dé de plus dans la Source et une unité de plus dans l'offre.
+  rules:
+    title: "Éclair en solo : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; aucune Tactique n'est retirée ; règles d'équipe (une seule équipe).
+      - **Fin** : quand la cité est conquise, vous jouez un dernier tour (pas le joueur fictif). Décompte comme la Conquête en solo.

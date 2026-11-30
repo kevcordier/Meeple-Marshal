@@ -1,0 +1,19 @@
+# Blitz Conquest (Scenario Book): shorter competitive scenario.
+steps:
+  - id: map
+    title: "Blitz Conquest: map"
+    text: |
+      - **Length**: 4 rounds (2 Days and 2 Nights).
+      - **Map**: wedge with 2 or 3 players (starting tile side A), open limited to 4 columns with 4 players (side B).
+      - **Tile deck**: **6 / 7 / 9** Countryside tiles (2 / 3 / 4 players), as many Core city tiles as players
+        and one Core non-city tile fewer than players.
+      - **Cities**: every revealed city is **level 3**.
+    after: tiles
+  - id: power
+    title: "Blitz Conquest: extra power"
+    text: |
+      - Roll **one more die** into the Source and deal **one more Unit** into the offer than usual (also when the
+        offers are refreshed).
+      - Every Hero starts with **1 Fame** and **+2 Reputation** (a +1 bonus to Influence from the start).
+      - Each time you cross a line on the Fame track, gain **1 extra Fame**.
+    after: player-area

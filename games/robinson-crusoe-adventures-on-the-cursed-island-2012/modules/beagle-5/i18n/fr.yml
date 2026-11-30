@@ -1,0 +1,20 @@
+steps:
+  beagle-5-beach:
+    title: "Beagle 5 : nouvelle île"
+    text: |
+      - Tuile Plage et jeton Camp à l'emplacement de départ habituel ; pioche Événement de 8 cartes ; 3 pioches
+        Aventure ; 9 Inventions de base + 5 au hasard ; tous les jetons Découverte mélangés face cachée. Pas de carte
+        Épave ; piochez 1 carte Événement au round 1.
+      - Disposez les **9 cartes Plage** face cachée en une grille de 3 × 3.
+      - Le Couteau, la Corde et le Pot commencent construits ; niveau d'Armes **1**.
+      - Défaussez les jetons Découverte et Détermination du scénario 4. Placez autant de nourriture non périssable et de
+        jetons Détermination que de personnages (Darwin compris) dans les Ressources disponibles.
+      - **Jetons Darwin** selon les Points de culture du scénario 4 : 1-5 PCu → 1, 6-11 → 2, 12+ → 3.
+  beagle-5-sickness:
+    title: "Beagle 5 : la maladie"
+    text: |
+      - Mélangez **1 carte Maladie par personnage** (Darwin compris) dans la pioche Événement.
+      - Soignez tout le monde entièrement, puis chaque personnage subit **4 blessures** (ignorez les flèches de moral).
+      - Moral de départ : **-1** (1 joueur), **-2** (2), **-3** (3), **-3 et 1 blessure de plus chacun** (4).
+      - Lancez un d6 par ensemble de Ressources uniques : 1-2 oiseau, 3-4 poisson, 5-6 bois ; couvrez chaque ressource
+        abîmée d'un marqueur noir sur le tableau du scénario.

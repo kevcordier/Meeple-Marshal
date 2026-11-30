@@ -1,0 +1,18 @@
+steps:
+  map:
+    title: "Contra el Apocalipsis: mapa"
+    text: |-
+      - **Duración**: 3 rondas (2 Días, 1 Noche).
+      - **Solitario**: en cuña; 4 de Campo (exactamente 1 con zigurat), 1 Central con ciudad, 1 sin ciudad (con la pirámide).
+      - **Competitivo** (2 / 3 / 4): en cuña, en cuña, abierto limitado a 4 columnas; 5 / 6 / 8 de Campo (incluidas las dos losetas con zigurat); 1 con ciudad; 1 / 2 / 3 sin ciudad (exactamente 1 con la pirámide).
+      - **Cooperativo**: totalmente abierto; 5 / 7 / 9 de Campo (los dos zigurats); 1 con ciudad; 2 / 3 / 4 sin ciudad (con la pirámide).
+      - Colocad la carta de escenario; lanzad un dado de maná y poned un escudo neutral en el símbolo correspondiente.
+      - **Reglas Relámpago**: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por nivel ganado, un dado más en la Fuente y una unidad más en la oferta.
+      La ciudad es amiga: cada jugador (y el ficticio en solitario) pone un escudo en ella, sin líder.
+  rules:
+    title: "Contra el Apocalipsis: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día, retirad una Táctica usada por un jugador; reglas de equipo (un solo equipo).
+      - Cada loseta nueva: según la ficha de la carta de escenario, se destruye ese tipo de lugar (ficha de Lugar destruido) o el enemigo errante más a la izquierda queda poseído; luego la ficha baja una fila. Restaurad lugares destruidos (recompensa en la carta) para reunir fichas de Lugar destruido.
+      - **Final** — solitario: 2+ fichas de Lugar destruido y un piso conquistado del zigurat y de la pirámide; competitivo: fichas ≥ jugadores + 1, pisos conquistados ≥ jugadores + 1, un piso de cada zigurat y de la pirámide; cooperativo: igual con jugadores + 2.

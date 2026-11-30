@@ -1,0 +1,26 @@
+name: Gloomhaven
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 174430
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }   # per scenario
+age: 14
+solo: true           # solo = one player controls two or more characters (no automa)
+complexity: hard
+melodiceUrl: https://melodice.org/playlist/gloomhaven-2017/
+coverCredit: Box art © Cephalofair Games
+description: >
+  Mercenaries in the city of Gloomhaven take on dungeon scenarios together, playing two
+  ability cards a turn from a hand that slowly runs out. Monsters act on their own decks,
+  and a branching campaign unlocks new scenarios, items and classes along the way.
+  A cooperative tactical campaign game for 1 to 4 players.
+  By Isaac Childres (Cephalofair Games, 2017).
+# Facts from the BGG credits page (pasted by the user). Publishers: original publisher only.
+# Rules source: rulespal.com/gloomhaven/rulebook (third-party transcription of the 1st edition rulebook).
+released: 2017
+designers: [Isaac Childres]
+developers: [Marcel Dragomir]
+artists: [Alexandr Elichev, Lucile Mathieu, Josh T. McDowell, Alvaro Nebot]
+publishers: [Cephalofair Games]
+tags: [cooperative, solo, campaign, legacy, hand-management, adventure, fantasy, exploration]
+# Expansions (Forgotten Circles, Solo Scenarios…) not covered yet: their BGG ids could not be verified.
+expansions: []

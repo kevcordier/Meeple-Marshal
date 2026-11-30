@@ -1,0 +1,296 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Objective names stay in English (official French card names not verified).
+name: "Le Seigneur des Anneaux : Le Destin de la Communauté"
+description: >
+  Un jeu coopératif du système Pandemic. Guidez Frodon à travers la Terre du
+  Milieu pour jeter l'Anneau Unique dans la Montagne du Destin pendant que l'Œil
+  de Sauron et les Nazgûl le traquent, et ralliez les Peuples Libres pour tenir
+  leurs havres face aux armées de l'Ombre. Accomplissez vos objectifs avant que
+  Frodon ne perde tout espoir. De Matt Leacock (Z-Man Games, 2025).
+
+setup:
+  pools:
+    difficulty:
+      introductory: { name: Initiation, description: "4 objectifs, 4 cartes Le ciel s'assombrit. Conseillé pour les premières parties." }
+      standard: { name: Standard, description: "4 objectifs, 5 cartes Le ciel s'assombrit." }
+      heroic: { name: Héroïque, description: "5 objectifs, 5 cartes Le ciel s'assombrit." }
+      epic: { name: Épique, description: "5 objectifs, 6 cartes Le ciel s'assombrit." }
+      legendary: { name: Légendaire, description: "6 objectifs, 6 cartes Le ciel s'assombrit." }
+    objectives:
+      attain-the-blessing-of-the-elves: { name: Attain the Blessing of the Elves, description: "Suggestion pour la première partie." }
+      saruman-your-staff-is-broken: { name: "\"Saruman, Your Staff Is Broken\"", description: "Suggestion pour la première partie." }
+      challenge-sauron: { name: Challenge Sauron, description: "Suggestion pour la première partie." }
+    characters:
+      aragorn: { name: Aragorn, description: "Commence dans les Collines du Temps (Weather Hills)." }
+      arwen: { name: Arwen, description: "Commence à Fondcombe." }
+      boromir: { name: Boromir, description: "Commence à Minas Tirith." }
+      eomer: { name: Éomer, description: "Commence à l'Estemnet." }
+      eowyn: { name: Éowyn, description: "Commence à Edoras." }
+      faramir: { name: Faramir, description: "Commence à Minas Tirith." }
+      galadriel: { name: Galadriel, description: "Commence en Lórien." }
+      gandalf: { name: Gandalf, description: "Commence à Tharbad." }
+      gimli: { name: Gimli, description: "Commence à Erebor." }
+      gollum: { name: Gollum, description: "Commence en Moria." }
+      legolas: { name: Legolas, description: "Commence au Royaume Sylvestre." }
+      merry-and-pippin: { name: Merry & Pippin, description: "Commencent dans la Comté. Comptent pour 1 personnage." }
+  steps:
+    board:
+      title: Plateau et pistes
+      text: >
+        Posez le plateau au centre de la table. Placez le **marqueur de menace** et le **marqueur d'espoir** sur la
+        case marquée d'un point de leur piste.
+    shadow-deck:
+      title: Pioche Ombre
+      text: >
+        Mettez les 2 cartes Ombre spéciales (celles qui montrent **Sauron** et **Saroumane**) dans la défausse Ombre.
+        Mélangez toutes les autres cartes Ombre ensemble (elles ont 2 dos différents) et posez-les face cachée sur
+        le plateau : c'est la pioche Ombre.
+    friendly-troops:
+      title: Troupes alliées
+      text: |
+        Placez les troupes de départ (petits symboles de troupe sur le plateau) :
+
+        - **Naines** (grises), 3 : Ered Luin, Erebor, Monts du Fer.
+        - **Elfiques** (vertes), 4 : Havres Gris, Fondcombe, Lórien, Royaume Sylvestre.
+        - **Rohirrim** (marron), 3 : Gouffre de Helm, Edoras, Estemnet.
+        - **Gondor** (bleues), 5 : 2 à Minas Tirith, 2 à Dol Amroth, 1 à Pelargir.
+
+        Le reste va dans la réserve : 5 troupes de chaque armée.
+    shadow-troops:
+      title: Troupes de l'Ombre
+      text: |
+        Placez **18** troupes de l'Ombre (rouges) dans les lieux rouges : Pays de Dun 1, Isengard 1, Moria 2,
+        Dol Guldur 1, Rhûn 3, Minas Morgul 2, Barad-dûr 2, Núrn 3, Umbar 1, Proche-Harad 2.
+
+        Piochez ensuite **9 cartes Ombre** une par une : ajoutez 1 troupe de l'Ombre dans le lieu rouge indiqué sur
+        chacune (ignorez le reste de la carte) puis défaussez-la. **21** troupes de l'Ombre restent dans la réserve.
+        Un lieu peut accueillir un nombre illimité de troupes de l'Ombre.
+    nazgul:
+      title: Nazgûl et l'Œil
+      text: >
+        Placez les **9 Nazgûl** : 2 en Eriador, 1 au Rhudaur, 1 dans les Monts Brumeux, 1 au Gondor, 4 au Mordor.
+        Mettez l'**Œil de Sauron** en Eriador.
+    difficulty:
+      title: Difficulté
+      text: >
+        Choisissez un niveau de difficulté : il fixe le nombre d'objectifs et de cartes Le ciel s'assombrit.
+        Commencez par le niveau Initiation.
+    objectives-4: &objectives
+      title: Objectifs
+      text: >
+        Posez **Destroy the One Ring** (Détruire l'Anneau Unique, étoile rouge) face visible à côté du plateau, avec
+        les autres objectifs tirés ici. Rangez les autres cartes Objectif dans la boîte. Appliquez le texte de mise
+        en place des objectifs et mettez de côté les personnages qu'ils exigent pour l'étape suivante. Retirez un
+        nouveau lot si les objectifs demandent plus de personnages que la partie n'en permet (4 à 2 joueurs, 5 en
+        solo). Astuce : les scénarios suggérés (voir les règles) sont des lots préparés.
+    objectives-5: *objectives
+    objectives-6: *objectives
+    characters-solo:
+      title: Personnages (solo)
+      text: >
+        Posez **Frodon & Sam** à côté du plateau, puis alignez face visible devant vous les 4 personnages tirés ici
+        et posez le **jeton solo** sur celui le plus à gauche. Si un objectif exige un personnage, échangez-le.
+        Suggestion pour la première partie : Merry & Pippin, Éowyn, Legolas, Gandalf.
+    characters-2: &characters
+      title: Personnages
+      text: >
+        **Frodon & Sam** sont toujours en jeu : mélangez leur carte avec les personnages tirés ici (en y mettant tout
+        personnage exigé par un objectif) et distribuez-en **2 à chaque joueur**. Frodon & Sam et Merry & Pippin
+        comptent chacun pour 1 personnage. Suggestion pour la première partie : Frodon & Sam + Legolas ;
+        Merry & Pippin + Éowyn ; Arwen + Aragorn ; Gandalf + Boromir ; Gimli + Éomer.
+    characters-3: *characters
+    characters-4: *characters
+    characters-5: *characters
+    figures:
+      title: Figurines et cartes Aide
+      text: >
+        Placez la figurine de chaque personnage sur le lieu de départ indiqué sur sa carte (Frodon & Sam : la
+        Comté). Donnez 2 cartes Aide à chaque joueur. Rangez dans la boîte les personnages, figurines et cartes Aide
+        inutilisés.
+    player-cards:
+      title: Événements et mains de départ
+      text: |
+        Mettez de côté les 12 cartes **Le ciel s'assombrit**. Mélangez les 14 Événements et piochez-en sans les
+        regarder, puis mélangez-les avec les 48 cartes Région et distribuez les mains de départ :
+
+        | Joueurs | Événements | Cartes chacun |
+        | --- | --- | --- |
+        | 1 | 5 | 4 |
+        | 2 | 6 | 4 |
+        | 3 | 6 | 3 |
+        | 4 | 7 | 2 |
+        | 5 | 9 | 2 |
+
+        Les mains restent **face visible**.
+    player-deck-4:
+      title: Pioche Joueur (4 piles)
+      text: &deck >
+        Répartissez les cartes Joueur restantes en piles face cachée, une par carte Le ciel s'assombrit de votre
+        difficulté (indiquée dans le titre de cette étape), aussi égales que possible. Mélangez 1 carte Le ciel
+        s'assombrit dans chaque pile, puis empilez les piles (les plus grosses dessus) sur l'emplacement de pioche
+        en bas à droite du plateau. Rangez les Événements et cartes Le ciel s'assombrit inutilisés sans les regarder.
+    player-deck-5:
+      title: Pioche Joueur (5 piles)
+      text: *deck
+    player-deck-6:
+      title: Pioche Joueur (6 piles)
+      text: *deck
+    first-player:
+      title: Premier joueur
+      text: >
+        Le joueur dont la carte Région porte le **plus petit numéro** commence (première partie : le joueur qui a
+        Frodon). En solo, le personnage qui a le jeton solo joue le premier tour.
+
+score:
+  categories:
+    victory: { label: Victoire, hint: "1 si l'Anneau Unique a été détruit, 0 sinon" }
+    objectives: { label: Objectifs accomplis, hint: "Cartes Objectif retournées face cachée, Détruire l'Anneau Unique compris" }
+    hope: { label: Espoir restant, hint: "Espoir restant sur la piste à la fin (0 en cas de défaite)" }
+  tiebreakRule: >
+    Le Destin de la Communauté est coopératif : tout le monde partage le même résultat, il n'y a pas d'égalité à
+    départager.
+
+play:
+  turn:
+    actions:
+      title: 1. Faire des actions
+      text: >
+        Jusqu'à **4 actions** avec l'un de vos personnages et jusqu'à **1 action** avec l'autre, dans l'ordre de
+        votre choix (terminez un personnage avant l'autre). N'importe quelle combinaison, la même action plusieurs
+        fois si vous voulez.
+    actions-solo:
+      title: 1. Faire des actions (solo)
+      text: >
+        Le personnage qui a le **jeton solo** fait jusqu'à **4 actions** ; avant ou après, **Frodon & Sam** peuvent
+        faire **1 action bonus**. Les 5 personnages partagent une seule main et les mêmes jetons.
+    draw-player-cards:
+      title: 2. Piocher 2 cartes Joueur
+      text: >
+        Piochez 2 cartes ensemble. Résolvez aussitôt toute carte **Le ciel s'assombrit** (voir l'aide), puis
+        retirez-la du jeu sans la remplacer. Limite de main **7** : défaussez ou jouez des Événements pour revenir à
+        7. Chaque carte impossible à piocher (pioche vide) coûte 1 espoir.
+    draw-shadow-cards:
+      title: 3. Piocher des cartes Ombre
+      text: >
+        Retournez autant de cartes Ombre que le **taux de menace**, une à la fois. Pour chacune, regardez le dessus
+        de la pioche Ombre : **drapeau rouge** → résolvez la moitié du haut (Avancée), **bannière noire** → celle du
+        bas (Renfort). Gardez-les dans la zone de résolution, puis défaussez-les toutes.
+    solo-token:
+      title: Passer le jeton solo
+      text: >
+        Déplacez le jeton solo d'un personnage vers la droite (retour au premier à gauche après le 4e). Il ne va
+        jamais sur Frodon & Sam.
+    end:
+      title: Victoire et défaite
+      text: >
+        **Victoire** : Frodon détruit l'Anneau Unique à la Montagne du Destin une fois tous les autres objectifs
+        accomplis. **Défaite** : le marqueur d'espoir atteint 0.
+  actions:
+    travel:
+      title: Voyager
+      tag: Action
+      text: >
+        Allez dans un lieu relié par un chemin normal, un chemin spécial (payez ses symboles) ou une ligne de
+        bataille (dans les deux sens). Les personnages et troupes alliées de votre lieu peuvent vous suivre
+        (demandez d'abord aux autres joueurs). Si Frodon se déplace, le voyageur dépense **1 Discrétion** ou
+        **lance une fouille** à l'arrivée.
+    fellowship:
+      title: Communauté
+      tag: Action
+      text: >
+        Avec le personnage d'un autre joueur dans votre lieu, et si vous êtes d'accord tous les deux : donnez-lui,
+        ou prenez-lui, une carte correspondant à **votre région**. Plus de 7 cartes : défaussez ou jouez un Événement
+        aussitôt.
+    prepare:
+      title: Se préparer
+      tag: Action
+      text: >
+        Dans un **havre**, défaussez une carte Région pour prendre dans la réserve le jeton du symbole qu'elle
+        montre (impossible s'il n'en reste plus). Les jetons ne se donnent pas avec Communauté.
+    prepare-solo:
+      title: Se préparer (solo)
+      tag: Action
+      text: Le personnage doit être dans un havre **et** dans la région de la carte défaussée.
+    muster:
+      title: Mobiliser
+      tag: Action
+      text: >
+        Dans un lieu de couleur (ni blanc ni rouge), dépensez **1 Amitié** pour y ajouter 1 troupe de la couleur du
+        lieu, s'il en reste dans la réserve.
+    attack:
+      title: Attaquer
+      tag: Action
+      text: >
+        Il faut des troupes alliées et de l'Ombre dans votre lieu. Déplacez l'**Œil** dans cette région, puis lancez
+        une bataille : 1 dé par troupe alliée présente (vous choisissez combien, minimum 1, maximum 3).
+    capture:
+      title: Prendre
+      tag: Action
+      text: >
+        Dans une place forte de l'Ombre avec au moins 1 troupe alliée et aucune troupe de l'Ombre : dépensez
+        **3 Valeur**. Elle devient un havre, l'Œil va dans la région et vous **gagnez 2 espoirs**. La Moria,
+        l'Isengard, Dol Guldur ou Umbar pris ne reçoivent plus de troupes de l'Ombre.
+    destroy-the-ring:
+      title: Détruire l'Anneau Unique
+      tag: Frodon
+      text: >
+        À la Montagne du Destin, une fois tous les autres objectifs accomplis : dépensez **5 Résistance** et faites
+        la fouille finale, avec 1 dé de plus par espoir manquant sur la piste (7 dés maximum). S'il reste au moins
+        1 espoir, vous gagnez.
+    search:
+      title: Lancer une fouille
+      tag: Dés
+      text: |
+        1 dé par Nazgûl dans la région de Frodon et par troupe de l'Ombre dans son lieu (sa destination quand il
+        voyage), 7 maximum ; personne : pas de lancer.
+
+        **Passer inaperçu** : rien · **Las** : -1 espoir · **Exposé** : -1 espoir, ignoré dans un havre ·
+        **Rappel** : 1 Nazgûl présent retourne au Mordor (sans effet si Frodon est au Mordor) · **Destin** : les
+        personnages présents peuvent relancer 1 dé par Résistance dépensée.
+    battle:
+      title: Lancer une bataille
+      tag: Dés
+      text: |
+        Attaque : 1 dé par troupe alliée (1 à 3). Déclenchée par une carte : 1 dé par troupe de l'Ombre (3 maximum),
+        l'Œil ne bouge pas.
+
+        **Déroute** : -1 troupe de l'Ombre · **Échange** : -1 troupe de l'Ombre et -1 troupe alliée ·
+        **Débordement** : -1 troupe alliée, ignoré dans un havre · **Nazgûl !** : -2 troupes alliées si des Nazgûl
+        sont présents. Les personnages présents peuvent ensuite relancer 1 dé par Résistance et retirer 1 troupe
+        de l'Ombre par Valeur dépensée.
+    lost-haven:
+      title: Perdre un havre
+      tag: Ombre
+      text: >
+        Des troupes de l'Ombre dans un havre sans troupe alliée : il devient une place forte de l'Ombre (jeton) et
+        vous perdez **3 espoirs**.
+    skies-darken:
+      title: Le ciel s'assombrit
+      tag: Ombre
+      text: >
+        1. Taux de menace +1. 2. Œil déjà dans la région de Frodon : -2 espoirs, sinon déplacez-le là. 3. Ajoutez
+        3 troupes de l'Ombre dans le lieu indiqué (bataille s'il y a des troupes alliées ; -1 espoir par troupe
+        manquante dans la réserve). 4. Mélangez la défausse Ombre et posez-la sur la pioche Ombre. Deux à la fois :
+        tout faire deux fois.
+    advance:
+      title: Avancée (drapeau rouge)
+      tag: Ombre
+      text: >
+        Avancez d'1 case toutes les troupes de l'Ombre de la ligne de bataille indiquée, en commençant par celles de
+        tête (celles au bout restent). Lancez ensuite une bataille dans chaque lieu de la ligne où il y a les deux
+        camps, de l'avant vers l'arrière, et vérifiez les havres.
+    reinforce:
+      title: Renfort (bannière noire)
+      tag: Ombre
+      text: >
+        Ajoutez 1 troupe de l'Ombre dans le lieu indiqué (pas s'il a été pris ; -1 espoir si la réserve est vide),
+        bataille s'il y a des troupes alliées, puis l'ordre spécial : **Œil vers Frodon** (fouille s'il y est déjà),
+        **2 Nazgûl se rapprochent de Frodon**, ou **3 Nazgûl du Mordor vers l'Œil** (Œil au Mordor : en rappeler 3
+        à la place). Plusieurs issues possibles : le joueur actif choisit.
+    symbols:
+      title: Symboles
+      tag: Référence
+      text: >
+        **Valeur** : retirer 1 troupe de l'Ombre en bataille · 3 pour Prendre. **Amitié** : Mobiliser.
+        **Discrétion** : Frodon voyage sans fouille. **Résistance** : relancer 1 dé · 5 pour détruire l'Anneau.
+        Dépensez une carte Région (de n'importe quelle région) ou un jeton.

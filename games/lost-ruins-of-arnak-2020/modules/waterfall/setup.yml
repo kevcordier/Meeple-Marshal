@@ -1,0 +1,9 @@
+# Waterfall Temple (The Missing Expedition) — research track laid over the main board
+steps:
+  - id: cataracts
+    title: Cataracts
+    text: Place the **2 waterfall tiles** on the two marked costs of the track to cover them (covered costs do not apply).
+  - id: hidden-site
+    title: Hidden site
+    text: Deal **{players} random level site(s)** face down onto the hidden site space of the track (one per player).
+    after: sites

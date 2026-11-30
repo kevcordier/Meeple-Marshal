@@ -1,0 +1,27 @@
+steps:
+  map:
+    title: "Coopération totale : carte"
+    text: |
+      - **Durée** : 6 rounds (3 Jours et 3 Nuits).
+      - **Carte** : entièrement ouverte (tuile de départ face B).
+      - **Pioche de tuiles** : **8 / 10** tuiles Campagne (2 / 3 joueurs), **3 / 4** tuiles Centrales avec cité (une
+        de plus que de joueurs) et **2 / 3** tuiles Centrales sans cité (autant que de joueurs).
+      - **Cités** : **niveau 5**, sauf la dernière révélée : **niveau 8** (2 joueurs) ou **11** (3 joueurs).
+  dummy:
+    title: Joueur fictif
+    text: |
+      Tirez au hasard un Héros **non** joué comme **joueur fictif** : carte Héros, jeton d'ordre du round et 16
+      cartes Action de base seulement. Donnez-lui **3 cristaux** des couleurs des points en bas de sa carte Héros et
+      mélangez son deck. Il ne compte pas pour le nombre de dés de mana ni d'unités.
+  cards:
+    title: "Coopération totale : cartes et Compétences"
+    text: >
+      Retirez de la pioche de Sorts les 4 Sorts interactifs (ceux qui gênent les autres
+      joueurs : Mana Meltdown, Mana Claim, Mind Read, Energy Flow en VO), et la Compétence interactive compétitive de chaque Héros.
+  tactics:
+    title: "Coopération totale : Tactiques"
+    text: |
+      - À chaque round, le **joueur fictif prend d'abord une Tactique au hasard**, puis les joueurs choisissent.
+      - À la fin de chaque Jour et de chaque Nuit, mettez-vous d'accord sur **une Tactique utilisée par un joueur**
+        (pas le joueur fictif) et retirez-la du jeu (inutile au dernier Jour et à la dernière Nuit).
+      - Tous les joueurs forment une seule équipe (règles d'équipe).

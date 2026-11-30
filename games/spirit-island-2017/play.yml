@@ -1,0 +1,147 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of turns: the game ends on a victory or a defeat. All players act simultaneously.
+rotateFirstPlayer: false
+
+turn:
+  - id: spirit-phase
+    title: 1. Spirit phase
+    text: |
+      Every Spirit, in this order:
+
+      - **Grow**: pick one Growth option on your panel and do all of it.
+      - **Gain energy**: the highest number visible on your Energy track.
+      - **Play and pay for Power cards** (fast and slow), up to the highest number visible on your Card Plays
+        track. Pay all costs now and gain their Elements now; don't resolve them yet.
+  - id: fast-powers
+    title: 2. Fast powers
+    text: >
+      Resolve fast Power cards and fast Innate powers (if your Elements meet their thresholds), in any order.
+      A fast power not used now is lost.
+  - id: events
+    title: "Invader phase: Event card"
+    text: >
+      Right after any Blighted Island effect and **before** the Fear cards, draw and resolve **1 Event**: the
+      primary Event matching the Island's health, the Terror Level or the Invader stage, then its token and Dahan
+      parts. Choice Events: decide together (default: the first option).
+    when: { expansion: [branch-and-claw, jagged-earth] }
+  - id: jagged-earth-events
+    title: "Jagged Earth: Events"
+    text: >
+      On the **first turn**, draw the Event but don't resolve it.
+    when: { expansion: jagged-earth }
+  - id: invader-phase
+    title: 3. Invader phase
+    text: |
+      1. **Blighted Island**: if the Blight card has flipped, apply it.
+      2. **Fear**: reveal the earned Fear cards in order, use the effect of the current Terror Level.
+      3. **Ravage**, then **Build**, then **Explore** (reveal a new Invader card).
+      4. **Advance** the Invader cards one space left (Ravage card to the discard).
+  - id: slow-powers
+    title: 4. Slow powers
+    text: Resolve slow Power cards and slow Innate powers.
+  - id: time-passes
+    title: 5. Time passes
+    text: >
+      Discard the Power cards played. Elements and damage go away (turn damaged pieces back up), remove
+      single-turn markers. Unspent energy stays.
+  - id: victory
+    title: Victory and defeat
+    text: |
+      **Win** at once when the current Terror Level condition is met: level 1, no Invaders; level 2, no Towns or
+      Cities; level 3, no Cities; or when the last Fear card is earned.
+
+      **Lose** if the last Blight leaves the Blight card (follow it), if a Spirit has no Presence left on the
+      Island, or if the Invader deck is empty when you must Explore.
+
+actions:
+  - id: ravage
+    title: Ravage
+    tag: Invaders
+    text: >
+      In lands of the card's type with Invaders: 1 damage per Explorer, 2 per Town, 3 per City (minus Defend).
+      2+ damage to the land adds **1 Blight**; every 2 damage destroys a Dahan. Surviving Dahan then deal
+      2 damage each.
+  - id: build
+    title: Build
+    tag: Invaders
+    text: In lands of the card's type with Invaders, add a City if there are more Towns than Cities, else a Town.
+  - id: explore
+    title: Explore
+    tag: Invaders
+    text: >
+      Add 1 Explorer to each land of the shown type that has a Town or City, or is next to one or to the Ocean.
+      Flag on a Stage II card: adversary escalation first.
+  - id: blight
+    title: Adding Blight
+    tag: Invaders
+    text: >
+      Destroys 1 Presence of each Spirit in that land. If the land already had Blight, it **cascades** to one
+      adjacent land (and so on).
+  - id: fear
+    title: Fear
+    tag: Spirits
+    text: >
+      Destroying a Town = 1 Fear, a City = 2 (not when removed or replaced). When the Fear pool is empty, earn the
+      top Fear card and refill the pool.
+  - id: growth
+    title: Common Growth options
+    tag: Spirits
+    text: Add 1 Presence at range 2 · Gain 2 energy · Gain a Power card · Reclaim all your discarded cards.
+  - id: gain-power
+    title: Gain a Power card
+    tag: Spirits
+    text: >
+      Choose Minor or Major, draw 4, keep 1, discard the rest. After a Major, **forget** a Power card. With a
+      Power Progression, take the next card instead.
+  - id: beasts
+    title: Beasts
+    tag: Tokens
+    text: No effect of their own; Powers and Events use them to damage Invaders and generate Fear.
+    when: { expansion: [branch-and-claw, jagged-earth] }
+  - id: wilds
+    title: Wilds
+    tag: Tokens
+    text: When Invaders would Explore into the land, remove 1 Wilds instead.
+    when: { expansion: [branch-and-claw, jagged-earth] }
+  - id: disease
+    title: Disease
+    tag: Tokens
+    text: When Invaders would Build in the land, remove 1 Disease instead.
+    when: { expansion: [branch-and-claw, jagged-earth] }
+  - id: strife
+    title: Strife
+    tag: Tokens
+    text: >
+      Placed on one Invader. The next time it damages the land or Dahan, it deals 0 damage and loses 1 Strife
+      (mandatory). No effect when Invaders damage other Invaders.
+    when: { expansion: [branch-and-claw, jagged-earth] }
+  - id: badlands
+    title: Badlands
+    tag: Tokens
+    text: >
+      The first time each Action damages Invaders in the land, +1 damage per Badlands; same for the first damage to
+      Dahan. Never affects Destroy effects or Spirits. Badlands stay unless removed.
+    when: { expansion: jagged-earth }
+  - id: isolate
+    title: Isolate
+    tag: Spirits
+    text: >
+      This turn, Invaders don't Explore into the land, it is not a source of Explorers, and for Invader pieces it is
+      adjacent to nothing (unless you want it to be). Blight cascades and coastal status are unchanged.
+    when: { expansion: [jagged-earth, feather-and-flame, nature-incarnate] }
+  - id: incarna
+    title: Incarna
+    tag: Spirits
+    text: >
+      A unique Presence piece. On the Island it may count as any piece printed on it (always Presence), chosen per
+      Action; a Spirit with only its Incarna left on the Island has not lost. Empower = flip it for good.
+    when: { expansion: nature-incarnate }
+  - id: upgrade-downgrade
+    title: Upgrade / Downgrade
+    tag: Reference
+    text: Upgrade = replace with the next larger Invader (Explorer → Town → City); downgrade = the reverse (an Explorer is removed). Damage and Strife stay.
+    when: { expansion: nature-incarnate }
+  - id: pieces
+    title: Health of pieces
+    tag: Reference
+    text: Explorer 1 · Town 2 · City 3 · Dahan 2. Spirit damage never hurts Dahan; damage heals at end of turn.

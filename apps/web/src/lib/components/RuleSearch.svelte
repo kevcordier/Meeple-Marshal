@@ -1,0 +1,69 @@
+<script lang="ts">
+	import { api } from '#lib/api.ts';
+	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
+	import type { RuleSearchHit } from '@ubc/shared';
+
+	/** Recherche dans les règles d'un jeu ; `modules` limite aux règles du jeu + celles de ces modules. */
+	let {
+		slug,
+		modules,
+		onselect,
+		sticky = false
+	}: { slug: string; modules?: string[]; onselect: (hit: RuleSearchHit) => void; sticky?: boolean } = $props();
+
+	let query = $state('');
+	let hits = $state<RuleSearchHit[]>([]);
+	let timer: ReturnType<typeof setTimeout>;
+
+	$effect(() => {
+		const q = query;
+		const m = modules;
+		const s = slug;
+		clearTimeout(timer);
+		if (q.trim().length < 2) {
+			hits = [];
+			return;
+		}
+		timer = setTimeout(async () => {
+			try {
+				hits = await api().searchRules(s, q, m);
+			} catch {
+				hits = [];
+			}
+		}, 200);
+	});
+
+	// Les résultats affichés sont dans l'ancienne langue : on repart d'une recherche vide
+	onLocaleChange(() => (query = ''));
+
+	function select(hit: RuleSearchHit) {
+		onselect(hit);
+		query = '';
+	}
+</script>
+
+<div class="search card" class:sticky>
+	<input type="search" bind:value={query} placeholder={t('rules.search')} />
+	{#if hits.length}
+		<ul>
+			{#each hits as hit (hit.id)}
+				<li>
+					<button class="ghost hit" onclick={() => select(hit)}>
+						<strong>{hit.title}</strong>
+						<span class="muted">{hit.snippet}</span>
+					</button>
+				</li>
+			{/each}
+		</ul>
+	{:else if query.trim().length >= 2}
+		<p class="muted">{t('rules.noResult')}</p>
+	{/if}
+</div>
+
+<style>
+	.sticky { position: sticky; top: 0.5rem; z-index: 1; }
+	.search input { width: 100%; }
+	ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.25rem; }
+	.hit { width: 100%; text-align: left; border: none; display: grid; color: var(--text); }
+	.hit:hover { background: var(--bg); }
+</style>

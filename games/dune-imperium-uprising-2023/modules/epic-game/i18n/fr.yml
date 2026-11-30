@@ -1,0 +1,21 @@
+# French translation of the Epic game mode steps, keyed by the ids of modules/epic-game/setup.yml.
+steps:
+  conflict-deck:
+    title: Pioche Conflit épique
+    text: >
+      Formez la pioche Conflit **sans aucune carte Conflit I** : 5 cartes Conflit II au hasard au-dessus de 5 cartes
+      Conflit III. Uprising n'a que 4 cartes Conflit III : ajoutez *Suprématie économique* de L'Avènement d'Ix comme
+      cinquième.
+  starting-deck:
+    title: "Contrôler l'épice"
+    text: "Chaque joueur remplace une carte *Dune, la planète désert* de son deck de départ par une carte *Contrôler l'épice* (icône Partie épique uniquement)."
+  intrigue-troops:
+    title: Départ épique
+    text: >
+      Chaque joueur commence avec **5 troupes** dans sa garnison au lieu de 3 et pioche **1 carte Intrigue**
+      (le Vicomte Hundro Moritani attend que tout le monde ait pioché). La partie se termine à **12 PV** au lieu de 10.
+  immortality:
+    title: Partie épique avec Immortalité
+    text: >
+      Avec Immortalité, ignorez *Contrôler l'épice* dans le deck de départ : les 10 cartes de départ restent telles quelles
+      (avec les 2 *Expérimentation*) et chaque joueur place plutôt sa carte *Contrôler l'épice* dans sa défausse.

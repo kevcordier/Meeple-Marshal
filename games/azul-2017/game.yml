@@ -1,0 +1,29 @@
+name: Azul
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 230802
+players: { min: 2, max: 4 }
+duration: { min: 30, max: 45 }
+age: 8
+solo: false
+complexity: light    # BGG weight ≈ 1.8 (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/azul-2017/
+website: https://www.nextmove-games.com/azul/azul-game/
+coverCredit: Box art © Next Move Games / Plan B Games
+description: >
+  Decorate the walls of the Royal Palace of Évora by drafting coloured tiles from the
+  factory displays and completing patterns on your board, while avoiding the tiles that
+  fall to the floor. A light abstract game of open drafting and tile placement for
+  2 to 4 players. By Michael Kiesling (Next Move Games, 2017).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/230802/azul/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2017
+designers: [Michael Kiesling]
+developers: [Viktor Kobilke, Phillippe Schmit]
+artists: [Philippe Guérin, Chris Quilliams]
+publishers: [Next Move Games]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [abstract, family, tile-placement, drafting, set-collection, puzzle]
+# Rules source: Next Move Games rulebook (© 2018 Plan B Games, EN), via rulespal.com/azul/rulebook and its linked PDF.
+# The gray wall (variant) ships in the base box: modelled as a setup choice (pool wall-side).
+# Mini expansions (Crystal Mosaic, Joker tiles…) are not covered.
+expansions: []

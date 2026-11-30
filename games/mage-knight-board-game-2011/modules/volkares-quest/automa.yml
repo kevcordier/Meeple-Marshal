@@ -1,0 +1,62 @@
+# Volkare (Volkare's Quest): Volkare's deck as a flip-deck automa (see games/README.md).
+name: Volkare (Volkare's Quest)
+intro: "The app plays Volkare's deck: press \"Play its turn\" on each of his turns and apply the card shown. Before
+  starting, set the Wounds for your Race level (20 / 16 / 12). The deck holds the 16 Basic Actions of a Hero not in
+  play (4 per color) and the 4 interactive Spells (one per color — adjust if yours differ). His deck is never
+  reshuffled: just go to the next round."
+flipDeck:
+  colors:
+    - id: wound
+      label: Wound
+      text: "Volkare camps: roll his mana die. If the Unit-offer slot marked with that color still holds a Unit, remove it
+        from the game (no token is added to his army)."
+    - id: green
+      label: Green Action
+      text: "Reroll a green die of the Source (by Day, a gold one if there is no green die). Volkare moves 1 space in this
+        color's direction on the scenario card, over unexplored tiles without revealing them (off the map: 1 space
+        closer to the portal instead). Next to the portal, he always steps onto it; already on the portal, he wins.
+        A Hero on his new space is attacked."
+    - id: blue
+      label: Blue Action
+      text: "Reroll a blue die of the Source (by Day, a gold one if there is no blue die). Volkare moves 1 space in this
+        color's direction on the scenario card, over unexplored tiles without revealing them (off the map: 1 space
+        closer to the portal instead). Next to the portal, he always steps onto it; already on the portal, he wins.
+        A Hero on his new space is attacked."
+    - id: white
+      label: White Action
+      text: "Reroll a white die of the Source (by Day, a gold one if there is no white die). Volkare moves 1 space in this
+        color's direction on the scenario card, over unexplored tiles without revealing them (off the map: 1 space
+        closer to the portal instead). Next to the portal, he always steps onto it; already on the portal, he wins.
+        A Hero on his new space is attacked."
+    - id: red
+      label: Red Action
+      text: "Reroll a red die of the Source (by Day, a gold one if there is no red die). No move: he attacks the adjacent
+        Hero with the most Fame (if any; tie: earlier in Round Order)."
+    - id: green-spell
+      label: Green Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: blue-spell
+      label: Blue Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: white-spell
+      label: White Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: red-spell
+      label: Red Spell
+      text: Reroll a red die of the Source (by Day, a gold one if there is no red die). Like a red Action card, but if no
+        Hero is adjacent he looks 2 spaces away (and returns to his space after the fight).
+  deck:
+    wound: 20
+    green: 4
+    blue: 4
+    white: 4
+    red: 4
+    green-spell: 1
+    blue-spell: 1
+    white-spell: 1
+    red-spell: 1
+  flip: 1
+  reshuffle: false
+  onEmpty: repeat
+  emptyDeck: "His deck is empty: this should not happen in this scenario (he always has enough cards to reach the
+    portal). Check the setup of his deck."

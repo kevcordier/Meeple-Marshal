@@ -1,0 +1,42 @@
+pools:
+  # Both sides of the player boards ship in the box; everyone plays the same side.
+  wall-side:
+    - { id: colored-wall, name: Colored wall, description: "Each tile has a fixed space on the wall. Standard game, recommended for your first games." }
+    - { id: gray-wall, name: Gray wall (variant), description: "You choose where each tile goes in its row, but no color may repeat in a row or a column." }
+
+steps:
+  - id: wall-side
+    title: Player boards
+    text: >
+      Give each player a player board, all turned to the **same side**, and a scoring marker on space **0** of their
+      score track.
+    choose: { pool: wall-side, count: 1 }
+
+  - id: factories-2p
+    title: Factory displays
+    text: Place **5** Factory displays in a circle, leaving room in the middle for the center of the table.
+    when: { players: { max: 2 } }
+
+  - id: factories-3p
+    title: Factory displays
+    text: Place **7** Factory displays in a circle, leaving room in the middle for the center of the table.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: factories-4p
+    title: Factory displays
+    text: Place all **9** Factory displays in a circle, leaving room in the middle for the center of the table.
+    when: { players: { min: 4 } }
+
+  - id: bag
+    title: Tile bag
+    text: Put all **100 tiles** (20 of each of the 5 colors) in the bag and mix them.
+
+  - id: first-player
+    title: First player and factories
+    text: >
+      The player who visited Portugal most recently takes the **starting player marker**, then draws tiles at random
+      to fill every Factory display with exactly **4 tiles**.
+
+  - id: cleanup
+    title: Put away
+    text: Return unused player boards, scoring markers and Factory displays to the box. Keep the box lid at hand for discarded tiles.

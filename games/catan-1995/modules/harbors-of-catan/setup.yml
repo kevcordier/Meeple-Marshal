@@ -1,0 +1,6 @@
+# Harbors of Catan (Traders & Barbarians variant).
+steps:
+  - id: strongest-ports
+    title: Strongest Ports
+    text: >
+      Put the **Strongest Ports** tile (2 points) beside the board. You now need **1 more point to win**.

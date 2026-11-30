@@ -1,0 +1,206 @@
+# Setup of the base game. The scenario (Scenario Book) sets the map, the length and the end conditions:
+# each scenario is a module (modules/<id>/setup.yml) whose steps are grafted after the step named by `after`.
+pools:
+  solo-scenarios:
+    - { id: solo-conquest, name: Solo Conquest, description: "The standard solo mission: conquer 2 cities in 3 days and 3 nights, racing the Dummy player." }
+    - { id: first-reconnaissance-solo, name: First Reconnaissance (solo variant), description: "Training mission: find the city in 2 days and 2 nights. Best for a first game." }
+    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: solo-blitz, name: Solo Blitz, expansion: apocalypse-dragon, description: "Short solo conquest (4 rounds): conquer one level 6 city." }
+    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: solo-conquest-challenge, name: Solo Conquest Challenge, expansion: apocalypse-dragon, description: "Solo Conquest plus a Hero-specific objective, tiles and scoring." }
+  scenarios:
+    - { id: first-reconnaissance, name: First Reconnaissance, description: "Training scenario (3 rounds): explore until someone reveals the city. Strongly recommended for new players." }
+    - { id: full-conquest, name: Full Conquest, description: "The standard competitive game (6 rounds): conquer every city." }
+    - { id: blitz-conquest, name: Blitz Conquest, description: "Shorter competitive game (4 rounds) with extra power from the start." }
+    - { id: full-cooperation, name: Full Cooperation, description: "Cooperative, 2 or 3 players (6 rounds): conquer every city together." }
+    - { id: blitz-cooperation, name: Blitz Cooperation, description: "Shorter cooperative game, 2 or 3 players (4 rounds)." }
+    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: apocalypse-dragon, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
+    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: apocalypse-dragon, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
+  scenarios-4p:
+    - { id: first-reconnaissance, name: First Reconnaissance, description: "Training scenario (3 rounds): explore until someone reveals the city. Strongly recommended for new players." }
+    - { id: full-conquest, name: Full Conquest, description: "The standard competitive game (6 rounds): conquer every city." }
+    - { id: blitz-conquest, name: Blitz Conquest, description: "Shorter competitive game (4 rounds) with extra power from the start." }
+    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: apocalypse-dragon, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
+    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: apocalypse-dragon, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
+  heroes:
+    - { id: arythea, name: Arythea, description: "Blood mage: turns wounds and black mana into power." }
+    - { id: goldyx, name: Goldyx, description: "Dragon-kin mage: a master of crystals and mana." }
+    - { id: norowas, name: Norowas, description: "Elf lord: a born leader who gets the best out of units." }
+    - { id: tovak, name: Tovak, description: "Battle-hardened knight: tough in close combat." }
+    - { id: wolfhawk, name: Wolfhawk, expansion: lost-legion, description: Solitary warrior and hunter (The Lost Legion). }
+    - { id: krang, name: Krang, expansion: krang, description: "Former orc chaos shaman, now serving the Council (Krang)." }
+    - { id: braevalar, name: Braevalar, expansion: shades-of-tezla, description: Storm druid who masters the terrain (Shades of Tezla). }
+    - { id: coral, name: Coral, expansion: apocalypse-dragon, description: Seafaring hero seeking revenge on the Apocalypse Cult (The Apocalypse Dragon). }
+
+steps:
+  - id: solo-scenario
+    title: Scenario
+    text: >
+      Pick the mission. The scenario sets the map shape, the tiles, the number of rounds, the city levels and how
+      the game ends and is scored (its steps are added below).
+    choose: { pool: solo-scenarios, count: 1 }
+    when: { players: { max: 1 } }
+  - id: scenario
+    title: Scenario
+    text: >
+      Pick the scenario together and agree on any variant before choosing Heroes. The scenario sets the map shape,
+      the tiles, the number of rounds, the city levels and how the game ends and is scored.
+    choose: { pool: scenarios, count: 1 }
+    when: { players: { min: 2, max: 3 } }
+  - id: scenario-4p
+    title: Scenario
+    text: >
+      Pick the scenario together and agree on any variant before choosing Heroes (the cooperative scenarios are for
+      2 or 3 players). The scenario sets the map shape, the tiles, the number of rounds, the city levels and how the
+      game ends and is scored.
+    choose: { pool: scenarios-4p, count: 1 }
+    when: { players: { min: 4 } }
+  - id: heroes
+    title: Heroes
+    text: >
+      Determine a Hero selection order at random. In that order, each player takes a Hero with all its components
+      (Hero card, figure, 16 Basic Action cards, Level tokens, Skill tokens and Skill Description card, Shield
+      tokens, Round Order token). Stack the Round Order tokens in selection order: first chooser on top.
+    choose: { pool: heroes, perPlayer: 1 }
+  - id: dummy
+    title: Dummy player
+    text: |
+      Pick at random one Hero **not** in play: they are the **Dummy player**. Take only their Hero card, their Round
+      Order token and their 16 Basic Action cards.
+
+      - Put **3 crystals** in the Dummy's Inventory, matching the three colored dots at the bottom of their Hero card.
+      - Shuffle their 16 cards into their Deed deck.
+      - The Dummy does not count for the number of mana dice or Units.
+    # Every solo mission uses a Dummy player, except Volkare's scenarios (Volkare replaces it)
+    when:
+      players: { max: 1 }
+      picked:
+        solo-scenario: [solo-conquest, first-reconnaissance-solo, life-and-death, realm-of-the-dead, hidden-valley, lost-relic,
+          solo-blitz, for-the-council, against-the-apocalypse, against-the-horsemen, against-the-dragon, apocalypse-is-here,
+          the-fractured-lands, solo-conquest-challenge]
+  - id: lost-legion
+    title: "The Lost Legion: components"
+    text: |-
+      - Add the new Countryside tiles (12-14) and Core non-city tiles (9-10) to their piles; leave **Volkare's camp** out unless the scenario uses it.
+      - Shuffle the new Advanced Actions, Spells, Artifacts and Regular / Elite Units into their decks, and the new enemy and ruin tokens into their piles. The rebalanced cards and tokens replace their older versions.
+      - Each original Hero gets a **new unique Basic Action** replacing the card with the same number: the deck stays at 16 cards.
+      - Solo and cooperative games: replace each Hero's interactive Skill with its **cooperative Skill** (the Dummy's too).
+    when:
+      expansion: lost-legion
+  - id: shades-of-tezla
+    title: "Shades of Tezla: components"
+    text: |-
+      - The 32 **faction enemy tokens** (Elementalists and Dark Crusaders, marked next to their Fame) are sorted by faction when the scenario says so; otherwise mix them with the regular tokens, use them instead, or leave them out.
+      - Shuffle the 24 **faction tokens** into two face-down piles, one per faction (or play the "Just Fame" variant: +1 Fame instead of a token).
+      - Keep the faction leader tokens and the Graveyard, Necropolis and Hidden Valley markers for the scenarios that use them.
+    when:
+      expansion: shades-of-tezla
+  - id: apocalypse-dragon
+    title: "The Apocalypse Dragon: components"
+    text: |-
+      - Add the new Countryside tiles (15-17) and Core non-city tiles (11-12) to their piles.
+      - Shuffle the 12 **possessed enemy tokens** face down into a pile, and the **faction tokens** of the Apocalypse Cult and the Council of the Void into two face-down piles.
+      - **Quests** (if the scenario uses them): shuffle the 9 starting Quest cards, set aside players + 2 of them (4 in solo) on top of the Quest deck and reveal 2; the offer grows to players + 2 cards (4 in solo).
+      - Keep the Dragon, its 5 head tokens, the Horsemen and the Destroyed Site tokens for the scenarios that use them.
+    when:
+      expansion: apocalypse-dragon
+  - id: board
+    title: Fame and Reputation board
+    text: >
+      Each player puts one Shield token on space **0** of the Fame track and one on the central **0** space of the
+      Reputation track.
+  - id: tiles
+    title: Tile deck
+    text: >
+      Build the Tile deck with the number of tiles the scenario gives: shuffle the chosen Core tiles (brown back,
+      city and non-city tiles picked at random as the scenario says), then put the shuffled Countryside tiles (green
+      back) on top of them.
+  - id: map
+    title: Map
+    text: >
+      Place the starting tile: side **A** for a wedge map (then reveal **2** tiles), side **B** for an open map (then
+      reveal **3** tiles), all in the same orientation as the starting tile. Check the Site Description card of each
+      revealed site for what happens when it appears (e.g. rampaging enemies).
+  - id: source
+    title: Day/Night board and Source
+    text: >
+      Put the Day/Night board **day side up**. Roll **players + 2** mana dice into the Source (the Dummy does not
+      count). At least half of them must show a basic color (red, blue, white, green): if not, reroll all gold and
+      black dice together until this is true. Keep the other dice in the bank with the crystals.
+  - id: offers
+    title: Decks and offers
+    text: |
+      - **Spells**: shuffle into a deck and reveal **3** as the Spell offer.
+      - **Advanced Actions**: the same, **3** in the offer.
+      - **Units**: shuffle the Regular (silver) and Elite (gold) Units into two decks; reveal **players + 2**
+        Regular Units as the Unit offer.
+      - **Artifacts**: a face-down deck (never displayed).
+      - **Wounds**: a face-up pile.
+      - Leave room for the Common Skill offer.
+  - id: tokens
+    title: Enemies, ruins and cities
+    text: >
+      Sort the enemy tokens (round) and ruin tokens (hexagonal) by their back into face-down piles, with room for a
+      discard pile next to each. Keep the City cards and figures aside, plus the Site Description cards and the
+      Scoring card within reach.
+  - id: tactics
+    title: Tactic cards
+    text: Display the **Day** Tactic cards face up. Set the Night Tactic cards aside for now.
+  - id: player-area
+    title: Player area
+    text: |
+      Each player:
+
+      - Stacks their 5 Level tokens with **1-2** on top (Armor **2**, Hand limit **5**) and puts the blank token,
+        shield side up, in their Unit area as their first **Command token**.
+      - Removes one interactive Skill token as the scenario says (the competitive one in a cooperative or solo game),
+        then shuffles the remaining Skill tokens into a face-down pile.
+      - Shuffles their 16 Basic Action cards into their **Deed deck** and draws **5** cards.
+      - Starts with **no crystals** and no Units.
+  - id: solo-skills
+    title: Dummy player's Skills
+    text: >
+      Also shuffle the Dummy Hero's Skill tokens into a face-down pile (remove their competitive interactive Skill
+      first, or discard and replace it when drawn). Each time you gain a Skill, reveal one of theirs into the Common
+      Skill offer.
+    when: { players: { max: 1 } }
+  - id: first-round
+    title: First round
+    text: >
+      Each player chooses a Tactic card, the player with the lowest Fame first (all tied at the start: the player
+      lowest in Round Order picks first), then the Round Order tokens are rearranged by Tactic number. Heroes enter
+      the map through the portal on their first move.

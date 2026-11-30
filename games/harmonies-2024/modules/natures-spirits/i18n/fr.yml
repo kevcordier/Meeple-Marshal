@@ -1,0 +1,8 @@
+# French translation of the Nature's Spirits module steps.
+steps:
+  deal-spirits:
+    title: Distribuer les cartes Esprit
+    text: >
+      Mélangez les 10 cartes Esprit de la Nature et distribuez-en **2 face cachée** à chaque joueur. À votre premier
+      tour, regardez-les, gardez-en une face visible au-dessus de votre plateau personnel, remettez l'autre dans la
+      boîte et placez un cube Esprit de la Nature sur la carte gardée.

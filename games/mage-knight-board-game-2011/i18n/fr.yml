@@ -1,0 +1,538 @@
+# Traduction française : textes uniquement, rangés par id des fichiers d'origine (en anglais).
+name: "Mage Knight : Jeu de Plateau"
+description: >
+  Menez un Mage Knight dans une région inexplorée de l'Empire atlante : construisez
+  votre deck, recrutez des unités, conquérez donjons et tours de mage, pillez les
+  souterrains et lancez l'assaut sur les grandes cités. Un jeu d'aventure profond,
+  en compétition, en coopération ou en solo contre la montre.
+  De Vlaada Chvátil (WizKids, 2011).
+
+setup:
+  pools:
+    solo-scenarios:
+      solo-conquest: { name: Conquête en solo, description: "La mission solo standard : conquérir 2 cités en 3 jours et 3 nuits, en course contre le joueur fictif." }
+      first-reconnaissance-solo: { name: Première Reconnaissance (variante solo), description: "Mission d'apprentissage : trouver la cité en 2 jours et 2 nuits. Idéale pour une première partie." }
+      volkares-return:
+        name: Le Retour de Volkare
+        description: "Solo ou coopératif (1-4), Épique (6 rounds) ou Éclair (4 rounds) : devancez le général Volkare jusqu'à
+          la cité, conquérez-la, puis tenez-la face à son armée. Volkare remplace le joueur fictif."
+      volkares-quest:
+        name: La Quête de Volkare
+        description: "Solo ou coopératif (1-4), 6 rounds : évitez d'abord Volkare, puis traquez-le et détruisez son armée
+          avant qu'il ne franchisse le portail."
+      life-and-death:
+        name: La Vie et la Mort
+        description: "6 rounds, compétitif, coopératif ou solo : percez les terres des Élémentalistes et des Croisés noirs
+          et vainquez les deux avatars de Tezla."
+      realm-of-the-dead:
+        name: Le Royaume des Morts
+        description: "4 rounds (bonus Éclair) : scellez les Cimetières et vainquez le Seigneur nécromancien, traqués par des
+          morts-vivants."
+      hidden-valley:
+        name: La Vallée cachée
+        description: "4 rounds (bonus Éclair) : trouvez la vallée cachée par magie et vainquez la grande prêtresse élémentaliste."
+      lost-relic:
+        name: La Relique perdue
+        description: "2 rounds, en commençant au niveau 3 : récupérez les morceaux d'une relique brisée dans les ruines de
+          cités détruites, gardées par des dragons."
+      solo-blitz:
+        name: Éclair en solo
+        description: "Courte conquête en solo (4 rounds) : conquérir une cité de niveau 6."
+      for-the-council:
+        name: Pour le Conseil
+        description: "Court scénario de quêtes (2 Jours) : accomplissez des quêtes et gardez une bonne Réputation."
+      against-the-apocalypse:
+        name: Contre l'Apocalypse
+        description: "3 rounds (règles Éclair) : restaurez les sites détruits et gravissez ziggourats et pyramides parmi les
+          ennemis possédés."
+      against-the-horsemen:
+        name: Contre les Cavaliers
+        description: "4 rounds (règles Éclair) : arrêtez les Quatre Cavaliers avant qu'ils n'achèvent leur rituel à la
+          clairière centrale."
+      against-the-dragon:
+        name: Contre le Dragon
+        description: "4 rounds (règles Éclair) : atteignez l'antre du Dragon de l'Apocalypse et vainquez ses têtes pendant
+          qu'il ravage la région."
+      apocalypse-is-here:
+        name: L'Apocalypse est là
+        description: "6 rounds : arrêtez les Quatre Cavaliers qui détruisent les sites, puis vainquez le Dragon de l'Apocalypse."
+      the-fractured-lands:
+        name: Les Terres fracturées
+        description: "4 rounds (règles Éclair), sans objectif imposé : explorez, téléportez-vous, accomplissez des quêtes et
+          conquérez."
+      solo-conquest-challenge:
+        name: Défi de la Conquête en solo
+        description: La Conquête en solo avec un objectif, des tuiles et un décompte propres à votre Héros.
+    scenarios:
+      first-reconnaissance: { name: Première Reconnaissance, description: "Scénario d'apprentissage (3 rounds) : explorez jusqu'à ce que quelqu'un révèle la cité. Vivement conseillé aux nouveaux joueurs." }
+      full-conquest: { name: Conquête totale, description: "La partie compétitive standard (6 rounds) : conquérir toutes les cités." }
+      blitz-conquest: { name: Conquête éclair, description: "Partie compétitive plus courte (4 rounds), avec un surcroît de puissance dès le départ." }
+      full-cooperation: { name: Coopération totale, description: "Coopératif, 2 ou 3 joueurs (6 rounds) : conquérir ensemble toutes les cités." }
+      blitz-cooperation: { name: Coopération éclair, description: "Partie coopérative plus courte, 2 ou 3 joueurs (4 rounds)." }
+      volkares-return:
+        name: Le Retour de Volkare
+        description: "Solo ou coopératif (1-4), Épique (6 rounds) ou Éclair (4 rounds) : devancez le général Volkare jusqu'à
+          la cité, conquérez-la, puis tenez-la face à son armée. Volkare remplace le joueur fictif."
+      volkares-quest:
+        name: La Quête de Volkare
+        description: "Solo ou coopératif (1-4), 6 rounds : évitez d'abord Volkare, puis traquez-le et détruisez son armée
+          avant qu'il ne franchisse le portail."
+      life-and-death:
+        name: La Vie et la Mort
+        description: "6 rounds, compétitif, coopératif ou solo : percez les terres des Élémentalistes et des Croisés noirs
+          et vainquez les deux avatars de Tezla."
+      realm-of-the-dead:
+        name: Le Royaume des Morts
+        description: "4 rounds (bonus Éclair) : scellez les Cimetières et vainquez le Seigneur nécromancien, traqués par des
+          morts-vivants."
+      hidden-valley:
+        name: La Vallée cachée
+        description: "4 rounds (bonus Éclair) : trouvez la vallée cachée par magie et vainquez la grande prêtresse élémentaliste."
+      lost-relic:
+        name: La Relique perdue
+        description: "2 rounds, en commençant au niveau 3 : récupérez les morceaux d'une relique brisée dans les ruines de
+          cités détruites, gardées par des dragons."
+      first-reconnaissance-coop:
+        name: Première Reconnaissance (coopérative)
+        description: "Mission d'apprentissage coopérative (2-4, 3 rounds) avec un joueur fictif : trouvez la cité ensemble."
+      for-the-council:
+        name: Pour le Conseil
+        description: "Court scénario de quêtes (2 Jours) : accomplissez des quêtes et gardez une bonne Réputation."
+      against-the-apocalypse:
+        name: Contre l'Apocalypse
+        description: "3 rounds (règles Éclair) : restaurez les sites détruits et gravissez ziggourats et pyramides parmi les
+          ennemis possédés."
+      against-the-horsemen:
+        name: Contre les Cavaliers
+        description: "4 rounds (règles Éclair) : arrêtez les Quatre Cavaliers avant qu'ils n'achèvent leur rituel à la
+          clairière centrale."
+      against-the-dragon:
+        name: Contre le Dragon
+        description: "4 rounds (règles Éclair) : atteignez l'antre du Dragon de l'Apocalypse et vainquez ses têtes pendant
+          qu'il ravage la région."
+      apocalypse-is-here:
+        name: L'Apocalypse est là
+        description: "6 rounds : arrêtez les Quatre Cavaliers qui détruisent les sites, puis vainquez le Dragon de l'Apocalypse."
+      the-fractured-lands:
+        name: Les Terres fracturées
+        description: "4 rounds (règles Éclair), sans objectif imposé : explorez, téléportez-vous, accomplissez des quêtes et
+          conquérez."
+      council-vs-apocalypse:
+        name: Le Conseil contre l'Apocalypse
+        description: "Compétitif (2-4), 6 rounds : rejoignez le Conseil, l'Apocalypse ou restez indépendant, et
+          disputez-vous trois cités alliées."
+    scenarios-4p:
+      first-reconnaissance: { name: Première Reconnaissance, description: "Scénario d'apprentissage (3 rounds) : explorez jusqu'à ce que quelqu'un révèle la cité. Vivement conseillé aux nouveaux joueurs." }
+      full-conquest: { name: Conquête totale, description: "La partie compétitive standard (6 rounds) : conquérir toutes les cités." }
+      blitz-conquest: { name: Conquête éclair, description: "Partie compétitive plus courte (4 rounds), avec un surcroît de puissance dès le départ." }
+      volkares-return:
+        name: Le Retour de Volkare
+        description: "Solo ou coopératif (1-4), Épique (6 rounds) ou Éclair (4 rounds) : devancez le général Volkare jusqu'à
+          la cité, conquérez-la, puis tenez-la face à son armée. Volkare remplace le joueur fictif."
+      volkares-quest:
+        name: La Quête de Volkare
+        description: "Solo ou coopératif (1-4), 6 rounds : évitez d'abord Volkare, puis traquez-le et détruisez son armée
+          avant qu'il ne franchisse le portail."
+      life-and-death:
+        name: La Vie et la Mort
+        description: "6 rounds, compétitif, coopératif ou solo : percez les terres des Élémentalistes et des Croisés noirs
+          et vainquez les deux avatars de Tezla."
+      realm-of-the-dead:
+        name: Le Royaume des Morts
+        description: "4 rounds (bonus Éclair) : scellez les Cimetières et vainquez le Seigneur nécromancien, traqués par des
+          morts-vivants."
+      hidden-valley:
+        name: La Vallée cachée
+        description: "4 rounds (bonus Éclair) : trouvez la vallée cachée par magie et vainquez la grande prêtresse élémentaliste."
+      lost-relic:
+        name: La Relique perdue
+        description: "2 rounds, en commençant au niveau 3 : récupérez les morceaux d'une relique brisée dans les ruines de
+          cités détruites, gardées par des dragons."
+      first-reconnaissance-coop:
+        name: Première Reconnaissance (coopérative)
+        description: "Mission d'apprentissage coopérative (2-4, 3 rounds) avec un joueur fictif : trouvez la cité ensemble."
+      for-the-council:
+        name: Pour le Conseil
+        description: "Court scénario de quêtes (2 Jours) : accomplissez des quêtes et gardez une bonne Réputation."
+      against-the-apocalypse:
+        name: Contre l'Apocalypse
+        description: "3 rounds (règles Éclair) : restaurez les sites détruits et gravissez ziggourats et pyramides parmi les
+          ennemis possédés."
+      against-the-horsemen:
+        name: Contre les Cavaliers
+        description: "4 rounds (règles Éclair) : arrêtez les Quatre Cavaliers avant qu'ils n'achèvent leur rituel à la
+          clairière centrale."
+      against-the-dragon:
+        name: Contre le Dragon
+        description: "4 rounds (règles Éclair) : atteignez l'antre du Dragon de l'Apocalypse et vainquez ses têtes pendant
+          qu'il ravage la région."
+      apocalypse-is-here:
+        name: L'Apocalypse est là
+        description: "6 rounds : arrêtez les Quatre Cavaliers qui détruisent les sites, puis vainquez le Dragon de l'Apocalypse."
+      the-fractured-lands:
+        name: Les Terres fracturées
+        description: "4 rounds (règles Éclair), sans objectif imposé : explorez, téléportez-vous, accomplissez des quêtes et
+          conquérez."
+      council-vs-apocalypse:
+        name: Le Conseil contre l'Apocalypse
+        description: "Compétitif (2-4), 6 rounds : rejoignez le Conseil, l'Apocalypse ou restez indépendant, et
+          disputez-vous trois cités alliées."
+    heroes:
+      arythea: { name: Arythea, description: "Mage de sang : transforme blessures et mana noir en puissance." }
+      goldyx: { name: Goldyx, description: "Mage draconique : maître des cristaux et du mana." }
+      norowas: { name: Norowas, description: "Seigneur elfe : un meneur né qui tire le meilleur de ses unités." }
+      tovak: { name: Tovak, description: "Chevalier aguerri : redoutable au corps à corps." }
+      wolfhawk:
+        name: Wolfhawk
+        description: Guerrière solitaire et chasseresse (The Lost Legion).
+      krang:
+        name: Krang
+        description: Ancien chaman orque du chaos, au service du Conseil (Krang).
+      braevalar:
+        name: Braevalar
+        description: Druide des tempêtes, maître du terrain (Shades of Tezla).
+      coral:
+        name: Coral
+        description: Héroïne des mers en quête de vengeance contre le Culte de l'Apocalypse (The Apocalypse Dragon).
+  steps:
+    solo-scenario:
+      title: Scénario
+      text: >
+        Choisissez la mission. Le scénario fixe la forme de la carte, les tuiles, le nombre de rounds, le niveau des
+        cités, la fin de partie et le décompte (ses étapes sont ajoutées plus bas).
+    scenario:
+      title: Scénario
+      text: >
+        Choisissez ensemble le scénario et mettez-vous d'accord sur les variantes avant de choisir les Héros. Le
+        scénario fixe la forme de la carte, les tuiles, le nombre de rounds, le niveau des cités, la fin de partie et
+        le décompte.
+    scenario-4p:
+      title: Scénario
+      text: >
+        Choisissez ensemble le scénario et mettez-vous d'accord sur les variantes avant de choisir les Héros (les
+        scénarios coopératifs se jouent à 2 ou 3). Le scénario fixe la forme de la carte, les tuiles, le nombre de
+        rounds, le niveau des cités, la fin de partie et le décompte.
+    heroes:
+      title: Héros
+      text: >
+        Tirez au sort un ordre de choix des Héros. Dans cet ordre, chacun prend un Héros et tout son matériel (carte
+        Héros, figurine, 16 cartes Action de base, jetons Niveau, jetons Compétence et carte de description,
+        boucliers, jeton d'ordre du round). Empilez les jetons d'ordre dans l'ordre de choix : le premier en haut.
+    dummy:
+      title: Joueur fictif
+      text: |
+        Tirez au hasard un Héros **non** joué : c'est le **joueur fictif**. Prenez seulement sa carte Héros, son
+        jeton d'ordre du round et ses 16 cartes Action de base.
+
+        - Placez **3 cristaux** dans son inventaire, des couleurs des trois points en bas de sa carte Héros.
+        - Mélangez ses 16 cartes pour former son deck.
+        - Il ne compte pas pour le nombre de dés de mana ni d'unités.
+    board:
+      title: Plateau Renommée et Réputation
+      text: >
+        Chaque joueur place un bouclier sur la case **0** de la piste de Renommée et un sur la case centrale **0** de
+        la piste de Réputation.
+    tiles:
+      title: Pioche de tuiles
+      text: >
+        Formez la pioche de tuiles avec le nombre indiqué par le scénario : mélangez les tuiles Centrales choisies
+        (dos marron, tuiles avec et sans cité tirées au hasard selon le scénario), puis posez par-dessus les tuiles
+        Campagne mélangées (dos vert).
+    map:
+      title: Carte
+      text: >
+        Posez la tuile de départ : face **A** pour une carte en coin (puis révélez **2** tuiles), face **B** pour une
+        carte ouverte (puis révélez **3** tuiles), toutes orientées comme la tuile de départ. Consultez la carte
+        Description de chaque site révélé pour savoir ce qui se passe à son apparition (ennemis errants…).
+    source:
+      title: Plateau Jour/Nuit et Source
+      text: >
+        Placez le plateau Jour/Nuit **côté jour**. Lancez **nombre de joueurs + 2** dés de mana dans la Source (le
+        joueur fictif ne compte pas). Au moins la moitié doivent montrer une couleur de base (rouge, bleu, blanc,
+        vert) : sinon relancez ensemble tous les dés or et noirs jusqu'à y parvenir. Gardez les autres dés dans la
+        réserve avec les cristaux.
+    offers:
+      title: Pioches et offres
+      text: |
+        - **Sorts** : mélangez-les en pioche et révélez-en **3** comme offre de Sorts.
+        - **Actions avancées** : de même, **3** dans l'offre.
+        - **Unités** : mélangez séparément les unités régulières (dos argent) et d'élite (dos or) ; révélez **nombre
+          de joueurs + 2** unités régulières comme offre d'unités.
+        - **Artefacts** : une pioche face cachée (jamais exposée).
+        - **Blessures** : une pile face visible.
+        - Gardez de la place pour l'offre commune de Compétences.
+    tokens:
+      title: Ennemis, ruines et cités
+      text: >
+        Triez les jetons Ennemi (ronds) et Ruine (hexagonaux) par leur dos en piles face cachée, avec une place pour
+        une défausse à côté de chacune. Gardez de côté les cartes et figurines de Cité, et à portée de main les cartes
+        Description de site et la carte de Décompte.
+    tactics:
+      title: Cartes Tactique
+      text: Exposez face visible les Tactiques de **Jour**. Mettez de côté pour l'instant les Tactiques de Nuit.
+    player-area:
+      title: Zone du joueur
+      text: |
+        Chaque joueur :
+
+        - Empile ses 5 jetons Niveau avec **1-2** au-dessus (Armure **2**, limite de main **5**) et place le jeton
+          vierge, côté bouclier, dans sa zone d'unités comme premier **jeton de Commandement**.
+        - Retire un jeton Compétence interactive comme l'indique le scénario (la compétitive en coopératif ou en
+          solo), puis mélange les autres en pile face cachée.
+        - Mélange ses 16 cartes Action de base pour former son **deck** et pioche **5** cartes.
+        - Commence **sans cristal** et sans unité.
+    solo-skills:
+      title: Compétences du joueur fictif
+      text: >
+        Mélangez aussi face cachée les jetons Compétence du Héros fictif (retirez d'abord sa Compétence interactive
+        compétitive, ou défaussez-la et remplacez-la si elle sort). Chaque fois que vous gagnez une Compétence,
+        révélez-en une des siennes dans l'offre commune de Compétences.
+    first-round:
+      title: Premier round
+      text: >
+        Chaque joueur choisit une carte Tactique, le joueur ayant le moins de Renommée en premier (tous à égalité au
+        départ : le plus bas dans l'ordre du round choisit d'abord), puis les jetons d'ordre sont réordonnés selon le
+        numéro des Tactiques. Les Héros entrent sur la carte par le portail lors de leur premier déplacement.
+    lost-legion:
+      title: "The Lost Legion : matériel"
+      text: |-
+        - Ajoutez les nouvelles tuiles Campagne (12-14) et Centrales sans cité (9-10) à leurs piles ; laissez le **camp de Volkare** de côté sauf si le scénario l'utilise.
+        - Mélangez les nouvelles Actions avancées, Sorts, Artefacts et unités régulières / d'élite à leurs pioches, et les nouveaux jetons ennemis et ruines à leurs piles. Les cartes et jetons rééquilibrés remplacent leurs anciennes versions.
+        - Chaque Héros d'origine reçoit une **nouvelle Action de base unique** qui remplace la carte de même numéro : le deck reste à 16 cartes.
+        - Parties solo et coopératives : remplacez la Compétence interactive de chaque Héros par sa **Compétence coopérative** (celle du joueur fictif aussi).
+    shades-of-tezla:
+      title: "Shades of Tezla : matériel"
+      text: |-
+        - Les 32 **jetons ennemis de faction** (Élémentalistes et Croisés noirs, marqués à côté de leur Renommée) sont triés par faction quand le scénario le demande ; sinon mélangez-les aux jetons normaux, utilisez-les à leur place ou laissez-les de côté.
+        - Mélangez les 24 **jetons de faction** en deux piles face cachée, une par faction (ou jouez la variante « Seulement la Renommée » : +1 Renommée au lieu d'un jeton).
+        - Gardez les jetons de chef de faction et les marqueurs Cimetière, Nécropole et Vallée cachée pour les scénarios qui les utilisent.
+    apocalypse-dragon:
+      title: "The Apocalypse Dragon : matériel"
+      text: |-
+        - Ajoutez les nouvelles tuiles Campagne (15-17) et Centrales sans cité (11-12) à leurs piles.
+        - Mélangez face cachée les 12 **jetons ennemis possédés** en une pile, et les **jetons de faction** du Culte de l'Apocalypse et du Conseil du Vide en deux piles face cachée.
+        - **Quêtes** (si le scénario les utilise) : mélangez les 9 cartes Quête de départ, placez-en joueurs + 2 (4 en solo) sur la pioche de Quêtes et révélez-en 2 ; l'offre grandit jusqu'à joueurs + 2 cartes (4 en solo).
+        - Gardez le Dragon, ses 5 jetons de tête, les Cavaliers et les jetons Site détruit pour les scénarios qui les utilisent.
+
+score:
+  categories:
+    fame: { label: Renommée, hint: "Votre position finale sur la piste de Renommée (coopératif : la Renommée la plus basse de l'équipe)" }
+    spells: { label: Sorts, hint: "Plus grand savoir : 2 par Sort dans votre deck" }
+    advanced-actions: { label: Actions avancées, hint: "Plus grand savoir : 1 par Action avancée dans votre deck" }
+    artifacts: { label: Artefacts, hint: "Plus grand butin : 2 par Artefact dans votre deck ou sur vos unités" }
+    crystals: { label: Cristaux, hint: "Plus grand butin : 1 par 2 cristaux dans votre inventaire (arrondi à l'inférieur)" }
+    units: { label: Niveaux d'unités, hint: "Plus grand meneur : total des niveaux de vos unités ; une unité blessée compte pour moitié, arrondi à l'inférieur" }
+    conquests: { label: Donjons, tours et monastères, hint: "Plus grand conquérant : 2 par bouclier sur un donjon, une tour de mage ou un monastère" }
+    adventures: { label: Sites d'aventure, hint: "Plus grand aventurier : 2 par bouclier sur un site d'aventure" }
+    wounds: { label: Blessures, hint: "Plus grande raclée : -2 par carte Blessure dans votre deck (pas sur vos unités)" }
+    titles: { label: Titres, hint: "Compétitif uniquement. Chaque accomplissement : +3 au meilleur (+1 chacun en cas d'égalité, sauf entre joueurs à 0). Plus grande raclée : -3 au plus blessé (-1 en cas d'égalité)" }
+    cities: { label: Cités, hint: "Scénarios de conquête : 7 par cité que vous dirigez, 4 par autre cité avec votre bouclier sur sa carte ; +5 au plus grand conquérant de cités (+2 en cas d'égalité)" }
+    cities-conquered: { label: Cités conquises, hint: "Solo et coopératif : 10 par cité conquise" }
+    mission: { label: Bonus de mission, hint: "Solo et coopératif : +15 si toutes les cités sont conquises ; +30 par round restant avant la limite ; +1 par carte restant dans le deck du joueur fictif ; +5 si la fin du round n'était pas encore annoncée ; coopératif : +10 si chaque joueur dirige une cité" }
+    faction-tokens:
+      label: Jetons de faction
+      hint: 1 par jeton de faction inutilisé à la fin
+    quests:
+      label: Points de quête
+      hint: "Variante du plus grand quêteur : 1 par point de quête, +3 au joueur qui en a le plus (+1 en cas d'égalité)"
+    scenario-bonus:
+      label: Autres points du scénario
+      hint: "Scénarios des extensions : plus grand ennemi, plus grand tueur, restaurateur, grimpeur, chasseur de relique,
+        morceaux de relique, bonus Volkare…"
+  tiebreakRule: >
+    Le joueur qui a le plus de Renommée l'emporte. Les scénarios ne prévoient pas de départage : les joueurs à
+    égalité **partagent la victoire**. En solo et en coopératif, la mission réussit si toutes les cités sont
+    conquises, quel que soit le score.
+
+play:
+  turn:
+    prepare-round:
+      title: 1. Préparer le round
+      text: |
+        À sauter au premier round.
+
+        1. Retournez le plateau Jour/Nuit.
+        2. Relancez tous les dés de la Source (au moins la moitié de couleurs de base).
+        3. Nouvelle offre d'unités : remettez l'ancienne sous ses pioches, révélez **nombre de joueurs + 2** unités
+           (régulières seulement tant qu'aucune tuile Centrale n'est révélée, puis en alternant élite et régulière),
+           plus une Action avancée par monastère non brûlé.
+        4. Offres d'Actions avancées et de Sorts : retirez la carte la plus basse sous sa pioche, faites glisser les
+           autres et ajoutez une nouvelle carte en haut.
+        5. Exposez les Tactiques du nouveau Jour ou de la nouvelle Nuit.
+        6. Chaque joueur retourne ses Compétences face visible, prépare toutes ses unités (les blessées le restent),
+           mélange toutes ses cartes en un nouveau deck et pioche jusqu'à sa limite de main.
+    dummy-new-round:
+      title: Joueur fictif — nouveau round (solo et coopératif)
+      text: |
+        En préparant un nouveau round (scénarios solo et coopératifs) :
+
+        - L'**Action avancée** la plus basse retirée de l'offre va **dans le deck du joueur fictif** ; mélangez son
+          deck (avec sa défausse).
+        - Le **Sort** le plus bas retiré de l'offre va sous la pioche de Sorts comme d'habitude, et le joueur fictif
+          **gagne un cristal de la couleur de ce Sort** (sans limite de 3 pour lui).
+    tactics:
+      title: 2. Choisir les Tactiques
+      text: >
+        Le joueur ayant le moins de Renommée choisit une Tactique en premier (en cas d'égalité, le plus bas dans
+        l'ordre du round). Réordonnez ensuite les jetons d'ordre selon le numéro des Tactiques, le plus petit en
+        premier. Solo : vous choisissez d'abord, puis le joueur fictif prend une Tactique au hasard parmi les
+        restantes. Coopératif : le joueur fictif prend d'abord une Tactique au hasard.
+    turns:
+      title: 3. Tours des joueurs
+      text: |
+        Jouez dans l'ordre du round jusqu'à ce que quelqu'un annonce la **fin du round**.
+
+        - Au début de votre tour, si votre deck est vide vous **pouvez** annoncer la fin du round au lieu de jouer
+          (vous **devez** le faire si votre main est vide aussi). Chaque autre joueur joue alors un dernier tour.
+        - Après chaque tour, vérifiez les conditions de fin du scénario.
+    dummy-turn:
+      title: Tour du joueur fictif (solo et coopératif)
+      text: |
+        Scénarios solo et coopératifs, à la place du joueur fictif dans l'ordre du round :
+
+        1. **Deck vide ?** Il annonce la fin du round ; tous les autres jouent un dernier tour.
+        2. Sinon, retournez **3 cartes** de son deck sur sa défausse.
+        3. Regardez la couleur de la **dernière carte retournée** : s'il a des cristaux de cette couleur, retournez
+           **1 carte de plus par cristal** de cette couleur (leur couleur importe peu). Son tour est fini.
+        4. Pas assez de cartes ? Retournez ce que vous pouvez : il annoncera la fin du round à son prochain tour.
+    your-turn:
+      title: Votre tour
+      text: |
+        - **Tour normal** : déplacement facultatif (exploration comprise), puis au plus une action (combat,
+          interaction, ou combat entre joueurs). Certains déplacements imposent une action : assaut d'un site,
+          provocation d'ennemis errants.
+        - **Ou repos** : ni déplacement ni action (voir Actions).
+        - À tout moment de votre tour : effets spéciaux et de soin (pas en combat), et **un dé** de la Source.
+    end-of-turn:
+      title: Fin de votre tour
+      text: |
+        1. Rendez et relancez les dés de la Source utilisés.
+        2. Retraite forcée si vous n'êtes pas sur une case sûre.
+        3. Défaussez les cartes jouées ; perdez tous les jetons de mana (les cristaux restent).
+        4. Prenez les récompenses de combat et les montées de niveau.
+        5. Défaussez les cartes non-Blessure de votre main que vous voulez (**au moins une** si vous n'avez joué
+           aucune carte ce tour).
+        6. Piochez jusqu'à votre limite de main (plus près de vos donjons ou d'une cité conquise). Ne remélangez
+           jamais.
+  actions:
+    move:
+      title: Se déplacer
+      tag: Déplacement
+      text: >
+        Dépensez des points de Mouvement selon le coût du terrain indiqué sur le plateau Jour/Nuit (une cité coûte
+        toujours 2). Une carte jouée de côté donne Mouvement 1. Révéler une nouvelle tuile voisine coûte **2
+        Mouvement**. Vous ne pouvez pas entrer sur la case d'un ennemi errant ; passer d'une case voisine de lui à
+        une autre case voisine de lui le **provoque** (le déplacement s'arrête, vous combattez). Entrer dans un
+        donjon, une tour de mage ou une cité non conquis arrête votre déplacement : c'est un assaut (-1 Réputation).
+    combat:
+      title: Combattre des ennemis
+      tag: Action
+      text: |
+        Lancez un assaut sur un site fortifié, entrez dans un site d'aventure ou défiez des ennemis errants. Phases
+        du combat :
+
+        1. **Attaques à distance et de siège** (siège uniquement contre les ennemis fortifiés).
+        2. **Blocage** de chaque attaque ennemie (Rapide double le blocage nécessaire ; contre Feu/Glace, il faut le
+           bon élément).
+        3. **Attribution des dégâts** non bloqués : aux unités d'abord si vous voulez, puis à votre Héros, une
+           Blessure par point d'Armure.
+        4. **Attaque** avec tout (cartes de côté : Attaque 1).
+
+        Gagnez la Renommée de chaque ennemi vaincu ; les montées de niveau se font en fin de tour.
+    interact:
+      title: Interagir avec les habitants
+      tag: Action
+      text: >
+        Dans un village, un monastère, un donjon à vous, ou une tour de mage ou une cité conquise par n'importe qui :
+        dépensez de l'Influence pour recruter des unités, vous soigner (village 3 par point, monastère 2), apprendre une Action
+        avancée (monastère, 6), acheter un Sort (tour de mage, 7 plus un mana de sa couleur)… Votre Réputation ajoute
+        un bonus ou un malus à votre Influence.
+    pvp:
+      title: Combat entre joueurs
+      tag: Action
+      text: >
+        Scénarios compétitifs : entrez sur la case d'un autre joueur pour l'attaquer. Phase à distance (2 de blocage
+        réduisent une attaque de 1), puis corps à corps (1 de blocage réduit de 1). Les dégâts peuvent blesser,
+        forcer une retraite ou voler des Artefacts.
+    rest:
+      title: Se reposer
+      tag: Au lieu de bouger
+      text: >
+        **Repos normal** : défaussez une carte non-Blessure et autant de Blessures que vous voulez. **Récupération
+        lente** (seulement des Blessures en main) : défaussez une Blessure. Ni déplacement ni action ce tour.
+    sideways:
+      title: Jouer une carte de côté
+      tag: À tout moment
+      text: Toute carte non-Blessure peut être jouée de côté pour **Mouvement 1**, **Influence 1**, **Attaque 1** ou **Blocage 1**.
+    mana:
+      title: Utiliser du mana
+      tag: À tout moment
+      text: >
+        Un dé de la Source par tour ; les cristaux (3 max par couleur) deviennent du mana à tout moment. L'or vaut
+        n'importe quelle couleur de base le Jour, jamais la Nuit ; le noir ne s'utilise que la Nuit (pour l'effet
+        puissant des Sorts).
+    lost-legion-sites:
+      title: Murs, labyrinthes et nouveaux sites
+      tag: Lost Legion
+      text: "**Murs** : +1 Mouvement pour les franchir ; les ennemis attaqués à travers un mur sont fortifiés (une fois de
+        plus). **Dédale / labyrinthe** (action, avec au plus 1 unité prête) : payez 2, 4 ou 6 Mouvement, combattez un
+        ennemi marron (dédale) ou rouge (labyrinthe) au hasard, gagnez la récompense du chemin et marquez-le. **Mine
+        profonde** : choisissez la couleur du cristal. **Camp de réfugiés** : recrutez n'importe quelle unité (+1 pour
+        celles de donjon/tour/monastère, +3 pour celles des cités)."
+    volkare-combat:
+      title: Combattre Volkare
+      tag: Lost Legion
+      text: "Lancez son dé pour son attaque (toujours **Brutale** et **Assassinat**). Vous affrontez toute son armée ; il
+        ne peut pas être ciblé : éliminez toutes ses troupes (dans la phase à distance pour éviter son attaque).
+        L'attaquer ne coûte pas de Réputation. Combats coopératifs : répartissez les jetons d'élite (blancs/rouges) et
+        communs (gris/verts), distribués au hasard."
+    krang-skills:
+      title: Compétences à retourner
+      tag: Krang
+      text: Battle Frenzy, Shamanic Ritual et Arcane Disguise peuvent être retournés face visible pendant le même round
+        sous leur condition (une fois par tour), puis réutilisés.
+    tezla-factions:
+      title: Factions et nouvelles capacités
+      tag: Shades of Tezla
+      text: "**Jetons de faction** : vaincre un ennemi de faction donne le jeton du dessus de sa faction (usage unique, à
+        votre tour, un par nom et par tour ; ou défaussé en interaction pour 1 Renommée ou 3 Influence ; 1 Renommée
+        chacun à la fin). **Défense X** : le premier ennemi attaqué gagne +X Armure. **Vampirique** : +1 Armure par
+        blessure infligée. **Embuscade** : provoqué à 2 cases. **Poursuite** : avance d'1 case vers son Héros après son
+        déplacement, puis attaque."
+    faction-leaders:
+      title: Combattre un chef de faction
+      tag: Shades of Tezla
+      text: Armure et attaques dépendent de son niveau (Immunité arcanique). Chaque attaque ≥ son Armure marque son niveau
+        actuel de votre bouclier (les multiples en marquent plusieurs) ; le marqueur de niveau ne descend qu'après le
+        combat ; niveau 1 marqué = vaincu. Renommée par niveau vaincu, pas de jeton de faction.
+    apocalypse-rules:
+      title: Ennemis possédés et nouveaux sites
+      tag: Apocalypse Dragon
+      text: "**Possédés** : un jeton possédé sous un ennemi modifie son Armure, son Attaque du haut et sa Renommée et
+        ajoute une **Attaque psychique** (seul le Blocage psychique est efficace ; l'Influence peut servir de Blocage
+        psychique) ; le vaincre donne un jeton de faction. **Oasis** : recrutez comme dans un village, soignez-vous,
+        achetez et vendez des cristaux ; commencez votre tour dessus pour Mouvement 2. **Ziggourat / pyramide** : 3
+        étages, chacun avec un piège (lancez les dés) puis un ennemi possédé ; gagnez la récompense de l'étage et un
+        jeton de faction."
+    dragon-turn:
+      title: Le tour du Dragon (Contre le Dragon)
+      tag: Apocalypse Dragon
+      text: "Il joue en dernier. Son 1er / 2e / 3e / 4e / 5e+ tour du round — solo : détruit, —, attaque, —, détruit ; 2
+        joueurs : —, attaque, détruit, attaque, détruit ; 3 : détruit, attaque, attaque, attaque, détruit ; 4 : attaque,
+        attaque, attaque, attaque, détruit. **Détruire** : le site (ennemi errant, site habité ou mine, pas la cité) le
+        plus éloigné du portail, ou le plus proche de l'antre une fois révélé. **Attaquer** : un joueur pas encore
+        attaqué ce round, choisi de même ; les têtes combattent au niveau du numéro du round ; les sites protègent
+        (fortifié/mine : 2 têtes stoppées, autre site habité : 1, clairière : payez du mana par tête)."
+
+automa:
+  name: Joueur fictif
+  intro: >
+    L'application joue le deck du joueur fictif à votre place : inutile de retourner ses cartes. Indiquez ses 3
+    cristaux de départ (les points en bas de sa carte Héros), puis appuyez sur « Jouer son tour » à chacun de ses
+    tours. À chaque nouveau round, indiquez la couleur de l'Action avancée et du Sort qui quittent les offres.
+  flipDeck:
+    colors: { red: Rouge, blue: Bleu, green: Vert, white: Blanc }
+    counters: Cristaux
+    addCard: Action avancée ajoutée à son deck (carte la plus basse quittant l'offre)
+    addCounter: Cristal gagné (couleur du Sort le plus bas quittant l'offre)
+    emptyDeck: "Son deck est vide : le joueur fictif annonce la fin du round. Chaque autre joueur joue un dernier tour."

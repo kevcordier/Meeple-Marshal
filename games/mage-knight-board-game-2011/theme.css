@@ -1,0 +1,6 @@
+[data-game='mage-knight-board-game-2011'] {
+  --game-accent: #8a1c1c;           /* blood-red title lettering */
+  --game-accent-contrast: #fff4e2;
+  --game-surface: #fbf0e1;          /* pale ember parchment */
+  --game-font-title: 'Trajan Pro', 'Cinzel', 'Palatino Linotype', 'Georgia', serif;
+}

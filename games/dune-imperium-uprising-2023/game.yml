@@ -1,0 +1,32 @@
+name: "Dune: Imperium – Uprising"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 397598
+players: { min: 1, max: 6 }   # 1–4 players, or exactly 6 in the team mode (no 5-player mode)
+duration: { min: 60, max: 120 }
+age: 14
+solo: true
+complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://www.direwolfdigital.com/dune-imperium-uprising/
+coverCredit: Box art © Dire Wolf
+description: >
+  Lead a Great House in the war for Arrakis. Combining deck-building and
+  worker placement, play cards to send your Agents across the Imperium,
+  plant Spies, win the favour of four Factions and ride sandworms into
+  battle. Standalone; 1–4 players, or 6 in a team mode.
+  By Paul Dennen (Dire Wolf, 2023).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/397598/dune-imperium-uprising/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+released: 2023
+designers: [Paul Dennen]
+developers: [Phil Amylon, Andy Clautice, Justin Cohen, Paul Dennen, Evan Lorentz, Kevin Spak, "Jay E. Treat, III", Caleb Vance]
+artists: [Clay Brooks, Derek Herring, Kenan Jackson, Brett Nienburg, Raul Ramos, Nate Storm, Dan Taylor (I), Dan Taylor (II)]
+publishers: [Dire Wolf]
+tags: [sci-fi, worker-placement, deck-building, drafting, solo]
+# The CHOAM module comes in the base box: it is a setup choice (one yes/no setup step per module, folder modules/choam/), not an expansion.
+expansions:
+  # bggId to verify on BGG (not available here): the original Dune: Imperium expansion, playable with Uprising.
+  - { id: rise-of-ix, name: Rise of Ix }
+  - { id: immortality, name: Immortality }
+  - { id: bloodlines, name: Bloodlines }

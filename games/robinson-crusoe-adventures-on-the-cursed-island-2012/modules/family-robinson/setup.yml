@@ -1,0 +1,6 @@
+steps:
+  - id: nine-inventions
+    title: "Family Robinson: 9 Inventions"
+    text: >
+      Draw **9** Inventions from the deck instead of 5: these exact 9 cards must all be built to win.
+    after: inventions

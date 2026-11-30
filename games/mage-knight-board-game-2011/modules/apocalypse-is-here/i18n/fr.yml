@@ -1,0 +1,16 @@
+steps:
+  map:
+    title: "L'Apocalypse est là : carte"
+    text: |-
+      - **Durée** : 6 rounds (3 Jours, 3 Nuits). 2 tuiles Centrales avec cité : la première cité révélée est amie (un bouclier par joueur, sans chef) ; la seconde a été détruite par le Dragon, qui la recouvre.
+      - **Solo** : en coin ; 7 Campagne, 2 sans cité ; Cavaliers niveau 4, têtes niveau 5.
+      - **Compétitif** (2 / 3 / 4) : en coin, en coin, ouverte limitée à 4 colonnes ; 7 / 8 / 10 Campagne ; 1 / 2 / 3 sans cité ; Cavaliers niveau 5, têtes niveau joueurs + 2.
+      - **Coopératif** : entièrement ouverte ; 8 / 9 / 11 Campagne ; 2 / 3 / 4 sans cité ; Cavaliers niveau 6, têtes niveau joueurs + 4.
+      - Mélangez les 4 cartes Cavalier face cachée ; gardez les 5 jetons du Dragon à portée.
+  rules:
+    title: "L'Apocalypse est là : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; aucune Tactique n'est retirée ; règles d'équipe (une seule équipe).
+      - Un Cavalier apparaît après un nombre de tuiles révélées (solo / 2 : 1, 2, 4, 6 ; 3 : 1, 3, 5, 7 ; 4 : 2, 4, 6, 8) ou au plus tard aux rounds 2, 3, 4 et 5. Les Cavaliers jouent en dernier : chacun avance de 2 cases vers son site cible et le détruit, ce qui augmente une tête du Dragon de 1.
+      - Le Dragon apparaît avec la seconde tuile de cité. **Fin** : le Dragon vaincu → un dernier tour (pas pour le joueur fictif).

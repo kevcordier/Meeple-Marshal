@@ -1,0 +1,22 @@
+steps:
+  beagle-2-island:
+    title: "Beagle 2 : l'île après la tempête"
+    text: |
+      Gardez l'île telle que le scénario 1 s'est terminé. Défaussez l'ancienne pioche Événement et les cartes Menace et
+      formez une nouvelle pioche Événement de **8 cartes**. Gardez la nourriture non périssable, le bois et la
+      fourrure ; défaussez la nourriture périssable. Mêmes personnages, même ordre.
+
+      - **Tempête** : baissez le Toit et la Palissade de 1 si possible ; défaussez les Trésors et les Objets de départ ;
+        retirez les jetons en carton du plateau et des fiches Personnage (pas le jeton Camp). Mélangez les Objets
+        restants : la moitié (arrondie au supérieur) reste face Objet, le reste revient face Invention. Placez un jeton
+        **Grand arbre** sur chaque tuile ayant à la fois un totem et une source de bois. Remélangez les Bêtes de la
+        pioche de Chasse dans la pioche de Bêtes.
+  beagle-2-ship:
+    title: "Beagle 2 : le Beagle arrive"
+    text: |
+      - Placez le **plateau Navire** et les **6 tuiles Emplacement du navire** à côté du plateau.
+      - Moral +1 s'il est sous 0 ; chaque personnage (Darwin aussi) soigne **6 blessures**.
+      - Placez autant de **nourriture non périssable que de personnages** (Darwin compris) dans les Ressources
+        disponibles ; remplacez les Inventions de départ perdues. Pas de carte Épave, pas d'Objets de départ.
+      - Appliquez les bonus de PC des personnages gagnés au scénario 1 (Darwin peut utiliser sa face « Scénario 2 »).
+      - Piochez et résolvez 1 carte Événement au round 1.

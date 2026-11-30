@@ -1,0 +1,34 @@
+# Life and Death (shades-of-tezla): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map-solo
+    title: "Life and Death: map"
+    text: |-
+      - **Length**: 6 rounds (3 Days, 3 Nights). **Map**: wedge.
+      - **Tiles**: 6 Countryside (exactly 3 with a magical glade), 3 Core city (the Green city, the Red city and one other), 2 Core non-city.
+      - Both **faction leaders** start at level **6**. The third city is friendly: you and the Dummy each put a Shield on it, no leader.
+    when:
+      players:
+        max: 1
+    after: tiles
+  - id: map
+    title: "Life and Death: map"
+    text: |-
+      - **Length**: 6 rounds (3 Days, 3 Nights). **Tiles**: 7 / 9 / 11 Countryside for 2 / 3 / 4 players (exactly 3 / 4 / 5 with a magical glade); 3 Core city (the Green city, the Red city and one other).
+      - **Competitive**: wedge (2-3 players) or open limited to 4 columns (4); Core non-city = players − 1; both faction leaders at level **players + 2**.
+      - **Cooperative**: fully open map; Core non-city = players; both leaders at level **2 × players + 4**.
+      - The third city is friendly: each player puts a Shield on it, no leader.
+    when:
+      players:
+        min: 2
+    after: tiles
+  - id: rules
+    title: "Life and Death: special rules"
+    text: |-
+      - Sort the green, brown and red enemy tokens by faction. Rampaging enemies come from the **Dark Crusaders** on northern tiles, the **Elementalists** on southern tiles, a random faction (mana die) in between.
+      - Magical glade revealed: southern → a green and a brown Elementalist token face up on it; northern → a Graveyard marker over it, then a green and a brown Dark Crusader token; in between → mana die.
+      - Liberate a glade or Graveyard as your action (fight all its enemies): Artifact (glade) or Spell (Graveyard), your Shield, +1 Reputation.
+      - The Green city is never a northern tile, the Red city never a southern one. Hidden Valley marker on the Green city, Necropolis on the Red city, each with its faction leader and tokens (move in to attack; not safe spaces).
+      - **End**: both leaders defeated → one last turn (not for the Dummy).
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells; with The Lost Legion use the cooperative interactive Skills, otherwise remove the interactive Skills (the Dummy's too).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one among the rest, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; team rules (one team).
+    after: first-round

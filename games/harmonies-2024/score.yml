@@ -1,0 +1,18 @@
+# One column per landscape of the official score pad, then the animals.
+# Water is scored either as a river (side A) or as islands (side B): fill in only the one you played.
+categories:
+  - { id: trees, label: Trees, hint: "Per tree: height 1 = 1, height 2 = 3, height 3 = 7 points" }
+  - { id: mountains, label: Mountains, hint: "Per mountain next to another mountain: height 1 = 1, 2 = 3, 3 = 7 points (isolated: 0)" }
+  - { id: fields, label: Fields, multiplier: 5, hint: "Number of groups of 2+ touching yellow tokens (5 points each)" }
+  - { id: buildings, label: Buildings, multiplier: 5, hint: "Number of buildings touching at least 3 different colours (5 points each)" }
+  - id: river
+    label: "Water: River (side A)"
+    hint: "Length of your longest river, counted along its shortest path, ends included"
+    table: { "0": 0, "1": 0, "2": 2, "3": 5, "4": 8, "5": 11, "6": 15, "7": 19, "8": 23, "9": 27, "10": 31, "11": 35, "12": 39, "13": 43, "14": 47, "15": 51, "16": 55, "17": 59, "18": 63, "19": 67, "20": 71, "21": 75, "22": 79, "23": 83 }
+  - { id: islands, label: "Water: Islands (side B)", multiplier: 5, hint: "Number of islands separated by blue tokens (at least 1), 5 points each" }
+  - { id: animals, label: Animals, hint: "Sum of the topmost uncovered value of each Animal card (a card with all its cubes scores 0)" }
+  - { id: natures-spirit, label: "Nature's Spirit", hint: "Points of your Spirit card if its cube was placed (variant only)" }
+tiebreakRule: >
+  The tied player who placed the most **Animal cubes** on their Personal board wins. Still tied: the players share
+  the victory.
+lowestWins: false

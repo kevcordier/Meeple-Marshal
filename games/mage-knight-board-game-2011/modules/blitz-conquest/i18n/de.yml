@@ -1,0 +1,17 @@
+steps:
+  map:
+    title: "Blitz-Eroberung: Karte"
+    text: |
+      - **Dauer**: 4 Runden (2 Tage und 2 Nächte).
+      - **Karte**: Keil bei 2 oder 3 Spielern (Startplättchen Seite A), offen und auf 4 Spalten begrenzt bei 4
+        Spielern (Seite B).
+      - **Plättchenstapel**: **6 / 7 / 9** Landplättchen (2 / 3 / 4 Spieler), so viele Kernplättchen mit Stadt wie
+        Spieler und ein Kernplättchen ohne Stadt weniger als Spieler.
+      - **Städte**: alle **Stufe 3**.
+  power:
+    title: "Blitz-Eroberung: zusätzliche Kraft"
+    text: |
+      - **Ein Würfel mehr** in der Quelle und **eine Einheit mehr** in der Auslage als üblich (auch beim
+        Erneuern der Auslagen).
+      - Jeder Held beginnt mit **1 Ruhm** und **+2 Ansehen** (von Beginn an +1 auf Einfluss).
+      - Jedes Mal, wenn du eine Zeile der Ruhmesleiste überschreitest, erhältst du **1 zusätzlichen Ruhm**.

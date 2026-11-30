@@ -1,0 +1,27 @@
+name: "Brass: Birmingham"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 224517
+players: { min: 2, max: 4 }   # no official solo mode
+duration: { min: 60, max: 120 }
+age: 14
+solo: false
+complexity: hard   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://roxley.com/products/brass-birmingham
+coverCredit: Box art © Roxley
+description: >
+  Build an industrial empire in the West Midlands during the Industrial
+  Revolution. Over the Canal Era and the Rail Era, develop your network,
+  build mills, mines, potteries and breweries, and sell your goods to
+  distant merchants. An economic strategy game for 2 to 4 players.
+  By Gavan Brown, Matt Tolman and Martin Wallace (Roxley, 2018).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/224517/brass-birmingham/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2018
+designers: [Gavan Brown, Matt Tolman, Martin Wallace]
+artists: [Gavan Brown, Lina Cossette, David Forest, Gui Landgraf, Damien Mammoliti, Mr. Cuddington, Matt Tolman]
+publishers: [Roxley]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [economic, strategy, historical, hand-management, route-building, tile-placement]
+# No published expansion. Rules source: Roxley rulebook v2018.11 (roxley.com/brass-birmingham-rulebook), RulesPal FAQ.
+expansions: []

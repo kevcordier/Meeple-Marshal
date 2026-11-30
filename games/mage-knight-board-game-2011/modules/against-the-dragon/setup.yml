@@ -1,0 +1,20 @@
+# Against the Dragon (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Against the Dragon: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). Core non-city tile **3** is always used (the lair).
+      - **Solo**: wedge; 5 Countryside, 1 Core city, 2 Core non-city; heads at level 4.
+      - **Competitive** (2 / 3 / 4): wedge, wedge, open limited to 4 columns; 6 / 7 / 9 Countryside; 1 Core city; 1 / 2 / 3 Core non-city; heads at level players + 1.
+      - **Cooperative**: fully open; 6 / 8 / 10 Countryside; 1 Core city; 2 / 3 / 4 Core non-city; heads at level players + 3.
+      - **Blitz rules**: start with **1 Fame** and **+2 Reputation**, +1 Fame per level gained, one more die in the Source and one more Unit in the offer.
+      The city is friendly: each player (and the Dummy in solo) puts a Shield on it, no leader.
+    after: tiles
+  - id: rules
+    title: "Against the Dragon: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day and of the first Night, remove one Tactic used by a player; team rules (one team).
+      - The Dragon plays **last** each round (its Round Order token at the bottom): it destroys a site or attacks a player depending on the player count and its turn number (see the play aid). It stops playing once its lair has been attacked.
+      - **End**: the Dragon defeated → one last turn (not for the Dummy).
+    after: first-round

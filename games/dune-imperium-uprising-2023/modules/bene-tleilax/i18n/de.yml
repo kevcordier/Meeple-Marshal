@@ -1,0 +1,23 @@
+# German translation of the Immortality core steps, keyed by the ids of modules/bene-tleilax/setup.yml.
+steps:
+  setup:
+    title: Unsterblichkeit
+    text: |
+      - Mische die **30 Imperium-** und **15 Intrigenkarten** von Unsterblichkeit in ihre Stapel, bevor ihr die
+        Imperium-Reihe bildet.
+      - Lege das **Bene-Tleilax-Tableau** neben die Imperium-Reihe, mit **2 Spice** aus der Bank auf dem 4. Feld der
+        Tleilaxu-Leiste.
+      - Bilde die **Tleilaxu-Reihe** oberhalb der Imperium-Reihe: links die Karte *Zurückgewonnene Streitkräfte*, dann
+        den gemischten Tleilaxu-Stapel verdeckt und **2 Karten** offen aufgedeckt.
+      - Verdecke die Forschungsstation mit der **Forschungsstation-Auflage** (auch wenn sich das Feld von Uprising
+        unterscheidet).
+      - Alle nehmen sich einen **Familienatomwaffen**-Marker und ihre 2 neuen Scheiben: eine auf das Feld ganz links
+        der Tleilaxu-Leiste, eine auf das Feld ganz links der Forschungsleiste. In ihrem Startdeck ersetzen sie beide
+        Karten *Dune, der Wüstenplanet* durch die 2 Karten *Experiment*.
+  rivals:
+    title: Rivalen und Unsterblichkeit
+    text: >
+      Nur solo: Fügt die Karte von Haus Hagal „Forschungsstation“ aus Unsterblichkeit hinzu und legt für jeden
+      Rivalen einen Tleilaxu-Marker auf den Anfang der Tleilaxu-Leiste (Rivalen nutzen nie die Forschungsleiste). Ihre
+      Carthag-Karten nennen ein Feld, das es in Uprising nicht gibt: Lasst sie weg. Zu zweit nutzt der Rivale keine der
+      beiden Leisten.

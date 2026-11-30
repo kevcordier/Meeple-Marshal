@@ -1,0 +1,9 @@
+# Uprising has no score pad: Victory Points are tracked on the board's Score track.
+# Only the final Victory Points are recorded at the end of the game.
+categories:
+  - { id: victory-points, label: Victory Points, hint: "Final position of your marker on the Score track" }
+tiebreakRule: >
+  Tied players compare, in this order, until one of them has more: **spice**, then **Solari**, then **water**,
+  then **troops in their garrison** (dreadnoughts don't count). Still tied: the tied player who took a Reveal turn
+  most recently wins.
+lowestWins: false

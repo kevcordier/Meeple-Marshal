@@ -1,0 +1,530 @@
+# Deutsche Übersetzung: nur Texte, nach den IDs der (englischen) Originaldateien.
+name: "Mage Knight: Das Brettspiel"
+description: >
+  Führe einen Mage Knight in einen unerforschten Winkel des Atlantischen Reichs:
+  baue dein Deck aus, rekrutiere Einheiten, erobere Burgen und Magiertürme,
+  plündere Verliese und stürme schließlich die großen Städte. Ein tiefgründiges
+  Abenteuerspiel – kompetitiv, kooperativ oder solo gegen die Zeit.
+  Von Vlaada Chvátil (WizKids, 2011).
+
+setup:
+  pools:
+    solo-scenarios:
+      solo-conquest: { name: Solo-Eroberung, description: "Die Standard-Solomission: 2 Städte in 3 Tagen und 3 Nächten erobern, im Wettlauf mit dem Dummy-Spieler." }
+      first-reconnaissance-solo: { name: Erste Erkundung (Solo-Variante), description: "Einstiegsmission: die Stadt in 2 Tagen und 2 Nächten finden. Ideal für die erste Partie." }
+      volkares-return:
+        name: Volkares Rückkehr
+        description: "Solo oder kooperativ (1-4), Episch (6 Runden) oder Blitz (4 Runden): Erreicht die Stadt vor General
+          Volkare, erobert sie und haltet sie gegen sein Heer. Volkare ersetzt den Dummy-Spieler."
+      volkares-quest:
+        name: Volkares Suche
+        description: "Solo oder kooperativ (1-4), 6 Runden: Weicht Volkare zuerst aus, dann jagt ihn und vernichtet sein
+          Heer, bevor er durch das Portal geht."
+      life-and-death:
+        name: Leben und Tod
+        description: "6 Runden, kompetitiv, kooperativ oder solo: Kämpft euch in die Länder der Elementalisten und Dunklen
+          Kreuzritter und besiegt beide Avatare Tezlas."
+      realm-of-the-dead:
+        name: Das Reich der Toten
+        description: "4 Runden (Blitz-Boni): Versiegelt die Friedhöfe und besiegt den Nekromantenfürsten, verfolgt von Untoten."
+      hidden-valley:
+        name: Das Verborgene Tal
+        description: "4 Runden (Blitz-Boni): Findet das magisch verborgene Tal und besiegt die Hohepriesterin der Elementalisten."
+      lost-relic:
+        name: Das Verlorene Relikt
+        description: "2 Runden, Start auf Stufe 3: Birgt die Teile eines zerbrochenen Relikts aus den Ruinen zerstörter
+          Städte, bewacht von Drachen."
+      solo-blitz:
+        name: Solo-Blitz
+        description: "Kurze Solo-Eroberung (4 Runden): Erobere eine Stadt der Stufe 6."
+      for-the-council:
+        name: Für den Rat
+        description: "Kurzes Quest-Szenario (2 Tage): Erfüllt Quests und haltet euer Ansehen hoch."
+      against-the-apocalypse:
+        name: Gegen die Apokalypse
+        description: "3 Runden (Blitz-Regeln): Stellt zerstörte Orte wieder her und erklimmt Zikkurate und Pyramiden
+          zwischen besessenen Feinden."
+      against-the-horsemen:
+        name: Gegen die Reiter
+        description: "4 Runden (Blitz-Regeln): Haltet die Vier Reiter auf, bevor sie ihr Ritual an der zentralen Lichtung vollenden."
+      against-the-dragon:
+        name: Gegen den Drachen
+        description: "4 Runden (Blitz-Regeln): Erreicht den Hort des Apokalypse-Drachen und besiegt seine Köpfe, während er
+          das Land verwüstet."
+      apocalypse-is-here:
+        name: Die Apokalypse ist da
+        description: "6 Runden: Haltet die Vier Reiter auf, die Orte zerstören, und besiegt dann den Apokalypse-Drachen."
+      the-fractured-lands:
+        name: Die Zersplitterten Lande
+        description: "4 Runden (Blitz-Regeln), ohne festes Ziel: Erkundet, teleportiert, erfüllt Quests und erobert."
+      solo-conquest-challenge:
+        name: "Solo-Eroberung: Herausforderung"
+        description: Solo-Eroberung mit heldenspezifischem Ziel, Plättchen und Wertung.
+    scenarios:
+      first-reconnaissance: { name: Erste Erkundung, description: "Einstiegsszenario (3 Runden): erkunden, bis jemand die Stadt aufdeckt. Für neue Spieler dringend empfohlen." }
+      full-conquest: { name: Vollständige Eroberung, description: "Das kompetitive Standardspiel (6 Runden): alle Städte erobern." }
+      blitz-conquest: { name: Blitz-Eroberung, description: "Kürzeres kompetitives Spiel (4 Runden) mit zusätzlicher Kraft von Beginn an." }
+      full-cooperation: { name: Vollständige Kooperation, description: "Kooperativ, 2 oder 3 Spieler (6 Runden): gemeinsam alle Städte erobern." }
+      blitz-cooperation: { name: Blitz-Kooperation, description: "Kürzeres kooperatives Spiel, 2 oder 3 Spieler (4 Runden)." }
+      volkares-return:
+        name: Volkares Rückkehr
+        description: "Solo oder kooperativ (1-4), Episch (6 Runden) oder Blitz (4 Runden): Erreicht die Stadt vor General
+          Volkare, erobert sie und haltet sie gegen sein Heer. Volkare ersetzt den Dummy-Spieler."
+      volkares-quest:
+        name: Volkares Suche
+        description: "Solo oder kooperativ (1-4), 6 Runden: Weicht Volkare zuerst aus, dann jagt ihn und vernichtet sein
+          Heer, bevor er durch das Portal geht."
+      life-and-death:
+        name: Leben und Tod
+        description: "6 Runden, kompetitiv, kooperativ oder solo: Kämpft euch in die Länder der Elementalisten und Dunklen
+          Kreuzritter und besiegt beide Avatare Tezlas."
+      realm-of-the-dead:
+        name: Das Reich der Toten
+        description: "4 Runden (Blitz-Boni): Versiegelt die Friedhöfe und besiegt den Nekromantenfürsten, verfolgt von Untoten."
+      hidden-valley:
+        name: Das Verborgene Tal
+        description: "4 Runden (Blitz-Boni): Findet das magisch verborgene Tal und besiegt die Hohepriesterin der Elementalisten."
+      lost-relic:
+        name: Das Verlorene Relikt
+        description: "2 Runden, Start auf Stufe 3: Birgt die Teile eines zerbrochenen Relikts aus den Ruinen zerstörter
+          Städte, bewacht von Drachen."
+      first-reconnaissance-coop:
+        name: Erste Erkundung (kooperativ)
+        description: "Kooperative Einstiegsmission (2-4, 3 Runden) mit Dummy-Spieler: Findet gemeinsam die Stadt."
+      for-the-council:
+        name: Für den Rat
+        description: "Kurzes Quest-Szenario (2 Tage): Erfüllt Quests und haltet euer Ansehen hoch."
+      against-the-apocalypse:
+        name: Gegen die Apokalypse
+        description: "3 Runden (Blitz-Regeln): Stellt zerstörte Orte wieder her und erklimmt Zikkurate und Pyramiden
+          zwischen besessenen Feinden."
+      against-the-horsemen:
+        name: Gegen die Reiter
+        description: "4 Runden (Blitz-Regeln): Haltet die Vier Reiter auf, bevor sie ihr Ritual an der zentralen Lichtung vollenden."
+      against-the-dragon:
+        name: Gegen den Drachen
+        description: "4 Runden (Blitz-Regeln): Erreicht den Hort des Apokalypse-Drachen und besiegt seine Köpfe, während er
+          das Land verwüstet."
+      apocalypse-is-here:
+        name: Die Apokalypse ist da
+        description: "6 Runden: Haltet die Vier Reiter auf, die Orte zerstören, und besiegt dann den Apokalypse-Drachen."
+      the-fractured-lands:
+        name: Die Zersplitterten Lande
+        description: "4 Runden (Blitz-Regeln), ohne festes Ziel: Erkundet, teleportiert, erfüllt Quests und erobert."
+      council-vs-apocalypse:
+        name: Der Rat gegen die Apokalypse
+        description: "Kompetitiv (2-4), 6 Runden: Schließt euch dem Rat oder der Apokalypse an oder bleibt unabhängig und
+          kämpft um drei verbündete Städte."
+    scenarios-4p:
+      first-reconnaissance: { name: Erste Erkundung, description: "Einstiegsszenario (3 Runden): erkunden, bis jemand die Stadt aufdeckt. Für neue Spieler dringend empfohlen." }
+      full-conquest: { name: Vollständige Eroberung, description: "Das kompetitive Standardspiel (6 Runden): alle Städte erobern." }
+      blitz-conquest: { name: Blitz-Eroberung, description: "Kürzeres kompetitives Spiel (4 Runden) mit zusätzlicher Kraft von Beginn an." }
+      volkares-return:
+        name: Volkares Rückkehr
+        description: "Solo oder kooperativ (1-4), Episch (6 Runden) oder Blitz (4 Runden): Erreicht die Stadt vor General
+          Volkare, erobert sie und haltet sie gegen sein Heer. Volkare ersetzt den Dummy-Spieler."
+      volkares-quest:
+        name: Volkares Suche
+        description: "Solo oder kooperativ (1-4), 6 Runden: Weicht Volkare zuerst aus, dann jagt ihn und vernichtet sein
+          Heer, bevor er durch das Portal geht."
+      life-and-death:
+        name: Leben und Tod
+        description: "6 Runden, kompetitiv, kooperativ oder solo: Kämpft euch in die Länder der Elementalisten und Dunklen
+          Kreuzritter und besiegt beide Avatare Tezlas."
+      realm-of-the-dead:
+        name: Das Reich der Toten
+        description: "4 Runden (Blitz-Boni): Versiegelt die Friedhöfe und besiegt den Nekromantenfürsten, verfolgt von Untoten."
+      hidden-valley:
+        name: Das Verborgene Tal
+        description: "4 Runden (Blitz-Boni): Findet das magisch verborgene Tal und besiegt die Hohepriesterin der Elementalisten."
+      lost-relic:
+        name: Das Verlorene Relikt
+        description: "2 Runden, Start auf Stufe 3: Birgt die Teile eines zerbrochenen Relikts aus den Ruinen zerstörter
+          Städte, bewacht von Drachen."
+      first-reconnaissance-coop:
+        name: Erste Erkundung (kooperativ)
+        description: "Kooperative Einstiegsmission (2-4, 3 Runden) mit Dummy-Spieler: Findet gemeinsam die Stadt."
+      for-the-council:
+        name: Für den Rat
+        description: "Kurzes Quest-Szenario (2 Tage): Erfüllt Quests und haltet euer Ansehen hoch."
+      against-the-apocalypse:
+        name: Gegen die Apokalypse
+        description: "3 Runden (Blitz-Regeln): Stellt zerstörte Orte wieder her und erklimmt Zikkurate und Pyramiden
+          zwischen besessenen Feinden."
+      against-the-horsemen:
+        name: Gegen die Reiter
+        description: "4 Runden (Blitz-Regeln): Haltet die Vier Reiter auf, bevor sie ihr Ritual an der zentralen Lichtung vollenden."
+      against-the-dragon:
+        name: Gegen den Drachen
+        description: "4 Runden (Blitz-Regeln): Erreicht den Hort des Apokalypse-Drachen und besiegt seine Köpfe, während er
+          das Land verwüstet."
+      apocalypse-is-here:
+        name: Die Apokalypse ist da
+        description: "6 Runden: Haltet die Vier Reiter auf, die Orte zerstören, und besiegt dann den Apokalypse-Drachen."
+      the-fractured-lands:
+        name: Die Zersplitterten Lande
+        description: "4 Runden (Blitz-Regeln), ohne festes Ziel: Erkundet, teleportiert, erfüllt Quests und erobert."
+      council-vs-apocalypse:
+        name: Der Rat gegen die Apokalypse
+        description: "Kompetitiv (2-4), 6 Runden: Schließt euch dem Rat oder der Apokalypse an oder bleibt unabhängig und
+          kämpft um drei verbündete Städte."
+    heroes:
+      arythea: { name: Arythea, description: "Blutmagierin: verwandelt Verwundungen und schwarzes Mana in Macht." }
+      goldyx: { name: Goldyx, description: "Drachenblütiger Magier: ein Meister der Kristalle und des Manas." }
+      norowas: { name: Norowas, description: "Elfenfürst: ein geborener Anführer, der das Beste aus Einheiten herausholt." }
+      tovak: { name: Tovak, description: "Kampferprobter Ritter: stark im Nahkampf." }
+      wolfhawk:
+        name: Wolfhawk
+        description: Einsame Kriegerin und Jägerin (The Lost Legion).
+      krang:
+        name: Krang
+        description: Ehemaliger orkischer Chaosschamane im Dienst des Rates (Krang).
+      braevalar:
+        name: Braevalar
+        description: Sturmdruide, Meister des Geländes (Shades of Tezla).
+      coral:
+        name: Coral
+        description: Seefahrende Heldin auf Rache am Kult der Apokalypse aus (The Apocalypse Dragon).
+  steps:
+    solo-scenario:
+      title: Szenario
+      text: >
+        Wähle die Mission. Das Szenario legt Kartenform, Plättchen, Rundenzahl, Stadtstufen, Spielende und Wertung
+        fest (seine Schritte werden unten ergänzt).
+    scenario:
+      title: Szenario
+      text: >
+        Wählt gemeinsam das Szenario und einigt euch vor der Heldenwahl auf Varianten. Das Szenario legt Kartenform,
+        Plättchen, Rundenzahl, Stadtstufen, Spielende und Wertung fest.
+    scenario-4p:
+      title: Szenario
+      text: >
+        Wählt gemeinsam das Szenario und einigt euch vor der Heldenwahl auf Varianten (die kooperativen Szenarien
+        sind für 2 oder 3 Spieler). Das Szenario legt Kartenform, Plättchen, Rundenzahl, Stadtstufen, Spielende und
+        Wertung fest.
+    heroes:
+      title: Helden
+      text: >
+        Lost eine Reihenfolge für die Heldenwahl aus. In dieser Reihenfolge nimmt jeder einen Helden mit seinem
+        gesamten Material (Heldenkarte, Figur, 16 Basis-Aktionskarten, Stufenplättchen, Fertigkeitsplättchen und
+        Beschreibungskarte, Schildmarker, Rundenreihenfolge-Marker). Stapelt die Reihenfolge-Marker in Wahlreihenfolge:
+        der Erste oben.
+    dummy:
+      title: Dummy-Spieler
+      text: |
+        Ziehe zufällig einen Helden, der **nicht** im Spiel ist: er ist der **Dummy-Spieler**. Nimm nur seine
+        Heldenkarte, seinen Rundenreihenfolge-Marker und seine 16 Basis-Aktionskarten.
+
+        - Lege **3 Kristalle** in sein Inventar, passend zu den drei farbigen Punkten unten auf seiner Heldenkarte.
+        - Mische seine 16 Karten zu seinem Deck.
+        - Er zählt nicht für die Anzahl der Manawürfel oder Einheiten.
+    board:
+      title: Ruhm- und Ansehenstafel
+      text: >
+        Jeder Spieler legt einen Schildmarker auf Feld **0** der Ruhmesleiste und einen auf das mittlere Feld **0**
+        der Ansehensleiste.
+    tiles:
+      title: Plättchenstapel
+      text: >
+        Bildet den Plättchenstapel mit der vom Szenario genannten Anzahl: mischt die gewählten Kernplättchen
+        (brauner Rücken, mit und ohne Stadt zufällig wie im Szenario angegeben) und legt die gemischten
+        Landplättchen (grüner Rücken) obendrauf.
+    map:
+      title: Karte
+      text: >
+        Legt das Startplättchen: Seite **A** für eine Keilkarte (dann **2** Plättchen aufdecken), Seite **B** für
+        eine offene Karte (dann **3** Plättchen aufdecken), alle gleich ausgerichtet wie das Startplättchen. Prüft
+        auf der Ortsbeschreibungskarte jedes aufgedeckten Ortes, was beim Aufdecken passiert (z. B. umherstreifende
+        Feinde).
+    source:
+      title: Tag/Nacht-Tafel und Quelle
+      text: >
+        Legt die Tag/Nacht-Tafel mit der **Tagseite** nach oben. Werft **Spielerzahl + 2** Manawürfel in die Quelle
+        (der Dummy zählt nicht). Mindestens die Hälfte muss eine Grundfarbe zeigen (rot, blau, weiß, grün): sonst
+        werft alle goldenen und schwarzen Würfel gemeinsam neu, bis das erfüllt ist. Die übrigen Würfel kommen mit
+        den Kristallen in die Bank.
+    offers:
+      title: Stapel und Auslagen
+      text: |
+        - **Zaubersprüche**: zu einem Stapel mischen und **3** als Auslage aufdecken.
+        - **Fortgeschrittene Aktionen**: ebenso, **3** in der Auslage.
+        - **Einheiten**: reguläre (silberner Rücken) und Elite-Einheiten (goldener Rücken) getrennt mischen;
+          **Spielerzahl + 2** reguläre Einheiten als Einheitenauslage aufdecken.
+        - **Artefakte**: ein verdeckter Stapel (nie ausgelegt).
+        - **Verwundungen**: ein offener Stapel.
+        - Platz für die gemeinsame Fertigkeitenauslage lassen.
+    tokens:
+      title: Feinde, Ruinen und Städte
+      text: >
+        Sortiert die Feindmarker (rund) und Ruinenmarker (sechseckig) nach ihrer Rückseite zu verdeckten Stapeln,
+        jeweils mit Platz für einen Ablagestapel. Legt Stadtkarten und -figuren beiseite, Ortsbeschreibungskarten und
+        die Wertungskarte griffbereit.
+    tactics:
+      title: Taktikkarten
+      text: Legt die **Tag**-Taktikkarten offen aus. Die Nacht-Taktiken kommen vorerst zur Seite.
+    player-area:
+      title: Spielerbereich
+      text: |
+        Jeder Spieler:
+
+        - Stapelt seine 5 Stufenplättchen mit **1-2** oben (Rüstung **2**, Handkartenlimit **5**) und legt das leere
+          Plättchen mit der Schildseite nach oben als erstes **Kommandoplättchen** in seinen Einheitenbereich.
+        - Entfernt eine interaktive Fertigkeit, wie das Szenario angibt (die kompetitive im Kooperativ- oder
+          Solospiel), und mischt die übrigen zu einem verdeckten Stapel.
+        - Mischt seine 16 Basis-Aktionskarten zu seinem **Deck** und zieht **5** Karten.
+        - Beginnt **ohne Kristalle** und ohne Einheiten.
+    solo-skills:
+      title: Fertigkeiten des Dummy-Spielers
+      text: >
+        Mische auch die Fertigkeitsplättchen des Dummy-Helden verdeckt (entferne zuerst seine kompetitive
+        interaktive Fertigkeit oder wirf sie ab und ersetze sie, wenn sie gezogen wird). Jedes Mal, wenn du eine
+        Fertigkeit erhältst, decke eine seiner Fertigkeiten in die gemeinsame Fertigkeitenauslage auf.
+    first-round:
+      title: Erste Runde
+      text: >
+        Jeder Spieler wählt eine Taktikkarte, der Spieler mit dem wenigsten Ruhm zuerst (zu Beginn alle gleich: der
+        in der Rundenreihenfolge weiter unten Stehende wählt zuerst); dann werden die Reihenfolge-Marker nach den
+        Taktiknummern neu geordnet. Die Helden betreten die Karte bei ihrer ersten Bewegung durch das Portal.
+    lost-legion:
+      title: "The Lost Legion: Material"
+      text: |-
+        - Fügt die neuen Landplättchen (12-14) und Kernplättchen ohne Stadt (9-10) ihren Stapeln hinzu; lasst **Volkares Lager** weg, außer das Szenario nutzt es.
+        - Mischt die neuen Fortgeschrittenen Aktionen, Zaubersprüche, Artefakte und regulären / Elite-Einheiten in ihre Stapel und die neuen Feind- und Ruinenmarker in ihre Stapel. Überarbeitete Karten und Marker ersetzen ihre alten Versionen.
+        - Jeder ursprüngliche Held erhält eine **neue einzigartige Basis-Aktion**, die die Karte mit derselben Nummer ersetzt: Das Deck bleibt bei 16 Karten.
+        - Solo- und Kooperativspiele: Ersetzt die interaktive Fertigkeit jedes Helden durch seine **kooperative Fertigkeit** (auch die des Dummys).
+    shades-of-tezla:
+      title: "Shades of Tezla: Material"
+      text: |-
+        - Die 32 **Fraktions-Feindmarker** (Elementalisten und Dunkle Kreuzritter, markiert neben ihrem Ruhm) werden nach Fraktion sortiert, wenn das Szenario es verlangt; sonst mischt sie unter die normalen Marker, nutzt sie stattdessen oder lasst sie weg.
+        - Mischt die 24 **Fraktionsplättchen** in zwei verdeckte Stapel, einen pro Fraktion (oder spielt die Variante „Nur Ruhm": +1 Ruhm statt eines Plättchens).
+        - Haltet die Fraktionsanführer und die Marker Friedhof, Nekropole und Verborgenes Tal für die Szenarien bereit, die sie nutzen.
+    apocalypse-dragon:
+      title: "The Apocalypse Dragon: Material"
+      text: |-
+        - Fügt die neuen Landplättchen (15-17) und Kernplättchen ohne Stadt (11-12) ihren Stapeln hinzu.
+        - Mischt die 12 **besessenen Feindmarker** verdeckt zu einem Stapel und die **Fraktionsplättchen** des Kults der Apokalypse und des Rates der Leere zu zwei verdeckten Stapeln.
+        - **Quests** (wenn das Szenario sie nutzt): Mischt die 9 Start-Questkarten, legt Spieler + 2 davon (solo 4) oben auf den Queststapel und deckt 2 auf; die Auslage wächst auf Spieler + 2 Karten (solo 4).
+        - Haltet den Drachen, seine 5 Kopfmarker, die Reiter und die Marker Zerstörter Ort für die Szenarien bereit, die sie nutzen.
+
+score:
+  categories:
+    fame: { label: Ruhm, hint: "Deine Endposition auf der Ruhmesleiste (kooperativ: der niedrigste Ruhm des Teams)" }
+    spells: { label: Zaubersprüche, hint: "Größtes Wissen: 2 pro Zauberspruch in deinem Deck" }
+    advanced-actions: { label: Fortgeschrittene Aktionen, hint: "Größtes Wissen: 1 pro Fortgeschrittener Aktion in deinem Deck" }
+    artifacts: { label: Artefakte, hint: "Größte Beute: 2 pro Artefakt in deinem Deck oder bei deinen Einheiten" }
+    crystals: { label: Kristalle, hint: "Größte Beute: 1 pro 2 Kristalle in deinem Inventar (abgerundet)" }
+    units: { label: Einheitenstufen, hint: "Größter Anführer: Summe der Stufen deiner Einheiten; eine verwundete Einheit zählt halb, abgerundet" }
+    conquests: { label: Burgen, Türme und Klöster, hint: "Größter Eroberer: 2 pro Schildmarker auf einer Burg, einem Magierturm oder einem Kloster" }
+    adventures: { label: Abenteuerorte, hint: "Größter Abenteurer: 2 pro Schildmarker auf einem Abenteuerort" }
+    wounds: { label: Verwundungen, hint: "Größte Tracht Prügel: -2 pro Verwundungskarte in deinem Deck (nicht bei Einheiten)" }
+    titles: { label: Titel, hint: "Nur kompetitiv. Jede Errungenschaft: +3 für den Besten (+1 für jeden bei Gleichstand, außer zwischen Spielern mit 0). Größte Tracht Prügel: -3 für den am meisten Verwundeten (-1 bei Gleichstand)" }
+    cities: { label: Städte, hint: "Eroberungsszenarien: 7 pro Stadt, die du anführst, 4 pro anderer Stadt mit deinem Schild auf ihrer Karte; +5 für den größten Städteeroberer (+2 bei Gleichstand)" }
+    cities-conquered: { label: Eroberte Städte, hint: "Solo und kooperativ: 10 pro eroberter Stadt" }
+    mission: { label: Missionsbonus, hint: "Solo und kooperativ: +15, wenn alle Städte erobert sind; +30 pro Runde vor dem Limit; +1 pro Karte im Deck des Dummy-Spielers; +5, wenn das Rundenende noch nicht angesagt war; kooperativ: +10, wenn jeder Spieler eine Stadt anführt" }
+    faction-tokens:
+      label: Fraktionsplättchen
+      hint: 1 pro ungenutztem Fraktionsplättchen am Ende
+    quests:
+      label: Questpunkte
+      hint: "Variante Größter Quester: 1 pro Questpunkt, +3 für den Spieler mit den meisten (+1 bei Gleichstand)"
+    scenario-bonus:
+      label: Weitere Szenariopunkte
+      hint: "Erweiterungsszenarien: größter Feind, größter Bezwinger, Wiederhersteller, Bergsteiger, Reliktjäger,
+        Reliktteile, Volkare-Bonus…"
+  tiebreakRule: >
+    Wer den meisten Ruhm hat, gewinnt. Die Szenarien sehen keinen Gleichstandsbrecher vor: Gleichauf liegende
+    Spieler **teilen sich den Sieg**. Solo und kooperativ gelingt die Mission, wenn alle Städte erobert sind,
+    unabhängig von der Punktzahl.
+
+play:
+  turn:
+    prepare-round:
+      title: 1. Runde vorbereiten
+      text: |
+        In der ersten Runde überspringen.
+
+        1. Tag/Nacht-Tafel umdrehen.
+        2. Alle Würfel der Quelle neu werfen (mindestens die Hälfte in Grundfarben).
+        3. Neue Einheitenauslage: die alte unter ihre Stapel, **Spielerzahl + 2** Einheiten aufdecken (nur reguläre,
+           bis ein Kernplättchen aufgedeckt ist, danach abwechselnd Elite und regulär), plus eine Fortgeschrittene
+           Aktion pro nicht niedergebranntem Kloster.
+        4. Auslagen der Fortgeschrittenen Aktionen und Zaubersprüche: die unterste Karte unter ihren Stapel, die
+           anderen nachrücken, oben eine neue Karte.
+        5. Die Taktiken des neuen Tages oder der neuen Nacht auslegen.
+        6. Jeder dreht seine Fertigkeiten offen, macht alle Einheiten bereit (verwundete bleiben verwundet), mischt
+           alle Karten zu einem neuen Deck und zieht bis zum Handkartenlimit.
+    dummy-new-round:
+      title: Dummy-Spieler – neue Runde (solo und kooperativ)
+      text: |
+        Beim Vorbereiten einer neuen Runde (Solo- und Kooperativszenarien):
+
+        - Die unterste **Fortgeschrittene Aktion**, die aus der Auslage entfernt wird, kommt **in das Deck des
+          Dummys**; mische sein Deck (mit seinem Ablagestapel).
+        - Der unterste **Zauberspruch** kommt wie üblich unter den Zauberstapel, und der Dummy **erhält einen
+          Kristall in der Farbe dieses Zauberspruchs** (für ihn gilt kein Limit von 3).
+    tactics:
+      title: 2. Taktiken wählen
+      text: >
+        Der Spieler mit dem wenigsten Ruhm wählt zuerst eine Taktik (bei Gleichstand der in der Rundenreihenfolge
+        weiter unten Stehende). Dann die Reihenfolge-Marker nach Taktiknummer ordnen, die niedrigste zuerst. Solo:
+        du wählst zuerst, dann nimmt der Dummy zufällig eine der übrigen Taktiken. Kooperativ: der Dummy nimmt zuerst
+        zufällig eine Taktik.
+    turns:
+      title: 3. Spielerzüge
+      text: |
+        Spielt in Rundenreihenfolge, bis jemand das **Rundenende** ansagt.
+
+        - Ist zu Beginn deines Zuges dein Deck leer, **darfst** du statt zu spielen das Rundenende ansagen (du
+          **musst**, wenn auch deine Hand leer ist). Jeder andere Spieler hat dann noch einen letzten Zug.
+        - Prüft nach jedem Zug die Endbedingungen des Szenarios.
+    dummy-turn:
+      title: Zug des Dummy-Spielers (solo und kooperativ)
+      text: |
+        Solo- und Kooperativszenarien, auf dem Platz des Dummys in der Rundenreihenfolge:
+
+        1. **Deck leer?** Er sagt das Rundenende an; alle anderen haben noch einen letzten Zug.
+        2. Sonst **3 Karten** von seinem Deck auf seinen Ablagestapel aufdecken.
+        3. Farbe der **zuletzt aufgedeckten Karte** prüfen: Hat der Dummy Kristalle dieser Farbe, **1 weitere Karte
+           pro Kristall** dieser Farbe aufdecken (deren Farbe ist egal). Sein Zug ist vorbei.
+        4. Nicht genug Karten? Decke auf, was geht: er sagt in seinem nächsten Zug das Rundenende an.
+    your-turn:
+      title: Dein Zug
+      text: |
+        - **Normaler Zug**: optionale Bewegung (inklusive Erkunden), dann höchstens eine Aktion (Kampf, Interaktion
+          oder Kampf Spieler gegen Spieler). Manche Bewegungen erzwingen eine Aktion: Angriff auf einen Ort,
+          Provozieren umherstreifender Feinde.
+        - **Oder Rasten**: keine Bewegung, keine Aktion (siehe Aktionen).
+        - Jederzeit in deinem Zug: Spezial- und Heileffekte (Heilen nicht im Kampf) und **ein Würfel** aus der Quelle.
+    end-of-turn:
+      title: Ende deines Zuges
+      text: |
+        1. Benutzte Würfel der Quelle neu werfen und zurücklegen.
+        2. Erzwungener Rückzug, wenn du nicht auf einem sicheren Feld stehst.
+        3. Gespielte Karten ablegen; alle Manamarker abgeben (Kristalle bleiben).
+        4. Kampfbelohnungen und Stufenaufstiege abwickeln.
+        5. Beliebige Nicht-Verwundungskarten aus der Hand ablegen (**mindestens eine**, wenn du diesen Zug keine Karte
+           gespielt hast).
+        6. Bis zum Handkartenlimit ziehen (mehr nahe deinen Burgen oder einer eroberten Stadt). Nie neu mischen.
+  actions:
+    move:
+      title: Bewegen
+      tag: Bewegung
+      text: >
+        Gib Bewegungspunkte gemäß den Geländekosten auf der Tag/Nacht-Tafel aus (eine Stadt kostet immer 2). Seitlich
+        gespielte Karten geben Bewegung 1. Ein neues angrenzendes Plättchen aufzudecken kostet **2 Bewegung**. Das
+        Feld eines umherstreifenden Feindes kannst du nicht betreten; von einem angrenzenden Feld auf ein anderes
+        angrenzendes Feld zu ziehen **provoziert** ihn (Bewegung endet, du kämpfst). Eine nicht eroberte Burg, einen
+        Magierturm oder eine Stadt zu betreten beendet die Bewegung: Das ist ein Angriff (-1 Ansehen).
+    combat:
+      title: Feinde bekämpfen
+      tag: Aktion
+      text: |
+        Greife einen befestigten Ort an, betritt einen Abenteuerort oder fordere umherstreifende Feinde heraus.
+        Kampfphasen:
+
+        1. **Fern- und Belagerungsangriffe** (gegen befestigte Feinde nur Belagerung).
+        2. **Blocken** jedes feindlichen Angriffs (Flink verdoppelt den nötigen Block; gegen Feuer/Eis braucht es das
+           passende Element).
+        3. **Schaden zuweisen** für ungeblockte Angriffe: wenn gewünscht zuerst an Einheiten, dann an deinen Helden,
+           eine Verwundung pro Rüstungswert.
+        4. **Angriff** mit allem (seitliche Karten: Angriff 1).
+
+        Erhalte Ruhm für jeden besiegten Feind; Stufenaufstiege erfolgen am Zugende.
+    interact:
+      title: Mit Einheimischen interagieren
+      tag: Aktion
+      text: >
+        In einem Dorf, einem Kloster, einer eigenen Burg oder einem von irgendwem eroberten Magierturm oder einer
+        solchen Stadt: Gib Einfluss aus, um Einheiten zu rekrutieren, zu heilen (Dorf 3 pro Punkt, Kloster 2), eine
+        Fortgeschrittene Aktion zu lernen (Kloster, 6), einen Zauberspruch zu kaufen (Magierturm, 7 plus ein Mana
+        seiner Farbe)… Dein Ansehen gibt einen Bonus oder Malus auf den Einfluss.
+    pvp:
+      title: Kampf Spieler gegen Spieler
+      tag: Aktion
+      text: >
+        Kompetitive Szenarien: Ziehe auf das Feld eines anderen Spielers, um ihn anzugreifen. Fernkampfphase (2 Block
+        senken einen Angriff um 1), dann Nahkampf (1 Block senkt um 1). Schaden kann verwunden, einen Rückzug
+        erzwingen oder Artefakte stehlen.
+    rest:
+      title: Rasten
+      tag: Statt Bewegung
+      text: >
+        **Normale Rast**: lege eine Nicht-Verwundungskarte und beliebig viele Verwundungen aus der Hand ab.
+        **Langsame Erholung** (nur Verwundungen auf der Hand): lege eine Verwundung ab. Keine Bewegung und keine
+        Aktion in diesem Zug.
+    sideways:
+      title: Karte seitlich spielen
+      tag: Jederzeit
+      text: Jede Nicht-Verwundungskarte kann seitlich gespielt werden für **Bewegung 1**, **Einfluss 1**, **Angriff 1** oder **Block 1**.
+    mana:
+      title: Mana nutzen
+      tag: Jederzeit
+      text: >
+        Ein Würfel aus der Quelle pro Zug; Kristalle (max. 3 pro Farbe) werden jederzeit zu Mana. Gold zählt am Tag
+        als beliebige Grundfarbe, nachts nie; Schwarz nur nachts (für den starken Effekt von Zaubersprüchen).
+    lost-legion-sites:
+      title: Mauern, Irrgärten und neue Orte
+      tag: Lost Legion
+      text: "**Mauern**: +1 Bewegung zum Überqueren; über eine Mauer angegriffene Feinde sind (zusätzlich) befestigt.
+        **Irrgarten / Labyrinth** (Aktion, mit höchstens 1 bereiten Einheit): Zahlt 2, 4 oder 6 Bewegung, bekämpft einen
+        zufälligen braunen (Irrgarten) oder roten (Labyrinth) Feind, erhaltet die Belohnung des Weges und markiert ihn.
+        **Tiefe Mine**: Kristallfarbe wählen. **Flüchtlingslager**: jede Einheit rekrutieren (+1 für
+        Burg/Turm/Kloster-Einheiten, +3 für reine Stadteinheiten)."
+    volkare-combat:
+      title: Kampf gegen Volkare
+      tag: Lost Legion
+      text: "Werft seinen Würfel für seinen Angriff (immer **Brutal** und **Meuchelmord**). Ihr kämpft gegen sein ganzes
+        Heer; er selbst ist kein Ziel: Besiegt alle Truppen (in der Fernkampfphase, um seinem Angriff zu entgehen). Ihn
+        anzugreifen kostet kein Ansehen. Kooperativ: Elite- (weiß/rot) und gewöhnliche (grau/grün) Marker aufteilen,
+        zufällig verteilen."
+    krang-skills:
+      title: Wieder aufdeckbare Fertigkeiten
+      tag: Krang
+      text: Battle Frenzy, Shamanic Ritual und Arcane Disguise können in derselben Runde unter ihrer Bedingung wieder
+        aufgedeckt werden (einmal pro Zug) und dann erneut genutzt werden.
+    tezla-factions:
+      title: Fraktionen und neue Fähigkeiten
+      tag: Shades of Tezla
+      text: "**Fraktionsplättchen**: Ein besiegter Fraktionsfeind gibt das oberste Plättchen seiner Fraktion (einmalig, im
+        eigenen Zug, eins pro Name und Zug; oder beim Interagieren für 1 Ruhm oder 3 Einfluss abwerfen; am Ende je 1
+        Ruhm). **Verteidigung X**: Der erste angegriffene Feind erhält +X Rüstung. **Vampirisch**: +1 Rüstung pro
+        verursachter Verwundung. **Hinterhalt**: provoziert aus 2 Feldern. **Verfolgung**: zieht nach der Bewegung
+        seines Helden 1 Feld auf ihn zu, dann greift er an."
+    faction-leaders:
+      title: Kampf gegen einen Fraktionsanführer
+      tag: Shades of Tezla
+      text: Rüstung und Angriffe hängen von seiner Stufe ab (Arkane Immunität). Jeder Angriff ≥ seiner Rüstung markiert
+        seine aktuelle Stufe mit eurem Schild (Vielfache markieren mehrere); der Stufenmarker sinkt erst nach dem Kampf;
+        Stufe 1 markiert = besiegt. Ruhm pro besiegter Stufe, kein Fraktionsplättchen.
+    apocalypse-rules:
+      title: Besessene Feinde und neue Orte
+      tag: Apocalypse Dragon
+      text: "**Besessen**: Ein Besessenheitsmarker unter einem Feind ändert Rüstung, obersten Angriff und Ruhm und fügt
+        einen **Psychischen Angriff** hinzu (nur Psychischer Block ist effizient; Einfluss kann als Psychischer Block
+        dienen); besiegt gibt er ein Fraktionsplättchen. **Oase**: wie im Dorf rekrutieren, heilen, Kristalle kaufen und
+        verkaufen; Zugbeginn dort gibt Bewegung 2. **Zikkurat / Pyramide**: 3 Stockwerke, jedes mit einer Falle (Würfel
+        werfen), dann ein besessener Feind; Belohnung des Stockwerks und ein Fraktionsplättchen."
+    dragon-turn:
+      title: Der Zug des Drachen (Gegen den Drachen)
+      tag: Apocalypse Dragon
+      text: "Er spielt zuletzt. Sein 1. / 2. / 3. / 4. / 5.+ Zug der Runde — solo: zerstören, —, angreifen, —, zerstören;
+        2 Spieler: —, angreifen, zerstören, angreifen, zerstören; 3: zerstören, angreifen, angreifen, angreifen,
+        zerstören; 4: angreifen, angreifen, angreifen, angreifen, zerstören. **Zerstören**: der Ort (umherstreifender
+        Feind, bewohnter Ort oder Mine, nicht die Stadt), der am weitesten vom Portal entfernt ist, bzw. dem Hort am
+        nächsten, sobald er aufgedeckt ist. **Angreifen**: ein in dieser Runde noch nicht angegriffener Spieler, gleich
+        gewählt; die Köpfe kämpfen mit der Rundennummer als Stufe; Orte schützen (befestigt/Mine: 2 Köpfe gestoppt,
+        anderer bewohnter Ort: 1, Lichtung: Mana pro Kopf zahlen)."
+
+automa:
+  name: Dummy-Spieler
+  intro: >
+    Die App spielt das Deck des Dummy-Spielers für dich: Du musst seine Karten nicht aufdecken. Gib seine 3
+    Startkristalle an (die Punkte unten auf seiner Heldenkarte) und drücke bei jedem seiner Züge auf „Seinen Zug
+    spielen". Gib in jeder neuen Runde die Farbe der Fortgeschrittenen Aktion und des Zauberspruchs an, die die
+    Auslagen verlassen.
+  flipDeck:
+    colors: { red: Rot, blue: Blau, green: Grün, white: Weiß }
+    counters: Kristalle
+    addCard: Fortgeschrittene Aktion in sein Deck (unterste Karte, die die Auslage verlässt)
+    addCounter: Erhaltener Kristall (Farbe des untersten Zauberspruchs, der die Auslage verlässt)
+    emptyDeck: "Sein Deck ist leer: Der Dummy-Spieler sagt das Rundenende an. Jeder andere Spieler hat noch einen letzten Zug."

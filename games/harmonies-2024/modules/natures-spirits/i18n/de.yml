@@ -1,0 +1,8 @@
+# German translation of the Nature's Spirits module steps.
+steps:
+  deal-spirits:
+    title: Geisterkarten austeilen
+    text: >
+      Mischt die 10 Naturgeist-Karten und teilt jeder Person **2 verdeckt** aus. In eurem ersten Zug seht ihr sie
+      euch an, legt eine offen über eure persönliche Tafel, legt die andere zurück in die Schachtel und setzt einen
+      Naturgeist-Würfel auf die behaltene Karte.

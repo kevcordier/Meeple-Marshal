@@ -1,0 +1,34 @@
+# The Hidden Valley (shades-of-tezla): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map-solo
+    title: "The Hidden Valley: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Map**: wedge.
+      - **Tiles**: 5 Countryside, 2 Core city (the White city and the Green city), 1 Core non-city.
+      - The Elementalist leader (the **high priestess**) starts at level **4**. The Green city is friendly: you and the Dummy each put a Shield on it.
+    when:
+      players:
+        max: 1
+    after: tiles
+  - id: map
+    title: "The Hidden Valley: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Tiles**: 2 Core city (the White city and the Green city), Core non-city = players.
+      - **Competitive**: wedge (2-3) or open limited to 4 columns (4); 5 / 7 / 9 Countryside; high priestess at level **players + 3**.
+      - **Cooperative**: fully open; 6 / 8 / 10 Countryside; high priestess at level **2 × players + 4**.
+      - The Green city is friendly: each player puts a Shield on it, no leader.
+    when:
+      players:
+        min: 2
+    after: tiles
+  - id: rules
+    title: "The Hidden Valley: special rules"
+    text: |-
+      - Blitz bonuses: start with **1 Fame** and **+2 Reputation**, +1 Fame per line crossed, one more die in the Source and one more Unit in the offer.
+      - **Exploring costs triple** (modifiers apply before tripling); Influence can be spent as Move to explore. Defeating a rampaging Elementalist lets you place a new tile as if exploring, anywhere.
+      - Rampaging enemies come from the Elementalist pile and gain **Ambush** (except those on the starting tiles).
+      - The White city gets the **Hidden Valley** marker with the high priestess and her tokens; its keep is defended by 2 green Elementalists.
+      - **End**: the high priestess defeated → one last turn (not for the Dummy).
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells; with The Lost Legion use the cooperative interactive Skills, otherwise remove the interactive Skills (the Dummy's too).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one among the rest, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; team rules (one team).
+    after: first-round

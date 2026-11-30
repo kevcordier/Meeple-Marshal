@@ -1,0 +1,21 @@
+# Against the Apocalypse (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Against the Apocalypse: map"
+    text: |-
+      - **Length**: 3 rounds (2 Days, 1 Night).
+      - **Solo**: wedge; 4 Countryside (exactly 1 with a ziggurat), 1 Core city, 1 Core non-city (with the pyramid).
+      - **Competitive** (2 / 3 / 4): wedge, wedge, open limited to 4 columns; 5 / 6 / 8 Countryside (including both ziggurat tiles); 1 Core city; 1 / 2 / 3 Core non-city (exactly 1 with the pyramid).
+      - **Cooperative**: fully open; 5 / 7 / 9 Countryside (both ziggurat tiles); 1 Core city; 2 / 3 / 4 Core non-city (with the pyramid).
+      - Place the scenario card; roll a mana die and put a neutral Shield on its matching symbol.
+      - **Blitz rules**: start with **1 Fame** and **+2 Reputation**, +1 Fame per level gained, one more die in the Source and one more Unit in the offer.
+      The city is friendly: each player (and the Dummy in solo) puts a Shield on it, no leader.
+    after: tiles
+  - id: rules
+    title: "Against the Apocalypse: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day, remove one Tactic used by a player; team rules (one team).
+      - Each new tile: per the token on the scenario card, destroy that site type (Destroyed Site token) or make the leftmost rampaging enemy apocalypse-possessed, then move the token down a row. Restore destroyed sites (reward on the card) to collect Destroyed Site tokens.
+      - **End** — solo: 2+ Destroyed Site tokens and a floor of both the ziggurat and the pyramid conquered; competitive: tokens ≥ players + 1, conquered floors ≥ players + 1, a floor of each ziggurat and the pyramid; cooperative: same with players + 2.
+    after: first-round

@@ -1,0 +1,16 @@
+steps:
+  map:
+    title: "Conquête éclair : carte"
+    text: |
+      - **Durée** : 4 rounds (2 Jours et 2 Nuits).
+      - **Carte** : en coin à 2 ou 3 joueurs (tuile de départ face A), ouverte limitée à 4 colonnes à 4 joueurs (face B).
+      - **Pioche de tuiles** : **6 / 7 / 9** tuiles Campagne (2 / 3 / 4 joueurs), autant de tuiles Centrales avec
+        cité que de joueurs et une tuile Centrale sans cité de moins que de joueurs.
+      - **Cités** : toutes de **niveau 3**.
+  power:
+    title: "Conquête éclair : surcroît de puissance"
+    text: |
+      - Lancez **un dé de plus** dans la Source et révélez **une unité de plus** dans l'offre que d'habitude (aussi
+        quand les offres sont renouvelées).
+      - Chaque Héros commence avec **1 Renommée** et **+2 Réputation** (bonus de +1 à l'Influence dès le départ).
+      - Chaque fois que vous franchissez une ligne de la piste de Renommée, gagnez **1 Renommée de plus**.

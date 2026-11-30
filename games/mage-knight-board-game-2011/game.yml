@@ -1,0 +1,32 @@
+name: Mage Knight Board Game
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 96848
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 240 }
+age: 14
+solo: true           # Solo Conquest scenario, with the automated Dummy player
+complexity: hard     # BGG weight above 4
+melodiceUrl: https://melodice.org/playlist/mage-knight-board-game-2011/
+coverCredit: Box art © WizKids (cover art by J. Lonnee)
+description: >
+  Lead a Mage Knight through an unexplored corner of the Atlantean Empire: build
+  your deck, recruit units, conquer keeps and mage towers, raid dungeons and
+  finally assault the great cities. A deep adventure game played competitively,
+  cooperatively or solo against the clock.
+  By Vlaada Chvátil (WizKids, 2011).
+# Facts from the BGG credits page (pasted by the user). Publishers: original publisher only.
+released: 2011
+designers: [Vlaada Chvátil]
+artists: [J. Lonnee, Chris Raimo, Milan Vavroň]
+publishers: [WizKids]
+tags: [deck-building, exploration, adventure, fantasy, solo, cooperative, hand-management, strategy]
+# Rules sources: official rulebook and scenario book (Mage Knight Ultimate Edition booklet, WizKids 2018), whose
+# base-game rules and scenarios match the 2011 base game; official expansion rulebooks (mageknight.net copies):
+# The Lost Legion (2013 print), Krang (2013), Shades of Tezla (2015); The Apocalypse Dragon rulebook read on
+# RulesPal (rulespal.com/mage-knight-the-apocalypse-dragon/rulebook). Expansion BGG ids: 130704 and 416403 from their
+# BGG pages, 144763 (Krang) from Wikipedia's BGG citation, 176130 (Shades of Tezla) from its BGG forum URL.
+expansions:
+  - { id: lost-legion, name: The Lost Legion, bggId: 130704 }
+  - { id: krang, name: Krang Character Expansion, bggId: 144763 }
+  - { id: shades-of-tezla, name: Shades of Tezla, bggId: 176130 }
+  - { id: apocalypse-dragon, name: The Apocalypse Dragon, bggId: 416403 }

@@ -1,0 +1,85 @@
+steps:
+  map:
+    title: "Volkares Rückkehr: Schwierigkeit und Karte"
+    text: |-
+      - **Dauer**: Episch 6 Runden (3 Tage, 3 Nächte) oder Blitz 4 Runden (2 Tage, 2 Nächte).
+      - **Schwierigkeit**: Wählt unabhängig eine **Kampfstufe** (Wagemutig / Heroisch / Legendär) und eine **Wettlaufstufe** (Fair / Knapp / Packend).
+      - **Karte**: offen, auf 4 Spalten begrenzt, mit **Volkares Lager** als linkem Startplättchen.
+      - **Plättchenstapel** (solo / 2 / 3 / 4 Spieler): Episch **7 / 8 / 10 / 12** Land- und **1 / 2 / 3 / 4** Kernplättchen ohne Stadt; Blitz **5 / 6 / 8 / 10** und **1 / 1 / 2 / 3**. Dazu **1 Kernplättchen mit Stadt, immer ganz unten**.
+      - **Stadtstufe** (solo / 2 / 3 / 4) — Episch: Wagemutig 4 / 6 / 8 / 10, Heroisch 6 / 9 / 12 / 16, Legendär 10 / 14 / 18 / 22. Blitz: Wagemutig 3 / 4 / 5 / 6, Heroisch 4 / 6 / 8 / 10, Legendär 5 / 8 / 11 / 14.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **ersetzt den Dummy-Spieler**, zählt aber als Spieler: ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage (echte Spieler + 3).
+
+      - **Stufe** (solo / 2 / 3 / 4) — Episch: Wagemutig 5 / 10 / 15 / 20, Heroisch 8 / 16 / 24 / 32, Legendär 12 / 24 / 36 / 48. Blitz: Wagemutig 4 / 8 / 12 / 16, Heroisch 6 / 12 / 18 / 26, Legendär 8 / 16 / 24 / 32. Legt sein Heer verdeckt neben seinen Marker (siehe Volkare-Regeln).
+      - Stellt seine Figur auf das Lagerfeld und einen Manawürfel auf seinen Marker; das Lagerfeld hat sonst keine Wirkung.
+      - **Sein Deck**: die 16 Basis-Aktionskarten eines nicht gespielten Helden, die 4 interaktiven Zaubersprüche und **Verwundungen**: Episch 18 / 15 / 12, Blitz 16 / 13 / 10 (Fair / Knapp / Packend). Sehr gut mischen — oder den Automa der App spielen lassen.
+      - **Unentschlossene Einheiten** (solo / 2 / 3 / 4): Fair 1 / 2 / 3 / 4, Knapp 2 / 3 / 4 / 5, Packend 3 / 4 / 5 / 6. Markiert so viele erste Plätze der Einheitenauslage mit Kristallen verschiedener Farben.
+      - Das Lagerplättchen zählt beim Auslegen von Elite-Einheiten nicht als Kernplättchen.
+  cards:
+    title: Karten und Fertigkeiten
+    text: |-
+      - Entfernt die 4 interaktiven Zaubersprüche aus dem Zauberstapel: Sie kommen in Volkares Deck.
+      - Nutzt die kooperativen interaktiven Fertigkeiten statt der kompetitiven.
+      - **Solo**: Ziehe zufällig einen der anderen Helden; füge nach jedem deiner Stufenaufstiege eine seiner Fertigkeiten der gemeinsamen Auslage hinzu.
+      - **Blitz**: Es gelten die Regeln der Blitz-Eroberung — Start mit **1 Ruhm** und **+2 Ansehen**, 1 zusätzlicher Ruhm für jede überschrittene Zeile der Ruhmesleiste.
+  course:
+    title: "Volkares Rückkehr: Spielverlauf"
+    text: |-
+      - **Taktiken**: Zuerst wählen die Spieler, dann nimmt Volkare zufällig eine der übrigen Taktiken. Solo: Entferne am Ende jedes Tages und jeder Nacht die von dir benutzte Taktik (nicht Volkares). Kooperativ: keine entfernen.
+      - Volkare deckt in jedem seiner Züge eine Karte seines Decks auf (siehe Automa); er sagt nie das Rundenende an, hat keinen letzten Zug, und sein Deck wird nie neu gemischt.
+      - **Ihr verliert**, wenn Volkare die Stadt vor eurer Eroberung betritt, wenn er die eroberte Stadt zweimal angreift, ohne dass jemand sie verteidigt, oder wenn die letzte Runde endet, während sein Heer noch lebt. **Ihr gewinnt**, sobald sein ganzes Heer vernichtet ist.
+automa:
+  name: Volkare (Volkares Rückkehr)
+  intro: 'Die App spielt Volkares Deck: Drückt in jedem seiner Züge auf „Seinen Zug spielen" und wendet die angezeigte
+    Karte an. Stellt vor dem Start die Verwundungen für eure Wettlaufstufe ein (Episch 18 / 15 / 12, Blitz 16 / 13 /
+    10). Das Deck enthält die 16 Basis-Aktionskarten eines nicht gespielten Helden (4 pro Farbe) und die 4
+    interaktiven Zaubersprüche (einer pro Farbe — anpassen, falls eure abweichen). Sein Deck wird nie neu gemischt:
+    Geht einfach zur nächsten Runde.'
+  flipDeck:
+    colors:
+      wound:
+        label: Verwundung
+        text: "Volkare lagert und rekrutiert: Werft seinen Manawürfel. Liegt auf dem Platz der Einheitenauslage mit dieser
+          Farbe noch eine Einheit, entfernt sie aus dem Spiel und fügt seinem Heer einen grauen Feindmarker hinzu."
+      green:
+        label: Grüne Aktion
+        text: "Werft einen grünen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen grünen gibt). Volkare zieht 1
+          Feld: Vor dem Aufdecken der Stadt in die Richtung dieser Farbe auf der Szenariokarte (zuerst ein Plättchen
+          aufdecken, wenn er die erkundete Karte verlässt); danach 1 Feld näher zur Stadt (bei Gleichstand zur Seite
+          dieser Farbe); neben der Stadt greift er sie an. Ein Held auf seinem neuen Feld wird angegriffen."
+      blue:
+        label: Blaue Aktion
+        text: "Werft einen blauen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen blauen gibt). Volkare zieht 1
+          Feld: Vor dem Aufdecken der Stadt in die Richtung dieser Farbe auf der Szenariokarte (zuerst ein Plättchen
+          aufdecken, wenn er die erkundete Karte verlässt); danach 1 Feld näher zur Stadt (bei Gleichstand zur Seite
+          dieser Farbe); neben der Stadt greift er sie an. Ein Held auf seinem neuen Feld wird angegriffen."
+      white:
+        label: Weiße Aktion
+        text: "Werft einen weißen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen weißen gibt). Volkare zieht 1
+          Feld: Vor dem Aufdecken der Stadt in die Richtung dieser Farbe auf der Szenariokarte (zuerst ein Plättchen
+          aufdecken, wenn er die erkundete Karte verlässt); danach 1 Feld näher zur Stadt (bei Gleichstand zur Seite
+          dieser Farbe); neben der Stadt greift er sie an. Ein Held auf seinem neuen Feld wird angegriffen."
+      red:
+        label: Rote Aktion
+        text: "Werft einen roten Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen roten gibt). Vor dem Aufdecken
+          der Stadt: keine Bewegung, er greift den angrenzenden Helden mit dem meisten Ruhm an (falls vorhanden;
+          Gleichstand: früher in der Rundenreihenfolge), ohne zu ziehen. Danach: Er zieht wie bei einer blauen
+          Karte."
+      green-spell:
+        label: Grüner Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      blue-spell:
+        label: Blauer Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      white-spell:
+        label: Weißer Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      red-spell:
+        label: Roter Zauber
+        text: "Werft einen roten Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen roten gibt). Wie eine rote
+          Aktionskarte, aber wenn kein Held angrenzt, sucht er 2 Felder weit (und kehrt nach dem Kampf auf sein Feld
+          zurück). Nach dem Aufdecken der Stadt: wie ein blauer Zauber."
+    emptyDeck: "Raserei: Sein Deck ist leer (wird nie neu gemischt). In jedem Zug handelt er, als hätte er einen blauen
+      Zauber aufgedeckt (zieht oder greift zweimal an), ohne Würfel neu zu werfen."

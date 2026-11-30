@@ -1,0 +1,28 @@
+name: "The Lord of the Rings: Fate of the Fellowship"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 436217
+players: { min: 1, max: 5 }   # official counts; solo uses its own rules (no automa)
+duration: { min: 60, max: 90 }   # not verified on BGG (unreachable), to confirm
+age: 14                          # not verified on BGG (unreachable), to confirm
+solo: true           # solo: you run Frodo & Sam plus 4 other characters (no automa)
+complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/the-lord-of-the-rings-fate-of-the-fellowship-2025/
+coverCredit: Box art © Z-Man Games (cover art by Cory Godbey)
+description: >
+  A cooperative game on the Pandemic System. Guide Frodo across Middle-earth
+  to cast the One Ring into Mount Doom while the Eye of Sauron and the Nazgûl
+  hunt him, and rally the Free Peoples to hold their havens against the armies
+  of Shadow. Complete your objectives before Frodo loses all hope.
+  By Matt Leacock (Z-Man Games, 2025).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/436217/the-lord-of-the-rings-fate-of-the-fellowship/credits),
+# pasted by the user. Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: Z-Man Games rulebook (English, 2025), read through the RulesPal PDF
+# (rulespal.com/rulebooks/fate-of-the-fellowship.pdf, OCR) and the RulesPal FAQ.
+released: 2025
+designers: [Matt Leacock]
+developers: [Kevin Ellenburg]
+artists: [Jared Blando, Cory Godbey]
+publishers: [Z-Man Games]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [cooperative, solo, fantasy, dice, hand-management, set-collection, adventure]
+expansions: []

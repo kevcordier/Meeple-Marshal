@@ -1,0 +1,6 @@
+[data-game='dune-imperium-uprising-2023'] {
+  --game-accent: #9a3d12;           /* burnt spice orange */
+  --game-accent-contrast: #fff8ee;
+  --game-surface: #f4e9d6;          /* desert sand */
+  --game-font-title: 'Optima', 'Candara', 'Segoe UI', sans-serif;
+}

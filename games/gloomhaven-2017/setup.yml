@@ -1,0 +1,63 @@
+pools:
+  classes:
+    - { id: brute, name: Brute, description: "Inox tank: high health, pushes and big melee hits. Hand of 10 cards." }
+    - { id: tinkerer, name: Tinkerer, description: "Quatryl support: heals, gadgets and ranged attacks. Hand of 12 cards." }
+    - { id: spellweaver, name: Spellweaver, description: "Orchid mage: powerful elemental spells, few health points. Hand of 8 cards." }
+    - { id: scoundrel, name: Scoundrel, description: "Human rogue: huge single-target damage when flanking. Hand of 9 cards." }
+    - { id: cragheart, name: Cragheart, description: "Savvas earth-shaper: area attacks and obstacles. Hand of 11 cards." }
+    - { id: mindthief, name: Mindthief, description: "Vermling trickster: augments, summons and mind control. Hand of 10 cards." }
+
+steps:
+  - id: scenario
+    title: Choose the scenario
+    text: >
+      Pick an available scenario on the campaign sheet (or any scenario in casual mode). Travelling to a new,
+      unlinked scenario first requires resolving a **road event**.
+  - id: classes
+    title: Characters
+    text: >
+      Each player takes their character (new players pick one of the six starting classes): character mat,
+      ability cards, standee or miniature, tokens, character sheet and attack modifier deck (20 cards, plus perks).
+    choose: { pool: classes, perPlayer: 1 }
+  - id: solo-characters
+    title: Solo play
+    text: >
+      Play **at least two characters** yourself, each with its own hand, deck and battle goal.
+    when: { players: { max: 1 } }
+  - id: level
+    title: Scenario level
+    text: >
+      Average level of the characters ÷ 2, **rounded up** (normal). Easy −1, Hard +1, Very hard +2, between 0
+      and 7. It sets the monster level, trap damage (2 + level), gold per coin and bonus experience.
+  - id: solo-level
+    title: Solo difficulty
+    text: >
+      Solo: add **+1** to the monster level and to trap damage. Gold conversion and bonus experience don't change.
+    when: { players: { max: 1 } }
+  - id: map
+    title: Map
+    text: >
+      Build the map from the Scenario Book. Only set up the **starting room** for now: its overlay tiles and
+      monsters (normal or elite according to the player count). Draw standee numbers at random.
+  - id: monsters
+    title: Monsters
+    text: >
+      For each monster type, take its stat card (set to the monster level) and shuffle its ability deck.
+      Shuffle the 20-card monster attack modifier deck. Bosses use the Boss ability deck.
+  - id: elements
+    title: Elements
+    text: Put the six element tokens in the **Inert** column of the element board.
+  - id: introduction
+    title: Introduction and special rules
+    text: Read the scenario introduction and apply its special rules.
+  - id: battle-goals
+    title: Battle goals
+    text: Deal **two** battle goals to each player; keep one secretly, discard the other.
+  - id: hands
+    title: Items and hands
+    text: >
+      Each player equips items (add a −1 modifier card per −1 shown on them) and picks their hand: as many ability
+      cards as their hand size, of their level or lower. Set health to the maximum of their level.
+  - id: events
+    title: Event effects
+    text: Apply any effect from the city or road event resolved before the scenario.

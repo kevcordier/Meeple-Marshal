@@ -1,0 +1,31 @@
+# French translation of the Bloodlines core steps, keyed by the ids of modules/sardaukar-commanders/setup.yml.
+steps:
+  setup:
+    title: Bloodlines
+    text: |
+      - Prenez les **7 Commandants Sardaukar** d'un seul type (en bois ou en plastique : ils sont censés être limités).
+        Placez-en un sur chacun de ces espaces, en laissant de la place pour un Agent : **Sardaukar, Service dévoué,
+        Livrer des provisions, Haut Conseil et Rallier des soutiens**. Dans une partie à 4 joueurs, placez-en un sixième
+        sur **Salle de l'Assemblée** ; sinon remettez-le dans la boîte. Le dernier va dans la banque (pour la carte
+        *Sardaukar Standard*).
+      - Avec L'Avènement d'Ix, son plateau additionnel recouvre Salle de l'Assemblée et Rallier des soutiens : placez
+        plutôt un Commandant sur **Cuirassé** et, dans une partie à 4 joueurs, un sur **Négociation technologique**.
+      - Mélangez les **14 Compétences de Commandant** face cachée et retournez-en **4** face visible.
+      - Ajoutez les **2 nouvelles cartes Conflit** (I et II) aux autres avant de former la pioche Conflit.
+      - Mélangez les **15 cartes Intrigue** et les **25 cartes Imperium** dans leurs pioches (avant de former la Rangée
+        de l'Imperium), en laissant de côté celles marquées pour le Module CHOAM ou le Module Tech si vous ne les
+        utilisez pas.
+  rivals:
+    title: "Rivaux et Bloodlines"
+    text: >
+      Bloodlines ajoute 6 cartes Rival (Kota Odax d'Ix uniquement en solo avec le Module Tech). N'ajoutez ses 2 cartes
+      Maison Hagal Sietch de Tuek que si un joueur utilise Esmar Tuek. Un Rival ignore les Commandants Sardaukar tant
+      qu'il n'a pas son Maître d'armes (voir les règles de Bloodlines).
+  six-player:
+    title: Bloodlines dans la partie à six joueurs
+    text: >
+      Placez les Commandants Sardaukar sur **Soutien militaire, Livrer des provisions, Haut Conseil, Salle de l'Assemblée
+      et Rallier des soutiens**, un sixième sur l'espace Sardaukar du plateau de l'Empereur, le dernier dans la banque.
+      Laissez de côté les 2 Compétences de Commandant *Fierce*. Alliés suggérés : Chani, Duncan Idaho, Esmar Tuek pour
+      Muad'Dib ; Comte Hasimir Fenring, Gaius Helen Mohiam, Piter De Vries pour Shaddam ; Timonier Y'rkoon ou Kota Odax
+      d'Ix d'un côté comme de l'autre.

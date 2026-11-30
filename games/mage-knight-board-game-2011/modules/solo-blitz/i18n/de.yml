@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "Solo-Blitz: Karte"
+    text: |-
+      - **Dauer**: 4 Runden (2 Tage, 2 Nächte). **Karte**: Keil. **Plättchen**: 6 Land-, 1 Kernplättchen mit Stadt (**Stufe 6**), 1 ohne Stadt.
+      - **Blitz-Regeln**: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro Stufenaufstieg, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+  rules:
+    title: "Solo-Blitz: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; keine Taktik wird entfernt; Teamregeln (ein Team).
+      - **Ende**: Ist die Stadt erobert, hast du noch einen letzten Zug (der Dummy nicht). Wertung wie bei der Solo-Eroberung.

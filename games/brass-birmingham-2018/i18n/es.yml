@@ -1,0 +1,131 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Brass: Birmingham"
+description: >
+  Construye un imperio industrial en las West Midlands durante la Revolución
+  Industrial. A lo largo de la Era de los Canales y la Era del Ferrocarril,
+  desarrolla tu red, construye hilanderías, minas, alfarerías y cervecerías, y
+  vende tus mercancías a comerciantes lejanos. Un juego de estrategia económica
+  para 2 a 4 jugadores.
+  De Gavan Brown, Matt Tolman y Martin Wallace (Roxley, 2018).
+setup:
+  steps:
+    board:
+      title: Tablero de juego
+      text: >
+        Coloca el tablero en el centro de la mesa, con la cara de día o de noche hacia arriba (ambas caras se juegan
+        igual). El dinero forma la banca; los cubos de carbón, los cubos de hierro y los barriles de cerveza forman la
+        reserva general.
+    cards-2p:
+      title: Retirar cartas y comerciantes (2 jugadores)
+      text: >
+        Devuelve a la caja todas las cartas de Ubicación e Industria y todas las losetas de Comerciante marcadas para
+        **3 o 4 jugadores** (marca en la esquina de las cartas y en la parte superior de las losetas de Comerciante).
+        Las cartas de las ubicaciones azules y turquesa no están en el mazo (quedan 40
+        cartas), pero aún se puede construir en esas ubicaciones.
+    cards-3p:
+      title: Retirar cartas y comerciantes (3 jugadores)
+      text: >
+        Devuelve a la caja todas las cartas de Ubicación e Industria y todas las losetas de Comerciante marcadas para
+        **4 jugadores**. Las cartas de las ubicaciones turquesa no están en el
+        mazo (quedan 54 cartas), pero aún se puede construir en esas ubicaciones.
+    cards-4p:
+      title: Cartas y comerciantes (4 jugadores)
+      text: Se usan las 64 cartas de Ubicación e Industria y las 9 losetas de Comerciante.
+    draw-deck:
+      title: Mazo de robo y cartas comodín
+      text: >
+        Coloca las 4 cartas de Ubicación comodín y las 4 cartas de Industria comodín boca arriba en dos pilas separadas
+        sobre sus espacios. Baraja el resto de cartas para formar un mazo de robo boca abajo.
+    merchants:
+      title: Losetas de Comerciante
+      text: >
+        Baraja las losetas de Comerciante y coloca una boca arriba en cada espacio de Comerciante marcado para vuestro
+        número de jugadores (con 2 jugadores, Warrington y Nottingham quedan vacíos; con 3, Nottingham queda vacío).
+        Pon **1 barril de cerveza** junto a cada loseta de Comerciante que muestre mercancías (no en las losetas en
+        blanco).
+    markets:
+      title: Mercados de carbón y de hierro
+      text: >
+        Llena el Mercado de Carbón con cubos negros, dejando vacío **un espacio de 1 £**. Llena el Mercado de Hierro
+        con cubos naranjas, dejando vacíos **los dos espacios de 1 £**.
+    player-mats:
+      title: Jugadores
+      text: >
+        Cada jugador elige un color y toma su tablero de jugador, su loseta de Personaje, 14 losetas de conexión y sus
+        losetas de industria. Apila las losetas de industria en los espacios correspondientes del tablero, con el nivel
+        más bajo arriba y la cara blanca hacia arriba. Toma **17 £** de la banca. Pon tu marcador de PV en el **0** y
+        tu marcador de ingresos en la casilla **10** del track de Progreso (nivel de ingresos 0 £).
+    hands:
+      title: Manos iniciales
+      text: >
+        Cada jugador roba **8 cartas** como mano oculta y, después, 1 carta más que coloca boca abajo como inicio de
+        su pila de descarte.
+    turn-order:
+      title: Orden de turno
+      text: >
+        Baraja las losetas de Personaje y colócalas en orden aleatorio en el track de Orden de turno. Comienza la Era
+        de los Canales.
+score:
+  categories:
+    victory-points: { label: Puntos de victoria, hint: "Posición final de tu marcador en el marcador de progreso" }
+  tiebreakRule: >
+    Entre los jugadores empatados, gana quien tenga el **nivel de ingresos** más alto. Si sigue el empate, gana quien
+    tenga más **dinero** restante. Si aún persiste, los jugadores comparten la victoria.
+play:
+  turn:
+    actions:
+      title: 1. Realiza tus acciones
+      text: >
+        Siguiendo el orden de turno, realiza **2 acciones** (solo **1** en la primerísima ronda de la Era de los
+        Canales). Descarta 1 carta por cada acción; puedes realizar la misma acción dos veces. Pon el dinero que gastes
+        sobre tu loseta de Personaje.
+    refill:
+      title: 2. Rellena tu mano
+      text: Roba hasta volver a tener 8 cartas. Una vez agotado el mazo de robo, las manos se reducen cada ronda.
+    turn-order:
+      title: 3. Nuevo orden de turno
+      text: >
+        Quien menos haya gastado juega primero en la ronda siguiente, y quien más haya gastado, el último (los empates
+        mantienen su orden). Devuelve a la banca el dinero de las losetas de Personaje.
+    income:
+      title: 4. Ingresos
+      text: >
+        Todos cobran su nivel de ingresos (si es negativo, lo pagan). Si no puedes pagar, vende tus losetas de
+        industria por la mitad de su coste (redondeando hacia abajo) y luego pierde 1 PV por cada 1 £ que aún falte.
+        No hay ingresos tras la última ronda de la partida.
+    era-end:
+      title: Final de una era
+      text: >
+        Cuando todas las manos estén vacías: puntúa las conexiones (1 PV por icono de conexión en las ubicaciones
+        unidas) y luego las losetas de industria volteadas. Tras la Era de los Canales, retira del tablero todas las
+        conexiones y las losetas de nivel 1, repón la cerveza de los comerciantes, baraja todos los descartes en un
+        nuevo mazo y roba 8 cartas cada uno.
+  actions:
+    build:
+      title: Construir
+      text: >
+        Carta de Ubicación: construye en esa ciudad. Carta de Industria: construye esa industria en tu red. Paga el
+        coste del tablero, consume carbón y hierro y toma la loseta más baja. Era de los Canales: una loseta por
+        ubicación y jugador.
+    network:
+      title: Red
+      text: >
+        Coloca una conexión junto a tu red. Era de los Canales: 1 canal por 3 £. Era del Ferrocarril: 1 vía por 5 £ +
+        1 carbón, o 2 vías por 15 £ + 2 carbones + 1 cerveza de una cervecería.
+    develop:
+      title: Desarrollar
+      text: Retira 1 o 2 losetas del nivel más bajo de tu tablero, consumiendo 1 hierro por cada una. Las alfarerías con bombilla no se pueden desarrollar.
+    sell:
+      title: Vender
+      text: >
+        Voltea hilanderías, manufacturas o alfarerías conectadas a un comerciante que las compre, pagando la cerveza
+        indicada. Usar la cerveza del comerciante otorga su bonificación. Aumenta tus ingresos.
+    loan:
+      title: Préstamo
+      text: Toma 30 £ y retrocede tu marcador de ingresos 3 niveles de ingresos (no por debajo del nivel −10).
+    scout:
+      title: Explorar
+      text: Descarta 3 cartas para tomar 1 carta de Ubicación comodín y 1 carta de Industria comodín (no si ya tienes una carta comodín).
+    pass:
+      title: Pasar
+      text: Descarta una carta y no hagas nada.

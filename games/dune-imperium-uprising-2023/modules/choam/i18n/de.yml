@@ -1,0 +1,23 @@
+# German translation of the CHOAM module steps, keyed by the ids of modules/choam/setup.yml.
+steps:
+  contracts:
+    title: CHOAM-Verträge
+    text: >
+      Mische die 20 Standardverträge verdeckt, decke 2 davon auf ihren Feldern unterhalb des Landsraad-Rats auf
+      und lass die anderen 18 verdeckt in der Bank. Mische die 4 zusätzlichen CHOAM-Intrigenkarten in den
+      Intrigenstapel und die 4 zusätzlichen CHOAM-Imperiumkarten in den Imperiumstapel.
+  shaddam:
+    title: Shaddam Corrino IV
+    text: "Mit dem CHOAM-Modul darf jede Person stattdessen Shaddam Corrino IV als Anführer nehmen (freiwillig)."
+  ix-contracts:
+    title: Startverträge (Aufstieg von Ix)
+    text: >
+      Aufstieg von Ix verdeckt eines der Felder, die Verträge geben. Mische die 10 Verträge von Aufstieg von Ix mit
+      grüner Rückseite und gib allen je 2: Alle wählen geheim einen aus, dann decken alle ihn auf und legen ihn offen in
+      ihren Vorrat. Lege die übrigen in die Schachtel zurück. Rivalen erhalten keinen Startvertrag.
+  bloodlines-contracts:
+    title: CHOAM und Bloodlines
+    text: >
+      Mische die 8 Vertragsmarker von Bloodlines zu den anderen Verträgen, ihre 5 CHOAM-Imperiumkarten in den
+      Imperiumstapel und *Coercive Negotiation* in den Intrigenstapel. Mit dem Tech-Modul fügst du *CHOAM Transports*
+      zu den Technologieplättchen hinzu.

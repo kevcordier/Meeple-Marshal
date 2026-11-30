@@ -1,0 +1,16 @@
+steps:
+  map:
+    title: "El Apocalipsis ya está aquí: mapa"
+    text: |-
+      - **Duración**: 6 rondas (3 Días, 3 Noches). 2 losetas Centrales con ciudad: la primera ciudad revelada es amiga (un escudo por jugador, sin líder); la segunda la destruyó el Dragón, que la cubre.
+      - **Solitario**: en cuña; 7 de Campo, 2 sin ciudad; Jinetes nivel 4, cabezas nivel 5.
+      - **Competitivo** (2 / 3 / 4): en cuña, en cuña, abierto limitado a 4 columnas; 7 / 8 / 10 de Campo; 1 / 2 / 3 sin ciudad; Jinetes nivel 5, cabezas nivel jugadores + 2.
+      - **Cooperativo**: totalmente abierto; 8 / 9 / 11 de Campo; 2 / 3 / 4 sin ciudad; Jinetes nivel 6, cabezas nivel jugadores + 4.
+      - Barajad las 4 cartas de Jinete boca abajo; tened a mano las 5 fichas del Dragón.
+  rules:
+    title: "El Apocalipsis ya está aquí: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; no se retira ninguna Táctica; reglas de equipo (un solo equipo).
+      - Un Jinete aparece tras un número de losetas reveladas (solitario / 2: 1, 2, 4, 6; 3: 1, 3, 5, 7; 4: 2, 4, 6, 8) o, como muy tarde, en las rondas 2, 3, 4 y 5. Los Jinetes juegan los últimos: cada uno avanza 2 casillas hacia su lugar objetivo y lo destruye, subiendo 1 nivel una cabeza del Dragón.
+      - El Dragón aparece con la segunda loseta de ciudad. **Final**: el Dragón derrotado → un último turno (no para el ficticio).

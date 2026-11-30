@@ -1,0 +1,7 @@
+# German translation of the "Go to 11" variant steps, keyed by the ids of modules/go-to-11/setup.yml.
+steps:
+  target:
+    title: Bis 11
+    text: >
+      Die Partie endet am Ende einer Runde, in der jemand **11 SP** hat (mit dem Epischen Spiel: 13). Bei 4 Personen
+      beginnen alle bei 0 statt bei 1, und das Ziel ist 10 (12 mit dem Epischen Spiel).

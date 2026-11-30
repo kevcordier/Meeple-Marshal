@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "Das Verborgene Tal: Karte"
+    text: |-
+      - **Dauer**: 4 Runden (2 Tage, 2 Nächte). **Karte**: Keil.
+      - **Plättchen**: 5 Land-, 2 Kernplättchen mit Stadt (weiße und grüne), 1 ohne Stadt.
+      - Die Anführerin der Elementalisten (die **Hohepriesterin**) beginnt auf Stufe **4**. Die grüne Stadt ist freundlich: Du und der Dummy legt je einen Schild darauf.
+  map:
+    title: "Das Verborgene Tal: Karte"
+    text: |-
+      - **Dauer**: 4 Runden (2 Tage, 2 Nächte). **Plättchen**: 2 Kernplättchen mit Stadt (weiße und grüne), ohne Stadt = Spieler.
+      - **Kompetitiv**: Keil (2-3) oder offen auf 4 Spalten (4); 5 / 7 / 9 Landplättchen; Hohepriesterin auf Stufe **Spieler + 3**.
+      - **Kooperativ**: vollständig offen; 6 / 8 / 10 Landplättchen; Hohepriesterin auf Stufe **2 × Spieler + 4**.
+      - Die grüne Stadt ist freundlich: Jeder legt einen Schild darauf, ohne Anführer.
+  rules:
+    title: "Das Verborgene Tal: Sonderregeln"
+    text: |-
+      - Blitz-Boni: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro überschrittener Zeile, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+      - **Erkunden kostet das Dreifache** (Modifikatoren gelten vorher); Einfluss kann zum Erkunden als Bewegung dienen. Wer einen umherstreifenden Elementalisten besiegt, legt ein neues Plättchen wie beim Erkunden, irgendwo.
+      - Umherstreifende Feinde kommen vom Stapel der Elementalisten und erhalten **Hinterhalt** (außer auf den Startplättchen).
+      - Die weiße Stadt erhält den Marker **Verborgenes Tal** mit der Hohepriesterin und ihren Markern; ihre Burg wird von 2 grünen Elementalisten verteidigt.
+      - **Ende**: Hohepriesterin besiegt → ein letzter Zug (nicht für den Dummy).
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche; mit The Lost Legion nutzt die kooperativen interaktiven Fertigkeiten, sonst entfernt die interaktiven Fertigkeiten (auch die des Dummys).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine der übrigen, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; Teamregeln (ein Team).

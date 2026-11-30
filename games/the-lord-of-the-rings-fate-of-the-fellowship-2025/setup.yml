@@ -1,0 +1,201 @@
+pools:
+  difficulty:
+    - { id: introductory, name: Introductory, description: "4 objectives, 4 Skies Darken cards. Recommended for your first games." }
+    - { id: standard, name: Standard, description: "4 objectives, 5 Skies Darken cards." }
+    - { id: heroic, name: Heroic, description: "5 objectives, 5 Skies Darken cards." }
+    - { id: epic, name: Epic, description: "5 objectives, 6 Skies Darken cards." }
+    - { id: legendary, name: Legendary, description: "6 objectives, 6 Skies Darken cards." }
+  # The 23 objectives besides Destroy the One Ring (always in play), as named in the suggested scenarios.
+  objectives:
+    - { id: attain-the-blessing-of-the-elves, name: Attain the Blessing of the Elves, description: "First game suggestion." }
+    - { id: saruman-your-staff-is-broken, name: "\"Saruman, Your Staff Is Broken\"", description: "First game suggestion." }
+    - { id: challenge-sauron, name: Challenge Sauron, description: "First game suggestion." }
+    - { id: confront-the-balrog, name: Confront the Balrog }
+    - { id: oathbreakers-fulfill-their-duty, name: Oathbreakers Fulfill Their Duty }
+    - { id: subdue-umbar, name: Subdue Umbar }
+    - { id: ride-with-the-eored, name: Ride with the Éored }
+    - { id: free-theodens-mind, name: "Free Théoden's Mind" }
+    - { id: deal-with-frecas-heirs, name: "Deal with Freca's Heirs" }
+    - { id: shieldmaiden-no-longer, name: Shieldmaiden No Longer }
+    - { id: that-makes-six, name: "\"That Makes Six!\"" }
+    - { id: arwen-unfurls-the-banner, name: Arwen Unfurls the Banner }
+    - { id: lay-bare-the-pits, name: Lay Bare the Pits }
+    - { id: bring-light-to-mirkwood, name: Bring Light to Mirkwood }
+    - { id: boromir-reclaims-his-honor, name: Boromir Reclaims His Honor }
+    - { id: secure-the-crossing-of-the-anduin, name: Secure the Crossing of the Anduin }
+    - { id: unseat-denethor, name: Unseat Denethor }
+    - { id: infiltrate-minas-morgul, name: Infiltrate Minas Morgul }
+    - { id: avenge-balin, name: Avenge Balin! }
+    - { id: lift-shadow-from-dwarven-lands, name: Lift Shadow from Dwarven Lands }
+    - { id: rangers-secure-eriador, name: Rangers Secure Eriador }
+    - { id: hobbits-pledge-their-loyalty, name: Hobbits Pledge Their Loyalty }
+    - { id: shelobs-lair, name: "Shelob's Lair" }
+  # Characters besides Frodo & Sam, who are always in play. Description = starting location.
+  characters:
+    - { id: aragorn, name: Aragorn, description: "Starts in the Weather Hills." }
+    - { id: arwen, name: Arwen, description: "Starts in Rivendell." }
+    - { id: boromir, name: Boromir, description: "Starts in Minas Tirith." }
+    - { id: eomer, name: Éomer, description: "Starts in Eastemnet." }
+    - { id: eowyn, name: Éowyn, description: "Starts in Edoras." }
+    - { id: faramir, name: Faramir, description: "Starts in Minas Tirith." }
+    - { id: galadriel, name: Galadriel, description: "Starts in Lórien." }
+    - { id: gandalf, name: Gandalf, description: "Starts in Tharbad." }
+    - { id: gimli, name: Gimli, description: "Starts in Erebor." }
+    - { id: gollum, name: Gollum, description: "Starts in Moria." }
+    - { id: legolas, name: Legolas, description: "Starts in the Woodland Realm." }
+    - { id: merry-and-pippin, name: Merry & Pippin, description: "Starts in the Shire. Counts as 1 character." }
+
+steps:
+  - id: board
+    title: Board and tracks
+    text: >
+      Put the board in the middle of the table. Place the **threat rate marker** and the **hope marker** on the
+      space marked with a dot on their tracks.
+
+  - id: shadow-deck
+    title: Shadow deck
+    text: >
+      Put the 2 special shadow cards (the ones showing **Sauron** and **Saruman**) in the shadow discard pile.
+      Shuffle all the other shadow cards together (they have 2 different backs) and place them facedown on the
+      board as the shadow deck.
+
+  - id: friendly-troops
+    title: Friendly troops
+    text: |
+      Place the starting troops (small troop symbols on the board):
+
+      - **Dwarven** (grey), 3: Ered Luin, Erebor, Iron Hills.
+      - **Elven** (green), 4: Grey Havens, Rivendell, Lórien, Woodland Realm.
+      - **Rohirrim** (brown), 3: Helm's Deep, Edoras, Eastemnet.
+      - **Gondor** (blue), 5: 2 in Minas Tirith, 2 in Dol Amroth, 1 in Pelargir.
+
+      The rest goes to the supply: 5 troops of each army.
+
+  - id: shadow-troops
+    title: Shadow troops
+    text: |
+      Place **18** shadow troops (red) in the red locations: Dunland 1, Isengard 1, Moria 2, Dol Guldur 1,
+      Rhûn 3, Minas Morgul 2, Barad-dûr 2, Núrn 3, Umbar 1, Near Harad 2.
+
+      Then draw **9 shadow cards** one by one: add 1 shadow troop to the red location shown on each card (ignore
+      everything else on the card) and discard it. **21** shadow troops stay in the supply. There is no limit to
+      the shadow troops in one location.
+
+  - id: nazgul
+    title: Nazgûl and the Eye
+    text: >
+      Place the **9 Nazgûl**: 2 in Eriador, 1 in Rhudaur, 1 in the Misty Mountains, 1 in Gondor, 4 in Mordor.
+      Put the **Eye of Sauron** in Eriador.
+
+  - id: difficulty
+    title: Difficulty
+    text: >
+      Choose a difficulty level: it sets the number of objectives and of Skies Darken cards. Start with the
+      introductory game.
+    choose: { pool: difficulty, count: 1 }
+
+  - id: objectives-4
+    title: Objectives
+    text: &objectives >
+      Put **Destroy the One Ring** (red star) faceup next to the board, with the other objectives drawn here.
+      Return the other objective cards to the box. Follow any setup text on the objectives, and set aside the
+      characters they require for the next step. Draw a new set if the objectives need more characters than the
+      game allows (4 with 2 players, 5 solo). Tip: the suggested scenarios (see the rules) are curated sets.
+    choose: { pool: objectives, count: 3 }
+    when: { picked: { difficulty: [introductory, standard] } }
+
+  - id: objectives-5
+    title: Objectives
+    text: *objectives
+    choose: { pool: objectives, count: 4 }
+    when: { picked: { difficulty: [heroic, epic] } }
+
+  - id: objectives-6
+    title: Objectives
+    text: *objectives
+    choose: { pool: objectives, count: 5 }
+    when: { picked: { difficulty: [legendary] } }
+
+  - id: characters-solo
+    title: Characters (solo)
+    text: >
+      Put **Frodo & Sam** next to the board, then lay the 4 characters drawn here faceup in a row in front of you
+      and put the **solo token** on the leftmost one. If an objective requires a character, swap it in. First
+      game suggestion: Merry & Pippin, Éowyn, Legolas, Gandalf.
+    choose: { pool: characters, count: 4 }
+    when: { players: { max: 1 } }
+
+  - id: characters-2
+    title: Characters
+    text: &characters >
+      **Frodo & Sam** are always in play: shuffle their card with the characters drawn here (swap in any character
+      an objective requires) and deal **2 to each player**. Frodo & Sam and Merry & Pippin each count as 1
+      character. First game suggestion: Frodo & Sam + Legolas; Merry & Pippin + Éowyn; Arwen + Aragorn;
+      Gandalf + Boromir; Gimli + Éomer.
+    choose: { pool: characters, count: 3 }
+    when: { players: { min: 2, max: 2 } }
+
+  - id: characters-3
+    title: Characters
+    text: *characters
+    choose: { pool: characters, count: 5 }
+    when: { players: { min: 3, max: 3 } }
+
+  - id: characters-4
+    title: Characters
+    text: *characters
+    choose: { pool: characters, count: 7 }
+    when: { players: { min: 4, max: 4 } }
+
+  - id: characters-5
+    title: Characters
+    text: *characters
+    choose: { pool: characters, count: 9 }
+    when: { players: { min: 5 } }
+
+  - id: figures
+    title: Figures and reference cards
+    text: >
+      Place each character's figure in the starting location shown on its card (Frodo & Sam: the Shire). Give
+      each player 2 reference cards. Return the unused characters, figures and reference cards to the box.
+
+  - id: player-cards
+    title: Events and starting hands
+    text: |
+      Set aside the 12 **Skies Darken** cards. Shuffle the 14 events and draw some without looking, then shuffle
+      them with the 48 region cards and deal the starting hands:
+
+      | Players | Events | Cards each |
+      | --- | --- | --- |
+      | 1 | 5 | 4 |
+      | 2 | 6 | 4 |
+      | 3 | 6 | 3 |
+      | 4 | 7 | 2 |
+      | 5 | 9 | 2 |
+
+      Hands are kept **faceup**.
+
+  - id: player-deck-4
+    title: Player deck (4 stacks)
+    text: &deck >
+      Split the remaining player cards into facedown stacks, one per Skies Darken card of your difficulty (shown
+      in the title of this step), as even as possible. Shuffle 1 Skies Darken card into each stack, then pile
+      the stacks up (larger ones on top) on the draw space at the bottom right of the board. Return the unused
+      events and Skies Darken cards to the box unseen.
+    when: { picked: { difficulty: [introductory] } }
+
+  - id: player-deck-5
+    title: Player deck (5 stacks)
+    text: *deck
+    when: { picked: { difficulty: [standard, heroic] } }
+
+  - id: player-deck-6
+    title: Player deck (6 stacks)
+    text: *deck
+    when: { picked: { difficulty: [epic, legendary] } }
+
+  - id: first-player
+    title: First player
+    text: >
+      The player whose region card shows the **lowest number** goes first (first game: the Frodo player). Solo:
+      the character with the solo token takes the first turn.

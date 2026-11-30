@@ -1,0 +1,8 @@
+# Lizard Temple (Expedition Leaders) — research track laid over the main board
+steps:
+  - id: idols-and-guardian
+    title: Lizard Temple idols and guardian
+    text: >
+      Shuffle the **4 leftover idols** into a face-down stack next to the idol row of the track.
+      Place one unknown guardian **face down** on the guardian space of the track.
+    after: sites

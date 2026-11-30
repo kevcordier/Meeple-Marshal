@@ -1,0 +1,22 @@
+steps:
+  map:
+    title: "Erste Erkundung (solo): Karte"
+    text: |
+      - **Dauer**: 4 Runden (2 Tage und 2 Nächte).
+      - **Karte**: Keil (Startplättchen Seite A), ohne Begrenzung.
+      - **Plättchenstapel**: **8** Landplättchen **nach Nummer sortiert** (die niedrigste oben), **1** Kernplättchen
+        mit Stadt und **2** Kernplättchen ohne Stadt.
+      - **Städte** können weder erobert noch betreten werden.
+  offers:
+    title: "Erste Erkundung (solo): Auslagen"
+    text: >
+      Elite-Einheiten werden nicht benutzt. In der ersten Partie sollte mindestens eine Einheit mit Dorfsymbol in der
+      Auslage liegen (sonst neu mischen und auslegen), und die Auslagen der Zaubersprüche und Fortgeschrittenen
+      Aktionen bleiben verdeckt, bis sie zum ersten Mal gebraucht werden.
+  tactics:
+    title: "Erste Erkundung (solo): Taktiken"
+    text: |
+      - Jede Runde **wählst du deine Taktik zuerst**; dann nimmt der Dummy-Spieler **zufällig eine** der übrigen
+        (sie legt nur die Rundenreihenfolge fest).
+      - Am Ende jedes Tages und jeder Nacht kommen beide benutzten Taktiken aus dem Spiel.
+      - Um nur die Mechanik zu lernen, kannst du in deiner allerersten Partie auch auf den Dummy-Spieler verzichten.

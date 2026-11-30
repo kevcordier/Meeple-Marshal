@@ -1,0 +1,10 @@
+steps:
+  volcano-start:
+    title: "Vulkaninsel: Startplättchen"
+    text: |
+      - Legt **keinen** schwarzen Marker auf die Schaufel.
+      - Beginnt auf **Inselplättchen 10** (Lagerseite) und dreht **Plättchen 8** auf die Vulkanseite, beide wie auf
+        dem Szenariobogen gezeigt. Die auf dem Bogen genannten Symbole von Plättchen 10 werden ignoriert.
+      - **Schaufel** und **Messer** sind zu Beginn schon gebaut (Gegenstandsseite).
+      - Legt für die ganze Partie ein Plättchen **Zeitaufwendige Aktion** auf das Aktionsfeld Erkunden: jedes Erkunden
+        braucht 1 Spielfigur mehr.

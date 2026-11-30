@@ -1,0 +1,6 @@
+[data-game='gloomhaven-2017'] {
+  --game-accent: #8e2a1c;           /* ember red of the box sky */
+  --game-accent-contrast: #fbf3e6;
+  --game-surface: #f6ede3;          /* parchment */
+  --game-font-title: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
+}

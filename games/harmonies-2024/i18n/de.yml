@@ -1,0 +1,111 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Harmonies
+description: >
+  Gestaltet eine Landschaft aus Flüssen, Wäldern, Bergen, Feldern und Dörfern,
+  indem ihr farbige Plättchen nehmt, und siedelt dann Tiere in den Lebensräumen
+  an, die ihr geschaffen habt. Ein knobeliges Lege- und Musterspiel für 1 bis
+  4 Personen.
+  Von Johan Benvenuto (Libellud, 2024).
+setup:
+  pools:
+    board-side:
+      side-a: { name: "Seite A: der Fluss", description: "Wasser zählt euren längsten Fluss. Empfohlen für die ersten Partien." }
+      side-b: { name: "Seite B: die Inseln", description: "Wasser bringt 5 Punkte pro Insel, die durch blaue Plättchen getrennt ist." }
+    natures-spirits-choice:
+      no-natures-spirits: { name: Ohne Naturgeister, description: "Empfohlen für die ersten Partien." }
+      natures-spirits: { name: Mit Naturgeistern, description: "Jede Person behält eine geheime Geisterkarte, die für bestimmte Landschaften Extrapunkte bringt." }
+  steps:
+    central-board:
+      title: Zentrale Tafel
+      text: Legt die zentrale Tafel mit der Seite **2–4 Personen** nach oben in die Tischmitte (5 Felder).
+    central-board-solo:
+      title: Zentrale Tafel (Solo)
+      text: Legt die zentrale Tafel mit der **Solo**-Seite nach oben aus (3 Felder).
+    pouch:
+      title: Plättchenbeutel
+      text: >
+        Gebt alle 120 Plättchen in den Beutel (23 blaue, 23 graue, 21 braune, 19 grüne, 19 gelbe, 15 rote) und mischt
+        sie. Zieht zufällig **3 Plättchen** auf jedes Feld der zentralen Tafel.
+    animal-cards:
+      title: Tierkarten
+      text: >
+        Mischt die 32 Tierkarten und legt **5** offen neben die zentrale Tafel; der Rest bildet den Nachziehstapel.
+        Legt die Tierwürfel für alle erreichbar bereit.
+    animal-cards-solo:
+      title: Tierkarten (Solo)
+      text: >
+        Mischt die 32 Tierkarten und legt nur **3** offen neben die zentrale Tafel; der Rest bildet den
+        Nachziehstapel. Legt die Tierwürfel bereit.
+    board-side:
+      title: Seite der persönlichen Tafel
+      text: >
+        Jede Person nimmt eine persönliche Tafel. Alle spielen mit **derselben Seite**, die nur die Wertung des
+        Wassers ändert. Nehmt auch die Übersichtskarte dieser Seite.
+    natures-spirits-choice:
+      title: Naturgeister
+      text: >
+        Optionale Variante aus der Grundbox. Die Regel empfiehlt, erst ein paar Partien ohne sie zu spielen; lasst
+        sonst die 10 Geisterkarten und ihre 4 Würfel in der Schachtel.
+    first-player:
+      title: Startperson
+      text: >
+        Wer zuletzt eine wunderschöne Landschaft bewundert hat, beginnt: Dreht den Pfeil der zentralen Tafel zu
+        dieser Person. Gespielt wird im Uhrzeigersinn.
+score:
+  categories:
+    trees: { label: Bäume, hint: "Pro Baum: Höhe 1 = 1, Höhe 2 = 3, Höhe 3 = 7 Punkte" }
+    mountains: { label: Berge, hint: "Pro Berg neben einem anderen Berg: Höhe 1 = 1, 2 = 3, 3 = 7 Punkte (alleinstehend: 0)" }
+    fields: { label: Felder, hint: "Anzahl der Gruppen aus mindestens 2 benachbarten gelben Plättchen (je 5 Punkte)" }
+    buildings: { label: Gebäude, hint: "Anzahl der Gebäude mit mindestens 3 verschiedenen Farben ringsum (je 5 Punkte)" }
+    river: { label: "Wasser: Fluss (Seite A)", hint: "Länge eures längsten Flusses auf dem kürzesten Weg, Enden mitgezählt" }
+    islands: { label: "Wasser: Inseln (Seite B)", hint: "Anzahl der durch blaue Plättchen getrennten Inseln (mindestens 1), je 5 Punkte" }
+    animals: { label: Tiere, hint: "Summe des höchsten freien Werts jeder Tierkarte (eine Karte mit allen Würfeln zählt 0)" }
+    natures-spirit: { label: Naturgeist, hint: "Punkte eurer Geisterkarte, falls ihr Würfel platziert wurde (nur Variante)" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die meisten **Tierwürfel** auf der persönlichen Tafel platziert hat. Besteht weiterhin
+    Gleichstand, teilen sich die Beteiligten den Sieg.
+play:
+  turn:
+    actions:
+      title: 1. Eure Aktionen, in beliebiger Reihenfolge
+      text: >
+        Nehmt 3 Plättchen und legt sie an (Pflicht). Jederzeit dürft ihr außerdem 1 Tierkarte nehmen und Tierwürfel
+        platzieren, auch zwischen zwei Plättchen.
+    refill:
+      title: 2. Auffüllen
+      text: >
+        Zieht 3 Plättchen aus dem Beutel auf das leere Feld der zentralen Tafel und füllt die Tierkarten auf 5 offene
+        Karten auf.
+    refill-solo:
+      title: 2. Auffüllen (Solo)
+      text: >
+        Legt die 6 auf der zentralen Tafel verbliebenen Plättchen zurück in die Schachtel und legt dann 3 neue
+        Plättchen aus dem Beutel auf jedes der 3 Felder. Habt ihr in diesem Zug keine Tierkarte genommen, dürft ihr
+        eine offene Karte gegen die oberste des Stapels tauschen. Füllt die Tierkarten auf 3 offene Karten auf.
+    end-check:
+      title: 3. Spielende?
+      text: >
+        Das Ende wird ausgelöst, wenn der Beutel die zentrale Tafel nicht mehr auffüllen kann oder jemand den Zug mit
+        **2 oder weniger leeren Feldern** auf der Tafel beendet. Spielt die Runde zu Ende, damit alle gleich viele
+        Züge hatten.
+  actions:
+    take-tokens:
+      title: Plättchen nehmen und anlegen
+      tag: Pflicht
+      text: >
+        Nehmt alle 3 Plättchen eines Felds der zentralen Tafel und legt sie auf eure Tafel. Gestapelt wird nur für
+        Bäume (Grün auf 0–2 Braun), Berge (1–3 Grau) oder Gebäude (Rot auf Braun, Grau oder Rot); nie unter ein
+        Plättchen oder auf einen Würfel.
+    take-animal:
+      title: 1 Tierkarte nehmen
+      tag: Einmal pro Zug
+      text: >
+        Nehmt eine offene Tierkarte (höchstens 4 unvollständige Karten über eurer Tafel) und belegt jedes ihrer Felder
+        mit einem Tierwürfel.
+    place-cube:
+      title: Tierwürfel platzieren
+      tag: Beliebig oft
+      text: >
+        Ist der Lebensraum der Karte auf eurer Tafel vorhanden (beliebig gedreht, exakte Baum- und Berghöhen), setzt
+        den untersten Würfel der Karte auf das markierte, würfelfreie Plättchen. Ein platzierter Würfel bleibt, auch
+        wenn sich der Lebensraum später ändert.

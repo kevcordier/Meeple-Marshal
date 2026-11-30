@@ -1,0 +1,112 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Harmonies
+description: >
+  Façonnez un paysage de rivières, forêts, montagnes, champs et villages en
+  récupérant des jetons colorés, puis accueillez des animaux dans les habitats
+  que vous avez créés. Un jeu de placement et de motifs, façon casse-tête,
+  pour 1 à 4 joueurs.
+  De Johan Benvenuto (Libellud, 2024).
+website: https://www.libellud.com/jeu/harmonies/
+setup:
+  pools:
+    board-side:
+      side-a: { name: "Face A : la Rivière", description: "L'eau rapporte selon votre plus longue rivière. Conseillée pour vos premières parties." }
+      side-b: { name: "Face B : les Îles", description: "L'eau rapporte 5 points par île séparée par des jetons bleus." }
+    natures-spirits-choice:
+      no-natures-spirits: { name: Sans Esprits de la Nature, description: "Conseillé pour vos premières parties." }
+      natures-spirits: { name: Avec les Esprits de la Nature, description: "Chaque joueur garde une carte Esprit secrète qui rapporte des points pour certains paysages." }
+  steps:
+    central-board:
+      title: Plateau central
+      text: Placez le plateau central au milieu de la table, face **2-4 joueurs** visible (5 emplacements).
+    central-board-solo:
+      title: Plateau central (solo)
+      text: Placez le plateau central face **Solo** visible (3 emplacements).
+    pouch:
+      title: Sac de jetons
+      text: >
+        Mettez les 120 jetons dans le sac (23 bleus, 23 gris, 21 marron, 19 verts, 19 jaunes, 15 rouges) et
+        mélangez-les. Piochez **3 jetons** au hasard sur chaque emplacement du plateau central.
+    animal-cards:
+      title: Cartes Animal
+      text: >
+        Mélangez les 32 cartes Animal et posez-en **5** face visible à côté du plateau central ; le reste forme la
+        pioche. Laissez les cubes Animal à portée de tous.
+    animal-cards-solo:
+      title: Cartes Animal (solo)
+      text: >
+        Mélangez les 32 cartes Animal et posez-en seulement **3** face visible à côté du plateau central ; le reste
+        forme la pioche. Gardez les cubes Animal à portée de main.
+    board-side:
+      title: Face du plateau personnel
+      text: >
+        Chaque joueur prend un plateau personnel. Tout le monde joue sur la **même face**, qui ne change que le
+        décompte de l'eau. Prenez aussi la carte Aide-mémoire de cette face.
+    natures-spirits-choice:
+      title: Esprits de la Nature
+      text: >
+        Variante facultative incluse dans la boîte. La règle conseille de faire quelques parties avant de l'ajouter ;
+        sinon, laissez les 10 cartes Esprit et leurs 4 cubes dans la boîte.
+    first-player:
+      title: Premier joueur
+      text: >
+        Le dernier joueur à avoir admiré un magnifique paysage commence : tournez la flèche du plateau central vers
+        lui. On joue dans le sens horaire.
+score:
+  categories:
+    trees: { label: Arbres, hint: "Par arbre : hauteur 1 = 1, hauteur 2 = 3, hauteur 3 = 7 points" }
+    mountains: { label: Montagnes, hint: "Par montagne voisine d'une autre montagne : hauteur 1 = 1, 2 = 3, 3 = 7 points (isolée : 0)" }
+    fields: { label: Champs, hint: "Nombre de groupes d'au moins 2 jetons jaunes adjacents (5 points chacun)" }
+    buildings: { label: Bâtiments, hint: "Nombre de bâtiments entourés d'au moins 3 couleurs différentes (5 points chacun)" }
+    river: { label: "Eau : Rivière (face A)", hint: "Longueur de votre plus longue rivière, comptée par le chemin le plus court, extrémités incluses" }
+    islands: { label: "Eau : Îles (face B)", hint: "Nombre d'îles séparées par des jetons bleus (au moins 1), 5 points chacune" }
+    animals: { label: Animaux, hint: "Somme de la plus haute valeur découverte de chaque carte Animal (une carte avec tous ses cubes vaut 0)" }
+    natures-spirit: { label: Esprit de la Nature, hint: "Points de votre carte Esprit si son cube a été placé (variante uniquement)" }
+  tiebreakRule: >
+    Le joueur à égalité qui a placé le plus de **cubes Animal** sur son plateau personnel l'emporte. Nouvelle égalité :
+    les joueurs se partagent la victoire.
+play:
+  turn:
+    actions:
+      title: 1. Vos actions, dans l'ordre de votre choix
+      text: >
+        Prenez et placez 3 jetons (obligatoire). À tout moment, vous pouvez aussi prendre 1 carte Animal et placer
+        des cubes Animal, même entre deux jetons.
+    refill:
+      title: 2. Réapprovisionnement
+      text: >
+        Piochez 3 jetons du sac sur l'emplacement vide du plateau central, puis complétez les cartes Animal pour en
+        avoir 5 face visible.
+    refill-solo:
+      title: 2. Réapprovisionnement (solo)
+      text: >
+        Défaussez dans la boîte les 6 jetons restés sur le plateau central, puis placez 3 nouveaux jetons du sac sur
+        chacun des 3 emplacements. Si vous n'avez pas pris de carte Animal ce tour-ci, vous pouvez remplacer une carte
+        visible par celle du dessus de la pioche. Complétez les cartes Animal pour en avoir 3 face visible.
+    end-check:
+      title: 3. Fin de partie ?
+      text: >
+        La fin est déclenchée quand le sac ne peut plus remplir le plateau central, ou quand un joueur finit son tour
+        avec **2 cases vides ou moins** sur son plateau. Terminez le tour de table pour que chacun ait joué autant de
+        tours.
+  actions:
+    take-tokens:
+      title: Prendre et placer des jetons
+      tag: Obligatoire
+      text: >
+        Prenez les 3 jetons d'un emplacement du plateau central et placez-les sur votre plateau. N'empilez que pour
+        former des arbres (vert sur 0 à 2 marron), des montagnes (1 à 3 gris) ou des bâtiments (rouge sur marron, gris
+        ou rouge) ; jamais sous un jeton ni sur un cube.
+    take-animal:
+      title: Prendre 1 carte Animal
+      tag: Une fois par tour
+      text: >
+        Prenez une carte Animal visible (4 cartes non terminées au plus au-dessus de votre plateau) et couvrez chacune
+        de ses cases d'un cube Animal.
+    place-cube:
+      title: Placer des cubes Animal
+      tag: Autant que voulu
+      text: >
+        Quand l'habitat de la carte figure sur votre plateau (dans n'importe quel sens, hauteurs d'arbres et de
+        montagnes exactes), déplacez le cube le plus bas de la carte sur le jeton indiqué, libre de cube. Un cube posé
+        reste, même si l'habitat change ensuite.

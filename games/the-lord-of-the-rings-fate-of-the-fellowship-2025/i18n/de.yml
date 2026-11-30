@@ -1,0 +1,293 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Objective names stay in English (official German card names not verified).
+name: "Der Herr der Ringe: Das Schicksal der Gemeinschaft"
+description: >
+  Ein kooperatives Spiel im Pandemic-System. Führt Frodo durch Mittelerde, um den
+  Einen Ring in den Schicksalsberg zu werfen, während das Auge Saurons und die
+  Nazgûl ihn jagen, und sammelt die Freien Völker, um ihre Zufluchten gegen die
+  Heere des Schattens zu halten. Erfüllt eure Ziele, bevor Frodo alle Hoffnung
+  verliert. Von Matt Leacock (Z-Man Games, 2025).
+
+setup:
+  pools:
+    difficulty:
+      introductory: { name: Einführung, description: "4 Ziele, 4 Karten „Der Himmel verdunkelt sich“. Für die ersten Partien empfohlen." }
+      standard: { name: Standard, description: "4 Ziele, 5 Karten „Der Himmel verdunkelt sich“." }
+      heroic: { name: Heroisch, description: "5 Ziele, 5 Karten „Der Himmel verdunkelt sich“." }
+      epic: { name: Episch, description: "5 Ziele, 6 Karten „Der Himmel verdunkelt sich“." }
+      legendary: { name: Legendär, description: "6 Ziele, 6 Karten „Der Himmel verdunkelt sich“." }
+    objectives:
+      attain-the-blessing-of-the-elves: { name: Attain the Blessing of the Elves, description: "Vorschlag für die erste Partie." }
+      saruman-your-staff-is-broken: { name: "\"Saruman, Your Staff Is Broken\"", description: "Vorschlag für die erste Partie." }
+      challenge-sauron: { name: Challenge Sauron, description: "Vorschlag für die erste Partie." }
+    characters:
+      aragorn: { name: Aragorn, description: "Beginnt auf den Wetterbergen." }
+      arwen: { name: Arwen, description: "Beginnt in Bruchtal." }
+      boromir: { name: Boromir, description: "Beginnt in Minas Tirith." }
+      eomer: { name: Éomer, description: "Beginnt in der Ostemnet." }
+      eowyn: { name: Éowyn, description: "Beginnt in Edoras." }
+      faramir: { name: Faramir, description: "Beginnt in Minas Tirith." }
+      galadriel: { name: Galadriel, description: "Beginnt in Lórien." }
+      gandalf: { name: Gandalf, description: "Beginnt in Tharbad." }
+      gimli: { name: Gimli, description: "Beginnt am Erebor." }
+      gollum: { name: Gollum, description: "Beginnt in Moria." }
+      legolas: { name: Legolas, description: "Beginnt im Waldlandreich." }
+      merry-and-pippin: { name: Merry & Pippin, description: "Beginnen im Auenland. Zählen als 1 Charakter." }
+  steps:
+    board:
+      title: Spielplan und Leisten
+      text: >
+        Legt den Spielplan in die Tischmitte. Setzt den **Bedrohungsmarker** und den **Hoffnungsmarker** auf das
+        mit einem Punkt markierte Feld ihrer Leiste.
+    shadow-deck:
+      title: Schattenstapel
+      text: >
+        Legt die 2 besonderen Schattenkarten (mit **Sauron** und **Saruman**) auf den Schatten-Ablagestapel. Mischt
+        alle anderen Schattenkarten zusammen (sie haben 2 verschiedene Rückseiten) und legt sie verdeckt als
+        Schattenstapel auf den Spielplan.
+    friendly-troops:
+      title: Verbündete Truppen
+      text: |
+        Stellt die Starttruppen auf (kleine Truppensymbole auf dem Spielplan):
+
+        - **Zwerge** (grau), 3: Ered Luin, Erebor, Eisenberge.
+        - **Elben** (grün), 4: Graue Anfurten, Bruchtal, Lórien, Waldlandreich.
+        - **Rohirrim** (braun), 3: Helms Klamm, Edoras, Ostemnet.
+        - **Gondor** (blau), 5: 2 in Minas Tirith, 2 in Dol Amroth, 1 in Pelargir.
+
+        Der Rest kommt in den Vorrat: 5 Truppen jedes Heeres.
+    shadow-troops:
+      title: Schattentruppen
+      text: |
+        Stellt **18** Schattentruppen (rot) auf die roten Orte: Dunland 1, Isengart 1, Moria 2, Dol Guldur 1,
+        Rhûn 3, Minas Morgul 2, Barad-dûr 2, Núrn 3, Umbar 1, Nah-Harad 2.
+
+        Zieht dann **9 Schattenkarten** nacheinander: Stellt je 1 Schattentruppe auf den roten Ort der Karte
+        (ignoriert den Rest) und legt sie ab. **21** Schattentruppen bleiben im Vorrat. Ein Ort kann beliebig viele
+        Schattentruppen enthalten.
+    nazgul:
+      title: Nazgûl und das Auge
+      text: >
+        Stellt die **9 Nazgûl** auf: 2 in Eriador, 1 in Rhudaur, 1 ins Nebelgebirge, 1 nach Gondor, 4 nach Mordor.
+        Setzt das **Auge Saurons** nach Eriador.
+    difficulty:
+      title: Schwierigkeit
+      text: >
+        Wählt einen Schwierigkeitsgrad: Er legt die Zahl der Ziele und der Karten „Der Himmel verdunkelt sich“
+        fest. Beginnt mit der Einführung.
+    objectives-4: &objectives
+      title: Ziele
+      text: >
+        Legt **Destroy the One Ring** (Den Einen Ring zerstören, roter Stern) offen neben den Spielplan, zusammen mit
+        den hier gezogenen Zielen. Die übrigen Zielkarten kommen in die Schachtel. Befolgt den Aufbautext der Ziele
+        und legt die Charaktere, die sie verlangen, für den nächsten Schritt beiseite. Zieht neue Ziele, wenn sie
+        mehr Charaktere verlangen, als die Partie erlaubt (4 zu zweit, 5 solo). Tipp: Die vorgeschlagenen Szenarien
+        (siehe Regeln) sind fertige Zusammenstellungen.
+    objectives-5: *objectives
+    objectives-6: *objectives
+    characters-solo:
+      title: Charaktere (solo)
+      text: >
+        Legt **Frodo & Sam** neben den Spielplan, dann die 4 hier gezogenen Charaktere offen in einer Reihe vor
+        euch, und legt den **Solomarker** auf den linken. Verlangt ein Ziel einen Charakter, tauscht ihn ein.
+        Vorschlag für die erste Partie: Merry & Pippin, Éowyn, Legolas, Gandalf.
+    characters-2: &characters
+      title: Charaktere
+      text: >
+        **Frodo & Sam** sind immer im Spiel: Mischt ihre Karte mit den hier gezogenen Charakteren (tauscht jeden
+        von einem Ziel verlangten Charakter ein) und teilt jedem **2** aus. Frodo & Sam und Merry & Pippin zählen
+        jeweils als 1 Charakter. Vorschlag für die erste Partie: Frodo & Sam + Legolas; Merry & Pippin + Éowyn;
+        Arwen + Aragorn; Gandalf + Boromir; Gimli + Éomer.
+    characters-3: *characters
+    characters-4: *characters
+    characters-5: *characters
+    figures:
+      title: Figuren und Übersichtskarten
+      text: >
+        Stellt die Figur jedes Charakters auf den Startort seiner Karte (Frodo & Sam: das Auenland). Jeder erhält
+        2 Übersichtskarten. Nicht genutzte Charaktere, Figuren und Übersichtskarten kommen in die Schachtel.
+    player-cards:
+      title: Ereignisse und Starthände
+      text: |
+        Legt die 12 Karten **„Der Himmel verdunkelt sich“** beiseite. Mischt die 14 Ereignisse und zieht verdeckt
+        einige davon, mischt sie mit den 48 Regionskarten und teilt die Starthände aus:
+
+        | Spieler | Ereignisse | Karten je Spieler |
+        | --- | --- | --- |
+        | 1 | 5 | 4 |
+        | 2 | 6 | 4 |
+        | 3 | 6 | 3 |
+        | 4 | 7 | 2 |
+        | 5 | 9 | 2 |
+
+        Die Hände liegen **offen**.
+    player-deck-4:
+      title: Spielerstapel (4 Stapel)
+      text: &deck >
+        Teilt die übrigen Spielerkarten in verdeckte Stapel auf, einen pro Karte „Der Himmel verdunkelt sich“ eures
+        Schwierigkeitsgrads (im Titel dieses Schritts), möglichst gleich groß. Mischt in jeden Stapel 1 solche Karte,
+        legt die Stapel dann aufeinander (größere oben) auf das Zugfeld unten rechts auf dem Spielplan. Nicht
+        genutzte Ereignisse und Karten „Der Himmel verdunkelt sich“ kommen unbesehen in die Schachtel.
+    player-deck-5:
+      title: Spielerstapel (5 Stapel)
+      text: *deck
+    player-deck-6:
+      title: Spielerstapel (6 Stapel)
+      text: *deck
+    first-player:
+      title: Startspieler
+      text: >
+        Wer die Regionskarte mit der **niedrigsten Zahl** hat, beginnt (erste Partie: wer Frodo hat). Solo: Der
+        Charakter mit dem Solomarker spielt den ersten Zug.
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn der Eine Ring zerstört wurde, sonst 0" }
+    objectives: { label: Erfüllte Ziele, hint: "Umgedrehte Zielkarten, „Den Einen Ring zerstören“ eingeschlossen" }
+    hope: { label: Verbliebene Hoffnung, hint: "Hoffnung auf der Leiste am Ende (0 bei einer Niederlage)" }
+  tiebreakRule: >
+    Das Schicksal der Gemeinschaft ist kooperativ: Alle teilen dasselbe Ergebnis, es gibt keinen Gleichstand
+    aufzulösen.
+
+play:
+  turn:
+    actions:
+      title: 1. Aktionen ausführen
+      text: >
+        Bis zu **4 Aktionen** mit einem eurer Charaktere und bis zu **1 Aktion** mit dem anderen, in beliebiger
+        Reihenfolge (erst einen Charakter fertig spielen). Beliebig kombinierbar, auch dieselbe Aktion mehrmals.
+    actions-solo:
+      title: 1. Aktionen ausführen (solo)
+      text: >
+        Der Charakter mit dem **Solomarker** führt bis zu **4 Aktionen** aus; davor oder danach dürfen **Frodo &
+        Sam** **1 Bonusaktion** ausführen. Alle 5 Charaktere teilen eine Hand und dieselben Marker.
+    draw-player-cards:
+      title: 2. 2 Spielerkarten ziehen
+      text: >
+        Zieht 2 Karten zusammen. Handelt jede Karte **„Der Himmel verdunkelt sich“** sofort ab (siehe Hilfe) und
+        entfernt sie ohne Ersatz aus dem Spiel. Handlimit **7**: Abwerfen oder Ereignisse spielen, bis ihr 7 habt.
+        Jede Karte, die nicht gezogen werden kann (leerer Stapel), kostet 1 Hoffnung.
+    draw-shadow-cards:
+      title: 3. Schattenkarten ziehen
+      text: >
+        Deckt so viele Schattenkarten auf wie die **Bedrohungsrate**, eine nach der anderen. Schaut jeweils auf die
+        oberste Karte des Schattenstapels: **rote Flagge** → obere Hälfte (Vorrücken), **schwarzes Banner** →
+        untere Hälfte (Verstärken). Legt sie in den Abhandlungsbereich und danach alle ab.
+    solo-token:
+      title: Solomarker weitergeben
+      text: >
+        Schiebt den Solomarker einen Charakter nach rechts (nach dem 4. zurück zum linken). Er kommt nie auf
+        Frodo & Sam.
+    end:
+      title: Sieg und Niederlage
+      text: >
+        **Sieg**: Frodo zerstört den Einen Ring am Schicksalsberg, nachdem alle anderen Ziele erfüllt sind.
+        **Niederlage**: Der Hoffnungsmarker erreicht 0.
+  actions:
+    travel:
+      title: Reisen
+      tag: Aktion
+      text: >
+        Zieht zu einem verbundenen Ort über einen normalen Weg, einen Sonderweg (bezahlt seine Symbole) oder eine
+        Schlachtlinie (in beide Richtungen). Charaktere und verbündete Truppen eures Orts dürfen mitkommen (fragt
+        andere Spieler vorher). Reist Frodo, gibt der Reisende **1 Heimlichkeit** aus oder **würfelt eine Suche**
+        am Zielort.
+    fellowship:
+      title: Gemeinschaft
+      tag: Aktion
+      text: >
+        Mit dem Charakter eines anderen Spielers an eurem Ort und wenn ihr beide zustimmt: Gebt ihm eine Karte
+        **eurer Region** oder nehmt ihm eine ab. Über 7 Karten: sofort abwerfen oder ein Ereignis spielen.
+    prepare:
+      title: Vorbereiten
+      tag: Aktion
+      text: >
+        In einer **Zuflucht** werft eine Regionskarte ab, um den Symbolmarker ihres Symbols aus dem Vorrat zu nehmen
+        (nicht möglich, wenn keiner übrig ist). Marker können nicht per Gemeinschaft weitergegeben werden.
+    prepare-solo:
+      title: Vorbereiten (solo)
+      tag: Aktion
+      text: Der Charakter muss in einer Zuflucht **und** in der Region der abgeworfenen Karte sein.
+    muster:
+      title: Aufbieten
+      tag: Aktion
+      text: >
+        An einem farbigen Ort (weder weiß noch rot) gebt **1 Freundschaft** aus, um dort 1 Truppe in der Farbe des
+        Orts hinzuzufügen, falls der Vorrat noch eine hat.
+    attack:
+      title: Angreifen
+      tag: Aktion
+      text: >
+        Erfordert verbündete und Schattentruppen an eurem Ort. Setzt das **Auge** in diese Region und würfelt eine
+        Schlacht: 1 Würfel pro anwesender verbündeter Truppe (ihr wählt die Zahl, mindestens 1, höchstens 3).
+    capture:
+      title: Erobern
+      tag: Aktion
+      text: >
+        In einer Schattenfestung mit mindestens 1 verbündeten und ohne Schattentruppe: gebt **3 Tapferkeit** aus.
+        Sie wird zur Zuflucht, das Auge geht in die Region und ihr **erhaltet 2 Hoffnung**. Eroberte Moria,
+        Isengart, Dol Guldur oder Umbar erhalten keine Schattentruppen mehr.
+    destroy-the-ring:
+      title: Den Einen Ring zerstören
+      tag: Frodo
+      text: >
+        Am Schicksalsberg, wenn alle anderen Ziele erfüllt sind: gebt **5 Widerstand** aus und würfelt die letzte
+        Suche, mit 1 zusätzlichen Würfel pro fehlender Hoffnung (höchstens 7 Würfel). Bleibt mindestens 1 Hoffnung,
+        gewinnt ihr.
+    search:
+      title: Eine Suche würfeln
+      tag: Würfel
+      text: |
+        1 Würfel pro Nazgûl in Frodos Region und pro Schattentruppe an seinem Ort (beim Reisen: am Zielort),
+        höchstens 7; niemand da: kein Wurf.
+
+        **Entwischt**: nichts · **Erschöpft**: -1 Hoffnung · **Entdeckt**: -1 Hoffnung, in einer Zuflucht ignoriert ·
+        **Zurückgerufen**: 1 anwesender Nazgûl kehrt nach Mordor zurück (keine Wirkung, wenn Frodo in Mordor ist) ·
+        **Schicksal**: Anwesende Charaktere dürfen pro ausgegebenem Widerstand 1 Würfel neu würfeln.
+    battle:
+      title: Eine Schlacht würfeln
+      tag: Würfel
+      text: |
+        Angriff: 1 Würfel pro verbündeter Truppe (1 bis 3). Von einer Karte ausgelöst: 1 Würfel pro Schattentruppe
+        (höchstens 3), das Auge bewegt sich nicht.
+
+        **Flucht**: -1 Schattentruppe · **Abtausch**: -1 Schatten- und -1 verbündete Truppe · **Überrannt**:
+        -1 verbündete Truppe, in einer Zuflucht ignoriert · **Nazgûl!**: -2 verbündete Truppen, wenn Nazgûl anwesend
+        sind. Danach dürfen anwesende Charaktere pro Widerstand 1 Würfel neu würfeln und pro Tapferkeit
+        1 Schattentruppe entfernen.
+    lost-haven:
+      title: Eine Zuflucht verlieren
+      tag: Schatten
+      text: >
+        Schattentruppen in einer Zuflucht ohne verbündete Truppe: Sie wird zur Schattenfestung (Marker) und ihr
+        verliert **3 Hoffnung**.
+    skies-darken:
+      title: Der Himmel verdunkelt sich
+      tag: Schatten
+      text: >
+        1. Bedrohungsrate +1. 2. Auge schon in Frodos Region: -2 Hoffnung, sonst setzt es dorthin. 3. Stellt
+        3 Schattentruppen auf den angegebenen Ort (Schlacht bei verbündeten Truppen; -1 Hoffnung pro fehlender
+        Truppe im Vorrat). 4. Mischt den Schatten-Ablagestapel und legt ihn auf den Schattenstapel. Zwei auf einmal:
+        alles zweimal.
+    advance:
+      title: Vorrücken (rote Flagge)
+      tag: Schatten
+      text: >
+        Bewegt alle Schattentruppen auf der angegebenen Schlachtlinie 1 Feld vor, die vordersten zuerst (die am Ende
+        bleiben stehen). Würfelt dann in jedem Ort der Linie mit beiden Seiten eine Schlacht, von vorne nach hinten,
+        und prüft die Zufluchten.
+    reinforce:
+      title: Verstärken (schwarzes Banner)
+      tag: Schatten
+      text: >
+        Stellt 1 Schattentruppe auf den angegebenen Ort (nicht, wenn erobert; -1 Hoffnung bei leerem Vorrat),
+        Schlacht bei verbündeten Truppen, dann der Sonderbefehl: **Auge zu Frodo** (Suche, wenn es schon dort ist),
+        **2 Nazgûl näher zu Frodo** oder **3 Nazgûl von Mordor zum Auge** (Auge in Mordor: stattdessen 3
+        zurückrufen). Mehrere Möglichkeiten: Der aktive Spieler wählt.
+    symbols:
+      title: Symbole
+      tag: Übersicht
+      text: >
+        **Tapferkeit**: 1 Schattentruppe in einer Schlacht entfernen · 3 zum Erobern. **Freundschaft**: Aufbieten.
+        **Heimlichkeit**: Frodo reist ohne Suche. **Widerstand**: 1 Würfel neu würfeln · 5, um den Ring zu
+        zerstören. Gebt eine Regionskarte (beliebige Region) oder einen Marker aus.

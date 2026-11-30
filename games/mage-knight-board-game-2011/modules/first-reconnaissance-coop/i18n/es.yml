@@ -1,0 +1,13 @@
+steps:
+  map:
+    title: "Primer reconocimiento (coop.): mapa"
+    text: |-
+      - **Duración**: 3 rondas (2 Días, 1 Noche). **Mapa**: en cuña sin límites.
+      - **Losetas**: 8 / 9 / 11 de Campo (2 / 3 / 4 jugadores), 1 Central con ciudad, 2 sin ciudad. La ciudad no puede conquistarse ni visitarse.
+      - 1 de Fama por loseta revelada; sin unidades de élite; revelad Hechizos y Acciones avanzadas solo cuando hagan falta.
+  rules:
+    title: "Primer reconocimiento (coop.): reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día, retirad una Táctica usada por un jugador; reglas de equipo (un solo equipo).
+      - **Final**: cuando se revela la ciudad, todos juegan un último turno (la partida acaba en el acto si termina la ronda).

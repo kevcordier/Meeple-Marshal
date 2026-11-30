@@ -1,0 +1,36 @@
+# Volkare's Quest (lost-legion): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Volkare's Quest: difficulty and map"
+    text: |-
+      - **Length**: 6 rounds (3 Days, 3 Nights).
+      - **Difficulty**: choose a **Combat level** (Daring / Heroic / Legendary) and a **Race level** (Fair / Tight / Thrilling).
+      - **Map**: predefined (see the picture in the rulebook), Volkare's camp opposite the portal. All tiles face down except the camp, the portal tile and its 3 neighbors.
+      - **Tiles** (solo / 2 / 3 / 4 players): **8 / 9 / 11 / 12** Countryside, **2 / 2 / 3 / 3** Core city (plus the camp), **4 / 3 / 4 / 3** Core non-city.
+      - **City level** (solo / 2 / 3 / 4): Daring 3 / 4 / 4 / 5, Heroic 4 / 4 / 5 / 5, Legendary 4 / 5 / 5 / 6.
+    after: tiles
+  - id: volkare
+    title: Volkare
+    text: |-
+      Volkare **replaces the Dummy player** but counts as a player: one more die in the Source and one more Unit in the offer (real players + 3).
+
+      - **Level** (solo / 2 / 3 / 4): Daring 8 / 14 / 20 / 26, Heroic 10 / 18 / 26 / 34, Legendary 14 / 26 / 38 / 50. Deal his army face down next to his token.
+      - Figure on the camp space, a mana die on his token.
+      - **His deck**: 16 Basic Actions of a Hero not in play, the 4 interactive Spells and **Wounds**: 20 / 16 / 12 (Fair / Tight / Thrilling) — or let the app's automa play it.
+      - **Fearful Units** (solo / 2 / 3 / 4): Fair 1 / 2 / 3 / 4, Tight 2 / 3 / 4 / 5, Thrilling 3 / 4 / 5 / 6. Mark that many first slots of the Unit offer with crystals of different colors.
+    after: offers
+  - id: cards
+    title: Cards and Skills
+    text: |-
+      - Remove the 4 interactive Spells from the Spell deck: they go into Volkare's deck.
+      - Use the cooperative interactive Skill tokens instead of the competitive ones.
+      - **Solo**: pick one of the other Heroes at random; after each of your level ups, add one of its Skills to the Common Skill offer.
+    after: player-area
+  - id: course
+    title: "Volkare's Quest: course of the game"
+    text: |-
+      - **Tactics**: as in Volkare's Return (players first, Volkare random; solo: remove your used Tactic each Day and Night).
+      - When Volkare comes within **3 spaces of the portal**, the portal closes: a Hero on it is out of the game, and it becomes a normal space.
+      - **Slowing him down**: if at least twice as many of his tokens as there are players are killed before his next turn, he skips it.
+      - **You lose** if Volkare enters the portal and then moves again. **You win** when his whole army is destroyed.
+    after: first-round

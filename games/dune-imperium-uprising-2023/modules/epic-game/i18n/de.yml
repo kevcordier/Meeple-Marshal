@@ -1,0 +1,20 @@
+# German translation of the Epic game module steps, keyed by the ids of modules/epic-game/setup.yml.
+steps:
+  conflict-deck:
+    title: Epischer Konfliktstapel
+    text: >
+      Bilde den Konfliktstapel **ohne Karte Konflikt I**: 5 zufällige Karten Konflikt II auf 5 Karten Konflikt III.
+      Uprising hat nur 4 Karten Konflikt III: Füge *Wirtschaftliche Vorherrschaft* aus Aufstieg von Ix als fünfte hinzu.
+  starting-deck:
+    title: Das Spice kontrollieren
+    text: "Alle ersetzen in ihrem Startdeck eine *Dune, der Wüstenplanet* durch eine *Das Spice kontrollieren* (Symbol „Nur Episches Spiel“)."
+  intrigue-troops:
+    title: Epischer Start
+    text: >
+      Alle beginnen mit **5 Truppen** statt 3 in ihrer Garnison und ziehen **1 Intrigenkarte**
+      (Vicomte Hundro Moritani wartet, bis alle gezogen haben). Die Partie endet bei **12 SP** statt bei 10.
+  immortality:
+    title: Episches Spiel mit Unsterblichkeit
+    text: >
+      Mit Unsterblichkeit ignoriert ihr *Das Spice kontrollieren* im Startdeck: Die 10 Startkarten bleiben unverändert
+      (mit den 2 *Experiment*), und alle legen ihre Karte *Das Spice kontrollieren* stattdessen auf ihren Ablagestapel.

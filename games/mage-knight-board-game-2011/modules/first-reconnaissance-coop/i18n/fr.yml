@@ -1,0 +1,13 @@
+steps:
+  map:
+    title: "Première Reconnaissance (coop.) : carte"
+    text: |-
+      - **Durée** : 3 rounds (2 Jours, 1 Nuit). **Carte** : en coin, sans limite.
+      - **Tuiles** : 8 / 9 / 11 Campagne (2 / 3 / 4 joueurs), 1 Centrale avec cité, 2 sans cité. La cité ne peut être ni conquise ni visitée.
+      - 1 Renommée par tuile révélée ; pas d'unités d'élite ; révélez Sorts et Actions avancées seulement au premier besoin.
+  rules:
+    title: "Première Reconnaissance (coop.) : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour, retirez une Tactique utilisée par un joueur ; règles d'équipe (une seule équipe).
+      - **Fin** : quand la cité est révélée, chacun joue un dernier tour (la partie s'arrête aussitôt si le round se termine).

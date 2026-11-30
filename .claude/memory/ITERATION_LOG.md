@@ -1,0 +1,299 @@
+# ITERATION_LOG — Session log
+
+> One short entry at the end of each work session: what was done, what remains. Most recent first.
+
+## Template
+
+```
+### YYYY-MM-DD — <session topic>
+- Done: …
+- Verified: (EVALS link)
+- Decisions: (ADR links)
+- Open / to pick up: …
+```
+
+## Sessions
+
+### 2026-11-28 — `add-game` skill
+
+- Done: `.claude/skills/add-game/SKILL.md` (gather inputs → scaffold → English files → fr/de/es → API load
+  validation → golden-rule checks → registers).
+- Verified: EVALS 2026-11-28 `add-game` skill.
+- Then: fixed BLK-001 (→ LRN-001); found BLK-002 (e2e depend on the removed `marchands-de-brume` game).
+- Then: `add-game` uses RulesPal as default rules source (ADR-001).
+- Then: game cover image (ADR-002): optional `cover.webp|jpg|png` + `coverCredit`, `GET /api/games/:slug/cover`,
+  shown on the game page, catalogue cards and pick results. Verified: EVALS 2026-11-28 game cover image.
+- Then: game facts (ADR-003): `released`, `designers` / `developers` / `artists` / `publishers`, `tags` with a
+  40-id vocabulary translated in the web i18n; `GameFacts` block on the game page; Arnak filled from the
+  publisher's page (BGG unreachable: BLK-003). Verified: EVALS 2026-11-28 game facts.
+- Then: Arnak facts completed from the BGG credits page pasted by the user (BLK-003 workaround).
+- Open / to pick up: BLK-002 (then add an e2e test for `/cover` with a fixture games folder); French API log
+  messages and test titles; 2 oxlint warnings; browser check of the cover layout at phone width; no cover yet for
+  `lost-ruins-of-arnak` (needs a rights-cleared image); BLK-003 (Arnak developers / artists from BGG); a test
+  runner for `packages/shared` / `apps/web`; browser check of the game facts block.
+
+### 2026-11-28 — Claude Code governance setup
+
+- Done: CLAUDE.md, docs/PRD.md, docs/ARCHITECTURE.md, orchestrator agent, memory registers (all in English).
+- Open / to pick up: automatic guardrails (hooks), per-domain rules, external tools (MCP).
+
+### 2026-11-28 — One game flow: New game / Continue button, setup merged into play
+- Done: ADR-004; `GameConfigForm`, `SetupChecklist`, `GameInProgress` components; `/play` as a 3-step flow with a
+  compact header; session phase + setup progress persisted; Setup/Play tabs removed, `/setup` redirects; random
+  picker links to `/play`; i18n keys in en/fr/de/es. Verified: EVALS 2026-11-28 merged setup + play.
+- Open / to pick up: phone-width check of the stepper and sticky bar; a web test runner to cover `session.ts`.
+
+### 2026-11-28 — Game slug convention: <english-name>-<year>
+- Done: ADR-005; `gameSlugError` enforced at game load; `games/lost-ruins-of-arnak` → `lost-ruins-of-arnak-2020`
+  (theme selector, specs, e2e); `pnpm new-game` checks the pattern and pre-fills `released`; template, games/README,
+  add-game skill, README updated. Verified: EVALS 2026-11-28 slug convention.
+- Open / to pick up: BLK-002 (e2e on a missing game); plays stored under the old slug are not migrated.
+
+### 2026-11-28 — Player colours, players after the setup choices
+- Done: ADR-005; colour palette + picker in `PlayerOrder`; colours in session, game view and setup draws;
+  per-player choices follow reordering; player list moved under "Characters and modules". Verified: EVALS
+  2026-11-28 player colours.
+- Open / to pick up: optional `playerColors` in `game.yml`; store colours / teams with recorded plays.
+
+### 2026-11-28 — Game added: Dune: Imperium – Uprising
+- Done: `games/dune-imperium-uprising-2023/` (game, setup with leader pool, score by VP source + tiebreakers as
+  0-point categories, play aids, 10 rules chapters incl. Rivals and six-player summaries, theme) with fr/de/es
+  translations. CHOAM module modelled as a base-game setup module (`modules/choam/`, LRN-002). Sources: RulesPal rulebook + FAQ, rephrased.
+  Verified: EVALS 2026-11-28 Uprising.
+- Open / to pick up: cover image (file path needed); developers/artists from BGG credits (no BGG token);
+  BLK-003 (no way to exclude 5 players); BLK-004 (play aids can't depend on a module); Rivals and six-player supplements not on RulesPal (summarized from FAQ);
+  Bloodlines / Rise of Ix / Immortality not covered.
+
+### 2026-11-28 — Per-player choices in the player list
+- Done: generic for every `perPlayer` draw (Dune Uprising leaders, Arnak leaders): the select sits in the player's
+  row and follows reorders/removals; new i18n key `setup.randomOf` (en/fr/de/es). Verified: EVALS 2026-11-28 Per-player.
+- Open / to pick up: manual browser check on phone width.
+
+### 2026-11-28 — Uprising: Rise of Ix
+- Done: expansion `rise-of-ix` (Uprising combining rules: half overlay, observation posts on Ix boards, no Ix
+  Conflicts), 6 leaders, setup/Rivals steps, play aids, rules chapter, Epic game as a combinable module
+  (`modules/epic-game/`), CHOAM + Ix starting contracts; fr/de/es. Source: Ix rulebook (RulesPal text, the user's PDF
+  link could not be rendered: no pdftoppm) + Uprising rulebook/FAQ. Verified: EVALS 2026-11-28 Rise of Ix.
+- Open / to pick up: Rise of Ix bggId (unverified, left null); official es/de titles and Ix terms to confirm;
+  BLK-003, BLK-004 (cover added later the same day).
+
+### 2026-11-28 — Uprising: Immortality
+- Done: expansion `immortality` (setup incl. Research Station overlay, Rivals step, 5 play aids, rules chapter),
+  "Go to 11" as a combinable module (`modules/go-to-11/`), Epic + Immortality step; fr/de/es. Source: Immortality
+  rulebook (RulesPal) + Uprising FAQ. Verified: EVALS 2026-11-28 Immortality.
+- Open / to pick up: Immortality bggId (left null); Immortality's Carthag House Hagal cards have no Uprising
+  equivalent — told to leave them out (own reading, not an official ruling); es title kept in English.
+
+### 2026-11-28 — Uprising: Bloodlines
+- Done: expansion `bloodlines` (8 leaders, Sardaukar Commanders setup incl. Ix and six-player placements, Rivals step,
+  3 play aids, rules chapter), Tech Module as a combinable module (`modules/tech-module/`: Ixian Embassy, with Ix,
+  Kota Odax, solo Rivals), CHOAM + Bloodlines step; fr/de/es. Source: Bloodlines rulebook (RulesPal) + Uprising FAQ.
+  Verified: EVALS 2026-11-28 Bloodlines.
+- Open / to pick up: Bloodlines bggId (null); BLK-006 (no AND of expansions in `when`); many card / tile / board
+  space names kept in English or freely translated in fr/de/es.
+
+### 2026-11-28 — Game mode step
+- Done: play stepper step 1 "Players" → "Game mode" (`play.stepMode`); in the config form the expansions fieldset is
+  titled "Expansions owned" (`common.expansionsOwned`) and each selected expansion gets a sub-section with the draw
+  steps whose `when.expansion` is that expansion (generic, no game-specific code). `ExpansionPicker` gained
+  `legend` and `sub` props; score / solo / play-log pages unchanged ("Expansions in play").
+- Open / to pick up: browser check of the layout.
+
+### 2026-11-28 — Expansion core module + module checkboxes
+- Done: config form separates owned expansions (library) from played ones; each owned expansion's sub-section starts
+  with a "<name>: core content" checkbox (`setup.expansionCore`) that makes it played, then its modules. Yes/no module
+  steps (1 draw, 2 items, exactly one with `modules/<id>/`) render as checkboxes (unchecked = the other item, no
+  longer random). Rule documented in games/README.md.
+- Open / to pick up: browser check; owned-but-not-played expansions are not kept when going back from the setup
+  checklist (only played ones are in the session).
+
+### 2026-11-28 — Expansion modules in the choices block
+- Done: the per-expansion groups (core content checkbox + modules) moved from the owned-expansions fieldset into the
+  choices block; new "🎲 Random modules" button (`setup.randomizeModules`) flips each yes/no module at random,
+  keeping characters, other draws and played expansions. `ExpansionPicker` `sub` prop removed (unused).
+
+### 2026-11-28 — Random modules: expansions' core content too
+- Done: "🎲 Random modules" first draws which owned expansions are played (core content), then each yes/no module
+  among those now available.
+
+### 2026-11-29 — Expansion core content as modules
+- Done: API loads `modules/<expansion-id>/` and grafts it when the expansion is played (`after:` required); Uprising's
+  Rise of Ix / Immortality / Bloodlines steps, rules and fr/de/es translations moved there; rules "filtered" notice
+  names expansion modules; games/README + ADR + 3 specs.
+- Open / to pick up: browser check; old in-progress setup checklists lose ticks on renamed steps.
+
+### 2026-11-29 — Module names
+- Done: optional `name:` in `modules/<id>/setup.yml` (+ `name:` in its i18n files), exposed as `ModuleDef.name`; used
+  for the core-content checkbox and the rules "filtered" notice. Uprising: bloodlines → Sardaukar Commanders,
+  rise-of-ix → Tech Tiles, immortality → The Bene Tleilax (fr/de/es translated). Folder ids unchanged.
+
+### 2026-11-29 — Tech Module independent of the Sardaukar Commanders
+- Done: BLK-007 / LRN-007 — Uprising core contents as yes/no modules (Tech Tiles, The Bene Tleilax, Sardaukar
+  Commanders) with fr/de/es; owned expansion = in play; ADR-006 mechanism and module `name:` removed; specs rewritten.
+- Open / to pick up: play.yml `when` cannot test a module (aids of Ix / Bloodlines core shown even when off).
+
+### 2026-11-29 — Feature icons in the game list
+- Done: `features` on `GameSummary` (shared + API), icons on the library cards, en/fr/de/es labels, spec.
+- Done after: Dune Uprising orphan `play.actions` translations removed from i18n/{fr,de,es}.yml (actions had been
+  removed from play.yml on purpose) — no more WARN at load.
+
+### 2026-11-29 — Brass: Birmingham
+- Done: new game `brass-birmingham-2018` (BGG 224517), rules from RulesPal rephrased, fr/de/es translations;
+  credits from the BGG page and cover (box art © Roxley, 600 px jpg) supplied by the user.
+- Open / to pick up: fr/de/es terms not checked against the official localized rulebooks; Nottingham/Shrewsbury VP values not given as numbers (icon-only in the source).
+- Done after: Dune Uprising score sheet = final Victory Points only.
+
+### 2026-11-29 — Ark Nova
+- Done: new game `ark-nova-2021` (base game, solo included) from the Feuerland rulebook v1.0, fr/de/es translations.
+- Open / to pick up: Marine Worlds expansion not covered; fr/de/es terms not checked against the localized rulebooks;
+  score uses the target number read on the board (the CP → appeal conversion was not confirmed by a source).
+- Done after: tie for first place → tiebreak rule shown + winner picked by hand (ADR-007).
+
+### 2026-11-29 — Ark Nova: Marine Worlds
+- Done: Marine Worlds expansion (setup, play aids, rules chapter, fr/de/es) from the official German rulebook; German
+  translation aligned with Feuerland terminology. Cover: Ark Nova only (no per-expansion cover in the format, user choice).
+- Open / to pick up: French and Spanish expansion names and terms not checked against the localized editions;
+  alternative Action cards described generically (details in the official glossary).
+- Done after: Brass Birmingham score sheet = final Victory Points + tiebreakRule.
+
+### 2026-11-29 — Flip 7
+- Done: new game `flip-7-2024` (no expansions, no solo, no cover) with fr/de/es translations.
+- Open / to pick up: card names (Freeze, Flip Three, Second Chance) kept in
+  English in fr/de/es pending the official localized terms; score sheet holds one running total (no per-round entry).
+- Done after: BGG id 420087 confirmed (the official The Op Games page links boardgamegeek.com/boardgame/420087/flip-7);
+  new optional `website` field in game.yml shown in the "about the game" block (ADR-008), Flip 7 links
+  https://theop.games/products/flip-7.
+- Done after: live round scores (ADR-009): new generic `score.yml` → `rounds` block (target, category, calculator of
+  pick / number / multiplier / bonus / zero fields), shown on the Play page instead of the play.yml aids; Flip 7 gets
+  its calculator (numbers, x2, modifiers, Flip 7 auto bonus, bust) in en/fr/de/es, `play.yml` and the `play:`
+  i18n sections deleted (copies kept outside the repo during the session). Open: the dealer no longer rotates
+  automatically (was `rotateFirstPlayer` in play.yml); the tie rule "everyone plays one more round" is offered as a
+  button, not enforced.
+
+### 2026-11-29 — Magical Athlete
+- Done: new game `magical-athlete-2025` (no expansions, no solo; cover from the user-supplied box art, credited CMYK) with fr/de/es translations; new `racing` tag.
+- Open / to pick up: gold/silver chip values (3/4/4/5 and 1/2/2/3) come from the RulesPal FAQ, only the top chips
+  (3 and 1) are visible in the rulebook; racer names and "Mild Mile"/"Wild Wilds" kept in English in fr/de/es pending
+  the official localized terms (IELLO fr, German edition); the 3-player Double Racer variant is in the rules only, not
+  in setup.
+- Done after: official website for every game (Roxley / CMYK product pages not read directly, rate-limited).
+- Done after: Flip 7 cover (user-supplied box art) credited to The Op Games.
+
+### 2026-11-29 — Spirit Island
+- Done: new game `spirit-island-2017` (base game only, solo built in, no automa; cover from the user-supplied box art,
+  credited Greater Than Games) with fr/de/es translations; setup pools for the 8 spirits, 3 adversaries and 4 scenarios.
+- Open / to pick up: expansions (Branch & Claw, Jagged Earth, Feather & Flame, Nature Incarnate) not declared, their
+  BGG ids are unverified; spirit/scenario names kept in English in fr/de/es pending the official localized names;
+  cooperative team score not supported by the format ([BLK-010](BLOCKERS.md)); artists not listed (BGG unreachable).
+
+### 2026-11-29 — Spirit Island expansions
+- Done: Branch & Claw and Jagged Earth declared in `spirit-island-2017` (12 spirits, 3 adversaries, 7 scenarios as
+  expansion pool items; setup steps, Event and token play aids, rules chapters 08–09) in en/fr/de/es; players up to 6.
+- Open / to pick up: expansion BGG ids (null, unverified); no "expansion A or B" condition ([BLK-011](BLOCKERS.md)),
+  so Jagged-Earth-only owners miss the four token play aids; Russia / Habsburg / Jagged Earth scenario difficulty
+  levels and France per-level difficulty not given (on the panels, not in the readable text).
+
+### 2026-11-29 — `when.expansion` list ("any of")
+- Done: format extension ([ADR-010](ADR.md)): shared type + `conditionExpansions`/`matches`, zod schema, load check of
+  declared expansion ids, web game form grouping, games/README + template; Spirit Island token / Event content now
+  shared by Branch & Claw and Jagged Earth ([BLK-011](BLOCKERS.md) resolved, [LRN-010](LEARNINGS.md)).
+- Verified: EVALS 2026-11-29 `when.expansion` list. Open: manual browser check not done.
+
+### 2026-11-29 — Spirit Island: Feather & Flame, Nature Incarnate
+- Done: both expansions declared (12 spirits, 2 adversaries, 3 scenarios, setup steps, Incarna / Upgrade play aids,
+  Isolate aid now on [jagged-earth, feather-and-flame, nature-incarnate], rules chapters 10–11) in en/fr/de/es.
+- Open / to pick up: the 4 expansion BGG ids are null (unverified); Nature Incarnate's second scenario not named in
+  the readable rulebook (left out); Hearth-Vigil added from memory (8th spirit panel, not named in the rulebook text).
+
+### 2026-11-29 — Game complexity and BGG link
+- Done: `complexity` (light/medium/hard) in `game.yml` for the 7 games + template, BGG link derived from `bggId`,
+  both in the game facts block (en/fr/de/es), docs (games/README.md, add-game skill), ADR-011.
+- Verified: EVALS 2026-11-29 complexity + BGG link. Open: manual browser check; picker filter by complexity (idea).
+
+### 2026-11-29 — New game: The Lord of the Rings: Fate of the Fellowship
+- Done: `games/the-lord-of-the-rings-fate-of-the-fellowship-2025/` (game.yml, setup with difficulty / objectives /
+  characters pools, play aids incl. solo, cooperative result sheet, 8 rules chapters, theme) in en/fr/de/es.
+- Open: duration/age not verified on BGG; objective names left in English in fr/de/es (official localized card
+  names unknown); in-game terms (Valor, Skies Darken…) translated without the localized rulebooks. Cover added (cover.jpg, 600 px, credited to Z-Man Games / Cory Godbey).
+
+### 2026-11-29 — New game: Gloomhaven
+- Done: `games/gloomhaven-2017/` (game.yml, setup with starting-class pool + solo steps, play aids incl. conditions
+  and scenario-level table, per-character result sheet, 8 rules chapters, theme, cover) in en/fr/de/es.
+- Open: no expansion (Forgotten Circles etc., BGG ids unverified); class names kept in English in fr/de/es
+  (official localized names unknown); duration/age from memory, not checked on BGG.
+
+### 2026-11-29 — New game: Harmonies
+- Done: `games/harmonies-2024/` (game.yml, setup with board-side pool + Nature's Spirits yes/no module, play aids incl.
+  solo refill, score sheet per landscape with river table / ×5 counts, 5 rules chapters + module rules, theme, cover)
+  in en/fr/de/es.
+- Open: expansions (Crescendo, Pulse, mini expansion) not covered, BGG ids unverified; duration/age and BGG weight
+  from memory, not checked on BGG; fr/de/es terminology not checked against the localized rulebooks.
+
+### 2026-11-29 — New game: Azul
+- Done: `games/azul-2017/` (game.yml, setup with factory count per player count + colored/gray wall pool, play aids
+  for the 3 phases, score sheet = score track + row/column/color bonuses with rows as tiebreaker, 5 rules chapters,
+  theme, cover) in en/fr/de/es.
+- Open: mini expansions not covered; BGG weight (≈1.8) from memory; fr/de/es terminology not checked against the
+  localized rulebooks; rule search snippets dropping minus signs fixed in the same session (BLK-012 → LRN-011).
+
+### 2026-11-30 — New game: Catan
+- Done: `games/catan-1995/` (game.yml, setup with beginner map / variable island pool and `picked` steps, play aids
+  for the turn + build/trade/development actions, score sheet by VP source, tie rule = no tie possible, 6 rules
+  chapters with common questions, theme, cover) in en/fr/de/es.
+- Open: expansions (5–6 players, Seafarers, Cities & Knights…) not covered; terrain hex counts and BGG weight (≈2.3)
+  from memory, not in the extracted PDF text; es names of the special cards ("Gran Ruta Comercial", "Gran Ejército de
+  Caballería") and fr/de/es terminology not checked against the localized rulebooks.
+
+### 2026-11-30 — New game: Mage Knight Board Game
+- Done: `games/mage-knight-board-game-2011/` (game.yml, setup with solo / 2-3 / 4-player scenario pools and one module
+  per scenario — First Reconnaissance (+ solo), Full/Blitz Conquest, Solo Conquest, Full/Blitz Cooperation —, hero
+  pool, Dummy player setup; play aids for the round, turn and Dummy turn; score sheet = Fame + achievements + titles +
+  cities + solo/co-op mission; 8 rules chapters incl. Dummy player and scenarios; theme; cover) in en/fr/de/es.
+- Open: the Dummy player is a play aid + rules, not an `automa.yml` (format gap BLK-013, extension proposed);
+  expansions (Lost Legion/Volkare, Krang, Shades of Tezla) and other base scenarios (Mines Liberation, Druid Nights,
+  team/PvP ones) not covered; fr/de terminology and the "joueur fictif" / "jugador ficticio" names not checked
+  against the localized rulebooks; BGG weight (>4) from memory.
+
+### 2026-11-30 — Catan: official expansions
+- Done: `games/catan-1995/` extended with 8 expansions (5–6 players, Seafarers + 5–6, Cities & Knights + 5–6, Traders &
+  Barbarians 2023 + 5–6, Explorers & Pirates): `board` pool now holds the 2 base layouts + 19 scenarios with their
+  setup steps; yes/no modules `cities-knights` (steps + rules), `event-cards`, `friendly-robber`, `harbors-of-catan`;
+  2- and 5–6-player steps; 7 expansion score categories; expansion play aids; rules chapters 07–10; all in en/fr/de/es.
+  Players range now 2–6 (as Dune: the per-expansion player range is only described in setup steps).
+- Open: expansion BGG ids are `null` (unverified); official fr/de/es scenario and card names not checked against the
+  localized rulebooks; Wonder costs and scenario diagrams are referenced, not reproduced; Catan scenarios/promos,
+  Geographies and fan expansions out of scope (user's choice).
+
+### 2026-11-30 — Catan: BGG ids and Explorers & Pirates 5–6
+- Done: expansion BGG ids filled (user links), 9th expansion Explorers & Pirates 5–6 added in 4 languages.
+- Lesson: never state from memory that a product does not exist; BGG ids from memory were wrong once (E&P).
+- Open: Seafarers / Cities & Knights / Traders & Barbarians ids still from memory.
+
+### 2026-11-30 — Flip-deck automa (Mage Knight Dummy player)
+- Done: generic `flipDeck` automa (ADR-012): shared simulation + types, API schema/translation/route, web
+  `FlipDeckPanel` with i18n en/fr/de/es, `games/README.md` section, Mage Knight `automa.yml` + translations and a
+  pointer in its Dummy player rules. BLK-013 resolved (LRN-015).
+- Open: the Dummy play aids in `play.yml` still show for 2-3 player competitive games (no `picked` condition in
+  play.yml); the 4×4 color split of the Basic Action decks comes from memory (the deck can be adjusted before starting).
+
+### 2026-11-30 — Mage Knight: all expansions
+- Done: The Lost Legion, Krang, Shades of Tezla and The Apocalypse Dragon declared (verified BGG ids); 4 Heroes; component
+  setup steps; 16 scenario modules (solo / competitive / cooperative texts) in en/fr/de/es; Volkare's Return and Quest
+  as **module automas** (flip deck with per-card texts, no reshuffle, frenzy); 7 play aids; 3 score categories; 4 rules
+  chapters × 4 languages. Code: flip-deck options + module automas (ADR-013), Solo tab opponent choice, Play page picks
+  the automa of the drawn scenario.
+- Open: Volkare's Spells assumed one per color and Wolfhawk/Krang/Braevalar/Coral basic decks assumed 4 per color
+  (adjustable before starting); Ultimate Edition "Dual Color Card" pack not covered; AD campaign book and Proxy player
+  only summarized; expansion names kept in English in fr/de/es (localized titles unverified); fr/de/es terms of new
+  abilities and Krang's Skill names not checked against localized rulebooks; content generated with a scratchpad
+  script (not committed, see LRN-014).
+
+### 2026-11-30 — Robinson Crusoe: Adventures on the Cursed Island
+- Done: new game `robinson-crusoe-adventures-on-the-cursed-island-2012` (data only): base game from the 2nd-edition
+  rulebook PDF (7 scenarios incl. King Kong), Voyage of the Beagle, Mystery Tales and The Book of Adventures; no automa
+  (solo = Friday + Dog); Beagle KP score sheet; en/fr/de/es texts and rules; cover from the user's box-art image.
+- Open: expansion BGG ids (144722, 238391, 299441) from secondary sites, BGG unreachable (403, empty BGG_API_TOKEN);
+  scenario round counts other than Castaways (12), Beagle 4 (10), MT 4 (6), MT 12 (11) are left to the sheets;
+  Book of Adventures scenarios not available (only its general shape); Mystery Tales and Book of Adventures names kept
+  or translated without checking the localized editions; a few base-appendix details whose PDF text was garbled
+  (Cannibal Island / Family Robinson extra rules) left out.

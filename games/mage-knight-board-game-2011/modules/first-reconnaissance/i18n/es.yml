@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Primer reconocimiento: mapa"
+    text: |
+      - **Duración**: 3 rondas (2 Días y 1 Noche).
+      - **Mapa**: en cuña (loseta inicial cara A), sin límites.
+      - **Mazo de losetas**: **8 / 9 / 11** losetas de Campo (2 / 3 / 4 jugadores) **ordenadas por número** (la más
+        baja arriba), **1** loseta Central con ciudad y **2** sin ciudad.
+      - Las **ciudades** no pueden conquistarse ni visitarse.
+  offers:
+    title: "Primer reconocimiento: ofertas"
+    text: >
+      No se usan unidades de élite. En una primera partida, asegurad que al menos una unidad de la oferta tenga el
+      icono de aldea (si no, barajad y repartid de nuevo), y dejad boca abajo las ofertas de Hechizos y Acciones
+      avanzadas hasta que se necesiten por primera vez.

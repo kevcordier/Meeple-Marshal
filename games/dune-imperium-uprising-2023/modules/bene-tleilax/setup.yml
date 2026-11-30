@@ -1,0 +1,24 @@
+# Immortality: core content of the expansion as an optional module: steps grafted into the setup when it is chosen.
+steps:
+  - id: setup
+    title: Immortality
+    text: |
+      - Shuffle the **30 Imperium** and **15 Intrigue** cards of Immortality into their decks, before forming the
+        Imperium Row.
+      - Place the **Bene Tleilax board** near the Imperium Row, with **2 spice** from the bank on the 4th space of the
+        Tleilaxu track.
+      - Form the **Tleilaxu Row** above the Imperium Row: the *Reclaimed Forces* card on the left, then the shuffled
+        Tleilaxu deck face down and **2 cards** dealt face up.
+      - Cover the Research Station with the **Research Station overlay** (even though Uprising's space differs).
+      - Each player takes a **Family Atomics** token and their 2 new discs: one on the leftmost space of the Tleilaxu
+        track, one on the leftmost space of the research track. In their starting deck, they replace both
+        *Dune, the Desert Planet* cards with the 2 *Experimentation* cards.
+    after: conflict-deck
+  - id: rivals
+    title: Rivals and Immortality
+    text: >
+      Solo only: add Immortality's Research Station House Hagal card and put a Tleilaxu token for each Rival on the
+      start of the Tleilaxu track (Rivals never use the research track). Its Carthag cards name a space Uprising does
+      not have: leave them out. In a two-player game the Rival uses neither track.
+    when: { players: { max: 2 } }
+    after: rivals

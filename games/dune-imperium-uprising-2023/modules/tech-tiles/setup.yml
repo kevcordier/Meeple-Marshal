@@ -1,0 +1,24 @@
+# Rise of Ix: core content of the expansion as an optional module: steps grafted into the setup when it is chosen.
+steps:
+  - id: setup
+    title: Rise of Ix
+    text: |
+      - Fold the **CHOAM board overlay** in half and lay it on the top-right corner of the board only: it adds the
+        Shipping track, Interstellar Shipping and Smuggling, and covers Assembly Hall and Gather Support.
+      - Place the **Ix board** next to the game board. Shuffle the **18 Tech tiles** face down into 3 stacks of 6 on
+        its spaces and turn the top tile of each stack face up.
+      - These boards have no observation posts printed: play as if each had one, one linked to Interstellar
+        Shipping and Smuggling, the other to Tech Negotiation and Dreadnought.
+      - Shuffle the **17 Intrigue** and **35 Imperium** cards of Rise of Ix into their decks before forming the
+        Imperium Row. Leave its Conflict cards out (recommended: they make battle icons harder to match).
+      - Each player takes their **2 dreadnoughts** (in supply) and puts their **Freighter** disc on the bottom space
+        of the Shipping track.
+    after: conflict-deck
+  - id: rivals
+    title: Rivals and Rise of Ix
+    text: >
+      Shuffle the 9 Rise of Ix House Hagal cards into the House Hagal deck. Solo: remove the 2 Dreadnought cards
+      marked 2P. Two players: remove the 4 cards marked 1P (2 Dreadnought, 2 Tech Negotiation). Prince Rhombur Vernius
+      and Viscount Hundro Moritani can also be used as solo Rivals.
+    when: { players: { max: 2 } }
+    after: rivals

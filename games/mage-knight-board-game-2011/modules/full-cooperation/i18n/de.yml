@@ -1,0 +1,27 @@
+steps:
+  map:
+    title: "Vollständige Kooperation: Karte"
+    text: |
+      - **Dauer**: 6 Runden (3 Tage und 3 Nächte).
+      - **Karte**: vollständig offen (Startplättchen Seite B).
+      - **Plättchenstapel**: **8 / 10** Landplättchen (2 / 3 Spieler), **3 / 4** Kernplättchen mit Stadt (eines mehr
+        als Spieler) und **2 / 3** Kernplättchen ohne Stadt (so viele wie Spieler).
+      - **Städte**: **Stufe 5**, außer der zuletzt aufgedeckten: **Stufe 8** (2 Spieler) oder **11** (3 Spieler).
+  dummy:
+    title: Dummy-Spieler
+    text: |
+      Ziehe zufällig einen Helden, der **nicht** im Spiel ist, als **Dummy-Spieler**: nur Heldenkarte,
+      Rundenreihenfolge-Marker und 16 Basis-Aktionskarten. Gib ihm **3 Kristalle** passend zu den Punkten unten auf
+      seiner Heldenkarte und mische sein Deck. Er zählt nicht für die Anzahl der Manawürfel oder Einheiten.
+  cards:
+    title: "Vollständige Kooperation: Karten und Fertigkeiten"
+    text: >
+      Entfernt die 4 interaktiven Zaubersprüche (Mana Meltdown, Mana Claim, Mind Read, Energy Flow im Original) aus
+      dem Zauberstapel und die kompetitive interaktive Fertigkeit jedes Helden.
+  tactics:
+    title: "Vollständige Kooperation: Taktiken"
+    text: |
+      - Jede Runde nimmt **zuerst der Dummy-Spieler zufällig eine Taktik**, dann wählen die Spieler.
+      - Am Ende jedes Tages und jeder Nacht einigt ihr euch auf **eine von einem Spieler benutzte Taktik** (nicht die
+        des Dummys) und entfernt sie aus dem Spiel (am letzten Tag und in der letzten Nacht unnötig).
+      - Alle Spieler bilden ein einziges Team (Teamregeln).

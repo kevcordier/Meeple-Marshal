@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "Le Conseil contre l'Apocalypse : carte"
+    text: |-
+      - **Durée** : 6 rounds (3 Jours, 3 Nuits). **Carte** (2 / 3 / 4) : en coin, en coin, entièrement ouverte.
+      - **Campagne** 7 / 9 / 12 : toujours la tuile 9, puis exactement 4 / 5 / 6 autres tuiles avec une tour de mage ou un donjon, et 2 / 3 / 5 sans. **Centrales avec cité** 3 (bleue, blanche, rouge), niveau joueurs + 2. **Sans cité** 1 / 2 / 3.
+      - Avant de choisir les Tactiques au round 1, chaque joueur choisit un camp : **Conseil** (bleu), **Apocalypse** (rouge) ou **indépendant** (blanc), ouvertement ou en secret avec des jetons de mana.
+  rules:
+    title: "Le Conseil contre l'Apocalypse : règles"
+    text: |-
+      - Les donjons et tours de mage conquis par un membre d'une faction appartiennent à toute la faction ; les autres doivent les assiéger (moitié de Renommée, ils remplacent le bouclier). La cité bleue est alliée au Conseil, la rouge à l'Apocalypse, la blanche est indépendante.
+      - **Fin** : 2 des 3 cités conquises → chacun joue un dernier tour. **Décompte** : retirez les boucliers du Conseil de la cité bleue et ceux de l'Apocalypse de la rouge ; si la cité bleue est tombée, les joueurs de l'Apocalypse se partagent 24 Renommée (indépendants 12 chacun) ; si la rouge est tombée, ceux du Conseil se partagent 24 (indépendants 12 chacun).

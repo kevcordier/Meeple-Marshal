@@ -1,0 +1,49 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends after the round in which someone completes a horizontal line.
+# The first player is whoever took the starting player marker from the center, not a rotation.
+rotateFirstPlayer: false
+
+turn:
+  - id: factory-offer
+    title: 1. Factory offer
+    text: >
+      The holder of the starting player marker puts it in the center and plays first; then clockwise. On your turn,
+      take tiles (see actions) and place them. The phase ends when every Factory display and the center are empty.
+  - id: wall-tiling
+    title: 2. Wall-tiling
+    text: >
+      All at once, from top to bottom: move the rightmost tile of each **complete** pattern line to your wall and
+      score it. Discard the other tiles of those lines to the lid; incomplete lines stay. Then lose the floor line
+      penalties (**-1 -1 -2 -2 -2 -3 -3**, never below 0) and empty it.
+  - id: next-round
+    title: 3. Next round or end
+    text: >
+      If someone has completed a **horizontal line of 5**, the game ends: add the bonuses (row +2, column +7,
+      full color +10). Otherwise the holder of the starting player marker refills each Factory display with 4 tiles
+      (refill the bag from the lid when empty).
+
+actions:
+  - id: take-factory
+    title: Take from a Factory display
+    tag: Option A
+    text: >
+      Take **all** tiles of one color from one Factory display and push the rest of that display to the center.
+  - id: take-center
+    title: Take from the center
+    tag: Option B
+    text: >
+      Take all tiles of one color from the center. The first player to do so this round also takes the starting
+      player marker onto their floor line.
+  - id: place-tiles
+    title: Place the tiles
+    tag: Every turn
+    text: >
+      Put all the tiles taken in **one** pattern line, from right to left. A line holds a single color and never a
+      color already on that row of your wall. Excess tiles (or tiles you do not want) go to the floor line; once it
+      is full, extra tiles go to the lid.
+  - id: score-tile
+    title: Score a wall tile
+    tag: Wall-tiling
+    text: >
+      No neighbor: 1 point. Otherwise count the tiles linked horizontally (including the new one) and those linked
+      vertically, and score both counts.

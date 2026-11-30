@@ -1,0 +1,22 @@
+steps:
+  beagle-2-island:
+    title: "Beagle 2: die Insel nach dem Sturm"
+    text: |
+      Behaltet die Insel so, wie Szenario 1 endete. Werft den alten Ereignisstapel und die Bedrohungskarten ab und
+      bildet einen neuen Ereignisstapel aus **8 Karten**. Behaltet haltbare Nahrung, Holz und Felle; werft verderbliche
+      Nahrung ab. Gleiche Charaktere, gleiche Reihenfolge.
+
+      - **Sturm**: Senkt Dach und Palisade wenn möglich um 1; werft Schätze und Startgegenstände ab; entfernt die
+        Pappmarker vom Spielplan und von den Charakterbögen (nicht das Lagerplättchen). Mischt die übrigen
+        Gegenstände: die Hälfte (aufgerundet) bleibt Gegenstand, der Rest wird auf die Erfindungsseite gedreht. Legt
+        einen **Großer-Baum**-Marker auf jedes Plättchen mit Totem und Holzquelle. Mischt die Tiere des Jagdstapels
+        zurück in den Tierstapel.
+  beagle-2-ship:
+    title: "Beagle 2: die Beagle trifft ein"
+    text: |
+      - Legt den **Schiffsplan** und die **6 Schiffsbereich-Plättchen** neben den Spielplan.
+      - Moral +1, falls unter 0; jeder Charakter (auch Darwin) heilt **6 Wunden**.
+      - Legt **haltbare Nahrung in Höhe der Charakterzahl** (mit Darwin) in die verfügbaren Ressourcen; ersetzt
+        verlorene Start-Erfindungen. Keine Wrackkarte, keine Startgegenstände.
+      - Wendet die in Szenario 1 erzielten WP-Boni der Charaktere an (Darwin darf seine Seite „Szenario 2“ nutzen).
+      - Zieht in Runde 1 eine Ereigniskarte und handelt sie ab.

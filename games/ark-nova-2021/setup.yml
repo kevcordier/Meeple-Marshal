@@ -1,0 +1,199 @@
+pools:
+  zoo-maps:
+    - { id: map-a, name: Map A, description: "Recommended for a first game: identical for everyone, with a generous starting advantage." }
+    - { id: map-0, name: Map 0, description: "Identical for everyone, with more bonus spaces. Good from your second game on." }
+    - { id: advanced, name: Advanced maps (1–8), description: "All different, each with its own special ability. For players who know the game." }
+
+steps:
+  - id: marine-worlds-components
+    title: Marine Worlds components
+    text: >
+      Add the aquariums, the new unique buildings and the extra kiosks/pavilions to the supply, and the new Bonus tiles
+      to the base ones. Shuffle the new Zoo cards, Final Scoring cards and the Base Conservation Project into their
+      decks. **Replace** base cards 001, 003, 005, 008, 009, 010, 011, 101, 102, 131, 207, 208, 225, 226, 227, 250,
+      261 and 262 with their new versions, the 20 base Action cards with the new-layout cards marked **0**, and the
+      "play a sponsor for money" Bonus tile with its new version.
+    when: { expansion: marine-worlds }
+
+  - id: board
+    title: Game board and Break token
+    text: >
+      Place the game board in the middle of the table. Put the Break token on the starting space of the Break track
+      that matches your player count.
+    when: { players: { min: 2 } }
+
+  - id: board-solo
+    title: Game board (solo)
+    text: >
+      Place the game board in the middle of the table. The Break token is **not used**: place the solo tile next to
+      the board and put **7 player tokens** of an unused colour on the spaces of its left column.
+    when: { players: { max: 1 } }
+
+  - id: bonus-tiles
+    title: Bonus tiles
+    text: >
+      Shuffle the 9 Bonus tiles and place one face up on each of the **4 blank yellow Bonus spaces** of the board
+      (leave the two yellow spaces with icons empty). Return the other 5 tiles to the box.
+
+  - id: reputation-bonus
+    title: Bonus tile at the end of the Reputation track
+    text: >
+      Place 1 more random Bonus tile behind the "1 appeal" space next to space 15 of the Reputation track.
+    when: { expansion: marine-worlds }
+
+  - id: zoo-deck
+    title: Zoo deck and display
+    text: >
+      Shuffle all Zoo cards (animals, sponsors, conservation projects) into a face-down deck on its space. Deal
+      **6 cards face down** onto the display spaces next to the Reputation track: they are revealed at the end of
+      setup.
+
+  - id: supply
+    title: General supply
+    text: >
+      Place the 2 organizers next to the board as the general supply: enclosures, kiosks and pavilions, special
+      enclosures, unique buildings, money, X-tokens, Multiplier, Venom and Constriction tokens. Components are
+      meant to be unlimited: use a substitute if one runs out.
+
+  - id: association-board
+    title: Association board
+    text: >
+      Place the Association board next to the game board, leaving room for a row of cards above and below it.
+      Put **1 partner zoo of each continent** and **1 university of each kind** on their spaces.
+
+  - id: marine-worlds-association
+    title: New Association board and universities
+    text: >
+      Use the Marine Worlds Association board instead of the base one. Place the new university with the
+      "any animal category" icon on its space on the board, and the 6 new universities showing one animal category
+      each beside the board.
+    when: { expansion: marine-worlds }
+
+  - id: base-projects
+    title: Base Conservation Projects
+    text: >
+      Shuffle the 12 Base Conservation Project cards and place the top **3** face up below the Association board.
+      Put the rest back in the box.
+    when: { players: { max: 3 } }
+
+  - id: base-projects-4p
+    title: Base Conservation Projects
+    text: >
+      Shuffle the 12 Base Conservation Project cards and place the top **4** face up below the Association board.
+      Put the rest back in the box.
+    when: { players: { min: 4 } }
+
+  - id: blocked-2p
+    title: Blocked spaces (2 players)
+    text: >
+      Take 6 player tokens of an unused colour and block: the **left** level of the left Base Conservation Project,
+      the **middle** level of the middle one and the **right** level of the right one, plus the **3 spaces of the
+      left column** of the donation area on the Association board. Nobody can use these spaces.
+    when: { players: { min: 2, max: 2 } }
+
+  - id: final-scoring-deck
+    title: Final Scoring cards
+    text: Shuffle the 11 Final Scoring cards and place them face down next to the Association board.
+
+  - id: start-player
+    title: Start player
+    text: Choose a start player at random. Play goes clockwise.
+    when: { players: { min: 2 } }
+
+  - id: zoo-map
+    title: Zoo maps
+    text: Each player takes a zoo map and places it in front of them on this side. Return the unused maps to the box.
+    choose: { pool: zoo-maps, count: 1 }
+
+  - id: map-a-enclosure
+    title: Map A starting enclosure
+    text: >
+      Each player places a **3-space standard enclosure**, empty side up (showing the 3), on the spaces marked on
+      Map A.
+    when: { picked: { zoo-map: [map-a] } }
+
+  - id: advanced-maps
+    title: Choosing an advanced map
+    text: >
+      Each player draws 2 random advanced maps and keeps 1. Alternative: lay out one more advanced map than there
+      are players and choose one each in reverse turn order.
+    when: { picked: { zoo-map: [advanced] } }
+
+  - id: action-draft
+    title: Draft alternative Action cards
+    text: >
+      Each player takes **3 random** cards among the 20 alternative Action cards (marked 1–4). Keep 1 and pass 2 to
+      your left; of the 2 you receive from your right, keep 1 and pass the other left. From your 3 cards, keep **2 of
+      different action types** and return the third to the box. They replace your standard cards of those types. If
+      all 3 are of one type, draw 1 random undealt card of another type and use it with 1 of your 3.
+    when: { players: { min: 2 }, expansion: marine-worlds }
+
+  - id: action-draft-solo
+    title: Alternative Action cards (solo)
+    text: >
+      Draw **3 random** cards among the 20 alternative Action cards and keep **2 of different action types**; they
+      replace your standard cards of those types. If all 3 are of one type, draw 1 more random card of another type
+      and use it with 1 of the first 3.
+    when: { players: { max: 1 }, expansion: marine-worlds }
+
+  - id: action-cards
+    title: Action cards
+    text: >
+      Each player takes a set of 5 Action cards (Animals, Build, Cards, Association, Sponsors), side **I** up. Put
+      **Animals in slot 1** (far left) and the other 4 cards in random order in slots 2 to 5.
+
+  - id: counters
+    title: Player colour and counters
+    text: >
+      Each player chooses a colour and takes its components. Place your Conservation and Reputation counters on the
+      first space of their tracks. On the Appeal track, the start player begins on **0**, the second player on
+      **1**, the third on **2** and the fourth on **3**.
+    when: { players: { min: 2 } }
+
+  - id: counters-solo
+    title: Player colour and counters (solo)
+    text: >
+      Choose a colour and take its components. Place your Conservation and Reputation counters on the first space of
+      their tracks and your Appeal counter on **20** (harder: 10, or even 0).
+    when: { players: { max: 1 } }
+
+  - id: solo-appeal-tile
+    title: Solo tile on the Appeal track
+    text: >
+      Starting at 10 or 20 appeal, put the solo appeal tile (in the base game since 2023, and in Marine Worlds) on space
+      **35** or **45** of the Appeal track with that side up: sponsors requiring "max. 25 appeal" then allow up to 35
+      or 45.
+    when: { players: { max: 1 }, expansion: marine-worlds }
+
+  - id: marine-worlds-pieces
+    title: Marine Worlds wooden pieces
+    text: >
+      Each player uses the Marine Worlds counters for the 3 tracks and the 7 animal-shaped markers for conservation
+      projects, instead of the base ones.
+    when: { expansion: marine-worlds }
+
+  - id: tokens-workers
+    title: Player tokens and association workers
+    text: >
+      Place **7 player tokens** on the bonus spaces along the left edge of your zoo map and keep the rest next to it.
+      Put **1 association worker** on the notepad of your zoo map (active) and the other **3 lying down** on the
+      spaces below the notepad.
+
+  - id: money
+    title: Money
+    text: Each player takes **25 money** and puts it on the notepad of their zoo map.
+
+  - id: final-scoring
+    title: Final Scoring cards in hand
+    text: Each player draws **2 Final Scoring cards** and keeps them hidden next to their zoo map.
+
+  - id: starting-hand
+    title: Starting hand
+    text: >
+      Each player draws **8 Zoo cards**, keeps **4** and discards the other 4 face up onto the discard space. Tip:
+      keep 1–2 sponsors and 2–3 animals whose conditions you can meet early, ideally with icons that match the Base
+      Conservation Projects.
+
+  - id: reveal-display
+    title: Reveal the display
+    text: Once everyone has chosen their hand, turn the 6 display cards face up. The start player begins.

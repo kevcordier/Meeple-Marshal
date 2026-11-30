@@ -1,0 +1,7 @@
+# Spanish translation of the "Go to 11" variant steps, keyed by the ids of modules/go-to-11/setup.yml.
+steps:
+  target:
+    title: Hasta 11
+    text: >
+      La partida termina al final de una ronda en la que alguien tiene **11 PV** (con la Partida épica: 13). En una
+      partida de 4 jugadores, todos empiezan en 0 en lugar de en 1 y el objetivo es 10 (12 con la Partida épica).

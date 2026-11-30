@@ -1,0 +1,10 @@
+# Azul has no score pad: points are tracked on each board during the game, then end-of-game bonuses are added.
+categories:
+  - { id: wall, label: Score track, hint: "Your score on the board at the end of the last Wall-tiling phase (tile points minus floor penalties)" }
+  - { id: rows, label: Complete rows, multiplier: 2, hint: "Number of complete horizontal lines of 5 tiles (2 points each)" }
+  - { id: columns, label: Complete columns, multiplier: 7, hint: "Number of complete vertical lines of 5 tiles (7 points each)" }
+  - { id: colors, label: Complete colors, multiplier: 10, hint: "Number of colors with all 5 tiles on your wall (10 points each)" }
+tiebreakers: [rows]
+tiebreakRule: >
+  The tied player with the most **complete horizontal lines** wins. Still tied: the players share the victory.
+lowestWins: false

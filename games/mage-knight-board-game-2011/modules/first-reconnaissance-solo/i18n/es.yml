@@ -1,0 +1,22 @@
+steps:
+  map:
+    title: "Primer reconocimiento (solitario): mapa"
+    text: |
+      - **Duración**: 4 rondas (2 Días y 2 Noches).
+      - **Mapa**: en cuña (loseta inicial cara A), sin límites.
+      - **Mazo de losetas**: **8** losetas de Campo **ordenadas por número** (la más baja arriba), **1** loseta Central
+        con ciudad y **2** sin ciudad.
+      - Las **ciudades** no pueden conquistarse ni visitarse.
+  offers:
+    title: "Primer reconocimiento (solitario): ofertas"
+    text: >
+      No se usan unidades de élite. En una primera partida, asegúrate de que al menos una unidad de la oferta tenga el
+      icono de aldea (si no, baraja y reparte de nuevo), y deja boca abajo las ofertas de Hechizos y Acciones
+      avanzadas hasta que se necesiten por primera vez.
+  tactics:
+    title: "Primer reconocimiento (solitario): Tácticas"
+    text: |
+      - En cada ronda **eliges tu Táctica primero**; luego el jugador ficticio toma **una carta al azar** entre las
+        restantes (solo fija el orden de ronda).
+      - Al final de cada Día y de cada Noche, retira del juego las dos Tácticas usadas.
+      - Para aprender solo las mecánicas, también puedes prescindir del jugador ficticio en tu primerísima partida.

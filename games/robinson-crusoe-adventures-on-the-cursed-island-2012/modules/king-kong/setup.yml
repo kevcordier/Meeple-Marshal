@@ -1,0 +1,7 @@
+steps:
+  - id: start-shelter
+    title: "King Kong: Shelter"
+    text: >
+      You start with a **Shelter**: flip the Camp token to its Shelter side and put a black marker in the Shelter
+      space. No Roof or Palisade yet.
+    after: tracks

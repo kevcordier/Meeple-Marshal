@@ -1,0 +1,23 @@
+# Copy this folder (pnpm new-game <slug> "<Name>") then fill in the files.
+# The slug (folder name) is the English name in kebab-case + the release year: lost-ruins-of-arnak-2020.
+# Folders starting with "_" are ignored by the API.
+name: Game name
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: null          # BoardGameGeek id: links the game with the synced library and to its BGG page
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 60 }
+age: 10
+solo: false
+complexity: medium   # light | medium | hard (BGG weight: < 2 light, 2–3.5 medium, > 3.5 hard)
+melodiceUrl: null
+# website: https://publisher.example/products/game-name   # official website (absolute URL), shown on the game page
+# coverCredit: Box art © Publisher   # attribution of the optional cover.webp|jpg|png (see games/README.md)
+description: >
+  Short presentation.
+released: YEAR              # required, first release: YYYY, YYYY-MM or YYYY-MM-DD (year = the slug's year)
+# designers: [First Designer, Second Designer]   # names, as credited on BoardGameGeek (never translated)
+# developers: []
+# artists: []
+# publishers: [Original Publisher]
+# tags: [worker-placement, deck-building]        # ids from the vocabulary in games/README.md
+expansions: []       # - { id: my-expansion, name: My expansion, bggId: 123 }

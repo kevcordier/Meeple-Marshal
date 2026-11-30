@@ -1,0 +1,66 @@
+pools: {}
+
+steps:
+  - id: board
+    title: Game board
+    text: >
+      Place the board in the middle of the table, day or night side up (the two sides play the same).
+      The money forms the bank; coal cubes, iron cubes and beer barrels form the general supply.
+
+  - id: cards-2p
+    title: Remove cards and merchants (2 players)
+    text: >
+      Return to the box every Location and Industry card and every Merchant tile marked for **3 or 4 players**
+      (marking in the corner of cards and along the top of Merchant tiles). The cards of the blue and teal locations
+      are not in the deck (40 cards remain), but these locations can still be built in.
+    when: { players: { max: 2 } }
+
+  - id: cards-3p
+    title: Remove cards and merchants (3 players)
+    text: >
+      Return to the box every Location and Industry card and every Merchant tile marked for **4 players**.
+      The cards of the teal locations are not in the deck (54 cards remain), but these locations can still be built
+      in.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: cards-4p
+    title: Cards and merchants (4 players)
+    text: All 64 Location and Industry cards and all 9 Merchant tiles are used.
+    when: { players: { min: 4 } }
+
+  - id: draw-deck
+    title: Draw deck and wild cards
+    text: >
+      Put the 4 Wild Location cards and the 4 Wild Industry cards face up in two separate piles on their card
+      areas. Shuffle the other cards into a face-down draw deck.
+
+  - id: merchants
+    title: Merchant tiles
+    text: >
+      Shuffle the Merchant tiles and place one face up on each Merchant space marked for your player count
+      (with 2 players, Warrington and Nottingham stay empty; with 3, Nottingham stays empty). Put **1 beer
+      barrel** next to each Merchant tile that shows goods (not on blank tiles).
+
+  - id: markets
+    title: Coal and iron markets
+    text: >
+      Fill the Coal Market with black cubes, leaving **one £1 space** empty. Fill the Iron Market with orange
+      cubes, leaving **both £1 spaces** empty.
+
+  - id: player-mats
+    title: Players
+    text: >
+      Each player chooses a colour and takes its Player Mat, Character tile, 14 link tiles and industry tiles.
+      Stack the industry tiles on the matching spaces of the mat, lowest level on top, white side up. Take
+      **£17** from the bank. Put your VP marker on **0** and your income marker on space **10** of the
+      Progress track (income level £0).
+
+  - id: hands
+    title: Starting hands
+    text: >
+      Each player draws **8 cards** as a hidden hand, then 1 more card placed face down as the start of their
+      discard pile.
+
+  - id: turn-order
+    title: Turn order
+    text: Shuffle the Character tiles and place them in random order on the Turn Order track. The Canal Era begins.

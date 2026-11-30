@@ -1,0 +1,7 @@
+steps:
+  artifact:
+    title: Artefact du Temple du Singe
+    text: "Mélangez la pioche Artefacts et piochez jusqu'à trouver une carte dont le coût correspond à la valeur indiquée sur l'emplacement d'artefact de la piste. Posez-la face visible sur cet emplacement, puis remélangez les autres cartes piochées dans la pioche."
+  bonus-stacks:
+    title: Piles bonus du Temple du Singe
+    text: "Sur chaque emplacement bonus de la piste, formez une pile face cachée de tuiles bonus de recherche de **{players} tuile(s)** (une par joueur)."

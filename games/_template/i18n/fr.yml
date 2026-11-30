@@ -1,0 +1,33 @@
+# French translation (optional): texts only, keyed by id.
+# Anything missing keeps the original version. Copy this file to de.yml / es.yml for other languages.
+# Translated rules: rules/fr/*.md (same heading structure, any file names).
+#
+# name: Nom du jeu
+# description: >
+#   Courte présentation.
+# expansions:
+#   my-expansion: Mon extension
+# setup:
+#   pools:
+#     characters:
+#       a: { name: Personnage A, description: "…" }
+#   steps:
+#     board: { title: Plateau, text: "Placez le plateau au centre de la table." }
+# score:
+#   categories:
+#     points: { label: Points, hint: "…" }
+# automa:
+#   name: …
+#   intro: …
+#   cards:
+#     a1: { title: …, text: "…" }
+#   flipDeck:                     # flip-deck automa only (see games/README.md)
+#     colors: { red: Rouge }
+#     counters: Cristaux
+#     emptyDeck: "…"
+
+# play:
+#   turn:
+#     turn: { title: Votre tour, text: Faites une action. }
+#   actions:
+#     build: { title: Construire, tag: Principale, text: Payez le coût et posez un bâtiment. }

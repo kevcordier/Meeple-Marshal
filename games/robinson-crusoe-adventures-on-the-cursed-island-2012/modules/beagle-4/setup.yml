@@ -1,0 +1,9 @@
+steps:
+  - id: beagle-4-tribes
+    title: "Beagle 4: the tribes"
+    text: |
+      Use the **Table sheet** (Scenario 4 side) and a d6. Tribes in play: **1-2 players** Tribes 1-2,
+      **3 players** Tribes 1-3, **4 players** Tribes 1-4. Cover the tribes not in play with a black cube; put a
+      black cube on the neutral mood of each tribe in play. The game ends after **round 10**. Other changes are on
+      the Scenario sheet.
+    after: scenario

@@ -1,0 +1,345 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Spirit Island
+description: >
+  Des Envahisseurs colonisent une île et y répandent le Fléau. Chaque joueur
+  incarne un Esprit de la nature : étendez votre Présence, jouez des cartes
+  Pouvoir et unissez vos forces à celles des Dahan, le peuple autochtone, pour
+  détruire les colons et faire fuir les survivants.
+  Un jeu de stratégie coopératif pour 1 à 4 joueurs.
+  De R. Eric Reuss (Greater Than Games, 2017).
+
+expansions:
+  branch-and-claw: Branch & Claw
+  jagged-earth: Jagged Earth
+  feather-and-flame: Feather & Flame
+  nature-incarnate: Nature Incarnate
+
+setup:
+  pools:
+    spirits:
+      lightnings-swift-strike: { name: "Lightning's Swift Strike", description: "Complexité faible. Dégâts rapides et explosifs." }
+      river-surges-in-sunlight: { name: River Surges in Sunlight, description: "Complexité faible. Déplace les Envahisseurs et les Dahan." }
+      vital-strength-of-the-earth: { name: Vital Strength of the Earth, description: "Complexité faible. Défense solide, protège les terres." }
+      shadows-flicker-like-flame: { name: Shadows Flicker Like Flame, description: "Complexité faible (le plus délicat des quatre). Peur et pouvoirs à longue portée." }
+      thunderspeaker: { name: Thunderspeaker, description: "Complexité modérée. Mène les Dahan au combat." }
+      a-spread-of-rampant-green: { name: A Spread of Rampant Green, description: "Complexité modérée. Étend sa Présence et empêche les Ravages et les Constructions." }
+      oceans-hungry-grasp: { name: "Ocean's Hungry Grasp", description: "Complexité élevée. Noie les Envahisseurs dans les terres côtières." }
+      bringer-of-dreams-and-nightmares: { name: Bringer of Dreams and Nightmares, description: "Complexité élevée. Terrifie les Envahisseurs au lieu de les tuer." }
+      sharp-fangs-behind-the-leaves: { name: Sharp Fangs Behind the Leaves, description: "Utilise les jetons Bêtes." }
+      keeper-of-the-forbidden-wilds: { name: Keeper of the Forbidden Wilds, description: "Utilise les jetons Nature sauvage." }
+      fractured-days-split-the-sky: { name: Fractured Days Split the Sky, description: "Ne nécessite pas les règles de Branch & Claw." }
+      shifting-memory-of-ages: { name: Shifting Memory of Ages, description: "Ne nécessite pas les règles de Branch & Claw." }
+      shroud-of-silent-mist: { name: Shroud of Silent Mist, description: "Ne nécessite pas les règles de Branch & Claw." }
+      starlight-seeks-its-form: { name: Starlight Seeks Its Form, description: "Ne nécessite pas les règles de Branch & Claw." }
+      stones-unyielding-defiance: { name: "Stone's Unyielding Defiance", description: "Utilise uniquement les règles de Jagged Earth." }
+      grinning-trickster-stirs-up-trouble: { name: Grinning Trickster Stirs Up Trouble, description: "Utilise les règles des jetons (règles de Branch & Claw, incluses dans Jagged Earth)." }
+      lure-of-the-deep-wilderness: { name: Lure of the Deep Wilderness, description: "Utilise les règles des jetons (règles de Branch & Claw, incluses dans Jagged Earth)." }
+      many-minds-move-as-one: { name: Many Minds Move as One, description: "Utilise les règles des jetons (règles de Branch & Claw, incluses dans Jagged Earth)." }
+      vengeance-as-a-burning-plague: { name: Vengeance as a Burning Plague, description: "Utilise les règles des jetons (règles de Branch & Claw, incluses dans Jagged Earth)." }
+      volcano-looming-high: { name: Volcano Looming High, description: "Utilise les règles des jetons (règles de Branch & Claw, incluses dans Jagged Earth)." }
+      heart-of-the-wildfire: { name: Heart of the Wildfire, description: "Complexité élevée. Ajoute du Fléau en grandissant." }
+      serpent-slumbering-beneath-the-island: { name: Serpent Slumbering Beneath the Island, description: "Complexité élevée. Choisit deux options de Croissance." }
+      downpour-drenches-the-world: { name: Downpour Drenches the World, description: "Sa Présence compte aussi comme Marais." }
+      finder-of-paths-unseen: { name: Finder of Paths Unseen, description: "Complexité très élevée. Déplace des pièces et modifie les adjacences." }
+      breath-of-darkness-down-your-spine: { name: Breath of Darkness Down Your Spine, description: "Esprit à Incarna ; utilise la tuile Ténèbres sans fin." }
+      dances-up-earthquakes: { name: Dances Up Earthquakes, description: "Utilise les jetons Séisme et des cartes Pouvoir en attente." }
+      ember-eyed-behemoth: { name: Ember-Eyed Behemoth, description: "Esprit à Incarna." }
+      hearth-vigil: { name: Hearth-Vigil, description: "Esprit de Nature Incarnate." }
+      relentless-gaze-of-the-sun: { name: Relentless Gaze of the Sun, description: "Peut répéter des cartes Pouvoir depuis ses sites puissants." }
+      towering-roots-of-the-jungle: { name: Towering Roots of the Jungle, description: "Esprit à Incarna ; utilise les jetons Vitalité." }
+      wandering-voice-keens-delirium: { name: Wandering Voice Keens Delirium, description: "Esprit à Incarna." }
+      wounded-waters-bleeding: { name: Wounded Waters Bleeding, description: "Utilise les cartes Guérison." }
+    adversaries:
+      no-adversary: { name: Aucun Adversaire, description: "Recommandé pour vos premières parties (difficulté 0)." }
+      brandenburg-prussia: { name: Le Royaume de Brandebourg-Prusse, description: "Le meilleur premier Adversaire : modifie surtout la mise en place ; les Envahisseurs avancent plus vite. Difficulté 1 (base) à 10 (niveau 6)." }
+      england: { name: Le Royaume d'Angleterre, description: "Bâtit beaucoup et déborde sur les terres inexplorées. Difficulté 1 (base) à 10 (niveau 6)." }
+      sweden: { name: Le Royaume de Suède, description: "Ravages plus dangereux ; peut ajouter du Fléau pendant la mise en place. Difficulté 1 (base) à 8 (niveau 6)." }
+      france: { name: Le Royaume de France (Colonie de plantation), description: "Répand rapidement les Villages. Avant la mise en place, ne gardez que 7 Villages par joueur : vous perdez si un Village ne peut pas être placé. Difficulté de base 2." }
+      habsburg-monarchy: { name: La Monarchie des Habsbourg, description: "Éleveurs en mouvement : les Villages migrent vers les Ravages à venir. Ne nécessite pas les règles de Branch & Claw. Voir son panneau pour la difficulté." }
+      russia: { name: Le Tsarat de Russie, description: "Explorateurs agressifs. Utilise les règles des jetons (incluses dans Jagged Earth). Voir son panneau pour la difficulté." }
+      scotland: { name: Le Royaume d'Écosse, description: "Plaque tournante du commerce côtier : vous perdez si trop de terres côtières contiennent des Villes. Difficulté 1 (base) à 10 (niveau 6)." }
+      habsburg-mining-expedition: { name: L'Expédition minière des Habsbourg, description: "Terres minières où les Constructions deviennent des Ravages ; vous perdez si une terre contient 8 Envahisseurs/Fléau. Difficulté 3 (niveau 1) à 10 (niveau 6)." }
+    scenarios:
+      no-scenario: { name: Aucun Scénario, description: "Partie standard." }
+      blitz: { name: Blitz, description: "Difficulté 0." }
+      guard-the-isles-heart: { name: "Guard the Isle's Heart", description: "Difficulté 0." }
+      rituals-of-terror: { name: Rituals of Terror, description: "Difficulté 3." }
+      dahan-insurrection: { name: Dahan Insurrection, description: "Difficulté 4." }
+      second-wave: { name: Second Wave, description: "Difficulté 0 (±1 selon la partie précédente)." }
+      powers-long-forgotten: { name: Powers Long Forgotten, description: "Difficulté 1 en moyenne, mais très variable." }
+      ward-the-shores: { name: Ward the Shores, description: "Difficulté 2." }
+      rituals-of-destroying-flame: { name: Rituals of Destroying Flame, description: "Difficulté 3." }
+      elemental-invocation: { name: Elemental Invocation, description: "Ne nécessite pas les règles de Branch & Claw. Voir son panneau pour la difficulté." }
+      the-great-river: { name: The Great River, description: "Ne nécessite pas les règles de Branch & Claw. Voir son panneau pour la difficulté." }
+      despicable-theft: { name: Despicable Theft, description: "Utilise les règles de Jagged Earth. Voir son panneau pour la difficulté." }
+      varied-terrains: { name: Varied Terrains, description: "Plus difficile contre les Adversaires qui Bâtissent davantage." }
+      a-diversity-of-spirits: { name: A Diversity of Spirits, description: "Modifie l'expérience plus que les mécanismes." }
+      destiny-unfolds: { name: Destiny Unfolds, description: "Les Pouvoirs gagnés proviennent de vos cartes Destin." }
+  steps:
+    adversary:
+      title: Adversaire
+      text: >
+        Choisissez d'abord l'Adversaire : il peut modifier la mise en place. Choisissez un niveau sur son panneau
+        (les niveaux sont cumulatifs) et placez si besoin ses tuiles de rappel sous les cases d'action des
+        Envahisseurs. Son niveau indique aussi combien de cartes Peur utiliser et comment les répartir.
+    scenario:
+      title: Scénario
+      text: >
+        Un Scénario peut être combiné avec un Adversaire ; si leurs règles se contredisent, le Scénario l'emporte.
+        Additionnez les deux niveaux de difficulté pour obtenir une difficulté globale approximative.
+    invader-board:
+      title: Plateau Envahisseur et Peur
+      text: >
+        Placez le plateau Envahisseur sur le côté. Mettez **4 marqueurs Peur par joueur** dans la réserve de Peur.
+        Mélangez les cartes Peur et empilez-en **9** sur l'emplacement de la pioche Peur, avec l'intercalaire
+        *Niveau de Terreur 3* à 3 cartes du bas et l'intercalaire *Niveau de Terreur 2* 3 cartes au-dessus
+        (trois groupes de 3 cartes).
+    invader-deck:
+      title: Pioche Envahisseur
+      text: |
+        Retirez 1 carte au hasard de chaque niveau (la boîte contient 4 cartes de niveau I, 5 de niveau II et 6 de
+        niveau III), puis formez la pioche de 12 cartes, de haut en bas : **3 de niveau I**, **4 de niveau II**,
+        **5 de niveau III**. Placez-la face cachée sur la case Explorer.
+    blight:
+      title: Fléau
+      text: >
+        Placez une carte Fléau au hasard, face Île saine visible, sur l'emplacement du Fléau, sans regarder son
+        verso, et posez dessus la quantité de Fléau qu'elle indique, **plus exactement 1** (errata officiel, quel
+        que soit le nombre de joueurs). Première partie : pas de carte Fléau, utilisez la quantité imprimée sur le
+        plateau Envahisseur (plus 1 également). Remettez le Fléau restant dans la boîte.
+    branch-and-claw:
+      title: Branch & Claw
+      text: |
+        - Fixez l'extension au plateau Envahisseur et placez-y les jetons **Bêtes, Nature sauvage, Maladie et Discorde**.
+        - Mélangez la **pioche Événement** et placez-la sur son emplacement. Une **carte Fléau est désormais
+          obligatoire** (plus d'emplacement de Fléau imprimé).
+        - Mélangez les nouveaux Pouvoirs mineurs et majeurs, cartes Peur et cartes Fléau dans leurs pioches.
+        - Face thématique : seulement +1 de difficulté (au lieu de +3).
+    jagged-earth:
+      title: Jagged Earth
+      text: |
+        - Formez une réserve de jetons **Terres arides** (et Bêtes, Nature sauvage, Maladie, Discorde) près de l'Île.
+        - Ajoutez les 30 Événements de Jagged Earth à la pioche Événement (sans Branch & Claw, ils forment seuls la
+          pioche Événement, à côté du plateau Envahisseur). Une carte Fléau est obligatoire.
+        - Placez toute la pile mélangée de cartes Fléau sur l'emplacement du Fléau et utilisez celle du dessus ;
+          prenez la suivante si vous en avez besoin d'une autre.
+        - Mélangez les nouveaux Pouvoirs mineurs et majeurs, cartes Peur et cartes Fléau dans leurs pioches (les
+          nouvelles cartes Pouvoir sont prévues pour être utilisées ensemble). Avec Branch & Claw, remplacez son
+          Pouvoir majeur *Sea Monsters* par le nouvel exemplaire ; sans elle, laissez *Sea Monsters* de côté.
+        - Les Aspects (facultatifs, un au maximum par Esprit) des quatre Esprits de base de complexité faible se
+          choisissent avec les Esprits.
+    feather-and-flame:
+      title: Feather & Flame
+      text: >
+        Mélangez les 10 nouvelles cartes Peur avec les cartes Peur. Ses Esprits, ses Aspects (facultatifs, un au
+        maximum par Esprit), le Royaume d'Écosse et ses 2 Scénarios s'ajoutent aux choix.
+    nature-incarnate:
+      title: Nature Incarnate
+      text: |
+        - Mélangez les nouvelles cartes Pouvoir, Fléau, Événement et Peur dans leurs pioches (les Événements
+          uniquement avec une pioche Événement).
+        - Avec Branch & Claw, retirez les Événements *Outpaced*, *War Touches the Island's Shores* et *A Strange
+          Madness Among the Beasts*, le Pouvoir mineur *Growth Through Sacrifice* et la carte Fléau *Tipping Point*.
+        - Gardez les composants propres à certains Esprits (Incarna, Vitalité, Séisme, Abysses, cartes Guérison,
+          Ténèbres sans fin) pour les Esprits et Aspects qui les utilisent. Les Aspects en plusieurs cartes
+          s'utilisent comme un ensemble complet.
+        - Face thématique : ajoutez 1 Vitalité dans les terres NW1, NW5, NW6 et E7.
+    island:
+      title: L'Île
+      text: >
+        Tirez au hasard **{players} plateau(x) Île** (un par joueur) et assemblez-les pour former l'Île. Chaque
+        terre porte des icônes : placez les Envahisseurs, Dahan et Fléau correspondants, pris dans la boîte (pas
+        sur la carte Fléau). Utilisez la face équilibrée ; la face thématique est réservée aux joueurs
+        expérimentés (+3 de difficulté).
+    large-island:
+      title: 5 ou 6 joueurs
+      text: >
+        Les parties à 5 ou 6 joueurs nécessitent les 2 plateaux Île supplémentaires de **Jagged Earth** (E et F).
+        Dispositions équilibrées standard : « Crabe » pour 5 plateaux, « Deux centres » pour 6. Avec 4 plateaux ou
+        moins, évitez d'associer E avec B ou F avec D (la petite lettre barrée) : cela concentre les terrains.
+    starting-tokens:
+      title: Bêtes et Maladie de départ
+      text: >
+        Sur chaque plateau Île, placez **1 Bêtes** dans la terre au plus petit numéro sans icône de mise en place
+        imprimée et **1 Maladie** dans la terre n° 2 (celle qui contient la Ville). Face thématique : placez plutôt
+        les jetons indiqués par les icônes de mise en place.
+    supply:
+      title: Réserve
+      text: >
+        Mélangez les pioches de Pouvoirs mineurs et de Pouvoirs majeurs, en laissant la place d'une défausse à côté
+        de chacune. Placez l'énergie, les Explorateurs, Villages, Villes et Dahan à portée de tous.
+    spirits:
+      title: Esprits
+      text: >
+        Chaque joueur prend tous les marqueurs Présence et les marqueurs d'effet temporaire d'une couleur, puis son
+        panneau Esprit et ses 4 cartes Pouvoir uniques (sa main de départ). Les nouveaux joueurs prennent un Esprit
+        de complexité faible et sa carte Progression des Pouvoirs.
+    presence:
+      title: Présence de départ
+      text: >
+        Chaque Esprit commence sur un plateau Île différent et suit la mise en place indiquée au dos de son panneau
+        (toujours au moins une Présence sur ce plateau). Retournez ensuite le panneau et couvrez chaque cercle en
+        pointillés des deux pistes de Présence avec la Présence restante ; les cercles pleins les plus à gauche
+        restent visibles.
+    solo:
+      title: Partie en solo
+      text: >
+        Un seul plateau Île constitue toute l'Île. Les Pouvoirs qui ciblent *un autre Esprit* peuvent vous cibler
+        vous-même, mais sans le bonus supplémentaire prévu pour l'aide à un autre Esprit.
+    first-explore:
+      title: L'arrivée des Envahisseurs
+      text: >
+        Révélez la première carte Envahisseur : les Envahisseurs Explorent ce type de terrain (voir les règles
+        d'Exploration). Placez ensuite la carte face visible sur la case Bâtir. Le premier tour commence par la
+        phase des Esprits.
+
+score:
+  categories:
+    victory: { label: Bonus de victoire, hint: "10 si les Esprits ont gagné, 0 sinon" }
+    difficulty: { label: Difficulté, hint: "Victoire : 5 × difficulté. Défaite : 2 × difficulté (niveau de l'Adversaire + Scénario)" }
+    invader-cards: { label: Cartes Envahisseur, hint: "Victoire : 2 par carte restant dans la pioche Envahisseur. Défaite : 1 par carte qui n'est plus dans la pioche (défaussée ou face visible)" }
+    dahan: { label: Dahan, hint: "+1 par groupe complet de Dahan vivants égal au nombre de joueurs (Dahan ÷ joueurs, arrondi à l'inférieur)" }
+    blight: { label: Fléau, hint: "Fléau sur l'Île ÷ nombre de joueurs, arrondi à l'inférieur : -1 point chacun" }
+  tiebreakRule: >
+    Spirit Island est coopératif : tout le monde partage le même résultat et le même score, il n'y a pas
+    d'égalité à départager.
+
+play:
+  turn:
+    spirit-phase:
+      title: 1. Phase des Esprits
+      text: |
+        Chaque Esprit, dans cet ordre :
+
+        - **Croissance** : choisissez une option de Croissance de votre panneau et effectuez-la entièrement.
+        - **Gagnez de l'Énergie** : le nombre le plus élevé visible sur votre piste Énergie.
+        - **Jouez et payez des cartes Pouvoir** (rapides et lentes), jusqu'au nombre le plus élevé visible sur votre
+          piste Cartes jouées. Payez tous les coûts et gagnez leurs Éléments maintenant ; ne les résolvez pas encore.
+    fast-powers:
+      title: 2. Pouvoirs rapides
+      text: >
+        Résolvez les cartes Pouvoir rapides et les Pouvoirs innés rapides (si vos Éléments atteignent leurs seuils),
+        dans l'ordre de votre choix. Un Pouvoir rapide non utilisé maintenant est perdu.
+    events:
+      title: "Phase des Envahisseurs : carte Événement"
+      text: >
+        Juste après l'éventuel effet Île dévastée et **avant** les cartes Peur, piochez et résolvez **1 Événement** :
+        l'Événement principal correspondant à la santé de l'Île, au Niveau de Terreur ou au niveau Envahisseur,
+        puis ses parties jetons et Dahan. Événements à choix : décidez ensemble (par défaut : la première option).
+    jagged-earth-events:
+      title: "Jagged Earth : Événements"
+      text: >
+        Au **premier tour**, piochez l'Événement sans le résoudre.
+    invader-phase:
+      title: 3. Phase des Envahisseurs
+      text: |
+        1. **Île dévastée** : si la carte Fléau a été retournée, appliquez-la.
+        2. **Peur** : révélez les cartes Peur gagnées dans l'ordre et appliquez l'effet du Niveau de Terreur actuel.
+        3. **Ravager**, puis **Bâtir**, puis **Explorer** (révélez une nouvelle carte Envahisseur).
+        4. **Avancez** les cartes Envahisseur d'une case vers la gauche (la carte Ravager part à la défausse).
+    slow-powers:
+      title: 4. Pouvoirs lents
+      text: Résolvez les cartes Pouvoir lentes et les Pouvoirs innés lents.
+    time-passes:
+      title: 5. Le temps passe
+      text: >
+        Défaussez les cartes Pouvoir jouées. Les Éléments et les dégâts disparaissent (redressez les pièces
+        endommagées), retirez les marqueurs d'effet temporaire. L'Énergie non dépensée est conservée.
+    victory:
+      title: Victoire et défaite
+      text: |
+        **Victoire** immédiate dès que la condition du Niveau de Terreur actuel est remplie : niveau 1, aucun
+        Envahisseur ; niveau 2, aucun Village ni Ville ; niveau 3, aucune Ville ; ou quand la dernière carte Peur
+        est gagnée.
+
+        **Défaite** si le dernier Fléau quitte la carte Fléau (suivez ses instructions), si un Esprit n'a plus de
+        Présence sur l'Île, ou si la pioche Envahisseur est vide quand vous devez Explorer.
+  actions:
+    ravage:
+      title: Ravager
+      tag: Envahisseurs
+      text: >
+        Dans les terres du type de la carte contenant des Envahisseurs : 1 dégât par Explorateur, 2 par Village,
+        3 par Ville (moins la Défense). 2 dégâts ou plus à la terre ajoutent **1 Fléau** ; chaque tranche de
+        2 dégâts détruit un Dahan. Les Dahan survivants infligent ensuite 2 dégâts chacun.
+    build:
+      title: Bâtir
+      tag: Envahisseurs
+      text: Dans les terres du type de la carte contenant des Envahisseurs, ajoutez une Ville s'il y a plus de Villages que de Villes, sinon un Village.
+    explore:
+      title: Explorer
+      tag: Envahisseurs
+      text: >
+        Ajoutez 1 Explorateur dans chaque terre du type indiqué qui contient un Village ou une Ville, ou qui est
+        adjacente à l'un d'eux ou à l'Océan. Drapeau sur une carte de niveau II : appliquez d'abord l'Escalade de
+        l'Adversaire.
+    blight:
+      title: Ajout de Fléau
+      tag: Envahisseurs
+      text: >
+        Détruit 1 Présence de chaque Esprit dans cette terre. Si la terre contenait déjà du Fléau, il se
+        **propage** à une terre adjacente (et ainsi de suite).
+    fear:
+      title: Peur
+      tag: Esprits
+      text: >
+        Détruire un Village = 1 Peur, une Ville = 2 (pas en cas de retrait ou de remplacement). Quand la réserve de
+        Peur est vide, gagnez la première carte Peur et remplissez de nouveau la réserve.
+    growth:
+      title: Options de Croissance courantes
+      tag: Esprits
+      text: Ajoutez 1 Présence à portée 2 · Gagnez 2 Énergie · Gagnez une carte Pouvoir · Récupérez toutes vos cartes défaussées.
+    gain-power:
+      title: Gagner une carte Pouvoir
+      tag: Esprits
+      text: >
+        Choisissez Mineur ou Majeur, piochez 4 cartes, gardez-en 1 et défaussez les autres. Après un Pouvoir majeur,
+        **oubliez** une carte Pouvoir. Avec une carte Progression des Pouvoirs, prenez plutôt la carte suivante.
+    beasts:
+      title: Bêtes
+      tag: Jetons
+      text: Aucun effet propre ; les Pouvoirs et les Événements s'en servent pour infliger des dégâts aux Envahisseurs et générer de la Peur.
+    wilds:
+      title: Nature sauvage
+      tag: Jetons
+      text: Quand des Envahisseurs devraient Explorer la terre, retirez 1 Nature sauvage à la place.
+    disease:
+      title: Maladie
+      tag: Jetons
+      text: Quand des Envahisseurs devraient Bâtir dans la terre, retirez 1 Maladie à la place.
+    strife:
+      title: Discorde
+      tag: Jetons
+      text: >
+        Placée sur un Envahisseur. La prochaine fois qu'il inflige des dégâts à la terre ou aux Dahan, il inflige
+        0 dégât et perd 1 Discorde (obligatoire). Aucun effet quand des Envahisseurs infligent des dégâts à d'autres
+        Envahisseurs.
+    badlands:
+      title: Terres arides
+      tag: Jetons
+      text: >
+        La première fois que chaque Action inflige des dégâts aux Envahisseurs de la terre, +1 dégât par Terres
+        arides ; de même pour les premiers dégâts aux Dahan. N'affecte jamais les effets Détruire ni les Esprits. Les
+        Terres arides restent tant qu'elles ne sont pas retirées.
+    isolate:
+      title: Isoler
+      tag: Esprits
+      text: >
+        Ce tour-ci, les Envahisseurs n'Explorent pas la terre, elle n'est pas une source d'Explorateurs et, pour les
+        pièces Envahisseur, elle n'est adjacente à rien (sauf si vous le souhaitez). Les propagations de Fléau et le
+        statut côtier ne changent pas.
+    incarna:
+      title: Incarna
+      tag: Esprits
+      text: >
+        Une pièce de Présence unique. Sur l'Île, elle peut compter comme n'importe quelle pièce imprimée dessus
+        (toujours Présence), au choix pour chaque Action ; un Esprit dont il ne reste que l'Incarna sur l'Île n'a
+        pas perdu. Renforcer = la retourner définitivement.
+    upgrade-downgrade:
+      title: Améliorer / Rétrograder
+      tag: Référence
+      text: "Améliorer = remplacer par l'Envahisseur immédiatement supérieur (Explorateur → Village → Ville) ; rétrograder = l'inverse (un Explorateur est retiré). Les dégâts et la Discorde restent."
+    pieces:
+      title: Points de vie des pièces
+      tag: Référence
+      text: Explorateur 1 · Village 2 · Ville 3 · Dahan 2. Les dégâts des Esprits ne blessent jamais les Dahan ; les dégâts guérissent en fin de tour.

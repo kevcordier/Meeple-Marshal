@@ -1,0 +1,206 @@
+# Setup for 3-4 players (official rulebook), with the 1-2 player changes as conditional steps.
+# The scenario drives the game: base scenarios with special setup are modules (modules/<id>/setup.yml).
+# Expansion scenarios: Voyage of the Beagle (5-scenario campaign), Mystery Tales (5-scenario campaign + 2 stand-alone
+# scenarios in Horror mode), The Book of Adventures (scenario book: follow the scenario page).
+pools:
+  scenarios:
+    - { id: castaways, name: "1. Castaways", description: "Introductory scenario, 12 rounds: build the signal fire's wood pile and the Fire, then light it when a ship passes (rounds 10-12)." }
+    - { id: the-cursed-island, name: "2. The Cursed Island", description: "Build a Cross on 5 different Island tiles, then survive to the end of the round while fog spreads over the island." }
+    - { id: jenny-needs-help, name: "3. Jenny Needs Help", description: "Build the Raft, rescue the injured Jenny before she dies, then build the Lifeboat to escape." }
+    - { id: volcano-island, name: "4. Volcano Island", description: "Explore enough spaces and special locations before lava swallows the island, then build the Jolly-Boat." }
+    - { id: cannibal-island, name: "5. Cannibal Island", description: "Burn down the cannibal villages to weaken their city, then destroy the city and survive the round." }
+    - { id: family-robinson, name: "6. Family Robinson", description: "Build the 9 drawn Inventions, the Shelter, Roof, Palisade and Weapons, and feed the children born during the game." }
+    - { id: king-kong, name: "7. The Dreadful Adventure on King Kong Island", description: "Build 3 Traps, then capture King Kong with a special Hunt while keeping the director and the actress alive." }
+    - { id: beagle-1, name: "Beagle 1. Discovery Island", expansion: voyage-of-the-beagle, description: "Campaign start: help Darwin collect specimens (plants, fossils, rare beasts) on Discovery Island." }
+    - { id: beagle-2, name: "Beagle 2. Repairing the Beagle", expansion: voyage-of-the-beagle, description: "Continues on the same island after a storm: repair the 6 damaged areas of the Beagle." }
+    - { id: beagle-3, name: "Beagle 3. Across the Ocean", expansion: voyage-of-the-beagle, description: "Sail across a dangerous ocean and measure the shoals without losing the ship." }
+    - { id: beagle-4, name: "Beagle 4. Tribal Island", expansion: voyage-of-the-beagle, description: "10 rounds: trade with the tribes and impress them to learn their secrets without angering them." }
+    - { id: beagle-5, name: "Beagle 5. Sickness", expansion: voyage-of-the-beagle, description: "Campaign finale: save the crew and Darwin's specimens from disease and decay." }
+    - { id: mystery-tales-1, name: "Mystery Tales 1. The Arrival", expansion: mystery-tales, description: "Lost City of Z campaign start: explore the 3 idol tiles in ascending order." }
+    - { id: mystery-tales-2, name: "Mystery Tales 2. In Search of a Mysterious Temple", expansion: mystery-tales, description: "Build 5 Torches and lay out a Mountain-Mountain-Hills-Plains chain of tiles." }
+    - { id: mystery-tales-3, name: "Mystery Tales 3. The Temple Grounds", expansion: mystery-tales, description: "Search the temple tiles and find the 3 pieces of the map." }
+    - { id: mystery-tales-4, name: "Mystery Tales 4. Knocking on the City Gates", expansion: mystery-tales, description: "6 rounds: explore tile 24 and build at least 4 different special Inventions." }
+    - { id: mystery-tales-5, name: "Mystery Tales 5. Ritual", expansion: mystery-tales, description: "Campaign finale: find the Mindsponger's lair and build the Sacred Circle on it." }
+    - { id: hunting-convicts, name: "Mystery Tales 12. Hunting Convicts", expansion: mystery-tales, description: "Stand-alone: survive 11 rounds and capture the escaped convicts." }
+    - { id: belly-of-the-beast, name: "Mystery Tales 13. In the Belly of the Beast", expansion: mystery-tales, description: "Stand-alone, Horror mode only: destroy 5 lairs to win at once." }
+    - { id: book-of-adventures, name: A scenario from The Book of Adventures, expansion: book-of-adventures, description: "Pick one of the 50+ scenarios of the book (sorted by difficulty and theme) and follow its page." }
+  characters:
+    - { id: carpenter, name: Carpenter, description: "Builder: cheaper constructions, rerolls on Build, extra Build pawn, new Inventions." }
+    - { id: cook, name: Cook, description: "Keeps the group fed and healed: extra food, healing, rerolls on Gather, ignores rain." }
+    - { id: explorer, name: Explorer, description: "Scout: rerolls on Explore, picks Island tiles and Discovery tokens, raises morale." }
+    - { id: soldier, name: Soldier, description: "Fighter: stronger in combat, controls the Hunting deck, raises Palisade or Weapons. Less useful with 1-2 players." }
+    - { id: missionary, name: Missionary, expansion: voyage-of-the-beagle, description: "Voyage of the Beagle character, usable in any scenario (not advised solo): protects food, morale and shares tokens." }
+
+steps:
+  - id: scenario
+    title: Board and scenario
+    text: >
+      Put the board in the middle of the table. Choose the scenario (Castaways is the recommended first game; base
+      scenarios get harder in order), put its Scenario sheet next to the board and the Round marker on the first
+      space of its round track. The sheet gives the goal, the number of rounds, the weather dice per round and its
+      special rules; it takes precedence over the rulebook.
+    choose: { pool: scenarios, count: 1 }
+  - id: characters
+    title: Characters
+    text: >
+      Each player draws a Character sheet at random (or chooses one) and picks its male or female side (no game
+      effect). With 1-2 players, prefer the carpenter, cook and explorer. Unused sheets go back in the box.
+    choose: { pool: characters, perPlayer: 1 }
+    when:
+      picked:
+        scenario: [castaways, the-cursed-island, jenny-needs-help, volcano-island, cannibal-island, family-robinson,
+          king-kong, beagle-1, beagle-2, beagle-3, beagle-4, beagle-5, book-of-adventures]
+  - id: player-pieces
+    title: Player pieces
+    text: |
+      Each player takes:
+
+      - **2 Action pawns** of one color;
+      - **1 Wound marker** on the square start space, left of their Wound track;
+      - the **personal Invention** shown on their sheet, Invention side up, next to the sheet.
+  - id: inventions
+    title: Inventions
+    text: |
+      - Put the **9 default Inventions** (two arrows, lighter name background) Invention side up on the board.
+      - Shuffle all other Invention cards (including those of unused characters) into the **Invention deck**.
+      - Draw **5** Inventions and add them to the board.
+      - Put **1 black marker on the Shovel**, covering its beach symbol (not if the scenario does not start on the
+        beach).
+  - id: tracks
+    title: Tracks
+    text: >
+      White marker on the **0** space of the Morale track; black marker on the top space (level 0) of the Weapon
+      track. Shelter, Roof and Palisade start empty.
+  - id: decks
+    title: Adventure, Beast and Mystery decks
+    text: |
+      - Sort the **Adventure cards** by back into Build, Gather and Explore decks, shuffle each and put them on the
+        board with their 3 matching Action dice.
+      - Shuffle the **Beast cards** into the Beast deck next to the board (the Hunting deck builds up during play).
+      - Shuffle the **Mystery cards** face down next to the board.
+  - id: island
+    title: Island tiles
+    text: >
+      Put **Island tile 8** face up on the leftmost space of the center row and the Camp token on it, camp side up.
+      Shuffle the 10 other tiles face down into a stack.
+  - id: starting-equipment
+    title: Starting Equipment
+    text: >
+      Draw **2 of the 8 Starting Equipment** cards at random and put 2 white markers on each (one per use). They are
+      shared by everyone. Put the others aside.
+  - id: supply
+    title: Discovery tokens and supply
+    text: >
+      Shuffle the Discovery tokens face down into a stack. Put all resources, Weather dice, neutral Action pawns,
+      tokens and markers next to the board.
+  - id: wreckage
+    title: Wreckage
+    text: >
+      Put the **Food Crates** Wreckage card on the right-hand Threat space (variant: draw 1 of the 3 Wreckage cards
+      at random).
+  - id: event-deck
+    title: Event deck
+    text: >
+      Split the Event cards into a **book** pile and an **adventure-icon** pile. Shuffle each and draw from each a
+      number of cards equal to **half the scenario's rounds** (rounded up), e.g. 6 + 6 for Castaways' 12 rounds.
+      Shuffle them together face down on the Event space; the rest go back in the box.
+  - id: arrange-camp
+    title: Arrange Camp (4 players)
+    text: >
+      Cover the Arrange Camp action space with the **Arrange Camp** card: each action there gives either
+      2 Determination tokens or +1 morale, not both.
+    when: { players: { min: 4 } }
+  - id: first-player
+    title: First player
+    text: The youngest player takes the First Player token.
+    when: { players: { min: 2 } }
+  - id: friday
+    title: Friday (1-2 players)
+    text: >
+      Put **Friday's card** next to the board with the **white Action pawn** on it and a Wound marker on the square
+      space of his Wound track. Shelter, Roof and Palisade costs stay those of the 2-player game.
+    when: { players: { max: 2 } }
+  - id: dog
+    title: Solo game
+    text: >
+      Also put the **Dog's card** with the **purple Action pawn** next to the board. You are always the First Player,
+      building costs are those of the 2-player game, and morale rises by 1 at the start of each Morale phase.
+    when: { players: { max: 1 } }
+
+  # Voyage of the Beagle campaign
+  - id: darwin
+    title: "Voyage of the Beagle: Darwin"
+    text: >
+      Darwin joins as an extra character in all 5 scenarios: his Character sheet and pawn, a Wound marker. He does
+      **not** count as a player for building costs, can be First Player, eats, suffers weather and 1 wound when
+      unsheltered at night. Play the scenarios in order with the same characters; each one starts where the last
+      ended.
+    when:
+      picked: { scenario: [beagle-1, beagle-2, beagle-3, beagle-4, beagle-5] }
+  - id: crewmen
+    title: "Voyage of the Beagle: Crewmen"
+    text: >
+      Difficulty: draw **2 / 1 / 0** random Crewman cards (Easy / Standard / Hard) at the start of each scenario,
+      and return them at its end.
+    when:
+      picked: { scenario: [beagle-1, beagle-2, beagle-3, beagle-4, beagle-5] }
+
+  # Mystery Tales
+  - id: mystery-tales-characters
+    title: "Mystery Tales: characters and sanity"
+    text: |
+      Instead of the base Character sheets:
+
+      - Each player takes a **Character board**, 2 Action pawns, 1 Wound marker and 1 **Sanity marker**, then draws
+        (or chooses) a **Character card** with its **3 Insanity cards** face down.
+      - **Campaign**: the other Character cards go NPC side up, each with its 3 Insanity cards and a Sanity marker.
+        **Horror mode**: choose only **2 NPCs** (not the Heir), each with 3 Insanity cards and a Sanity marker.
+      - Put the black marker (Weapon) and the **green marker** (Mystical Weapon) on level 0.
+    when:
+      picked:
+        scenario: [mystery-tales-1, mystery-tales-2, mystery-tales-3, mystery-tales-4, mystery-tales-5,
+          hunting-convicts, belly-of-the-beast]
+  - id: mystery-tales-campaign
+    title: "Mystery Tales: campaign decks"
+    text: |
+      For the Lost City of Z campaign:
+
+      - Use only the **new Adventure cards** (3 decks), not the base ones.
+      - Put the **Cultist cards** on the Cultist tile; the base Beast cards alone form the Beast deck.
+      - Remove the **Clue** cards, then shuffle the base and new Mystery cards together.
+      - Start on **Island tile 8**; shuffle the other 10 new tiles face down.
+      - Starting Equipment as usual (2 of 8, 2 white markers each). Base Inventions only; the new Mystery Tales
+        Inventions are set aside.
+      - Use the scenario's **Event deck**; place the Hunt tile and the **Traps** tile, with 2 white markers covering
+        its two food sources. With 4 players, cover Arrange Camp.
+    when:
+      picked: { scenario: [mystery-tales-1, mystery-tales-2, mystery-tales-3, mystery-tales-4, mystery-tales-5] }
+  - id: mystery-tales-horror
+    title: "Mystery Tales: Horror mode"
+    text: |
+      - Add the 3 Mystery Tales Inventions (**Stone Amulet, Mystical Spear, White Paint**) to the 9 default ones.
+      - Shuffle **6 Cultist cards** into the base Beast deck.
+      - Event deck: from the **Horror** Event cards (red icon), draw half the scenario's rounds (rounded up) from
+        the book pile and as many from the adventure/madness pile, and shuffle them together.
+      - Place the Hunt tile and the **Gathering** tile.
+    when:
+      picked: { scenario: [hunting-convicts, belly-of-the-beast] }
+  - id: local-guide
+    title: "Mystery Tales: Local Guide (1-3 players)"
+    text: >
+      Use the **Local Guide** card on the side matching your player count, with that many white Action pawns. Solo:
+      also use the Dog; the guide cannot die (he breaks down instead).
+    when:
+      players: { max: 3 }
+      picked:
+        scenario: [mystery-tales-1, mystery-tales-2, mystery-tales-3, mystery-tales-4, mystery-tales-5,
+          hunting-convicts, belly-of-the-beast]
+
+  # The Book of Adventures
+  - id: book-scenario
+    title: "The Book of Adventures: scenario page"
+    text: >
+      Do the base setup above, then apply the scenario page of the book: its components, setup changes, number of
+      rounds, goal and special rules replace those of a Scenario sheet.
+    when:
+      picked: { scenario: [book-of-adventures] }

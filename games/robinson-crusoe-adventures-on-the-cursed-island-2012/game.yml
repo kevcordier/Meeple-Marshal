@@ -1,0 +1,35 @@
+name: "Robinson Crusoe: Adventures on the Cursed Island"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 121921
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }
+age: 14
+solo: true           # solo is the normal cooperative game with Friday and the Dog as helpers (no automa)
+complexity: hard     # BGG weight above 3.5
+melodiceUrl: https://melodice.org/playlist/robinson-crusoe-adventures-on-the-cursed-island-2012/
+website: https://shopportalgames.com/products/robinson-crusoe-2e
+coverCredit: Box art © Portal Games (cover art by Vincent Dutrait)
+description: >
+  Shipwrecked on a hostile island, the survivors must work together to gather
+  food, build a shelter, explore the island and reach the scenario goal before
+  time, weather and wild beasts wear them down. A cooperative survival game for
+  1 to 4 players, played through very different scenarios.
+  By Ignacy Trzewiczek and Joanna Kijanka (Portal Games, 2012).
+# Facts from the BGG credits page (pasted by the user). Publishers: original publisher only.
+released: 2012
+designers: [Joanna Kijanka, Ignacy Trzewiczek]
+artists: [Tomasz Bentkowski, Mateusz Bielski, Vincent Dutrait, Jerzy Ferdyn, Mateusz Kopacz, Mateusz Lenart,
+  Dominik Mayer, Maciej Mutwil, Zhao Run Quan, Piotr Słaby, Rafał Szyma, Ignacy Trzewiczek, Michał J. Zieliński]
+publishers: [Portal Games]
+tags: [cooperative, solo, adventure, exploration, worker-placement, dice, campaign, resource-management]
+# Rules sources: official 2nd-edition rulebook (Portal Games, 7 scenarios including King Kong), read from the PDF
+# linked on rulespal.com/robinson-crusoe/rulebook; expansion rulebooks read on RulesPal
+# (/robinson-crusoe-voyage-of-the-beagle-vol-1/rulebook, /robinson-crusoe-mystery-tales/rulebook).
+# The Book of Adventures is a scenario book: its scenarios are not on RulesPal, only its general shape is described.
+# Expansion BGG ids (BGG unreachable: 403, no API token): 144722 (Beagle) from boardmatch.app's BGG-sourced page,
+# 238391 (Mystery Tales) from the BGG files link on boardgamematcher.com, 299441 (Book of Adventures) from
+# dicetower.com's BGG-numbered game page. Check them on BGG when possible.
+expansions:
+  - { id: voyage-of-the-beagle, name: Voyage of the Beagle, bggId: 144722 }
+  - { id: mystery-tales, name: Mystery Tales, bggId: 238391 }
+  - { id: book-of-adventures, name: The Book of Adventures, bggId: 299441 }

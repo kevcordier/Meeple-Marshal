@@ -1,0 +1,174 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Catan – Das Spiel
+description: >
+  Besiedelt die Insel Catan: Würfelt um Lehm, Holz, Wolle, Getreide und Erz,
+  handelt mit euren Mitspielenden und über Häfen und investiert eure Rohstoffe in
+  Straßen, Siedlungen und Städte. Wer in seinem Zug als Erstes 10 Siegpunkte hat,
+  gewinnt. Von Klaus Teuber (KOSMOS, 1995).
+expansions:
+  five-six-players: Ergänzung 5–6 Spieler
+  seafarers: Seefahrer
+  seafarers-five-six: Seefahrer – Ergänzung 5–6 Spieler
+  cities-and-knights: Städte & Ritter
+  cities-and-knights-five-six: Städte & Ritter – Ergänzung 5–6 Spieler
+  traders-and-barbarians: Händler & Barbaren
+  traders-and-barbarians-five-six: Händler & Barbaren – Ergänzung 5–6 Spieler
+  explorers-and-pirates: Entdecker & Piraten
+  explorers-and-pirates-five-six: Entdecker & Piraten – Ergänzung 5–6 Spieler
+setup:
+  pools:
+    board:
+      beginner: { name: Startaufstellung für Einsteiger, description: "Feste, ausgewogene Aufstellung mit bereits platzierten Startsiedlungen und -straßen. Empfohlen für die erste Partie." }
+      variable: { name: Variable Insel, description: "Landschaften, Häfen und Zahlenchips zufällig, danach setzen alle reihum ihre Startfiguren." }
+      sf-new-shores: { name: "Seefahrer 1: Auf zu neuen Ufern", description: "Hauptinsel und kleine Inseln mit Goldflüssen. 1 Sonderpunkt für eure erste Siedlung auf einer kleinen Insel. 13 Punkte." }
+      sf-four-islands: { name: "Seefahrer 2: Die vier Inseln", description: "Startet auf 1 oder 2 Inseln eurer Wahl und erhaltet Sonderpunkte für jede besiedelte fremde Insel. 12 Punkte (Die sechs Inseln mit 5–6 Personen)." }
+      sf-fog-island: { name: "Seefahrer 3: Die Nebelinsel", description: "Erkundet den Nebel: Felder werden aufgedeckt, wenn ein Schiff oder eine Straße sie erreicht. 12 Punkte." }
+      sf-through-the-desert: { name: "Seefahrer 4: Durch die Wüste", description: "Ein Wüstengürtel teilt die Insel: 1 Sonderpunkt für eure erste Siedlung dahinter oder auf einer kleinen Insel. 12 Punkte." }
+      sf-forgotten-tribe: { name: "Seefahrer 5: Das vergessene Volk", description: "Erreicht mit Schiffen die Inseln des vergessenen Volkes und sammelt seine Geschenke: Siegpunkte, Entwicklungskarten und Häfen. 13 Punkte." }
+      sf-cloth-for-catan: { name: "Seefahrer 6: Stoffe für Catan", description: "Verbindet eure Schiffe mit den Dörfern des vergessenen Volkes, um Stoff zu erhalten: 2 Stoffe = 1 Punkt. 14 Punkte." }
+      sf-pirate-islands: { name: "Seefahrer 7: Die Pirateninseln", description: "Baut Kriegsschiffe, trotzt der Piratenflotte und erobert die Piratenfestung eurer Farbe. 10 Punkte + eure Festung." }
+      sf-wonders-of-catan: { name: "Seefahrer 8: Die Wunder von Catan", description: "Wettlauf um den Bau eines Wunders von Catan, Stufe für Stufe. Vollendet es oder führt das Rennen mit 10 Punkten an." }
+      sf-new-world: { name: "Seefahrer 9: Neue Welt", description: "Zufälliger Archipel, frei aufgebaut. 1 Sonderpunkt für eure erste Siedlung auf einer fremden Insel. 12 Punkte." }
+      tb-fishing: { name: "Händler & Barbaren: Die Fischer von Catan", description: "Ein See und Fischgründe liefern Fischplättchen für Sonderaktionen. Vorsicht vor dem alten Stiefel. 10 Punkte." }
+      tb-rivers: { name: "Händler & Barbaren: Die Flüsse von Catan", description: "Zwei Flüsse zu überbrücken, Gold für Bauten an ihren Ufern und ein Bonus (oder Malus) für die Reichsten und Ärmsten. 10 Punkte." }
+      tb-merchant-trains: { name: "Händler & Barbaren: Die Karawanen", description: "Wagenzüge verlassen die Wasserstelle; stimmt mit Wolle und Getreide über ihren Weg ab. Gebäude zwischen Wagen zählen mehr. 12 Punkte." }
+      tb-barbarian-attack: { name: "Händler & Barbaren: Barbarenüberfall", description: "Jedes Gebäude lockt Barbaren an die Küste; schickt Ritter, um sie gefangen zu nehmen. 12 Punkte." }
+      tb-traders-and-barbarians: { name: "Händler & Barbaren: Händler & Barbaren", description: "Fahrt euren Wagen zwischen Burg, Steinbruch und Glashütte, um Waren zu liefern, trotz der Barbaren. 13 Punkte." }
+      ep-land-ho: { name: "Entdecker & Piraten 1: Land in Sicht!", description: "Einstiegsszenario: Hafensiedlungen, Schiffe und Siedler, um zwei unerforschte Gebiete zu entdecken. 8 Punkte." }
+      ep-pirate-lairs: { name: "Entdecker & Piraten 2: Piratennester", description: "Mission: Mannschaften schicken, um die auf den Goldfeldern versteckten Piratennester zu erobern. 12 Punkte." }
+      ep-fish-for-catan: { name: "Entdecker & Piraten 3: Fische für Catan", description: "Missionen: Piratennester und Fischschwärme, die zum Rat von Catan gebracht werden. 15 Punkte." }
+      ep-spices-for-catan: { name: "Entdecker & Piraten 4: Gewürze für Catan", description: "Missionen: Fischschwärme und Gewürze, die in Dörfern mit dauerhaften Vorteilen getauscht werden. 15 Punkte." }
+      ep-explorers-and-pirates: { name: "Entdecker & Piraten 5: Entdecker & Piraten", description: "Das vollständige Spiel mit allen drei Missionen. 17 Punkte." }
+    cities-knights-choice:
+      no-cities-knights: { name: Ohne Städte & Ritter }
+      cities-knights: { name: Städte & Ritter, description: "Handelswaren, Stadtausbauten, Ritter und das Barbarenschiff; Fortschrittskarten ersetzen die Entwicklungskarten. 13 Punkte." }
+    event-cards-choice:
+      no-event-cards: { name: Würfel }
+      event-cards: { name: Ereigniskarten, description: "Ein Ereigniskartenstapel ersetzt die Ertragswürfel und sorgt für eine gleichmäßigere Verteilung der Zahlen." }
+    friendly-robber-choice:
+      no-friendly-robber: { name: Normaler Räuber }
+      friendly-robber: { name: Der freundliche Räuber, description: "Der Räuber verschont Personen mit nur 2 Punkten." }
+    harbors-choice:
+      no-harbors: { name: Ohne Häfen von Catan }
+      harbors-of-catan: { name: Häfen von Catan, description: "Ein Plättchen Stärkste Häfen mit 2 Punkten; für den Sieg ist 1 Punkt mehr nötig." }
+  steps:
+    board: { title: Aufbau der Insel, text: "Wählt, wie die Insel für diese Partie aufgebaut wird." }
+    frame: { title: Rahmen, text: "Setzt die 6 Rahmenteile (Meer) zusammen, indem ihr die Zahlen an ihren Enden aneinanderlegt (1 an 1, 2 an 2 …)." }
+    beginner-map: { title: Startaufstellung, text: "Baut den Rahmen genau wie auf der Einsteigerkarte der Spielregel abgebildet auf und legt die **19 Landschaftsfelder**, die Häfen und die Zahlenchips auf ihre Plätze. Jede mitspielende Farbe setzt ihre **2 Siedlungen und 2 Straßen** an die angegebenen Stellen." }
+    beginner-three-players: { title: Drei Personen, text: "Niemand spielt die **rote** Position der Startaufstellung: Ihre Figuren bleiben in der Schachtel." }
+    variable-terrain: { title: Landschaftsfelder, text: "Mischt die 19 Landschaftsfelder verdeckt (4 Wald, 4 Weideland, 4 Ackerland, 3 Hügelland, 3 Gebirge, 1 Wüste) und legt sie offen in den Rahmen: ein Feld in der Mitte, ein Ring aus 6, dann ein äußerer Ring aus 12 Feldern." }
+    variable-harbours: { title: Häfen, text: "Legt die **9 Hafenplättchen** zufällig auf je einen Hafenplatz des Rahmens (oder mischt für eine leichtere Variation einfach die Reihenfolge der Rahmenteile)." }
+    variable-numbers:
+      title: Zahlenchips
+      text: |
+        Legt die 18 Zahlenchips mit der Buchstabenseite nach oben bereit. Beginnt an einem Eckfeld der Insel und legt sie in **alphabetischer Reihenfolge** spiralförmig **gegen den Uhrzeigersinn** zur Mitte hin aus; **überspringt die Wüste**.
+
+        Für eine völlig zufällige Verteilung legt sie in beliebiger Reihenfolge aus, achtet aber darauf, dass keine zwei roten Zahlen (**6** und **8**) auf benachbarten Feldern liegen; tauscht notfalls Chips.
+    supply: { title: Vorrat, text: "Sortiert die **Rohstoffkarten** in 5 offene Stapel neben den Spielplan. Mischt die **25 Entwicklungskarten** und legt sie verdeckt daneben. Legt die Karten **Längste Handelsstraße** und **Größte Rittermacht** sowie die 2 Würfel neben den Plan und stellt den **Räuber** auf die Wüste." }
+    players: { title: Spielfiguren, text: "Jede Person wählt eine Farbe und nimmt deren **5 Siedlungen, 4 Städte und 15 Straßen** (nicht mehr, nicht weniger) sowie eine Baukostenkarte. Behaltet eure Figuren vor euch." }
+    beginner-start: { title: Startrohstoffe und Startspieler, text: "Jede Person nimmt 1 Rohstoffkarte für jedes Landschaftsfeld neben ihrer Siedlung mit dem **weißen Stern**. Die **älteste Person** beginnt." }
+    placement-round-one: { title: "Gründungsphase, erste Runde", text: "Alle würfeln mit beiden Würfeln: Der höchste Wurf bestimmt, wer beginnt. **Im Uhrzeigersinn** setzt jede Person **1 Siedlung** auf eine freie Kreuzung und **1 Straße** daran. Die **Abstandsregel** gilt bereits: Keine Siedlung direkt neben einer anderen." }
+    placement-round-two: { title: "Gründungsphase, zweite Runde", text: "Wer in der ersten Runde zuletzt war, beginnt, danach geht es **gegen den Uhrzeigersinn** weiter: Jede Person setzt eine **zweite Siedlung** (beliebig, sie muss nicht mit der ersten verbunden sein) und eine Straße daran. Nehmt sofort 1 Rohstoffkarte für jedes Landschaftsfeld neben dieser zweiten Siedlung. Die Startperson, die zuletzt gesetzt hat, macht den ersten Zug." }
+    two-players: { title: Zwei Personen, text: "Catan wird zu dritt bis zu viert (oder zu fünft bis sechst) gespielt. Zu zweit nutzt ihr die Regeln **Catan zu zweit** aus Händler & Barbaren oder ein Szenario von Entdecker & Piraten, die eigene Zwei-Personen-Regeln haben." }
+    five-six-players: { title: Fünf oder sechs Personen, text: "Ihr braucht die **Ergänzung 5–6 Spieler** und die 5–6-Ergänzung jeder Erweiterung im Spiel (Seefahrer, Städte & Ritter, Händler & Barbaren, Entdecker & Piraten)." }
+    beginner-five-six: { title: Startaufstellung und 5–6 Personen, text: "Die Einsteigerkarte gilt nur für 3–4 Personen. Zu fünft oder sechst baut ihr stattdessen die große variable Insel der Ergänzung 5–6 Spieler (nächster Schritt) und setzt eure Startfiguren in 2 Runden wie bei der variablen Insel: Der höchste Wurf beginnt, Siedlung + Straße im Uhrzeigersinn, dann gegen den Uhrzeigersinn für die zweite Siedlung, die die Startrohstoffe bringt." }
+    five-six-board: { title: Große Insel (5–6 Personen), text: "Setzt die 4 Rahmenteile der Ergänzung in den Grundrahmen ein: je ein Meerteil an den Verbindungen 2 und 6, den 2:1-Wollhafen an Verbindung 3 und den 3:1-Hafen an Verbindung 5. Mischt alle **30 Landschaftsfelder** (Grundspiel + Ergänzung) verdeckt, legt sie wie in der Regel der Ergänzung aus und deckt sie dann auf, ohne ihre Reihenfolge zu ändern. Legt die **11 Häfen** zufällig aus. Verwendet nur die **28 Zahlenchips der Ergänzung** (A bis Zc): von einem Eckfeld aus in alphabetischer Reihenfolge spiralförmig gegen den Uhrzeigersinn zur Mitte, die Wüsten überspringend. Der Räuber beginnt auf einer der Wüsten." }
+    seafarers-board: { title: Rahmen und Häfen bei Seefahrer, text: "Baut den Rahmen aus den Seefahrer-Teilen und den Rahmenteilen des Grundspiels, gewendet auf ihre **reine Meerseite** (ihre aufgedruckten Häfen gelten nicht). Legt Felder und Zahlenchips genau wie auf dem Szenarioplan aus, mischt dann die **Hafenplättchen** des Szenarios verdeckt und legt sie zufällig auf die markierten Stellen. Verwendet bei Seefahrer nie die kleinen Häfen des Grundspiels. Jede Person nimmt außerdem die **15 Schiffe** ihrer Farbe; das schwarze **Piratenschiff** wartet neben dem Plan." }
+    seafarers-five-six: { title: Seefahrer mit 5–6 Personen, text: "Verwendet Plan und Materialtabelle desselben Szenarios im Heft **Seefahrer – Ergänzung 5–6 Spieler** (Die vier Inseln wird zu **Die sechs Inseln**). Ansonsten gelten die Regeln des Szenarios für 3–4 Personen." }
+    sf-new-shores-setup: { title: Auf zu neuen Ufern, text: "Baut die Hauptinsel wie eine variable Insel des Grundspiels auf, dann die kleinen Inseln des Plans (9 Hafenplättchen: 5 Spezialhäfen 2:1, 4 allgemeine Häfen 3:1). Legt **4 Catan-Chips** (8 bei 5–6 Personen) für die Sonderpunkte bereit. Der Räuber beginnt in der Wüste, der Pirat auf dem markierten Meerfeld. Die Startsiedlungen kommen auf die Hauptinsel." }
+    sf-four-islands-setup: { title: Die vier Inseln, text: "Legt die 4 Inseln des Plans aus (10 Hafenplättchen: 5 Spezialhäfen 2:1, 5 allgemeine Häfen 3:1) und legt **20 Catan-Chips** bereit. Der Räuber beginnt in einer Wüste, der Pirat auf dem markierten Meerfeld. Ihr dürft eure 2 Startsiedlungen auf dieselbe oder auf zwei verschiedene Inseln setzen: Das sind eure **Heimatinseln**." }
+    sf-fog-island-setup: { title: Die Nebelinsel, text: "Legt die große Insel, die kleinen Goldinseln und die sichtbaren Meerfelder aus. Lasst die **Nebelfelder** frei: Mischt ihre Felder verdeckt zu einem Stapel und ihre Zahlenchips verdeckt zu einem weiteren. Der Räuber beginnt auf einer Goldinsel, der Pirat auf dem markierten Meerfeld. Die Startsiedlungen kommen auf die große Insel." }
+    sf-through-the-desert-setup: { title: Durch die Wüste, text: "Legt die Karte des Plans aus und legt **4 Catan-Chips** bereit. Der Wüstengürtel trennt einen schmalen Landstreifen ab: Er und die kleinen Inseln sind **fremde Gebiete**. Die Startsiedlungen kommen auf den größeren Teil der Hauptinsel. Der Räuber beginnt in einer Wüste, der Pirat auf dem markierten Meerfeld." }
+    sf-forgotten-tribe-setup: { title: Das vergessene Volk, text: "Legt die Karte aus. Legt die **8 Catan-Chips** auf die markierten Küsten, die **6 Hafenplättchen** verdeckt auf ihre Plätze (dann umdrehen) und die obersten **4 Entwicklungskarten** verdeckt auf ihre Plätze. Die kleinen Inseln erhalten keinen Zahlenchip. Der Räuber beginnt in einer beliebigen Wüste, der Pirat auf dem markierten Meerfeld. Die Startsiedlungen kommen auf die Hauptinsel." }
+    sf-cloth-for-catan-setup:
+      title: Stoffe für Catan
+      text: |
+        Legt die Karte aus und legt **auf jede der 4 kleinen Inseln 2 Zahlenchips**, direkt auf eine Kreuzung: Jeder ist ein Dorf des vergessenen Volkes. Legt **5 Catan-Chips** (Stoffballen) neben jedes Dorf und 10 weitere als allgemeinen Vorrat. Der Räuber beginnt auf dem Ackerland mit der 12, der Pirat auf dem markierten Meerfeld. Nach den 2 üblichen Gründungsrunden setzt jede Person eine **dritte Siedlung**, beginnend mit der letzten Person im Uhrzeigersinn; die Startrohstoffe kommen von dieser dritten Siedlung.
+
+        Mit 5–6 Personen: 12 Dörfer mit je 5 Chips, ein allgemeiner Vorrat von 10, und der Räuber beginnt auf dem Ackerland mit der 11.
+    sf-pirate-islands-setup:
+      title: Die Pirateninseln
+      text: |
+        Legt die Karte aus. Baut die **Piratenfestungen** der westlichen Inseln: 3 Catan-Chips unter einer Siedlung der passenden Farbe. Jede mitspielende Farbe setzt außerdem 1 Siedlung und 1 Schiff wie abgebildet auf die östliche Insel. Das schwarze Schiff ist die **Piratenflotte**; es gibt keinen Räuber, und die Karten Längste Handelsstraße und Größte Rittermacht werden nicht verwendet. Nach den 2 üblichen Gründungsrunden auf der östlichen Insel hat jede Person dort 3 Siedlungen.
+
+        3 Personen: Entfernt die weißen Figuren und die Siegpunktkarten. 4 Personen: Siegpunktkarten zählen als Ritter. 5 Personen: Verwendet die braunen Figuren nicht.
+    sf-wonders-of-catan-setup: { title: Die Wunder von Catan, text: "Legt die Karte aus, legt die **Wunderkarten** neben den Plan und gebt jeder Person **1 Catan-Chip**. Keine Startsiedlung auf den kleinen Inseln, den farbigen Quadraten oder den Kreuzungen mit Ausrufezeichen. Der Räuber beginnt in einer Wüste; es gibt keinen Piraten. Mit 5–6 Personen stehen 7 statt 5 Wunder zur Wahl." }
+    sf-new-world-setup: { title: Neue Welt, text: "Mischt die aufgeführten Felder verdeckt und legt sie zufällig in den Rahmen, dann die Zahlenchips zufällig auf die Landfelder (nie zwei **6**/**8** nebeneinander: notfalls neu ziehen). Beginnend mit der ältesten Person legt jede reihum ein Hafenplättchen dort an, wo Land auf Meer trifft. Räuber und Pirat beginnen auf dem Rahmen. Ihr dürft eure 2 Startsiedlungen auf eine oder zwei Inseln setzen: Das sind eure **Heimatinseln**." }
+    tb-fishing-setup: { title: Die Fischer von Catan, text: "Baut eine variable Insel, ersetzt aber die Wüste durch den **See**: Legt ihn mit 6 zufälligen Feldern in den inneren Bereich, die übrigen 12 darum herum. Legt einen zufälligen **Fischgrund** auf jede der 6 markierten Küstenstellen des Rahmens. Mischt die Fischplättchen und den **alten Stiefel** verdeckt. Der Räuber beginnt neben dem Plan. Wessen zweite Siedlung an einen Fischgrund oder den See grenzt, zieht zusätzlich 1 Fischplättchen." }
+    tb-rivers-setup: { title: Die Flüsse von Catan, text: "Legt 2 Hügelland, 2 Weideland, 2 Gebirge und 1 Wüste in die Schachtel zurück. Legt die **2 Flussteile** wie abgebildet und die übrigen Felder zufällig aus. Legt den Chip **2** beiseite, verteilt die anderen wie üblich unter Auslassung der Sümpfe und legt dann die 2 auf das Feld mit der 12. Der Räuber beginnt auf einem Sumpf. Jede Person nimmt **3 Brücken**, eine Baukostenhilfe und ein Plättchen **Armer Catanier**. In der Gründungsphase dürfen Straßen nicht auf Brückenplätze; nehmt **1 Gold** für jede Siedlung oder Straße auf einem Flussteil." }
+    tb-merchant-trains-setup: { title: Die Karawanen, text: "Legt die Wüste in die Schachtel zurück, legt die **Wasserstelle** in die Mitte und die übrigen Felder zufällig darum herum. Die **Handelswagen** und der Räuber warten neben dem Plan (der Räuber kommt bei der ersten 7 oder dem ersten Ritter ins Spiel)." }
+    tb-barbarian-attack-setup: { title: Barbarenüberfall, text: "Legt 1 Wald, den Chip **11**, die Entwicklungskarten des Grundspiels, die Karte Größte Rittermacht und den Räuber in die Schachtel zurück. Legt die **Burg** und die Wüste wie abgebildet; 2 Hügelland, 2 Wald, 3 Weideland, 2 Ackerland und 1 Gebirge zufällig an die Küste; 1 Hügelland, 1 Wald, 1 Weideland, 2 Ackerland und 2 Gebirge nach innen. Legt die Zahlenchips wie abgebildet, dann 1 Barbaren auf die 2 und 1 auf die 12. Mischt die Entwicklungskarten des Szenarios. Jede Person nimmt ihre **6 Ritter**. Eure **zweite Gründung ist eine Stadt**: Nehmt 1 Rohstoff pro angrenzendem Feld." }
+    tb-traders-and-barbarians-setup: { title: Händler & Barbaren, text: "Legt 1 Weideland, 1 Ackerland, 1 Wüste, die Chips **2** und **12**, die Entwicklungskarten des Grundspiels, die Karte Längste Handelsstraße und den Räuber in die Schachtel zurück. Legt **Burg, Steinbruch und Glashütte**, die 9 **X**-Marker und 3 Barbaren wie abgebildet (Seiten ohne Wege an den Rahmen), nummeriert die übrigen Felder wie üblich. Stapelt die Warenplättchen nach ihrem Feld. Mischt die Entwicklungskarten des Szenarios. Jede Person nimmt **5 Gold**, ein Wagentableau mit dem Würfel im Loch ganz links und einen Wagen. Eure **zweite Gründung ist eine Stadt** (1 Rohstoff pro angrenzendem Feld), und euer Wagen startet dort." }
+    tb-five-six: { title: Händler & Barbaren mit 5–6 Personen, text: "Verwendet den Plan desselben Szenarios aus **Händler & Barbaren – Ergänzung 5–6 Spieler** (2 Seen beim Fischen, 2 Oasen bei den Karawanen, zusätzliche Burg, Steinbrüche und Glashütten…). Der Zug folgt den Regeln der **Spielerpaare** der Ergänzung 5–6 Spieler von 2023." }
+    ep-board: { title: Spielplan von Entdecker & Piraten, text: "Baut den Rahmen des Szenarios aus den Teilen des Grundspiels (verdeckt) und den beschrifteten Teilen von Entdecker & Piraten, wie im Szenariobeispiel gezeigt. Im Westen liegt die **Startinsel**; die beiden **unerforschten Gebiete** im Osten werden verdeckt gefüllt: Felder mit grünem Mond im Norden, mit orangefarbener Sonne im Süden, jeweils mit eigenem verdecktem Stapel Zahlenchips. Legt Rohstoffkarten, Würfel und **Gold** in den Vorrat. Keine Entwicklungskarten, keine Längste Handelsstraße oder Größte Rittermacht, keine Städte und kein Räuber." }
+    ep-land-ho-setup: { title: Land in Sicht!, text: "Legt die Felder und Zahlenchips des Grundspiels genau wie abgebildet auf die Startinsel. Jede Person nimmt 5 Siedlungen, 15 Straßen, 4 Hafensiedlungen, 3 Schiffe, 2 Siedler, **2 Gold** und eine Baukostenkarte. Die Startpositionen sind vorgegeben: Jede Farbe setzt 1 Hafensiedlung, 1 Siedlerschiff, 1 Siedlung und 1 Straße wie abgebildet. Nehmt 1 Rohstoff pro Feld an eurer Siedlung. 3 Personen: Lasst die vierte Farbe weg. 2 Personen: Die nicht gewählten Farben bleiben als Hindernisse liegen (nur ihre Siedlerschiffe werden entfernt)." }
+    ep-missions-setup: { title: Missionen und Figuren, text: "Jede Person nimmt 5 Siedlungen, 15 Straßen, 4 Hafensiedlungen, 3 Schiffe, 2 Siedler, 9 Mannschaften, 1 Piratenschiff, **2 Gold** und einen Marker pro Mission. Legt die Missionskarten des Szenarios und ihre Siegpunktkarten neben den Plan, jeden Marker auf das Feld **S**. Legt die Startinsel wie im Szenario gezeigt aus (ab Szenario 3 werden ihre Landschaftsfelder gemischt; die Zahlenchips bleiben wie abgebildet)." }
+    ep-pirate-lairs-setup: { title: Piratennester, text: "Gebt die 3 Goldfelder jeder Farbe in das passende unerforschte Gebiet. Mischt die **6 Piratennest-Plättchen** mit der Zahlenseite nach unten zu einem Stapel." }
+    ep-fish-setup: { title: Fische für Catan, text: "Ersetzt das Meerfeld D1 durch das Feld **Rat von Catan** (D2). Gebt die Fischschwarm-Felder in die unerforschten Gebiete und legt die **6 Fischschwärme** neben den Plan, dann würfelt: Passt der Wurf zu einem entdeckten Fischgrund, legt dort einen Schwarm ab." }
+    ep-spices-setup: { title: Gewürze für Catan, text: "Gebt die Gewürzfelder in die unerforschten Gebiete und legt die **24 Gewürzsäcke** neben den Plan." }
+    ep-free-setup: { title: Freie Gründung, text: "In der üblichen Gründungsreihenfolge setzt jede Person eine **Hafensiedlung** (auf eine umkreiste Kreuzung) und dann eine **Siedlung**, beide ohne Straße. Nehmt 1 Rohstoff pro Feld an eurer Siedlung. Wer zuletzt gesetzt hat, setzt dann eine Straße an die eigene Siedlung und ein **Siedlerschiff** an die eigene Hafensiedlung; die anderen folgen im Uhrzeigersinn. Zu zweit setzt jede Person außerdem eine neutrale Hafensiedlung und dann eine neutrale Siedlung." }
+    ep-five-six: { title: Entdecker & Piraten mit 5–6 Personen, text: "Mit der **Ergänzung 5–6 Spieler zu Entdecker & Piraten** (nur Szenarien 2 bis 5) baut ihr den großen Plan des Szenarios aus Teilen des Grundspiels, der Ergänzung 5–6 Spieler und von Entdecker & Piraten: 21 Landfelder offen und zufällig im weißen Bereich mit den Zahlenchips wie abgebildet, die **Papageien**- und **Gänse**-Felder verdeckt in ihren Gebieten, sonst Meerfelder. Missionsleisten ersetzen einige 3-Felder-Rahmenteile, und jede Mission bringt ein Bonus-Siegpunktplättchen. Wer am höchsten würfelt, nimmt den Marker **Person 1**, die dritte Person zu ihrer Linken den Marker **Person 2** (Spielerpaare)." }
+    five-six-supply: { title: Karten der Ergänzung (5–6 Personen), text: "Mischt die **25 Rohstoffkarten** und **9 Entwicklungskarten** der Ergänzung zu denen des Grundspiels und gebt den 2 neuen Farben (Grün und Braun) ihre Figuren und Baukostenkarten." }
+    cities-knights-choice: { title: Städte & Ritter, text: "Mit Städte & Ritter spielen? Die Erweiterung funktioniert am besten mit der Insel des Grundspiels oder einem Seefahrer-Szenario ohne Nebel und ohne viele kleine Inseln." }
+    event-cards-choice: { title: Ereigniskarten, text: "Die Ertragswürfel durch den Ereigniskartenstapel ersetzen?" }
+    friendly-robber-choice: { title: Der freundliche Räuber, text: "Mit der Variante des freundlichen Räubers spielen?" }
+    harbors-choice: { title: Häfen von Catan, text: "Mit dem Bonus Stärkste Häfen spielen?" }
+    catan-for-two: { title: Catan zu zweit, text: "Baut eine variable Insel. Jede Person nimmt **5 Handelsmarker**; die übrigen 10 kommen neben den Plan. Die Figuren von 2 nicht gewählten Farben werden zu **neutralen Mitspielern**: Setzt für jeden 1 neutrale Siedlung (ohne Straße) auf die in der Regel von Händler & Barbaren gezeigten Plätze und setzt dann eure eigenen Figuren wie üblich. Nehmt 2 Handelsmarker für jede eurer Siedlungen an der Wüste und 1 für jede an der Küste." }
+    placement-ships: { title: Start mit einem Schiff, text: "Eine Startsiedlung an der Küste darf statt einer Straße ein **Schiff** erhalten." }
+score:
+  categories:
+    settlements: { label: Siedlungen, hint: "Anzahl der Siedlungen auf dem Plan: je 1 Punkt" }
+    cities: { label: Städte, hint: "Anzahl der Städte auf dem Plan: je 2 Punkte" }
+    longest-road: { label: Längste Handelsstraße, hint: "1, wenn ihr die Karte Längste Handelsstraße habt (2 Punkte), sonst 0" }
+    largest-army: { label: Größte Rittermacht, hint: "1, wenn ihr die Karte Größte Rittermacht habt (2 Punkte), sonst 0" }
+    victory-cards: { label: Siegpunktkarten, hint: "Anzahl der Siegpunkt-Entwicklungskarten: je 1 Punkt" }
+    special-points: { label: Sonderpunkte Seefahrer, hint: "Catan-Chips unter euren Siedlungen, gesammelte Chips, Stoffpaare (1 Punkt pro 2)…, je nach Szenario" }
+    metropolises: { label: Metropolen, hint: "Anzahl der Metropolen: je +2 Punkte zusätzlich zur Stadt" }
+    defender: { label: Retter von Catan, hint: "Anzahl der Karten Retter von Catan: je 1 Punkt" }
+    merchant: { label: Händler, hint: "1, wenn ihr den Händler kontrolliert (1 Punkt), sonst 0" }
+    traders-points: { label: Punkte Händler & Barbaren, hint: "Boni aus Szenarien und Varianten: Stärkste Häfen +2, Reichster +1, Armer −2, Gefangenenpaare, gelieferte Waren, Wagenausbau, Gebäude zwischen Wagen…" }
+    harbor-settlements: { label: Hafensiedlungen, hint: "Anzahl der Hafensiedlungen: je 2 Punkte (Siedlungen werden oben gezählt)" }
+    missions: { label: Missionen, hint: "Punkte neben euren Markern auf den Missionskarten, plus 1 pro Missions-Siegpunktkarte" }
+  tiebreakRule: |
+    Ein Gleichstand ist normalerweise unmöglich: Die Partie endet, sobald jemand **während des eigenen Zuges die nötigen Punkte für den Sieg** hat, und diese Person gewinnt allein. Wer das Ziel im Zug einer anderen Person erreicht, muss bis zum eigenen Zug warten.
+
+    **Stoffe für Catan** (Seefahrer): Endet die Partie, weil nur noch 3 oder weniger Dörfer Stoff haben, gewinnt die Person mit den meisten Punkten; bei Gleichstand gewinnt, wer **mehr Stoff** hat.
+
+play:
+  turn:
+    roll: { title: 1. Rohstofferträge, text: "Würfelt mit beiden Würfeln. Jedes Feld mit dieser Zahl wirft Erträge ab: Jede angrenzende **Siedlung** bringt ihrem Besitzer **1 Karte**, jede **Stadt 2 Karten**. Ein Feld mit dem Räuber bringt nichts." }
+    seven: { title: Bei einer 7, text: "Niemand erhält Erträge. Wer **8 oder mehr** Rohstoffkarten hat, gibt die Hälfte ab (abgerundet). Dann versetzt ihr den **Räuber** auf ein anderes Feld (oder die Wüste) und zieht 1 zufällige Karte von einer Person mit einem Gebäude daneben." }
+    trade: { title: 2. Handel, text: "Handelt mit den anderen (nur mit euch, der aktiven Person) und/oder mit der Bank im Verhältnis **4:1** oder günstiger über einen eigenen Hafen (**3:1** oder **2:1**)." }
+    build: { title: 3. Bauen, text: "Baut Straßen, Siedlungen und Städte und kauft Entwicklungskarten. Gebt dann die Würfel nach links weiter. Variante: Nach dem Wurf in beliebiger Reihenfolge handeln und bauen." }
+    dev-card: { title: Entwicklungskarte, text: "Jederzeit während eures Zuges (auch vor dem Würfeln) dürft ihr **höchstens 1** Entwicklungskarte ausspielen, nie eine in diesem Zug gekaufte (außer Siegpunktkarten)." }
+    victory: { title: Sieg, text: "Wer **während des eigenen Zuges 10 Siegpunkte** (oder das Ziel des Szenarios bzw. der Erweiterung) erreicht, beendet die Partie sofort und gewinnt." }
+    special-build: { title: Sonderbauphase (5–6 Personen), text: "Nach jedem Zug darf jede andere Person im Uhrzeigersinn mit den Karten auf der Hand bauen: kein Handel, keine Entwicklungskarte, kein Schiff bewegen. Die 5–6-Ergänzungen von 2023 ersetzen das durch **Spielerpaare**: Die dritte Person links von der aktiven Person macht direkt danach eine Aktionsphase (Bauen und Handel nur mit der Bank)." }
+    ck-roll: { title: Würfeln bei Städte & Ritter, text: "Würfelt mit allen 3 Würfeln. **Schiff** auf dem Ereigniswürfel: Die Barbaren rücken 1 Feld vor (sie greifen an, wenn sie Catan erreichen). **Stadttor**: Wer auf dem Tableau dieser Farbe die Zahl des roten Würfels zeigt, zieht eine Fortschrittskarte. Dann Erträge: Eine Stadt an Wald, Weideland oder Gebirge bringt 1 Rohstoff + 1 Handelsware (Papier, Tuch, Münze)." }
+    ck-barbarians: { title: Barbarenangriff, text: "Stärke der Barbaren = Anzahl der Städte und Metropolen auf der Insel; Verteidigung = Stärke aller **aktiven** Ritter. Gewinnt die Verteidigung, erhält die stärkste Verteidigerin oder der stärkste Verteidiger einen Punkt als Retter von Catan (Gleichstand: Jede gleichauf liegende Person zieht eine Fortschrittskarte). Gewinnen die Barbaren, verlieren die schwächsten Verteidigenden (mit Städten) je eine Stadt. Danach werden alle Ritter inaktiv und das Schiff kehrt zum Start zurück." }
+    ep-movement: { title: Bewegungsphase (Entdecker & Piraten), text: "Nach Handel und Bau bewegt ihr eure Schiffe (je 4 Punkte, einmal +2 für 1 Wolle), ladet ein und aus, entdeckt Felder und setzt Siedler ab. Danach kein Handel und kein Bau mehr, außer dem Absetzen eines Siedlers." }
+    tb-end-of-turn: { title: Zugende (Händler & Barbaren), text: "Je nach Szenario: nach einer Abstimmung einen Wagen setzen, eure Ritter bewegen und Barbaren vertreiben oder euren Wagen fahren." }
+  actions:
+    road: { title: Straße, tag: Bauen, text: "**1 Lehm + 1 Holz.** Auf einen freien Weg, der an eure Straße, Siedlung oder Stadt anschließt." }
+    settlement: { title: Siedlung, tag: Bauen, text: "**1 Lehm + 1 Holz + 1 Wolle + 1 Getreide.** Auf eine freie Kreuzung, die eure Straße erreicht, ohne Siedlung oder Stadt auf den 3 Nachbarkreuzungen. 1 Punkt." }
+    city: { title: Stadt, tag: Bauen, text: "**3 Erz + 2 Getreide.** Ersetzt eine eurer Siedlungen (zurück in euren Vorrat). Bringt 2 Karten. 2 Punkte." }
+    development: { title: Entwicklungskarte, tag: Bauen, text: "**1 Erz + 1 Wolle + 1 Getreide.** Zieht die oberste Karte und haltet sie geheim." }
+    domestic-trade: { title: Handel mit Mitspielenden, tag: Handel, text: "Verhandelt frei über jeden Tausch von Rohstoffkarten. Die anderen dürfen nur mit euch handeln, nie untereinander; keine Geschenke und kein Tausch gleicher Rohstoffe." }
+    maritime-trade: { title: Handel mit der Bank, tag: Handel, text: "4 gleiche Rohstoffe gegen 1 beliebigen; **3:1** mit einem allgemeinen Hafen, **2:1** für den Rohstoff eines Spezialhafens." }
+    knight: { title: Ritter, tag: Entwicklung, text: "Versetzt den Räuber und zieht 1 zufällige Karte von einer benachbarten Person. Die Karte bleibt offen liegen: Wer zuerst **3 Ritter** hat, erhält die **Größte Rittermacht** (2 Punkte) und verliert sie an jemanden mit mehr Rittern." }
+    road-building: { title: Straßenbau, tag: Entwicklung, text: "Baut kostenlos 2 Straßen nach den normalen Bauregeln." }
+    year-of-plenty: { title: Erfindung, tag: Entwicklung, text: "Nehmt 2 beliebige Rohstoffkarten aus der Bank (gleiche oder verschiedene); ihr dürft sie in diesem Zug verwenden." }
+    monopoly: { title: Monopol, tag: Entwicklung, text: "Nennt einen Rohstoff; alle anderen geben euch alle ihre Karten dieser Sorte." }
+    victory-point: { title: Siegpunktkarte, tag: Entwicklung, text: "Zählt 1 Punkt. Haltet sie geheim, bis sie euch in eurem Zug auf 10 Punkte bringt (auch im Zug des Kaufs erlaubt)." }
+    ship: { title: Schiff, tag: Seefahrer, text: "**1 Holz + 1 Wolle.** Auf eine Meerkante an eurer Küstensiedlung oder -stadt oder an euren anderen Schiffen. Straße und Schiff verbinden sich nur über eine Siedlung." }
+    move-ship: { title: Schiff versetzen, tag: Seefahrer, text: "Einmal pro Zug während des Bauens: Versetzt das letzte Schiff einer **offenen** Linie (nicht in diesem Zug gebaut) an einen anderen erlaubten Platz. Nicht neben den Piraten." }
+    pirate: { title: Pirat, tag: Seefahrer, text: "Bei einer 7 oder einem Ritter versetzt ihr statt des Räubers den **Piraten** auf ein Meerfeld und raubt bei jemandem mit einem Schiff dort." }
+    knight-ck: { title: Ritter anwerben, tag: Städte & Ritter, text: "**1 Wolle + 1 Erz.** Ein einfacher Ritter, inaktiv, auf eine freie Kreuzung entlang eurer Straßen." }
+    activate-knight: { title: Ritter aktivieren, tag: Städte & Ritter, text: "**1 Getreide.** Dreht ihn auf seine aktive Seite; er kann in dem Zug, in dem er aktiviert wird, nicht handeln." }
+    promote-knight: { title: Ritter befördern, tag: Städte & Ritter, text: "**1 Wolle + 1 Erz.** Einfach zu stark; stark zu mächtig erfordert die Festung (blaue Stufe 3). Einmal pro Ritter und Zug." }
+    knight-actions: { title: Ritteraktionen, tag: Städte & Ritter, text: "Ein aktiver Ritter kann sich entlang eurer Straßen bewegen, einen schwächeren fremden Ritter vertreiben oder den Räuber von einem angrenzenden Feld verjagen (normal rauben). Danach wird er inaktiv." }
+    city-wall: { title: Stadtmauer, tag: Städte & Ritter, text: "**2 Lehm.** Unter eine Stadt (max. 3): +2 Karten für euer sicheres Handkartenlimit bei einer 7." }
+    city-improvement: { title: Stadtausbau, tag: Städte & Ritter, text: "Papier (Wissenschaft), Münze (Politik) oder Tuch (Handel): Stufe 1 kostet 1, jede weitere Stufe 1 mehr. Stufe 3 gibt eine Fähigkeit, Stufe 4 als Erstes eine Metropole (+2 Punkte), Stufe 5 sichert sie." }
+    progress-card: { title: Fortschrittskarten, tag: Städte & Ritter, text: "Spielt nach dem Wurf beliebig viele aus (den Alchemisten davor). Höchstens 4 auf der Hand; Siegpunktkarten werden sofort ausgespielt." }
+    gold-tb: { title: Gold ausgeben, tag: Händler & Barbaren, text: "Zweimal pro Zug 2 Gold für 1 beliebigen Rohstoff (Flüsse, Barbarenüberfall, Händler & Barbaren)." }
+    ep-build: { title: "Hafensiedlung, Siedler, Mannschaft", tag: Entdecker & Piraten, text: "**Hafensiedlung** 2 Getreide + 2 Erz (Ausbau einer Küstensiedlung, 2 Punkte). **Siedler** wie eine Siedlung. **Mannschaft** 1 Erz + 1 Wolle. **Schiff** 1 Holz + 1 Wolle, an einer Hafensiedlung." }
+    ep-trade: { title: Handel und Gold, tag: Entdecker & Piraten, text: "3:1 mit dem Vorrat (oder 3 gleiche Rohstoffe für 1 Gold); zweimal pro Zug 2 Gold für 1 Rohstoff. 1 Gold, wenn ein Wurf euch nichts bringt (außer bei einer 7)." }

@@ -1,0 +1,9 @@
+# Ark Nova has no score pad: everything is read on the Appeal and Conservation tracks of the board.
+# Victory Points = final appeal − target number (lowest appeal value of the scoring area where the
+# Conservation counter stands). The target number is entered as read on the board, with a −1 multiplier.
+categories:
+  - { id: appeal, label: Appeal, hint: "Final position of your Appeal counter, after Final Scoring cards and end-of-game sponsor effects" }
+  - { id: target, label: Target number, multiplier: -1, hint: "Lowest appeal value in the scoring area of your Conservation counter (after final scoring); it is subtracted" }
+  - { id: projects, label: Conservation projects supported (tiebreaker), multiplier: 0, hint: "Tiebreaker only, no points: number of player tokens taken from the left edge of your zoo map. Still tied: shared victory" }
+tiebreakers: [projects]
+lowestWins: false

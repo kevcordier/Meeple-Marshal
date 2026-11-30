@@ -1,0 +1,34 @@
+# Bloodlines: core content of the expansion as an optional module: steps grafted into the setup when it is chosen.
+steps:
+  - id: setup
+    title: Bloodlines
+    text: |
+      - Take the **7 Sardaukar Commanders** of one kind only (wooden or plastic: they are meant to be limited). Put one
+        on each of these spaces, leaving room for an Agent: **Sardaukar, Dutiful Service, Deliver Supplies, High
+        Council and Gather Support**. In a 4-player game, put a sixth on **Assembly Hall**; otherwise return it to the
+        box. The last one goes to the bank (for the *Sardaukar Standard* card).
+      - With Rise of Ix, its overlay covers Assembly Hall and Gather Support: put one Commander on **Dreadnought**
+        instead and, in a 4-player game, one on **Tech Negotiation**.
+      - Shuffle the **14 Sardaukar Commander Skills** face down and turn **4** face up.
+      - Add the **2 new Conflict cards** (I and II) to the others before building the Conflict deck.
+      - Shuffle the **15 Intrigue** and **25 Imperium** cards into their decks (before forming the Imperium Row),
+        leaving out those marked for the CHOAM or Tech Module unless you use them.
+    when: { players: { max: 4 } }
+    after: tech-module-choice
+  - id: rivals
+    title: Rivals and Bloodlines
+    text: >
+      Bloodlines adds 6 Rival cards (Kota Odax of Ix only in solo with the Tech Module). Shuffle its 2 Tuek's Sietch
+      House Hagal cards in only if a player uses Esmar Tuek. A Rival ignores Sardaukar Commanders until it has its
+      Swordmaster (see the Bloodlines rules).
+    when: { players: { max: 2 } }
+    after: rivals
+  - id: six-player
+    title: Bloodlines in the six-player game
+    text: >
+      Put the Sardaukar Commanders on **Military Support, Deliver Supplies, High Council, Assembly Hall and Gather
+      Support**, a sixth on the Sardaukar space of the Emperor board, the last one in the bank. Leave out the 2
+      *Fierce* Commander Skills. Suggested Allies: Chani, Duncan Idaho, Esmar Tuek for Muad'Dib; Count Hasimir
+      Fenring, Gaius Helen Mohiam, Piter De Vries for Shaddam; Steersman Y'rkoon or Kota Odax of Ix on either side.
+    when: { players: { min: 6 } }
+    after: six-player

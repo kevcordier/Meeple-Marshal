@@ -1,0 +1,80 @@
+steps:
+  map:
+    title: "Búsqueda de Volkare: dificultad y mapa"
+    text: |-
+      - **Duración**: 6 rondas (3 Días, 3 Noches).
+      - **Dificultad**: elegid un **nivel de Combate** (Osado / Heroico / Legendario) y un **nivel de Carrera** (Justo / Ajustado / Trepidante).
+      - **Mapa**: predefinido (ver la ilustración del reglamento), el campamento de Volkare opuesto al portal. Todas las losetas boca abajo salvo el campamento, la loseta del portal y sus 3 vecinas.
+      - **Losetas** (solitario / 2 / 3 / 4 jugadores): **8 / 9 / 11 / 12** de Campo, **2 / 2 / 3 / 3** Centrales con ciudad (más el campamento), **4 / 3 / 4 / 3** Centrales sin ciudad.
+      - **Nivel de las ciudades** (solitario / 2 / 3 / 4): Osado 3 / 4 / 4 / 5, Heroico 4 / 4 / 5 / 5, Legendario 4 / 5 / 5 / 6.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **sustituye al jugador ficticio**, pero cuenta como jugador: un dado más en la Fuente y una unidad más en la oferta (jugadores reales + 3).
+
+      - **Nivel** (solitario / 2 / 3 / 4): Osado 8 / 14 / 20 / 26, Heroico 10 / 18 / 26 / 34, Legendario 14 / 26 / 38 / 50. Repartid su ejército boca abajo junto a su ficha.
+      - Figura en la casilla del campamento, un dado de maná en su ficha.
+      - **Su mazo**: 16 Acciones básicas de un Héroe que no se juegue, los 4 Hechizos interactivos y **Heridas**: 20 / 16 / 12 (Justo / Ajustado / Trepidante) — o dejad que lo juegue el automa de la aplicación.
+      - **Unidades temerosas** (solitario / 2 / 3 / 4): Justo 1 / 2 / 3 / 4, Ajustado 2 / 3 / 4 / 5, Trepidante 3 / 4 / 5 / 6. Marcad tantos primeros huecos de la oferta de unidades con cristales de colores distintos.
+  cards:
+    title: Cartas y Habilidades
+    text: |-
+      - Retirad los 4 Hechizos interactivos del mazo de Hechizos: van al mazo de Volkare.
+      - Usad las fichas de Habilidad interactiva cooperativa en lugar de las competitivas.
+      - **Solitario**: elige al azar otro Héroe; tras cada una de tus subidas de nivel, añade una de sus Habilidades a la oferta común.
+  course:
+    title: "Búsqueda de Volkare: desarrollo"
+    text: |-
+      - **Tácticas**: como en el Regreso de Volkare (jugadores primero, Volkare al azar; solitario: retira tu Táctica usada en cada Día y Noche).
+      - Cuando Volkare llega a **3 casillas del portal**, este se cierra: un Héroe que esté en él queda eliminado y pasa a ser una casilla normal.
+      - **Frenarlo**: si antes de su próximo turno se eliminan al menos el doble de sus fichas que jugadores hay, pierde ese turno.
+      - **Perdéis** si Volkare entra en el portal y luego vuelve a moverse. **Ganáis** cuando todo su ejército queda destruido.
+automa:
+  name: Volkare (Búsqueda de Volkare)
+  intro: "La aplicación juega el mazo de Volkare: pulsad «Jugar su turno» en cada uno de sus turnos y aplicad la carta
+    mostrada. Antes de empezar, ajustad las Heridas según vuestro nivel de Carrera (20 / 16 / 12). El mazo contiene
+    las 16 Acciones básicas de un Héroe que no se juegue (4 por color) y los 4 Hechizos interactivos (uno por color
+    — ajustad si los vuestros difieren). Su mazo nunca se baraja: pasad simplemente a la ronda siguiente."
+  flipDeck:
+    colors:
+      wound:
+        label: Herida
+        text: "Volkare acampa: lanzad su dado de maná. Si el hueco de la oferta de unidades marcado con ese color aún tiene
+          una unidad, retiradla del juego (no se añade ninguna ficha a su ejército)."
+      green:
+        label: Acción verde
+        text: "Volved a lanzar un dado verde de la Fuente (de Día, uno dorado si no hay verde). Volkare avanza 1 casilla en
+          la dirección de este color en la carta de escenario, sobre losetas inexploradas sin revelarlas (fuera del
+          mapa: 1 casilla hacia el portal en su lugar). Junto al portal, siempre entra en él; si ya está en el
+          portal, gana. Un Héroe en su nueva casilla es atacado."
+      blue:
+        label: Acción azul
+        text: "Volved a lanzar un dado azul de la Fuente (de Día, uno dorado si no hay azul). Volkare avanza 1 casilla en la
+          dirección de este color en la carta de escenario, sobre losetas inexploradas sin revelarlas (fuera del
+          mapa: 1 casilla hacia el portal en su lugar). Junto al portal, siempre entra en él; si ya está en el
+          portal, gana. Un Héroe en su nueva casilla es atacado."
+      white:
+        label: Acción blanca
+        text: "Volved a lanzar un dado blanco de la Fuente (de Día, uno dorado si no hay blanco). Volkare avanza 1 casilla
+          en la dirección de este color en la carta de escenario, sobre losetas inexploradas sin revelarlas (fuera
+          del mapa: 1 casilla hacia el portal en su lugar). Junto al portal, siempre entra en él; si ya está en el
+          portal, gana. Un Héroe en su nueva casilla es atacado."
+      red:
+        label: Acción roja
+        text: "Volved a lanzar un dado rojo de la Fuente (de Día, uno dorado si no hay rojo). No se mueve: ataca al Héroe
+          adyacente con más Fama (si lo hay; empate: el anterior en el orden de ronda)."
+      green-spell:
+        label: Hechizo verde
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      blue-spell:
+        label: Hechizo azul
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      white-spell:
+        label: Hechizo blanco
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      red-spell:
+        label: Hechizo rojo
+        text: Volved a lanzar un dado rojo de la Fuente (de Día, uno dorado si no hay rojo). Como una carta de Acción roja,
+          pero si no hay ningún Héroe adyacente mira a 2 casillas (y vuelve a su casilla tras el combate).
+    emptyDeck: "Su mazo está vacío: no debería ocurrir en este escenario (siempre tiene cartas suficientes para llegar
+      al portal). Revisad la composición de su mazo."

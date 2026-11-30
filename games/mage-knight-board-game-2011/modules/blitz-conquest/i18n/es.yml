@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Conquista relámpago: mapa"
+    text: |
+      - **Duración**: 4 rondas (2 Días y 2 Noches).
+      - **Mapa**: en cuña con 2 o 3 jugadores (loseta inicial cara A), abierto limitado a 4 columnas con 4 (cara B).
+      - **Mazo de losetas**: **6 / 7 / 9** losetas de Campo (2 / 3 / 4 jugadores), tantas losetas Centrales con
+        ciudad como jugadores y una Central sin ciudad menos que jugadores.
+      - **Ciudades**: todas de **nivel 3**.
+  power:
+    title: "Conquista relámpago: poder extra"
+    text: |
+      - **Un dado más** en la Fuente y **una unidad más** en la oferta de lo habitual (también al renovar las ofertas).
+      - Cada Héroe empieza con **1 de Fama** y **+2 de Reputación** (+1 a la Influencia desde el inicio).
+      - Cada vez que cruces una línea del marcador de Fama, gana **1 de Fama adicional**.

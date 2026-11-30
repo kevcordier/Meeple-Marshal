@@ -1,0 +1,146 @@
+import { browser } from '$app/env';
+import { roundScore, type FlipDeckState, type RoundInput, type RoundsDef } from '@ubc/shared';
+
+/** Avancement du paquet automa : le même `seed` redonne le même paquet. */
+export interface AutomaProgress {
+	seed: number;
+	/** Carte retournée (-1 = aucune) */
+	index: number;
+	turn: number;
+	/** Flip-deck automa (automa.yml → flipDeck): the simulated deck, absent until it is started */
+	flip?: FlipDeckState;
+}
+
+/** Where a session stands: setup checklist first (optional), then the game itself. */
+export type SessionPhase = 'setup' | 'playing';
+
+/** Setup checklist state: the same seed + choices give back the same draw after a reload. */
+export interface SetupProgress {
+	/** Draw seed, known once the setup has been generated */
+	seed?: number;
+	/** Players' choices sent to the setup API (one id per slot, null = random) */
+	choices: Record<string, (string | null)[]>;
+	/** Ids of the setup steps already done */
+	done: string[];
+}
+
+/** Live round scores (`score.yml` → `rounds`): what each player entered, round by round. */
+export interface RoundTracker {
+	/** Completed rounds: `rounds[r][i]` is player `i`'s input for round `r + 1` */
+	rounds: RoundInput[][];
+	/** Round being entered, one input per player */
+	draft: RoundInput[];
+	/** Number of completed rounds when the players chose to play on after the target was reached */
+	continued?: number;
+}
+
+export const newTracker = (players: number): RoundTracker => ({
+	rounds: [],
+	draft: Array.from({ length: players }, () => ({}))
+});
+
+/** Each player's total over the completed rounds */
+export const trackerTotals = (def: RoundsDef, tracker: RoundTracker, players: number): number[] =>
+	Array.from({ length: players }, (_, i) =>
+		tracker.rounds.reduce((sum, round) => sum + roundScore(def, round[i] ?? {}), 0)
+	);
+
+/** Partie en cours, gardée dans le navigateur (survit à un rechargement ou une mise en veille). */
+export interface GameSession {
+	slug: string;
+	/** Missing on sessions saved before the setup phase existed: treated as 'playing' */
+	phase?: SessionPhase;
+	setup?: SetupProgress;
+	/** Noms dans l'ordre du tour (le premier commence la manche 1) */
+	players: string[];
+	/** Colour id of each player (`colors[i]` belongs to `players[i]`), see lib/colors.ts; shared colour = team */
+	colors?: string[];
+	/** Index (dans `players`) du premier joueur de la manche en cours */
+	first: number;
+	/** Index du joueur dont c'est le tour */
+	current: number;
+	/** Joueurs qui ont passé pendant la manche */
+	passed: number[];
+	round: number;
+	/** Horodatages en ms */
+	startedAt: number;
+	/** Chrono en pause depuis */
+	pausedAt?: number;
+	/** Temps total passé en pause */
+	pausedMs: number;
+	/** Partie terminée : le chrono est arrêté, en attente de la feuille de score */
+	endedAt?: number;
+	expansions: string[];
+	/** Modules tirés à la mise en place : la recherche de règles s'y limite */
+	modules?: string[];
+	automa?: AutomaProgress;
+	/** Live round scores, for games whose score.yml has `rounds` */
+	tracker?: RoundTracker;
+}
+
+const sessionKey = (slug: string) => `ubc:session:${slug}`;
+const PLAYERS_KEY = 'ubc:players';
+const COLORS_KEY = 'ubc:playerColors';
+
+function read<T>(key: string): T | undefined {
+	if (!browser) return undefined;
+	try {
+		const raw = localStorage.getItem(key);
+		return raw ? (JSON.parse(raw) as T) : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+function write(key: string, value: unknown) {
+	if (!browser) return;
+	try {
+		if (value === undefined) localStorage.removeItem(key);
+		else localStorage.setItem(key, JSON.stringify(value));
+	} catch {
+		// stockage plein ou désactivé : la partie continue sans être sauvegardée
+	}
+}
+
+export const loadSession = (slug: string) => read<GameSession>(sessionKey(slug));
+export const saveSession = (session: GameSession) => write(sessionKey(session.slug), session);
+export const clearSession = (slug: string) => write(sessionKey(slug), undefined);
+export const sessionPhase = (s: GameSession): SessionPhase => s.phase ?? 'playing';
+
+/** Noms de la dernière partie lancée, pour pré-remplir la suivante */
+export const lastPlayers = () => read<string[]>(PLAYERS_KEY) ?? [];
+export const lastColors = () => read<string[]>(COLORS_KEY) ?? [];
+export function rememberPlayers(names: string[], colors: string[]) {
+	write(PLAYERS_KEY, names);
+	write(COLORS_KEY, colors);
+}
+
+/** Temps de jeu, pauses déduites */
+export function elapsedMs(s: GameSession, now: number): number {
+	const end = s.endedAt ?? s.pausedAt ?? now;
+	return Math.max(0, end - s.startedAt - s.pausedMs);
+}
+
+export const durationMinutes = (s: GameSession, now: number) => Math.max(1, Math.round(elapsedMs(s, now) / 60_000));
+
+/** 3725000 → « 1:02:05 », 65000 → « 01:05 » */
+export function formatClock(ms: number): string {
+	const total = Math.floor(ms / 1000);
+	const h = Math.floor(total / 3600);
+	const mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+	const ss = String(total % 60).padStart(2, '0');
+	return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+/** Index des joueurs dans l'ordre de passage de la manche (à partir du premier joueur) */
+export const roundOrder = (s: GameSession) => s.players.map((_, i) => (s.first + i) % s.players.length);
+
+/** Prochain joueur (sens du tour) qui n'a pas passé ; undefined si tout le monde a passé */
+export function nextPlayer(s: GameSession): number | undefined {
+	const n = s.players.length;
+	for (let k = 1; k <= n; k++) {
+		const i = (s.current + k) % n;
+		if (!s.passed.includes(i)) return i;
+	}
+	return undefined;
+}

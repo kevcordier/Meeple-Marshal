@@ -1,0 +1,33 @@
+steps:
+  map:
+    title: "Coopération éclair : carte"
+    text: |
+      - **Durée** : 4 rounds (2 Jours et 2 Nuits).
+      - **Carte** : entièrement ouverte (tuile de départ face B).
+      - **Pioche de tuiles** : **7 / 8** tuiles Campagne (2 / 3 joueurs), **2 / 3** tuiles Centrales avec cité
+        (autant que de joueurs) et **1 / 2** tuiles Centrales sans cité (une de moins que de joueurs).
+      - **Cités**, dans l'ordre de révélation : niveaux **5 et 8** (2 joueurs) ou **5, 8 et 11** (3 joueurs).
+  dummy:
+    title: Joueur fictif
+    text: |
+      Tirez au hasard un Héros **non** joué comme **joueur fictif** : carte Héros, jeton d'ordre du round et 16
+      cartes Action de base seulement. Donnez-lui **3 cristaux** des couleurs des points en bas de sa carte Héros et
+      mélangez son deck. Il ne compte pas pour le nombre de dés de mana ni d'unités.
+  cards:
+    title: "Coopération éclair : cartes et Compétences"
+    text: >
+      Retirez de la pioche de Sorts les 4 Sorts interactifs (ceux qui gênent les autres
+      joueurs : Mana Meltdown, Mana Claim, Mind Read, Energy Flow en VO), et la Compétence interactive compétitive de chaque Héros.
+  power:
+    title: "Coopération éclair : surcroît de puissance"
+    text: |
+      - Lancez **un dé de plus** dans la Source et révélez **une unité de plus** dans l'offre que d'habitude.
+      - Chaque Héros commence avec **1 Renommée** et **+2 Réputation** (bonus de +1 à l'Influence dès le départ).
+      - Chaque fois que vous franchissez une ligne de la piste de Renommée, gagnez **1 Renommée de plus**.
+  tactics:
+    title: "Coopération éclair : Tactiques"
+    text: |
+      - À chaque round, le **joueur fictif prend d'abord une Tactique au hasard**, puis les joueurs choisissent.
+      - À la fin de chaque Jour et de chaque Nuit, mettez-vous d'accord sur **une Tactique utilisée par un joueur**
+        (pas le joueur fictif) et retirez-la du jeu (inutile au dernier Jour et à la dernière Nuit).
+      - Tous les joueurs forment une seule équipe (règles d'équipe).

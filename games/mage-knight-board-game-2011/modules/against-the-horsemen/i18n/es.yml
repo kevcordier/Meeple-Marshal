@@ -1,0 +1,14 @@
+steps:
+  map:
+    title: "Contra los Jinetes: mapa especial"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Mapa especial**: loseta de Campo 1 boca arriba en el centro (su claro es la casilla inicial, un portal), 6 de Campo boca abajo alrededor y luego 4 de Campo, 4 Centrales sin ciudad y 4 con ciudad boca abajo (ver la ilustración). Ciudades de nivel 1.
+      - Poned los 4 Jinetes boca abajo, uno en cada Central sin ciudad, a 6 casillas del centro. Nivel de los Jinetes: solitario 2, competitivo = jugadores, cooperativo = jugadores + 2.
+      - **Reglas Relámpago**: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por nivel ganado, un dado más en la Fuente y una unidad más en la oferta.
+  rules:
+    title: "Contra los Jinetes: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día y de la primera Noche, retirad una Táctica usada por un jugador; reglas de equipo (un solo equipo).
+      - Al final de cada ronda salvo la última, cada Jinete avanza **2 casillas** hacia el centro (cualquier casilla). Al final de la ronda 3, los supervivientes inician el ritual: el centro se vuelve un lugar fortificado, un Héroe allí queda eliminado y entrar obliga a combatirlos a todos.
+      - **Final**: todos los Jinetes derrotados → un último turno (no para el ficticio).

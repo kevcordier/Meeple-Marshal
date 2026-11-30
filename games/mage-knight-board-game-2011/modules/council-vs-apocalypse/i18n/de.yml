@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "Der Rat gegen die Apokalypse: Karte"
+    text: |-
+      - **Dauer**: 6 Runden (3 Tage, 3 Nächte). **Karte** (2 / 3 / 4): Keil, Keil, vollständig offen.
+      - **Landplättchen** 7 / 9 / 12: immer Plättchen 9, dann genau 4 / 5 / 6 weitere mit Magierturm oder Burg und 2 / 3 / 5 ohne. **Kernplättchen mit Stadt** 3 (blau, weiß, rot), Stufe Spieler + 2. **Ohne Stadt** 1 / 2 / 3.
+      - Vor der Taktikwahl in Runde 1 wählt jeder eine Seite: **Rat** (blau), **Apokalypse** (rot) oder **unabhängig** (weiß), offen oder geheim mit Manamarkern.
+  rules:
+    title: "Der Rat gegen die Apokalypse: Regeln"
+    text: |-
+      - Von einem Fraktionsmitglied eroberte Burgen und Magiertürme gehören der ganzen Fraktion; andere müssen sie angreifen (halber Ruhm, sie ersetzen den Schild). Die blaue Stadt ist mit dem Rat verbündet, die rote mit der Apokalypse, die weiße ist unabhängig.
+      - **Ende**: 2 der 3 Städte erobert → jeder hat noch einen letzten Zug. **Wertung**: Entfernt Rats-Schilde von der blauen und Apokalypse-Schilde von der roten Stadt; fiel die blaue Stadt, teilen sich die Apokalypse-Spieler 24 Ruhm (Unabhängige je 12); fiel die rote, teilen sich die Rats-Spieler 24 (Unabhängige je 12).

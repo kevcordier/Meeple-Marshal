@@ -1,0 +1,2 @@
+steps:
+  friendly-robber-rule: { title: Le voleur bienveillant, text: "Rappel : le voleur ne peut pas être déplacé sur une tuile touchant un bâtiment d'un joueur qui n'a que **2 points**. Si aucune tuile n'est autorisée, il va sur le désert et vole un joueur voisin ayant plus de 2 points." }

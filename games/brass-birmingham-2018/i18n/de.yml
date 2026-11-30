@@ -1,0 +1,133 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Brass: Birmingham"
+description: >
+  Baue während der Industriellen Revolution ein Industrieimperium in den
+  West Midlands auf. Erweitere in der Kanal-Ära und der Eisenbahn-Ära dein
+  Netzwerk, baue Spinnereien, Kohleminen, Töpfereien und Brauereien und
+  verkaufe deine Waren an ferne Händler. Ein Wirtschaftsstrategiespiel für
+  2 bis 4 Personen.
+  Von Gavan Brown, Matt Tolman und Martin Wallace (Roxley, 2018).
+setup:
+  steps:
+    board:
+      title: Spielplan
+      text: >
+        Lege den Spielplan mit der Tag- oder Nachtseite nach oben in die Tischmitte (beide Seiten spielen sich
+        gleich). Das Geld bildet die Bank; Kohlewürfel, Eisenwürfel und Bierfässer bilden den allgemeinen Vorrat.
+    cards-2p:
+      title: Karten und Händler entfernen (2 Personen)
+      text: >
+        Lege alle Orts- und Industriekarten sowie alle Händlerplättchen, die für **3 oder 4 Personen** markiert
+        sind, in die Schachtel zurück (Markierung in der Kartenecke bzw. am oberen Rand der Händlerplättchen).
+        Die Karten der blauen und türkisen Orte sind nicht im Stapel (40 Karten
+        bleiben übrig), an diesen Orten darf aber trotzdem gebaut werden.
+    cards-3p:
+      title: Karten und Händler entfernen (3 Personen)
+      text: >
+        Lege alle Orts- und Industriekarten sowie alle Händlerplättchen, die für **4 Personen** markiert sind,
+        in die Schachtel zurück. Die Karten der türkisen Orte sind nicht im
+        Stapel (54 Karten bleiben übrig), an diesen Orten darf aber trotzdem gebaut werden.
+    cards-4p:
+      title: Karten und Händler (4 Personen)
+      text: Alle 64 Orts- und Industriekarten und alle 9 Händlerplättchen werden verwendet.
+    draw-deck:
+      title: Nachziehstapel und Jokerkarten
+      text: >
+        Lege die 4 Joker-Ortskarten und die 4 Joker-Industriekarten offen in zwei getrennten Stapeln auf ihre
+        Kartenfelder. Mische die übrigen Karten zu einem verdeckten Nachziehstapel.
+    merchants:
+      title: Händlerplättchen
+      text: >
+        Mische die Händlerplättchen und lege je eines offen auf jedes Händlerfeld, das für eure Personenzahl
+        markiert ist (zu zweit bleiben Warrington und Nottingham leer, zu dritt bleibt Nottingham leer). Stelle
+        **1 Bierfass** neben jedes Händlerplättchen, das Waren zeigt (nicht neben leere Plättchen).
+    markets:
+      title: Kohle- und Eisenmarkt
+      text: >
+        Fülle den Kohlemarkt mit schwarzen Würfeln und lass dabei **ein £1-Feld** frei. Fülle den Eisenmarkt mit
+        orangefarbenen Würfeln und lass dabei **beide £1-Felder** frei.
+    player-mats:
+      title: Mitspielende
+      text: >
+        Wähle eine Farbe und nimm das zugehörige Spielertableau, das Charakterplättchen, 14 Verbindungsplättchen
+        und die Industrieplättchen. Staple die Industrieplättchen auf die passenden Felder des Tableaus, niedrigste
+        Stufe oben, weiße Seite nach oben. Nimm **£17** aus der Bank. Setze deinen SP-Marker auf **0** und deinen
+        Einkommensmarker auf Feld **10** der Fortschrittsleiste (Einkommensstufe £0).
+    hands:
+      title: Starthand
+      text: >
+        Alle ziehen **8 Karten** als verdeckte Hand und dann 1 weitere Karte, die verdeckt als Beginn ihres
+        Ablagestapels hingelegt wird.
+    turn-order:
+      title: Spielreihenfolge
+      text: >
+        Mische die Charakterplättchen und lege sie in zufälliger Reihenfolge auf die Spielreihenfolgeleiste. Die
+        Kanal-Ära beginnt.
+score:
+  categories:
+    victory-points: { label: Siegpunkte, hint: "Endposition deines Markers auf der Fortschrittsleiste" }
+  tiebreakRule: >
+    Von den gleichauf liegenden Spielern gewinnt, wer die höchste **Einkommensstufe** hat. Weiterhin Gleichstand: Wer am
+    meisten **Geld** übrig hat, gewinnt. Weiterhin Gleichstand: Der Sieg wird geteilt.
+play:
+  turn:
+    actions:
+      title: 1. Aktionen ausführen
+      text: >
+        In Spielreihenfolge führst du **2 Aktionen** aus (nur **1** in der allerersten Runde der Kanal-Ära). Lege
+        für jede Aktion 1 Karte ab; dieselbe Aktion darfst du zweimal ausführen. Lege das ausgegebene Geld auf dein
+        Charakterplättchen.
+    refill:
+      title: 2. Hand auffüllen
+      text: Ziehe wieder auf 8 Karten nach. Ist der Nachziehstapel leer, wird die Hand jede Runde kleiner.
+    turn-order:
+      title: 3. Neue Spielreihenfolge
+      text: >
+        Wer am wenigsten ausgegeben hat, beginnt die nächste Runde, wer am meisten ausgegeben hat, ist zuletzt dran
+        (bei Gleichstand bleibt die Reihenfolge erhalten). Legt das Geld auf den Charakterplättchen in die Bank zurück.
+    income:
+      title: 4. Einkommen
+      text: >
+        Alle erhalten ihre Einkommensstufe (bei negativer Stufe zahlst du sie). Kannst du nicht zahlen, verkaufe
+        Industrieplättchen für die Hälfte ihrer Kosten (abgerundet) zurück und verliere dann 1 SP pro noch fehlendem
+        £1. Nach der letzten Runde des Spiels gibt es kein Einkommen.
+    era-end:
+      title: Ende einer Ära
+      text: >
+        Sind alle Hände leer: Wertet die Verbindungen (1 SP pro Verbindungssymbol in den verbundenen Orten), dann
+        die umgedrehten Industrieplättchen. Entfernt nach der Kanal-Ära alle Verbindungen und Plättchen der Stufe 1
+        vom Spielplan, füllt das Händlerbier auf, mischt alle Ablagestapel zu einem neuen Nachziehstapel und zieht
+        je 8 Karten.
+  actions:
+    build:
+      title: Bauen
+      text: >
+        Ortskarte: Baue in dieser Stadt. Industriekarte: Baue diese Industrie in deinem Netzwerk. Bezahle die Kosten
+        auf dem Tableau, verbrauche Kohle und Eisen, nimm das niedrigste Plättchen. Kanal-Ära: ein Plättchen pro Ort
+        und Person.
+    network:
+      title: Netzwerk ausbauen
+      text: >
+        Lege eine Verbindung neben dein Netzwerk. Kanal-Ära: 1 Kanal für £3. Eisenbahn-Ära: 1 Schiene für £5 + 1
+        Kohle oder 2 Schienen für £15 + 2 Kohle + 1 Bier aus einer Brauerei.
+    develop:
+      title: Entwickeln
+      text: >
+        Entferne 1 oder 2 Plättchen der niedrigsten Stufe von deinem Tableau und verbrauche je 1 Eisen. Töpfereien mit
+        Glühbirne können nicht entwickelt werden.
+    sell:
+      title: Verkaufen
+      text: >
+        Drehe Baumwollspinnereien, Manufakturen oder Töpfereien um, die mit einem Händler verbunden sind, der sie
+        kauft, und bezahle das abgebildete Bier. Händlerbier bringt dessen Bonus. Erhöhe dein Einkommen.
+    loan:
+      title: Kredit aufnehmen
+      text: Nimm £30 und setze deinen Einkommensmarker 3 Einkommensstufen zurück (nicht unter Stufe −10).
+    scout:
+      title: Erkunden
+      text: >
+        Lege 3 Karten ab, um 1 Joker-Ortskarte und 1 Joker-Industriekarte zu nehmen (nicht, wenn du schon eine
+        Jokerkarte hast).
+    pass:
+      title: Passen
+      text: Lege eine Karte ab und tu nichts.

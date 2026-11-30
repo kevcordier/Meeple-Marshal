@@ -1,0 +1,23 @@
+# French translation of the Rise of Ix core steps, keyed by the ids of modules/tech-tiles/setup.yml.
+steps:
+  setup:
+    title: "L'Avènement d'Ix"
+    text: |
+      - Pliez en deux le **plateau additionnel CHOAM** et posez-le uniquement sur le coin supérieur droit du plateau :
+        il ajoute la piste de Transport, Transport interstellaire et Contrebande, et recouvre Salle de l'Assemblée et
+        Rallier des soutiens.
+      - Placez le **plateau d'Ix** à côté du plateau de jeu. Mélangez les **18 tuiles Technologie** face cachée en 3 piles
+        de 6 sur ses emplacements et retournez face visible la tuile du dessus de chaque pile.
+      - Ces plateaux n'ont pas de postes d'observation imprimés : jouez comme si chacun en avait un, l'un relié à Transport
+        interstellaire et Contrebande, l'autre à Négociation technologique et Cuirassé.
+      - Mélangez les **17 cartes Intrigue** et les **35 cartes Imperium** de L'Avènement d'Ix dans leurs pioches avant de
+        former la Rangée de l'Imperium. Laissez de côté ses cartes Conflit (recommandé : elles rendent les icônes de bataille plus
+        difficiles à apparier).
+      - Chaque joueur prend ses **2 cuirassés** (dans sa réserve personnelle) et place son disque **cargo** sur la case du
+        bas de la piste de Transport.
+  rivals:
+    title: "Rivaux et L'Avènement d'Ix"
+    text: >
+      Mélangez les 9 cartes Maison Hagal de L'Avènement d'Ix dans la pioche Maison Hagal. En solo, retirez les 2 cartes
+      Cuirassé marquées 2P. À deux joueurs, retirez les 4 cartes marquées 1P (2 Cuirassé, 2 Négociation technologique).
+      Le Prince Rhombur Vernius et le Vicomte Hundro Moritani peuvent aussi servir de Rivaux en solo.

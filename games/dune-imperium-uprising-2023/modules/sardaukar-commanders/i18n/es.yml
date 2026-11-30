@@ -1,0 +1,29 @@
+# Spanish translation of the Bloodlines core steps, keyed by the ids of modules/sardaukar-commanders/setup.yml.
+steps:
+  setup:
+    title: Bloodlines
+    text: |
+      - Toma los **7 Comandantes Sardaukar** de un solo tipo (de madera o de plástico: están pensados para ser
+        limitados). Pon uno en cada una de estas casillas, dejando sitio para un Agente: **Sardaukar, Servicio leal,
+        Entregar suministros, Alto Consejo y Reunir apoyos**. En una partida de 4 jugadores, pon un sexto en la
+        **Sala de Asambleas**; si no, devuélvelo a la caja. El último va al banco (para la carta *Sardaukar Standard*).
+      - Con Rise of Ix, su lámina cubre la Sala de Asambleas y Reunir apoyos: pon en su lugar un Comandante en
+        **Acorazado** y, en una partida de 4 jugadores, uno en **Negociación tecnológica**.
+      - Baraja boca abajo las **14 Habilidades de Comandante** y pon **4** boca arriba.
+      - Añade las **2 cartas de Conflicto nuevas** (I y II) a las demás antes de formar el mazo de Conflicto.
+      - Baraja las **15 cartas de Intriga** y las **25 cartas del Imperium** en sus mazos (antes de formar la Fila del
+        Imperium), dejando fuera las marcadas para el Módulo CHOAM o el Módulo Tecnológico salvo si los usáis.
+  rivals:
+    title: Rivales y Bloodlines
+    text: >
+      Bloodlines añade 6 cartas de Rival (Kota Odax de Ix solo en solitario con el Módulo Tecnológico). Baraja sus 2
+      cartas de la Casa Hagal del Sietch de Tuek solo si un jugador usa a Esmar Tuek. Un Rival ignora los Comandantes
+      Sardaukar hasta que tiene su Maestro de Espadas (consulta las reglas de Bloodlines).
+  six-player:
+    title: Bloodlines en la partida de seis jugadores
+    text: >
+      Pon los Comandantes Sardaukar en **Apoyo militar, Entregar suministros, Alto Consejo, Sala de Asambleas y
+      Reunir apoyos**, un sexto en la casilla Sardaukar del tablero del Emperador y el último en el banco. Deja fuera
+      las 2 Habilidades de Comandante *Fierce*. Aliados sugeridos: Chani, Duncan Idaho y Esmar Tuek para Muad'Dib;
+      el Conde Hasimir Fenring, Gaius Helen Mohiam y Piter De Vries para Shaddam; el Timonel Y'rkoon o Kota Odax de
+      Ix en cualquiera de los dos bandos.

@@ -1,0 +1,7 @@
+steps:
+  rules:
+    title: Desafío de Conquista en solitario
+    text: |-
+      - Jugad la **Conquista en solitario** (6 rondas, ciudades de nivel 5 y 8, jugador ficticio y sus reglas de Tácticas), añadiendo las losetas y la Habilidad apartada de tu Héroe según el reglamento.
+      - En nivel 2, toma la Habilidad apartada en lugar de revelar dos; en niveles 4, 6, 8 y 10, toma una de tus dos Habilidades reveladas (no de la oferta común).
+      - **Victoria**: las dos ciudades conquistadas **y** el objetivo extra de tu Héroe cumplido (ver el capítulo de reglas).

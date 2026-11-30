@@ -1,0 +1,20 @@
+steps:
+  beagle-5-beach:
+    title: "Beagle 5: neue Insel"
+    text: |
+      - Strandplättchen und Lagerplättchen am üblichen Start; Ereignisstapel aus 8 Karten; 3 Abenteuerstapel;
+        9 Basis- + 5 zufällige Erfindungen; alle Entdeckungsmarker verdeckt gemischt. Keine Wrackkarte; zieht in
+        Runde 1 eine Ereigniskarte.
+      - Legt die **9 Strandkarten** verdeckt in einem 3 × 3-Raster aus.
+      - Messer, Seil und Topf sind zu Beginn gebaut; Waffenstärke **1**.
+      - Werft die Entdeckungs- und Entschlossenheitsmarker aus Szenario 4 ab. Legt haltbare Nahrung und
+        Entschlossenheitsmarker in Höhe der Charakterzahl (mit Darwin) in die verfügbaren Ressourcen.
+      - **Darwin-Marker** aus den Kulturpunkten von Szenario 4: 1-5 KuP → 1, 6-11 → 2, 12+ → 3.
+  beagle-5-sickness:
+    title: "Beagle 5: Krankheit"
+    text: |
+      - Mischt **1 Krankheitskarte pro Charakter** (mit Darwin) in den Ereignisstapel.
+      - Heilt alle vollständig, dann erleidet jeder Charakter **4 Wunden** (Moralpfeile ignorieren).
+      - Startmoral: **-1** (1 Spieler), **-2** (2), **-3** (3), **-3 und je 1 Wunde mehr** (4).
+      - Würfelt einen W6 pro Satz einzigartiger Ressourcen: 1-2 Vogel, 3-4 Fisch, 5-6 Holz; deckt jede beschädigte
+        Ressource in der Szenariotabelle mit einem schwarzen Marker ab.

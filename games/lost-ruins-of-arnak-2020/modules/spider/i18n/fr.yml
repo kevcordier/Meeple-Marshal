@@ -1,0 +1,7 @@
+steps:
+  dark-tablets:
+    title: Réserve de tablettes sombres
+    text: "Placez **{players} tablette(s) sombre(s)** (une par joueur) dans chaque emplacement de tablettes sombres sous les sites. Remettez le reste dans la boîte."
+  rival:
+    title: Rival sur le Temple de l'Araignée
+    text: "Mélangez la **tuile Action du Temple de l'Araignée** dans la pile du rival (11 tuiles). La réserve de tablettes sombres est mise en place comme à 2 joueurs."

@@ -1,0 +1,93 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Azul
+description: >
+  Décorez les murs du palais royal d'Évora en récupérant des carreaux colorés sur les
+  fabriques et en complétant des motifs sur votre plateau, tout en évitant les carreaux
+  qui tombent au plancher. Un jeu abstrait léger de draft ouvert et de pose de tuiles
+  pour 2 à 4 joueurs. De Michael Kiesling (Next Move Games, 2017).
+setup:
+  pools:
+    wall-side:
+      colored-wall: { name: Mur coloré, description: "Chaque carreau a une case fixe sur le mur. Partie standard, conseillée pour vos premières parties." }
+      gray-wall: { name: Mur gris (variante), description: "Vous choisissez la case de chaque carreau dans sa ligne, mais aucune couleur ne peut se répéter dans une ligne ni une colonne." }
+  steps:
+    wall-side:
+      title: Plateaux des joueurs
+      text: >
+        Donnez à chaque joueur un plateau, tous sur la **même face**, et un marqueur de score sur la case **0** de sa
+        piste de score.
+    factories-2p:
+      title: Fabriques
+      text: Placez **5** fabriques en cercle, en laissant de la place au milieu pour le centre de la table.
+    factories-3p:
+      title: Fabriques
+      text: Placez **7** fabriques en cercle, en laissant de la place au milieu pour le centre de la table.
+    factories-4p:
+      title: Fabriques
+      text: Placez les **9** fabriques en cercle, en laissant de la place au milieu pour le centre de la table.
+    bag:
+      title: Sac de carreaux
+      text: Mettez les **100 carreaux** (20 de chacune des 5 couleurs) dans le sac et mélangez-les.
+    first-player:
+      title: Premier joueur et fabriques
+      text: >
+        Le joueur qui a visité le Portugal le plus récemment prend le **marqueur premier joueur**, puis pioche des
+        carreaux au hasard pour remplir chaque fabrique avec exactement **4 carreaux**.
+    cleanup:
+      title: Rangement
+      text: Rangez dans la boîte les plateaux, marqueurs de score et fabriques inutilisés. Gardez le couvercle de la boîte à portée pour les carreaux défaussés.
+score:
+  categories:
+    wall: { label: Piste de score, hint: "Votre score sur le plateau à la fin de la dernière phase de décoration (points des carreaux moins les pénalités du plancher)" }
+    rows: { label: Lignes complètes, hint: "Nombre de lignes horizontales complètes de 5 carreaux (2 points chacune)" }
+    columns: { label: Colonnes complètes, hint: "Nombre de colonnes verticales complètes de 5 carreaux (7 points chacune)" }
+    colors: { label: Couleurs complètes, hint: "Nombre de couleurs dont les 5 carreaux sont sur votre mur (10 points chacune)" }
+  tiebreakRule: >
+    Le joueur à égalité qui a le plus de **lignes horizontales complètes** l'emporte. Nouvelle égalité : les joueurs se
+    partagent la victoire.
+play:
+  turn:
+    factory-offer:
+      title: 1. Offre des fabriques
+      text: >
+        Le détenteur du marqueur premier joueur le place au centre et joue en premier, puis on continue dans le sens
+        horaire. À votre tour, prenez des carreaux (voir les actions) et placez-les. La phase se termine quand toutes
+        les fabriques et le centre sont vides.
+    wall-tiling:
+      title: 2. Décoration du mur
+      text: >
+        Tous en même temps, de haut en bas : déplacez le carreau le plus à droite de chaque ligne de motif
+        **complète** sur votre mur et marquez-le. Défaussez les autres carreaux de ces lignes dans le couvercle ; les
+        lignes incomplètes restent. Perdez ensuite les pénalités du plancher (**-1 -1 -2 -2 -2 -3 -3**, jamais sous
+        0) et videz-le.
+    next-round:
+      title: 3. Manche suivante ou fin
+      text: >
+        Si quelqu'un a complété une **ligne horizontale de 5**, la partie s'arrête : ajoutez les bonus (ligne +2,
+        colonne +7, couleur complète +10). Sinon, le détenteur du marqueur premier joueur remplit chaque fabrique avec
+        4 carreaux (remplissez le sac avec le couvercle s'il est vide).
+  actions:
+    take-factory:
+      title: Prendre sur une fabrique
+      tag: Option A
+      text: >
+        Prenez **tous** les carreaux d'une couleur sur une fabrique et poussez le reste de cette fabrique au centre.
+    take-center:
+      title: Prendre au centre
+      tag: Option B
+      text: >
+        Prenez tous les carreaux d'une couleur au centre. Le premier joueur à le faire dans la manche prend aussi le
+        marqueur premier joueur et le pose sur son plancher.
+    place-tiles:
+      title: Placer les carreaux
+      tag: À chaque tour
+      text: >
+        Mettez tous les carreaux pris dans **une seule** ligne de motif, de droite à gauche. Une ligne ne contient
+        qu'une couleur, jamais une couleur déjà présente dans la ligne correspondante de votre mur. Les carreaux en
+        trop (ou dont vous ne voulez pas) vont au plancher ; une fois plein, les suivants vont dans le couvercle.
+    score-tile:
+      title: Marquer un carreau du mur
+      tag: Décoration
+      text: >
+        Aucun voisin : 1 point. Sinon, comptez les carreaux reliés horizontalement (le nouveau compris) et ceux reliés
+        verticalement, et marquez les deux totaux.

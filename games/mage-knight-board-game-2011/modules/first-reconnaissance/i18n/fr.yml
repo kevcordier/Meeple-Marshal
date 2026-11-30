@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Première Reconnaissance : carte"
+    text: |
+      - **Durée** : 3 rounds (2 Jours et 1 Nuit).
+      - **Carte** : en coin (tuile de départ face A), sans limite.
+      - **Pioche de tuiles** : **8 / 9 / 11** tuiles Campagne (2 / 3 / 4 joueurs) **triées par numéro** (la plus
+        petite au-dessus), **1** tuile Centrale avec cité et **2** tuiles Centrales sans cité.
+      - Les **cités** ne peuvent être ni conquises ni visitées.
+  offers:
+    title: "Première Reconnaissance : offres"
+    text: >
+      Les unités d'élite ne sont pas utilisées. Pour une première partie, veillez à avoir au moins une unité avec
+      l'icône de village dans l'offre (remélangez et redistribuez sinon), et laissez les offres de Sorts et
+      d'Actions avancées face cachée jusqu'à leur premier usage.

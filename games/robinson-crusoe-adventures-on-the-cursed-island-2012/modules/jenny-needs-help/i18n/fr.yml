@@ -1,0 +1,7 @@
+steps:
+  no-storm-glass: { title: "Jenny a besoin d'aide : Baromètre", text: "L'Invention **Baromètre** n'est pas utilisée dans ce scénario : retirez-la, aucun effet ne peut la faire piocher." }
+  jenny:
+    title: Jenny
+    text: >
+      Mettez en jeu la piste de Blessures de Jenny (sur la fiche Scénario). Tant qu'elle n'a pas rejoint le camp, elle
+      subit 2 blessures à chaque phase de Nuit et ne peut pas être soignée.

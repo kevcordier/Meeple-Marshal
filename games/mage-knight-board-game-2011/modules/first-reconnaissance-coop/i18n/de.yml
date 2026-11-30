@@ -1,0 +1,13 @@
+steps:
+  map:
+    title: "Erste Erkundung (koop.): Karte"
+    text: |-
+      - **Dauer**: 3 Runden (2 Tage, 1 Nacht). **Karte**: Keil ohne Begrenzung.
+      - **Plättchen**: 8 / 9 / 11 Land- (2 / 3 / 4 Spieler), 1 Kernplättchen mit Stadt, 2 ohne. Die Stadt kann weder erobert noch betreten werden.
+      - 1 Ruhm pro aufgedecktem Plättchen; keine Elite-Einheiten; Zaubersprüche und Fortgeschrittene Aktionen erst bei Bedarf aufdecken.
+  rules:
+    title: "Erste Erkundung (koop.): Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages entfernt eine von einem Spieler benutzte Taktik; Teamregeln (ein Team).
+      - **Ende**: Wird die Stadt aufgedeckt, hat jeder noch einen letzten Zug (endet die Runde, endet das Spiel sofort).

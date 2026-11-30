@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Erste Erkundung: Karte"
+    text: |
+      - **Dauer**: 3 Runden (2 Tage und 1 Nacht).
+      - **Karte**: Keil (Startplättchen Seite A), ohne Begrenzung.
+      - **Plättchenstapel**: **8 / 9 / 11** Landplättchen (2 / 3 / 4 Spieler) **nach Nummer sortiert** (die
+        niedrigste oben), **1** Kernplättchen mit Stadt und **2** Kernplättchen ohne Stadt.
+      - **Städte** können weder erobert noch betreten werden.
+  offers:
+    title: "Erste Erkundung: Auslagen"
+    text: >
+      Elite-Einheiten werden nicht benutzt. In der ersten Partie sollte mindestens eine Einheit mit Dorfsymbol in der
+      Auslage liegen (sonst neu mischen und auslegen), und die Auslagen der Zaubersprüche und Fortgeschrittenen
+      Aktionen bleiben verdeckt, bis sie zum ersten Mal gebraucht werden.

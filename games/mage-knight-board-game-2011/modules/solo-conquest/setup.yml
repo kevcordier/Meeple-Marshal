@@ -1,0 +1,24 @@
+# Solo Conquest (Scenario Book): the standard solo mission, with one Dummy player.
+steps:
+  - id: map
+    title: "Solo Conquest: map"
+    text: |
+      - **Length**: 6 rounds (3 Days and 3 Nights).
+      - **Map**: wedge (starting tile side A).
+      - **Tile deck**: **7** Countryside tiles, **2** Core non-city tiles and **2** Core city tiles.
+      - **Cities**: the first city revealed is **level 5**, the second one **level 8**.
+    after: tiles
+  - id: cards
+    title: "Solo Conquest: cards and Skills"
+    text: >
+      Remove the 4 interactive Spells (Mana Meltdown, Mana Claim, Mind Read, Energy Flow) from the Spell deck, and
+      your Hero's competitive interactive Skill token from your Skill pile.
+    after: player-area
+  - id: tactics
+    title: "Solo Conquest: Tactics"
+    text: |
+      - Each round, **you choose your Tactic first**; the Dummy player then takes **one random card** from the ones
+        left. The Dummy gets no benefit from it: it only sets the Round Order.
+      - At the end of each Day and each Night, **remove both used Tactics from the game**: every Tactic is used
+        exactly once.
+    after: first-round

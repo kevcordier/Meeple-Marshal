@@ -1,0 +1,33 @@
+steps:
+  map:
+    title: "Blitz-Kooperation: Karte"
+    text: |
+      - **Dauer**: 4 Runden (2 Tage und 2 Nächte).
+      - **Karte**: vollständig offen (Startplättchen Seite B).
+      - **Plättchenstapel**: **7 / 8** Landplättchen (2 / 3 Spieler), **2 / 3** Kernplättchen mit Stadt (so viele wie
+        Spieler) und **1 / 2** Kernplättchen ohne Stadt (eines weniger als Spieler).
+      - **Städte** in Aufdeckreihenfolge: Stufen **5 und 8** (2 Spieler) oder **5, 8 und 11** (3 Spieler).
+  dummy:
+    title: Dummy-Spieler
+    text: |
+      Ziehe zufällig einen Helden, der **nicht** im Spiel ist, als **Dummy-Spieler**: nur Heldenkarte,
+      Rundenreihenfolge-Marker und 16 Basis-Aktionskarten. Gib ihm **3 Kristalle** passend zu den Punkten unten auf
+      seiner Heldenkarte und mische sein Deck. Er zählt nicht für die Anzahl der Manawürfel oder Einheiten.
+  cards:
+    title: "Blitz-Kooperation: Karten und Fertigkeiten"
+    text: >
+      Entfernt die 4 interaktiven Zaubersprüche (Mana Meltdown, Mana Claim, Mind Read, Energy Flow im Original) aus
+      dem Zauberstapel und die kompetitive interaktive Fertigkeit jedes Helden.
+  power:
+    title: "Blitz-Kooperation: zusätzliche Kraft"
+    text: |
+      - **Ein Würfel mehr** in der Quelle und **eine Einheit mehr** in der Auslage als üblich.
+      - Jeder Held beginnt mit **1 Ruhm** und **+2 Ansehen** (von Beginn an +1 auf Einfluss).
+      - Jedes Mal, wenn du eine Zeile der Ruhmesleiste überschreitest, erhältst du **1 zusätzlichen Ruhm**.
+  tactics:
+    title: "Blitz-Kooperation: Taktiken"
+    text: |
+      - Jede Runde nimmt **zuerst der Dummy-Spieler zufällig eine Taktik**, dann wählen die Spieler.
+      - Am Ende jedes Tages und jeder Nacht einigt ihr euch auf **eine von einem Spieler benutzte Taktik** (nicht die
+        des Dummys) und entfernt sie aus dem Spiel (am letzten Tag und in der letzten Nacht unnötig).
+      - Alle Spieler bilden ein einziges Team (Teamregeln).

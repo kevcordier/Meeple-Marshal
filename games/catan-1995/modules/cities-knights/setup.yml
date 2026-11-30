@@ -1,0 +1,36 @@
+# Cities & Knights: steps grafted into the setup when the module is chosen.
+steps:
+  - id: ck-components
+    title: Cities & Knights components
+    text: >
+      Return the base **development cards**, building costs cards and **Largest Army** card to the box. Sort the
+      **commodity cards** (paper, cloth, coin) into 3 face-up stacks next to the resources. Shuffle the 3 **progress
+      card** decks (green science, blue politics, yellow trade) separately, face down. Put the 3 **metropolises**, the
+      **merchant**, the 3 dice (yellow, red and the **event die**) and the Longest Road card beside the board. Attach
+      the **barbarian track** to the frame and put the barbarian ship on its starting space. The robber starts in the
+      desert and stays there until the barbarians first reach Catan.
+  - id: ck-players
+    title: Knights, walls and flip-chart
+    text: >
+      Each player also takes **6 knights** (2 basic, 2 strong, 2 mighty), **3 city walls** and a development
+      **flip-chart** open on its first page (no improvements yet).
+  - id: ck-five-six
+    title: Cities & Knights with 5–6 players
+    text: >
+      Build the 5–6 island with the sea frame showing the barbarian track, using the number tokens of the 5–6
+      extension. Add the 18 commodity cards of the Cities & Knights 5–6 extension. The first player takes the
+      **player 1** marker, the third player to their left the **player 2** marker (paired players).
+    when: { players: { min: 5 } }
+  - id: ck-seafarers
+    title: Cities & Knights with Seafarers
+    text: >
+      Everything said about roads also applies to ships. The barbarians attack all islands at once, counting every
+      city and knight. A knight may stand on a sea intersection reached by your ships; it keeps that route closed and
+      can chase away the pirate like the robber.
+    when: { picked: { board: [sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world] } }
+  - id: ck-city
+    title: A city as second placement
+    text: >
+      With Cities & Knights, the second placement round places a **city** (and a road) instead of a settlement,
+      following the distance rule. Starting resources: **1 card per hex** next to that city.
+    after: placement-round-two

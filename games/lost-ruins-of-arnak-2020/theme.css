@@ -1,0 +1,6 @@
+[data-game='lost-ruins-of-arnak-2020'] {
+  --game-accent: #2f5d3a;           /* jungle green */
+  --game-accent-contrast: #fdf6e3;
+  --game-surface: #f4eedc;          /* parchment */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}

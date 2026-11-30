@@ -1,0 +1,26 @@
+name: Flip 7
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 420087
+players: { min: 3, max: 18 }   # box: 3+; the rulebook suggests a second deck beyond 18 players
+duration: { min: 20, max: 20 }
+age: 8
+solo: false
+complexity: light   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/flip-7-2024/
+website: https://theop.games/products/flip-7
+coverCredit: Box art © The Op Games
+description: >
+  A fast push-your-luck card game: flip cards one at a time and stop before
+  you draw a number you already have. Collect seven different numbers for a
+  bonus, play action cards on your rivals, and be the first to race past
+  200 points. By Eric Olsen (The Op Games, 2024).
+# Facts from the BGG credits page (pasted by the user).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: The Op Games rulebook (Ruleset Edition 3.1), via RulesPal; RulesPal FAQ.
+released: 2024
+designers: [Eric Olsen]
+developers: [Casey Sershon]
+artists: [O'Neil Mabile]
+publishers: [The Op Games]
+tags: [card-game, push-your-luck, party, family]
+expansions: []

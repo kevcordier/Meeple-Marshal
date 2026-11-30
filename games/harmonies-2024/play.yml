@@ -1,0 +1,49 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends when the pouch runs dry or a board is almost full.
+rotateFirstPlayer: false
+
+turn:
+  - id: actions
+    title: 1. Your actions, in any order
+    text: >
+      Take and place 3 tokens (mandatory). At any moment, you may also take 1 Animal card and place Animal cubes,
+      even between two tokens.
+  - id: refill
+    title: 2. Refill
+    text: >
+      Draw 3 tokens from the pouch onto the empty space of the Central board, then refill the Animal cards to 5
+      face up.
+    when: { players: { min: 2 } }
+  - id: refill-solo
+    title: 2. Refill (solo)
+    text: >
+      Discard the 6 tokens left on the Central board to the box, then put 3 new tokens from the pouch on each of the
+      3 spaces. If you took no Animal card this turn, you may swap one face-up card for the top of the draw pile.
+      Refill the Animal cards to 3 face up.
+    when: { players: { max: 1 } }
+  - id: end-check
+    title: 3. End of the game?
+    text: >
+      The end is triggered when the pouch cannot refill the Central board, or when a player ends their turn with
+      **2 or fewer empty spaces** on their board. Finish the round so everyone has played the same number of turns.
+
+actions:
+  - id: take-tokens
+    title: Take and place tokens
+    tag: Mandatory
+    text: >
+      Take all 3 tokens of one Central board space and place them on your board. Stack only to build trees
+      (green on 0–2 brown), mountains (1–3 gray) or buildings (red on brown, gray or red); never under a token or on
+      a cube.
+  - id: take-animal
+    title: Take 1 Animal card
+    tag: Once per turn
+    text: >
+      Take a face-up Animal card (4 unfinished cards at most above your board) and cover each of its spaces with an
+      Animal cube.
+  - id: place-cube
+    title: Place Animal cubes
+    tag: Any number
+    text: >
+      When the card's habitat appears on your board (any rotation, exact tree and mountain heights), move the
+      card's lowest cube onto the marked, cube-free token. A placed cube stays even if the habitat later changes.

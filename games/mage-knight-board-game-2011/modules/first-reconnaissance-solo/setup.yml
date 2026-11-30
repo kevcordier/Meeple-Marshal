@@ -1,0 +1,26 @@
+# First Reconnaissance, solo variant (Scenario Book): training mission with one Dummy player.
+steps:
+  - id: map
+    title: "First Reconnaissance (solo): map"
+    text: |
+      - **Length**: 4 rounds (2 Days and 2 Nights).
+      - **Map**: wedge (starting tile side A), with no limitations.
+      - **Tile deck**: **8** Countryside tiles **sorted by their numbers** (lowest on top), **1** Core city tile and
+        **2** Core non-city tiles.
+      - **Cities** cannot be conquered nor entered.
+    after: tiles
+  - id: offers
+    title: "First Reconnaissance (solo): offers"
+    text: >
+      Elite Units are not used. For a first game, make sure at least one Unit in the offer shows the village icon
+      (reshuffle and deal again if not), and leave the Spell and Advanced Action offers face down until they are
+      first needed.
+    after: offers
+  - id: tactics
+    title: "First Reconnaissance (solo): Tactics"
+    text: |
+      - Each round, **you choose your Tactic first**; the Dummy player then takes **one random card** from the ones
+        left (it only sets the Round Order).
+      - At the end of each Day and each Night, remove both used Tactics from the game.
+      - To simply learn the mechanics, you may also leave the Dummy player out of your very first game.
+    after: first-round

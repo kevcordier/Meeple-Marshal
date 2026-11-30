@@ -1,0 +1,84 @@
+steps:
+  map:
+    title: "Regreso de Volkare: dificultad y mapa"
+    text: |-
+      - **Duración**: Épico 6 rondas (3 Días, 3 Noches) o Relámpago 4 rondas (2 Días, 2 Noches).
+      - **Dificultad**: elegid un **nivel de Combate** (Osado / Heroico / Legendario) y un **nivel de Carrera** (Justo / Ajustado / Trepidante), de forma independiente.
+      - **Mapa**: abierto, limitado a 4 columnas, con el **campamento de Volkare** como loseta inicial de la izquierda.
+      - **Mazo de losetas** (solitario / 2 / 3 / 4 jugadores): Épico **7 / 8 / 10 / 12** de Campo y **1 / 2 / 3 / 4** Centrales sin ciudad; Relámpago **5 / 6 / 8 / 10** y **1 / 1 / 2 / 3**. Más **1 loseta Central con ciudad, siempre al fondo** del mazo.
+      - **Nivel de la ciudad** (solitario / 2 / 3 / 4) — Épico: Osado 4 / 6 / 8 / 10, Heroico 6 / 9 / 12 / 16, Legendario 10 / 14 / 18 / 22. Relámpago: Osado 3 / 4 / 5 / 6, Heroico 4 / 6 / 8 / 10, Legendario 5 / 8 / 11 / 14.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **sustituye al jugador ficticio**, pero cuenta como jugador: un dado más en la Fuente y una unidad más en la oferta (jugadores reales + 3).
+
+      - **Nivel** (solitario / 2 / 3 / 4) — Épico: Osado 5 / 10 / 15 / 20, Heroico 8 / 16 / 24 / 32, Legendario 12 / 24 / 36 / 48. Relámpago: Osado 4 / 8 / 12 / 16, Heroico 6 / 12 / 18 / 26, Legendario 8 / 16 / 24 / 32. Repartid su ejército boca abajo junto a su ficha (ver las reglas de Volkare).
+      - Poned su figura en la casilla del campamento y un dado de maná en su ficha; la casilla del campamento no tiene otro efecto.
+      - **Su mazo**: las 16 Acciones básicas de un Héroe que no se juegue, los 4 Hechizos interactivos y **Heridas**: Épico 18 / 15 / 12, Relámpago 16 / 13 / 10 (Justo / Ajustado / Trepidante). Barajadlo muy bien — o dejad que lo juegue el automa de la aplicación.
+      - **Unidades indecisas** (solitario / 2 / 3 / 4): Justo 1 / 2 / 3 / 4, Ajustado 2 / 3 / 4 / 5, Trepidante 3 / 4 / 5 / 6. Marcad tantos primeros huecos de la oferta de unidades con cristales de colores distintos.
+      - La loseta del campamento no cuenta como loseta Central para repartir unidades de élite.
+  cards:
+    title: Cartas y Habilidades
+    text: |-
+      - Retirad los 4 Hechizos interactivos del mazo de Hechizos: van al mazo de Volkare.
+      - Usad las fichas de Habilidad interactiva cooperativa en lugar de las competitivas.
+      - **Solitario**: elige al azar otro Héroe; tras cada una de tus subidas de nivel, añade una de sus Habilidades a la oferta común.
+      - **Relámpago**: se aplican las reglas de la Conquista relámpago — empezad con **1 de Fama** y **+2 de Reputación**, y ganad 1 de Fama adicional por cada línea cruzada del marcador.
+  course:
+    title: "Regreso de Volkare: desarrollo"
+    text: |-
+      - **Tácticas**: eligen primero los jugadores y luego Volkare toma una Táctica al azar entre las restantes. Solitario: al final de cada Día y cada Noche, retira la Táctica que usaste (no la de Volkare). Cooperativo: no se retira ninguna.
+      - Volkare revela una carta de su mazo en cada uno de sus turnos (ver el automa); nunca anuncia el final de la ronda, no tiene último turno y su mazo nunca se baraja.
+      - **Perdéis** si Volkare entra en la ciudad antes de que la conquistéis, si ataca dos veces la ciudad conquistada sin que nadie la defienda, o si la última ronda termina con su ejército vivo. **Ganáis** cuando todo su ejército queda destruido.
+automa:
+  name: Volkare (Regreso de Volkare)
+  intro: "La aplicación juega el mazo de Volkare: pulsad «Jugar su turno» en cada uno de sus turnos y aplicad la carta
+    mostrada. Antes de empezar, ajustad las Heridas según vuestro nivel de Carrera (Épico 18 / 15 / 12, Relámpago 16
+    / 13 / 10). El mazo contiene las 16 Acciones básicas de un Héroe que no se juegue (4 por color) y los 4 Hechizos
+    interactivos (uno por color — ajustad si los vuestros difieren). Su mazo nunca se baraja: pasad simplemente a la
+    ronda siguiente."
+  flipDeck:
+    colors:
+      wound:
+        label: Herida
+        text: "Volkare acampa y recluta: lanzad su dado de maná. Si el hueco de la oferta de unidades marcado con ese color
+          aún tiene una unidad, retiradla del juego y añadid una ficha enemiga gris a su ejército."
+      green:
+        label: Acción verde
+        text: "Volved a lanzar un dado verde de la Fuente (de Día, uno dorado si no hay verde). Volkare avanza 1 casilla:
+          antes de revelarse la ciudad, en la dirección de este color en la carta de escenario (revelad antes una
+          loseta si sale del mapa explorado); después, 1 casilla hacia la ciudad (hacia el lado de este color en
+          caso de empate); junto a la ciudad, la ataca. Un Héroe en su nueva casilla es atacado."
+      blue:
+        label: Acción azul
+        text: "Volved a lanzar un dado azul de la Fuente (de Día, uno dorado si no hay azul). Volkare avanza 1 casilla:
+          antes de revelarse la ciudad, en la dirección de este color en la carta de escenario (revelad antes una
+          loseta si sale del mapa explorado); después, 1 casilla hacia la ciudad (hacia el lado de este color en
+          caso de empate); junto a la ciudad, la ataca. Un Héroe en su nueva casilla es atacado."
+      white:
+        label: Acción blanca
+        text: "Volved a lanzar un dado blanco de la Fuente (de Día, uno dorado si no hay blanco). Volkare avanza 1 casilla:
+          antes de revelarse la ciudad, en la dirección de este color en la carta de escenario (revelad antes una
+          loseta si sale del mapa explorado); después, 1 casilla hacia la ciudad (hacia el lado de este color en
+          caso de empate); junto a la ciudad, la ataca. Un Héroe en su nueva casilla es atacado."
+      red:
+        label: Acción roja
+        text: "Volved a lanzar un dado rojo de la Fuente (de Día, uno dorado si no hay rojo). Antes de revelarse la ciudad:
+          no se mueve, ataca al Héroe adyacente con más Fama (si lo hay; empate: el anterior en el orden de ronda),
+          sin moverse. Después: se mueve como con una carta azul."
+      green-spell:
+        label: Hechizo verde
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      blue-spell:
+        label: Hechizo azul
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      white-spell:
+        label: Hechizo blanco
+        text: Como dos cartas de Acción de este color seguidas (solo se vuelve a lanzar un dado).
+      red-spell:
+        label: Hechizo rojo
+        text: "Volved a lanzar un dado rojo de la Fuente (de Día, uno dorado si no hay rojo). Como una carta de Acción roja,
+          pero si no hay ningún Héroe adyacente mira a 2 casillas (y vuelve a su casilla tras el combate). Tras
+          revelarse la ciudad: como un Hechizo azul."
+    emptyDeck: "Frenesí: su mazo está vacío (nunca se baraja). Cada turno actúa como si revelara un Hechizo azul (se
+      mueve o ataca dos veces), sin volver a lanzar ningún dado."

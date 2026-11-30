@@ -1,0 +1,84 @@
+steps:
+  map:
+    title: "Retour de Volkare : difficulté et carte"
+    text: |-
+      - **Durée** : Épique 6 rounds (3 Jours, 3 Nuits) ou Éclair 4 rounds (2 Jours, 2 Nuits).
+      - **Difficulté** : choisissez un **niveau de Combat** (Audacieux / Héroïque / Légendaire) et un **niveau de Course** (Équitable / Serré / Haletant), indépendamment.
+      - **Carte** : ouverte, limitée à 4 colonnes, avec le **camp de Volkare** comme tuile de départ la plus à gauche.
+      - **Pioche de tuiles** (solo / 2 / 3 / 4 joueurs) : Épique **7 / 8 / 10 / 12** tuiles Campagne et **1 / 2 / 3 / 4** tuiles Centrales sans cité ; Éclair **5 / 6 / 8 / 10** et **1 / 1 / 2 / 3**. Plus **1 tuile Centrale avec cité, toujours en bas** de la pioche.
+      - **Niveau de la cité** (solo / 2 / 3 / 4) — Épique : Audacieux 4 / 6 / 8 / 10, Héroïque 6 / 9 / 12 / 16, Légendaire 10 / 14 / 18 / 22. Éclair : Audacieux 3 / 4 / 5 / 6, Héroïque 4 / 6 / 8 / 10, Légendaire 5 / 8 / 11 / 14.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **remplace le joueur fictif** mais compte comme un joueur : un dé de plus dans la Source et une unité de plus dans l'offre (joueurs réels + 3).
+
+      - **Niveau** (solo / 2 / 3 / 4) — Épique : Audacieux 5 / 10 / 15 / 20, Héroïque 8 / 16 / 24 / 32, Légendaire 12 / 24 / 36 / 48. Éclair : Audacieux 4 / 8 / 12 / 16, Héroïque 6 / 12 / 18 / 26, Légendaire 8 / 16 / 24 / 32. Distribuez son armée face cachée près de son jeton (voir les règles de Volkare).
+      - Placez sa figurine sur la case du camp et un dé de mana sur son jeton ; la case du camp n'a pas d'autre effet.
+      - **Son deck** : les 16 Actions de base d'un Héros non joué, les 4 Sorts interactifs et des **Blessures** : Épique 18 / 15 / 12, Éclair 16 / 13 / 10 (Équitable / Serré / Haletant). Mélangez-le très bien — ou laissez l'automa de l'application le jouer.
+      - **Unités indécises** (solo / 2 / 3 / 4) : Équitable 1 / 2 / 3 / 4, Serré 2 / 3 / 4 / 5, Haletant 3 / 4 / 5 / 6. Marquez autant de premiers emplacements de l'offre d'unités avec des cristaux de couleurs différentes.
+      - La tuile du camp ne compte pas comme tuile Centrale pour distribuer les unités d'élite.
+  cards:
+    title: Cartes et Compétences
+    text: |-
+      - Retirez les 4 Sorts interactifs de la pioche de Sorts : ils vont dans le deck de Volkare.
+      - Utilisez les jetons Compétence interactive coopérative à la place des compétitifs.
+      - **Solo** : tirez au hasard un des autres Héros ; après chacune de vos montées de niveau, ajoutez une de ses Compétences à l'offre commune.
+      - **Éclair** : les règles de la Conquête éclair s'appliquent — commencez avec **1 Renommée** et **+2 Réputation**, et gagnez 1 Renommée de plus à chaque ligne franchie sur la piste.
+  course:
+    title: "Retour de Volkare : déroulement"
+    text: |-
+      - **Tactiques** : les joueurs choisissent d'abord, puis Volkare prend une Tactique au hasard parmi les restantes. Solo : à la fin de chaque Jour et de chaque Nuit, retirez la Tactique que vous avez utilisée (pas celle de Volkare). Coopératif : n'en retirez aucune.
+      - Volkare révèle une carte de son deck à chacun de ses tours (voir l'automa) ; il n'annonce jamais la fin du round, n'a pas de dernier tour, et son deck n'est jamais remélangé.
+      - **Vous perdez** si Volkare entre dans la cité avant que vous l'ayez conquise, s'il attaque deux fois la cité conquise sans que personne ne la défende, ou si le dernier round s'achève avec son armée encore en vie. **Vous gagnez** quand toute son armée est détruite.
+automa:
+  name: Volkare (Retour de Volkare)
+  intro: "L'application joue le deck de Volkare : appuyez sur « Jouer son tour » à chacun de ses tours et appliquez la
+    carte affichée. Avant de commencer, réglez les Blessures selon votre niveau de Course (Épique 18 / 15 / 12,
+    Éclair 16 / 13 / 10). Le deck contient les 16 Actions de base d'un Héros non joué (4 par couleur) et les 4 Sorts
+    interactifs (un par couleur — ajustez si les vôtres diffèrent). Son deck n'est jamais remélangé : passez
+    simplement au round suivant."
+  flipDeck:
+    colors:
+      wound:
+        label: Blessure
+        text: "Volkare campe et recrute : lancez son dé de mana. Si l'emplacement de l'offre d'unités marqué de cette
+          couleur contient encore une unité, retirez-la du jeu et ajoutez un jeton ennemi gris à son armée."
+      green:
+        label: Action verte
+        text: "Relancez un dé vert de la Source (de Jour, un dé or s'il n'y a pas de vert). Volkare avance d'1 case : avant
+          la révélation de la cité, dans la direction de cette couleur sur la carte de scénario (révélez d'abord une
+          tuile s'il sort de la carte explorée) ; ensuite, d'1 case vers la cité (côté de cette couleur en cas
+          d'égalité) ; à côté de la cité, il l'attaque. Un Héros sur sa nouvelle case est attaqué."
+      blue:
+        label: Action bleue
+        text: "Relancez un dé bleu de la Source (de Jour, un dé or s'il n'y a pas de bleu). Volkare avance d'1 case : avant
+          la révélation de la cité, dans la direction de cette couleur sur la carte de scénario (révélez d'abord une
+          tuile s'il sort de la carte explorée) ; ensuite, d'1 case vers la cité (côté de cette couleur en cas
+          d'égalité) ; à côté de la cité, il l'attaque. Un Héros sur sa nouvelle case est attaqué."
+      white:
+        label: Action blanche
+        text: "Relancez un dé blanc de la Source (de Jour, un dé or s'il n'y a pas de blanc). Volkare avance d'1 case :
+          avant la révélation de la cité, dans la direction de cette couleur sur la carte de scénario (révélez
+          d'abord une tuile s'il sort de la carte explorée) ; ensuite, d'1 case vers la cité (côté de cette couleur
+          en cas d'égalité) ; à côté de la cité, il l'attaque. Un Héros sur sa nouvelle case est attaqué."
+      red:
+        label: Action rouge
+        text: "Relancez un dé rouge de la Source (de Jour, un dé or s'il n'y a pas de rouge). Avant la révélation de la cité
+          : pas de déplacement, il attaque le Héros adjacent ayant le plus de Renommée (s'il y en a un ; égalité :
+          le premier dans l'ordre du round), sans bouger. Ensuite : il se déplace comme sur une carte bleue."
+      green-spell:
+        label: Sort vert
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      blue-spell:
+        label: Sort bleu
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      white-spell:
+        label: Sort blanc
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      red-spell:
+        label: Sort rouge
+        text: "Relancez un dé rouge de la Source (de Jour, un dé or s'il n'y a pas de rouge). Comme une carte Action rouge,
+          mais si aucun Héros n'est adjacent il regarde à 2 cases (et revient sur sa case après le combat). Après la
+          révélation de la cité : comme un Sort bleu."
+    emptyDeck: "Frénésie : son deck est vide (jamais remélangé). À chaque tour, il agit comme s'il révélait un Sort bleu
+      (se déplace ou attaque deux fois), sans relancer de dé."

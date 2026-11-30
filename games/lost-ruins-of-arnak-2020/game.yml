@@ -1,0 +1,29 @@
+name: Lost Ruins of Arnak
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 312484
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 120 }
+age: 12
+solo: true
+complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/lost-ruins-of-arnak-2020/
+website: https://czechgames.com/en/lost-ruins-of-arnak/
+coverCredit: Box art © Czech Games Edition
+description: >
+  An expedition lands on the uncharted island of Arnak. Combining worker
+  placement and deck-building, send your archaeologists to discover sites,
+  face their guardians and gather resources, then climb the research track
+  towards the Lost Temple. By Mín & Elwen (Czech Games Edition, 2020).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/312484/lost-ruins-of-arnak/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+released: 2020
+designers: [Elwen, Mín]
+developers: [Michal Štach, Michaela Štachová]
+artists: [Elwen, Ondřej Hrdina, Jiří Kůs, Mín, Filip Murmak, Jakub Politzer, František Sedláček, Milan Vavroň]
+publishers: [Czech Games Edition]
+tags: [adventure, exploration, fantasy, card-game, worker-placement, deck-building, hand-management, drafting, solo]
+expansions:
+  - { id: expedition-leaders, name: Expedition Leaders, bggId: 341254 }
+  - { id: missing-expedition, name: The Missing Expedition, bggId: 382350 }
+  - { id: twisted-paths, name: Twisted Paths, bggId: 439816 }

@@ -1,0 +1,94 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: Les Ruines Perdues de Narak
+description: >
+  Une expédition débarque sur l'île inexplorée de Narak. Mêlant pose
+  d'ouvriers et construction de deck, envoyez vos archéologues découvrir
+  des sites, affronter leurs gardiens et récolter des ressources, puis
+  progressez sur la piste de recherche jusqu'au Temple Perdu.
+  De Mín & Elwen (Czech Games Edition, 2020).
+expansions:
+  expedition-leaders: Chefs d'expédition
+  missing-expedition: L'Expédition disparue
+  twisted-paths: Sentiers Sinueux
+
+setup:
+  pools:
+    boards:
+      bird: { name: Temple de l'Oiseau, description: "Face recommandée pour la première partie." }
+      snake: { name: Temple du Serpent, description: "Face experte : coûts de voyage différents, sauvetage d'assistant et Récits effrayants." }
+      owl: { name: Temple du Hibou, description: "Grand plateau de jour : tuiles Temple combinables en emplacements d'idole, et une lanterne comme 3e jeton de recherche." }
+      spider: { name: Temple de l'Araignée, description: "Grand plateau de nuit : tablettes sombres, autels et artefacts posés sur la piste de recherche." }
+    temples:
+      printed: { name: Temple imprimé sur le plateau, description: "Sans module : utilisez la piste de recherche de la face indiquée." }
+      monkey: { name: Temple du Singe, description: "Module de piste de recherche de Chefs d'expédition. Des tuiles Temple peuvent être achetées plus bas sur la piste." }
+      lizard: { name: Temple du Lézard, description: "Module de piste de recherche de Chefs d'expédition. Des tuiles Temple peuvent être achetées plus bas sur la piste." }
+      waterfall: { name: Temple de la Cascade, description: "Module de piste de recherche de L'Expédition disparue : bassins, sites cachés, raccourcis et 2 tuiles Cascade mobiles qui peuvent bloquer les autres joueurs." }
+      tree: { name: Temple de l'Arbre, description: "Module de piste de recherche de L'Expédition disparue : salles d'idoles où placer vos idoles inutilisées pour obtenir des récompenses." }
+    leaders:
+      explorer: { name: L'Explorateur }
+      archaeologist: { name: L'Archéologue }
+      mystic: { name: La Mystique }
+      captain: { name: Le Capitaine }
+      professor: { name: Le Professeur }
+      falconer: { name: Le Fauconnier }
+      mechanic: { name: Le Mécanicien }
+      journalist: { name: La Journaliste }
+  steps:
+    board: { title: Plateau principal, text: "Placez le plateau principal au centre de la table sur la face indiquée, et le plateau de réserve à côté avec les pièces, boussoles, tablettes, pointes de flèche et joyaux. Les plateaux Hibou et Araignée remplacent entièrement le plateau principal." }
+    temple: { title: Temple, text: "Utilisez cette piste de recherche. Pour un module, posez-le sur la piste de recherche du plateau principal (Temple de la Cascade : placez aussi ses 2 tuiles Cascade)." }
+    sites: { title: Sites et idoles, text: "Mélangez séparément les tuiles Site de niveau I et de niveau II et posez-les face cachée près du plateau. Mélangez les idoles et placez-en une face cachée sur chaque emplacement de site non découvert. Mélangez les gardiens en une pile face cachée. Les 5 sites de départ (tentes) sont déjà accessibles." }
+    cards: { title: Rangée de cartes, text: "Mélangez la pioche Objets et la pioche Artefacts ; mettez les cartes Peur à part. Posez le bâton de lune sur l'emplacement de la manche 1 : révélez **1 artefact** à sa gauche et **5 objets** à sa droite." }
+    research: { title: Piste de recherche, text: "Formez les piles de tuiles Temple au sommet de la piste, avec **{players} tuile(s)** par pile. Mélangez les tuiles bonus de recherche et placez-les face visible sur les emplacements prévus. Mélangez les assistants et formez les piles du plateau de réserve." }
+    twisted-paths: { title: Sentiers Sinueux, text: "Mélangez les nouveaux sites, gardiens et assistants de Sentiers Sinueux avec ceux du jeu de base." }
+    players: { title: Matériel des joueurs, text: "Chaque joueur prend un plateau individuel, 2 archéologues, son carnet et sa loupe (posés sous la piste de recherche, la loupe sur le carnet) ainsi que les 4 cartes de base de sa couleur (2 Financement, 2 Exploration) et **2 cartes Peur** : un deck de 6 cartes à mélanger et poser face cachée." }
+    leaders: { title: Chefs d'expédition, text: "Chaque joueur reçoit ce chef : il remplace le plateau individuel et le deck de départ de base par ceux de son chef (voir la fiche du chef pour sa mise en place spécifique)." }
+    first-player:
+      title: Premier joueur et ressources
+      text: |
+        Le premier joueur est celui qui a visité le plus récemment un endroit où il n'était jamais allé ; il prend le marqueur premier joueur. Ressources de départ selon l'ordre du tour :
+
+        - 1er joueur : 2 pièces
+        - 2e joueur : 1 pièce + 1 boussole
+        - 3e joueur : 2 pièces + 1 boussole
+        - 4e joueur : 1 pièce + 2 boussoles
+    solo:
+      title: Le rival (solo)
+      text: |
+        Mettez en place comme pour **2 joueurs** (piles Temple de 2 tuiles). Vous jouez en second : prenez 1 pièce + 1 boussole.
+
+        Le rival prend le plateau à tente grise et les archéologues des couleurs non jouées. Formez sa pile de 10 tuiles Action : les 5 tuiles Archéologue + une tuile de chaque paire rouge/verte. Plus il y a de tuiles rouges, plus le rival est fort. Le rival commence chaque manche.
+
+        Avec Sentiers Sinueux : utilisez les tuiles du rival propres au plateau Hibou ou Araignée ; les tuiles violettes et les objectifs du rival rendent le rival encore plus redoutable.
+    starting-hand: { title: Main de départ, text: "Chaque joueur mélange son deck et pioche **5 cartes**. La manche 1 peut commencer !" }
+
+score:
+  categories:
+    research: { label: Recherche, hint: "Points des rangées atteintes par la loupe et le carnet (et place au Temple Perdu)" }
+    temple: { label: Tuiles Temple, hint: "Somme des tuiles Temple récupérées" }
+    idols: { label: Idoles, hint: "Nombre d'idoles (réserve + emplacements) : 3 points chacune" }
+    idol-slots: { label: Emplacements d'idole vides, hint: "Points indiqués sous chaque emplacement d'idole laissé vide" }
+    guardians: { label: Gardiens vaincus, hint: "Nombre de gardiens vaincus : 5 points chacun" }
+    cards: { label: Objets et artefacts, hint: "Points imprimés en bas à droite des cartes de votre deck" }
+    fear-cards: { label: Cartes Peur, hint: "Nombre de cartes Peur dans votre deck : -1 point chacune" }
+    fear-tiles: { label: Tuiles Peur, hint: "Si la pioche Peur était vide : -2 points par tuile" }
+
+play:
+  turn:
+    draw: { title: Début de manche, text: "Chacun complète sa main à **5 cartes**." }
+    turns: { title: Tours de jeu, text: "À partir du premier joueur, dans le sens horaire : **une action principale** par tour, plus autant d'actions gratuites (éclair, assistant, idole) que voulu. Un tour fait uniquement d'actions gratuites est interdit." }
+    pass: { title: Passer, text: "Passer compte comme action principale. Un joueur qui a passé ne joue plus de la manche ; elle se termine quand tout le monde a passé." }
+    end-of-round: { title: Fin de manche, text: "Les archéologues reviennent (+1 carte Peur par site avec gardien). Gardez ou défaussez votre main, mélangez votre aire de jeu **sous** votre deck, rafraîchissez les assistants. Retirez les 2 cartes voisines du bâton de lune, décalez-le à droite et complétez la rangée. Le marqueur premier joueur passe à gauche." }
+    solo-rival: { title: Le rival, text: "Le rival commence chaque manche et révèle une tuile Action par tour ; il ne passe qu'une fois ses 10 tuiles jouées." }
+    final-scoring: { title: Après la manche 5, text: "Les archéologues reviennent avec leur éventuelle Peur, puis passez à la feuille de score." }
+  actions:
+    dig: { title: Fouiller un site, tag: Principale, text: "Payez le coût de voyage, placez un archéologue sur un emplacement libre et résolvez le site. Les gardiens n'empêchent pas de fouiller." }
+    discover: { title: Découvrir un nouveau site, tag: Principale, text: "Payez le coût en boussoles (niveau I ou II) + le voyage, prenez l'idole et son bonus, révélez et résolvez le site, puis posez-y un **gardien**." }
+    overcome: { title: Vaincre un gardien, tag: Principale, text: "Avec un archéologue sur son site, payez le coût indiqué. **5 points** et une faveur utilisable une fois." }
+    buy: { title: Acheter une carte, tag: Principale, text: "Objet : en pièces, sous votre deck. Artefact : en boussoles, effet utilisable aussitôt gratuitement. Puis complétez la rangée." }
+    play-card: { title: Jouer une carte, tag: Principale, text: "Résolvez son effet. Jouer un artefact depuis sa main coûte une tablette." }
+    research: { title: Recherche, tag: Principale, text: "Montez votre loupe ou votre carnet d'une rangée en payant le coût du pont (le carnet ne dépasse jamais la loupe). Le premier sur une case bonus prend la tuile bonus." }
+    pass: { title: Passer, tag: Principale, text: "Vous ne jouez plus de la manche." }
+    free-effects: { title: Effets éclair, tag: Gratuite, text: "Effets de carte marqués d'un éclair." }
+    idol: { title: Placer une idole, tag: Gratuite, text: "Sur l'emplacement d'idole libre le plus à gauche de votre plateau, pour l'un des effets indiqués (chaque emplacement une fois par partie)." }
+    assistant: { title: Utiliser un assistant, tag: Gratuite, text: "Épuisez-le (tournez-le) pour son effet ; il se rafraîchit en fin de manche." }
+    boon: { title: Faveur d'un gardien, tag: Gratuite, text: "Retournez un gardien vaincu pour utiliser sa faveur, une fois par partie." }

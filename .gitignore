@@ -1,0 +1,10 @@
+node_modules
+dist
+build
+.svelte-kit
+.env
+*.tsbuildinfo
+coverage
+.DS_Store
+.vscode/
+Claude outputs/

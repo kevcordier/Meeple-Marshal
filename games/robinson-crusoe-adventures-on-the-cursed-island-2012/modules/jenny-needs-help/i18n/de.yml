@@ -1,0 +1,7 @@
+steps:
+  no-storm-glass: { title: "Jenny braucht Hilfe: Sturmglas", text: "Die Erfindung **Sturmglas** wird in diesem Szenario nicht genutzt: Entfernt sie, kein Effekt kann sie ziehen lassen." }
+  jenny:
+    title: Jenny
+    text: >
+      Bringt Jennys Wundenleiste (auf dem Szenariobogen) ins Spiel. Bis sie im Lager ankommt, erleidet sie in jeder
+      Nachtphase 2 Wunden und kann nicht geheilt werden.

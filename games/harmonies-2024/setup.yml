@@ -1,0 +1,60 @@
+pools:
+  board-side:
+    - { id: side-a, name: "Side A: the River", description: "Water scores your longest river. Recommended for your first games." }
+    - { id: side-b, name: "Side B: the Islands", description: "Water scores 5 points per island separated by blue tokens." }
+  # The Nature's Spirit cards are in the base box: an optional yes/no module.
+  natures-spirits-choice:
+    - { id: no-natures-spirits, name: Without Nature's Spirits, description: "Recommended for your first games." }
+    - { id: natures-spirits, name: With Nature's Spirits, description: "Each player keeps a secret Spirit card that scores extra points for some landscapes." }
+
+steps:
+  - id: central-board
+    title: Central board
+    text: Place the Central board in the middle of the table with its **2–4 players** side face up (5 spaces).
+    when: { players: { min: 2 } }
+
+  - id: central-board-solo
+    title: Central board (solo)
+    text: Place the Central board with its **Solo** side face up (3 spaces).
+    when: { players: { max: 1 } }
+
+  - id: pouch
+    title: Token pouch
+    text: >
+      Put all 120 tokens in the pouch (23 blue, 23 gray, 21 brown, 19 green, 19 yellow, 15 red) and mix them.
+      Draw **3 tokens** at random onto each space of the Central board.
+
+  - id: animal-cards
+    title: Animal cards
+    text: >
+      Shuffle the 32 Animal cards and lay **5** face up next to the Central board; the rest is the draw pile.
+      Keep the Animal cubes within reach of everyone.
+    when: { players: { min: 2 } }
+
+  - id: animal-cards-solo
+    title: Animal cards (solo)
+    text: >
+      Shuffle the 32 Animal cards and lay only **3** face up next to the Central board; the rest is the draw pile.
+      Keep the Animal cubes within reach.
+    when: { players: { max: 1 } }
+
+  - id: board-side
+    title: Personal board side
+    text: >
+      Each player takes a Personal board. Everyone plays the **same side**, which only changes how water scores.
+      Also take the Reminder card showing that side.
+    choose: { pool: board-side, count: 1 }
+
+  - id: natures-spirits-choice
+    title: Nature's Spirits
+    text: >
+      Optional variant included in the box. The rulebook advises playing a few games before adding it; otherwise
+      leave the 10 Spirit cards and their 4 cubes in the box.
+    choose: { pool: natures-spirits-choice, count: 1 }
+
+  - id: first-player
+    title: First player
+    text: >
+      The player who most recently admired a beautiful landscape goes first: turn the arrow of the Central board
+      toward them. Play goes clockwise.
+    when: { players: { min: 2 } }

@@ -1,0 +1,37 @@
+# Volkare's Return (lost-legion): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Volkare's Return: difficulty and map"
+    text: |-
+      - **Length**: Epic 6 rounds (3 Days, 3 Nights) or Blitz 4 rounds (2 Days, 2 Nights).
+      - **Difficulty**: choose a **Combat level** (Daring / Heroic / Legendary) and a **Race level** (Fair / Tight / Thrilling), independently.
+      - **Map**: open, limited to 4 columns, with **Volkare's camp** as the leftmost starting tile.
+      - **Tile deck** (solo / 2 / 3 / 4 players): Epic **7 / 8 / 10 / 12** Countryside and **1 / 2 / 3 / 4** Core non-city tiles; Blitz **5 / 6 / 8 / 10** and **1 / 1 / 2 / 3**. Plus **1 Core city tile, always at the bottom** of the deck.
+      - **City level** (solo / 2 / 3 / 4) — Epic: Daring 4 / 6 / 8 / 10, Heroic 6 / 9 / 12 / 16, Legendary 10 / 14 / 18 / 22. Blitz: Daring 3 / 4 / 5 / 6, Heroic 4 / 6 / 8 / 10, Legendary 5 / 8 / 11 / 14.
+    after: tiles
+  - id: volkare
+    title: Volkare
+    text: |-
+      Volkare **replaces the Dummy player** but counts as a player: one more die in the Source and one more Unit in the offer (real players + 3).
+
+      - **Level** (solo / 2 / 3 / 4) — Epic: Daring 5 / 10 / 15 / 20, Heroic 8 / 16 / 24 / 32, Legendary 12 / 24 / 36 / 48. Blitz: Daring 4 / 8 / 12 / 16, Heroic 6 / 12 / 18 / 26, Legendary 8 / 16 / 24 / 32. Deal his army face down next to his token (see the Volkare rules).
+      - Put his figure on the camp space and a mana die on his token; the camp space has no other effect.
+      - **His deck**: the 16 Basic Actions of a Hero not in play, the 4 interactive Spells and **Wounds**: Epic 18 / 15 / 12, Blitz 16 / 13 / 10 (Fair / Tight / Thrilling). Shuffle it very well — or let the app's automa play it.
+      - **Indecisive Units** (solo / 2 / 3 / 4): Fair 1 / 2 / 3 / 4, Tight 2 / 3 / 4 / 5, Thrilling 3 / 4 / 5 / 6. Mark that many first slots of the Unit offer with crystals of different colors.
+      - The camp tile does not count as a Core tile for dealing Elite Units.
+    after: offers
+  - id: cards
+    title: Cards and Skills
+    text: |-
+      - Remove the 4 interactive Spells from the Spell deck: they go into Volkare's deck.
+      - Use the cooperative interactive Skill tokens instead of the competitive ones.
+      - **Solo**: pick one of the other Heroes at random; after each of your level ups, add one of its Skills to the Common Skill offer.
+      - **Blitz**: Blitz Conquest rules apply — start with **1 Fame** and **+2 Reputation**, and gain 1 extra Fame each time you cross a line of the Fame track.
+    after: player-area
+  - id: course
+    title: "Volkare's Return: course of the game"
+    text: |-
+      - **Tactics**: the players choose first, then Volkare takes a random Tactic among the rest. Solo: at the end of each Day and Night, remove the Tactic you used (not Volkare's). Cooperative: remove none.
+      - Volkare reveals one card of his deck on each of his turns (see the automa); he never announces the End of the Round, has no last turn, and his deck is never reshuffled.
+      - **You lose** if Volkare enters the city before you conquer it, if he attacks the conquered city twice with nobody defending it, or if the last round ends with his army alive. **You win** when his whole army is destroyed.
+    after: first-round

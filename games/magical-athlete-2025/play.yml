@@ -1,0 +1,61 @@
+# Game aids shown on the "Play" page. A game is 4 races; each "round" here is one race.
+rounds: 4
+rotateFirstPlayer: false   # the player whose racer finished farthest behind (or was eliminated first) starts the next race
+
+turn:
+  - id: reveal
+    title: 1. Before the race
+    text: >
+      Everyone reveals a racer from their hand at the same time (two with 2 players) and puts its token on
+      **Start**. Resolve "before my race" powers. Race 1: the roll-off winner starts; later races: the player whose
+      racer finished farthest behind, or was eliminated first, in the previous race.
+  - id: main-move
+    title: 2. Your turn
+    text: >
+      Roll your die and move that many spaces: your **main move**. A tripped racer skips it (stand the token back
+      up instead). Then play passes clockwise.
+  - id: powers
+    title: 3. Powers trigger
+    text: >
+      Powers that say *can* are optional, all others are mandatory. When several trigger at once: racetrack spaces
+      first, then the current player, then the other players clockwise.
+  - id: finish
+    title: 4. End of the race
+    text: >
+      The first racer over the finish line takes the top **gold** chip, the second the top **silver** chip, and the
+      race ends at once. Put the race's cards and tokens out of play and flip the track (Mild, Wild, Mild, Wild).
+  - id: game-end
+    title: 5. After race 4
+    text: Add up all your point chips. Most points wins; ties share the victory.
+
+actions:
+  - id: trip
+    title: Trip
+    tag: Term
+    text: >
+      Finish your current move, then lay your token face down: you skip your next main move (no roll), but your
+      power still works and you can still move in other ways.
+  - id: warp
+    title: Warp
+    tag: Term
+    text: "Put the token on its new space. A warp is not a move: it passes no one and triggers no movement powers."
+  - id: pass
+    title: Passing and sharing
+    tag: Term
+    text: >
+      You pass a racer when a single move starts behind them and ends ahead. Racers share a space only when both are
+      stopped on it. Moving 0 is not moving. The Start space counts as a space.
+  - id: rock
+    title: Rock
+    tag: Wild Wilds
+    text: Stop on a rock space and you trip.
+  - id: star
+    title: Star
+    tag: Wild Wilds
+    text: Stop on a star space and take a bronze 1-point chip.
+  - id: arrow
+    title: Arrow
+    tag: Wild Wilds
+    text: >
+      Stop on an arrow space and move the number of spaces shown, in its direction. It is a new move, never part of
+      your main move.

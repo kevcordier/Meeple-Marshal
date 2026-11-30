@@ -1,0 +1,24 @@
+# Spanish translation of the Rise of Ix core steps, keyed by the ids of modules/tech-tiles/setup.yml.
+steps:
+  setup:
+    title: Rise of Ix
+    text: |
+      - Dobla por la mitad la **lámina de tablero de la CHOAM** y colócala solo sobre la esquina superior derecha del
+        tablero: añade el track de Transporte, Transporte interestelar y Contrabando, y cubre la Sala de Asambleas y
+        Reunir apoyos.
+      - Coloca el **tablero de Ix** junto al tablero de juego. Baraja boca abajo las **18 losetas de Tecnología** en 3
+        pilas de 6 sobre sus espacios y pon boca arriba la loseta superior de cada pila.
+      - Estos tableros no tienen puestos de observación impresos: jugad como si cada uno tuviera uno, uno conectado con
+        Transporte interestelar y Contrabando, y el otro con Negociación tecnológica y Acorazado.
+      - Baraja las **17 cartas de Intriga** y las **35 cartas del Imperium** de Rise of Ix en sus mazos antes de formar
+        la Fila del Imperium. Deja fuera sus cartas de Conflicto (recomendado: hacen más difícil formar parejas de
+        iconos de batalla).
+      - Cada jugador toma sus **2 acorazados** (en su suministro) y pone su disco de **carguero** en la casilla inferior
+        del track de Transporte.
+  rivals:
+    title: Rivales y Rise of Ix
+    text: >
+      Baraja las 9 cartas de la Casa Hagal de Rise of Ix en el mazo de la Casa Hagal. En solitario: retira las 2
+      cartas de Acorazado marcadas 2P. Con dos jugadores: retira las 4 cartas marcadas 1P (2 de Acorazado, 2 de
+      Negociación tecnológica). El Príncipe Rhombur Vernius y el Vizconde Hundro Moritani también pueden usarse como
+      Rivales en solitario.

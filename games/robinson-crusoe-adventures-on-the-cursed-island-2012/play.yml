@@ -1,0 +1,120 @@
+# Game aids shown on the "Play" page. The number of rounds depends on the scenario (see its sheet).
+rotateFirstPlayer: true    # the First Player token passes clockwise at the end of each round (solo: always you)
+
+turn:
+  - id: event
+    title: 1. Event phase
+    text: |
+      **Skipped in round 1.** The First Player draws from the Event deck:
+
+      - Adventure or Mystery card: apply its event (bottom half), discard it and draw again.
+      - Event card: book icon → apply the Scenario sheet effect; adventure icon → put that color's Adventure token on
+        its deck. Apply the event, then put the card on the **right** Threat space, pushing the other one left. A
+        card pushed off the board triggers its **Threat effect**.
+  - id: morale
+    title: 2. Morale phase
+    text: >
+      The First Player gains or discards Determination tokens as shown above the Morale marker (top space: 2 tokens
+      or heal 1 wound). Each missing token = 1 wound. Solo: morale +1 first.
+  - id: production
+    title: 3. Production phase
+    text: Gain 1 resource per non-exhausted source on the camp's Island tile (plus its extra food/wood tokens).
+  - id: action
+    title: 4. Action phase
+    text: |
+      **Plan** together: every character pawn must be placed; requirements (resources, Items, terrain, Weapon level)
+      must be met now, from Available Resources only. Then **resolve** left to right on the board: Threats, Hunt,
+      Build, Gather, Explore, Arrange Camp, Rest.
+
+      Build / Gather / Explore with 1 pawn: roll that color's 3 dice (wound, success, adventure); with 2 pawns: sure
+      success. +1 pawn per tile between camp and target. Gains go to **Future Resources** until the phase ends.
+  - id: weather
+    title: 5. Weather phase
+    text: |
+      Roll the weather dice shown for this round on the Scenario sheet, add the tokens in the Weather space:
+
+      1. 1 wood per **snow cloud**.
+      2. Clouds above the **Roof** level: 1 wood + 1 food each.
+      3. **Hungry animals** die: lose 1 food, Palisade −1, or fight a strength 3 beast (everyone).
+      4. **Storm** token: Palisade −1. Each missing resource or level = 1 wound per character.
+  - id: night
+    title: 6. Night phase
+    text: |
+      1. Each character eats 1 food or suffers **2 wounds**.
+      2. You may move the camp to an adjacent tile (Roof and Palisade halved, rounded up; 0 without a built Shelter).
+      3. No Shelter (built or natural): 1 wound each.
+      4. Perishable food that is not stored rots.
+      5. Clear ability markers, advance the Round marker, pass the First Player token.
+  - id: game-end
+    title: End of the game
+    text: >
+      **Win** as soon as the scenario goal is met (unless the sheet says otherwise). **Lose** if a character dies,
+      if the last round ends without the goal, or if the camp's tile becomes inaccessible.
+
+actions:
+  - id: threat
+    title: Threat
+    tag: Action
+    text: "1-2 pawns (as on the card) + its cost: gain the reward and discard the card, so its Threat effect never triggers."
+  - id: hunt
+    title: Hunt
+    tag: Action
+    text: >
+      Exactly 2 pawns, needs a Beast in the Hunting deck. Fight the top Beast: wounds = strength − Weapon level, then
+      lower the Weapon level, gain food and fur, lower the Palisade if shown.
+  - id: build
+    title: Build
+    tag: Action
+    text: >
+      1 pawn + roll, or 2 pawns: Shelter, Roof, Palisade (need a Shelter; cost by player count), +1 Weapon (1 wood),
+      or an Invention. Each Invention and the Shelter: one attempt per round. Failure gives back the resources.
+  - id: gather
+    title: Gather
+    tag: Action
+    text: "1 pawn + roll, or 2 pawns, on a source outside the camp tile: 1 food or wood. Each source once per round."
+  - id: explore
+    title: Explore
+    tag: Action
+    text: >
+      1 pawn + roll, or 2 pawns, on a space next to an explored tile: place a new tile, cover the new terrain on
+      Inventions, add a Beast if shown, trigger the totem, draw the Discovery tokens.
+  - id: arrange-camp
+    title: Arrange Camp
+    tag: Action
+    text: "1 pawn: 2 Determination tokens and +1 morale (4 players: one or the other). Up to twice per character."
+  - id: rest
+    title: Rest
+    tag: Action
+    text: "1 pawn: heal 1 wound (Bed: 2 wounds + 1 Determination; Hammock: +1 Determination). Up to twice per character."
+  - id: unfulfilled-demand
+    title: Unfulfilled demand
+    tag: Rule
+    text: >
+      Anything you cannot discard or lower costs 1 wound per missing unit: to the resolving character in the Action
+      phase, to everyone otherwise (Event-phase combat: First Player only). Morale at its lowest: nothing happens.
+  - id: friday
+    title: Friday
+    tag: Helper
+    text: >
+      Acts alone or supports, never resolves with a player. A "?" on his adventure die = 1 wound instead of a card.
+      Ignores events, weather, food and shelter; his death does not lose the game.
+    when: { players: { max: 2 } }
+  - id: dog
+    title: The Dog
+    tag: Helper
+    text: Neutral pawn for Hunt or Explore every round, support only; cannot die.
+    when: { players: { max: 1 } }
+  - id: sanity
+    title: Sanity and madness
+    tag: Mystery Tales
+    text: >
+      Sanity icon on a wound die or a Madness token on a deck: lose 1 Sanity (White Paint cancels it). A Breakdown
+      icon passed puts the Breakdown token on the Night space. Mystical foes are fought with the Mystical Weapon level.
+    when: { expansion: mystery-tales }
+  - id: darwin
+    title: Darwin
+    tag: Beagle
+    text: >
+      One pawn; can be First Player; eats, suffers weather and 1 wound without shelter; not counted for building
+      costs. Abilities cost Determination tokens.
+    when: { expansion: voyage-of-the-beagle }

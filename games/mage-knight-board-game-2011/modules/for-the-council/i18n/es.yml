@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Por el Consejo: mapa"
+    text: |-
+      - **Duración**: termina al final del **segundo Día**. Poned una loseta de Campo con aldea encima del mazo.
+      - **Solitario**: en cuña; 6 de Campo, 1 Central con ciudad, 2 sin ciudad.
+      - **Competitivo** (2 / 3 / 4): en cuña, en cuña, abierto limitado a 4 columnas; 6 / 7 / 9 de Campo; 1 con ciudad; 2 / 3 / 4 sin ciudad.
+      - **Cooperativo**: totalmente abierto; 7 / 9 / 11 de Campo; 1 con ciudad; 2 / 3 / 4 sin ciudad.
+      - La ciudad es amiga: cada jugador (y el ficticio en solitario) pone un escudo en ella, sin líder. Se usan las **misiones**.
+  rules:
+    title: "Por el Consejo: reglas y puntuación"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día, retirad una Táctica usada por un jugador (solitario: las dos); reglas de equipo (un solo equipo).
+      - **Puntuación**: puntos de misión + modificador de Reputación (−10 en la casilla X). Competitivo: mayor buscador de misiones +3, mayor estima (Reputación) +3, mayor renombre (Fama) +3 (+1 si hay empate); éxito si todos tienen al menos +1 de Reputación. Cooperativo: el equipo puntúa la puntuación individual más baja. Solitario: victoria con al menos +2 de Reputación.

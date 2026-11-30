@@ -1,0 +1,18 @@
+# The Fractured Lands (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "The Fractured Lands: map"
+    text: |-
+      - **Length**: ends at the end of the **second Day**. Quests and the Greatest Quester variant are used.
+      - **Solo**: wedge; 7 Countryside, 1 Core city (level 2), 2 Core non-city.
+      - **Competitive** (2 / 3 / 4): wedge, wedge, open limited to 4 columns; 8 / 9 / 12 Countryside; 2 Core city (levels 1 then 2); 2 / 3 / 4 Core non-city.
+      - **Cooperative**: fully open; 9 / 10 / 13 Countryside; 2 Core city (levels 2 then 4); 2 / 3 / 4 Core non-city.
+      - **Blitz rules**: start with **1 Fame** and **+2 Reputation**, +1 Fame per level gained, one more die in the Source and one more Unit in the offer.
+    after: tiles
+  - id: rules
+    title: "The Fractured Lands: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day and of the first Night, remove one Tactic used by a player; team rules (one team).
+      - **Teleport** while moving: to a safe space with no site and the same terrain, for 1 Move per revealed space (no provoking). Each new tile: +1 Fame, and you may orient it as you like. No city scoring.
+    after: first-round

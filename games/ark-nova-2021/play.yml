@@ -1,0 +1,114 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No rounds: players take turns until the end is triggered (solo: the game lasts 6 breaks, tracked on the solo tile).
+rotateFirstPlayer: false
+
+turn:
+  - id: action
+    title: 1. Pick an Action card
+    text: >
+      Choose one of your 5 Action cards. Its **strength** is the number of its slot (1 on the left to 5 on the
+      right), plus 1 per X-token you spend (decide before acting; max 5 X-tokens held). Doing nothing is not allowed.
+  - id: resolve
+    title: 2. Resolve the action
+    text: >
+      Carry out the action at that strength. Effects marked "after finishing" wait until the action is over and the
+      card has moved.
+  - id: slot-one
+    title: 3. Move the card to slot 1
+    text: Put the used card in slot 1 and shift the cards that were to its left one slot to the right.
+  - id: display
+    title: 4. Refill the display
+    text: >
+      If cards were taken from the display, slide the remaining ones toward folder 1 without changing their order and
+      fill the gaps from the deck.
+  - id: waves
+    title: Wave icons
+    text: >
+      Whenever a card with a **wave** icon is revealed while refilling the display (not during setup), discard the card
+      in folder 1, slide the row down and refill again; one discard per wave icon revealed.
+    when: { expansion: marine-worlds }
+  - id: solo-tile
+    title: 5. Solo tile
+    text: >
+      Move the top token of the left column of the solo tile to the right column. If it was the last one, a break
+      happens now.
+    when: { players: { max: 1 } }
+  - id: break
+    title: Break
+    text: >
+      When the Break token reaches the end of the track, finish the turn (the trigger gains 1 X-token), then for all:
+      discard to the hand limit (3, or 5 with the university), remove Multiplier/Venom/Constriction tokens, recall
+      association workers and refill partner zoos and universities, discard display folders 1–2 and refill, take
+      income (appeal, kiosks, income icons), reset the Break token.
+  - id: game-end
+    title: End of the game
+    text: >
+      When a player's Appeal and Conservation counters reach the same scoring area or cross, finish that turn, then
+      every other player takes one last turn. Score Final Scoring cards and end-of-game sponsors, then compute
+      appeal minus target number.
+    when: { players: { min: 2 } }
+  - id: game-end-solo
+    title: End of the solo game
+    text: >
+      The game ends after the 6th round, when only 2 tokens remain on the solo tile and you move the bottom one: no
+      break, go straight to final scoring. You win with 0 or more Victory Points.
+    when: { players: { max: 1 } }
+
+actions:
+  - id: cards
+    title: Cards
+    tag: Action card
+    text: >
+      Advance the Break token 2. Draw from the deck per the card's table (then maybe discard 1), **or** snap 1 card
+      of your choice from the display at strength 5. Side II: also draw within reputation range; snap from strength 3;
+      reputation can go above 9.
+  - id: build
+    title: Build
+    tag: Action card
+    text: >
+      Build 1 building of size up to the strength, paying 2 money per space: standard enclosure, kiosk, pavilion,
+      Petting Zoo. Side II: several different buildings up to a total size, plus Reptile House and Large Bird Aviary,
+      and building on the restricted spaces.
+  - id: animals
+    title: Animals
+    tag: Action card
+    text: >
+      Play animals from your hand per the card's table (0 at strength 1, up to 2 at strength 5): meet conditions, pay
+      the cost (−3 per continent icon with a matching partner zoo), fill a suitable empty enclosure, gain appeal and
+      effects. Side II: also from the display within reputation range (+ folder cost), +1 reputation at strength 5.
+  - id: association
+    title: Association
+    tag: Action card
+    text: >
+      Send a worker (2 if one is already there) to 1 task up to the strength: reputation +2 (value 2), partner zoo
+      (3), university (4), conservation project (5). Side II: several different tasks up to a total value, plus
+      1 donation for 1 conservation point.
+  - id: sponsors
+    title: Sponsors
+    tag: Action card
+    text: >
+      Play 1 Sponsor card of level up to the strength, **or** advance the Break token by the strength and take that
+      much money. Side II: several sponsors with total level up to strength + 1, also from the display; the break
+      option gives double money.
+  - id: x-token
+    title: Take an X-token
+    tag: Alternative
+    text: >
+      Move any Action card to slot 1 as usual and take 1 X-token instead of its action (not possible with 5 X-tokens
+      already).
+  - id: aquariums
+    title: Aquariums
+    tag: Marine Worlds
+    text: >
+      Build action, side I already: small (size 2) and large (size 5) aquarium, one of each, next to at least 1 water
+      space; each counts as 1 water icon. Most marine animals live only there (marked with tokens, may be split over
+      both aquariums).
+    when: { expansion: marine-worlds }
+  - id: new-university
+    title: New university
+    tag: Marine Worlds
+    text: >
+      University task, if the "any animal category" university is on the Association board and you have no new
+      university yet: take one with a category of your choice (icon + research icon, then reveal cards until one with
+      that icon and take it). The board university leaves until the next break.
+    when: { expansion: marine-worlds }

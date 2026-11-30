@@ -1,0 +1,8 @@
+# Catan Event Cards (Traders & Barbarians variant).
+steps:
+  - id: event-deck
+    title: Event deck
+    text: >
+      Set aside the player aid and the **New Year** card and shuffle the other 36 event cards. Deal 5 face down,
+      put New Year on top of them, then the rest of the cards on top to finish the deck. Return the red and yellow
+      dice to the box. With Cities & Knights, keep the event die and the red die for progress cards.

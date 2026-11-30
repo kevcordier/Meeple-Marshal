@@ -1,0 +1,10 @@
+steps:
+  volcano-start:
+    title: "L'île volcanique : tuiles de départ"
+    text: |
+      - Ne placez **pas** de marqueur noir sur la Pelle.
+      - Commencez sur la **tuile Île 10** (côté Camp) et retournez la **tuile 8** sur sa face volcan, toutes deux
+        placées comme sur la fiche Scénario. Les symboles de la tuile 10 indiqués sur la fiche sont ignorés.
+      - La **Pelle** et le **Couteau** commencent construits (face Objet).
+      - Placez un jeton **Action longue** sur la case d'action Exploration pour toute la partie : chaque Exploration
+        demande 1 pion de plus.

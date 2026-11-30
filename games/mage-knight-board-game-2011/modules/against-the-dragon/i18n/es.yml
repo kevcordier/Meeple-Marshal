@@ -1,0 +1,17 @@
+steps:
+  map:
+    title: "Contra el Dragón: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). Siempre se usa la loseta Central sin ciudad **3** (la guarida).
+      - **Solitario**: en cuña; 5 de Campo, 1 con ciudad, 2 sin ciudad; cabezas en nivel 4.
+      - **Competitivo** (2 / 3 / 4): en cuña, en cuña, abierto limitado a 4 columnas; 6 / 7 / 9 de Campo; 1 con ciudad; 1 / 2 / 3 sin ciudad; cabezas en nivel jugadores + 1.
+      - **Cooperativo**: totalmente abierto; 6 / 8 / 10 de Campo; 1 con ciudad; 2 / 3 / 4 sin ciudad; cabezas en nivel jugadores + 3.
+      - **Reglas Relámpago**: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por nivel ganado, un dado más en la Fuente y una unidad más en la oferta.
+      La ciudad es amiga: cada jugador (y el ficticio en solitario) pone un escudo en ella, sin líder.
+  rules:
+    title: "Contra el Dragón: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día y de la primera Noche, retirad una Táctica usada por un jugador; reglas de equipo (un solo equipo).
+      - El Dragón juega **el último** cada ronda (su ficha de orden al fondo): destruye un lugar o ataca a un jugador según el número de jugadores y el número de su turno (ver la ayuda de juego). Deja de jugar en cuanto su guarida ha sido atacada.
+      - **Final**: el Dragón derrotado → un último turno (no para el ficticio).

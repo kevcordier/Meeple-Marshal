@@ -1,0 +1,2 @@
+steps:
+  friendly-robber-rule: { title: Der freundliche Räuber, text: "Zur Erinnerung: Der Räuber darf nicht auf ein Feld versetzt werden, das an ein Gebäude einer Person mit nur **2 Punkten** grenzt. Ist kein Feld erlaubt, kommt er in die Wüste und raubt bei einer angrenzenden Person mit mehr als 2 Punkten." }

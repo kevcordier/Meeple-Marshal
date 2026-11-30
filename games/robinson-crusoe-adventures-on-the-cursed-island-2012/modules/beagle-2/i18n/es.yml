@@ -1,0 +1,23 @@
+steps:
+  beagle-2-island:
+    title: "Beagle 2: la isla tras la tormenta"
+    text: |
+      Conserva la isla tal como terminó el escenario 1. Descarta el antiguo mazo de Eventos y las cartas de Amenaza y
+      forma un nuevo mazo de Eventos de **8 cartas**. Conserva la comida no perecedera, la madera y las pieles;
+      descarta la comida perecedera. Mismos personajes, mismo orden.
+
+      - **Tormenta**: baja el Tejado y la Empalizada 1 si es posible; descarta los Tesoros y los Objetos iniciales;
+        retira las fichas de cartón del tablero y de las hojas de Personaje (no la ficha de Campamento). Baraja los
+        Objetos restantes: la mitad (redondeando hacia arriba) sigue como Objeto, el resto vuelve a su cara de Invento.
+        Pon una ficha de **Árbol grande** en cada loseta con tótem y fuente de madera. Baraja las Bestias del mazo de
+        Caza de nuevo en el mazo de Bestias.
+  beagle-2-ship:
+    title: "Beagle 2: llega el Beagle"
+    text: |
+      - Coloca el **tablero del Barco** y las **6 losetas de zona del barco** junto al tablero.
+      - Moral +1 si está por debajo de 0; cada personaje (también Darwin) cura **6 heridas**.
+      - Pon **comida no perecedera igual al número de personajes** (Darwin incluido) en Recursos disponibles; repón
+        los Inventos iniciales perdidos. Sin carta de Naufragio ni Objetos iniciales.
+      - Aplica las bonificaciones de PC de los personajes ganadas en el escenario 1 (Darwin puede usar su cara
+        «Escenario 2»).
+      - Roba y resuelve 1 carta de Evento en la ronda 1.

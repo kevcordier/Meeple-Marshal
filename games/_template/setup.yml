@@ -1,0 +1,17 @@
+pools: {}
+#  characters:
+#    - { id: a, name: Character A }
+#    - { id: b, name: Character B, expansion: my-expansion }
+
+steps:
+  - id: board
+    title: Board
+    text: Place the board in the middle of the table.
+#  - id: characters
+#    title: Characters
+#    text: Each player takes their character.
+#    choose: { pool: characters, perPlayer: 1 }
+#    when: { players: { min: 2 }, expansion: my-expansion }
+#    # Any of several expansions: when: { expansion: [my-expansion, other-expansion] }
+#    # Only if an earlier step drew one of these items:
+#    # when: { picked: { board: [side-a, side-b] } }

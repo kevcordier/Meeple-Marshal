@@ -1,0 +1,25 @@
+# French translation. Card names (Freeze, Flip Three, Second Chance) kept in English pending the official French terms.
+name: Flip 7
+description: >
+  Un jeu de cartes rapide où l'on pousse sa chance : retournez les cartes une
+  à une et arrêtez-vous avant de tirer un nombre que vous avez déjà. Réunissez
+  sept nombres différents pour un bonus, jouez des cartes Action sur vos
+  adversaires et soyez le premier à dépasser 200 points. D'Eric Olsen (The Op Games, 2024).
+setup:
+  steps:
+    deck: { title: Mélanger le paquet, text: "Mélangez bien les **94 cartes** : 79 cartes Nombre (un 0, un 1, deux 2… jusqu'à douze 12), 6 cartes Modificateur (+2, +4, +6, +8, +10, x2) et 9 cartes Action (3 Freeze, 3 Flip Three, 3 Second Chance)." }
+    score-sheet: { title: Feuille de score, text: "Prenez une feuille, ou utilisez le suivi des scores de la page Partie de l'application, qui calcule chaque manche et tient le total cumulé de chaque joueur." }
+    dealer: { title: Premier donneur, text: "Désignez un donneur. Il garde le paquet et distribue toutes les cartes de la manche." }
+score:
+  categories:
+    points: { label: Total des points, hint: "Somme de toutes vos manches. Par manche : cartes Nombre (doublées par x2), puis modificateurs +2 à +10, puis +15 pour un Flip 7. Un joueur qui saute marque 0." }
+  tiebreakRule: >
+    En cas d'égalité au plus haut score en fin de partie, **tout le monde** joue une manche de plus
+    (pas seulement les joueurs à égalité), puis le plus haut total l'emporte.
+  rounds:
+    calculator:
+      numbers: { label: Cartes Nombre, hint: "Touchez chaque carte Nombre posée devant vous." }
+      double: { hint: "Double uniquement les cartes Nombre." }
+      modifiers: { label: Modificateurs }
+      flip-7: { hint: "Sept nombres différents, +15 (coché automatiquement)." }
+      bust: { label: Sauté, hint: "Nombre en double, la manche rapporte 0." }

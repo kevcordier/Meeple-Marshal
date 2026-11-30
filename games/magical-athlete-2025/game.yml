@@ -1,0 +1,28 @@
+name: Magical Athlete
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 454103
+players: { min: 2, max: 6 }   # official counts; 2 players uses a dedicated variant, no solo mode
+duration: { min: 30, max: 45 }
+age: 6
+solo: false
+complexity: light   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://www.cmyk.games/products/magical-athlete
+coverCredit: Box art © CMYK
+description: >
+  A roll-and-move race of pure chaos. Draft a team of four racers, each with
+  a wacky, rule-breaking power, then send one into each of four races: roll,
+  move, and watch the powers collide. Only the first two across the line
+  score, and later races are worth more. By Richard Garfield and Takashi
+  Ishida (CMYK, 2025).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/454103/magical-athlete/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: CMYK rulebook (English, 2025), via the RulesPal PDF; RulesPal FAQ.
+released: 2025
+designers: [Richard Garfield, Takashi Ishida]
+developers: [Skaff Elias, Alex Hague, James Nathan Spencer, Justin Vickers]
+artists: [Angela Kirkwood]
+publishers: [CMYK]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [racing, party, family, dice, drafting, animals]
+expansions: []

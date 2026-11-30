@@ -1,0 +1,15 @@
+# Monkey Temple (Expedition Leaders) — research track laid over the main board
+steps:
+  - id: artifact
+    title: Monkey Temple artifact
+    text: >
+      Shuffle the artifact deck and draw cards until you find one whose cost matches the value
+      shown on the artifact space of the track. Place it face up on that space, then shuffle the
+      other drawn cards back into the deck.
+    after: cards
+  - id: bonus-stacks
+    title: Monkey Temple bonus stacks
+    text: >
+      On each bonus space of the track, make a face-down stack of research bonus tiles with
+      **{players} tile(s)** (one per player).
+    after: research

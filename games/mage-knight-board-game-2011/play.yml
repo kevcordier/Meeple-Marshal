@@ -1,0 +1,183 @@
+# Game aids shown on the "Play" page. The number of rounds depends on the scenario (3, 4 or 6), so it is not fixed
+# here. Round Order is set each round by the Tactic numbers, not by rotation.
+rotateFirstPlayer: false
+
+turn:
+  - id: prepare-round
+    title: 1. Prepare the round
+    text: |
+      Skip on the first round.
+
+      1. Flip the Day/Night board.
+      2. Reroll every die in the Source (at least half showing basic colors).
+      3. New Unit offer: put the old one at the bottom of its decks, deal **players + 2** Units (Regular only until a
+         Core tile is revealed, then alternate Elite and Regular), plus one Advanced Action per unburned monastery.
+      4. Advanced Action and Spell offers: remove the lowest card to the bottom of its deck, slide the others down,
+         add a new card on top.
+      5. Display the Tactics of the new Day or Night.
+      6. Each player flips their Skills face up, readies all Units (Wounded ones stay Wounded), shuffles all their
+         Deed cards into a new deck and draws up to their Hand limit.
+  - id: dummy-new-round
+    title: Dummy player — new round (solo and cooperative)
+    text: |
+      When preparing a new round (solo and cooperative scenarios):
+
+      - The lowest **Advanced Action** removed from the offer goes **into the Dummy's deck** instead; shuffle the
+        Dummy's deck (with its discard pile).
+      - The lowest **Spell** removed from the offer goes to the bottom of the Spell deck as usual, and the Dummy
+        **gains a crystal of that Spell's color** (no limit of 3 for the Dummy).
+    when: { players: { max: 3 } }
+  - id: tactics
+    title: 2. Choose Tactics
+    text: >
+      The player with the lowest Fame picks a Tactic first (if tied, the one lower in Round Order). Then rearrange
+      the Round Order tokens by Tactic number, lowest first. Solo: you pick first, then the Dummy takes a random
+      Tactic among those left. Cooperative: the Dummy takes a random Tactic first.
+  - id: turns
+    title: 3. Player turns
+    text: |
+      Play in Round Order until someone announces the **End of the Round**.
+
+      - At the start of your turn, if your Deed deck is empty you **may** announce the End of the Round instead of
+        playing (you **must** if your hand is empty too). Every other player then has one last turn.
+      - After each turn, check the scenario's end conditions.
+  - id: dummy-turn
+    title: Dummy player's turn (solo and cooperative)
+    text: |
+      Solo and cooperative scenarios, on the Dummy's place in Round Order:
+
+      1. **Deed deck empty?** The Dummy announces the End of the Round; everyone else has one last turn.
+      2. Otherwise, flip **3 cards** from its deck onto its discard pile.
+      3. Look at the color of the **last card flipped**: if the Dummy has crystals of that color, flip **1 more card
+         per crystal** of that color (their colors do not matter). Its turn is over.
+      4. Not enough cards? Flip what you can: it announces the End of the Round on its next turn.
+    when: { players: { max: 3 } }
+  - id: your-turn
+    title: Your turn
+    text: |
+      - **Regular turn**: optional movement (exploring included), then at most one action (combat, interaction,
+        or Player vs. Player combat). Some moves force an action: assaulting a site, provoking rampaging enemies.
+      - **Or rest**: no movement, no action (see Actions).
+      - Any time in your turn: special and healing effects (healing not in combat), and **one die** from the Source.
+  - id: end-of-turn
+    title: End of your turn
+    text: |
+      1. Return and reroll the Source dice you used.
+      2. Forced withdrawal if you are not on a safe space.
+      3. Discard the cards you played; lose all mana tokens (crystals stay).
+      4. Claim combat rewards and Level ups.
+      5. Discard any non-Wound cards from your hand you wish (**at least one** if you played no card this turn).
+      6. Draw up to your Hand limit (more near your keeps or a conquered city). Never reshuffle.
+
+actions:
+  - id: move
+    title: Move
+    tag: Movement
+    text: >
+      Spend Move points equal to the terrain cost shown on the Day/Night board (a city always costs 2). Cards played
+      sideways give Move 1. Revealing a new tile next to you costs **2 Move**. You cannot enter a rampaging enemy's
+      space; moving from a space next to it to another space next to it **provokes** it (movement ends, you fight).
+      Entering an unconquered keep, mage tower or city ends your movement: it is an assault (-1 Reputation).
+  - id: combat
+    title: Fight enemies
+    tag: Action
+    text: |
+      Assault a fortified site, enter an adventure site or challenge rampaging enemies. Combat phases:
+
+      1. **Ranged and Siege attacks** (only Siege against fortified enemies).
+      2. **Block** each enemy attack (Swift doubles the Block needed; Fire/Ice blocks need the right element).
+      3. **Assign damage** of unblocked attacks: to Units first if you wish, then to your Hero, one Wound per Armor.
+      4. **Attack** with anything (sideways cards give Attack 1).
+
+      Gain Fame for each defeated enemy; Level ups are processed at the end of the turn.
+  - id: interact
+    title: Interact with locals
+    tag: Action
+    text: >
+      In a village, a monastery, a keep you own, or a mage tower or city conquered by anyone: spend Influence to
+      recruit Units, heal (village 3 per point, monastery 2), learn an Advanced Action (monastery, 6), buy a Spell (mage tower,
+      7 plus a mana of its color)… Your Reputation adds a bonus or penalty to your Influence.
+  - id: pvp
+    title: Player vs. Player combat
+    tag: Action
+    text: >
+      Competitive scenarios: move onto another player's space to attack them. Ranged phase (2 Block reduce an attack
+      by 1), then melee (1 Block reduces 1). Damage can wound, force a withdrawal or steal Artifacts.
+  - id: rest
+    title: Rest
+    tag: Instead of moving
+    text: >
+      **Standard rest**: discard one non-Wound card and any number of Wounds from your hand. **Slow recovery** (only
+      Wounds in hand): discard one Wound. No movement and no action this turn.
+  - id: sideways
+    title: Play a card sideways
+    tag: Any time
+    text: Any non-Wound card can be played sideways for **Move 1**, **Influence 1**, **Attack 1** or **Block 1**.
+  - id: mana
+    title: Use mana
+    tag: Any time
+    text: >
+      One die from the Source per turn; crystals (max 3 per color) can become mana at any time. Gold works as any
+      basic color by Day, never at Night; black can only be used at Night (to power the strong effect of Spells).
+  - id: lost-legion-sites
+    title: Walls, mazes and new sites
+    tag: Lost Legion
+    text: "**Walls**: +1 Move to cross; enemies attacked across a wall are fortified (once more). **Maze / labyrinth**
+      (action, with at most 1 ready Unit): pay 2, 4 or 6 Move, fight a random brown (maze) or red (labyrinth) enemy,
+      win the reward of that path and mark it. **Deep mine**: choose the crystal color. **Refugee camp**: recruit any
+      Unit (+1 for keep/tower/monastery Units, +3 for city-only ones)."
+    when:
+      expansion: lost-legion
+  - id: volkare-combat
+    title: Fighting Volkare
+    tag: Lost Legion
+    text: "Roll his die for his attack (always **Brutal** and **Assassination**). You face his whole army; he cannot be
+      targeted: kill all his troops (in the Ranged phase to avoid his attack). Assaulting him costs no Reputation.
+      Cooperative fights: split elite (white/red) and common (gray/green) tokens, deal them at random."
+    when:
+      expansion: lost-legion
+  - id: krang-skills
+    title: Flip Back Skills
+    tag: Krang
+    text: Battle Frenzy, Shamanic Ritual and Arcane Disguise can be flipped face up again during the same round under
+      their condition (once per turn), then used again.
+    when:
+      expansion: krang
+  - id: tezla-factions
+    title: Factions and new abilities
+    tag: Shades of Tezla
+    text: "**Faction tokens**: defeating a faction enemy gives the top token of its faction (one-use, on your turn, one
+      per name per turn; or discard when interacting for 1 Fame or 3 Influence; 1 Fame each at the end). **Defend X**:
+      the first enemy you attack gets +X Armor. **Vampiric**: +1 Armor per wound it causes. **Ambush**: provoked from
+      2 spaces away. **Pursuit**: moves 1 space toward its Hero after their movement, then attacks."
+    when:
+      expansion: shades-of-tezla
+  - id: faction-leaders
+    title: Fighting a faction leader
+    tag: Shades of Tezla
+    text: Armor and attacks depend on its level (Arcane Immunity). Each attack ≥ its Armor marks its current level with
+      your Shield (multiples mark several levels); the level marker moves down only after combat; level 1 marked =
+      defeated. Fame per level defeated, no faction token.
+    when:
+      expansion: shades-of-tezla
+  - id: apocalypse-rules
+    title: Possessed enemies and new sites
+    tag: Apocalypse Dragon
+    text: "**Possessed**: a possessed token under an enemy changes its Armor, top Attack and Fame and adds a **Psychic
+      Attack** (only Psychic Block is efficient; Influence can be spent as Psychic Block); defeating it gives a
+      faction token. **Oasis**: recruit as a village, heal, buy and sell crystals; start your turn there for Move 2.
+      **Ziggurat / pyramid**: 3 floors, each with a trap (roll dice) then a possessed enemy; win the floor's reward
+      and a faction token."
+    when:
+      expansion: apocalypse-dragon
+  - id: dragon-turn
+    title: The Dragon's turn (Against the Dragon)
+    tag: Apocalypse Dragon
+    text: "It plays last. Its 1st / 2nd / 3rd / 4th / 5th+ turn of the round — solo: destroy, —, attack, —, destroy; 2
+      players: —, attack, destroy, attack, destroy; 3: destroy, attack, attack, attack, destroy; 4: attack, attack,
+      attack, attack, destroy. **Destroy**: the site (rampaging enemy, inhabited site or mine, not the city) furthest
+      from the portal, or closest to the lair once revealed. **Attack**: a player not yet attacked this round, chosen
+      the same way; heads fight at the round number as level; sites protect (fortified/mine: 2 heads stopped, other
+      inhabited site: 1, glade: pay mana per head)."
+    when:
+      expansion: apocalypse-dragon

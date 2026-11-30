@@ -1,0 +1,174 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Racer names are kept in English (no official French names known).
+name: Athlètes de Compète
+description: >
+  Une course de dés complètement chaotique. Draftez une équipe de quatre
+  coureurs, chacun doté d'un pouvoir loufoque qui enfreint les règles, puis
+  engagez-en un dans chacune des quatre courses : lancez, avancez et regardez
+  les pouvoirs s'entrechoquer. Seuls les deux premiers à franchir la ligne
+  marquent des points, et les dernières courses rapportent davantage.
+  De Richard Garfield et Takashi Ishida (CMYK, 2025).
+setup:
+  pools:
+    racers:
+      alchemist: { description: "Sur un déplacement principal de 1 ou 2, peut avancer de 4 à la place." }
+      baba-yaga: { description: "Fait trébucher tout coureur qui s'arrête sur sa case, et tout coureur sur la case duquel elle s'arrête." }
+      banana: { description: "Fait trébucher chaque coureur qui le dépasse." }
+      blimp: { description: "+3 à son déplacement principal tant qu'il commence son tour avant le second virage de la piste ; -1 une fois dessus ou au-delà." }
+      centaur: { description: "Chaque coureur qu'il dépasse recule de 2 (jamais derrière la case Départ)." }
+      cheerleader: { description: "Avant son déplacement principal, peut faire avancer de 2 le ou les coureurs en dernière position ; si elle le fait, elle avance ensuite de 1." }
+      coach: { description: "Chaque coureur sur sa case, lui compris, gagne +1 à son déplacement principal." }
+      copycat: { description: "A toujours le pouvoir du coureur actuellement en tête (choisit en cas d'égalité)." }
+      dicemonger: { description: "Tout coureur peut relancer son déplacement principal une fois par tour ; chaque fois qu'un autre coureur le fait, il avance de 1." }
+      duelist: { description: "Quand un coureur partage sa case, peut provoquer un duel : les deux lancent, le plus haut résultat avance de 2 (il gagne les égalités)." }
+      egg: { description: "Avant sa course, pioche 3 cartes Coureur et garde le pouvoir de l'une d'elles." }
+      flip-flop: { description: "Peut renoncer à lancer pour son déplacement principal afin d'échanger sa place avec un autre coureur." }
+      genius: { description: "Prédit le résultat de son déplacement principal ; s'il a raison, il rejoue un tour après celui-ci." }
+      gunk: { description: "Tous les autres coureurs subissent -1 à leur déplacement principal." }
+      hare: { description: "+2 à son déplacement principal, mais le saute s'il commence son tour seul en tête." }
+      heckler: { description: "Quand un coureur termine son tour à 1 case ou moins de sa position de départ, il avance de 2." }
+      huge-baby: { description: "Aucun autre coureur ne peut être sur sa case (sauf Départ) : il s'arrête sur la case derrière à la place." }
+      hypnotist: { description: "Avant son déplacement principal, peut téléporter un autre coureur sur sa propre case." }
+      inchworm: { description: "Quand un autre coureur fait 1 pour son déplacement principal, ce coureur saute ce déplacement et lui avance de 1." }
+      lackey: { description: "Quand un autre coureur fait 6 pour son déplacement principal, il avance de 2 avant lui." }
+      leaptoad: { description: "Pendant ses déplacements, il saute (sans les compter) les cases occupées par des coureurs." }
+      legs: { description: "Peut renoncer à lancer et avancer de 5 comme déplacement principal." }
+      lovable-loser: { description: "Avant son déplacement principal, prend un jeton de 1 point s'il est seul en dernière position." }
+      magician: { description: "Peut relancer son déplacement principal jusqu'à deux fois et doit garder le dernier résultat." }
+      mastermind: { description: "À son premier tour, prédit le vainqueur de la course ; s'il a raison, la course s'arrête aussitôt et il prend la 2e place." }
+      mouth: { description: "Quand il s'arrête sur une case avec exactement un autre coureur, ce coureur est éliminé de la course." }
+      party-animal: { description: "Avant son déplacement principal, tous les coureurs avancent de 1 vers lui ; +1 à son déplacement principal par autre coureur sur sa case." }
+      rocket-scientist: { description: "Après avoir lancé pour son déplacement principal, peut avancer du double du résultat, puis trébuche." }
+      romantic: { description: "Quand un coureur s'arrête sur une case avec exactement un autre coureur, il avance de 2." }
+      scoocher: { description: "Avance de 1 chaque fois que le pouvoir d'un autre coureur prend effet." }
+      sisyphus: { description: "Commence sa course avec 4 jetons de points ; sur un 6 au déplacement principal, il se téléporte au Départ et perd 1 jeton au lieu d'avancer." }
+      skipper: { description: "Quand quelqu'un fait 1 pour son déplacement principal, il joue le tour suivant ; le jeu continue ensuite vers sa gauche." }
+      stickler: { description: "Les autres coureurs ne peuvent franchir l'arrivée qu'avec un déplacement exact ; s'ils la dépasseraient, ils n'avancent pas." }
+      suckerfish: { description: "Quand un coureur sur sa case se déplace, il peut se déplacer avec lui jusqu'à sa nouvelle case." }
+      third-wheel: { description: "Avant son déplacement principal, peut se téléporter sur n'importe quelle case occupée par exactement 2 coureurs." }
+      twin: { description: "Avant sa course, peut copier le pouvoir d'un coureur ayant gagné une course précédente." }
+  steps:
+    track:
+      title: Piste de course
+      text: >
+        Placez la piste au centre de la table, face **Mild Mile** visible. Les courses alternent les pistes :
+        Mild, Wild, Mild, Wild (ou convenez d'un autre programme, ou d'une seule piste, avant le début de la partie).
+    point-chips:
+      title: Jetons de points
+      text: >
+        Videz le sac de jetons de points. Faites une pile avec les 4 trophées d'or et une pile avec les 4 rosettes
+        d'argent, chacune avec la plus forte valeur en bas. Gardez les jetons de bronze à portée de main comme
+        réserve.
+    racers:
+      title: Paquet et pions Coureur
+      text: Mélangez les 36 cartes Coureur pour former un paquet et étalez les pions Coureur à côté de la piste.
+    dice:
+      title: Dés
+      text: Donnez un dé à chaque joueur.
+    dice-2p:
+      title: Dés (2 joueurs)
+      text: Donnez deux dés à chaque joueur, un par coureur sur la piste.
+    draft-order:
+      title: Lancer pour le draft
+      text: >
+        Chacun lance son dé : le plus haut résultat drafte en premier. En cas d'égalité, le résultat suivant le
+        plus haut l'emporte ; si tout le monde est à égalité, relancez.
+    line-2p:
+      title: Ligne de draft (2 joueurs)
+      text: >
+        Prenez ces 16 cartes Coureur dans le paquet. Étalez les 8 premières face visible et draftez-les en serpent
+        (A B B A A B B A), puis étalez les 8 autres et draftez-les dans l'ordre inverse (B A A B B A A B). Chaque
+        joueur finit avec **8 coureurs**.
+    line-3p:
+      title: Ligne de draft (3 joueurs)
+      text: &draft >
+        Prenez ces cartes Coureur dans le paquet. Étalez la première moitié face visible en ligne et draftez-la en
+        serpent : dans le sens horaire à partir du premier joueur, puis le dernier joueur choisit à nouveau et
+        l'ordre repart dans le sens antihoraire, jusqu'à ce que chacun ait 2 coureurs. Étalez la seconde moitié et
+        draftez-la en serpent de la même façon, en commençant par le joueur à gauche du premier joueur. Chaque
+        joueur finit avec **4 coureurs**, gardés secrets en main.
+    line-4p:
+      title: Ligne de draft (4 joueurs)
+      text: *draft
+    line-5p:
+      title: Ligne de draft (5 joueurs)
+      text: *draft
+    line-6p:
+      title: Ligne de draft (6 joueurs)
+      text: *draft
+    first-race:
+      title: Première course
+      text: >
+        Relancez les dés, exactement comme pour le draft : le gagnant joue en premier. Chacun choisit une carte
+        Coureur de sa main (deux à 2 joueurs) et tous la révèlent en même temps, puis placent les pions
+        correspondants sur la case **Départ**. Chaque coureur ne court qu'une fois, et les dernières courses
+        rapportent plus de points.
+score:
+  categories:
+    gold: { label: Trophées d'or, hint: "1re place d'une course : le jeton d'or du dessus de la pile (vaut 3, 4, 4 puis 5 points au fil des courses 1 à 4)" }
+    silver: { label: Rosettes d'argent, hint: "2e place d'une course : le jeton d'argent du dessus de la pile (vaut 1, 2, 2 puis 3 points au fil des courses 1 à 4)" }
+    bronze: { label: Jetons de bronze, hint: "Autres jetons de points : étoiles du Wild Wilds, Lovable Loser, jetons conservés par Sisyphus" }
+  tiebreakRule: >
+    Il n'y a pas de départage : les joueurs à égalité se partagent la victoire et la fêtent ensemble.
+play:
+  turn:
+    reveal:
+      title: 1. Avant la course
+      text: >
+        Tout le monde révèle en même temps un coureur de sa main (deux à 2 joueurs) et place son pion sur
+        **Départ**. Résolvez les pouvoirs « avant ma course ». Course 1 : le gagnant du lancer commence ; courses
+        suivantes : le joueur dont le coureur a terminé le plus loin derrière, ou a été éliminé en premier, lors de
+        la course précédente.
+    main-move:
+      title: 2. Votre tour
+      text: >
+        Lancez votre dé et avancez d'autant de cases : c'est votre **déplacement principal**. Un coureur qui a
+        trébuché le saute (relevez son pion à la place). Le jeu passe ensuite dans le sens horaire.
+    powers:
+      title: 3. Déclenchement des pouvoirs
+      text: >
+        Les pouvoirs qui disent *peut* sont facultatifs, tous les autres sont obligatoires. Quand plusieurs se
+        déclenchent en même temps : d'abord les cases de la piste, puis le joueur actif, puis les autres joueurs
+        dans le sens horaire.
+    finish:
+      title: 4. Fin de la course
+      text: >
+        Le premier coureur à franchir la ligne d'arrivée prend le jeton d'**or** du dessus, le deuxième le jeton
+        d'**argent** du dessus, et la course s'arrête aussitôt. Retirez du jeu les cartes et pions de la course et
+        retournez la piste (Mild, Wild, Mild, Wild).
+    game-end:
+      title: 5. Après la course 4
+      text: Additionnez tous vos jetons de points. Le plus de points l'emporte ; les joueurs à égalité se partagent la victoire.
+  actions:
+    trip:
+      title: Trébucher
+      tag: Terme
+      text: >
+        Terminez votre déplacement en cours, puis couchez votre pion face cachée : vous sautez votre prochain
+        déplacement principal (sans lancer), mais votre pouvoir fonctionne toujours et vous pouvez encore vous
+        déplacer d'autres façons.
+    warp:
+      title: Téléporter
+      tag: Terme
+      text: "Placez le pion sur sa nouvelle case. Une téléportation n'est pas un déplacement : elle ne dépasse personne et ne déclenche aucun pouvoir de déplacement."
+    pass:
+      title: Dépasser et partager
+      tag: Terme
+      text: >
+        Vous dépassez un coureur quand un même déplacement commence derrière lui et se termine devant lui. Des
+        coureurs ne partagent une case que s'ils y sont tous deux arrêtés. Avancer de 0 n'est pas se déplacer. La
+        case Départ compte comme une case.
+    rock:
+      title: Rocher
+      tag: Wild Wilds
+      text: Arrêtez-vous sur une case Rocher et vous trébuchez.
+    star:
+      title: Étoile
+      tag: Wild Wilds
+      text: Arrêtez-vous sur une case Étoile et prenez un jeton de bronze de 1 point.
+    arrow:
+      title: Flèche
+      tag: Wild Wilds
+      text: >
+        Arrêtez-vous sur une case Flèche et avancez du nombre de cases indiqué, dans sa direction. C'est un nouveau
+        déplacement, jamais une partie de votre déplacement principal.

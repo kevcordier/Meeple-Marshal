@@ -1,0 +1,11 @@
+# Fate of the Fellowship is cooperative and has no official score: the players win or lose together.
+# These categories only keep a record of how the game went, shared by the whole group.
+# Enter the same values for every player.
+categories:
+  - { id: victory, label: Victory, hint: "1 if the One Ring was destroyed, 0 otherwise" }
+  - { id: objectives, label: Objectives completed, hint: "Objective cards turned facedown, Destroy the One Ring included" }
+  - { id: hope, label: Hope left, hint: "Hope remaining on the hope track at the end (0 on a defeat)" }
+tiebreakers: []
+tiebreakRule: >
+  Fate of the Fellowship is cooperative: everyone shares the same result, there is no tie to break.
+lowestWins: false

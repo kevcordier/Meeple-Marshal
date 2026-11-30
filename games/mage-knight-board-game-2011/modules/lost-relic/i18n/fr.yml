@@ -1,0 +1,21 @@
+steps:
+  map-solo:
+    title: "La Relique perdue : carte"
+    text: |-
+      - **Durée** : 2 rounds (1 Jour, 1 Nuit). **Carte** : ouverte, limitée à 3 colonnes.
+      - **Tuiles** : 6 Campagne, 2 Centrales avec cité, 1 Centrale sans cité.
+  map:
+    title: "La Relique perdue : carte"
+    text: |-
+      - **Durée** : 2 rounds (1 Jour, 1 Nuit).
+      - **Compétitif** (2 / 3 / 4 joueurs) : ouverte limitée à 3 colonnes / limitée à 4 / entièrement ouverte ; 6 / 7 / 8 Campagne ; Centrales avec cité = joueurs ; sans cité = joueurs − 1.
+      - **Coopératif** (2 / 3 / 4) : ouverte limitée à 4 / entièrement ouverte / entièrement ouverte ; 7 / 8 / 9 Campagne ; Centrales avec cité = joueurs + 1 (à 4, le camp de Volkare de The Lost Legion sert de 5e cité détruite) ; sans cité = joueurs.
+  rules:
+    title: "La Relique perdue : règles spéciales"
+    text: |-
+      - Un dé de plus dans la Source et une unité de plus dans l'offre ; retirez les unités d'élite recrutables uniquement dans les cités.
+      - Chaque joueur **commence au niveau 3** (règles de départ à un niveau supérieur) avec **9 Renommée** ; +1 Renommée par ligne franchie, +1 par tuile révélée (+1 de plus avec une cité en ruine).
+      - Les draconiens errants des tuiles Centrales sont remplacés par des ennemis verts errants. **Les cités sont détruites** (ni figurine ni carte ; coût de déplacement 2, une figurine par case), chacune contient un morceau de la relique : placez-y un draconien face cachée, révélé quand quelqu'un est adjacent ; entrez et battez-le pour prendre le morceau et marquer la case.
+      - **Fin** : tous les morceaux récupérés → un tour de plus (pas pour le joueur fictif).
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs ; avec The Lost Legion utilisez les Compétences interactives coopératives, sinon retirez les Compétences interactives (celles du joueur fictif aussi).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard parmi les restantes, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; règles d'équipe (une seule équipe).

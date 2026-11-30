@@ -1,0 +1,292 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Objective names stay in English (official Spanish card names not verified).
+name: "El Señor de los Anillos: El Destino de la Comunidad"
+description: >
+  Un juego cooperativo del sistema Pandemic. Guiad a Frodo a través de la Tierra
+  Media para arrojar el Anillo Único al Monte del Destino mientras el Ojo de
+  Sauron y los Nazgûl le dan caza, y reunid a los Pueblos Libres para defender
+  sus refugios de los ejércitos de la Sombra. Cumplid vuestros objetivos antes de
+  que Frodo pierda toda esperanza. De Matt Leacock (Z-Man Games, 2025).
+
+setup:
+  pools:
+    difficulty:
+      introductory: { name: Introductorio, description: "4 objetivos, 4 cartas «Los cielos se oscurecen». Recomendado para las primeras partidas." }
+      standard: { name: Estándar, description: "4 objetivos, 5 cartas «Los cielos se oscurecen»." }
+      heroic: { name: Heroico, description: "5 objetivos, 5 cartas «Los cielos se oscurecen»." }
+      epic: { name: Épico, description: "5 objetivos, 6 cartas «Los cielos se oscurecen»." }
+      legendary: { name: Legendario, description: "6 objetivos, 6 cartas «Los cielos se oscurecen»." }
+    objectives:
+      attain-the-blessing-of-the-elves: { name: Attain the Blessing of the Elves, description: "Sugerencia para la primera partida." }
+      saruman-your-staff-is-broken: { name: "\"Saruman, Your Staff Is Broken\"", description: "Sugerencia para la primera partida." }
+      challenge-sauron: { name: Challenge Sauron, description: "Sugerencia para la primera partida." }
+    characters:
+      aragorn: { name: Aragorn, description: "Empieza en las Colinas de los Vientos." }
+      arwen: { name: Arwen, description: "Empieza en Rivendel." }
+      boromir: { name: Boromir, description: "Empieza en Minas Tirith." }
+      eomer: { name: Éomer, description: "Empieza en el Estemnet." }
+      eowyn: { name: Éowyn, description: "Empieza en Edoras." }
+      faramir: { name: Faramir, description: "Empieza en Minas Tirith." }
+      galadriel: { name: Galadriel, description: "Empieza en Lórien." }
+      gandalf: { name: Gandalf, description: "Empieza en Tharbad." }
+      gimli: { name: Gimli, description: "Empieza en Erebor." }
+      gollum: { name: Gollum, description: "Empieza en Moria." }
+      legolas: { name: Legolas, description: "Empieza en el Reino del Bosque." }
+      merry-and-pippin: { name: Merry y Pippin, description: "Empiezan en la Comarca. Cuentan como 1 personaje." }
+  steps:
+    board:
+      title: Tablero y marcadores
+      text: >
+        Colocad el tablero en el centro de la mesa. Poned el **marcador de amenaza** y el **marcador de esperanza**
+        en la casilla con un punto de su respectivo marcador.
+    shadow-deck:
+      title: Mazo de Sombra
+      text: >
+        Poned las 2 cartas de Sombra especiales (las que muestran a **Sauron** y **Saruman**) en el descarte de
+        Sombra. Barajad juntas todas las demás cartas de Sombra (tienen 2 dorsos distintos) y dejadlas bocabajo en
+        el tablero como mazo de Sombra.
+    friendly-troops:
+      title: Tropas aliadas
+      text: |
+        Colocad las tropas iniciales (pequeños símbolos de tropa en el tablero):
+
+        - **Enanas** (grises), 3: Ered Luin, Erebor, Colinas de Hierro.
+        - **Élficas** (verdes), 4: Puertos Grises, Rivendel, Lórien, Reino del Bosque.
+        - **Rohirrim** (marrones), 3: Abismo de Helm, Edoras, Estemnet.
+        - **Gondor** (azules), 5: 2 en Minas Tirith, 2 en Dol Amroth, 1 en Pelargir.
+
+        El resto va a la reserva: 5 tropas de cada ejército.
+    shadow-troops:
+      title: Tropas de la Sombra
+      text: |
+        Colocad **18** tropas de la Sombra (rojas) en las ubicaciones rojas: Tierras Brunas 1, Isengard 1, Moria 2,
+        Dol Guldur 1, Rhûn 3, Minas Morgul 2, Barad-dûr 2, Núrn 3, Umbar 1, Cercano Harad 2.
+
+        Después robad **9 cartas de Sombra** de una en una: añadid 1 tropa de la Sombra en la ubicación roja de cada
+        carta (ignorad el resto) y descartadla. **21** tropas de la Sombra quedan en la reserva. No hay límite de
+        tropas de la Sombra en una ubicación.
+    nazgul:
+      title: Nazgûl y el Ojo
+      text: >
+        Colocad los **9 Nazgûl**: 2 en Eriador, 1 en Rhudaur, 1 en las Montañas Nubladas, 1 en Gondor, 4 en Mordor.
+        Poned el **Ojo de Sauron** en Eriador.
+    difficulty:
+      title: Dificultad
+      text: >
+        Elegid un nivel de dificultad: fija el número de objetivos y de cartas «Los cielos se oscurecen». Empezad
+        por el nivel introductorio.
+    objectives-4: &objectives
+      title: Objetivos
+      text: >
+        Poned **Destroy the One Ring** (Destruir el Anillo Único, estrella roja) bocarriba junto al tablero, con los
+        demás objetivos sacados aquí. Devolved las otras cartas de Objetivo a la caja. Aplicad el texto de
+        preparación de los objetivos y apartad los personajes que exigen para el paso siguiente. Sacad un nuevo
+        lote si los objetivos piden más personajes de los permitidos (4 con 2 jugadores, 5 en solitario). Consejo:
+        los escenarios sugeridos (ver las reglas) son lotes ya preparados.
+    objectives-5: *objectives
+    objectives-6: *objectives
+    characters-solo:
+      title: Personajes (solitario)
+      text: >
+        Poned a **Frodo y Sam** junto al tablero, luego los 4 personajes sacados aquí bocarriba en fila delante de
+        vosotros, y colocad la **ficha de solitario** sobre el de más a la izquierda. Si un objetivo exige un
+        personaje, cambiadlo. Sugerencia para la primera partida: Merry y Pippin, Éowyn, Legolas, Gandalf.
+    characters-2: &characters
+      title: Personajes
+      text: >
+        **Frodo y Sam** siempre están en juego: barajad su carta con los personajes sacados aquí (incluid cualquier
+        personaje exigido por un objetivo) y repartid **2 a cada jugador**. Frodo y Sam y Merry y Pippin cuentan
+        cada uno como 1 personaje. Sugerencia para la primera partida: Frodo y Sam + Legolas; Merry y Pippin +
+        Éowyn; Arwen + Aragorn; Gandalf + Boromir; Gimli + Éomer.
+    characters-3: *characters
+    characters-4: *characters
+    characters-5: *characters
+    figures:
+      title: Figuras y cartas de referencia
+      text: >
+        Colocad la figura de cada personaje en la ubicación inicial indicada en su carta (Frodo y Sam: la Comarca).
+        Dad 2 cartas de referencia a cada jugador. Devolved a la caja los personajes, figuras y cartas de referencia
+        sin usar.
+    player-cards:
+      title: Eventos y manos iniciales
+      text: |
+        Apartad las 12 cartas **«Los cielos se oscurecen»**. Barajad los 14 Eventos y robad algunos sin mirarlos,
+        barajadlos con las 48 cartas de Región y repartid las manos iniciales:
+
+        | Jugadores | Eventos | Cartas cada uno |
+        | --- | --- | --- |
+        | 1 | 5 | 4 |
+        | 2 | 6 | 4 |
+        | 3 | 6 | 3 |
+        | 4 | 7 | 2 |
+        | 5 | 9 | 2 |
+
+        Las manos se juegan **bocarriba**.
+    player-deck-4:
+      title: Mazo de jugador (4 montones)
+      text: &deck >
+        Repartid las cartas de jugador restantes en montones bocabajo, uno por carta «Los cielos se oscurecen» de
+        vuestra dificultad (indicado en el título de este paso), lo más iguales posible. Barajad 1 de esas cartas en
+        cada montón y apiladlos (los mayores encima) en el espacio de robo abajo a la derecha del tablero. Devolved
+        a la caja sin mirarlos los Eventos y cartas «Los cielos se oscurecen» sin usar.
+    player-deck-5:
+      title: Mazo de jugador (5 montones)
+      text: *deck
+    player-deck-6:
+      title: Mazo de jugador (6 montones)
+      text: *deck
+    first-player:
+      title: Jugador inicial
+      text: >
+        Empieza quien tenga la carta de Región con el **número más bajo** (primera partida: quien lleve a Frodo). En
+        solitario, el personaje con la ficha de solitario juega el primer turno.
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si se destruyó el Anillo Único, 0 si no" }
+    objectives: { label: Objetivos cumplidos, hint: "Cartas de Objetivo puestas bocabajo, Destruir el Anillo Único incluido" }
+    hope: { label: Esperanza restante, hint: "Esperanza que queda en el marcador al final (0 en una derrota)" }
+  tiebreakRule: >
+    El Destino de la Comunidad es cooperativo: todos comparten el mismo resultado, no hay empate que resolver.
+
+play:
+  turn:
+    actions:
+      title: 1. Realizar acciones
+      text: >
+        Hasta **4 acciones** con uno de tus personajes y hasta **1 acción** con el otro, en el orden que quieras
+        (termina con un personaje antes del otro). Cualquier combinación, incluso la misma acción varias veces.
+    actions-solo:
+      title: 1. Realizar acciones (solitario)
+      text: >
+        El personaje con la **ficha de solitario** hace hasta **4 acciones**; antes o después, **Frodo y Sam**
+        pueden hacer **1 acción adicional**. Los 5 personajes comparten una sola mano y las mismas fichas.
+    draw-player-cards:
+      title: 2. Robar 2 cartas de jugador
+      text: >
+        Roba 2 cartas a la vez. Resuelve en el acto cualquier carta **«Los cielos se oscurecen»** (ver la ayuda) y
+        retírala del juego sin reponerla. Límite de mano **7**: descarta o juega Eventos hasta tener 7. Cada carta
+        que no puedas robar (mazo vacío) cuesta 1 esperanza.
+    draw-shadow-cards:
+      title: 3. Robar cartas de Sombra
+      text: >
+        Revela tantas cartas de Sombra como el **nivel de amenaza**, de una en una. En cada una, mira la parte de
+        arriba del mazo de Sombra: **bandera roja** → resuelve la mitad superior (Avance), **estandarte negro** →
+        la inferior (Refuerzo). Déjalas en la zona de resolución y luego descártalas todas.
+    solo-token:
+      title: Pasar la ficha de solitario
+      text: >
+        Mueve la ficha de solitario un personaje a la derecha (vuelve al de la izquierda tras el 4.º). Nunca va a
+        Frodo y Sam.
+    end:
+      title: Victoria y derrota
+      text: >
+        **Victoria**: Frodo destruye el Anillo Único en el Monte del Destino tras cumplir todos los demás objetivos.
+        **Derrota**: el marcador de esperanza llega a 0.
+  actions:
+    travel:
+      title: Viajar
+      tag: Acción
+      text: >
+        Ve a una ubicación conectada por un camino normal, un camino especial (paga sus símbolos) o una línea de
+        batalla (en ambos sentidos). Los personajes y tropas aliadas de tu ubicación pueden acompañarte (pide
+        permiso a los demás jugadores). Si Frodo se mueve, quien viaja gasta **1 Sigilo** o **tira una búsqueda**
+        en el destino.
+    fellowship:
+      title: Comunidad
+      tag: Acción
+      text: >
+        Con el personaje de otro jugador en tu ubicación, y si ambos estáis de acuerdo: dale, o tómale, una carta
+        de **tu región**. Más de 7 cartas: descarta o juega un Evento en el acto.
+    prepare:
+      title: Prepararse
+      tag: Acción
+      text: >
+        En un **refugio**, descarta una carta de Región para tomar de la reserva la ficha del símbolo que muestra
+        (imposible si no quedan). Las fichas no se dan con Comunidad.
+    prepare-solo:
+      title: Prepararse (solitario)
+      tag: Acción
+      text: El personaje debe estar en un refugio **y** en la región de la carta descartada.
+    muster:
+      title: Reclutar
+      tag: Acción
+      text: >
+        En una ubicación de color (ni blanca ni roja), gasta **1 Amistad** para añadir allí 1 tropa del color de la
+        ubicación, si queda alguna en la reserva.
+    attack:
+      title: Atacar
+      tag: Acción
+      text: >
+        Requiere tropas aliadas y de la Sombra en tu ubicación. Mueve el **Ojo** a esta región y tira una batalla:
+        1 dado por tropa aliada presente (eliges cuántos, mínimo 1, máximo 3).
+    capture:
+      title: Conquistar
+      tag: Acción
+      text: >
+        En una fortaleza de la Sombra con al menos 1 tropa aliada y ninguna tropa de la Sombra: gasta **3 Valor**.
+        Se convierte en refugio, el Ojo va a la región y **ganáis 2 de esperanza**. Moria, Isengard, Dol Guldur o
+        Umbar conquistadas ya no reciben tropas de la Sombra.
+    destroy-the-ring:
+      title: Destruir el Anillo Único
+      tag: Frodo
+      text: >
+        En el Monte del Destino, una vez cumplidos todos los demás objetivos: gasta **5 Resistencia** y haz la
+        búsqueda final, con 1 dado más por cada esperanza que falte en el marcador (7 dados como máximo). Si queda al
+        menos 1 de esperanza, ganáis.
+    search:
+      title: Tirar una búsqueda
+      tag: Dados
+      text: |
+        1 dado por Nazgûl en la región de Frodo y por tropa de la Sombra en su ubicación (su destino si viaja),
+        máximo 7; sin ninguno: no se tira.
+
+        **Pasar desapercibido**: nada · **Agotado**: -1 esperanza · **Expuesto**: -1 esperanza, se ignora en un
+        refugio · **Retirada**: 1 Nazgûl presente vuelve a Mordor (sin efecto si Frodo está en Mordor) ·
+        **Destino**: los personajes presentes pueden repetir 1 dado por cada Resistencia gastada.
+    battle:
+      title: Tirar una batalla
+      tag: Dados
+      text: |
+        Ataque: 1 dado por tropa aliada (1 a 3). Provocada por una carta: 1 dado por tropa de la Sombra (máximo 3),
+        el Ojo no se mueve.
+
+        **Desbandada**: -1 tropa de la Sombra · **Intercambio**: -1 tropa de la Sombra y -1 aliada · **Arrollados**:
+        -1 tropa aliada, se ignora en un refugio · **¡Nazgûl!**: -2 tropas aliadas si hay Nazgûl presentes. Después
+        los personajes presentes pueden repetir 1 dado por Resistencia y retirar 1 tropa de la Sombra por Valor
+        gastado.
+    lost-haven:
+      title: Perder un refugio
+      tag: Sombra
+      text: >
+        Tropas de la Sombra en un refugio sin tropas aliadas: se convierte en fortaleza de la Sombra (ficha) y
+        perdéis **3 de esperanza**.
+    skies-darken:
+      title: Los cielos se oscurecen
+      tag: Sombra
+      text: >
+        1. Amenaza +1. 2. Ojo ya en la región de Frodo: -2 esperanza; si no, muévelo allí. 3. Añade 3 tropas de la
+        Sombra en la ubicación indicada (batalla si hay tropas aliadas; -1 esperanza por tropa que falte en la
+        reserva). 4. Baraja el descarte de Sombra y ponlo encima del mazo de Sombra. Dos a la vez: todo dos veces.
+    advance:
+      title: Avance (bandera roja)
+      tag: Sombra
+      text: >
+        Mueve 1 casilla hacia delante todas las tropas de la Sombra de la línea de batalla indicada, empezando por
+        las de cabeza (las del final no se mueven). Luego tira una batalla en cada ubicación de la línea con ambos
+        bandos, de delante hacia atrás, y revisa los refugios.
+    reinforce:
+      title: Refuerzo (estandarte negro)
+      tag: Sombra
+      text: >
+        Añade 1 tropa de la Sombra en la ubicación indicada (no si está conquistada; -1 esperanza si la reserva está
+        vacía), batalla si hay tropas aliadas y luego la orden especial: **Ojo hacia Frodo** (búsqueda si ya está
+        allí), **2 Nazgûl más cerca de Frodo** o **3 Nazgûl de Mordor al Ojo** (Ojo en Mordor: retira 3 allí en su
+        lugar). Si hay varias opciones, elige el jugador activo.
+    symbols:
+      title: Símbolos
+      tag: Referencia
+      text: >
+        **Valor**: retirar 1 tropa de la Sombra en una batalla · 3 para Conquistar. **Amistad**: Reclutar.
+        **Sigilo**: Frodo viaja sin búsqueda. **Resistencia**: repetir 1 dado · 5 para destruir el Anillo. Gasta
+        una carta de Región (de cualquier región) o una ficha.

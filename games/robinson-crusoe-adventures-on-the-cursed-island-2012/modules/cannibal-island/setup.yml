@@ -1,0 +1,8 @@
+steps:
+  - id: cannibal-equipment
+    title: "Cannibal Island: equipment and city"
+    text: |
+      - Instead of drawing Starting Equipment at random, take the **Rum** and the **Pipe & Tobacco**.
+      - Put **Island tile 4** face down where the Scenario sheet shows: the cannibal city, explored automatically at
+        the start of round 4 (Number token 6).
+    after: starting-equipment

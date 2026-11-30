@@ -1,0 +1,283 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Arche Nova
+website: https://feuerland-spiele.de/spiele/arche-nova/
+description: >
+  Plane und baue einen modernen, wissenschaftlich geführten Zoo. Errichte Gehege,
+  beherberge Tiere von fünf Kontinenten, gewinne Sponsoren und unterstütze
+  Artenschutzprojekte. Steigere die Attraktion und die Artenschutzpunkte deines
+  Zoos, bis sich die beiden Leisten treffen.
+  Ein kartengetriebenes Strategiespiel für 1 bis 4 Personen.
+  Von Mathias Wigge (Feuerland Spiele, 2021).
+expansions:
+  marine-worlds: Wasserwelten
+setup:
+  pools:
+    zoo-maps:
+      map-a: { name: Plan A, description: "Empfohlen für die erste Partie: für alle gleich, mit großzügigem Startvorteil." }
+      map-0: { name: Plan 0, description: "Für alle gleich, mit mehr Bonusfeldern. Gut ab der zweiten Partie." }
+      advanced: { name: Fortgeschrittene Pläne (1–8), description: "Alle unterschiedlich, jeder mit eigener Sonderfähigkeit. Für Personen, die das Spiel kennen." }
+  steps:
+    marine-worlds-components:
+      title: Material der Wasserwelten
+      text: >
+        Legt die Aquarien, die neuen Sonderbauwerke und die zusätzlichen Kioske/Pavillons in den Vorrat und die neuen
+        Bonusplättchen zu denen des Grundspiels. Mischt die neuen Zookarten, Endwertungskarten und das
+        Basis-Artenschutzprojekt in ihre Stapel. **Ersetzt** die Grundspielkarten 001, 003, 005, 008, 009, 010, 011,
+        101, 102, 131, 207, 208, 225, 226, 227, 250, 261 und 262 durch ihre neuen Versionen, die 20 Aktionskarten des
+        Grundspiels durch die Karten im neuen Layout mit der **0** und das Bonusplättchen „Spiele für Geld eine
+        Sponsorenkarte“ durch seine neue Version.
+    board:
+      title: Spielplan und Pausenmarker
+      text: >
+        Lege den Spielplan in die Tischmitte. Setze den Pausenmarker auf das Startfeld der Pausenleiste, das zu
+        eurer Personenzahl passt.
+    board-solo:
+      title: Spielplan (Solo)
+      text: >
+        Lege den Spielplan in die Tischmitte. Der Pausenmarker wird **nicht verwendet**: Lege das Soloplättchen neben
+        den Spielplan und setze **7 Markierungssteine** einer unbenutzten Farbe auf die Felder seiner linken Spalte.
+    bonus-tiles:
+      title: Bonusplättchen
+      text: >
+        Mische die 9 Bonusplättchen und lege je eines offen auf die **4 leeren gelben Bonusfelder** des Spielplans
+        (die beiden gelben Felder mit Symbolen bleiben leer). Lege die übrigen 5 Plättchen in die Schachtel zurück.
+    reputation-bonus:
+      title: Bonusplättchen am Ende der Rufleiste
+      text: >
+        Lege 1 weiteres zufälliges Bonusplättchen hinter das Feld „1 Attraktion“ neben Feld 15 der Rufleiste.
+    zoo-deck:
+      title: Nachziehstapel und Auslage
+      text: >
+        Mische alle Zookarten (Tiere, Sponsoren, Artenschutzprojekte) zu einem verdeckten Nachziehstapel auf seinem
+        Feld. Lege **6 Karten verdeckt** in die Register der Auslage neben der Rufleiste: Sie werden am Ende des
+        Aufbaus aufgedeckt.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Stellt die 2 Sortierkästen als allgemeinen Vorrat neben den Spielplan: Gehege, Kioske und Pavillons,
+        Spezialgehege, Sonderbauwerke, Geld, X-Marker sowie Multiplikator-, Gift- und Konstriktions-Marker. Das
+        Material gilt als unbegrenzt: Geht etwas aus, nutzt einen Ersatz.
+    association-board:
+      title: Verbandstableau
+      text: >
+        Lege das Verbandstableau neben den Spielplan und lass darüber und darunter Platz für je eine Kartenreihe. Lege
+        **1 Partnerzoo jedes Kontinents** und **1 Universität jeder Art** auf ihre Felder.
+    marine-worlds-association:
+      title: Neues Verbandstableau und Universitäten
+      text: >
+        Verwendet das Verbandstableau der Wasserwelten statt dem des Grundspiels. Legt die neue Universität mit dem
+        Symbol „beliebige Tierklasse“ auf ihr Feld auf dem Tableau und die 6 neuen Universitäten, die jeweils eine
+        Tierklasse zeigen, neben das Tableau.
+    base-projects:
+      title: Basis-Artenschutzprojekte
+      text: >
+        Mische die 12 Basis-Artenschutzprojekte und lege die obersten **3** offen unter das Verbandstableau. Lege den
+        Rest in die Schachtel zurück.
+    base-projects-4p:
+      title: Basis-Artenschutzprojekte
+      text: >
+        Mische die 12 Basis-Artenschutzprojekte und lege die obersten **4** offen unter das Verbandstableau. Lege den
+        Rest in die Schachtel zurück.
+    blocked-2p:
+      title: Blockierte Felder (2 Personen)
+      text: >
+        Nimm 6 Markierungssteine einer unbenutzten Farbe und blockiere damit: die **linke** Stufe des linken
+        Basis-Artenschutzprojekts, die **mittlere** Stufe des mittleren und die **rechte** Stufe des rechten sowie
+        die **3 Felder der linken Spalte** des Spendenbereichs auf dem Verbandstableau. Diese Felder kann niemand
+        nutzen.
+    final-scoring-deck:
+      title: Endwertungskarten
+      text: Mische die 11 Endwertungskarten und lege sie verdeckt neben das Verbandstableau.
+    start-player:
+      title: Startspieler
+      text: Bestimmt zufällig, wer beginnt. Gespielt wird im Uhrzeigersinn.
+    zoo-map:
+      title: Zoopläne
+      text: Alle nehmen einen Zooplan und legen ihn mit dieser Seite vor sich. Legt die unbenutzten Pläne in die Schachtel zurück.
+    map-a-enclosure:
+      title: Startgehege auf Plan A
+      text: >
+        Alle legen ein **Standardgehege der Größe 3** mit der leeren Seite nach oben (die 3 ist sichtbar) auf die
+        markierten Felder von Plan A.
+    advanced-maps:
+      title: Fortgeschrittenen Plan wählen
+      text: >
+        Alle ziehen 2 zufällige fortgeschrittene Pläne und behalten 1. Alternative: Legt einen fortgeschrittenen Plan
+        mehr aus, als Personen mitspielen, und wählt in umgekehrter Spielreihenfolge je einen.
+    action-draft:
+      title: Alternative Aktionskarten draften
+      text: >
+        Alle nehmen **3 zufällige** der 20 alternativen Aktionskarten (mit 1–4 markiert). Behalte 1 und gib 2 nach
+        links weiter; von den 2 Karten, die du von rechts erhältst, behältst du 1 und gibst die andere nach links
+        weiter. Behalte von deinen 3 Karten **2 mit unterschiedlichen Aktionstypen** und lege die dritte in die
+        Schachtel zurück. Sie ersetzen deine Standard-Aktionskarten dieser Typen. Sind alle 3 vom selben Typ, ziehe
+        1 zufällige, nicht verteilte Karte eines anderen Typs und verwende sie zusammen mit 1 deiner 3 Karten.
+    action-draft-solo:
+      title: Alternative Aktionskarten (Solo)
+      text: >
+        Ziehe **3 zufällige** der 20 alternativen Aktionskarten und behalte **2 mit unterschiedlichen Aktionstypen**;
+        sie ersetzen deine Standard-Aktionskarten dieser Typen. Sind alle 3 vom selben Typ, ziehe 1 weitere zufällige
+        Karte eines anderen Typs und verwende sie zusammen mit 1 der ersten 3.
+    action-cards:
+      title: Aktionskarten
+      text: >
+        Alle nehmen einen Satz aus 5 Aktionskarten (Tiere, Bauen, Karten, Verband, Sponsoren) mit Seite **I** nach
+        oben. Lege **Tiere auf Platz 1** (ganz links) und die anderen 4 Karten in zufälliger Reihenfolge auf die
+        Plätze 2 bis 5.
+    counters:
+      title: Spielerfarbe und Zählsteine
+      text: >
+        Alle wählen eine Farbe und nehmen das zugehörige Material. Setze deine Zählsteine für Artenschutz und Ruf auf
+        das erste Feld ihrer Leisten. Auf der Attraktionsleiste beginnt der Startspieler auf **0**, die zweite
+        Person auf **1**, die dritte auf **2** und die vierte auf **3**.
+    counters-solo:
+      title: Spielerfarbe und Zählsteine (Solo)
+      text: >
+        Wähle eine Farbe und nimm das zugehörige Material. Setze deine Zählsteine für Artenschutz und Ruf auf das
+        erste Feld ihrer Leisten und deinen Attraktions-Zählstein auf **20** (schwieriger: 10 oder sogar 0).
+    solo-appeal-tile:
+      title: Soloplättchen auf der Attraktionsleiste
+      text: >
+        Beginnst du mit 10 oder 20 Attraktion, lege das Soloplättchen für die Attraktionsleiste (seit 2023 im
+        Grundspiel und in den Wasserwelten enthalten) mit der entsprechenden Seite auf Feld **35** bzw. **45** der
+        Attraktionsleiste: Sponsoren mit der Voraussetzung „max. 25 Attraktion“ erlauben dann bis zu 35 bzw. 45.
+    marine-worlds-pieces:
+      title: Holzmaterial der Wasserwelten
+      text: >
+        Alle verwenden die Zählsteine der Wasserwelten für die 3 Leisten und die 7 Markierungssteine in Tierform für
+        die Artenschutzprojekte statt denen des Grundspiels.
+    tokens-workers:
+      title: Markierungssteine und Verbandsarbeiter
+      text: >
+        Setze **7 Markierungssteine** auf die Bonusfelder am linken Rand deines Zooplans und lege den Rest daneben.
+        Stelle **1 Verbandsarbeiter** auf den Notizzettel deines Zooplans (aktiv) und lege die anderen **3
+        liegend** auf die Felder unter dem Notizzettel.
+    money:
+      title: Geld
+      text: Alle nehmen **25 Geld** und legen es auf den Notizzettel ihres Zooplans.
+    final-scoring:
+      title: Endwertungskarten auf der Hand
+      text: Alle ziehen **2 Endwertungskarten** und halten sie geheim neben ihrem Zooplan.
+    starting-hand:
+      title: Starthand
+      text: >
+        Alle ziehen **8 Zookarten**, behalten **4** und werfen die anderen 4 offen auf den Ablagestapel ab. Tipp:
+        Behalte 1–2 Sponsoren und 2–3 Tiere, deren Voraussetzungen du früh erfüllen kannst, idealerweise mit
+        Symbolen, die zu den Basis-Artenschutzprojekten passen.
+    reveal-display:
+      title: Auslage aufdecken
+      text: Sobald alle ihre Hand gewählt haben, deckt die 6 Karten der Auslage auf. Der Startspieler beginnt.
+score:
+  categories:
+    appeal: { label: Attraktion, hint: "Endposition deines Attraktions-Zählsteins, nach Endwertungskarten und Sponsoreneffekten bei Spielende" }
+    target: { label: Zielwert, hint: "Niedrigster Attraktionswert im Wertungsbereich deines Artenschutz-Zählsteins (nach der Endwertung); er wird abgezogen" }
+    projects: { label: Unterstützte Artenschutzprojekte (Gleichstand), hint: "Nur bei Gleichstand, keine Punkte: Anzahl der Markierungssteine, die vom linken Rand deines Zooplans genommen wurden. Weiterhin Gleichstand: Der Sieg wird geteilt" }
+play:
+  turn:
+    action:
+      title: 1. Aktionskarte wählen
+      text: >
+        Wähle eine deiner 5 Aktionskarten. Ihre **Stärke** ist die Nummer ihres Platzes (1 links bis 5 rechts), plus 1
+        pro ausgegebenem X-Marker (vor der Aktion entscheiden; höchstens 5 X-Marker im Besitz). Nichts zu tun ist
+        nicht erlaubt.
+    resolve:
+      title: 2. Aktion ausführen
+      text: >
+        Führe die Aktion mit dieser Stärke aus. Effekte „im Anschluss“ warten, bis die Aktion beendet und die
+        Karte verschoben ist.
+    slot-one:
+      title: 3. Karte auf Platz 1 legen
+      text: Lege die benutzte Karte auf Platz 1 und schiebe die Karten, die links von ihr lagen, um einen Platz nach rechts.
+    display:
+      title: 4. Auslage auffüllen
+      text: >
+        Wurden Karten aus der Auslage genommen, schiebe die übrigen ohne Änderung ihrer Reihenfolge in Richtung
+        Register 1 und fülle die Lücken vom Nachziehstapel auf.
+    waves:
+      title: Wellen-Symbole
+      text: >
+        Wird beim Auffüllen der Auslage (nicht beim Spielaufbau) eine Karte mit **Wellen-Symbol** aufgedeckt, wirf die
+        Karte in Register 1 ab, lass die Reihe nachrücken und fülle erneut auf; ein Abwurf pro aufgedecktem
+        Wellen-Symbol.
+    solo-tile:
+      title: 5. Soloplättchen
+      text: >
+        Versetze den obersten Markierungsstein der linken Spalte des Soloplättchens in die rechte Spalte. War es der
+        letzte, findet jetzt eine Pause statt.
+    break:
+      title: Pause
+      text: >
+        Erreicht der Pausenmarker das Ende der Leiste, beende den Zug (wer sie ausgelöst hat, erhält 1 X-Marker),
+        dann für alle: auf das Handkartenlimit abwerfen (3, oder 5 mit der Universität), Multiplikator-, Gift- und
+        Konstriktions-Marker entfernen, Verbandsarbeiter zurückholen und Partnerzoos und Universitäten auffüllen,
+        Register 1–2 der Auslage abwerfen und auffüllen, Einkommen nehmen (Attraktion, Kioske, Einkommenssymbole),
+        Pausenmarker zurücksetzen.
+    game-end:
+      title: Spielende
+      text: >
+        Erreichen der Attraktions- und der Artenschutz-Zählstein einer Person denselben Wertungsbereich oder kreuzen
+        sie sich, wird dieser Zug beendet, dann haben alle anderen noch einen letzten Zug. Wertet die
+        Endwertungskarten und Sponsoren für das Spielende, dann berechnet Attraktion minus Zielwert.
+    game-end-solo:
+      title: Ende des Solospiels
+      text: >
+        Das Spiel endet nach der 6. Runde, wenn nur noch 2 Markierungssteine auf dem Soloplättchen liegen und du den
+        unteren versetzt: keine Pause, direkt zur Endwertung. Du gewinnst mit 0 oder mehr Siegpunkten.
+  actions:
+    cards:
+      title: Karten
+      tag: Aktionskarte
+      text: >
+        Rücke den Pausenmarker 2 Felder vor. Ziehe laut Tabelle der Karte vom Nachziehstapel (dann ggf. 1 abwerfen),
+        **oder** nimm ab Stärke 5 per Zuschnappen 1 beliebige Karte aus der Auslage. Seite II: auch in Rufreichweite
+        ziehen; Zuschnappen ab Stärke 3; Ruf kann über 9 steigen.
+    build:
+      title: Bauen
+      tag: Aktionskarte
+      text: >
+        Baue 1 Bauwerk mit einer Größe bis zur Stärke und zahle 2 Geld pro Feld: Standardgehege, Kiosk, Pavillon,
+        Streichelzoo. Seite II: mehrere verschiedene Bauwerke bis zu einer Gesamtgröße, dazu Reptilienhaus und
+        Großvogelvoliere sowie Bauen auf den gesperrten Feldern.
+    animals:
+      title: Tiere
+      tag: Aktionskarte
+      text: >
+        Spiele Tiere von der Hand laut Tabelle der Karte (0 bei Stärke 1, bis zu 2 bei Stärke 5): Voraussetzungen
+        erfüllen, Kosten zahlen (−3 pro Kontinent-Symbol mit passendem Partnerzoo), ein passendes leeres Gehege
+        belegen, Attraktion und Effekte erhalten. Seite II: auch aus der Auslage in Rufreichweite
+        (+ Registerkosten), +1 Ruf bei Stärke 5.
+    association:
+      title: Verband
+      tag: Aktionskarte
+      text: >
+        Schicke einen Verbandsarbeiter (2, falls dort schon einer steht) zu 1 Verbandsarbeit bis zur Stärke: Ruf +2
+        (Wert 2), Partnerzoo (3), Partneruniversität (4), Artenschutzprojekt (5). Seite II: mehrere verschiedene
+        Verbandsarbeiten bis zu einem Gesamtwert, dazu 1 Spende für 1 Artenschutzpunkt.
+    sponsors:
+      title: Sponsoren
+      tag: Aktionskarte
+      text: >
+        Spiele 1 Sponsorenkarte mit einer Stufe bis zur Stärke, **oder** rücke den Pausenmarker um die Stärke vor
+        und nimm entsprechend viel Geld. Seite II: mehrere Sponsoren mit Gesamtstufe bis Stärke + 1, auch aus der
+        Auslage; die Pausenoption bringt doppeltes Geld.
+    x-token:
+      title: X-Marker nehmen
+      tag: Alternative
+      text: >
+        Lege eine beliebige Aktionskarte wie üblich auf Platz 1 und nimm statt ihrer Aktion 1 X-Marker (nicht
+        möglich, wenn du schon 5 X-Marker hast).
+    aquariums:
+      title: Aquarien
+      tag: Wasserwelten
+      text: >
+        Aktion Bauen, schon auf Seite I: kleines (Größe 2) und großes (Größe 5) Aquarium, je eines, neben mindestens
+        1 Wasserfeld; jedes zählt als 1 Wasser-Symbol. Die meisten Meerestiere leben nur dort (mit
+        Markierungssteinen markiert, dürfen auf beide Aquarien aufgeteilt werden).
+    new-university:
+      title: Neue Universität
+      tag: Wasserwelten
+      text: >
+        Verbandsarbeit Partneruniversität, wenn die Universität „beliebige Tierklasse“ auf dem Verbandstableau liegt
+        und du noch keine neue Universität hast: Nimm eine mit einer Tierklasse deiner Wahl (Symbol + Forschung-Symbol,
+        dann Karten aufdecken, bis eine mit diesem Symbol erscheint, und sie nehmen). Die Universität des Tableaus
+        kommt bis zur nächsten Pause beiseite.

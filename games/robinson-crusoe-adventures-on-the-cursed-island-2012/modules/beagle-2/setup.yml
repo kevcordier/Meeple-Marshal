@@ -1,0 +1,22 @@
+steps:
+  - id: beagle-2-island
+    title: "Beagle 2: the island after the storm"
+    text: |
+      Keep the island as Scenario 1 ended. Discard the old Event deck and Threat cards and build a new **8-card**
+      Event deck. Keep nonperishable food, wood and fur; discard perishable food. Same characters, same order.
+
+      - **Storm**: lower Roof and Palisade by 1 if possible; discard Treasures and Starting Items; remove the
+        cardboard tokens from the board and Character sheets (not the Camp token). Shuffle the remaining Items: half
+        (rounded up) stay Items, the rest flip to their Invention side. Put a **Large Tree** token on each tile with
+        both a totem and a wood source. Shuffle the Hunting deck's Beasts back into the Beast deck.
+    after: scenario
+  - id: beagle-2-ship
+    title: "Beagle 2: the Beagle arrives"
+    text: |
+      - Put the **Ship board** and the **6 Ship location tiles** next to the board.
+      - Morale +1 if below 0; each character (Darwin too) heals **6 wounds**.
+      - Put **nonperishable food equal to the characters** (Darwin included) in Available Resources; replace any
+        lost starting Inventions. No Wreckage card, no Starting Items.
+      - Apply the character KP bonuses earned in Scenario 1 (Darwin may use his "Scenario 2" side).
+      - Draw and resolve 1 Event card in round 1.
+    after: scenario

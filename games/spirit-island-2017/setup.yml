@@ -1,0 +1,196 @@
+pools:
+  spirits:
+    - { id: lightnings-swift-strike, name: "Lightning's Swift Strike", description: "Low complexity. Fast, explosive damage." }
+    - { id: river-surges-in-sunlight, name: River Surges in Sunlight, description: "Low complexity. Moves Invaders and Dahan around." }
+    - { id: vital-strength-of-the-earth, name: Vital Strength of the Earth, description: "Low complexity. Strong defence, protects the land." }
+    - { id: shadows-flicker-like-flame, name: Shadows Flicker Like Flame, description: "Low complexity (the trickiest of the four). Fear and long-range powers." }
+    - { id: thunderspeaker, name: Thunderspeaker, description: "Moderate complexity. Leads the Dahan into battle." }
+    - { id: a-spread-of-rampant-green, name: A Spread of Rampant Green, description: "Moderate complexity. Spreads presence and stops Ravages and Builds." }
+    - { id: oceans-hungry-grasp, name: "Ocean's Hungry Grasp", description: "High complexity. Drowns Invaders in coastal lands." }
+    - { id: bringer-of-dreams-and-nightmares, name: Bringer of Dreams and Nightmares, description: "High complexity. Terrifies Invaders instead of killing them." }
+    - { id: sharp-fangs-behind-the-leaves, name: Sharp Fangs Behind the Leaves, expansion: branch-and-claw, description: "Uses Beasts tokens." }
+    - { id: keeper-of-the-forbidden-wilds, name: Keeper of the Forbidden Wilds, expansion: branch-and-claw, description: "Uses Wilds tokens." }
+    - { id: fractured-days-split-the-sky, name: Fractured Days Split the Sky, expansion: jagged-earth, description: "Needs no Branch & Claw rules." }
+    - { id: shifting-memory-of-ages, name: Shifting Memory of Ages, expansion: jagged-earth, description: "Needs no Branch & Claw rules." }
+    - { id: shroud-of-silent-mist, name: Shroud of Silent Mist, expansion: jagged-earth, description: "Needs no Branch & Claw rules." }
+    - { id: starlight-seeks-its-form, name: Starlight Seeks Its Form, expansion: jagged-earth, description: "Needs no Branch & Claw rules." }
+    - { id: stones-unyielding-defiance, name: "Stone's Unyielding Defiance", expansion: jagged-earth, description: "Uses Jagged Earth rules only." }
+    - { id: grinning-trickster-stirs-up-trouble, name: Grinning Trickster Stirs Up Trouble, expansion: jagged-earth, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
+    - { id: lure-of-the-deep-wilderness, name: Lure of the Deep Wilderness, expansion: jagged-earth, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
+    - { id: many-minds-move-as-one, name: Many Minds Move as One, expansion: jagged-earth, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
+    - { id: vengeance-as-a-burning-plague, name: Vengeance as a Burning Plague, expansion: jagged-earth, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
+    - { id: volcano-looming-high, name: Volcano Looming High, expansion: jagged-earth, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
+    - { id: heart-of-the-wildfire, name: Heart of the Wildfire, expansion: feather-and-flame, description: "High complexity. Adds Blight as it grows." }
+    - { id: serpent-slumbering-beneath-the-island, name: Serpent Slumbering Beneath the Island, expansion: feather-and-flame, description: "High complexity. Picks two Growth options." }
+    - { id: downpour-drenches-the-world, name: Downpour Drenches the World, expansion: feather-and-flame, description: "Its Presence also counts as Wetland." }
+    - { id: finder-of-paths-unseen, name: Finder of Paths Unseen, expansion: feather-and-flame, description: "Very high complexity. Moves pieces and reshapes adjacency." }
+    - { id: breath-of-darkness-down-your-spine, name: Breath of Darkness Down Your Spine, expansion: nature-incarnate, description: "Incarna Spirit; uses the Endless Dark tile." }
+    - { id: dances-up-earthquakes, name: Dances Up Earthquakes, expansion: nature-incarnate, description: "Uses Quake tokens and impending Power cards." }
+    - { id: ember-eyed-behemoth, name: Ember-Eyed Behemoth, expansion: nature-incarnate, description: "Incarna Spirit." }
+    - { id: hearth-vigil, name: Hearth-Vigil, expansion: nature-incarnate, description: "Nature Incarnate Spirit." }
+    - { id: relentless-gaze-of-the-sun, name: Relentless Gaze of the Sun, expansion: nature-incarnate, description: "Can repeat Power cards from strong sites." }
+    - { id: towering-roots-of-the-jungle, name: Towering Roots of the Jungle, expansion: nature-incarnate, description: "Incarna Spirit; uses Vitality tokens." }
+    - { id: wandering-voice-keens-delirium, name: Wandering Voice Keens Delirium, expansion: nature-incarnate, description: "Incarna Spirit." }
+    - { id: wounded-waters-bleeding, name: Wounded Waters Bleeding, expansion: nature-incarnate, description: "Uses Healing cards." }
+  adversaries:
+    - { id: no-adversary, name: No adversary, description: "Recommended for your first games (difficulty 0)." }
+    - { id: brandenburg-prussia, name: The Kingdom of Brandenburg-Prussia, description: "Best first adversary: mostly changes setup; the Invaders move faster. Difficulty 1 (base) to 10 (level 6)." }
+    - { id: england, name: The Kingdom of England, description: "Builds a lot and spills into unexplored lands. Difficulty 1 (base) to 10 (level 6)." }
+    - { id: sweden, name: The Kingdom of Sweden, description: "More dangerous Ravages; can add Blight during setup. Difficulty 1 (base) to 8 (level 6)." }
+    - { id: france, name: The Kingdom of France (Plantation Colony), expansion: branch-and-claw, description: "Spreads Towns quickly. Before setup keep only 7 Towns per player: you lose if a Town cannot be placed. Base difficulty 2." }
+    - { id: habsburg-monarchy, name: The Habsburg Monarchy, expansion: jagged-earth, description: "Herders on the move: Towns migrate towards upcoming Ravages. Needs no Branch & Claw rules. See its panel for difficulty." }
+    - { id: russia, name: The Tsardom of Russia, expansion: jagged-earth, description: "Aggressive Explorers. Uses the token rules (included in Jagged Earth). See its panel for difficulty." }
+    - { id: scotland, name: The Kingdom of Scotland, expansion: feather-and-flame, description: "Coastal trade hub: you lose if too many coastal lands have Cities. Difficulty 1 (base) to 10 (level 6)." }
+    - { id: habsburg-mining-expedition, name: The Habsburg Mining Expedition, expansion: nature-incarnate, description: "Mining lands where Builds become Ravages; you lose if a land holds 8 Invaders/Blight. Difficulty 3 (level 1) to 10 (level 6)." }
+  scenarios:
+    - { id: no-scenario, name: No scenario, description: "Standard game." }
+    - { id: blitz, name: Blitz, description: "Difficulty 0." }
+    - { id: guard-the-isles-heart, name: "Guard the Isle's Heart", description: "Difficulty 0." }
+    - { id: rituals-of-terror, name: Rituals of Terror, description: "Difficulty 3." }
+    - { id: dahan-insurrection, name: Dahan Insurrection, description: "Difficulty 4." }
+    - { id: second-wave, name: Second Wave, expansion: branch-and-claw, description: "Difficulty 0 (±1 depending on the previous game)." }
+    - { id: powers-long-forgotten, name: Powers Long Forgotten, expansion: branch-and-claw, description: "Difficulty 1 on average, but swingy." }
+    - { id: ward-the-shores, name: Ward the Shores, expansion: branch-and-claw, description: "Difficulty 2." }
+    - { id: rituals-of-destroying-flame, name: Rituals of Destroying Flame, expansion: branch-and-claw, description: "Difficulty 3." }
+    - { id: elemental-invocation, name: Elemental Invocation, expansion: jagged-earth, description: "Needs no Branch & Claw rules. See its panel for difficulty." }
+    - { id: the-great-river, name: The Great River, expansion: jagged-earth, description: "Needs no Branch & Claw rules. See its panel for difficulty." }
+    - { id: despicable-theft, name: Despicable Theft, expansion: jagged-earth, description: "Uses Jagged Earth rules. See its panel for difficulty." }
+    - { id: varied-terrains, name: Varied Terrains, expansion: feather-and-flame, description: "Harder against adversaries that Build more." }
+    - { id: a-diversity-of-spirits, name: A Diversity of Spirits, expansion: feather-and-flame, description: "Changes the experience more than the mechanics." }
+    - { id: destiny-unfolds, name: Destiny Unfolds, expansion: nature-incarnate, description: "Gained Powers come from your Destiny cards." }
+
+steps:
+  - id: adversary
+    title: Adversary
+    text: >
+      Choose the adversary first: it may change the setup. Pick a level on its panel (levels are cumulative)
+      and place its reminder tiles under the Invader action spaces if needed. Its level also tells how many
+      Fear cards to use and how to split them.
+    choose: { pool: adversaries, count: 1 }
+
+  - id: scenario
+    title: Scenario
+    text: >
+      A scenario can be combined with an adversary; if their rules contradict each other, the scenario wins.
+      Add both difficulty ratings for a rough overall difficulty.
+    choose: { pool: scenarios, count: 1 }
+
+  - id: invader-board
+    title: Invader board and Fear
+    text: >
+      Place the Invader board to one side. Put **4 Fear markers per player** in the Fear pool. Shuffle the
+      Fear cards and stack **9** on the Fear deck space, with the *Terror Level 3* divider 3 cards from the
+      bottom and the *Terror Level 2* divider 3 cards above it (three groups of 3 cards).
+
+  - id: invader-deck
+    title: Invader deck
+    text: |
+      Remove 1 random card from each stage (the box holds 4 Stage I, 5 Stage II and 6 Stage III cards), then
+      stack the 12-card deck, from top to bottom: **3 Stage I**, **4 Stage II**, **5 Stage III**. Place it
+      face down on the Explore space.
+
+  - id: blight
+    title: Blight
+    text: >
+      Place a random Blight card Healthy side up on the Blight space, without looking at its back, and put the
+      amount of Blight it shows on it, **plus exactly 1** (official erratum, whatever the player count).
+      First game: no Blight card, use the amount printed on the Invader board (plus 1 as well).
+      Return the remaining Blight to the box.
+
+  - id: branch-and-claw
+    title: Branch & Claw
+    text: |
+      - Attach the extension to the Invader board and put the **Beasts, Wilds, Disease and Strife** tokens on it.
+      - Shuffle the **Event deck** onto its space. A **Blight card is now required** (no printed Blight space).
+      - Mix the new Minor and Major Powers, Fear cards and Blight cards into their decks.
+      - Thematic side: +1 difficulty only (instead of +3).
+    when: { expansion: branch-and-claw }
+
+  - id: jagged-earth
+    title: Jagged Earth
+    text: |
+      - Make a supply of **Badlands** tokens (and Beasts, Wilds, Disease, Strife) near the Island.
+      - Add the 30 Jagged Earth Events to the Event deck (without Branch & Claw, they form the Event deck alone,
+        beside the Invader board). A Blight card is required.
+      - Put the whole shuffled stack of Blight cards on the Blight space and use the top one; take the next one
+        if you ever need another.
+      - Mix the new Minor and Major Powers, Fear cards and Blight cards into their decks (the new Power cards are
+        meant to be used as a set). With Branch & Claw, replace its *Sea Monsters* Major Power with the new copy;
+        without it, leave *Sea Monsters* out.
+      - Aspects (optional, at most one per Spirit) for the four low-complexity base Spirits are chosen with the Spirits.
+    when: { expansion: jagged-earth }
+
+  - id: feather-and-flame
+    title: Feather & Flame
+    text: >
+      Shuffle the 10 new Fear cards into the Fear cards. Its Spirits, Aspects (optional, at most one per Spirit),
+      the Kingdom of Scotland and its 2 scenarios join the choices.
+    when: { expansion: feather-and-flame }
+
+  - id: nature-incarnate
+    title: Nature Incarnate
+    text: |
+      - Mix the new Power, Blight, Event and Fear cards into their decks (Events only with an Event deck).
+      - With Branch & Claw, remove the Events *Outpaced*, *War Touches the Island's Shores* and *A Strange Madness
+        Among the Beasts*, the Minor Power *Growth Through Sacrifice* and the Blight card *Tipping Point*.
+      - Keep the Spirit-specific components (Incarna, Vitality, Quake, Deeps, Healing cards, Endless Dark) for the
+        Spirits and Aspects that use them. Multi-card Aspects are used as a full set.
+      - Thematic side: add 1 Vitality in lands NW1, NW5, NW6 and E7.
+    when: { expansion: nature-incarnate }
+
+  - id: island
+    title: The Island
+    text: >
+      Randomly pick **{players} island board(s)** (one per player) and lay them out to form the Island. Each land
+      shows icons: place the matching Invaders, Dahan and Blight from the box (not from the Blight card).
+      Use the balanced side; the thematic side is for experienced players (+3 difficulty).
+
+  - id: large-island
+    title: 5 or 6 players
+    text: >
+      Games with 5 or 6 players need the 2 extra island boards of **Jagged Earth** (E and F). Standard balanced
+      layouts: "Crab" for 5 boards, "Two Centers" for 6. With 4 boards or fewer, avoid pairing E with B or F with D
+      (the small crossed-out letter): it concentrates terrains.
+    when: { players: { min: 5 } }
+
+  - id: starting-tokens
+    title: Starting Beasts and Disease
+    text: >
+      On each island board, put **1 Beasts** in the lowest-numbered land without printed setup icons and
+      **1 Disease** in land #2 (the one with the City). Thematic side: place the tokens shown by the setup icons
+      instead.
+    when: { expansion: [branch-and-claw, jagged-earth] }
+
+  - id: supply
+    title: Supply
+    text: >
+      Shuffle the Minor Power and Major Power decks, leaving room for a discard pile next to each. Put energy,
+      Explorers, Towns, Cities and Dahan within reach of everyone.
+
+  - id: spirits
+    title: Spirits
+    text: >
+      Each player takes all the Presence and single-turn markers of one colour, then their Spirit panel and its
+      4 unique Power cards (the starting hand). New players take a low-complexity Spirit and its Power
+      Progression card.
+    choose: { pool: spirits, perPlayer: 1 }
+
+  - id: presence
+    title: Starting Presence
+    text: >
+      Each Spirit starts on a different island board and follows the setup on the back of its panel (always at
+      least one Presence on that board). Then flip the panel and cover every dashed circle of both Presence
+      tracks with the remaining Presence; the leftmost solid circles stay visible.
+
+  - id: solo
+    title: Solo game
+    text: >
+      A single island board is the whole Island. Powers that target *another Spirit* may target yourself, but
+      without their extra bonus for helping another Spirit.
+    when: { players: { max: 1 } }
+
+  - id: first-explore
+    title: The Invaders arrive
+    text: >
+      Reveal the top Invader card: the Invaders Explore in that land type (see the Explore rules). Then put the
+      card face up on the Build space. The first turn begins with the Spirit phase.

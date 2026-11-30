@@ -1,0 +1,113 @@
+pools:
+  boards:
+    - { id: bird, name: Bird Temple, description: "Recommended side for your first game." }
+    - { id: snake, name: Snake Temple, description: "Expert side: different travel costs, assistant rescue and Dreadful Tales." }
+    - { id: owl, name: Owl Temple, expansion: twisted-paths, description: "Large day-side map: temple tiles that combine into extra idol slots, and a lantern as a 3rd research token." }
+    - { id: spider, name: Spider Temple, expansion: twisted-paths, description: "Large night-side map: dark tablets, altars and artifacts placed on the research track." }
+  # Research track used with the main board (Bird or Snake side): the one printed on it, or a module laid over it
+  temples:
+    - { id: printed, name: Temple printed on the board, description: "No module: use the research track of the side shown." }
+    - { id: monkey, name: Monkey Temple, expansion: expedition-leaders, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
+    - { id: lizard, name: Lizard Temple, expansion: expedition-leaders, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
+    - { id: waterfall, name: Waterfall Temple, expansion: missing-expedition, description: "Research track module from The Missing Expedition: pools, hidden sites, shortcuts and 2 movable waterfall tiles that can block other players." }
+    - { id: tree, name: Tree Temple, expansion: missing-expedition, description: "Research track module from The Missing Expedition: idol rooms where you place unused idols to gain rewards." }
+  leaders:
+    - { id: explorer, name: The Explorer, expansion: expedition-leaders }
+    - { id: archaeologist, name: The Archaeologist, expansion: expedition-leaders }
+    - { id: mystic, name: The Mystic, expansion: expedition-leaders }
+    - { id: captain, name: The Captain, expansion: expedition-leaders }
+    - { id: professor, name: The Professor, expansion: expedition-leaders }
+    - { id: falconer, name: The Falconer, expansion: expedition-leaders }
+    - { id: mechanic, name: The Mechanic, expansion: missing-expedition }
+    - { id: journalist, name: The Journalist, expansion: missing-expedition }
+
+steps:
+  - id: board
+    title: Main board
+    text: >
+      Place the main board in the middle of the table on the side shown, and the
+      supply board next to it with coins, compasses, tablets, arrowheads and jewels.
+      The Owl and Spider maps replace the main board entirely.
+    choose: { pool: boards, count: 1 }
+
+  - id: temple
+    title: Temple
+    text: >
+      Use this research track. For a module, lay it over the research track of the main board
+      (Waterfall Temple: also place its 2 waterfall tiles).
+    choose: { pool: temples, count: 1 }
+    when: { picked: { board: [bird, snake] } }
+
+  - id: sites
+    title: Sites and idols
+    text: >
+      Shuffle the level I and level II site tiles separately and place them face down
+      near the board. Shuffle the idols and place one face down on each undiscovered
+      site space. Shuffle the guardians into a face-down stack. The 5 starting (tent)
+      sites are already available.
+
+  - id: cards
+    title: Card row
+    text: >
+      Shuffle the item deck and the artifact deck; set the Fear cards aside.
+      Place the moon staff on the round 1 space: reveal **1 artifact** to its left
+      and **5 items** to its right.
+
+  - id: research
+    title: Research track
+    text: >
+      Build the temple tile stacks at the top of the track, with **{players} tile(s)**
+      per stack. Shuffle the research bonus tiles and place them face up on their spaces.
+      Shuffle the assistants and form the stacks on the supply board.
+
+  - id: twisted-paths
+    title: Twisted Paths
+    text: >
+      Shuffle the new Twisted Paths sites, guardians and assistants in with the base game ones.
+    when: { expansion: twisted-paths }
+
+  - id: players
+    title: Player components
+    text: >
+      Each player takes a player board, 2 archaeologists, their notebook and magnifying glass
+      (below the research track, glass on top of the notebook) and the 4 basic cards of their
+      colour (2 Funding, 2 Exploration) plus **2 Fear cards**: a 6-card deck to shuffle and
+      place face down.
+
+  - id: leaders
+    title: Expedition leaders
+    text: >
+      Each player receives this leader, who replaces the basic player board and starting deck
+      (see the leader's sheet for their specific setup).
+    choose: { pool: leaders, perPlayer: 1 }
+    # The Missing Expedition leaders (Mechanic, Journalist) join the pool if that expansion is owned.
+    when: { expansion: expedition-leaders }
+
+  - id: first-player
+    title: First player and resources
+    text: |
+      The first player is whoever most recently visited a place they had never been to before;
+      they take the first player marker. Starting resources by turn order:
+
+      - 1st player: 2 coins
+      - 2nd player: 1 coin + 1 compass
+      - 3rd player: 2 coins + 1 compass
+      - 4th player: 1 coin + 2 compasses
+    when: { players: { min: 2 } }
+
+  - id: solo
+    title: The rival (solo)
+    text: |
+      Set up as for **2 players** (temple stacks of 2 tiles). You play second: take 1 coin + 1 compass.
+
+      The rival takes the grey-tent board and the archaeologists of the unused colours. Build its
+      10-tile action stack: the 5 archaeologist tiles + one tile from each red/green pair. The more
+      red tiles, the stronger the rival. The rival starts every round.
+
+      With Twisted Paths: use the rival tiles made for the Owl or Spider map; purple tiles and rival
+      objectives make the rival even tougher.
+    when: { players: { max: 1 } }
+
+  - id: starting-hand
+    title: Starting hand
+    text: Each player shuffles their deck and draws **5 cards**. Round 1 can begin!

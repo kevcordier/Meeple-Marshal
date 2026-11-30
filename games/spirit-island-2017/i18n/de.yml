@@ -1,0 +1,340 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Spirit Island
+description: >
+  Invasoren kolonisieren eine Insel und verbreiten Ödnis über das Land. Alle
+  Mitspielenden sind Geister der Natur: Vergrößere deine Präsenz, spiele
+  Kräftekarten und arbeite mit den einheimischen Dahan zusammen, um die
+  Siedler zu vernichten und die Überlebenden zu vertreiben.
+  Ein kooperatives Strategiespiel für 1 bis 4 Personen.
+  Von R. Eric Reuss (Greater Than Games, 2017).
+expansions:
+  branch-and-claw: Branch & Claw
+  jagged-earth: Jagged Earth
+  feather-and-flame: Feather & Flame
+  nature-incarnate: Nature Incarnate
+setup:
+  pools:
+    spirits:
+      lightnings-swift-strike: { name: "Lightning's Swift Strike", description: "Geringe Komplexität. Schneller, explosiver Schaden." }
+      river-surges-in-sunlight: { name: River Surges in Sunlight, description: "Geringe Komplexität. Bewegt Invasoren und Dahan umher." }
+      vital-strength-of-the-earth: { name: Vital Strength of the Earth, description: "Geringe Komplexität. Starke Verteidigung, schützt das Land." }
+      shadows-flicker-like-flame: { name: Shadows Flicker Like Flame, description: "Geringe Komplexität (der kniffligste der vier). Furcht und Kräfte mit großer Reichweite." }
+      thunderspeaker: { name: Thunderspeaker, description: "Mittlere Komplexität. Führt die Dahan in den Kampf." }
+      a-spread-of-rampant-green: { name: A Spread of Rampant Green, description: "Mittlere Komplexität. Breitet Präsenz aus und verhindert Wüten und Bauen." }
+      oceans-hungry-grasp: { name: "Ocean's Hungry Grasp", description: "Hohe Komplexität. Ertränkt Invasoren in Küstengebieten." }
+      bringer-of-dreams-and-nightmares: { name: Bringer of Dreams and Nightmares, description: "Hohe Komplexität. Versetzt Invasoren in Schrecken, statt sie zu töten." }
+      sharp-fangs-behind-the-leaves: { name: Sharp Fangs Behind the Leaves, description: "Nutzt Wildtiere-Marker." }
+      keeper-of-the-forbidden-wilds: { name: Keeper of the Forbidden Wilds, description: "Nutzt Wildnis-Marker." }
+      fractured-days-split-the-sky: { name: Fractured Days Split the Sky, description: "Braucht keine Regeln aus Branch & Claw." }
+      shifting-memory-of-ages: { name: Shifting Memory of Ages, description: "Braucht keine Regeln aus Branch & Claw." }
+      shroud-of-silent-mist: { name: Shroud of Silent Mist, description: "Braucht keine Regeln aus Branch & Claw." }
+      starlight-seeks-its-form: { name: Starlight Seeks Its Form, description: "Braucht keine Regeln aus Branch & Claw." }
+      stones-unyielding-defiance: { name: "Stone's Unyielding Defiance", description: "Nutzt nur die Regeln von Jagged Earth." }
+      grinning-trickster-stirs-up-trouble: { name: Grinning Trickster Stirs Up Trouble, description: "Nutzt die Markerregeln (Regeln aus Branch & Claw, in Jagged Earth enthalten)." }
+      lure-of-the-deep-wilderness: { name: Lure of the Deep Wilderness, description: "Nutzt die Markerregeln (Regeln aus Branch & Claw, in Jagged Earth enthalten)." }
+      many-minds-move-as-one: { name: Many Minds Move as One, description: "Nutzt die Markerregeln (Regeln aus Branch & Claw, in Jagged Earth enthalten)." }
+      vengeance-as-a-burning-plague: { name: Vengeance as a Burning Plague, description: "Nutzt die Markerregeln (Regeln aus Branch & Claw, in Jagged Earth enthalten)." }
+      volcano-looming-high: { name: Volcano Looming High, description: "Nutzt die Markerregeln (Regeln aus Branch & Claw, in Jagged Earth enthalten)." }
+      heart-of-the-wildfire: { name: Heart of the Wildfire, description: "Hohe Komplexität. Fügt Ödnis hinzu, während er wächst." }
+      serpent-slumbering-beneath-the-island: { name: Serpent Slumbering Beneath the Island, description: "Hohe Komplexität. Wählt zwei Wachstumsoptionen." }
+      downpour-drenches-the-world: { name: Downpour Drenches the World, description: "Seine Präsenz zählt auch als Sumpf." }
+      finder-of-paths-unseen: { name: Finder of Paths Unseen, description: "Sehr hohe Komplexität. Bewegt Teile und gestaltet Nachbarschaften um." }
+      breath-of-darkness-down-your-spine: { name: Breath of Darkness Down Your Spine, description: "Geist mit Inkarna; nutzt das Plättchen Endlose Finsternis." }
+      dances-up-earthquakes: { name: Dances Up Earthquakes, description: "Nutzt Beben-Marker und bevorstehende Kräftekarten." }
+      ember-eyed-behemoth: { name: Ember-Eyed Behemoth, description: "Geist mit Inkarna." }
+      hearth-vigil: { name: Hearth-Vigil, description: "Geist aus Nature Incarnate." }
+      relentless-gaze-of-the-sun: { name: Relentless Gaze of the Sun, description: "Kann Kräftekarten von starken Orten aus wiederholen." }
+      towering-roots-of-the-jungle: { name: Towering Roots of the Jungle, description: "Geist mit Inkarna; nutzt Vitalität-Marker." }
+      wandering-voice-keens-delirium: { name: Wandering Voice Keens Delirium, description: "Geist mit Inkarna." }
+      wounded-waters-bleeding: { name: Wounded Waters Bleeding, description: "Nutzt Heilungskarten." }
+    adversaries:
+      no-adversary: { name: Kein Gegner, description: "Empfohlen für die ersten Partien (Schwierigkeit 0)." }
+      brandenburg-prussia: { name: Königreich Brandenburg-Preußen, description: "Bester erster Gegner: ändert vor allem den Aufbau; die Invasoren rücken schneller vor. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
+      england: { name: Königreich England, description: "Baut sehr viel und breitet sich in unerkundete Gebiete aus. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
+      sweden: { name: Königreich Schweden, description: "Gefährlicheres Wüten; kann beim Aufbau Ödnis hinzufügen. Schwierigkeit 1 (Basis) bis 8 (Stufe 6)." }
+      france: { name: Königreich Frankreich (Plantagenkolonie), description: "Verbreitet Dörfer schnell. Behaltet vor dem Aufbau nur 7 Dörfer pro Person: Ihr verliert, wenn ein Dorf nicht platziert werden kann. Basisschwierigkeit 2." }
+      habsburg-monarchy: { name: Habsburgermonarchie, description: "Wandernde Viehhirten: Dörfer ziehen zu bevorstehendem Wüten. Braucht keine Regeln aus Branch & Claw. Schwierigkeit siehe Gegnertafel." }
+      russia: { name: Zarentum Russland, description: "Aggressive Entdecker. Nutzt die Markerregeln (in Jagged Earth enthalten). Schwierigkeit siehe Gegnertafel." }
+      scotland: { name: Königreich Schottland, description: "Küstenhandelszentrum: Ihr verliert, wenn zu viele Küstengebiete Städte enthalten. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
+      habsburg-mining-expedition: { name: Habsburgische Bergbauexpedition, description: "Bergbaugebiete, in denen Bauen zu Wüten wird; ihr verliert, wenn ein Gebiet 8 Invasoren/Ödnis enthält. Schwierigkeit 3 (Stufe 1) bis 10 (Stufe 6)." }
+    scenarios:
+      no-scenario: { name: Kein Szenario, description: "Normale Partie." }
+      blitz: { name: Blitz, description: "Schwierigkeit 0." }
+      guard-the-isles-heart: { name: "Guard the Isle's Heart", description: "Schwierigkeit 0." }
+      rituals-of-terror: { name: Rituals of Terror, description: "Schwierigkeit 3." }
+      dahan-insurrection: { name: Dahan Insurrection, description: "Schwierigkeit 4." }
+      second-wave: { name: Second Wave, description: "Schwierigkeit 0 (±1 je nach vorheriger Partie)." }
+      powers-long-forgotten: { name: Powers Long Forgotten, description: "Im Schnitt Schwierigkeit 1, aber stark schwankend." }
+      ward-the-shores: { name: Ward the Shores, description: "Schwierigkeit 2." }
+      rituals-of-destroying-flame: { name: Rituals of Destroying Flame, description: "Schwierigkeit 3." }
+      elemental-invocation: { name: Elemental Invocation, description: "Braucht keine Regeln aus Branch & Claw. Schwierigkeit siehe Szenariotafel." }
+      the-great-river: { name: The Great River, description: "Braucht keine Regeln aus Branch & Claw. Schwierigkeit siehe Szenariotafel." }
+      despicable-theft: { name: Despicable Theft, description: "Nutzt die Regeln von Jagged Earth. Schwierigkeit siehe Szenariotafel." }
+      varied-terrains: { name: Varied Terrains, description: "Schwerer gegen Gegner, die mehr bauen." }
+      a-diversity-of-spirits: { name: A Diversity of Spirits, description: "Verändert eher das Spielerlebnis als die Mechanik." }
+      destiny-unfolds: { name: Destiny Unfolds, description: "Erhaltene Kräfte stammen aus deinen Bestimmungskarten." }
+  steps:
+    adversary:
+      title: Gegner
+      text: >
+        Wählt zuerst den Gegner: Er kann den Aufbau verändern. Wählt eine Stufe auf seiner Tafel (die Stufen sind
+        kumulativ) und legt bei Bedarf seine Erinnerungsplättchen unter die Aktionsfelder der Invasoren. Seine Stufe
+        legt auch fest, wie viele Furchtkarten ihr verwendet und wie sie aufgeteilt werden.
+    scenario:
+      title: Szenario
+      text: >
+        Ein Szenario kann mit einem Gegner kombiniert werden; widersprechen sich ihre Regeln, hat das Szenario
+        Vorrang. Addiert beide Schwierigkeitswerte für eine grobe Gesamtschwierigkeit.
+    invader-board:
+      title: Invasorentableau und Furcht
+      text: >
+        Legt das Invasorentableau an den Rand. Legt **4 Furchtmarker pro Person** in den Furchtvorrat. Mischt die
+        Furchtkarten und stapelt **9** davon auf das Feld des Furchtstapels, mit dem Trenner *Schreckensstufe 3*
+        3 Karten über dem untersten Ende und dem Trenner *Schreckensstufe 2* 3 Karten darüber (drei Gruppen zu je
+        3 Karten).
+    invader-deck:
+      title: Invasorenstapel
+      text: |
+        Entfernt 1 zufällige Karte jeder Stufe (in der Schachtel sind 4 Karten der Stufe I, 5 der Stufe II und 6 der
+        Stufe III) und stapelt dann den Stapel aus 12 Karten von oben nach unten: **3 Stufe I**, **4 Stufe II**,
+        **5 Stufe III**. Legt ihn verdeckt auf das Feld Erkunden.
+    blight:
+      title: Ödnis
+      text: >
+        Legt eine zufällige Ödnis-Karte mit der Seite Gesunde Insel nach oben auf das Ödnis-Feld, ohne ihre
+        Rückseite anzusehen, und legt so viel Ödnis darauf, wie sie anzeigt, **plus genau 1** (offizielles Erratum,
+        unabhängig von der Personenzahl). Erste Partie: keine Ödnis-Karte, verwendet die auf dem Invasorentableau
+        aufgedruckte Menge (ebenfalls plus 1). Legt die übrige Ödnis in die Schachtel zurück.
+    branch-and-claw:
+      title: Branch & Claw
+      text: |
+        - Befestigt die Erweiterung am Invasorentableau und legt die Marker **Wildtiere, Wildnis, Krankheit und
+          Zwietracht** darauf.
+        - Mischt den **Ereignisstapel** und legt ihn auf sein Feld. Eine **Ödnis-Karte ist jetzt Pflicht** (kein
+          aufgedrucktes Ödnis-Feld).
+        - Mischt die neuen kleinen und großen Kräfte, Furchtkarten und Ödnis-Karten in ihre Stapel.
+        - Thematische Seite: nur +1 Schwierigkeit (statt +3).
+    jagged-earth:
+      title: Jagged Earth
+      text: |
+        - Legt einen Vorrat an **Ödland**-Markern (sowie Wildtiere, Wildnis, Krankheit, Zwietracht) neben die Insel.
+        - Fügt die 30 Ereignisse aus Jagged Earth dem Ereignisstapel hinzu (ohne Branch & Claw bilden sie allein den
+          Ereignisstapel, neben dem Invasorentableau). Eine Ödnis-Karte ist Pflicht.
+        - Legt den ganzen gemischten Stapel der Ödnis-Karten auf das Ödnis-Feld und verwendet die oberste; braucht ihr
+          jemals eine weitere, nehmt die nächste.
+        - Mischt die neuen kleinen und großen Kräfte, Furchtkarten und Ödnis-Karten in ihre Stapel (die neuen
+          Kräftekarten sind als vollständiger Satz gedacht). Mit Branch & Claw ersetzt ihr dessen große Kraft
+          *Sea Monsters* durch das neue Exemplar; ohne Branch & Claw lasst ihr *Sea Monsters* weg.
+        - Aspekte (optional, höchstens einer pro Geist) für die vier Basisgeister mit geringer Komplexität werden
+          zusammen mit den Geistern gewählt.
+    feather-and-flame:
+      title: Feather & Flame
+      text: >
+        Mischt die 10 neuen Furchtkarten unter die Furchtkarten. Die Geister, die Aspekte (optional, höchstens einer
+        pro Geist), das Königreich Schottland und die 2 Szenarien erweitern die Auswahl.
+    nature-incarnate:
+      title: Nature Incarnate
+      text: |
+        - Mischt die neuen Kräfte-, Ödnis-, Ereignis- und Furchtkarten in ihre Stapel (Ereignisse nur mit einem
+          Ereignisstapel).
+        - Mit Branch & Claw entfernt ihr die Ereignisse *Outpaced*, *War Touches the Island's Shores* und *A Strange
+          Madness Among the Beasts*, die kleine Kraft *Growth Through Sacrifice* und die Ödnis-Karte *Tipping Point*.
+        - Behaltet die geistspezifischen Komponenten (Inkarna, Vitalität, Beben, Tiefen, Heilungskarten, Endlose
+          Finsternis) für die Geister und Aspekte, die sie nutzen. Aspekte aus mehreren Karten werden als
+          vollständiger Satz verwendet.
+        - Thematische Seite: Legt 1 Vitalität in die Gebiete NW1, NW5, NW6 und O7.
+    island:
+      title: Die Insel
+      text: >
+        Zieht zufällig **{players} Inseltafel(n)** (eine pro Person) und legt daraus die Insel. Jedes Gebiet zeigt
+        Symbole: Platziert die passenden Invasoren, Dahan und Ödnis aus der Schachtel (nicht von der Ödnis-Karte).
+        Verwendet die ausgeglichene Seite; die thematische Seite ist für Erfahrene (+3 Schwierigkeit).
+    large-island:
+      title: 5 oder 6 Personen
+      text: >
+        Partien mit 5 oder 6 Personen brauchen die 2 zusätzlichen Inseltafeln aus **Jagged Earth** (E und F).
+        Ausgeglichene Standardanordnungen: „Krabbe“ für 5 Tafeln, „Zwei Zentren“ für 6. Mit 4 Tafeln oder weniger
+        vermeidet, E mit B oder F mit D zu kombinieren (der kleine durchgestrichene Buchstabe): Das ballt Gebietstypen.
+    starting-tokens:
+      title: Start-Wildtiere und -Krankheit
+      text: >
+        Legt auf jede Inseltafel **1 Wildtiere** in das Gebiet mit der niedrigsten Nummer ohne aufgedruckte
+        Aufbausymbole und **1 Krankheit** in Gebiet 2 (das mit der Stadt). Thematische Seite: Legt stattdessen die
+        Marker, die die Aufbausymbole zeigen.
+    supply:
+      title: Vorrat
+      text: >
+        Mischt die Stapel der kleinen und großen Kräfte und lasst neben jedem Platz für einen Ablagestapel. Legt
+        Energie, Entdecker, Dörfer, Städte und Dahan in Reichweite aller.
+    spirits:
+      title: Geister
+      text: >
+        Alle nehmen sämtliche Präsenz- und Einrundenmarker einer Farbe, dann ihre Geistertafel und deren 4
+        einzigartige Kräftekarten (die Starthand). Neue Spielende nehmen einen Geist mit geringer Komplexität und
+        seine Kräfteentwicklungskarte.
+    presence:
+      title: Startpräsenz
+      text: >
+        Jeder Geist beginnt auf einer anderen Inseltafel und folgt dem Aufbau auf der Rückseite seiner Tafel (immer
+        mindestens eine Präsenz auf dieser Inseltafel). Dreht dann die Tafel um und bedeckt jeden gestrichelten
+        Kreis beider Präsenzleisten mit der übrigen Präsenz; die durchgezogenen Kreise ganz links bleiben sichtbar.
+    solo:
+      title: Solospiel
+      text: >
+        Eine einzige Inseltafel bildet die ganze Insel. Kräfte, die *einen anderen Geist* zum Ziel haben, dürfen
+        dich selbst zum Ziel haben, jedoch ohne ihren Zusatzbonus für das Helfen eines anderen Geistes.
+    first-explore:
+      title: Die Invasoren kommen
+      text: >
+        Deckt die oberste Invasorenkarte auf: Die Invasoren erkunden in diesem Gebietstyp (siehe Regeln zum
+        Erkunden). Legt die Karte dann offen auf das Feld Bauen. Der erste Zug beginnt mit der Geisterphase.
+score:
+  categories:
+    victory: { label: Siegbonus, hint: "10, wenn die Geister gewonnen haben, sonst 0" }
+    difficulty: { label: Schwierigkeit, hint: "Sieg: 5 × Schwierigkeit. Niederlage: 2 × Schwierigkeit (Gegnerstufe + Szenario)" }
+    invader-cards: { label: Invasorenkarten, hint: "Sieg: 2 pro Karte, die noch im Invasorenstapel ist. Niederlage: 1 pro Karte, die nicht mehr im Stapel ist (abgelegt und offen)" }
+    dahan: { label: Dahan, hint: "+1 pro volle Gruppe lebender Dahan in Höhe der Personenzahl (Dahan ÷ Personen, abgerundet)" }
+    blight: { label: Ödnis, hint: "Ödnis auf der Insel ÷ Personenzahl, abgerundet: je -1 Punkt" }
+  tiebreakRule: >
+    Spirit Island ist kooperativ: Alle teilen dasselbe Ergebnis und dieselbe Punktzahl, es gibt keinen Gleichstand
+    aufzulösen.
+play:
+  turn:
+    spirit-phase:
+      title: 1. Geisterphase
+      text: |
+        Jeder Geist, in dieser Reihenfolge:
+
+        - **Wachstum**: Wähle eine Wachstumsoption auf deiner Tafel und führe sie vollständig aus.
+        - **Energie erhalten**: die höchste sichtbare Zahl auf deiner Energieleiste.
+        - **Kräftekarten spielen und bezahlen** (schnelle und langsame), bis zur höchsten sichtbaren Zahl auf deiner
+          Kartenleiste. Bezahle alle Kosten jetzt und erhalte ihre Elemente jetzt; handle sie noch nicht ab.
+    fast-powers:
+      title: 2. Schnelle Kräfte
+      text: >
+        Handle schnelle Kräftekarten und schnelle Angeborene Kräfte (wenn deine Elemente ihre Schwellen erreichen)
+        in beliebiger Reihenfolge ab. Eine schnelle Kraft, die jetzt nicht genutzt wird, verfällt.
+    events:
+      title: "Invasorenphase: Ereigniskarte"
+      text: >
+        Direkt nach einem etwaigen Effekt der Verödeten Insel und **vor** den Furchtkarten zieht ihr **1 Ereignis**
+        und handelt es ab: das Hauptereignis, das zum Zustand der Insel, zur Schreckensstufe oder zur
+        Invasorenstufe passt, dann seinen Marker- und seinen Dahan-Teil. Wahlereignisse: Entscheidet gemeinsam
+        (Standard: die erste Option).
+    jagged-earth-events:
+      title: "Jagged Earth: Ereignisse"
+      text: >
+        Im **ersten Zug** zieht ihr das Ereignis, handelt es aber nicht ab.
+    invader-phase:
+      title: 3. Invasorenphase
+      text: |
+        1. **Verödete Insel**: Wurde die Ödnis-Karte umgedreht, wende sie an.
+        2. **Furcht**: Decke die erhaltenen Furchtkarten der Reihe nach auf und nutze den Effekt der aktuellen
+           Schreckensstufe.
+        3. **Wüten**, dann **Bauen**, dann **Erkunden** (decke eine neue Invasorenkarte auf).
+        4. **Vorrücken**: Schiebe die Invasorenkarten ein Feld nach links (die Wüten-Karte auf den Ablagestapel).
+    slow-powers:
+      title: 4. Langsame Kräfte
+      text: Handle langsame Kräftekarten und langsame Angeborene Kräfte ab.
+    time-passes:
+      title: 5. Zeit vergeht
+      text: >
+        Lege die gespielten Kräftekarten ab. Elemente und Schaden verfallen (stelle beschädigte Teile wieder auf),
+        entferne die Einrundenmarker. Nicht ausgegebene Energie bleibt erhalten.
+    victory:
+      title: Sieg und Niederlage
+      text: |
+        **Ihr gewinnt** sofort, wenn die Bedingung der aktuellen Schreckensstufe erfüllt ist: Stufe 1, keine
+        Invasoren; Stufe 2, keine Dörfer oder Städte; Stufe 3, keine Städte; oder wenn die letzte Furchtkarte
+        erhalten wird.
+
+        **Ihr verliert**, wenn die letzte Ödnis die Ödnis-Karte verlässt (folgt ihr), wenn ein Geist keine Präsenz
+        mehr auf der Insel hat oder wenn der Invasorenstapel leer ist, wenn ihr erkunden müsst.
+  actions:
+    ravage:
+      title: Wüten
+      tag: Invasoren
+      text: >
+        In Gebieten des Kartentyps mit Invasoren: 1 Schaden pro Entdecker, 2 pro Dorf, 3 pro Stadt (abzüglich
+        Verteidigen). 2+ Schaden am Gebiet fügt **1 Ödnis** hinzu; je 2 Schaden zerstören einen Dahan. Überlebende
+        Dahan verursachen dann je 2 Schaden.
+    build:
+      title: Bauen
+      tag: Invasoren
+      text: In Gebieten des Kartentyps mit Invasoren füge eine Stadt hinzu, wenn es mehr Dörfer als Städte gibt, sonst ein Dorf.
+    explore:
+      title: Erkunden
+      tag: Invasoren
+      text: >
+        Füge jedem Gebiet des gezeigten Typs 1 Entdecker hinzu, das ein Dorf oder eine Stadt enthält oder an eines
+        davon oder an den Ozean angrenzt. Flagge auf einer Karte der Stufe II: zuerst die Eskalation des Gegners.
+    blight:
+      title: Ödnis hinzufügen
+      tag: Invasoren
+      text: >
+        Zerstört 1 Präsenz jedes Geistes in diesem Gebiet. Lag in dem Gebiet bereits Ödnis, **breitet sie sich**
+        auf ein angrenzendes Gebiet **aus** (und so weiter).
+    fear:
+      title: Furcht
+      tag: Geister
+      text: >
+        Ein Dorf zerstören = 1 Furcht, eine Stadt = 2 (nicht beim Entfernen oder Ersetzen). Ist der Furchtvorrat
+        leer, erhaltet die oberste Furchtkarte und füllt den Vorrat wieder auf.
+    growth:
+      title: Übliche Wachstumsoptionen
+      tag: Geister
+      text: 1 Präsenz in Reichweite 2 hinzufügen · 2 Energie erhalten · Eine Kräftekarte erhalten · Alle abgelegten Karten zurücknehmen.
+    gain-power:
+      title: Eine Kräftekarte erhalten
+      tag: Geister
+      text: >
+        Wähle klein oder groß, ziehe 4, behalte 1, lege den Rest ab. Nach einer großen Kraft **vergisst** du eine
+        Kräftekarte. Mit einer Kräfteentwicklung nimmst du stattdessen die nächste Karte.
+    beasts:
+      title: Wildtiere
+      tag: Marker
+      text: Keine eigene Wirkung; Kräfte und Ereignisse nutzen sie, um Invasoren Schaden zuzufügen und Furcht zu erzeugen.
+    wilds:
+      title: Wildnis
+      tag: Marker
+      text: Würden Invasoren in das Gebiet erkunden, entferne stattdessen 1 Wildnis.
+    disease:
+      title: Krankheit
+      tag: Marker
+      text: Würden Invasoren in dem Gebiet bauen, entferne stattdessen 1 Krankheit.
+    strife:
+      title: Zwietracht
+      tag: Marker
+      text: >
+        Wird auf einen Invasor gelegt. Wenn er das nächste Mal dem Land oder den Dahan Schaden zufügt, verursacht er
+        0 Schaden und verliert 1 Zwietracht (verpflichtend). Keine Wirkung, wenn Invasoren anderen Invasoren Schaden
+        zufügen.
+    badlands:
+      title: Ödland
+      tag: Marker
+      text: >
+        Wenn eine Aktion zum ersten Mal Invasoren in dem Gebiet Schaden zufügt, +1 Schaden pro Ödland; ebenso beim
+        ersten Schaden an Dahan. Wirkt nie auf Zerstören-Effekte oder auf Geister. Ödland bleibt, bis es entfernt
+        wird.
+    isolate:
+      title: Isolieren
+      tag: Geister
+      text: >
+        In diesem Zug erkunden die Invasoren nicht in das Gebiet, es ist kein Ausgangspunkt für Entdecker, und für
+        Invasorenteile grenzt es an nichts (außer du willst es). Ausbreitung der Ödnis und Küstenlage bleiben
+        unverändert.
+    incarna:
+      title: Inkarna
+      tag: Geister
+      text: >
+        Ein einzigartiges Präsenzteil. Auf der Insel darf es als jedes darauf aufgedruckte Teil zählen (immer als
+        Präsenz), für jede Aktion gewählt; ein Geist, der nur noch seine Inkarna auf der Insel hat, hat nicht
+        verloren. Stärken = es endgültig umdrehen.
+    upgrade-downgrade:
+      title: Aufwerten / Abwerten
+      tag: Übersicht
+      text: "Aufwerten = durch den nächstgrößeren Invasor ersetzen (Entdecker → Dorf → Stadt); Abwerten = umgekehrt (ein Entdecker wird entfernt). Schaden und Zwietracht bleiben."
+    pieces:
+      title: Lebenspunkte der Teile
+      tag: Übersicht
+      text: Entdecker 1 · Dorf 2 · Stadt 3 · Dahan 2. Schaden von Geistern trifft nie die Dahan; Schaden heilt am Ende des Zuges.

@@ -1,0 +1,19 @@
+steps:
+  beagle-3-sea:
+    title: "Beagle 3: el mar"
+    text: |
+      - Coloca 2 losetas de Isla boca abajo (salida y destino) para formar un **mar de 12 hexágonos**; reparte boca
+        abajo **14 fichas de Encuentro**, **6 de Bajío** y **3 de Islote**; peón del Barco en la casilla de salida.
+      - Sustituye todos los Inventos por las **6 cartas de Invento del escenario**, y los mazos de Aventura por las
+        3 cartas de **Aventura en el mar**.
+      - Mazo de Eventos de **12**: 3 cartas con icono de ronda, 3 «?» marrones, 3 «?» grises, 3 «?» verdes.
+      - Conserva solo las 4 fichas de Descubrimiento especiales, boca abajo.
+  beagle-3-crew:
+    title: "Beagle 3: tripulación y barco"
+    text: |
+      - Retira todas las fichas de las hojas de Personaje. Todos (también Darwin) curan **6 heridas**; moral +1 si
+        está por debajo de 0.
+      - Comida no perecedera igual al número de personajes (Darwin incluido); nivel de Armas como al final del
+        escenario 2.
+      - Tablero del Barco: **10 maderas y 5 cuerdas** en el Casco; en cada marcador de daños un marcador negro en
+        **I** (reparación máxima) o **II** (reparación mínima), según lo reparado en el escenario 2.

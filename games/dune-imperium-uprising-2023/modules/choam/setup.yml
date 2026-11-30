@@ -1,0 +1,28 @@
+# CHOAM module (in the base game box): steps grafted into the setup when it is chosen.
+steps:
+  - id: contracts
+    title: CHOAM contracts
+    text: >
+      Shuffle the 20 standard contracts face down, turn 2 face up on their spaces below the Landsraad Council and
+      leave the other 18 face down in the bank. Shuffle the 4 extra CHOAM Intrigue cards into the Intrigue deck
+      and the 4 extra CHOAM Imperium cards into the Imperium deck.
+  - id: shaddam
+    title: Shaddam Corrino IV
+    text: With the CHOAM module, any player may take Shaddam Corrino IV as their Leader instead (optional).
+    when: { players: { max: 4 } }
+    after: leaders
+  - id: ix-contracts
+    title: Starting contracts (Rise of Ix)
+    text: >
+      Rise of Ix covers one of the spaces giving contracts. Shuffle the 10 green-backed Rise of Ix contracts and
+      deal 2 to each player: everyone secretly picks one, then all reveal and place it face up in their supply.
+      Return the others to the box. Rivals get no starting contract.
+    when: { picked: { tech-tiles-choice: [tech-tiles] } }
+    after: player-colours
+  - id: bloodlines-contracts
+    title: CHOAM and Bloodlines
+    text: >
+      Shuffle the 8 Bloodlines contract tokens in with the other contracts, its 5 CHOAM Imperium cards into the Imperium
+      deck and *Coercive Negotiation* into the Intrigue deck. With the Tech Module, add *CHOAM Transports* to the Tech
+      tiles.
+    when: { picked: { sardaukar-commanders-choice: [sardaukar-commanders] } }

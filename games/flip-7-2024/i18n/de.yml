@@ -1,0 +1,25 @@
+# German translation. Card names (Freeze, Flip Three, Second Chance) kept in English pending the official German terms.
+name: Flip 7
+description: >
+  Ein schnelles Kartenspiel, bei dem man sein Glück herausfordert: Deckt Karten
+  einzeln auf und hört auf, bevor ihr eine Zahl zieht, die ihr schon habt.
+  Sammelt sieben verschiedene Zahlen für einen Bonus, spielt Aktionskarten gegen
+  eure Mitspieler und knackt als Erste die 200 Punkte. Von Eric Olsen (The Op Games, 2024).
+setup:
+  steps:
+    deck: { title: Kartenstapel mischen, text: "Mischt alle **94 Karten** gut: 79 Zahlenkarten (eine 0, eine 1, zwei 2er… bis zu zwölf 12er), 6 Modifikatorkarten (+2, +4, +6, +8, +10, x2) und 9 Aktionskarten (3 Freeze, 3 Flip Three, 3 Second Chance)." }
+    score-sheet: { title: Punkteblock, text: "Nehmt ein Blatt Papier oder nutzt die Punkteverfolgung auf der Spielseite dieser App: Sie rechnet jede Runde aus und führt die Gesamtpunkte jeder Person." }
+    dealer: { title: Erster Kartengeber, text: "Bestimmt einen Kartengeber. Er hält den Stapel und teilt alle Karten der Runde aus." }
+score:
+  categories:
+    points: { label: Gesamtpunkte, hint: "Summe aller Rundenergebnisse. Pro Runde: Zahlenkarten (mit x2 verdoppelt), dann Modifikatoren +2 bis +10, dann +15 für Flip 7. Wer überzieht, bekommt 0." }
+  tiebreakRule: >
+    Haben am Spielende mehrere Personen gleich viele Punkte an der Spitze, spielen **alle** eine weitere Runde
+    (nicht nur die Gleichstehenden); danach gewinnt die höchste Gesamtpunktzahl.
+  rounds:
+    calculator:
+      numbers: { label: Zahlenkarten, hint: "Tippt jede Zahlenkarte an, die vor euch liegt." }
+      double: { hint: "Verdoppelt nur die Zahlenkarten." }
+      modifiers: { label: Modifikatoren }
+      flip-7: { hint: "Sieben verschiedene Zahlen, +15 (wird automatisch angehakt)." }
+      bust: { label: Überzogen, hint: "Doppelte Zahl, die Runde bringt 0 Punkte." }

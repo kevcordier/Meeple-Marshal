@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "El Consejo contra el Apocalipsis: mapa"
+    text: |-
+      - **Duración**: 6 rondas (3 Días, 3 Noches). **Mapa** (2 / 3 / 4): en cuña, en cuña, totalmente abierto.
+      - **De Campo** 7 / 9 / 12: siempre la loseta 9, luego exactamente 4 / 5 / 6 losetas más con torre de mago o fortaleza y 2 / 3 / 5 sin ninguna. **Centrales con ciudad** 3 (azul, blanca, roja), nivel jugadores + 2. **Sin ciudad** 1 / 2 / 3.
+      - Antes de elegir Tácticas en la ronda 1, cada jugador elige bando: **Consejo** (azul), **Apocalipsis** (rojo) o **independiente** (blanco), abiertamente o en secreto con fichas de maná.
+  rules:
+    title: "El Consejo contra el Apocalipsis: reglas"
+    text: |-
+      - Las fortalezas y torres de mago conquistadas por un miembro de una facción pertenecen a toda la facción; los demás deben asaltarlas (mitad de Fama, sustituyen el escudo). La ciudad azul es aliada del Consejo, la roja del Apocalipsis y la blanca es independiente.
+      - **Final**: conquistadas 2 de las 3 ciudades → todos juegan un último turno. **Puntuación**: retirad los escudos del Consejo de la ciudad azul y los del Apocalipsis de la roja; si cayó la azul, los jugadores del Apocalipsis se reparten 24 de Fama (independientes 12 cada uno); si cayó la roja, los del Consejo se reparten 24 (independientes 12 cada uno).

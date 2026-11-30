@@ -1,0 +1,8 @@
+# Spanish translation of the Nature's Spirits module steps.
+steps:
+  deal-spirits:
+    title: Repartir las cartas de Espíritu
+    text: >
+      Baraja las 10 cartas de Espíritu de la Naturaleza y reparte **2 bocabajo** a cada jugador. En tu primer turno,
+      míralas, quédate una bocarriba sobre tu tablero personal, devuelve la otra a la caja y pon un cubo de Espíritu
+      de la Naturaleza sobre la carta que te quedaste.

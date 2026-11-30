@@ -1,0 +1,6 @@
+[data-game='robinson-crusoe-adventures-on-the-cursed-island-2012'] {
+  --game-accent: #8e1f1a;           /* crimson of the title lettering */
+  --game-accent-contrast: #fdf6e7;
+  --game-surface: #eef6f3;          /* pale lagoon */
+  --game-font-title: 'Old English Text MT', 'UnifrakturCook', 'Georgia', serif;
+}

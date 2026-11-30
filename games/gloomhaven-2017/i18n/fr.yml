@@ -1,0 +1,68 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Gloomhaven
+description: >
+  Des mercenaires de la ville de Gloomhaven affrontent ensemble des scénarios en donjon, en
+  jouant deux cartes capacité par tour d'une main qui s'épuise peu à peu. Les monstres agissent
+  selon leurs propres paquets, et une campagne à embranchements débloque de nouveaux scénarios,
+  objets et classes. Un jeu tactique coopératif en campagne pour 1 à 4 joueurs.
+  D'Isaac Childres (Cephalofair Games, 2017).
+
+setup:
+  pools:
+    classes:
+      brute: { name: Brute, description: "Tank inox : beaucoup de points de vie, poussées et grosses attaques au contact. Main de 10 cartes." }
+      tinkerer: { name: Tinkerer, description: "Soutien quatryl : soins, gadgets et attaques à distance. Main de 12 cartes." }
+      spellweaver: { name: Spellweaver, description: "Mage orchide : sorts élémentaires puissants, peu de points de vie. Main de 8 cartes." }
+      scoundrel: { name: Scoundrel, description: "Voleuse humaine : énormes dégâts sur une cible en prise en tenaille. Main de 9 cartes." }
+      cragheart: { name: Cragheart, description: "Savvas de la terre : attaques de zone et obstacles. Main de 11 cartes." }
+      mindthief: { name: Mindthief, description: "Vermling rusé : augmentations, invocations et contrôle mental. Main de 10 cartes." }
+  steps:
+    scenario: { title: Choisir le scénario, text: "Choisissez un scénario disponible sur la feuille de campagne (ou n'importe lequel en mode libre). Se rendre à un nouveau scénario non lié demande d'abord de résoudre un **événement de route**." }
+    classes: { title: Personnages, text: "Chaque joueur prend son personnage (les nouveaux joueurs choisissent l'une des six classes de départ) : plateau, cartes capacité, figurine, jetons, feuille de personnage et paquet de modificateurs d'attaque (20 cartes, plus les atouts)." }
+    solo-characters: { title: Partie solo, text: "Jouez **au moins deux personnages**, chacun avec sa main, son paquet et son objectif de combat." }
+    level: { title: Niveau du scénario, text: "Niveau moyen des personnages ÷ 2, **arrondi au supérieur** (normal). Facile −1, Difficile +1, Très difficile +2, entre 0 et 7. Il fixe le niveau des monstres, les dégâts des pièges (2 + niveau), l'or par pièce et l'expérience bonus." }
+    solo-level: { title: Difficulté solo, text: "En solo : ajoutez **+1** au niveau des monstres et aux dégâts des pièges. La conversion en or et l'expérience bonus ne changent pas." }
+    map: { title: Carte, text: "Construisez la carte selon le livre de scénarios. Ne mettez en place que la **salle de départ** pour l'instant : ses tuiles et ses monstres (normaux ou élites selon le nombre de joueurs). Tirez les numéros des figurines au hasard." }
+    monsters: { title: Monstres, text: "Pour chaque type de monstre, prenez sa carte de statistiques (au niveau des monstres) et mélangez son paquet de capacités. Mélangez le paquet de 20 modificateurs d'attaque des monstres. Les boss utilisent le paquet de capacités Boss." }
+    elements: { title: Éléments, text: "Placez les six jetons élément dans la colonne **Inerte** du tableau des éléments." }
+    introduction: { title: Introduction et règles spéciales, text: "Lisez l'introduction du scénario et appliquez ses règles spéciales." }
+    battle-goals: { title: Objectifs de combat, text: "Distribuez **deux** objectifs de combat à chaque joueur ; chacun en garde un secrètement et défausse l'autre." }
+    hands: { title: Objets et mains, text: "Chaque joueur équipe ses objets (ajoutez une carte −1 par −1 indiqué dessus) et choisit sa main : autant de cartes capacité que sa taille de main, de son niveau ou inférieur. Réglez les points de vie au maximum de son niveau." }
+    events: { title: Effets d'événement, text: "Appliquez l'éventuel effet de l'événement de ville ou de route résolu avant le scénario." }
+
+score:
+  categories:
+    experience: { label: Expérience, hint: "Expérience gagnée grâce aux cartes capacité pendant le scénario" }
+    bonus-experience: { label: Expérience bonus, hint: "Réussite uniquement : 4 + 2 × niveau du scénario, pour chaque personnage (même épuisé)" }
+    gold: { label: Or, hint: "Jetons pièce ramassés × conversion en or du niveau du scénario (2/2/3/3/4/4/5/6 pour les niveaux 0 à 7)" }
+    checkmarks: { label: Coches d'objectif de combat, hint: "Réussite uniquement : coches de l'objectif de combat réussi ; toutes les 3 coches donnent un atout" }
+  tiebreakRule: >
+    Gloomhaven est coopératif : le groupe réussit ou échoue ensemble, il n'y a pas d'égalité à départager.
+
+play:
+  turn:
+    card-selection: { title: 1. Choix des cartes, text: "Chaque joueur choisit secrètement **deux cartes capacité** et en place une dessus comme **carte d'initiative**, ou annonce un **repos long**. Parlez stratégie librement, mais sans jamais donner de chiffres exacts ni de noms de cartes." }
+    initiative: { title: 2. Initiative, text: "Révélez les cartes. Retournez une carte capacité par type de monstre présent sur la carte. Chacun agit dans l'ordre d'initiative **croissant**. Égalités : les joueurs comparent leur seconde carte ; un joueur passe avant un monstre ; les joueurs ordonnent les types de monstres à égalité. Repos long = initiative 99." }
+    character-turn: { title: 3. Tour d'un personnage, text: "Effectuez l'action **du haut** d'une carte et l'action **du bas** de l'autre, l'une après l'autre. Toute carte peut à la place servir d'**Attaque 2** (haut) ou de **Mouvement 2** (bas). Les cartes avec l'icône de perte vont dans la pile des cartes perdues, les autres dans la défausse. Les objets peuvent être utilisés à tout moment pendant votre tour." }
+    monster-turn: { title: 3. Tour des monstres, text: "Les élites d'abord, puis les monstres normaux, par numéro de figurine. Chaque monstre détermine sa **cible prioritaire**, puis se déplace et attaque selon sa carte capacité (valeurs ajoutées à sa carte de statistiques)." }
+    cleanup: { title: 4. Fin du round, text: "- Mélangez chaque paquet de modificateurs d'attaque où un **×2** ou un **Nul** a été tiré, et chaque paquet de capacités de monstre où une icône de mélange a été tirée.\n- Chaque élément descend d'un cran (Intense → Déclinant → Inerte).\n- Retirez les bonus de round ; les joueurs peuvent faire un **repos court**.\n" }
+    scenario-end: { title: Fin du scénario, text: "Quand l'objectif est atteint, terminez le round : **réussite**. Si tous les personnages sont épuisés : **échec**.\n\nDans les deux cas, gardez l'expérience et convertissez les pièces en or. En cas de réussite seulement : expérience bonus et coches d'objectif de combat.\n" }
+  actions:
+    long-rest: { title: Repos long, tag: Repos, text: "Occupe tout votre round (initiative 99). À votre tour : **perdez une carte de votre défausse au choix**, reprenez les autres en main, Soin 2 sur vous-même et rechargez vos objets dépensés. Il faut au moins 2 cartes dans la défausse." }
+    short-rest: { title: Repos court, tag: Repos, text: "À la fin d'un round : mélangez votre défausse, **perdez une carte au hasard**, reprenez les autres en main. Une fois, vous pouvez subir 1 dégât pour perdre une autre carte au hasard à la place. Il faut au moins 2 cartes dans la défausse." }
+    exhaustion: { title: Épuisement, tag: Repos, text: "Un personnage est épuisé sous 1 point de vie, ou quand il ne peut ni jouer deux cartes ni se reposer. Sa figurine est retirée jusqu'à la fin du scénario." }
+    negate-damage: { title: Annuler des dégâts, tag: Repos, text: "Au lieu de subir des dégâts, perdez 1 carte de votre main ou 2 cartes de votre défausse." }
+    focus: { title: Cible prioritaire des monstres, tag: Monstres, text: "L'ennemi qu'il peut attaquer avec le **moins de déplacement** ; égalité → le plus proche ; égalité → le premier dans l'ordre d'initiative du round. Sans cible : ni mouvement ni attaque." }
+    monster-move: { title: Déplacement des monstres, tag: Monstres, text: "Se déplace du minimum de cases nécessaire pour attaquer sa cible (et le plus de cibles possible). Les monstres à distance s'écartent pour éviter le désavantage. Évite les pièges et terrains dangereux s'il le peut." }
+    attack: { title: Attaque, tag: Combat, text: "Tirez **un modificateur par cible**. Attaque de base + bonus + poison, puis le modificateur (×2, Nul), puis le bouclier de la cible. Modificateurs en chaîne (flèche) : tirez encore et additionnez." }
+    advantage: { title: Avantage / désavantage, tag: Combat, text: "Avantage : tirez 2, gardez le meilleur. Désavantage : tirez 2, gardez le pire (cartes en chaîne ignorées). Les deux s'annulent. Une attaque à distance sur un ennemi adjacent a le désavantage." }
+    elements: { title: Éléments, tag: Combat, text: "Utiliser un élément le rend **Intense** à la fin de votre tour. En consommer un (Intense ou Déclinant) le remet à Inerte pour un bonus. Les monstres consomment toujours quand ils le peuvent." }
+    loot: { title: Butin, tag: Combat, text: "Finir un déplacement sur une pièce ou un trésor le ramasse automatiquement. Une action Butin prend toutes les pièces à portée. Un monstre tué laisse une pièce (pas les invocations)." }
+    poison: { title: Poison, tag: États, text: "+1 aux attaques contre la figurine. Retiré par un soin (qui ne soigne rien d'autre)." }
+    wound: { title: Blessure, tag: États, text: "1 dégât au début de chaque tour de la figurine. Retirée par un soin." }
+    immobilize: { title: Immobilisation / Désarmement, tag: États, text: "Pas de mouvement (immobilisation) ou pas d'attaque (désarmement). Prend fin à la fin du prochain tour de la figurine." }
+    stun: { title: Étourdissement, tag: États, text: "Ni capacité ni objet (un repos long reste possible). Prend fin à la fin du prochain tour de la figurine." }
+    muddle: { title: Confusion / Renforcement, tag: États, text: "Désavantage (confusion) ou avantage (renforcement) sur toutes les attaques. Prend fin à la fin du prochain tour de la figurine." }
+    invisible: { title: Invisibilité, tag: États, text: "Les ennemis ne peuvent ni la prendre pour cible prioritaire ni la cibler. Prend fin à la fin de son prochain tour." }
+    bless-curse: { title: Bénédiction / Malédiction, tag: États, text: "Mélangez une carte ×2 (bénédiction) ou Nul (malédiction) dans le paquet ; retirée une fois tirée. 10 de chaque au maximum." }
+    scenario-level: { title: Table des niveaux de scénario, tag: Référence, text: "| Niveau | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monstres | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Or / pièce | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Dégâts des pièges | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| XP bonus | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }

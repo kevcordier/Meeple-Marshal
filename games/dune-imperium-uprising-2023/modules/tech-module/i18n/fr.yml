@@ -1,0 +1,23 @@
+# French translation of the Tech Module steps, keyed by the ids of modules/tech-module/setup.yml.
+steps:
+  embassy:
+    title: Ambassade ixienne
+    text: >
+      Placez le plateau **Ambassade ixienne** à côté du plateau de jeu. Mélangez les **18 tuiles Technologie** face cachée
+      en 3 piles de 6 sur ses emplacements et retournez face visible la tuile du dessus de chaque pile. Sans le Module
+      CHOAM, laissez de côté *CHOAM Transports* avant de mélanger (répartissez les tuiles aussi équitablement que possible).
+      Mélangez les 2 cartes Intrigue et les 2 cartes Imperium du Module Tech dans leurs pioches.
+  with-rise-of-ix:
+    title: "Module Tech avec L'Avènement d'Ix"
+    text: >
+      Avec L'Avènement d'Ix, n'utilisez pas l'Ambassade ixienne : mélangez toutes les tuiles Technologie ensemble et
+      répartissez-les en 3 piles sur le plateau d'Ix. Il n'y a alors pas de réduction du Haut Conseil, mais Négociation
+      technologique fonctionne normalement.
+  kota-odax:
+    title: "Kota Odax d'Ix"
+    text: "Avec le Module Tech, chaque joueur peut prendre Kota Odax d'Ix comme Leader à la place du sien (facultatif)."
+  rivals:
+    title: Rivaux et Module Tech
+    text: >
+      En solo uniquement : ajoutez les 4 cartes Maison Hagal Acquérir une technologie (pas avec L'Avènement d'Ix, dont
+      les propres cartes sont utilisées) et vous pouvez utiliser Kota Odax d'Ix comme Rival.

@@ -1,0 +1,7 @@
+# The Friendly Robber (Traders & Barbarians variant).
+steps:
+  - id: friendly-robber-rule
+    title: The Friendly Robber
+    text: >
+      Reminder: the robber may not be moved to a hex touching a building of a player who has only **2 points**.
+      If no hex is allowed, it goes to the desert and steals from a neighbouring player with more than 2 points.

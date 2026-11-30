@@ -1,0 +1,286 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Ark Nova
+description: >
+  Concevez et bâtissez un zoo moderne, géré de façon scientifique. Construisez
+  des enclos, accueillez des animaux des cinq continents, engagez des mécènes et
+  soutenez des projets de conservation. Faites grimper l'Attrait de votre zoo et
+  vos points de conservation jusqu'à ce que les deux pistes se rejoignent.
+  Un jeu de stratégie piloté par les cartes, pour 1 à 4 joueurs.
+  De Mathias Wigge (Feuerland Spiele, 2021).
+expansions:
+  marine-worlds: Mondes Marins
+setup:
+  pools:
+    zoo-maps:
+      map-a: { name: Plateau A, description: "Recommandé pour une première partie : identique pour tous, avec un avantage de départ généreux." }
+      map-0: { name: Plateau 0, description: "Identique pour tous, avec davantage de cases bonus. Idéal dès votre deuxième partie." }
+      advanced: { name: Plateaux avancés (1–8), description: "Tous différents, chacun avec sa propre capacité spéciale. Pour les joueurs qui connaissent le jeu." }
+  steps:
+    marine-worlds-components:
+      title: Matériel de Mondes Marins
+      text: >
+        Ajoutez à la réserve les aquariums, les nouveaux bâtiments uniques et les kiosques/pavillons supplémentaires,
+        et les nouvelles tuiles Bonus à celles de base. Mélangez les nouvelles cartes Zoo, les cartes Décompte final et
+        le Projet de conservation de base dans leurs pioches. **Remplacez** les cartes de base 001, 003, 005, 008, 009,
+        010, 011, 101, 102, 131, 207, 208, 225, 226, 227, 250, 261 et 262 par leurs nouvelles versions, les 20 cartes
+        Action de base par les cartes au nouveau format marquées **0**, et la tuile Bonus « jouez un mécène pour de
+        l'argent » par sa nouvelle version.
+    board:
+      title: Plateau de jeu et jeton Pause
+      text: >
+        Placez le plateau de jeu au centre de la table. Posez le jeton Pause sur la case de départ de la piste de
+        Pause correspondant à votre nombre de joueurs.
+    board-solo:
+      title: Plateau de jeu (solo)
+      text: >
+        Placez le plateau de jeu au centre de la table. Le jeton Pause **n'est pas utilisé** : placez la tuile Solo à
+        côté du plateau et posez **7 pions joueur** d'une couleur inutilisée sur les cases de sa colonne de gauche.
+    bonus-tiles:
+      title: Tuiles Bonus
+      text: >
+        Mélangez les 9 tuiles Bonus et placez-en une face visible sur chacune des **4 cases Bonus jaunes vierges** du
+        plateau (laissez vides les deux cases jaunes avec des icônes). Remettez les 5 autres tuiles dans la boîte.
+    reputation-bonus:
+      title: Tuile Bonus au bout de la piste de Réputation
+      text: >
+        Placez 1 tuile Bonus supplémentaire tirée au hasard derrière la case « 1 Attrait », à côté de la case 15 de la
+        piste de Réputation.
+    zoo-deck:
+      title: Pioche Zoo et présentoir
+      text: >
+        Mélangez toutes les cartes Zoo (animaux, mécènes, projets de conservation) en une pioche face cachée sur son
+        emplacement. Distribuez **6 cartes face cachée** sur les emplacements du présentoir, à côté de la piste de
+        Réputation : elles seront révélées à la fin de la mise en place.
+    supply:
+      title: Réserve générale
+      text: >
+        Placez les 2 boîtes de rangement à côté du plateau pour former la réserve générale : enclos, kiosques et
+        pavillons, enclos spéciaux, bâtiments uniques, argent, jetons X, jetons Multiplicateur, Venin et
+        Constriction. Le matériel est censé être illimité : utilisez un substitut si l'un vient à manquer.
+    association-board:
+      title: Plateau Association
+      text: >
+        Placez le plateau Association à côté du plateau de jeu, en laissant de la place pour une rangée de cartes
+        au-dessus et en dessous. Posez **1 zoo partenaire de chaque continent** et **1 université de chaque type** sur
+        leurs emplacements.
+    marine-worlds-association:
+      title: Nouveau plateau Association et universités
+      text: >
+        Utilisez le plateau Association de Mondes Marins à la place de celui de base. Placez la nouvelle université
+        portant l'icône « n'importe quelle catégorie d'animal » sur sa case du plateau, et les 6 nouvelles universités
+        montrant chacune une catégorie d'animal à côté du plateau.
+    base-projects:
+      title: Projets de conservation de base
+      text: >
+        Mélangez les 12 cartes Projet de conservation de base et placez les **3** premières face visible sous le
+        plateau Association. Remettez les autres dans la boîte.
+    base-projects-4p:
+      title: Projets de conservation de base
+      text: >
+        Mélangez les 12 cartes Projet de conservation de base et placez les **4** premières face visible sous le
+        plateau Association. Remettez les autres dans la boîte.
+    blocked-2p:
+      title: Cases bloquées (2 joueurs)
+      text: >
+        Prenez 6 pions joueur d'une couleur inutilisée et bloquez : le niveau **de gauche** du Projet de conservation
+        de base de gauche, le niveau **du milieu** de celui du milieu et le niveau **de droite** de celui de droite,
+        ainsi que les **3 cases de la colonne de gauche** de la zone des dons du plateau Association. Personne ne peut
+        utiliser ces cases.
+    final-scoring-deck:
+      title: Cartes Décompte final
+      text: Mélangez les 11 cartes Décompte final et placez-les face cachée à côté du plateau Association.
+    start-player:
+      title: Premier joueur
+      text: Choisissez un premier joueur au hasard. On joue dans le sens horaire.
+    zoo-map:
+      title: Plateaux Zoo
+      text: Chaque joueur prend un plateau Zoo et le place devant lui sur cette face. Remettez les plateaux inutilisés dans la boîte.
+    map-a-enclosure:
+      title: Enclos de départ du plateau A
+      text: >
+        Chaque joueur place un **enclos standard de 3 cases**, face vide visible (celle qui montre le 3), sur les cases
+        indiquées du plateau A.
+    advanced-maps:
+      title: Choix d'un plateau avancé
+      text: >
+        Chaque joueur tire 2 plateaux avancés au hasard et en garde 1. Variante : disposez un plateau avancé de plus
+        que le nombre de joueurs et choisissez-en un chacun dans l'ordre inverse du tour.
+    action-draft:
+      title: Draft des cartes Action alternatives
+      text: >
+        Chaque joueur prend **3 cartes au hasard** parmi les 20 cartes Action alternatives (marquées 1 à 4). Gardez-en
+        1 et passez les 2 autres à votre gauche ; des 2 cartes reçues de votre droite, gardez-en 1 et passez l'autre à
+        gauche. Parmi vos 3 cartes, gardez-en **2 de types d'action différents** et remettez la troisième dans la
+        boîte. Elles remplacent vos cartes standard de ces types. Si les 3 sont du même type, tirez au hasard 1 carte
+        non distribuée d'un autre type et utilisez-la avec 1 de vos 3 cartes.
+    action-draft-solo:
+      title: Cartes Action alternatives (solo)
+      text: >
+        Tirez **3 cartes au hasard** parmi les 20 cartes Action alternatives et gardez-en **2 de types d'action
+        différents** ; elles remplacent vos cartes standard de ces types. Si les 3 sont du même type, tirez au hasard
+        1 carte supplémentaire d'un autre type et utilisez-la avec 1 des 3 premières.
+    action-cards:
+      title: Cartes Action
+      text: >
+        Chaque joueur prend un jeu de 5 cartes Action (Animaux, Construction, Cartes, Association, Mécènes), face
+        **I** visible. Placez **Animaux dans l'emplacement 1** (tout à gauche) et les 4 autres cartes dans un ordre
+        aléatoire dans les emplacements 2 à 5.
+    counters:
+      title: Couleur et marqueurs des joueurs
+      text: >
+        Chaque joueur choisit une couleur et prend le matériel correspondant. Placez vos marqueurs de Conservation et
+        de Réputation sur la première case de leur piste. Sur la piste d'Attrait, le premier joueur commence à **0**,
+        le deuxième à **1**, le troisième à **2** et le quatrième à **3**.
+    counters-solo:
+      title: Couleur et marqueurs (solo)
+      text: >
+        Choisissez une couleur et prenez le matériel correspondant. Placez vos marqueurs de Conservation et de
+        Réputation sur la première case de leur piste et votre marqueur d'Attrait sur **20** (plus difficile : 10,
+        voire 0).
+    solo-appeal-tile:
+      title: Tuile Solo sur la piste d'Attrait
+      text: >
+        Si vous commencez à 10 ou 20 Attrait, placez la tuile Solo d'Attrait (dans le jeu de base depuis 2023, et dans
+        Mondes Marins) sur la case **35** ou **45** de la piste d'Attrait, sur la face correspondante : les mécènes
+        exigeant « 25 Attrait max. » permettent alors jusqu'à 35 ou 45.
+    marine-worlds-pieces:
+      title: Pièces en bois de Mondes Marins
+      text: >
+        Chaque joueur utilise les marqueurs de Mondes Marins pour les 3 pistes et les 7 marqueurs en forme d'animal pour
+        les projets de conservation, à la place de ceux de base.
+    tokens-workers:
+      title: Pions joueur et employés de l'association
+      text: >
+        Placez **7 pions joueur** sur les cases bonus le long du bord gauche de votre plateau Zoo et gardez les autres
+        à côté. Posez **1 employé de l'association** sur le bloc-notes de votre plateau Zoo (actif) et les **3 autres
+        couchés** sur les cases sous le bloc-notes.
+    money:
+      title: Argent
+      text: Chaque joueur prend **25 pièces** et les pose sur le bloc-notes de son plateau Zoo.
+    final-scoring:
+      title: Cartes Décompte final en main
+      text: Chaque joueur pioche **2 cartes Décompte final** et les garde secrètes à côté de son plateau Zoo.
+    starting-hand:
+      title: Main de départ
+      text: >
+        Chaque joueur pioche **8 cartes Zoo**, en garde **4** et défausse les 4 autres face visible sur la défausse.
+        Conseil : gardez 1 à 2 mécènes et 2 à 3 animaux dont vous pourrez remplir les conditions tôt, idéalement avec
+        des icônes correspondant aux Projets de conservation de base.
+    reveal-display:
+      title: Révéler le présentoir
+      text: Une fois que chacun a choisi sa main, retournez face visible les 6 cartes du présentoir. Le premier joueur commence.
+score:
+  categories:
+    appeal: { label: Attrait, hint: "Position finale de votre marqueur d'Attrait, après les cartes Décompte final et les effets de fin de partie des mécènes" }
+    target: { label: Nombre cible, hint: "Plus petite valeur d'Attrait de la zone de décompte où se trouve votre marqueur de Conservation (après le décompte final) ; elle est soustraite" }
+    projects: { label: Projets de conservation soutenus (départage), hint: "Départage uniquement, aucun point : nombre de pions joueur retirés du bord gauche de votre plateau Zoo. Toujours à égalité : victoire partagée" }
+play:
+  turn:
+    action:
+      title: 1. Choisissez une carte Action
+      text: >
+        Choisissez l'une de vos 5 cartes Action. Sa **force** est le numéro de son emplacement (de 1 à gauche à 5 à
+        droite), +1 par jeton X dépensé (décidez-le avant d'agir ; 5 jetons X au maximum en réserve). Il est interdit
+        de ne rien faire.
+    resolve:
+      title: 2. Résolvez l'action
+      text: >
+        Effectuez l'action à cette force. Les effets indiqués « après avoir terminé » attendent que l'action soit
+        finie et que la carte ait été déplacée.
+    slot-one:
+      title: 3. Placez la carte dans l'emplacement 1
+      text: Placez la carte utilisée dans l'emplacement 1 et décalez d'un emplacement vers la droite les cartes qui étaient à sa gauche.
+    display:
+      title: 4. Complétez le présentoir
+      text: >
+        Si des cartes ont été prises dans le présentoir, faites glisser les cartes restantes vers l'emplacement 1 du présentoir
+        sans changer leur ordre et comblez les vides avec la pioche.
+    waves:
+      title: Icônes Vague
+      text: >
+        Chaque fois qu'une carte portant une icône **Vague** est révélée en complétant le présentoir (pas pendant la
+        mise en place), défaussez la carte de l'emplacement 1, faites glisser la rangée et complétez de nouveau ; une
+        défausse par icône Vague révélée.
+    solo-tile:
+      title: 5. Tuile Solo
+      text: >
+        Déplacez le pion du haut de la colonne de gauche de la tuile Solo vers la colonne de droite. Si c'était le
+        dernier, une pause a lieu maintenant.
+    break:
+      title: Pause
+      text: >
+        Quand le jeton Pause atteint la fin de la piste, terminez le tour (celui qui l'a déclenchée gagne 1 jeton X),
+        puis pour tous : défaussez jusqu'à la limite de main (3, ou 5 avec l'université), retirez les jetons
+        Multiplicateur/Venin/Constriction, rappelez les employés de l'association et réapprovisionnez zoos partenaires
+        et universités, défaussez les emplacements 1–2 du présentoir et complétez-le, touchez vos revenus (Attrait,
+        kiosques, icônes de revenu), remettez le jeton Pause au départ.
+    game-end:
+      title: Fin de la partie
+      text: >
+        Quand les marqueurs d'Attrait et de Conservation d'un joueur atteignent la même zone de décompte ou se
+        croisent, terminez ce tour, puis chaque autre joueur joue un dernier tour. Comptez les cartes Décompte final
+        et les mécènes de fin de partie, puis calculez l'Attrait moins le nombre cible.
+    game-end-solo:
+      title: Fin de la partie solo
+      text: >
+        La partie se termine après la 6e manche, quand il ne reste que 2 pions sur la tuile Solo et que vous déplacez
+        celui du bas : pas de pause, passez directement au décompte final. Vous gagnez avec 0 point de victoire ou
+        plus.
+  actions:
+    cards:
+      title: Cartes
+      tag: Carte Action
+      text: >
+        Avancez le jeton Pause de 2. Piochez selon le tableau de la carte (puis défaussez-en éventuellement 1), **ou**
+        saisissez 1 carte au choix dans le présentoir à force 5. Face II : piochez aussi à portée de réputation ;
+        saisie dès la force 3 ; la réputation peut dépasser 9.
+    build:
+      title: Construction
+      tag: Carte Action
+      text: >
+        Construisez 1 bâtiment d'une taille au plus égale à la force, pour 2 pièces par case : enclos standard,
+        kiosque, pavillon, Mini-ferme. Face II : plusieurs bâtiments différents jusqu'à une taille totale, plus le
+        Vivarium et la Grande volière, et construction sur les cases restreintes.
+    animals:
+      title: Animaux
+      tag: Carte Action
+      text: >
+        Jouez des animaux de votre main selon le tableau de la carte (0 à force 1, jusqu'à 2 à force 5) : remplissez
+        les conditions, payez le coût (−3 par icône de continent avec un zoo partenaire correspondant), occupez un
+        enclos vide adapté, gagnez l'Attrait et les effets. Face II : aussi depuis le présentoir à portée de
+        réputation (+ coût de l'emplacement), +1 réputation à force 5.
+    association:
+      title: Association
+      tag: Carte Action
+      text: >
+        Envoyez un employé (2 s'il y en a déjà un) sur 1 tâche jusqu'à la force : réputation +2 (valeur 2), zoo
+        partenaire (3), université (4), projet de conservation (5). Face II : plusieurs tâches différentes jusqu'à une
+        valeur totale, plus 1 don pour 1 point de conservation.
+    sponsors:
+      title: Mécènes
+      tag: Carte Action
+      text: >
+        Jouez 1 carte Mécène de niveau au plus égal à la force, **ou** avancez le jeton Pause d'autant que la force et
+        prenez autant d'argent. Face II : plusieurs mécènes d'un niveau total jusqu'à force + 1, aussi depuis le
+        présentoir ; l'option pause rapporte le double d'argent.
+    x-token:
+      title: Prendre un jeton X
+      tag: Alternative
+      text: >
+        Déplacez n'importe quelle carte Action dans l'emplacement 1 comme d'habitude et prenez 1 jeton X au lieu de
+        faire son action (impossible si vous avez déjà 5 jetons X).
+    aquariums:
+      title: Aquariums
+      tag: Mondes Marins
+      text: >
+        Action Construction, dès la face I : petit (taille 2) et grand (taille 5) aquarium, un de chaque, adjacents à au
+        moins 1 case eau ; chacun compte comme 1 icône eau. La plupart des animaux marins ne peuvent vivre que là
+        (marqués avec des pions, éventuellement répartis entre les deux aquariums).
+    new-university:
+      title: Nouvelle université
+      tag: Mondes Marins
+      text: >
+        Tâche Université, si l'université « n'importe quelle catégorie d'animal » est sur le plateau Association et que
+        vous n'avez pas encore de nouvelle université : prenez-en une avec la catégorie de votre choix (icône + icône de
+        recherche, puis révélez des cartes jusqu'à en trouver une avec cette icône et prenez-la). L'université du
+        plateau s'en va jusqu'à la prochaine pause.

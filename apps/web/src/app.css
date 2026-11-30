@@ -1,0 +1,64 @@
+:root {
+	--bg: #f7f6f3;
+	--surface: #ffffff;
+	--text: #1f1d1a;
+	--muted: #6b665e;
+	--border: #e3dfd7;
+	--accent: #b5562b;
+	--accent-contrast: #ffffff;
+	--radius: 10px;
+	font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	color: var(--text);
+	background: var(--bg);
+	line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+a { color: var(--accent); }
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1rem;
+}
+.muted { color: var(--muted); }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.stack { display: grid; gap: 0.75rem; }
+.grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.error { color: #a12; }
+
+button, .button {
+	font: inherit;
+	border: 1px solid var(--accent);
+	background: var(--accent);
+	color: var(--accent-contrast);
+	padding: 0.45rem 0.9rem;
+	border-radius: 8px;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-block;
+}
+button.ghost, .button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+input, select {
+	font: inherit;
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+}
+label { display: grid; gap: 0.25rem; font-size: 0.9rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 0.4rem; border-bottom: 1px solid var(--border); text-align: left; }
+td input { width: 5rem; }
+
+/* Pages de jeu : les variables de theme.css prennent le relais */
+[data-game] {
+	--accent: var(--game-accent, #b5562b);
+	--accent-contrast: var(--game-accent-contrast, #ffffff);
+	--bg: var(--game-surface, #f7f6f3);
+}
+[data-game] h1 { font-family: var(--game-font-title, inherit); }

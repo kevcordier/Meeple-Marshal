@@ -1,0 +1,7 @@
+steps:
+  cataracts:
+    title: Cataractes
+    text: "Placez les **2 tuiles Cascade** sur les deux coûts marqués de la piste pour les recouvrir (un coût recouvert ne s'applique pas)."
+  hidden-site:
+    title: Site caché
+    text: "Distribuez **{players} site(s) de niveau** au hasard, face cachée, sur l'emplacement de site caché de la piste (un par joueur)."

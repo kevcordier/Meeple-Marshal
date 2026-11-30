@@ -1,0 +1,14 @@
+steps:
+  map:
+    title: "Gegen die Reiter: Sonderkarte"
+    text: |-
+      - **Dauer**: 4 Runden (2 Tage, 2 Nächte). **Sonderkarte**: Landplättchen 1 offen in der Mitte (seine Lichtung ist das Startfeld, ein Portal), 6 Landplättchen verdeckt darum, dann 4 Land-, 4 Kernplättchen ohne und 4 mit Stadt verdeckt (siehe Abbildung). Städte auf Stufe 1.
+      - Legt die 4 Reiter verdeckt auf je ein Kernplättchen ohne Stadt, 6 Felder von der Mitte. Stufe der Reiter: solo 2, kompetitiv = Spieler, kooperativ = Spieler + 2.
+      - **Blitz-Regeln**: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro Stufenaufstieg, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+  rules:
+    title: "Gegen die Reiter: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages und der ersten Nacht entfernt je eine von einem Spieler benutzte Taktik; Teamregeln (ein Team).
+      - Am Ende jeder Runde außer der letzten zieht jeder Reiter **2 Felder** zur Mitte (beliebige Felder). Am Ende von Runde 3 beginnen die Überlebenden das Ritual: Die Mitte wird ein befestigter Ort, ein Held dort scheidet aus, wer sie betritt, kämpft gegen alle.
+      - **Ende**: alle Reiter besiegt → ein letzter Zug (nicht für den Dummy).

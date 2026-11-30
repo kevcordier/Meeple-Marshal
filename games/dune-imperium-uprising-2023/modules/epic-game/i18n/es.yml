@@ -1,0 +1,21 @@
+# Spanish translation of the Epic game mode steps, keyed by the ids of modules/epic-game/setup.yml.
+steps:
+  conflict-deck:
+    title: Mazo de Conflicto épico
+    text: >
+      Forma el mazo de Conflicto **sin ninguna carta de Conflicto I**: 5 cartas de Conflicto II al azar encima de 5
+      cartas de Conflicto III. Uprising solo tiene 4 cartas de Conflicto III: añade *Supremacía económica* de Rise of
+      Ix como quinta.
+  starting-deck:
+    title: Controlar la especia
+    text: "Cada jugador sustituye una *Dune, el planeta desierto* de su mazo inicial por una *Controlar la especia* (icono de Solo partida épica)."
+  intrigue-troops:
+    title: Inicio épico
+    text: >
+      Cada jugador empieza con **5 tropas** en su guarnición en lugar de 3 y roba **1 carta de Intriga** (el Vizconde
+      Hundro Moritani espera a que todos hayan robado). La partida termina con **12 PV** en lugar de 10.
+  immortality:
+    title: Partida épica con Immortality
+    text: >
+      Con Immortality, ignora *Controlar la especia* en el mazo inicial: las 10 cartas iniciales se quedan como están
+      (con las 2 *Experimentación*) y cada jugador pone su *Controlar la especia* en su pila de descarte.

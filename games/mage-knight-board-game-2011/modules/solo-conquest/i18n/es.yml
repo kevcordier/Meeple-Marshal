@@ -1,0 +1,20 @@
+steps:
+  map:
+    title: "Conquista en solitario: mapa"
+    text: |
+      - **Duración**: 6 rondas (3 Días y 3 Noches).
+      - **Mapa**: en cuña (loseta inicial cara A).
+      - **Mazo de losetas**: **7** losetas de Campo, **2** losetas Centrales sin ciudad y **2** con ciudad.
+      - **Ciudades**: la primera revelada es de **nivel 5**, la segunda de **nivel 8**.
+  cards:
+    title: "Conquista en solitario: cartas y Habilidades"
+    text: >
+      Retira del mazo de Hechizos los 4 Hechizos interactivos (los que perjudican a otros jugadores: Mana Meltdown,
+      Mana Claim, Mind Read, Energy Flow en el original) y la Habilidad interactiva competitiva de tu Héroe.
+  tactics:
+    title: "Conquista en solitario: Tácticas"
+    text: |
+      - En cada ronda **eliges tu Táctica primero**; luego el jugador ficticio toma **una carta al azar** entre las
+        restantes. No le da ningún beneficio: solo fija el orden de ronda.
+      - Al final de cada Día y de cada Noche, **retira del juego las dos Tácticas usadas**: cada Táctica se usa
+        exactamente una vez.

@@ -1,0 +1,20 @@
+steps:
+  beagle-3-sea:
+    title: "Beagle 3 : la mer"
+    text: |
+      - Placez 2 tuiles Île face cachée (départ et destination) pour former une **mer de 12 hexagones** ; répartissez
+        face cachée **14 jetons Rencontre**, **6 jetons Haut-fond** et **3 jetons Îlot** ; pion Navire sur la case de
+        départ.
+      - Remplacez toutes les Inventions par les **6 cartes Invention du scénario**, et les pioches Aventure par les
+        3 cartes **Aventure en mer**.
+      - Pioche Événement de **12** : 3 cartes à icône de round, 3 « ? » marron, 3 « ? » gris, 3 « ? » verts.
+      - Ne gardez que les 4 jetons Découverte spéciaux, face cachée.
+  beagle-3-crew:
+    title: "Beagle 3 : équipage et navire"
+    text: |
+      - Retirez tous les jetons des fiches Personnage. Tout le monde (Darwin aussi) soigne **6 blessures** ; moral +1
+        s'il est sous 0.
+      - Nourriture non périssable égale au nombre de personnages (Darwin compris) ; niveau d'Armes comme à la fin du
+        scénario 2.
+      - Plateau Navire : **10 bois et 5 cordes** sur la Coque ; sur chaque piste de dégâts, un marqueur noir sur **I**
+        (réparation maximale) ou **II** (réparation minimale), selon les réparations du scénario 2.

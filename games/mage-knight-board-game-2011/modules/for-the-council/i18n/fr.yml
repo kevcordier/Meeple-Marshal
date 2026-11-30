@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Pour le Conseil : carte"
+    text: |-
+      - **Durée** : fin à la fin du **deuxième Jour**. Placez une tuile Campagne avec un village en haut de la pioche.
+      - **Solo** : en coin ; 6 Campagne, 1 Centrale avec cité, 2 sans cité.
+      - **Compétitif** (2 / 3 / 4) : en coin, en coin, ouverte limitée à 4 colonnes ; 6 / 7 / 9 Campagne ; 1 avec cité ; 2 / 3 / 4 sans cité.
+      - **Coopératif** : entièrement ouverte ; 7 / 9 / 11 Campagne ; 1 avec cité ; 2 / 3 / 4 sans cité.
+      - La cité est amie : chaque joueur (et le joueur fictif en solo) y place un bouclier, sans chef. Les **quêtes** sont utilisées.
+  rules:
+    title: "Pour le Conseil : règles et décompte"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour, retirez une Tactique utilisée par un joueur (solo : les deux) ; règles d'équipe (une seule équipe).
+      - **Décompte** : points de quête + modificateur de Réputation (−10 sur la case X). Compétitif : plus grand quêteur +3, plus grande estime (Réputation) +3, plus grande renommée (Renommée) +3 (+1 en cas d'égalité) ; réussite si chacun a au moins +1 de Réputation. Coopératif : l'équipe marque le plus petit score individuel. Solo : victoire avec au moins +2 de Réputation.

@@ -1,0 +1,23 @@
+# German translation of the Tech Module steps, keyed by the ids of modules/tech-module/setup.yml.
+steps:
+  embassy:
+    title: Ixianische Botschaft
+    text: >
+      Lege das Tableau der **Ixianischen Botschaft** neben den Spielplan. Mische die **18 Technologieplättchen** verdeckt
+      zu 3 Stapeln zu je 6 auf seinen Feldern und decke jeweils das oberste Plättchen auf. Ohne das CHOAM-Modul lässt du
+      *CHOAM Transports* vor dem Mischen weg (verteile die Plättchen so gleichmäßig wie möglich). Mische die 2
+      Intrigenkarten und 2 Imperiumkarten des Tech-Moduls in ihre Stapel.
+  with-rise-of-ix:
+    title: Tech-Modul mit Aufstieg von Ix
+    text: >
+      Mit Aufstieg von Ix wird die Ixianische Botschaft nicht verwendet: Mische alle Technologieplättchen zusammen und
+      teile sie auf dem Ix-Spielplan in 3 Stapel auf. Dann gibt es keinen Rabatt durch den Hohen Rat, aber
+      Technologieverhandlung funktioniert wie üblich.
+  kota-odax:
+    title: Kota Odax von Ix
+    text: "Mit dem Tech-Modul darf jede Person stattdessen Kota Odax von Ix als Anführer nehmen (freiwillig)."
+  rivals:
+    title: Rivalen und das Tech-Modul
+    text: >
+      Nur solo: Mische die 4 Karten von Haus Hagal „Technologie erwerben“ hinzu (nicht mit Aufstieg von Ix, dessen eigene
+      Karten verwendet werden), und du darfst Kota Odax von Ix als Rivalen verwenden.

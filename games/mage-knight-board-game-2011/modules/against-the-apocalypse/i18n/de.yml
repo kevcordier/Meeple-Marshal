@@ -1,0 +1,18 @@
+steps:
+  map:
+    title: "Gegen die Apokalypse: Karte"
+    text: |-
+      - **Dauer**: 3 Runden (2 Tage, 1 Nacht).
+      - **Solo**: Keil; 4 Land- (genau 1 mit Zikkurat), 1 Kernplättchen mit Stadt, 1 ohne (mit der Pyramide).
+      - **Kompetitiv** (2 / 3 / 4): Keil, Keil, offen auf 4 Spalten; 5 / 6 / 8 Land- (beide Zikkurat-Plättchen dabei); 1 mit Stadt; 1 / 2 / 3 ohne (genau 1 mit der Pyramide).
+      - **Kooperativ**: vollständig offen; 5 / 7 / 9 Land- (beide Zikkurate); 1 mit Stadt; 2 / 3 / 4 ohne (mit der Pyramide).
+      - Legt die Szenariokarte aus; werft einen Manawürfel und legt einen neutralen Schild auf das passende Symbol.
+      - **Blitz-Regeln**: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro Stufenaufstieg, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+      Die Stadt ist freundlich: Jeder Spieler (und solo der Dummy) legt einen Schild darauf, ohne Anführer.
+  rules:
+    title: "Gegen die Apokalypse: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages entfernt eine von einem Spieler benutzte Taktik; Teamregeln (ein Team).
+      - Jedes neue Plättchen: Je nach Marker auf der Szenariokarte wird diese Ortsart zerstört (Marker Zerstörter Ort) oder der linkeste umherstreifende Feind besessen; dann rückt der Marker eine Zeile tiefer. Stellt zerstörte Orte wieder her (Belohnung auf der Karte), um Marker Zerstörter Ort zu sammeln.
+      - **Ende** — solo: 2+ Marker Zerstörter Ort und je ein Stockwerk von Zikkurat und Pyramide erobert; kompetitiv: Marker ≥ Spieler + 1, eroberte Stockwerke ≥ Spieler + 1, ein Stockwerk jeder Zikkurat und der Pyramide; kooperativ: ebenso mit Spieler + 2.

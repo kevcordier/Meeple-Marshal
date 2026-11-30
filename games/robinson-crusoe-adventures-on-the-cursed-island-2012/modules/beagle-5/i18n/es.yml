@@ -1,0 +1,20 @@
+steps:
+  beagle-5-beach:
+    title: "Beagle 5: nueva isla"
+    text: |
+      - Loseta de Playa y ficha de Campamento en el inicio habitual; mazo de Eventos de 8 cartas; 3 mazos de Aventura;
+        9 Inventos básicos + 5 al azar; todas las fichas de Descubrimiento barajadas boca abajo. Sin carta de
+        Naufragio; roba 1 carta de Evento en la ronda 1.
+      - Dispón las **9 cartas de Playa** boca abajo en una cuadrícula de 3 × 3.
+      - El Cuchillo, la Cuerda y la Olla empiezan construidos; nivel de Armas **1**.
+      - Descarta las fichas de Descubrimiento y Determinación del escenario 4. Pon comida no perecedera y fichas de
+        Determinación iguales al número de personajes (Darwin incluido) en Recursos disponibles.
+      - **Fichas de Darwin** según los Puntos de cultura del escenario 4: 1-5 PCu → 1, 6-11 → 2, 12+ → 3.
+  beagle-5-sickness:
+    title: "Beagle 5: la enfermedad"
+    text: |
+      - Baraja **1 carta de Enfermedad por personaje** (Darwin incluido) en el mazo de Eventos.
+      - Cura a todos por completo; después cada personaje sufre **4 heridas** (ignora las flechas de moral).
+      - Moral inicial: **-1** (1 jugador), **-2** (2), **-3** (3), **-3 y 1 herida más cada uno** (4).
+      - Tira un d6 por conjunto de Recursos únicos: 1-2 ave, 3-4 pez, 5-6 madera; cubre cada recurso dañado con un
+        marcador negro en la tabla del escenario.

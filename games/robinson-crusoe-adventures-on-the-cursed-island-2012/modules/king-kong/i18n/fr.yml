@@ -1,0 +1,2 @@
+steps:
+  start-shelter: { title: "King Kong : Abri", text: "Vous commencez avec un **Abri** : retournez le jeton Camp côté Abri et placez un marqueur noir sur la case Abri. Pas encore de Toit ni de Palissade." }

@@ -1,0 +1,21 @@
+steps:
+  map-solo:
+    title: "La reliquia perdida: mapa"
+    text: |-
+      - **Duración**: 2 rondas (1 Día, 1 Noche). **Mapa**: abierto, limitado a 3 columnas.
+      - **Losetas**: 6 de Campo, 2 Centrales con ciudad, 1 Central sin ciudad.
+  map:
+    title: "La reliquia perdida: mapa"
+    text: |-
+      - **Duración**: 2 rondas (1 Día, 1 Noche).
+      - **Competitivo** (2 / 3 / 4 jugadores): abierto limitado a 3 columnas / limitado a 4 / totalmente abierto; 6 / 7 / 8 de Campo; Centrales con ciudad = jugadores; sin ciudad = jugadores − 1.
+      - **Cooperativo** (2 / 3 / 4): abierto limitado a 4 / totalmente abierto / totalmente abierto; 7 / 8 / 9 de Campo; con ciudad = jugadores + 1 (con 4, el campamento de Volkare de The Lost Legion es la 5.ª ciudad destruida); sin ciudad = jugadores.
+  rules:
+    title: "La reliquia perdida: reglas especiales"
+    text: |-
+      - Un dado más en la Fuente y una unidad más en la oferta; retirad las unidades de élite que solo se reclutan en ciudades.
+      - Cada jugador **empieza en nivel 3** (reglas de inicio a nivel superior) con **9 de Fama**; +1 de Fama por línea cruzada, +1 por loseta revelada (+1 más con una ciudad en ruinas).
+      - Los draconum errantes de losetas Centrales se sustituyen por enemigos verdes errantes. **Las ciudades están destruidas** (sin figura ni carta; coste de movimiento 2, una figura por casilla) y cada una guarda un fragmento: poned allí un draconum boca abajo, revelado cuando alguien está adyacente; entrad y derrotadlo para tomar el fragmento y marcar la casilla.
+      - **Final**: todos los fragmentos reunidos → un turno más (no para el ficticio).
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos; con The Lost Legion usad las Habilidades interactivas cooperativas, si no retirad las Habilidades interactivas (también las del ficticio).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar entre las restantes y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; reglas de equipo (un solo equipo).

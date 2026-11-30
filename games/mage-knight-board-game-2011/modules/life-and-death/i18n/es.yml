@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "Vida y muerte: mapa"
+    text: |-
+      - **Duración**: 6 rondas (3 Días, 3 Noches). **Mapa**: en cuña.
+      - **Losetas**: 6 de Campo (exactamente 3 con claro mágico), 3 Centrales con ciudad (la Verde, la Roja y otra), 2 Centrales sin ciudad.
+      - Los dos **líderes de facción** empiezan en nivel **6**. La tercera ciudad es amiga: tú y el ficticio ponéis cada uno un escudo en ella, sin líder.
+  map:
+    title: "Vida y muerte: mapa"
+    text: |-
+      - **Duración**: 6 rondas (3 Días, 3 Noches). **Losetas**: 7 / 9 / 11 de Campo con 2 / 3 / 4 jugadores (exactamente 3 / 4 / 5 con claro mágico); 3 Centrales con ciudad (la Verde, la Roja y otra).
+      - **Competitivo**: en cuña (2-3 jugadores) o abierto limitado a 4 columnas (4); Centrales sin ciudad = jugadores − 1; los dos líderes en nivel **jugadores + 2**.
+      - **Cooperativo**: mapa totalmente abierto; Centrales sin ciudad = jugadores; líderes en nivel **2 × jugadores + 4**.
+      - La tercera ciudad es amiga: cada jugador pone un escudo en ella, sin líder.
+  rules:
+    title: "Vida y muerte: reglas especiales"
+    text: |-
+      - Separad por facción las fichas enemigas verdes, marrones y rojas. Los enemigos errantes salen de los **Cruzados oscuros** en losetas del norte, de los **Elementalistas** en las del sur y de una facción al azar (dado de maná) entre ambas.
+      - Claro mágico revelado: al sur → una ficha Elementalista verde y una marrón boca arriba; al norte → un marcador de Cementerio encima y luego una ficha de Cruzado oscuro verde y una marrón; entre ambas → dado de maná.
+      - Liberad un claro o Cementerio como acción (combatiendo a todos sus enemigos): Artefacto (claro) o Hechizo (Cementerio), vuestro escudo, +1 de Reputación.
+      - La ciudad Verde nunca es loseta del norte ni la Roja del sur. Marcador de Valle oculto sobre la Verde y de Necrópolis sobre la Roja, cada uno con su líder de facción y sus fichas (entrad para atacar; no son casillas seguras).
+      - **Final**: los dos líderes derrotados → un último turno (no para el ficticio).
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos; con The Lost Legion usad las Habilidades interactivas cooperativas, si no retirad las Habilidades interactivas (también las del ficticio).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar entre las restantes y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; reglas de equipo (un solo equipo).

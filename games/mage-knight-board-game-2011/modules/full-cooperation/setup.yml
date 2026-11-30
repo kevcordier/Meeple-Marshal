@@ -1,0 +1,32 @@
+# Full Cooperation (Scenario Book): the standard cooperative scenario, 2 or 3 players plus a Dummy player.
+steps:
+  - id: map
+    title: "Full Cooperation: map"
+    text: |
+      - **Length**: 6 rounds (3 Days and 3 Nights).
+      - **Map**: fully open (starting tile side B).
+      - **Tile deck**: **8 / 10** Countryside tiles (2 / 3 players), **3 / 4** Core city tiles (one more than
+        players) and **2 / 3** Core non-city tiles (as many as players).
+      - **Cities**: **level 5**, except the last one revealed: **level 8** (2 players) or **11** (3 players).
+    after: tiles
+  - id: dummy
+    title: Dummy player
+    text: |
+      Pick at random one Hero **not** in play as the **Dummy player**: Hero card, Round Order token and 16 Basic
+      Action cards only. Give it **3 crystals** matching the dots at the bottom of its Hero card and shuffle its
+      Deed deck. It does not count for the number of mana dice or Units.
+    after: heroes
+  - id: cards
+    title: "Full Cooperation: cards and Skills"
+    text: >
+      Remove the 4 interactive Spells (Mana Meltdown, Mana Claim, Mind Read, Energy Flow) from the Spell deck, and
+      each Hero's competitive interactive Skill token.
+    after: player-area
+  - id: tactics
+    title: "Full Cooperation: Tactics"
+    text: |
+      - Each round, the **Dummy player takes a random Tactic first**, then the players choose theirs.
+      - At the end of each Day and each Night, agree on **one Tactic used by a player** (not the Dummy) and remove it
+        from the game (no need on the last Day and the last Night).
+      - All players form a single team (team rules).
+    after: first-round

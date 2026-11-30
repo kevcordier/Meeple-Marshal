@@ -1,0 +1,312 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Official French title (Filosofia). Expansion and scenario names: French edition names where known, else translated.
+name: "Robinson Crusoé : Aventures sur l'île maudite"
+description: >
+  Naufragés sur une île hostile, les survivants doivent unir leurs efforts pour
+  trouver de la nourriture, bâtir un abri, explorer l'île et atteindre l'objectif
+  du scénario avant que le temps, la météo et les bêtes sauvages ne les épuisent.
+  Un jeu de survie coopératif pour 1 à 4 joueurs, joué à travers des scénarios très variés.
+  De Ignacy Trzewiczek et Joanna Kijanka (Portal Games, 2012).
+
+expansions:
+  voyage-of-the-beagle: Le Voyage du Beagle
+  mystery-tales: Mystery Tales
+  book-of-adventures: Le Livre des aventures
+
+setup:
+  pools:
+    scenarios:
+      castaways: { name: "1. Les naufragés", description: "Scénario d'initiation, 12 rounds : montez le bûcher du feu de détresse et construisez le Feu, puis allumez-le quand un navire passe (rounds 10 à 12)." }
+      the-cursed-island: { name: "2. L'île maudite", description: "Construisez une Croix sur 5 tuiles Île différentes, puis survivez jusqu'à la fin du round tandis que le brouillard envahit l'île." }
+      jenny-needs-help: { name: "3. Jenny a besoin d'aide", description: "Construisez le Radeau, sauvez Jenny, blessée, avant qu'elle ne meure, puis construisez le Canot de sauvetage pour fuir." }
+      volcano-island: { name: "4. L'île volcanique", description: "Explorez assez de cases et de lieux spéciaux avant que la lave n'engloutisse l'île, puis construisez la Chaloupe." }
+      cannibal-island: { name: "5. L'île des cannibales", description: "Incendiez les villages cannibales pour affaiblir leur cité, puis détruisez la cité et survivez au round." }
+      family-robinson: { name: "6. La famille Robinson", description: "Construisez les 9 Inventions tirées, l'Abri, le Toit, la Palissade et les Armes, et nourrissez les enfants nés pendant la partie." }
+      king-kong: { name: "7. La terrible aventure sur l'île de King Kong", description: "Construisez 3 Pièges, puis capturez King Kong par une Chasse spéciale en gardant en vie le réalisateur et l'actrice." }
+      beagle-1: { name: "Beagle 1. L'île de la découverte", description: "Début de campagne : aidez Darwin à collecter des spécimens (plantes, fossiles, bêtes rares) sur l'île." }
+      beagle-2: { name: "Beagle 2. Réparer le Beagle", description: "Suite sur la même île après une tempête : réparez les 6 zones endommagées du Beagle." }
+      beagle-3: { name: "Beagle 3. À travers l'océan", description: "Traversez un océan dangereux et mesurez les hauts-fonds sans perdre le navire." }
+      beagle-4: { name: "Beagle 4. L'île des tribus", description: "10 rounds : commercez avec les tribus et impressionnez-les pour apprendre leurs secrets sans les fâcher." }
+      beagle-5: { name: "Beagle 5. La maladie", description: "Finale de la campagne : sauvez l'équipage et les spécimens de Darwin de la maladie et de la pourriture." }
+      mystery-tales-1: { name: "Mystery Tales 1. L'arrivée", description: "Début de la campagne de la Cité perdue de Z : explorez les 3 tuiles idole dans l'ordre croissant." }
+      mystery-tales-2: { name: "Mystery Tales 2. À la recherche d'un temple mystérieux", description: "Construisez 5 Torches et formez une chaîne de tuiles Montagne-Montagne-Collines-Plaine." }
+      mystery-tales-3: { name: "Mystery Tales 3. Le domaine du temple", description: "Fouillez les tuiles du temple et trouvez les 3 morceaux de la carte." }
+      mystery-tales-4: { name: "Mystery Tales 4. Aux portes de la cité", description: "6 rounds : explorez la tuile 24 et construisez au moins 4 Inventions spéciales différentes." }
+      mystery-tales-5: { name: "Mystery Tales 5. Le rituel", description: "Finale de la campagne : trouvez l'antre du Mindsponger et construisez le Cercle sacré dessus." }
+      hunting-convicts: { name: "Mystery Tales 12. La chasse aux forçats", description: "Scénario indépendant : survivez 11 rounds et capturez les forçats évadés." }
+      belly-of-the-beast: { name: "Mystery Tales 13. Dans le ventre de la bête", description: "Scénario indépendant, mode Horreur uniquement : détruisez 5 antres pour gagner aussitôt." }
+      book-of-adventures: { name: "Un scénario du Livre des aventures", description: "Choisissez l'un des 50+ scénarios du livre (classés par difficulté et par thème) et suivez sa page." }
+    characters:
+      carpenter: { name: Charpentier, description: "Bâtisseur : constructions moins chères, relances en Construction, pion de Construction en plus, nouvelles Inventions." }
+      cook: { name: Cuisinier, description: "Nourrit et soigne le groupe : nourriture en plus, soins, relances en Collecte, ignore la pluie." }
+      explorer: { name: Explorateur, description: "Éclaireur : relances en Exploration, choisit les tuiles Île et les jetons Découverte, remonte le moral." }
+      soldier: { name: Soldat, description: "Combattant : plus fort au combat, contrôle la pioche de Chasse, augmente la Palissade ou les Armes. Moins utile à 1-2 joueurs." }
+      missionary: { name: Missionnaire, description: "Personnage du Voyage du Beagle, jouable dans tout scénario (déconseillé en solo) : protège la nourriture, le moral et partage ses jetons." }
+  steps:
+    scenario:
+      title: Plateau et scénario
+      text: >
+        Placez le plateau au centre de la table. Choisissez le scénario (Les naufragés est conseillé pour une première
+        partie ; les scénarios de base sont de plus en plus difficiles), placez sa fiche à côté du plateau et le
+        marqueur de Round sur la première case de sa piste. La fiche donne l'objectif, le nombre de rounds, les dés
+        Météo par round et ses règles spéciales ; elle prime sur le livret de règles.
+    characters:
+      title: Personnages
+      text: >
+        Chaque joueur tire une fiche Personnage au hasard (ou la choisit) et choisit sa face homme ou femme (sans effet
+        en jeu). À 1-2 joueurs, préférez le charpentier, le cuisinier et l'explorateur. Les fiches inutilisées
+        retournent dans la boîte.
+    player-pieces:
+      title: Matériel des joueurs
+      text: |
+        Chaque joueur prend :
+
+        - **2 pions Action** d'une couleur ;
+        - **1 marqueur Blessure** sur la case de départ carrée, à gauche de sa piste de Blessures ;
+        - l'**Invention personnelle** indiquée sur sa fiche, face Invention visible, à côté de la fiche.
+    inventions:
+      title: Inventions
+      text: |
+        - Placez les **9 Inventions de base** (deux flèches, fond de nom plus clair) face Invention sur le plateau.
+        - Mélangez toutes les autres cartes Invention (y compris celles des personnages non joués) pour former la
+          **pioche d'Inventions**.
+        - Piochez **5** Inventions et ajoutez-les au plateau.
+        - Placez **1 marqueur noir sur la Pelle**, sur son symbole plage (sauf si le scénario ne commence pas sur la
+          plage).
+    tracks:
+      title: Pistes
+      text: >
+        Marqueur blanc sur la case **0** de la piste de Moral ; marqueur noir sur la case du haut (niveau 0) de la piste
+        d'Armes. L'Abri, le Toit et la Palissade commencent vides.
+    decks:
+      title: Pioches Aventure, Bêtes et Mystère
+      text: |
+        - Triez les **cartes Aventure** par dos en trois pioches Construction, Collecte et Exploration, mélangez-les et
+          placez-les sur le plateau avec leurs 3 dés Action.
+        - Mélangez les **cartes Bête** pour former la pioche de Bêtes à côté du plateau (la pioche de Chasse se
+          constitue en cours de partie).
+        - Mélangez les **cartes Mystère** face cachée à côté du plateau.
+    island:
+      title: Tuiles Île
+      text: >
+        Placez la **tuile Île 8** face visible sur la case la plus à gauche de la rangée centrale et le jeton Camp
+        dessus, côté camp. Mélangez les 10 autres tuiles face cachée en une pile.
+    starting-equipment:
+      title: Équipement de départ
+      text: >
+        Tirez au hasard **2 des 8 cartes Équipement de départ** et placez 2 marqueurs blancs sur chacune (un par
+        utilisation). Elles sont communes à tous. Mettez les autres de côté.
+    supply:
+      title: Jetons Découverte et réserve
+      text: >
+        Mélangez les jetons Découverte face cachée en une pile. Placez les ressources, les dés Météo, les pions Action
+        neutres, les jetons et les marqueurs à côté du plateau.
+    wreckage:
+      title: Épave
+      text: >
+        Placez la carte Épave **Caisses de vivres** sur la case Menace de droite (variante : tirez au hasard 1 des 3
+        cartes Épave).
+    event-deck:
+      title: Pioche Événement
+      text: >
+        Séparez les cartes Événement en une pile **livre** et une pile **icône d'aventure**. Mélangez-les et piochez
+        dans chacune autant de cartes que **la moitié des rounds du scénario** (arrondie au supérieur), p. ex. 6 + 6
+        pour les 12 rounds des Naufragés. Mélangez-les ensemble face cachée sur la case Événement ; le reste retourne
+        dans la boîte.
+    arrange-camp:
+      title: Aménager le camp (4 joueurs)
+      text: >
+        Couvrez la case d'action Aménager le camp avec la carte **Aménager le camp** : chaque action y donne soit
+        2 jetons Détermination, soit +1 moral, pas les deux.
+    first-player:
+      title: Premier joueur
+      text: Le joueur le plus jeune prend le jeton Premier joueur.
+    friday:
+      title: Vendredi (1-2 joueurs)
+      text: >
+        Placez la **carte de Vendredi** à côté du plateau avec le **pion Action blanc** dessus et un marqueur Blessure
+        sur la case carrée de sa piste. Les coûts de l'Abri, du Toit et de la Palissade restent ceux de la partie à
+        2 joueurs.
+    dog:
+      title: Partie solo
+      text: >
+        Placez aussi la **carte du Chien** avec le **pion Action violet** à côté du plateau. Vous êtes toujours Premier
+        joueur, les coûts de construction sont ceux de la partie à 2, et le moral monte de 1 au début de chaque phase
+        de Moral.
+    darwin:
+      title: "Le Voyage du Beagle : Darwin"
+      text: >
+        Darwin rejoint le groupe comme personnage supplémentaire dans les 5 scénarios : sa fiche, son pion et un
+        marqueur Blessure. Il ne compte **pas** comme joueur pour les coûts de construction, peut être Premier joueur,
+        mange, subit la météo et 1 blessure s'il dort sans abri. Jouez les scénarios dans l'ordre avec les mêmes
+        personnages ; chacun commence là où le précédent s'est arrêté.
+    crewmen:
+      title: "Le Voyage du Beagle : membres d'équipage"
+      text: >
+        Difficulté : tirez **2 / 1 / 0** cartes Membre d'équipage au hasard (Facile / Standard / Difficile) au début de
+        chaque scénario, et rendez-les à sa fin.
+    mystery-tales-characters:
+      title: "Mystery Tales : personnages et santé mentale"
+      text: |
+        À la place des fiches Personnage de base :
+
+        - Chaque joueur prend un **plateau Personnage**, 2 pions Action, 1 marqueur Blessure et 1 **marqueur Santé
+          mentale**, puis tire (ou choisit) une **carte Personnage** avec ses **3 cartes Folie** face cachée.
+        - **Campagne** : les autres cartes Personnage sont placées côté PNJ, chacune avec ses 3 cartes Folie et un
+          marqueur Santé mentale. **Mode Horreur** : choisissez seulement **2 PNJ** (pas l'Héritier), chacun avec
+          3 cartes Folie et un marqueur Santé mentale.
+        - Placez le marqueur noir (Armes) et le **marqueur vert** (Arme mystique) au niveau 0.
+    mystery-tales-campaign:
+      title: "Mystery Tales : pioches de campagne"
+      text: |
+        Pour la campagne de la Cité perdue de Z :
+
+        - Utilisez uniquement les **nouvelles cartes Aventure** (3 pioches), pas celles de base.
+        - Placez les **cartes Cultiste** sur la tuile Cultiste ; les cartes Bête de base forment seules la pioche de
+          Bêtes.
+        - Retirez les cartes **Indice**, puis mélangez ensemble les cartes Mystère de base et les nouvelles.
+        - Commencez sur la **tuile Île 8** ; mélangez les 10 autres nouvelles tuiles face cachée.
+        - Équipement de départ comme d'habitude (2 sur 8, 2 marqueurs blancs chacune). Inventions de base uniquement ;
+          les nouvelles Inventions de Mystery Tales sont mises de côté.
+        - Utilisez la **pioche Événement** du scénario ; placez la tuile Chasse et la tuile **Pièges**, avec
+          2 marqueurs blancs couvrant ses deux sources de nourriture. À 4 joueurs, couvrez Aménager le camp.
+    mystery-tales-horror:
+      title: "Mystery Tales : mode Horreur"
+      text: |
+        - Ajoutez les 3 Inventions de Mystery Tales (**Amulette de pierre, Lance mystique, Peinture blanche**) aux
+          9 Inventions de base.
+        - Mélangez **6 cartes Cultiste** dans la pioche de Bêtes de base.
+        - Pioche Événement : parmi les cartes Événement **Horreur** (icône rouge), piochez la moitié des rounds du
+          scénario (arrondie au supérieur) dans la pile livre et autant dans la pile aventure/folie, puis mélangez-les.
+        - Placez la tuile Chasse et la tuile **Cueillette**.
+    local-guide:
+      title: "Mystery Tales : Guide local (1-3 joueurs)"
+      text: >
+        Utilisez la carte **Guide local** sur la face correspondant à votre nombre de joueurs, avec autant de pions
+        Action blancs. En solo, utilisez aussi le Chien ; le guide ne peut pas mourir (il craque à la place).
+    book-scenario:
+      title: "Le Livre des aventures : page du scénario"
+      text: >
+        Faites la mise en place de base ci-dessus, puis appliquez la page du scénario dans le livre : son matériel,
+        ses changements de mise en place, son nombre de rounds, son objectif et ses règles spéciales remplacent ceux
+        d'une fiche Scénario.
+
+score:
+  categories:
+    carnivorous-plants: { label: Plantes carnivores, hint: "PC des plantes collectées (cabine de Darwin)" }
+    fossils: { label: Fossiles, hint: "PC des fossiles ; après « Restaurer les fossiles » de Darwin au scénario 5, chacun vaut 1 (première fois) ou 2 PC (deuxième fois)" }
+    rare-beasts: { label: Bêtes rares, hint: "PC des bêtes rares capturées (p. ex. 5 pour la première, 10 pour la deuxième)" }
+    unique-resources: { label: Ressources uniques, hint: "PC des ensembles de ressources uniques encore intacts" }
+    collections: { label: Collections, hint: PC des collections de la cabine de Darwin }
+    beach-pairs: { label: Paires de cartes Plage, hint: Points des paires de cartes Plage trouvées au scénario 5 }
+    campaign-bonus: { label: Bonus de session unique, hint: "+10 PC si toute la campagne a été jouée en une session sans rejouer de scénario" }
+  tiebreakRule: >
+    Robinson Crusoé est coopératif : tout le monde gagne ou perd ensemble et partage le même score, il n'y a pas
+    d'égalité à départager.
+
+play:
+  turn:
+    event:
+      title: 1. Phase d'Événement
+      text: |
+        **Sautée au round 1.** Le Premier joueur pioche dans la pioche Événement :
+
+        - Carte Aventure ou Mystère : appliquez son événement (moitié inférieure), défaussez-la et piochez à nouveau.
+        - Carte Événement : icône livre → appliquez l'effet de la fiche Scénario ; icône d'aventure → placez le jeton
+          Aventure de cette couleur sur sa pioche. Appliquez l'événement, puis placez la carte sur la case Menace de
+          **droite**, en poussant l'autre vers la gauche. Une carte poussée hors du plateau déclenche son **effet de
+          Menace**.
+    morale:
+      title: 2. Phase de Moral
+      text: >
+        Le Premier joueur gagne ou défausse des jetons Détermination selon la case du marqueur de Moral (case du haut :
+        2 jetons ou soigner 1 blessure). Chaque jeton manquant = 1 blessure. Solo : moral +1 d'abord.
+    production:
+      title: 3. Phase de Production
+      text: Gagnez 1 ressource par source non épuisée sur la tuile Île du camp (plus ses jetons nourriture/bois en plus).
+    action:
+      title: 4. Phase d'Action
+      text: |
+        **Planifiez** ensemble : tous les pions des personnages doivent être placés ; les prérequis (ressources, Objets,
+        terrain, niveau d'Armes) doivent être remplis maintenant, avec les Ressources disponibles uniquement. Puis
+        **résolvez** de gauche à droite sur le plateau : Menaces, Chasse, Construction, Collecte, Exploration, Aménager
+        le camp, Repos.
+
+        Construction / Collecte / Exploration avec 1 pion : lancez les 3 dés de cette couleur (blessure, succès,
+        aventure) ; avec 2 pions : succès assuré. +1 pion par tuile entre le camp et la cible. Les gains vont dans les
+        **Ressources futures** jusqu'à la fin de la phase.
+    weather:
+      title: 5. Phase de Météo
+      text: |
+        Lancez les dés Météo indiqués pour ce round sur la fiche Scénario, ajoutez les jetons de la case Météo :
+
+        1. 1 bois par **nuage de neige**.
+        2. Nuages au-delà du niveau de **Toit** : 1 bois + 1 nourriture chacun.
+        3. Dé **Animaux affamés** : perdre 1 nourriture, Palissade −1, ou combattre une bête de force 3 (tout le monde).
+        4. Jeton **Tempête** : Palissade −1. Chaque ressource ou niveau manquant = 1 blessure par personnage.
+    night:
+      title: 6. Phase de Nuit
+      text: |
+        1. Chaque personnage mange 1 nourriture ou subit **2 blessures**.
+        2. Vous pouvez déplacer le camp sur une tuile adjacente (Toit et Palissade divisés par 2, arrondi au supérieur ;
+           0 sans Abri construit).
+        3. Sans Abri (construit ou naturel) : 1 blessure chacun.
+        4. La nourriture périssable non stockée pourrit.
+        5. Retirez les marqueurs de capacités, avancez le marqueur de Round, passez le jeton Premier joueur.
+    game-end:
+      title: Fin de partie
+      text: >
+        **Victoire** dès que l'objectif du scénario est atteint (sauf indication contraire de la fiche). **Défaite** si
+        un personnage meurt, si le dernier round se termine sans l'objectif, ou si la tuile du camp devient
+        inaccessible.
+  actions:
+    threat: { title: Menace, tag: Action, text: "1-2 pions (selon la carte) + son coût : gagnez la récompense et défaussez la carte, son effet de Menace ne se déclenchera jamais." }
+    hunt:
+      title: Chasse
+      tag: Action
+      text: >
+        Exactement 2 pions, il faut une Bête dans la pioche de Chasse. Combattez la Bête du dessus : blessures = force −
+        niveau d'Armes, puis baissez le niveau d'Armes, gagnez nourriture et fourrure, baissez la Palissade si indiqué.
+    build:
+      title: Construction
+      tag: Action
+      text: >
+        1 pion + jet, ou 2 pions : Abri, Toit, Palissade (Abri requis ; coût selon le nombre de joueurs), +1 Armes
+        (1 bois), ou une Invention. Chaque Invention et l'Abri : une tentative par round. Un échec rend les ressources.
+    gather: { title: Collecte, tag: Action, text: "1 pion + jet, ou 2 pions, sur une source hors de la tuile du camp : 1 nourriture ou 1 bois. Chaque source une fois par round." }
+    explore:
+      title: Exploration
+      tag: Action
+      text: >
+        1 pion + jet, ou 2 pions, sur une case voisine d'une tuile explorée : placez une nouvelle tuile, couvrez le
+        nouveau terrain sur les Inventions, ajoutez une Bête si indiqué, déclenchez le totem, piochez les jetons
+        Découverte.
+    arrange-camp: { title: Aménager le camp, tag: Action, text: "1 pion : 2 jetons Détermination et +1 moral (à 4 joueurs : l'un ou l'autre). Jusqu'à deux fois par personnage." }
+    rest: { title: Repos, tag: Action, text: "1 pion : soignez 1 blessure (Lit : 2 blessures + 1 Détermination ; Hamac : +1 Détermination). Jusqu'à deux fois par personnage." }
+    unfulfilled-demand:
+      title: Exigence non satisfaite
+      tag: Règle
+      text: >
+        Tout ce que vous ne pouvez pas défausser ou baisser coûte 1 blessure par unité manquante : au personnage qui
+        résout en phase d'Action, à tous sinon (combat en phase d'Événement : Premier joueur seul). Moral au plus bas :
+        rien ne se passe.
+    friday:
+      title: Vendredi
+      tag: Aide
+      text: >
+        Agit seul ou en soutien, ne résout jamais avec un joueur. Un « ? » sur son dé d'aventure = 1 blessure au lieu
+        d'une carte. Ignore les événements, la météo, la nourriture et l'abri ; sa mort ne fait pas perdre la partie.
+    dog: { title: Le Chien, tag: Aide, text: "Pion neutre pour Chasse ou Exploration à chaque round, en soutien uniquement ; il ne peut pas mourir." }
+    sanity:
+      title: Santé mentale et folie
+      tag: Mystery Tales
+      text: >
+        Icône de santé mentale sur un dé blessure ou jeton Folie sur une pioche : perdez 1 santé mentale (la Peinture
+        blanche l'annule). Passer une icône Crise place le jeton Crise sur la case Nuit. Les ennemis mystiques se
+        combattent avec le niveau d'Arme mystique.
+    darwin:
+      title: Darwin
+      tag: Beagle
+      text: >
+        Un pion ; peut être Premier joueur ; mange, subit la météo et 1 blessure sans abri ; ne compte pas pour les
+        coûts de construction. Ses capacités coûtent des jetons Détermination.

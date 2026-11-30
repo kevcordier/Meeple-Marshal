@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Die Zersplitterten Lande: Karte"
+    text: |-
+      - **Dauer**: endet am Ende des **zweiten Tages**. Quests und die Variante Größter Quester werden benutzt.
+      - **Solo**: Keil; 7 Land-, 1 mit Stadt (Stufe 2), 2 ohne.
+      - **Kompetitiv** (2 / 3 / 4): Keil, Keil, offen auf 4 Spalten; 8 / 9 / 12 Land-; 2 mit Stadt (Stufen 1, dann 2); 2 / 3 / 4 ohne.
+      - **Kooperativ**: vollständig offen; 9 / 10 / 13 Land-; 2 mit Stadt (Stufen 2, dann 4); 2 / 3 / 4 ohne.
+      - **Blitz-Regeln**: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro Stufenaufstieg, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+  rules:
+    title: "Die Zersplitterten Lande: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages und der ersten Nacht entfernt je eine von einem Spieler benutzte Taktik; Teamregeln (ein Team).
+      - **Teleportieren** beim Bewegen: auf ein sicheres Feld ohne Ort mit gleichem Gelände, für 1 Bewegung pro aufgedecktem Feld (ohne Provozieren). Jedes neue Plättchen: +1 Ruhm, und ihr dürft es beliebig ausrichten. Keine Stadtwertung.

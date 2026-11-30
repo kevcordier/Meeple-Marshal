@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "Le Royaume des Morts : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Carte** : en coin.
+      - **Tuiles** : 5 Campagne (exactement 2 avec une clairière magique), 2 Centrales avec cité (la Bleue et la Verte), 1 Centrale sans cité.
+      - Le chef des Croisés noirs (le **nécromancien**) commence au niveau **4**. La cité Verte est amie : vous et le joueur fictif y placez chacun un bouclier.
+  map:
+    title: "Le Royaume des Morts : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Tuiles** : 2 Centrales avec cité (la Bleue et la Verte), Centrales sans cité = joueurs.
+      - **Compétitif** : en coin (2-3) ou ouverte limitée à 4 colonnes (4) ; 5 / 7 / 9 Campagne (exactement 2 / 3 / 4 avec une clairière magique) ; nécromancien au niveau **joueurs + 3**.
+      - **Coopératif** : entièrement ouverte ; 6 / 8 / 10 Campagne (exactement 3 / 4 / 5 avec une clairière) ; nécromancien au niveau **2 × joueurs + 4**.
+      - La cité Verte est amie : chaque joueur y place un bouclier, sans chef.
+  rules:
+    title: "Le Royaume des Morts : règles spéciales"
+    text: |-
+      - Bonus Éclair : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par ligne franchie, un dé de plus dans la Source et une unité de plus dans l'offre.
+      - Les ennemis errants viennent de la pile des Croisés noirs ; celui placé parce qu'un joueur a exploré reçoit son bouclier et la **Poursuite** contre lui dès le tour suivant.
+      - Chaque clairière magique d'une tuile Campagne devient un **Cimetière** avec des Croisés noirs face cachée : 1er deux verts, 2e vert + marron, 3e rouge, 4e vert + rouge. Libérez-le (action, combattez-les tous) pour une Action avancée, un Sort, une unité ou un Artefact (selon l'ordre de pose) ; ensuite quiconque s'y trouve peut le **sceller** pour 1 mana (pas une action) : bouclier + 1 Réputation.
+      - La cité Bleue reçoit le marqueur **Nécropole** avec le nécromancien et ses jetons.
+      - **Fin** : tous les Cimetières scellés et le nécromancien vaincu → un dernier tour (pas pour le joueur fictif).
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs ; avec The Lost Legion utilisez les Compétences interactives coopératives, sinon retirez les Compétences interactives (celles du joueur fictif aussi).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard parmi les restantes, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; règles d'équipe (une seule équipe).

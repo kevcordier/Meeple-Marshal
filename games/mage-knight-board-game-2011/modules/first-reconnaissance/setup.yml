@@ -1,0 +1,18 @@
+# First Reconnaissance (Scenario Book): the training scenario for 2 to 4 players.
+steps:
+  - id: map
+    title: "First Reconnaissance: map"
+    text: |
+      - **Length**: 3 rounds (2 Days and 1 Night).
+      - **Map**: wedge (starting tile side A), with no limitations.
+      - **Tile deck**: **8 / 9 / 11** Countryside tiles (2 / 3 / 4 players) **sorted by their numbers** (lowest on
+        top), **1** Core city tile and **2** Core non-city tiles.
+      - **Cities** cannot be conquered nor entered.
+    after: tiles
+  - id: offers
+    title: "First Reconnaissance: offers"
+    text: >
+      Elite Units are not used. For a first game, make sure at least one Unit in the offer shows the village icon
+      (reshuffle and deal again if not), and leave the Spell and Advanced Action offers face down until they are
+      first needed.
+    after: offers

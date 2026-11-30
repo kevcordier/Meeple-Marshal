@@ -1,0 +1,21 @@
+# Dummy player (Scenario Book, "Dummy Player"): simulated by the app as a flip deck (see games/README.md).
+# The 16 Basic Action cards of every base Hero are 4 red, 4 blue, 4 green and 4 white (the Hero-specific card keeps
+# the color of the card it replaces). The starting crystals are the 3 colored dots at the bottom of the Hero card.
+name: Dummy player
+intro: >
+  The app plays the Dummy player's deck for you: no need to flip its cards. Set its 3 starting crystals (the dots
+  at the bottom of its Hero card), then press "Play its turn" each time it plays. At each new round, enter the color
+  of the Advanced Action and of the Spell leaving the offers.
+flipDeck:
+  colors:
+    - { id: red, label: Red }
+    - { id: blue, label: Blue }
+    - { id: green, label: Green }
+    - { id: white, label: White }
+  deck: { red: 4, blue: 4, green: 4, white: 4 }
+  flip: 3
+  extraPerCounter: true
+  counters: { label: Crystals, start: 3 }
+  addCard: Advanced Action added to its deck (lowest card leaving the offer)
+  addCounter: Crystal gained (color of the lowest Spell leaving the offer)
+  emptyDeck: "Its deck is empty: the Dummy player announces the End of the Round. Every other player has one last turn."

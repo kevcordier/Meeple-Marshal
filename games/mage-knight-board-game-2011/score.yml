@@ -1,0 +1,25 @@
+# Scoring card of the base game: Fame as the base, then the standard Achievements, then the scenario part
+# (cities for the competitive conquests, mission points for solo and cooperative scenarios).
+# Titles: competitive scenarios only (no titles in solo and cooperative scenarios).
+categories:
+  - { id: fame, label: Fame, hint: "Your final position on the Fame track (cooperative: the lowest Fame of the team)" }
+  - { id: spells, label: Spells, multiplier: 2, hint: "Greatest Knowledge: 2 per Spell in your deck" }
+  - { id: advanced-actions, label: Advanced Actions, hint: "Greatest Knowledge: 1 per Advanced Action in your deck" }
+  - { id: artifacts, label: Artifacts, multiplier: 2, hint: "Greatest Loot: 2 per Artifact in your deck or on your Units" }
+  - { id: crystals, label: Crystals, hint: "Greatest Loot: 1 per 2 crystals in your Inventory (rounded down)" }
+  - { id: units, label: Unit levels, hint: "Greatest Leader: total level of your Units; a Wounded Unit counts half, rounded down" }
+  - { id: conquests, label: Keeps, towers and monasteries, multiplier: 2, hint: "Greatest Conqueror: 2 per Shield token on a keep, mage tower or monastery" }
+  - { id: adventures, label: Adventure sites, multiplier: 2, hint: "Greatest Adventurer: 2 per Shield token on an adventure site" }
+  - { id: wounds, label: Wounds, multiplier: -2, hint: "Greatest Beating: -2 per Wound card in your deck (not on your Units)" }
+  - { id: titles, label: Titles, hint: "Competitive only. Each Achievement: +3 to the best player (+1 each if tied, not between players at 0). Greatest Beating: -3 to the most Wounded (-1 if tied)" }
+  - { id: cities, label: Cities, hint: "Conquest scenarios: 7 per city you lead, 4 per other city with your Shield on its card; +5 to the Greatest City Conqueror (+2 if tied)" }
+  - { id: cities-conquered, label: Cities conquered, multiplier: 10, hint: "Solo and cooperative: 10 per conquered city" }
+  - { id: mission, label: Mission bonus, hint: "Solo and cooperative: +15 if all cities are conquered; +30 per round left before the limit; +1 per card left in the Dummy's Deed deck; +5 if the End of the Round was not announced yet; cooperative: +10 if every player leads a city" }
+  - { id: faction-tokens, label: Faction tokens, expansion: shades-of-tezla, hint: 1 per unused faction token at the end }
+  - { id: quests, label: Quest points, expansion: apocalypse-dragon, hint: "Greatest Quester variant: 1 per quest point, +3 to the player with the most (+1 if tied)" }
+  - { id: scenario-bonus, label: Other scenario points, hint: "Expansion scenarios: Greatest Enemy, Greatest Slayer, Restorer, Ascender, Relic Hunter, relic pieces, Volkare bonus…" }
+tiebreakers: []
+tiebreakRule: >
+  The player with the most Fame wins. The scenarios give no tiebreaker: tied players **share the victory**.
+  In solo and cooperative scenarios, the mission succeeds if every city is conquered, whatever the score.
+lowestWins: false

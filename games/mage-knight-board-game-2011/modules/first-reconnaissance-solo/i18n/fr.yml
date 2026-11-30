@@ -1,0 +1,23 @@
+steps:
+  map:
+    title: "Première Reconnaissance (solo) : carte"
+    text: |
+      - **Durée** : 4 rounds (2 Jours et 2 Nuits).
+      - **Carte** : en coin (tuile de départ face A), sans limite.
+      - **Pioche de tuiles** : **8** tuiles Campagne **triées par numéro** (la plus petite au-dessus), **1** tuile
+        Centrale avec cité et **2** tuiles Centrales sans cité.
+      - Les **cités** ne peuvent être ni conquises ni visitées.
+  offers:
+    title: "Première Reconnaissance (solo) : offres"
+    text: >
+      Les unités d'élite ne sont pas utilisées. Pour une première partie, veillez à avoir au moins une unité avec
+      l'icône de village dans l'offre (remélangez et redistribuez sinon), et laissez les offres de Sorts et
+      d'Actions avancées face cachée jusqu'à leur premier usage.
+  tactics:
+    title: "Première Reconnaissance (solo) : Tactiques"
+    text: |
+      - À chaque round, **vous choisissez votre Tactique en premier** ; le joueur fictif prend ensuite **une carte au
+        hasard** parmi les restantes (elle fixe seulement l'ordre du round).
+      - À la fin de chaque Jour et de chaque Nuit, retirez du jeu les deux Tactiques utilisées.
+      - Pour simplement apprendre les mécanismes, vous pouvez aussi vous passer du joueur fictif lors de votre
+        toute première partie.

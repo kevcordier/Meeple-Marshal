@@ -1,0 +1,187 @@
+pools:
+  leaders:
+    - { id: feyd-rautha-harkonnen, name: Feyd-Rautha Harkonnen, description: "Place the Feyd token on the leftmost space of the Training track printed on the Leader." }
+    - { id: gurney-halleck, name: Gurney Halleck }
+    - { id: lady-amber-metulli, name: Lady Amber Metulli }
+    - { id: lady-jessica, name: Lady Jessica, description: "Start with the Lady Jessica side face up (not Reverend Mother Jessica)." }
+    - { id: lady-margot-fenring, name: Lady Margot Fenring }
+    - { id: muad-dib, name: "Muad'Dib" }
+    - { id: princess-irulan, name: Princess Irulan }
+    - { id: staban-tuek, name: Staban Tuek }
+    - { id: armand-ecaz, name: Archduke Armand Ecaz, expansion: rise-of-ix }
+    - { id: ilesa-ecaz, name: Ilesa Ecaz, expansion: rise-of-ix, description: "Needs the Foldspace cards of the original Dune: Imperium; only she may acquire them." }
+    - { id: rhombur-vernius, name: Prince Rhombur Vernius, expansion: rise-of-ix }
+    - { id: hundro-moritani, name: Viscount Hundro Moritani, expansion: rise-of-ix, description: "Draws his starting Intrigue cards at the end of setup, once every Leader is chosen." }
+    - { id: tessia-vernius, name: Tessia Vernius, expansion: rise-of-ix, description: "Put a Snooper token on the 2 space of each Influence track." }
+    - { id: yuna-moritani, name: Princess Yuna Moritani, expansion: rise-of-ix }
+    - { id: chani, name: Chani, expansion: bloodlines, description: "Put the Tactics token on the space of her track matching the number of players." }
+    - { id: hasimir-fenring, name: Count Hasimir Fenring, expansion: bloodlines }
+    - { id: duncan-idaho, name: Duncan Idaho, expansion: bloodlines }
+    - { id: esmar-tuek, name: Esmar Tuek, expansion: bloodlines, description: "Place the Tuek's Sietch board space near the board: it is a Maker space." }
+    - { id: gaius-helen-mohiam, name: Gaius Helen Mohiam, expansion: bloodlines }
+    - { id: liet-kynes, name: Liet Kynes, expansion: bloodlines, description: "Not recommended in the six-player game." }
+    - { id: piter-de-vries, name: Piter De Vries, expansion: bloodlines, description: "Shuffle his 12 Twisted Intrigue cards into a deck of their own." }
+    - { id: steersman-yrkoon, name: "Steersman Y'rkoon", expansion: bloodlines, description: "Takes the 10 Navigation cards." }
+    # Shaddam Corrino IV is only offered by the CHOAM module, Kota Odax of Ix by the Tech Module.
+  # Optional modules: several can be combined in one game, so each module gets its own yes/no pool and step.
+  # The item with a modules/<id>/ folder brings that module's steps and rules.
+  choam-module:
+    - { id: no-choam, name: Without CHOAM, description: "Recommended for your first games." }
+    - { id: choam, name: With the CHOAM module, description: "Contracts to fulfil for CHOAM, extra cards and Shaddam Corrino IV as a Leader." }
+  go-to-11-variant:
+    - { id: standard-goal, name: Standard goal, expansion: immortality, description: "Usual Victory Point target." }
+    - { id: go-to-11, name: Go to 11, expansion: immortality, description: "One more Victory Point to reach, to give Tleilaxu decks time to grow." }
+  tech-module-choice:
+    - { id: no-tech-module, name: Without the Tech Module, expansion: bloodlines }
+    - { id: tech-module, name: With the Tech Module, expansion: bloodlines, description: "Ixian technology bought with spice at the Ixian Embassy, extra cards and Kota Odax of Ix as a Leader." }
+  tech-tiles-choice:
+    - { id: no-tech-tiles, name: Without the Tech Tiles, expansion: rise-of-ix }
+    - { id: tech-tiles, name: Tech Tiles, expansion: rise-of-ix, description: "Core of Rise of Ix: Ix board and Tech tiles, CHOAM overlay with the Shipping track, dreadnoughts and its cards." }
+  bene-tleilax-choice:
+    - { id: no-bene-tleilax, name: Without the Bene Tleilax, expansion: immortality }
+    - { id: bene-tleilax, name: The Bene Tleilax, expansion: immortality, description: "Core of Immortality: Bene Tleilax board, Tleilaxu and research tracks, grafting and its cards." }
+  sardaukar-commanders-choice:
+    - { id: no-sardaukar-commanders, name: Without the Sardaukar Commanders, expansion: bloodlines }
+    - { id: sardaukar-commanders, name: Sardaukar Commanders, expansion: bloodlines, description: "Core of Bloodlines: Sardaukar Commanders and their Skills, new Conflict, Intrigue and Imperium cards." }
+  epic-game-mode:
+    - { id: standard-game, name: Standard game, expansion: rise-of-ix, description: "First to 10 VP." }
+    - { id: epic-game, name: Epic game, expansion: rise-of-ix, description: "Longer and tougher: no Conflict I card, 5 Conflict III cards, first to 12 VP." }
+
+steps:
+  - id: board
+    title: Game board
+    text: >
+      Place the board with the standard 1–4 player side face up (the one shown in the rulebook's setup diagram).
+      Put the **Shield Wall** token on its marked area below the Spice Refinery, and the **4 Alliance tokens** on
+      the marked spaces of the Emperor, Spacing Guild, Bene Gesserit and Fremen Influence tracks.
+    when: { players: { max: 4 } }
+
+  - id: choam-module
+    title: CHOAM module
+    text: >
+      Optional module included in the box, which can be combined with other modules: add CHOAM contracts or not.
+      The rulebook advises playing at least one game without it.
+    choose: { pool: choam-module, count: 1 }
+
+  - id: tech-tiles-choice
+    title: Tech Tiles (Rise of Ix)
+    text: >
+      Core content of Rise of Ix, as an optional module: the Ix board with its Tech tiles, the CHOAM overlay and the
+      dreadnoughts. Its Leaders stay available either way.
+    choose: { pool: tech-tiles-choice, count: 1 }
+    when: { expansion: rise-of-ix }
+
+  - id: epic-game-mode
+    title: Epic game (Rise of Ix)
+    text: >
+      Optional module of Rise of Ix for a longer, more intense multiplayer game. It can be combined with the other
+      modules.
+    choose: { pool: epic-game-mode, count: 1 }
+    when: { expansion: rise-of-ix, players: { min: 2, max: 4 } }
+
+  - id: bene-tleilax-choice
+    title: The Bene Tleilax (Immortality)
+    text: >
+      Core content of Immortality, as an optional module: the Bene Tleilax board, the Tleilaxu and research tracks
+      and its cards.
+    choose: { pool: bene-tleilax-choice, count: 1 }
+    when: { expansion: immortality }
+
+  - id: go-to-11-variant
+    title: Go to 11 (Immortality)
+    text: >
+      Optional variant of Immortality for a slightly longer game, suggested for veterans. It can be combined with the
+      other modules.
+    choose: { pool: go-to-11-variant, count: 1 }
+    when: { expansion: immortality, players: { max: 4 }, picked: { bene-tleilax-choice: [bene-tleilax] } }
+
+  - id: sardaukar-commanders-choice
+    title: Sardaukar Commanders (Bloodlines)
+    text: >
+      Core content of Bloodlines, as an optional module: the Sardaukar Commanders and their Skills, and its cards.
+      Its Leaders and the Tech Module can be used without it.
+    choose: { pool: sardaukar-commanders-choice, count: 1 }
+    when: { expansion: bloodlines }
+
+  - id: tech-module-choice
+    title: Tech Module (Bloodlines)
+    text: >
+      Optional mini-expansion of Bloodlines (Ixian technology). It can be combined with the other modules, including
+      CHOAM and Rise of Ix.
+    choose: { pool: tech-module-choice, count: 1 }
+    when: { expansion: bloodlines }
+
+  - id: conflict-deck
+    title: Conflict deck
+    text: |
+      Sort the Conflict cards by their back and build a **10-card** deck on its board space, from bottom to top:
+
+      - all **4 Conflict III** cards, shuffled;
+      - **5 Conflict II** cards, dealt at random from the 9;
+      - **1 Conflict I** card, dealt at random from the 3.
+
+      Return the unused Conflict cards to the box without looking at them.
+
+  - id: cards
+    title: Card decks
+    text: >
+      Shuffle the Intrigue deck and place it face down next to the board. Shuffle the Imperium deck, place it face
+      down and deal **5 cards** face up to form the Imperium Row. Beside it, make the two Reserve stacks:
+      *Prepare the Way* and *The Spice Must Flow*. Without the CHOAM module, leave out every card marked for it.
+
+  - id: leaders
+    title: Leaders
+    text: >
+      Each player takes a Leader (chosen or dealt at random). Leaders show 1 to 3 complexity icons after their
+      name: pick a single-icon Leader for a first game. Shaddam Corrino IV is only used with the CHOAM module.
+    choose: { pool: leaders, perPlayer: 1 }
+    when: { players: { max: 4 } }
+
+  - id: bank
+    title: Bank and starting resources
+    text: >
+      Each player shuffles their **10-card starting deck** and places it face down to the left of their Leader,
+      then takes **1 water**. Form the bank with the Solari, spice, remaining water, the sandworms (wooden,
+      plastic or both) and the **4 Maker Hooks** tokens. Resources are not limited: substitute if you run out.
+
+  - id: player-colours
+    title: Player components
+    text: |
+      Each player chooses a colour and takes all of its components:
+
+      - **2 Agents** on your Leader; your third Agent (the **Swordmaster**) waits next to the board.
+      - Your **Score marker** on the Score track: on **1** in a 4-player game, otherwise on 0.
+      - Your **Combat marker** on space 0 of the Combat track.
+      - **4 cubes** on the bottom space of the four Influence tracks.
+      - The other **12 cubes** are your troops: put **3** in the garrison nearest to you.
+      - Keep your 3 Spies, 3 Control markers and Councilor token in your supply, in view of everyone.
+
+  - id: objectives
+    title: Objectives and first player
+    text: >
+      Shuffle the Objective cards, keeping only those that match your player count (marked 1-3P or 4/6P).
+      Each player draws one at random and lays it face up in their supply: its battle icon counts as a won
+      Conflict for matches. Whoever's Objective shows the **First Player marker** takes it.
+
+  - id: rivals
+    title: Rivals
+    text: >
+      Solo: you face **2 Rivals**. Two players: add **1 Rival**, who always plays second (the First Player marker
+      only alternates between the two humans). Each Rival uses a Rival card and the House Hagal deck instead of a
+      hand of cards, starts with 1 water, and gets its own colour, troops, Spies and markers. Follow the Rivals
+      rules supplement to set them up and choose a difficulty level.
+    when: { players: { max: 2 } }
+
+  - id: six-player
+    title: Six-player team game
+    text: >
+      Turn the board to its **six-player side** (no Emperor or Fremen tracks on the left, outlines for the
+      Swordmaster tokens; it adds the Habbanya Erg Maker space). Two teams of three: **Muad'Dib** and
+      **Shaddam Corrino IV** are always the Commanders and sit opposite each other, each Commander's two Allies
+      sitting on either side of the enemy Commander so turns alternate between teams. An Ally takes the First
+      Player marker. Build the Commanders' decks and boards as described in the Six-Player Games supplement.
+    when: { players: { min: 6 } }
+
+  - id: start
+    title: Ready to play
+    text: "Reveal the first Conflict card and draw 5 cards each: round 1 begins!"

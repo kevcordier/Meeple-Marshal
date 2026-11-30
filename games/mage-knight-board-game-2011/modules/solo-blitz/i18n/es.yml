@@ -1,0 +1,12 @@
+steps:
+  map:
+    title: "Relámpago en solitario: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Mapa**: en cuña. **Losetas**: 6 de Campo, 1 Central con ciudad (**nivel 6**), 1 sin ciudad.
+      - **Reglas Relámpago**: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por nivel ganado, un dado más en la Fuente y una unidad más en la oferta.
+  rules:
+    title: "Relámpago en solitario: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; no se retira ninguna Táctica; reglas de equipo (un solo equipo).
+      - **Final**: al conquistar la ciudad juegas un último turno (el ficticio no). Puntuación como en la Conquista en solitario.

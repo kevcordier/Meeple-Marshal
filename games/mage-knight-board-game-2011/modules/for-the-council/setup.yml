@@ -1,0 +1,18 @@
+# For the Council (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "For the Council: map"
+    text: |-
+      - **Length**: ends at the end of the **second Day**. Put a Countryside tile with a village on top of the tile deck.
+      - **Solo**: wedge; 6 Countryside, 1 Core city, 2 Core non-city.
+      - **Competitive** (2 / 3 / 4): wedge, wedge, open limited to 4 columns; 6 / 7 / 9 Countryside; 1 Core city; 2 / 3 / 4 Core non-city.
+      - **Cooperative**: fully open; 7 / 9 / 11 Countryside; 1 Core city; 2 / 3 / 4 Core non-city.
+      - The city is friendly: each player (and the Dummy in solo) puts a Shield on it, no leader. **Quests** are used.
+    after: tiles
+  - id: rules
+    title: "For the Council: rules and scoring"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day, remove one Tactic used by a player (solo: both used Tactics); team rules (one team).
+      - **Scoring**: quest points + your Reputation modifier (−10 on the X space). Competitive: Greatest Quester +3, Greatest Esteem (Reputation) +3, Greatest Renown (Fame) +3 (+1 if tied); success if everyone has Reputation +1 or more. Cooperative: the team scores the lowest individual score. Solo: victory with Reputation +2 or more.
+    after: first-round

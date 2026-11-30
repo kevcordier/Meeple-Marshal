@@ -1,0 +1,16 @@
+pools: {}
+
+steps:
+  - id: deck
+    title: Shuffle the deck
+    text: >
+      Shuffle all **94 cards** well: 79 number cards (one 0, one 1, two 2s… up to twelve 12s),
+      6 modifier cards (+2, +4, +6, +8, +10, x2) and 9 action cards (3 Freeze, 3 Flip Three, 3 Second Chance).
+  - id: score-sheet
+    title: Score sheet
+    text: >
+      Grab a sheet of paper, or use the live score tracker on this app's Play page: it scores each round and keeps
+      a running total for each player.
+  - id: dealer
+    title: First dealer
+    text: Pick a dealer. They hold the deck and deal every card of the round.

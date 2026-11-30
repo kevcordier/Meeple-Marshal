@@ -1,0 +1,18 @@
+steps:
+  map:
+    title: "Contre l'Apocalypse : carte"
+    text: |-
+      - **Durée** : 3 rounds (2 Jours, 1 Nuit).
+      - **Solo** : en coin ; 4 Campagne (exactement 1 avec une ziggourat), 1 Centrale avec cité, 1 sans cité (avec la pyramide).
+      - **Compétitif** (2 / 3 / 4) : en coin, en coin, ouverte limitée à 4 colonnes ; 5 / 6 / 8 Campagne (dont les deux tuiles à ziggourat) ; 1 avec cité ; 1 / 2 / 3 sans cité (exactement 1 avec la pyramide).
+      - **Coopératif** : entièrement ouverte ; 5 / 7 / 9 Campagne (les deux ziggourats) ; 1 avec cité ; 2 / 3 / 4 sans cité (avec la pyramide).
+      - Placez la carte de scénario ; lancez un dé de mana et posez un bouclier neutre sur le symbole correspondant.
+      - **Règles Éclair** : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par niveau gagné, un dé de plus dans la Source et une unité de plus dans l'offre.
+      La cité est amie : chaque joueur (et le joueur fictif en solo) y place un bouclier, sans chef.
+  rules:
+    title: "Contre l'Apocalypse : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour, retirez une Tactique utilisée par un joueur ; règles d'équipe (une seule équipe).
+      - Chaque nouvelle tuile : selon le jeton sur la carte de scénario, détruisez ce type de site (jeton Site détruit) ou rendez possédé l'ennemi errant le plus à gauche, puis descendez le jeton d'une ligne. Restaurez les sites détruits (récompense sur la carte) pour collecter des jetons Site détruit.
+      - **Fin** — solo : 2+ jetons Site détruit et un étage de la ziggourat et de la pyramide conquis ; compétitif : jetons ≥ joueurs + 1, étages conquis ≥ joueurs + 1, un étage de chaque ziggourat et de la pyramide ; coopératif : idem avec joueurs + 2.

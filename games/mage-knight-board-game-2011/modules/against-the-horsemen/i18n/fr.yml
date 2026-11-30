@@ -1,0 +1,14 @@
+steps:
+  map:
+    title: "Contre les Cavaliers : carte spéciale"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Carte spéciale** : tuile Campagne 1 face visible au centre (sa clairière est la case de départ, un portail), 6 Campagne face cachée autour, puis 4 Campagne, 4 Centrales sans cité et 4 avec cité face cachée (voir l'illustration du livret). Cités de niveau 1.
+      - Placez les 4 Cavaliers face cachée, un sur chaque tuile Centrale sans cité, à 6 cases du centre. Niveau des Cavaliers : solo 2, compétitif = joueurs, coopératif = joueurs + 2.
+      - **Règles Éclair** : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par niveau gagné, un dé de plus dans la Source et une unité de plus dans l'offre.
+  rules:
+    title: "Contre les Cavaliers : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour et de la première Nuit, retirez une Tactique utilisée par un joueur ; règles d'équipe (une seule équipe).
+      - À la fin de chaque round sauf le dernier, chaque Cavalier avance de **2 cases** vers le centre (n'importe quelle case). À la fin du round 3, les survivants commencent le rituel : le centre devient un site fortifié, un Héros qui s'y trouve est éliminé, y entrer impose de les combattre tous.
+      - **Fin** : tous les Cavaliers vaincus → un dernier tour (pas pour le joueur fictif).

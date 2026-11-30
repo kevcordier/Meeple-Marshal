@@ -1,0 +1,20 @@
+steps:
+  map:
+    title: "Conquête en solo : carte"
+    text: |
+      - **Durée** : 6 rounds (3 Jours et 3 Nuits).
+      - **Carte** : en coin (tuile de départ face A).
+      - **Pioche de tuiles** : **7** tuiles Campagne, **2** tuiles Centrales sans cité et **2** tuiles Centrales avec cité.
+      - **Cités** : la première révélée est de **niveau 5**, la seconde de **niveau 8**.
+  cards:
+    title: "Conquête en solo : cartes et Compétences"
+    text: >
+      Retirez de la pioche de Sorts les 4 Sorts interactifs (ceux qui gênent les autres
+      joueurs : Mana Meltdown, Mana Claim, Mind Read, Energy Flow en VO), et de votre pile la Compétence interactive compétitive de votre Héros.
+  tactics:
+    title: "Conquête en solo : Tactiques"
+    text: |
+      - À chaque round, **vous choisissez votre Tactique en premier** ; le joueur fictif prend ensuite **une carte au
+        hasard** parmi les restantes. Elle ne lui apporte rien : elle fixe seulement l'ordre du round.
+      - À la fin de chaque Jour et de chaque Nuit, **retirez du jeu les deux Tactiques utilisées** : chaque Tactique
+        sert exactement une fois.

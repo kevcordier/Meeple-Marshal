@@ -1,0 +1,6 @@
+[data-game='spirit-island-2017'] {
+  --game-accent: #0e5f73;           /* deep lagoon blue */
+  --game-accent-contrast: #fdf7ea;
+  --game-surface: #eef5f1;          /* pale sea foam */
+  --game-font-title: 'Papyrus', 'Trebuchet MS', 'Georgia', serif;
+}

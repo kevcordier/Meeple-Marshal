@@ -1,0 +1,2 @@
+steps:
+  friendly-robber-rule: { title: El ladrón amable, text: "Recordatorio: el ladrón no puede moverse a un hexágono que toque un edificio de un jugador con solo **2 puntos**. Si ningún hexágono es válido, va al desierto y roba a un jugador adyacente con más de 2 puntos." }

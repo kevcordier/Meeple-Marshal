@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "La Vie et la Mort : carte"
+    text: |-
+      - **Durée** : 6 rounds (3 Jours, 3 Nuits). **Carte** : en coin.
+      - **Tuiles** : 6 Campagne (exactement 3 avec une clairière magique), 3 Centrales avec cité (la cité Verte, la cité Rouge et une autre), 2 Centrales sans cité.
+      - Les deux **chefs de faction** commencent au niveau **6**. La troisième cité est amie : vous et le joueur fictif y placez chacun un bouclier, sans chef.
+  map:
+    title: "La Vie et la Mort : carte"
+    text: |-
+      - **Durée** : 6 rounds (3 Jours, 3 Nuits). **Tuiles** : 7 / 9 / 11 Campagne à 2 / 3 / 4 joueurs (exactement 3 / 4 / 5 avec une clairière magique) ; 3 Centrales avec cité (la Verte, la Rouge et une autre).
+      - **Compétitif** : en coin (2-3 joueurs) ou ouverte limitée à 4 colonnes (4) ; Centrales sans cité = joueurs − 1 ; les deux chefs de faction au niveau **joueurs + 2**.
+      - **Coopératif** : carte entièrement ouverte ; Centrales sans cité = joueurs ; chefs au niveau **2 × joueurs + 4**.
+      - La troisième cité est amie : chaque joueur y place un bouclier, sans chef.
+  rules:
+    title: "La Vie et la Mort : règles spéciales"
+    text: |-
+      - Triez les jetons ennemis verts, marron et rouges par faction. Les ennemis errants viennent des **Croisés noirs** sur les tuiles du nord, des **Élémentalistes** au sud, d'une faction au hasard (dé de mana) entre les deux.
+      - Clairière magique révélée : au sud → un jeton Élémentaliste vert et un marron face visible dessus ; au nord → un marqueur Cimetière par-dessus, puis un jeton Croisé noir vert et un marron ; entre les deux → dé de mana.
+      - Libérez une clairière ou un Cimetière par une action (combattez tous ses ennemis) : Artefact (clairière) ou Sort (Cimetière), votre bouclier, +1 Réputation.
+      - La cité Verte n'est jamais une tuile du nord, la Rouge jamais du sud. Marqueur Vallée cachée sur la cité Verte, Nécropole sur la Rouge, chacun avec son chef de faction et ses jetons (entrez pour attaquer ; ce ne sont pas des cases sûres).
+      - **Fin** : les deux chefs vaincus → un dernier tour (pas pour le joueur fictif).
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs ; avec The Lost Legion utilisez les Compétences interactives coopératives, sinon retirez les Compétences interactives (celles du joueur fictif aussi).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard parmi les restantes, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; règles d'équipe (une seule équipe).

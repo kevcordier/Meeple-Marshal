@@ -1,0 +1,25 @@
+# Spanish translation. Card names (Freeze, Flip Three, Second Chance) kept in English pending the official Spanish terms.
+name: Flip 7
+description: >
+  Un juego de cartas rápido de tentar a la suerte: gira las cartas una a una y
+  plántate antes de sacar un número que ya tienes. Reúne siete números
+  distintos para obtener un bonus, juega cartas de Acción contra tus rivales y
+  sé el primero en superar los 200 puntos. De Eric Olsen (The Op Games, 2024).
+setup:
+  steps:
+    deck: { title: Barajar el mazo, text: "Baraja bien las **94 cartas**: 79 cartas de Número (un 0, un 1, dos 2… hasta doce 12), 6 cartas Modificadoras (+2, +4, +6, +8, +10, x2) y 9 cartas de Acción (3 Freeze, 3 Flip Three, 3 Second Chance)." }
+    score-sheet: { title: Hoja de puntuación, text: "Usa una hoja de papel o el seguimiento de puntuación de la página Partida de esta aplicación, que calcula cada ronda y lleva el total acumulado de cada jugador." }
+    dealer: { title: Primer repartidor, text: "Elegid un repartidor. Sostiene el mazo y reparte todas las cartas de la ronda." }
+score:
+  categories:
+    points: { label: Puntos totales, hint: "Suma de todas tus rondas. En cada ronda: cartas de Número (dobladas por x2), luego modificadores +2 a +10, luego +15 por un Flip 7. Quien se pasa puntúa 0." }
+  tiebreakRule: >
+    Si varios jugadores empatan con la puntuación más alta al final de la partida, **todos** juegan una ronda más
+    (no solo los empatados) y después gana el total más alto.
+  rounds:
+    calculator:
+      numbers: { label: Cartas de Número, hint: "Toca cada carta de Número que tengas delante." }
+      double: { hint: "Dobla solo las cartas de Número." }
+      modifiers: { label: Modificadores }
+      flip-7: { hint: "Siete números distintos, +15 (se marca automáticamente)." }
+      bust: { label: Pasado, hint: "Número repetido, la ronda puntúa 0." }

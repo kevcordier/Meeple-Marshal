@@ -1,0 +1,531 @@
+# Traducción al español: solo textos, por id de los archivos originales (en inglés).
+# No hay edición española oficial del juego base de 2011: se conserva el nombre inglés.
+name: Mage Knight Board Game
+description: >
+  Guía a un Mage Knight por un rincón inexplorado del Imperio Atlante: construye
+  tu mazo, recluta unidades, conquista fortalezas y torres de mago, saquea
+  mazmorras y asalta por fin las grandes ciudades. Un juego de aventuras profundo,
+  competitivo, cooperativo o en solitario contra el reloj.
+  De Vlaada Chvátil (WizKids, 2011).
+
+setup:
+  pools:
+    solo-scenarios:
+      solo-conquest: { name: Conquista en solitario, description: "La misión en solitario estándar: conquistar 2 ciudades en 3 días y 3 noches, en carrera contra el jugador ficticio." }
+      first-reconnaissance-solo: { name: Primer reconocimiento (variante en solitario), description: "Misión de aprendizaje: encontrar la ciudad en 2 días y 2 noches. Ideal para la primera partida." }
+      volkares-return:
+        name: El regreso de Volkare
+        description: "Solitario o cooperativo (1-4), Épico (6 rondas) o Relámpago (4 rondas): llegad a la ciudad antes que
+          el general Volkare, conquistadla y defendedla de su ejército. Volkare sustituye al jugador ficticio."
+      volkares-quest:
+        name: La búsqueda de Volkare
+        description: "Solitario o cooperativo (1-4), 6 rondas: evitad primero a Volkare y luego perseguidlo y destruid su
+          ejército antes de que cruce el portal."
+      life-and-death:
+        name: Vida y muerte
+        description: "6 rondas, competitivo, cooperativo o solitario: abríos paso en las tierras de los Elementalistas y los
+          Cruzados oscuros y derrotad a los dos avatares de Tezla."
+      realm-of-the-dead:
+        name: El reino de los muertos
+        description: "4 rondas (ventajas Relámpago): sellad los Cementerios y derrotad al Señor nigromante, perseguidos por
+          no muertos."
+      hidden-valley:
+        name: El valle oculto
+        description: "4 rondas (ventajas Relámpago): encontrad el valle oculto por la magia y derrotad a la gran sacerdotisa
+          elementalista."
+      lost-relic:
+        name: La reliquia perdida
+        description: "2 rondas, empezando en nivel 3: recuperad los fragmentos de una reliquia rota de las ruinas de
+          ciudades destruidas, custodiadas por dragones."
+      solo-blitz:
+        name: Relámpago en solitario
+        description: "Conquista corta en solitario (4 rondas): conquista una ciudad de nivel 6."
+      for-the-council:
+        name: Por el Consejo
+        description: "Escenario corto de misiones (2 Días): completad misiones y mantened alta la Reputación."
+      against-the-apocalypse:
+        name: Contra el Apocalipsis
+        description: "3 rondas (reglas Relámpago): restaurad los lugares destruidos y subid zigurats y pirámides entre
+          enemigos poseídos."
+      against-the-horsemen:
+        name: Contra los Jinetes
+        description: "4 rondas (reglas Relámpago): detened a los Cuatro Jinetes antes de que completen su ritual en el claro central."
+      against-the-dragon:
+        name: Contra el Dragón
+        description: "4 rondas (reglas Relámpago): llegad a la guarida del Dragón del Apocalipsis y derrotad sus cabezas
+          mientras arrasa la región."
+      apocalypse-is-here:
+        name: El Apocalipsis ya está aquí
+        description: "6 rondas: detened a los Cuatro Jinetes que destruyen lugares y derrotad después al Dragón del Apocalipsis."
+      the-fractured-lands:
+        name: Las Tierras fracturadas
+        description: "4 rondas (reglas Relámpago), sin objetivo fijo: explorad, teletransportaos, completad misiones y conquistad."
+      solo-conquest-challenge:
+        name: Desafío de Conquista en solitario
+        description: La Conquista en solitario con objetivo, losetas y puntuación propios de tu Héroe.
+    scenarios:
+      first-reconnaissance: { name: Primer reconocimiento, description: "Escenario de aprendizaje (3 rondas): explorad hasta que alguien revele la ciudad. Muy recomendado para jugadores nuevos." }
+      full-conquest: { name: Conquista total, description: "La partida competitiva estándar (6 rondas): conquistar todas las ciudades." }
+      blitz-conquest: { name: Conquista relámpago, description: "Partida competitiva más corta (4 rondas), con poder extra desde el inicio." }
+      full-cooperation: { name: Cooperación total, description: "Cooperativo, 2 o 3 jugadores (6 rondas): conquistar juntos todas las ciudades." }
+      blitz-cooperation: { name: Cooperación relámpago, description: "Partida cooperativa más corta, 2 o 3 jugadores (4 rondas)." }
+      volkares-return:
+        name: El regreso de Volkare
+        description: "Solitario o cooperativo (1-4), Épico (6 rondas) o Relámpago (4 rondas): llegad a la ciudad antes que
+          el general Volkare, conquistadla y defendedla de su ejército. Volkare sustituye al jugador ficticio."
+      volkares-quest:
+        name: La búsqueda de Volkare
+        description: "Solitario o cooperativo (1-4), 6 rondas: evitad primero a Volkare y luego perseguidlo y destruid su
+          ejército antes de que cruce el portal."
+      life-and-death:
+        name: Vida y muerte
+        description: "6 rondas, competitivo, cooperativo o solitario: abríos paso en las tierras de los Elementalistas y los
+          Cruzados oscuros y derrotad a los dos avatares de Tezla."
+      realm-of-the-dead:
+        name: El reino de los muertos
+        description: "4 rondas (ventajas Relámpago): sellad los Cementerios y derrotad al Señor nigromante, perseguidos por
+          no muertos."
+      hidden-valley:
+        name: El valle oculto
+        description: "4 rondas (ventajas Relámpago): encontrad el valle oculto por la magia y derrotad a la gran sacerdotisa
+          elementalista."
+      lost-relic:
+        name: La reliquia perdida
+        description: "2 rondas, empezando en nivel 3: recuperad los fragmentos de una reliquia rota de las ruinas de
+          ciudades destruidas, custodiadas por dragones."
+      first-reconnaissance-coop:
+        name: Primer reconocimiento (cooperativo)
+        description: "Misión de aprendizaje cooperativa (2-4, 3 rondas) con jugador ficticio: encontrad juntos la ciudad."
+      for-the-council:
+        name: Por el Consejo
+        description: "Escenario corto de misiones (2 Días): completad misiones y mantened alta la Reputación."
+      against-the-apocalypse:
+        name: Contra el Apocalipsis
+        description: "3 rondas (reglas Relámpago): restaurad los lugares destruidos y subid zigurats y pirámides entre
+          enemigos poseídos."
+      against-the-horsemen:
+        name: Contra los Jinetes
+        description: "4 rondas (reglas Relámpago): detened a los Cuatro Jinetes antes de que completen su ritual en el claro central."
+      against-the-dragon:
+        name: Contra el Dragón
+        description: "4 rondas (reglas Relámpago): llegad a la guarida del Dragón del Apocalipsis y derrotad sus cabezas
+          mientras arrasa la región."
+      apocalypse-is-here:
+        name: El Apocalipsis ya está aquí
+        description: "6 rondas: detened a los Cuatro Jinetes que destruyen lugares y derrotad después al Dragón del Apocalipsis."
+      the-fractured-lands:
+        name: Las Tierras fracturadas
+        description: "4 rondas (reglas Relámpago), sin objetivo fijo: explorad, teletransportaos, completad misiones y conquistad."
+      council-vs-apocalypse:
+        name: El Consejo contra el Apocalipsis
+        description: "Competitivo (2-4), 6 rondas: uníos al Consejo o al Apocalipsis o quedaos independientes, y disputaos
+          tres ciudades aliadas."
+    scenarios-4p:
+      first-reconnaissance: { name: Primer reconocimiento, description: "Escenario de aprendizaje (3 rondas): explorad hasta que alguien revele la ciudad. Muy recomendado para jugadores nuevos." }
+      full-conquest: { name: Conquista total, description: "La partida competitiva estándar (6 rondas): conquistar todas las ciudades." }
+      blitz-conquest: { name: Conquista relámpago, description: "Partida competitiva más corta (4 rondas), con poder extra desde el inicio." }
+      volkares-return:
+        name: El regreso de Volkare
+        description: "Solitario o cooperativo (1-4), Épico (6 rondas) o Relámpago (4 rondas): llegad a la ciudad antes que
+          el general Volkare, conquistadla y defendedla de su ejército. Volkare sustituye al jugador ficticio."
+      volkares-quest:
+        name: La búsqueda de Volkare
+        description: "Solitario o cooperativo (1-4), 6 rondas: evitad primero a Volkare y luego perseguidlo y destruid su
+          ejército antes de que cruce el portal."
+      life-and-death:
+        name: Vida y muerte
+        description: "6 rondas, competitivo, cooperativo o solitario: abríos paso en las tierras de los Elementalistas y los
+          Cruzados oscuros y derrotad a los dos avatares de Tezla."
+      realm-of-the-dead:
+        name: El reino de los muertos
+        description: "4 rondas (ventajas Relámpago): sellad los Cementerios y derrotad al Señor nigromante, perseguidos por
+          no muertos."
+      hidden-valley:
+        name: El valle oculto
+        description: "4 rondas (ventajas Relámpago): encontrad el valle oculto por la magia y derrotad a la gran sacerdotisa
+          elementalista."
+      lost-relic:
+        name: La reliquia perdida
+        description: "2 rondas, empezando en nivel 3: recuperad los fragmentos de una reliquia rota de las ruinas de
+          ciudades destruidas, custodiadas por dragones."
+      first-reconnaissance-coop:
+        name: Primer reconocimiento (cooperativo)
+        description: "Misión de aprendizaje cooperativa (2-4, 3 rondas) con jugador ficticio: encontrad juntos la ciudad."
+      for-the-council:
+        name: Por el Consejo
+        description: "Escenario corto de misiones (2 Días): completad misiones y mantened alta la Reputación."
+      against-the-apocalypse:
+        name: Contra el Apocalipsis
+        description: "3 rondas (reglas Relámpago): restaurad los lugares destruidos y subid zigurats y pirámides entre
+          enemigos poseídos."
+      against-the-horsemen:
+        name: Contra los Jinetes
+        description: "4 rondas (reglas Relámpago): detened a los Cuatro Jinetes antes de que completen su ritual en el claro central."
+      against-the-dragon:
+        name: Contra el Dragón
+        description: "4 rondas (reglas Relámpago): llegad a la guarida del Dragón del Apocalipsis y derrotad sus cabezas
+          mientras arrasa la región."
+      apocalypse-is-here:
+        name: El Apocalipsis ya está aquí
+        description: "6 rondas: detened a los Cuatro Jinetes que destruyen lugares y derrotad después al Dragón del Apocalipsis."
+      the-fractured-lands:
+        name: Las Tierras fracturadas
+        description: "4 rondas (reglas Relámpago), sin objetivo fijo: explorad, teletransportaos, completad misiones y conquistad."
+      council-vs-apocalypse:
+        name: El Consejo contra el Apocalipsis
+        description: "Competitivo (2-4), 6 rondas: uníos al Consejo o al Apocalipsis o quedaos independientes, y disputaos
+          tres ciudades aliadas."
+    heroes:
+      arythea: { name: Arythea, description: "Maga de sangre: convierte heridas y maná negro en poder." }
+      goldyx: { name: Goldyx, description: "Mago dracónido: maestro de los cristales y del maná." }
+      norowas: { name: Norowas, description: "Señor elfo: un líder nato que saca lo mejor de sus unidades." }
+      tovak: { name: Tovak, description: "Caballero curtido: temible en el cuerpo a cuerpo." }
+      wolfhawk:
+        name: Wolfhawk
+        description: Guerrera solitaria y cazadora (The Lost Legion).
+      krang:
+        name: Krang
+        description: Antiguo chamán orco del caos, al servicio del Consejo (Krang).
+      braevalar:
+        name: Braevalar
+        description: Druida de las tormentas, maestro del terreno (Shades of Tezla).
+      coral:
+        name: Coral
+        description: Heroína marinera que busca vengarse del Culto del Apocalipsis (The Apocalypse Dragon).
+  steps:
+    solo-scenario:
+      title: Escenario
+      text: >
+        Elige la misión. El escenario fija la forma del mapa, las losetas, el número de rondas, el nivel de las
+        ciudades, el final y la puntuación (sus pasos se añaden más abajo).
+    scenario:
+      title: Escenario
+      text: >
+        Elegid juntos el escenario y acordad las variantes antes de elegir Héroes. El escenario fija la forma del
+        mapa, las losetas, el número de rondas, el nivel de las ciudades, el final y la puntuación.
+    scenario-4p:
+      title: Escenario
+      text: >
+        Elegid juntos el escenario y acordad las variantes antes de elegir Héroes (los escenarios cooperativos son
+        para 2 o 3 jugadores). El escenario fija la forma del mapa, las losetas, el número de rondas, el nivel de las
+        ciudades, el final y la puntuación.
+    heroes:
+      title: Héroes
+      text: >
+        Sortead un orden de elección de Héroes. En ese orden, cada uno toma un Héroe con todo su material (carta de
+        Héroe, figura, 16 cartas de Acción básica, fichas de Nivel, fichas de Habilidad y carta de descripción,
+        escudos, ficha de orden de ronda). Apilad las fichas de orden según el orden de elección: el primero arriba.
+    dummy:
+      title: Jugador ficticio
+      text: |
+        Elige al azar un Héroe que **no** esté en juego: es el **jugador ficticio**. Toma solo su carta de Héroe, su
+        ficha de orden de ronda y sus 16 cartas de Acción básica.
+
+        - Pon **3 cristales** en su inventario, de los colores de los tres puntos de la parte inferior de su carta.
+        - Baraja sus 16 cartas para formar su mazo.
+        - No cuenta para el número de dados de maná ni de unidades.
+    board:
+      title: Tablero de Fama y Reputación
+      text: >
+        Cada jugador pone un escudo en la casilla **0** del marcador de Fama y otro en la casilla central **0** del
+        marcador de Reputación.
+    tiles:
+      title: Mazo de losetas
+      text: >
+        Formad el mazo de losetas con el número que indica el escenario: barajad las losetas Centrales elegidas
+        (dorso marrón, con y sin ciudad elegidas al azar según el escenario) y poned encima las losetas de Campo
+        barajadas (dorso verde).
+    map:
+      title: Mapa
+      text: >
+        Colocad la loseta inicial: cara **A** para un mapa en cuña (luego revelad **2** losetas), cara **B** para un
+        mapa abierto (luego revelad **3**), todas orientadas como la loseta inicial. Consultad la carta de
+        Descripción de cada lugar revelado para saber qué ocurre al aparecer (enemigos errantes…).
+    source:
+      title: Tablero Día/Noche y Fuente
+      text: >
+        Poned el tablero Día/Noche por la **cara de día**. Lanzad **jugadores + 2** dados de maná a la Fuente (el
+        jugador ficticio no cuenta). Al menos la mitad debe mostrar un color básico (rojo, azul, blanco, verde): si no,
+        volved a lanzar juntos todos los dados dorados y negros hasta conseguirlo. El resto de dados va a la reserva
+        con los cristales.
+    offers:
+      title: Mazos y ofertas
+      text: |
+        - **Hechizos**: barajadlos en un mazo y revelad **3** como oferta de Hechizos.
+        - **Acciones avanzadas**: igual, **3** en la oferta.
+        - **Unidades**: barajad por separado las regulares (dorso plateado) y las de élite (dorso dorado); revelad
+          **jugadores + 2** unidades regulares como oferta de unidades.
+        - **Artefactos**: un mazo boca abajo (nunca expuesto).
+        - **Heridas**: una pila boca arriba.
+        - Dejad sitio para la oferta común de Habilidades.
+    tokens:
+      title: Enemigos, ruinas y ciudades
+      text: >
+        Separad las fichas de Enemigo (redondas) y de Ruina (hexagonales) por su dorso en pilas boca abajo, con sitio
+        para un descarte junto a cada una. Dejad aparte las cartas y figuras de Ciudad, y a mano las cartas de
+        Descripción de lugar y la carta de Puntuación.
+    tactics:
+      title: Cartas de Táctica
+      text: Exponed boca arriba las Tácticas de **Día**. Dejad de momento aparte las Tácticas de Noche.
+    player-area:
+      title: Zona del jugador
+      text: |
+        Cada jugador:
+
+        - Apila sus 5 fichas de Nivel con **1-2** encima (Armadura **2**, límite de mano **5**) y pone la ficha en
+          blanco, por la cara del escudo, en su zona de unidades como primera **ficha de Mando**.
+        - Retira una Habilidad interactiva según indique el escenario (la competitiva en cooperativo o en solitario)
+          y baraja las demás en una pila boca abajo.
+        - Baraja sus 16 cartas de Acción básica para formar su **mazo** y roba **5** cartas.
+        - Empieza **sin cristales** y sin unidades.
+    solo-skills:
+      title: Habilidades del jugador ficticio
+      text: >
+        Baraja también boca abajo las fichas de Habilidad del Héroe ficticio (retira antes su Habilidad interactiva
+        competitiva, o descártala y sustitúyela si sale). Cada vez que ganes una Habilidad, revela una de las suyas
+        en la oferta común de Habilidades.
+    first-round:
+      title: Primera ronda
+      text: >
+        Cada jugador elige una carta de Táctica, empezando por el que tiene menos Fama (al principio todos empatan:
+        elige antes el que está más abajo en el orden de ronda); después se reordenan las fichas de orden según el
+        número de las Tácticas. Los Héroes entran en el mapa por el portal en su primer movimiento.
+    lost-legion:
+      title: "The Lost Legion: componentes"
+      text: |-
+        - Añadid las nuevas losetas de Campo (12-14) y Centrales sin ciudad (9-10) a sus pilas; dejad aparte el **campamento de Volkare** salvo que lo use el escenario.
+        - Barajad las nuevas Acciones avanzadas, Hechizos, Artefactos y unidades regulares / de élite en sus mazos, y las nuevas fichas de enemigo y ruina en sus pilas. Las cartas y fichas reequilibradas sustituyen a sus versiones antiguas.
+        - Cada Héroe original recibe una **nueva Acción básica única** que sustituye a la carta del mismo número: el mazo sigue teniendo 16 cartas.
+        - Partidas en solitario y cooperativas: sustituid la Habilidad interactiva de cada Héroe por su **Habilidad cooperativa** (también la del ficticio).
+    shades-of-tezla:
+      title: "Shades of Tezla: componentes"
+      text: |-
+        - Las 32 **fichas enemigas de facción** (Elementalistas y Cruzados oscuros, marcadas junto a su Fama) se separan por facción cuando lo pide el escenario; si no, mezcladlas con las normales, usadlas en su lugar o dejadlas fuera.
+        - Barajad las 24 **fichas de facción** en dos pilas boca abajo, una por facción (o jugad la variante «Solo Fama»: +1 de Fama en lugar de una ficha).
+        - Guardad las fichas de líder de facción y los marcadores de Cementerio, Necrópolis y Valle oculto para los escenarios que los usan.
+    apocalypse-dragon:
+      title: "The Apocalypse Dragon: componentes"
+      text: |-
+        - Añadid las nuevas losetas de Campo (15-17) y Centrales sin ciudad (11-12) a sus pilas.
+        - Barajad boca abajo las 12 **fichas de enemigo poseído** en una pila, y las **fichas de facción** del Culto del Apocalipsis y del Consejo del Vacío en dos pilas boca abajo.
+        - **Misiones** (si el escenario las usa): barajad las 9 cartas de Misión iniciales, poned jugadores + 2 de ellas (4 en solitario) encima del mazo de Misiones y revelad 2; la oferta crece hasta jugadores + 2 cartas (4 en solitario).
+        - Guardad el Dragón, sus 5 fichas de cabeza, los Jinetes y las fichas de Lugar destruido para los escenarios que los usan.
+
+score:
+  categories:
+    fame: { label: Fama, hint: "Tu posición final en el marcador de Fama (cooperativo: la Fama más baja del equipo)" }
+    spells: { label: Hechizos, hint: "Mayor sabiduría: 2 por Hechizo en tu mazo" }
+    advanced-actions: { label: Acciones avanzadas, hint: "Mayor sabiduría: 1 por Acción avanzada en tu mazo" }
+    artifacts: { label: Artefactos, hint: "Mayor botín: 2 por Artefacto en tu mazo o en tus unidades" }
+    crystals: { label: Cristales, hint: "Mayor botín: 1 por cada 2 cristales de tu inventario (redondeando hacia abajo)" }
+    units: { label: Niveles de unidades, hint: "Mayor líder: suma de niveles de tus unidades; una unidad herida cuenta la mitad, redondeando hacia abajo" }
+    conquests: { label: Fortalezas, torres y monasterios, hint: "Mayor conquistador: 2 por escudo en una fortaleza, torre de mago o monasterio" }
+    adventures: { label: Lugares de aventura, hint: "Mayor aventurero: 2 por escudo en un lugar de aventura" }
+    wounds: { label: Heridas, hint: "Mayor paliza: -2 por carta de Herida en tu mazo (no en tus unidades)" }
+    titles: { label: Títulos, hint: "Solo competitivo. Cada logro: +3 al mejor (+1 cada uno si hay empate, salvo entre jugadores con 0). Mayor paliza: -3 al más herido (-1 si hay empate)" }
+    cities: { label: Ciudades, hint: "Escenarios de conquista: 7 por ciudad que lideras, 4 por otra ciudad con tu escudo en su carta; +5 al mayor conquistador de ciudades (+2 si hay empate)" }
+    cities-conquered: { label: Ciudades conquistadas, hint: "Solitario y cooperativo: 10 por ciudad conquistada" }
+    mission: { label: Bonificación de misión, hint: "Solitario y cooperativo: +15 si se conquistan todas las ciudades; +30 por ronda restante antes del límite; +1 por carta que quede en el mazo del jugador ficticio; +5 si aún no se había anunciado el final de la ronda; cooperativo: +10 si cada jugador lidera una ciudad" }
+    faction-tokens:
+      label: Fichas de facción
+      hint: 1 por ficha de facción sin usar al final
+    quests:
+      label: Puntos de misión
+      hint: "Variante del mayor buscador de misiones: 1 por punto de misión, +3 al que más tenga (+1 si hay empate)"
+    scenario-bonus:
+      label: Otros puntos del escenario
+      hint: "Escenarios de expansiones: mayor enemigo, mayor cazador, restaurador, escalador, cazador de reliquias,
+        fragmentos, bonificación de Volkare…"
+  tiebreakRule: >
+    Gana el jugador con más Fama. Los escenarios no prevén desempate: los jugadores empatados **comparten la
+    victoria**. En solitario y en cooperativo, la misión tiene éxito si se conquistan todas las ciudades, sea cual
+    sea la puntuación.
+
+play:
+  turn:
+    prepare-round:
+      title: 1. Preparar la ronda
+      text: |
+        Se omite en la primera ronda.
+
+        1. Dad la vuelta al tablero Día/Noche.
+        2. Volved a lanzar todos los dados de la Fuente (al menos la mitad de colores básicos).
+        3. Nueva oferta de unidades: la anterior bajo sus mazos, revelad **jugadores + 2** unidades (solo regulares
+           mientras no se haya revelado una loseta Central, después alternando élite y regular), más una Acción
+           avanzada por monasterio no quemado.
+        4. Ofertas de Acciones avanzadas y de Hechizos: la carta más baja va bajo su mazo, las demás bajan y se añade
+           una nueva arriba.
+        5. Exponed las Tácticas del nuevo Día o de la nueva Noche.
+        6. Cada jugador gira sus Habilidades boca arriba, prepara todas sus unidades (las heridas siguen heridas),
+           baraja todas sus cartas en un nuevo mazo y roba hasta su límite de mano.
+    dummy-new-round:
+      title: Jugador ficticio — nueva ronda (solitario y cooperativo)
+      text: |
+        Al preparar una nueva ronda (escenarios en solitario y cooperativos):
+
+        - La **Acción avanzada** más baja retirada de la oferta va **al mazo del jugador ficticio**; baraja su mazo
+          (con su descarte).
+        - El **Hechizo** más bajo va bajo el mazo de Hechizos como siempre, y el jugador ficticio **gana un cristal
+          del color de ese Hechizo** (sin límite de 3 para él).
+    tactics:
+      title: 2. Elegir Tácticas
+      text: >
+        El jugador con menos Fama elige primero una Táctica (si hay empate, el que está más abajo en el orden de
+        ronda). Después reordenad las fichas de orden según el número de Táctica, de menor a mayor. Solitario: eliges
+        primero y luego el jugador ficticio toma una Táctica al azar entre las restantes. Cooperativo: el jugador
+        ficticio toma primero una Táctica al azar.
+    turns:
+      title: 3. Turnos de los jugadores
+      text: |
+        Jugad en orden de ronda hasta que alguien anuncie el **final de la ronda**.
+
+        - Al inicio de tu turno, si tu mazo está vacío **puedes** anunciar el final de la ronda en lugar de jugar
+          (**debes** hacerlo si tu mano también está vacía). Cada otro jugador juega entonces un último turno.
+        - Tras cada turno, comprobad las condiciones de final del escenario.
+    dummy-turn:
+      title: Turno del jugador ficticio (solitario y cooperativo)
+      text: |
+        Escenarios en solitario y cooperativos, en el lugar del jugador ficticio en el orden de ronda:
+
+        1. **¿Mazo vacío?** Anuncia el final de la ronda; todos los demás juegan un último turno.
+        2. Si no, gira **3 cartas** de su mazo a su descarte.
+        3. Mira el color de la **última carta girada**: si tiene cristales de ese color, gira **1 carta más por
+           cristal** de ese color (su color no importa). Su turno termina.
+        4. ¿No hay cartas suficientes? Gira las que puedas: anunciará el final de la ronda en su próximo turno.
+    your-turn:
+      title: Tu turno
+      text: |
+        - **Turno normal**: movimiento opcional (exploración incluida) y luego como mucho una acción (combate,
+          interacción o combate entre jugadores). Algunos movimientos obligan a una acción: asaltar un lugar,
+          provocar a enemigos errantes.
+        - **O descansar**: sin movimiento ni acción (ver Acciones).
+        - En cualquier momento de tu turno: efectos especiales y de curación (no en combate), y **un dado** de la Fuente.
+    end-of-turn:
+      title: Fin de tu turno
+      text: |
+        1. Devuelve y vuelve a lanzar los dados de la Fuente usados.
+        2. Retirada forzosa si no estás en una casilla segura.
+        3. Descarta las cartas jugadas; pierde todas las fichas de maná (los cristales se quedan).
+        4. Toma las recompensas de combate y aplica las subidas de nivel.
+        5. Descarta las cartas que no sean Herida que quieras (**al menos una** si no jugaste ninguna carta este turno).
+        6. Roba hasta tu límite de mano (más cerca de tus fortalezas o de una ciudad conquistada). Nunca vuelvas a barajar.
+  actions:
+    move:
+      title: Moverse
+      tag: Movimiento
+      text: >
+        Gasta puntos de Movimiento según el coste del terreno indicado en el tablero Día/Noche (una ciudad cuesta
+        siempre 2). Las cartas jugadas de lado dan Movimiento 1. Revelar una loseta adyacente cuesta **2
+        Movimiento**. No puedes entrar en la casilla de un enemigo errante; pasar de una casilla adyacente a él a otra
+        casilla adyacente a él lo **provoca** (el movimiento termina y combates). Entrar en una fortaleza, torre de
+        mago o ciudad no conquistada termina tu movimiento: es un asalto (-1 Reputación).
+    combat:
+      title: Combatir enemigos
+      tag: Acción
+      text: |
+        Asalta un lugar fortificado, entra en un lugar de aventura o desafía a enemigos errantes. Fases del combate:
+
+        1. **Ataques a distancia y de asedio** (contra enemigos fortificados, solo asedio).
+        2. **Bloqueo** de cada ataque enemigo (Rápido duplica el bloqueo necesario; contra Fuego/Hielo hace falta el
+           elemento adecuado).
+        3. **Asignar daño** de los ataques no bloqueados: primero a unidades si quieres, luego a tu Héroe, una Herida
+           por cada valor de Armadura.
+        4. **Ataque** con todo (cartas de lado: Ataque 1).
+
+        Gana la Fama de cada enemigo derrotado; las subidas de nivel se hacen al final del turno.
+    interact:
+      title: Interactuar con los lugareños
+      tag: Acción
+      text: >
+        En una aldea, un monasterio, una fortaleza tuya, o una torre de mago o ciudad conquistada por cualquiera:
+        gasta Influencia para reclutar unidades, curarte (aldea 3 por punto, monasterio 2), aprender una Acción
+        avanzada (monasterio, 6), comprar un Hechizo (torre de mago, 7 más un maná de su color)… Tu Reputación añade
+        una bonificación o penalización a la Influencia.
+    pvp:
+      title: Combate entre jugadores
+      tag: Acción
+      text: >
+        Escenarios competitivos: entra en la casilla de otro jugador para atacarlo. Fase a distancia (2 de bloqueo
+        reducen un ataque en 1) y luego cuerpo a cuerpo (1 de bloqueo reduce 1). El daño puede herir, forzar una
+        retirada o robar Artefactos.
+    rest:
+      title: Descansar
+      tag: En vez de moverse
+      text: >
+        **Descanso normal**: descarta una carta que no sea Herida y cualquier número de Heridas de tu mano.
+        **Recuperación lenta** (solo Heridas en la mano): descarta una Herida. Ni movimiento ni acción este turno.
+    sideways:
+      title: Jugar una carta de lado
+      tag: En cualquier momento
+      text: Cualquier carta que no sea Herida puede jugarse de lado como **Movimiento 1**, **Influencia 1**, **Ataque 1** o **Bloqueo 1**.
+    mana:
+      title: Usar maná
+      tag: En cualquier momento
+      text: >
+        Un dado de la Fuente por turno; los cristales (máx. 3 por color) se convierten en maná en cualquier momento.
+        El dorado vale como cualquier color básico de día, nunca de noche; el negro solo se usa de noche (para el
+        efecto potente de los Hechizos).
+    lost-legion-sites:
+      title: Muros, laberintos y nuevos lugares
+      tag: Lost Legion
+      text: "**Muros**: +1 de Movimiento para cruzarlos; los enemigos atacados a través de un muro están fortificados (una
+        vez más). **Dédalo / laberinto** (acción, con 1 unidad preparada como mucho): pagad 2, 4 o 6 de Movimiento,
+        combatid un enemigo marrón (dédalo) o rojo (laberinto) al azar, ganad la recompensa de ese camino y marcadlo.
+        **Mina profunda**: elegid el color del cristal. **Campo de refugiados**: reclutad cualquier unidad (+1 las de
+        fortaleza/torre/monasterio, +3 las solo de ciudad)."
+    volkare-combat:
+      title: Combatir a Volkare
+      tag: Lost Legion
+      text: "Lanzad su dado para su ataque (siempre **Brutal** y **Asesinato**). Os enfrentáis a todo su ejército; él no
+        puede ser objetivo: eliminad todas sus tropas (en la fase a distancia para evitar su ataque). Atacarlo no cuesta
+        Reputación. Combates cooperativos: repartid las fichas de élite (blancas/rojas) y comunes (grises/verdes) al
+        azar."
+    krang-skills:
+      title: Habilidades que vuelven a girarse
+      tag: Krang
+      text: Battle Frenzy, Shamanic Ritual y Arcane Disguise pueden volver a girarse boca arriba en la misma ronda si se
+        cumple su condición (una vez por turno) y usarse de nuevo.
+    tezla-factions:
+      title: Facciones y nuevas capacidades
+      tag: Shades of Tezla
+      text: "**Fichas de facción**: derrotar a un enemigo de facción da la ficha superior de su facción (un uso, en tu
+        turno, una por nombre y turno; o descartada al interactuar por 1 de Fama o 3 de Influencia; 1 de Fama cada una
+        al final). **Defensa X**: el primer enemigo atacado gana +X de Armadura. **Vampírico**: +1 de Armadura por
+        herida que causa. **Emboscada**: provocado a 2 casillas. **Persecución**: avanza 1 casilla hacia su Héroe tras
+        su movimiento y luego ataca."
+    faction-leaders:
+      title: Combatir a un líder de facción
+      tag: Shades of Tezla
+      text: Su Armadura y ataques dependen de su nivel (Inmunidad arcana). Cada ataque ≥ su Armadura marca su nivel actual
+        con tu escudo (los múltiplos marcan varios); el marcador de nivel solo baja tras el combate; nivel 1 marcado =
+        derrotado. Fama por nivel derrotado, sin ficha de facción.
+    apocalypse-rules:
+      title: Enemigos poseídos y nuevos lugares
+      tag: Apocalypse Dragon
+      text: "**Poseídos**: una ficha de posesión bajo un enemigo cambia su Armadura, su Ataque superior y su Fama y añade
+        un **Ataque psíquico** (solo el Bloqueo psíquico es eficaz; la Influencia puede usarse como Bloqueo psíquico);
+        derrotarlo da una ficha de facción. **Oasis**: reclutad como en una aldea, curaos, comprad y vended cristales;
+        empezar el turno allí da Movimiento 2. **Zigurat / pirámide**: 3 pisos, cada uno con una trampa (lanzad dados) y
+        luego un enemigo poseído; ganad la recompensa del piso y una ficha de facción."
+    dragon-turn:
+      title: El turno del Dragón (Contra el Dragón)
+      tag: Apocalypse Dragon
+      text: "Juega el último. Su 1.º / 2.º / 3.º / 4.º / 5.º+ turno de la ronda — solitario: destruye, —, ataca, —,
+        destruye; 2 jugadores: —, ataca, destruye, ataca, destruye; 3: destruye, ataca, ataca, ataca, destruye; 4:
+        ataca, ataca, ataca, ataca, destruye. **Destruir**: el lugar (enemigo errante, lugar habitado o mina, no la
+        ciudad) más alejado del portal, o el más cercano a la guarida una vez revelada. **Atacar**: un jugador aún no
+        atacado esta ronda, elegido igual; las cabezas combaten con el número de ronda como nivel; los lugares protegen
+        (fortificado/mina: 2 cabezas detenidas, otro lugar habitado: 1, claro: pagad maná por cabeza)."
+
+automa:
+  name: Jugador ficticio
+  intro: >
+    La aplicación juega el mazo del jugador ficticio por ti: no hace falta girar sus cartas. Indica sus 3 cristales
+    iniciales (los puntos de la parte inferior de su carta de Héroe) y pulsa «Jugar su turno» cada vez que
+    juegue. En cada nueva ronda, indica el color de la Acción avanzada y del Hechizo que salen de las ofertas.
+  flipDeck:
+    colors: { red: Rojo, blue: Azul, green: Verde, white: Blanco }
+    counters: Cristales
+    addCard: Acción avanzada añadida a su mazo (carta más baja que sale de la oferta)
+    addCounter: Cristal ganado (color del Hechizo más bajo que sale de la oferta)
+    emptyDeck: "Su mazo está vacío: el jugador ficticio anuncia el final de la ronda. Cada otro jugador juega un último turno."

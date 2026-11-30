@@ -1,0 +1,21 @@
+steps:
+  - id: beagle-5-beach
+    title: "Beagle 5: new island"
+    text: |
+      - Beach tile and Camp token at the usual start; 8-card Event deck; 3 Adventure decks; 9 default + 5 random
+        Inventions; all Discovery tokens shuffled face down. No Wreckage card; draw 1 Event card in round 1.
+      - Lay the **9 Beach cards** face down in a 3 × 3 grid.
+      - Knife, Rope and Pot start built; Weapon level **1**.
+      - Discard the Discovery and Determination tokens of Scenario 4. Put nonperishable food and Determination
+        tokens equal to the characters (Darwin included) in Available Resources.
+      - **Darwin tokens** from Scenario 4's Culture Points: 1-5 CP → 1, 6-11 → 2, 12+ → 3.
+    after: scenario
+  - id: beagle-5-sickness
+    title: "Beagle 5: sickness"
+    text: |
+      - Shuffle **1 Disease card per character** (Darwin included) into the Event deck.
+      - Heal everyone fully, then each character takes **4 wounds** (ignore morale arrows).
+      - Starting morale: **-1** (1 player), **-2** (2), **-3** (3), **-3 and 1 more wound each** (4).
+      - Roll a d6 per Unique Resource set: 1-2 bird, 3-4 fish, 5-6 wood; cover each damaged resource with a black
+        marker on the scenario table.
+    after: scenario

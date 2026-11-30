@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "La Vallée cachée : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Carte** : en coin.
+      - **Tuiles** : 5 Campagne, 2 Centrales avec cité (la Blanche et la Verte), 1 Centrale sans cité.
+      - La cheffe des Élémentalistes (la **grande prêtresse**) commence au niveau **4**. La cité Verte est amie : vous et le joueur fictif y placez chacun un bouclier.
+  map:
+    title: "La Vallée cachée : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). **Tuiles** : 2 Centrales avec cité (la Blanche et la Verte), Centrales sans cité = joueurs.
+      - **Compétitif** : en coin (2-3) ou ouverte limitée à 4 colonnes (4) ; 5 / 7 / 9 Campagne ; grande prêtresse au niveau **joueurs + 3**.
+      - **Coopératif** : entièrement ouverte ; 6 / 8 / 10 Campagne ; grande prêtresse au niveau **2 × joueurs + 4**.
+      - La cité Verte est amie : chaque joueur y place un bouclier, sans chef.
+  rules:
+    title: "La Vallée cachée : règles spéciales"
+    text: |-
+      - Bonus Éclair : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par ligne franchie, un dé de plus dans la Source et une unité de plus dans l'offre.
+      - **Explorer coûte le triple** (les modificateurs s'appliquent avant) ; l'Influence peut servir de Mouvement pour explorer. Vaincre un Élémentaliste errant permet de poser une nouvelle tuile comme en explorant, n'importe où.
+      - Les ennemis errants viennent de la pile des Élémentalistes et gagnent l'**Embuscade** (sauf ceux des tuiles de départ).
+      - La cité Blanche reçoit le marqueur **Vallée cachée** avec la grande prêtresse et ses jetons ; son donjon est défendu par 2 Élémentalistes verts.
+      - **Fin** : la grande prêtresse vaincue → un dernier tour (pas pour le joueur fictif).
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs ; avec The Lost Legion utilisez les Compétences interactives coopératives, sinon retirez les Compétences interactives (celles du joueur fictif aussi).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard parmi les restantes, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; règles d'équipe (une seule équipe).

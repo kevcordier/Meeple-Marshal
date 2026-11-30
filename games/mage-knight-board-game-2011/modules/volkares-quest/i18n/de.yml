@@ -1,0 +1,81 @@
+steps:
+  map:
+    title: "Volkares Suche: Schwierigkeit und Karte"
+    text: |-
+      - **Dauer**: 6 Runden (3 Tage, 3 Nächte).
+      - **Schwierigkeit**: Wählt eine **Kampfstufe** (Wagemutig / Heroisch / Legendär) und eine **Wettlaufstufe** (Fair / Knapp / Packend).
+      - **Karte**: vorgegeben (siehe Abbildung im Regelheft), Volkares Lager gegenüber dem Portal. Alle Plättchen verdeckt außer dem Lager, dem Portalplättchen und seinen 3 Nachbarn.
+      - **Plättchen** (solo / 2 / 3 / 4 Spieler): **8 / 9 / 11 / 12** Land-, **2 / 2 / 3 / 3** Kernplättchen mit Stadt (plus Lager), **4 / 3 / 4 / 3** ohne Stadt.
+      - **Stadtstufe** (solo / 2 / 3 / 4): Wagemutig 3 / 4 / 4 / 5, Heroisch 4 / 4 / 5 / 5, Legendär 4 / 5 / 5 / 6.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **ersetzt den Dummy-Spieler**, zählt aber als Spieler: ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage (echte Spieler + 3).
+
+      - **Stufe** (solo / 2 / 3 / 4): Wagemutig 8 / 14 / 20 / 26, Heroisch 10 / 18 / 26 / 34, Legendär 14 / 26 / 38 / 50. Legt sein Heer verdeckt neben seinen Marker.
+      - Figur auf das Lagerfeld, ein Manawürfel auf seinen Marker.
+      - **Sein Deck**: 16 Basis-Aktionskarten eines nicht gespielten Helden, die 4 interaktiven Zaubersprüche und **Verwundungen**: 20 / 16 / 12 (Fair / Knapp / Packend) — oder den Automa der App spielen lassen.
+      - **Ängstliche Einheiten** (solo / 2 / 3 / 4): Fair 1 / 2 / 3 / 4, Knapp 2 / 3 / 4 / 5, Packend 3 / 4 / 5 / 6. Markiert so viele erste Plätze der Einheitenauslage mit Kristallen verschiedener Farben.
+  cards:
+    title: Karten und Fertigkeiten
+    text: |-
+      - Entfernt die 4 interaktiven Zaubersprüche aus dem Zauberstapel: Sie kommen in Volkares Deck.
+      - Nutzt die kooperativen interaktiven Fertigkeiten statt der kompetitiven.
+      - **Solo**: Ziehe zufällig einen der anderen Helden; füge nach jedem deiner Stufenaufstiege eine seiner Fertigkeiten der gemeinsamen Auslage hinzu.
+  course:
+    title: "Volkares Suche: Spielverlauf"
+    text: |-
+      - **Taktiken**: wie bei Volkares Rückkehr (Spieler zuerst, Volkare zufällig; solo: deine benutzte Taktik an jedem Tag und jeder Nacht entfernen).
+      - Kommt Volkare auf **3 Felder an das Portal** heran, schließt es sich: Ein Held darauf scheidet aus, und es wird ein normales Feld.
+      - **Ihn bremsen**: Werden vor seinem nächsten Zug mindestens doppelt so viele seiner Marker besiegt, wie es Spieler gibt, setzt er diesen Zug aus.
+      - **Ihr verliert**, wenn Volkare das Portal betritt und danach noch einmal zieht. **Ihr gewinnt**, sobald sein ganzes Heer vernichtet ist.
+automa:
+  name: Volkare (Volkares Suche)
+  intro: 'Die App spielt Volkares Deck: Drückt in jedem seiner Züge auf „Seinen Zug spielen" und wendet die angezeigte
+    Karte an. Stellt vor dem Start die Verwundungen für eure Wettlaufstufe ein (20 / 16 / 12). Das Deck enthält die
+    16 Basis-Aktionskarten eines nicht gespielten Helden (4 pro Farbe) und die 4 interaktiven Zaubersprüche (einer
+    pro Farbe — anpassen, falls eure abweichen). Sein Deck wird nie neu gemischt: Geht einfach zur nächsten Runde.'
+  flipDeck:
+    colors:
+      wound:
+        label: Verwundung
+        text: "Volkare lagert: Werft seinen Manawürfel. Liegt auf dem Platz der Einheitenauslage mit dieser Farbe noch eine
+          Einheit, entfernt sie aus dem Spiel (seinem Heer wird kein Marker hinzugefügt)."
+      green:
+        label: Grüne Aktion
+        text: "Werft einen grünen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen grünen gibt). Volkare zieht 1
+          Feld in die Richtung dieser Farbe auf der Szenariokarte, über unerkundete Plättchen, ohne sie aufzudecken
+          (außerhalb der Karte: stattdessen 1 Feld näher zum Portal). Neben dem Portal betritt er es immer; steht er
+          schon darauf, gewinnt er. Ein Held auf seinem neuen Feld wird angegriffen."
+      blue:
+        label: Blaue Aktion
+        text: "Werft einen blauen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen blauen gibt). Volkare zieht 1
+          Feld in die Richtung dieser Farbe auf der Szenariokarte, über unerkundete Plättchen, ohne sie aufzudecken
+          (außerhalb der Karte: stattdessen 1 Feld näher zum Portal). Neben dem Portal betritt er es immer; steht er
+          schon darauf, gewinnt er. Ein Held auf seinem neuen Feld wird angegriffen."
+      white:
+        label: Weiße Aktion
+        text: "Werft einen weißen Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen weißen gibt). Volkare zieht 1
+          Feld in die Richtung dieser Farbe auf der Szenariokarte, über unerkundete Plättchen, ohne sie aufzudecken
+          (außerhalb der Karte: stattdessen 1 Feld näher zum Portal). Neben dem Portal betritt er es immer; steht er
+          schon darauf, gewinnt er. Ein Held auf seinem neuen Feld wird angegriffen."
+      red:
+        label: Rote Aktion
+        text: "Werft einen roten Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen roten gibt). Keine Bewegung:
+          Er greift den angrenzenden Helden mit dem meisten Ruhm an (falls vorhanden; Gleichstand: früher in der
+          Rundenreihenfolge)."
+      green-spell:
+        label: Grüner Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      blue-spell:
+        label: Blauer Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      white-spell:
+        label: Weißer Zauber
+        text: Wie zwei Aktionskarten dieser Farbe hintereinander (nur ein Würfel wird neu geworfen).
+      red-spell:
+        label: Roter Zauber
+        text: Werft einen roten Würfel der Quelle neu (am Tag einen goldenen, wenn es keinen roten gibt). Wie eine rote
+          Aktionskarte, aber wenn kein Held angrenzt, sucht er 2 Felder weit (und kehrt nach dem Kampf zurück).
+    emptyDeck: "Sein Deck ist leer: Das sollte in diesem Szenario nicht passieren (er hat immer genug Karten, um das
+      Portal zu erreichen). Prüft den Aufbau seines Decks."

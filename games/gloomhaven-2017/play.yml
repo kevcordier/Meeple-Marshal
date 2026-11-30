@@ -1,0 +1,139 @@
+# Game aids shown on the "Play" page while a scenario is in progress.
+# No fixed number of rounds: the scenario ends on its goal or when every character is exhausted.
+rotateFirstPlayer: false
+
+turn:
+  - id: card-selection
+    title: 1. Card selection
+    text: >
+      Each player secretly picks **two ability cards** and puts one on top as the **leading card** (its initiative
+      counts), or declares a **long rest**. Talk strategy freely, but never give exact numbers or card names.
+  - id: initiative
+    title: 2. Initiative
+    text: >
+      Reveal the cards. Flip one ability card for each monster type on the map. Everyone acts from the **lowest**
+      initiative. Ties: players use their second card; a player goes before a monster; players order tied monster
+      types. Long rest = initiative 99.
+  - id: character-turn
+    title: 3. Character turn
+    text: >
+      Do the **top** action of one card and the **bottom** action of the other, one after the other. Any card can
+      instead be used as a basic **Attack 2** (top) or **Move 2** (bottom). Cards with the lose icon go to the lost
+      pile, the others to the discard. Items can be used at any time during your turn.
+  - id: monster-turn
+    title: 3. Monster turn
+    text: >
+      Elites first, then normal monsters, by standee number. Each monster finds its **focus**, then moves and
+      attacks as shown on the ability card (values added to its stat card).
+  - id: cleanup
+    title: 4. End of round
+    text: |
+      - Shuffle every attack modifier deck where a **×2** or **Null** was drawn, and every monster ability deck
+        where a shuffle icon was drawn.
+      - Every element moves one step down (Strong → Waning → Inert).
+      - Remove round bonuses; players may take a **short rest**.
+  - id: scenario-end
+    title: End of scenario
+    text: |
+      When the goal is met, finish the round: **success**. If every character is exhausted: **failure**.
+
+      Either way, keep experience and convert money to gold. On success only: bonus experience and battle goal
+      checkmarks.
+
+actions:
+  - id: long-rest
+    title: Long rest
+    tag: Rest
+    text: >
+      Takes your whole round (initiative 99). On your turn: **lose one discarded card of your choice**, return the
+      others to your hand, Heal 2 self and refresh your spent items. Needs 2+ cards in the discard.
+  - id: short-rest
+    title: Short rest
+    tag: Rest
+    text: >
+      At the end of a round: shuffle your discard, **lose one card at random**, return the rest to your hand. Once,
+      you may suffer 1 damage to lose another random card instead. Needs 2+ cards in the discard.
+  - id: exhaustion
+    title: Exhaustion
+    tag: Rest
+    text: >
+      A character is exhausted below 1 hit point, or when they can neither play two cards nor rest. Their figure is
+      removed for the rest of the scenario.
+  - id: negate-damage
+    title: Negate damage
+    tag: Rest
+    text: Instead of suffering damage, lose 1 card from your hand or 2 cards from your discard.
+  - id: focus
+    title: Monster focus
+    tag: Monsters
+    text: >
+      The enemy it can attack with the **fewest moves**; tie → the closest in range; tie → the earliest in this
+      round's initiative order. No focus: no move, no attack.
+  - id: monster-move
+    title: Monster movement
+    tag: Monsters
+    text: >
+      Moves the fewest hexes needed to attack its focus (as many targets as possible). Ranged monsters step away
+      to avoid disadvantage. Avoids traps and hazardous terrain if it can.
+  - id: attack
+    title: Attack
+    tag: Combat
+    text: >
+      Draw **one modifier per target**. Base attack + bonuses + poison, then the modifier (×2, Null), then the
+      target's shield. Rolling modifiers (arrow): draw again and add.
+  - id: advantage
+    title: Advantage / disadvantage
+    tag: Combat
+    text: >
+      Advantage: draw 2, keep the better. Disadvantage: draw 2, keep the worse (rolling cards ignored). Both cancel
+      out. A ranged attack on an adjacent enemy has disadvantage.
+  - id: elements
+    title: Elements
+    tag: Combat
+    text: >
+      Using an element makes it **Strong** at the end of your turn. Consuming one (Strong or Waning) sets it to
+      Inert for a bonus. Monsters always consume when they can.
+  - id: loot
+    title: Loot
+    tag: Combat
+    text: >
+      Ending a move on a money token or treasure picks it up automatically. A loot action takes all tokens within
+      range. Monsters drop a coin when killed (not summons).
+  - id: poison
+    title: Poison
+    tag: Conditions
+    text: +1 to attacks against the figure. Removed by a heal (the heal does nothing else).
+  - id: wound
+    title: Wound
+    tag: Conditions
+    text: 1 damage at the start of each of the figure's turns. Removed by a heal.
+  - id: immobilize
+    title: Immobilize / Disarm
+    tag: Conditions
+    text: No move (immobilize) or no attack (disarm). Ends at the end of the figure's next turn.
+  - id: stun
+    title: Stun
+    tag: Conditions
+    text: No ability nor item (a long rest is still allowed). Ends at the end of the figure's next turn.
+  - id: muddle
+    title: Muddle / Strengthen
+    tag: Conditions
+    text: Disadvantage (muddle) or advantage (strengthen) on all attacks. Ends at the end of the figure's next turn.
+  - id: invisible
+    title: Invisible
+    tag: Conditions
+    text: Enemies can't focus on nor target the figure. Ends at the end of its next turn.
+  - id: bless-curse
+    title: Bless / Curse
+    tag: Conditions
+    text: Shuffle a ×2 (bless) or Null (curse) card into the deck; removed once drawn. Max 10 of each.
+  - id: scenario-level
+    title: Scenario level table
+    tag: Reference
+    text: |
+      | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+      | Monsters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      | Gold / coin | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |
+      | Trap damage | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+      | Bonus XP | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |

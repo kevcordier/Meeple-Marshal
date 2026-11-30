@@ -1,0 +1,210 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Dune : Imperium – Uprising"
+description: >
+  Dirigez une Grande Maison dans la guerre pour Arrakis. Mêlant construction
+  de deck et pose d'ouvriers, jouez vos cartes pour envoyer vos Agents à
+  travers l'Imperium, placez des Espions, gagnez la faveur de quatre Factions
+  et chevauchez les vers des sables jusqu'au combat. Jeu autonome ; de 1 à 4
+  joueurs, ou 6 en mode par équipes.
+  De Paul Dennen (Dire Wolf, 2023).
+expansions:
+  rise-of-ix: "L'Avènement d'Ix"
+  immortality: Immortalité
+  bloodlines: Bloodlines
+setup:
+  pools:
+    leaders:
+      feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Placez le jeton Feyd sur la case la plus à gauche de la piste d'entraînement imprimée sur le Leader." }
+      gurney-halleck: { name: Gurney Halleck }
+      lady-amber-metulli: { name: Dame Amber Metulli }
+      lady-jessica: { name: Dame Jessica, description: "Commencez avec la face Dame Jessica visible (et non Révérende Mère Jessica)." }
+      lady-margot-fenring: { name: Dame Margot Fenring }
+      muad-dib: { name: "Muad'Dib" }
+      princess-irulan: { name: Princesse Irulan }
+      staban-tuek: { name: Staban Tuek }
+      armand-ecaz: { name: Archiduc Armand Ecaz }
+      ilesa-ecaz: { name: Ilesa Ecaz, description: "Nécessite les cartes Plis spatiaux du Dune : Imperium original ; elle seule peut les acquérir." }
+      rhombur-vernius: { name: Prince Rhombur Vernius }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Pioche ses cartes Intrigue de départ à la fin de la mise en place, une fois tous les Leaders choisis." }
+      tessia-vernius: { name: Tessia Vernius, description: "Placez un jeton Fouineur sur la case 2 de chaque piste d'Influence." }
+      yuna-moritani: { name: Princesse Yuna Moritani }
+      chani: { name: Chani, description: "Placez le jeton Tactique sur la case de sa piste correspondant au nombre de joueurs." }
+      hasimir-fenring: { name: Comte Hasimir Fenring }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek: { name: Esmar Tuek, description: "Placez l'espace de plateau Sietch de Tuek près du plateau : c'est un espace Faiseur." }
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam }
+      liet-kynes: { name: Liet Kynes, description: "Déconseillé dans la partie à six joueurs." }
+      piter-de-vries: { name: Piter De Vries, description: "Mélangez ses 12 cartes Intrigues tordues pour en former une pioche à part." }
+      steersman-yrkoon: { name: "Timonier Y'rkoon", description: "Prend les 10 cartes Navigation." }
+    choam-module:
+      no-choam: { name: "Sans CHOAM", description: "Recommandé pour les premières parties." }
+      choam: { name: "Avec le Module CHOAM", description: "Des contrats à remplir pour la CHOAM, des cartes supplémentaires et Shaddam Corrino IV comme Leader." }
+    epic-game-mode:
+      standard-game: { name: Partie standard, description: "Le premier à 10 PV." }
+      epic-game: { name: Partie épique, description: "Plus longue et plus exigeante : aucune carte Conflit I, 5 cartes Conflit III, le premier à 12 PV." }
+    go-to-11-variant:
+      standard-goal: { name: Objectif standard, description: "L'objectif habituel en points de victoire." }
+      go-to-11: { name: "Jusqu'à 11", description: "Un point de victoire de plus à atteindre, pour laisser aux decks Tleilaxu le temps de se développer." }
+    tech-module-choice:
+      no-tech-module: { name: Sans le Module Tech }
+      tech-module: { name: Avec le Module Tech, description: "La technologie ixienne achetée avec de l'épice à l'Ambassade ixienne, des cartes supplémentaires et Kota Odax d'Ix comme Leader." }
+    tech-tiles-choice:
+      no-tech-tiles: { name: Sans les Tuiles Technologie }
+      tech-tiles: { name: Tuiles Technologie, description: "Cœur de L'Avènement d'Ix : plateau d'Ix et tuiles Technologie, plateau additionnel CHOAM avec la piste de Transport, cuirassés et ses cartes." }
+    bene-tleilax-choice:
+      no-bene-tleilax: { name: Sans les Bene Tleilax }
+      bene-tleilax: { name: Les Bene Tleilax, description: "Cœur d'Immortalité : plateau Bene Tleilax, pistes Tleilaxu et de Recherche, greffe et ses cartes." }
+    sardaukar-commanders-choice:
+      no-sardaukar-commanders: { name: Sans les Commandants Sardaukar }
+      sardaukar-commanders: { name: Commandants Sardaukar, description: "Cœur de Bloodlines : Commandants Sardaukar et leurs Compétences, nouvelles cartes Conflit, Intrigue et Imperium." }
+  steps:
+    tech-tiles-choice:
+      title: "Tuiles Technologie (L'Avènement d'Ix)"
+      text: >
+        Contenu de base de L'Avènement d'Ix, en module facultatif : le plateau d'Ix et ses tuiles Technologie, le
+        plateau additionnel CHOAM et les cuirassés. Ses Leaders restent disponibles dans tous les cas.
+    bene-tleilax-choice:
+      title: Les Bene Tleilax (Immortalité)
+      text: >
+        Contenu de base d'Immortalité, en module facultatif : le plateau Bene Tleilax, les pistes Tleilaxu et de
+        Recherche et ses cartes.
+    sardaukar-commanders-choice:
+      title: Commandants Sardaukar (Bloodlines)
+      text: >
+        Contenu de base de Bloodlines, en module facultatif : les Commandants Sardaukar et leurs Compétences, et ses
+        cartes. Ses Leaders et le Module Tech s'utilisent aussi sans lui.
+    choam-module: { title: "Module CHOAM", text: "Module facultatif inclus dans la boîte, combinable avec d'autres modules : ajoutez ou non les contrats CHOAM. Le livret de règles conseille de jouer au moins une partie sans lui." }
+    epic-game-mode:
+      title: "Partie épique (L'Avènement d'Ix)"
+      text: >
+        Module facultatif de L'Avènement d'Ix pour une partie multijoueur plus longue et plus intense. Il est combinable
+        avec les autres modules.
+    go-to-11-variant:
+      title: "Jusqu'à 11 (Immortalité)"
+      text: >
+        Variante facultative d'Immortalité pour une partie un peu plus longue, conseillée aux joueurs aguerris. Elle est
+        combinable avec les autres modules.
+    tech-module-choice:
+      title: Module Tech (Bloodlines)
+      text: >
+        Mini-extension facultative de Bloodlines (technologie ixienne). Elle est combinable avec les autres modules, y
+        compris CHOAM et L'Avènement d'Ix.
+    board:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau sur sa face standard 1–4 joueurs (celle montrée sur le schéma de mise en place du livret de règles).
+        Posez le jeton **Mur-Bouclier** sur sa zone indiquée sous la Raffinerie d'épice, et les **4 jetons Alliance** sur
+        les cases indiquées des pistes d'Influence de l'Empereur, de la Guilde spatiale, du Bene Gesserit et des Fremen.
+    conflict-deck:
+      title: Pioche Conflit
+      text: |
+        Triez les cartes Conflit selon leur dos et formez une pioche de **10 cartes** sur son emplacement du plateau, du bas vers le haut :
+
+        - les **4 cartes Conflit III**, mélangées ;
+        - **5 cartes Conflit II**, tirées au hasard parmi les 9 ;
+        - **1 carte Conflit I**, tirée au hasard parmi les 3.
+
+        Remettez les cartes Conflit inutilisées dans la boîte sans les regarder.
+    cards:
+      title: Pioches de cartes
+      text: >
+        Mélangez la pioche Intrigue et posez-la face cachée à côté du plateau. Mélangez la pioche Imperium, posez-la face
+        cachée et révélez **5 cartes** face visible pour former la Rangée de l'Imperium. À côté, formez les deux piles de la
+        Réserve : *Préparer la voie* et *L'épice doit couler*. Sans le Module CHOAM, écartez toutes les cartes marquées pour lui.
+    leaders:
+      title: Leaders
+      text: >
+        Chaque joueur prend un Leader (choisi ou distribué au hasard). Les Leaders affichent de 1 à 3 icônes de complexité
+        après leur nom : choisissez un Leader à une seule icône pour une première partie. Shaddam Corrino IV n'est utilisé
+        qu'avec le Module CHOAM.
+    bank:
+      title: Banque et ressources de départ
+      text: >
+        Chaque joueur mélange son **deck de départ de 10 cartes** et le pose face cachée à gauche de son Leader, puis prend
+        **1 eau**. Formez la banque avec les Solari, l'épice, le reste de l'eau, les vers des sables (en bois, en plastique
+        ou les deux) et les **4 jetons Crochets de faiseur**. Les ressources ne sont pas limitées : utilisez un substitut si
+        elles viennent à manquer.
+    player-colours:
+      title: Matériel des joueurs
+      text: |
+        Chaque joueur choisit une couleur et en prend tout le matériel :
+
+        - **2 Agents** sur votre Leader ; votre troisième Agent (le **Maître d'armes**) attend à côté du plateau.
+        - Votre **marqueur de score** sur la piste de score : sur **1** dans une partie à 4 joueurs, sinon sur 0.
+        - Votre **marqueur de combat** sur la case 0 de la piste de combat.
+        - **4 cubes** sur la case du bas des quatre pistes d'Influence.
+        - Les **12 autres cubes** sont vos troupes : placez-en **3** dans la garnison la plus proche de vous.
+        - Gardez vos 3 Espions, 3 marqueurs de Contrôle et votre jeton Conseiller dans votre réserve personnelle, à la vue de tous.
+    objectives:
+      title: Objectifs et premier joueur
+      text: >
+        Mélangez les cartes Objectif en ne gardant que celles qui correspondent à votre nombre de joueurs (marquées 1-3P ou
+        4/6P). Chaque joueur en tire une au hasard et la pose face visible dans sa réserve personnelle : son icône de bataille
+        compte comme un Conflit gagné pour les paires. Celui dont l'Objectif montre le **marqueur Premier joueur** le prend.
+    rivals:
+      title: Rivaux
+      text: >
+        En solo, vous affrontez **2 Rivaux**. À deux joueurs, ajoutez **1 Rival**, qui joue toujours en second (le marqueur
+        Premier joueur n'alterne qu'entre les deux humains). Chaque Rival utilise une carte Rival et la pioche Maison Hagal
+        au lieu d'une main de cartes, commence avec 1 eau et reçoit sa propre couleur, ses troupes, ses Espions et ses
+        marqueurs. Suivez le livret de règles des Rivaux pour leur mise en place et le choix d'un niveau de difficulté.
+    six-player:
+      title: Partie à six joueurs par équipes
+      text: >
+        Retournez le plateau sur sa **face six joueurs** (pas de pistes de l'Empereur ni des Fremen à gauche, des contours
+        pour les jetons Maître d'armes ; elle ajoute l'espace Faiseur Habbanya Erg). Deux équipes de trois : **Muad'Dib** et
+        **Shaddam Corrino IV** sont toujours les Commandants et s'assoient face à face, les deux Alliés de chaque Commandant
+        s'asseyant de part et d'autre du Commandant ennemi pour que les tours alternent entre les équipes. Un Allié prend le
+        marqueur Premier joueur. Préparez les decks et plateaux des Commandants comme décrit dans le livret Parties à six joueurs.
+    start:
+      title: Prêts à jouer
+      text: "Révélez la première carte Conflit et piochez 5 cartes chacun : la manche 1 commence !"
+
+score:
+  categories:
+    victory-points: { label: Points de victoire, hint: "Position finale de votre marqueur sur la piste de Score" }
+  tiebreakRule: >
+    Les joueurs à égalité comparent, dans cet ordre, jusqu'à ce que l'un d'eux en ait plus : **épice**, puis
+    **Solari**, puis **eau**, puis **troupes en garnison** (les cuirassés ne comptent pas). Toujours à égalité : celui
+    des joueurs à égalité qui a joué un tour de Révélation le plus récemment l'emporte.
+
+play:
+  turn:
+    round-start:
+      title: 1. Début de manche
+      text: >
+        Révélez la carte Conflit du dessus. Si vous contrôlez le lieu qu'elle indique, vous pouvez déployer 1 troupe de votre
+        réserve personnelle dans le Conflit. Tout le monde pioche **5 cartes**.
+    ix-round-start:
+      title: Tuiles Technologie
+      text: Retournez à nouveau face visible vos tuiles Technologie retournées.
+    player-turns:
+      title: 2. Tours des joueurs
+      text: >
+        À partir du premier joueur, dans le sens horaire : un **tour d'Agent** (jouer une carte, envoyer un Agent) ou un
+        **tour de Révélation**. Une fois que vous avez révélé, vos tours sont passés jusqu'à ce que tout le monde ait révélé.
+    rivals:
+      title: Tours des Rivaux
+      text: Un Rival révèle une carte Maison Hagal pour envoyer chaque Agent, puis déploie jusqu'à 2 troupes de sa garnison sur les espaces de Combat.
+    combat:
+      title: 3. Combat
+      text: >
+        À partir du premier joueur, les joueurs ayant une unité dans le Conflit jouent des Intrigues Combat ou passent, jusqu'à
+        ce que tous passent à la suite. Récompenses selon la force (3e place seulement à 4 ou 6 joueurs) ; les vers des sables
+        doublent votre récompense. Le vainqueur prend la carte et vérifie les icônes de bataille. Les troupes retournent dans
+        la réserve personnelle, les vers des sables à la banque.
+    ix-dreadnoughts:
+      title: Cuirassés après le combat
+      text: >
+        Les cuirassés ne retournent jamais dans la réserve personnelle. Le vainqueur ayant un cuirassé dans le Conflit
+        **doit** en placer un sur un lieu de Contrôle sans cuirassé (jusqu'à la fin du Combat suivant) ; ses autres
+        cuirassés et ceux des perdants retournent en garnison. Les cuirassés qui contrôlaient un lieu depuis la manche
+        précédente retournent maintenant dans leur garnison.
+    makers:
+      title: 4. Faiseurs
+      text: Placez 1 épice bonus sur chaque espace Faiseur (Désert profond, Bassin de Hagga, Bassin impérial) sans Agent.
+    recall:
+      title: 5. Rappel
+      text: >
+        Quelqu'un à **10 PV ou plus** ou pioche Conflit vide : fin de partie (Intrigues Fin de partie, puis le plus de PV
+        l'emporte). Sinon, rappelez les Agents et passez le marqueur Premier joueur dans le sens horaire.

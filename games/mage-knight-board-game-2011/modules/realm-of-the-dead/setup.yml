@@ -1,0 +1,34 @@
+# The Realm of the Dead (shades-of-tezla): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map-solo
+    title: "The Realm of the Dead: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Map**: wedge.
+      - **Tiles**: 5 Countryside (exactly 2 with a magical glade), 2 Core city (the Blue city and the Green city), 1 Core non-city.
+      - The Dark Crusader leader (the **necromancer**) starts at level **4**. The Green city is friendly: you and the Dummy each put a Shield on it.
+    when:
+      players:
+        max: 1
+    after: tiles
+  - id: map
+    title: "The Realm of the Dead: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Tiles**: 2 Core city (the Blue city and the Green city), Core non-city = players.
+      - **Competitive**: wedge (2-3) or open limited to 4 columns (4); 5 / 7 / 9 Countryside (exactly 2 / 3 / 4 with a magical glade); necromancer at level **players + 3**.
+      - **Cooperative**: fully open; 6 / 8 / 10 Countryside (exactly 3 / 4 / 5 with a magical glade); necromancer at level **2 × players + 4**.
+      - The Green city is friendly: each player puts a Shield on it, no leader.
+    when:
+      players:
+        min: 2
+    after: tiles
+  - id: rules
+    title: "The Realm of the Dead: special rules"
+    text: |-
+      - Blitz bonuses: start with **1 Fame** and **+2 Reputation**, +1 Fame per line crossed on the Fame track, one more die in the Source and one more Unit in the offer.
+      - Rampaging enemies come from the Dark Crusader pile; one placed because a player explored gets that player's Shield and **Pursuit** against them from the next turn.
+      - Each magical glade on a Countryside tile becomes a **Graveyard** with face-down Dark Crusaders: 1st two green, 2nd green + brown, 3rd red, 4th green + red. Liberate it (action, fight all) for an Advanced Action, a Spell, a Unit or an Artifact (by order of placement); then anyone there may **seal** it for 1 mana (not an action): Shield + 1 Reputation.
+      - The Blue city gets the **Necropolis** marker with the necromancer and his tokens.
+      - **End**: all Graveyards sealed and the necromancer defeated → one last turn (not for the Dummy).
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells; with The Lost Legion use the cooperative interactive Skills, otherwise remove the interactive Skills (the Dummy's too).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one among the rest, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; team rules (one team).
+    after: first-round

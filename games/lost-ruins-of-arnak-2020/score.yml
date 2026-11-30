@@ -1,0 +1,13 @@
+# Follows the columns of the official score pad.
+categories:
+  - { id: research, label: Research, hint: "Points for the rows reached by your magnifying glass and notebook (and Lost Temple position)" }
+  - { id: temple, label: Temple tiles, hint: "Total of the temple tiles you collected" }
+  - { id: idols, label: Idols, multiplier: 3, hint: "Number of idols (supply + slots): 3 points each" }
+  - { id: idol-slots, label: Empty idol slots, hint: "Points shown under each idol slot left empty" }
+  - { id: guardians, label: Guardians overcome, multiplier: 5, hint: "Number of guardians overcome: 5 points each" }
+  - { id: cards, label: Items and artifacts, hint: "Points printed in the bottom-right corner of the cards in your deck" }
+  - { id: fear-cards, label: Fear cards, multiplier: -1, hint: "Number of Fear cards in your deck: -1 point each" }
+  - { id: fear-tiles, label: Fear tiles, multiplier: -2, hint: "If the Fear deck ran out: -2 points per tile" }
+# Official rule: the first to reach the Lost Temple wins, otherwise the best research score.
+tiebreakers: [research]
+lowestWins: false

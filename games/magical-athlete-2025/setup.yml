@@ -1,0 +1,117 @@
+# The racer draft lines are drawn here: 2 lines of 2 cards per player (3–6 players) or 16 cards (2-player variant).
+# Draws ignore the order of picks: the draft itself is played at the table.
+pools:
+  racers:
+    - { id: alchemist, name: Alchemist, description: "On a main-move roll of 1 or 2, may move 4 instead." }
+    - { id: baba-yaga, name: Baba Yaga, description: "Trips any racer that stops on her space, and any racer whose space she stops on." }
+    - { id: banana, name: Banana, description: "Trips every racer that passes it." }
+    - { id: blimp, name: Blimp, description: "+3 to its main move while it starts its turn before the second corner of the track; -1 once on or past it." }
+    - { id: centaur, name: Centaur, description: "Each racer it passes moves back 2 (never behind the Start space)." }
+    - { id: cheerleader, name: Cheerleader, description: "Before its main move, may make the last-place racer(s) move 2; if it does, it then moves 1." }
+    - { id: coach, name: Coach, description: "Every racer on its space, itself included, gets +1 to their main move." }
+    - { id: copycat, name: Copycat, description: "Always has the power of the racer currently in the lead (picks on a tie)." }
+    - { id: dicemonger, name: Dicemonger, description: "Any racer may reroll their main move once per turn; each time another racer does, it moves 1." }
+    - { id: duelist, name: Duelist, description: "When a racer shares its space, may call a duel: both roll, the higher roll moves 2 (it wins ties)." }
+    - { id: egg, name: Egg, description: "Before its race, draws 3 racer cards from the deck and keeps the power of one of them." }
+    - { id: flip-flop, name: Flip Flop, description: "May skip rolling its main move to swap places with another racer." }
+    - { id: genius, name: Genius, description: "Predicts its main-move roll; if right, it takes another turn after this one." }
+    - { id: gunk, name: Gunk, description: "Every other racer gets -1 to their main move." }
+    - { id: hare, name: Hare, description: "+2 to its main move, but skips its main move when it starts its turn alone in the lead." }
+    - { id: heckler, name: Heckler, description: "When a racer ends its turn within 1 space of where it started, it moves 2." }
+    - { id: huge-baby, name: Huge Baby, description: "No other racer can be on its space (except Start): they land on the space behind instead." }
+    - { id: hypnotist, name: Hypnotist, description: "Before its main move, may warp another racer to its own space." }
+    - { id: inchworm, name: Inchworm, description: "When another racer rolls a 1 for their main move, they skip that move and it moves 1." }
+    - { id: lackey, name: Lackey, description: "When another racer rolls a 6 for their main move, it moves 2 before they do." }
+    - { id: leaptoad, name: Leaptoad, description: "While moving, it skips (does not count) spaces with racers on them." }
+    - { id: legs, name: Legs, description: "May skip rolling and move 5 as its main move." }
+    - { id: lovable-loser, name: Lovable Loser, description: "Before its main move, takes a 1-point chip if it is alone in last place." }
+    - { id: magician, name: Magician, description: "May reroll its main move up to twice, and must keep the last roll." }
+    - { id: mastermind, name: Mastermind, description: "On its first turn, predicts the race winner; if right, the race ends at once and it takes 2nd." }
+    - { id: mouth, name: M.O.U.T.H., description: "When it stops on a space with exactly one other racer, that racer is eliminated from the race." }
+    - { id: party-animal, name: Party Animal, description: "Before its main move, all racers move 1 toward it; +1 to its main move per other racer on its space." }
+    - { id: rocket-scientist, name: Rocket Scientist, description: "After rolling its main move, may move double the roll, then trips." }
+    - { id: romantic, name: Romantic, description: "When any racer stops on a space with exactly one other racer, it moves 2." }
+    - { id: scoocher, name: Scoocher, description: "Moves 1 each time another racer's power takes effect." }
+    - { id: sisyphus, name: Sisyphus, description: "Starts its race with 4 point chips; on a main-move 6, it warps back to Start and loses 1 chip instead of moving." }
+    - { id: skipper, name: Skipper, description: "When anyone rolls a 1 for their main move, it takes the next turn; play then goes on to its left." }
+    - { id: stickler, name: Stickler, description: "Other racers can only cross the finish line with an exact move; if they would overshoot, they don't move." }
+    - { id: suckerfish, name: Suckerfish, description: "When a racer on its space moves, it may move with them to their new space." }
+    - { id: third-wheel, name: Third Wheel, description: "Before its main move, may warp to any space holding exactly 2 racers." }
+    - { id: twin, name: Twin, description: "Before its race, may copy the power of a racer that won an earlier race." }
+
+steps:
+  - id: track
+    title: Racetrack
+    text: >
+      Put the racetrack in the middle of the table, **Mild Mile** side up. The races alternate tracks:
+      Mild, Wild, Mild, Wild (or agree on another schedule, or a single track, before the game starts).
+
+  - id: point-chips
+    title: Point chips
+    text: >
+      Empty the bag of point chips. Make a stack of the 4 gold trophies and a stack of the 4 silver rosettes,
+      each ordered with the biggest value at the bottom. Keep the bronze chips nearby as a supply.
+
+  - id: racers
+    title: Racer deck and tokens
+    text: Shuffle the 36 racer cards into a deck and spread the racer tokens out next to the track.
+
+  - id: dice
+    title: Dice
+    text: Give each player one die.
+    when: { players: { min: 3 } }
+
+  - id: dice-2p
+    title: Dice (2 players)
+    text: Give each player two dice, one per racer on the track.
+    when: { players: { max: 2 } }
+
+  - id: draft-order
+    title: Draft roll-off
+    text: >
+      Everyone rolls their die: the highest roll drafts first. On a tie, the next highest roll wins; if everyone
+      ties, roll again.
+
+  - id: line-2p
+    title: Draft line (2 players)
+    text: >
+      Take these 16 racer cards from the deck. Lay out the first 8 face up and snake-draft them (A B B A A B B A),
+      then lay out the other 8 and draft them in the reverse order (B A A B B A A B). Each player ends with
+      **8 racers**.
+    choose: { pool: racers, count: 16 }
+    when: { players: { max: 2 } }
+
+  - id: line-3p
+    title: Draft line (3 players)
+    text: &draft >
+      Take these racer cards from the deck. Lay out the first half face up in a line and snake-draft it: clockwise
+      from the start player, then the last player picks again and the order goes back counterclockwise, until
+      everyone has 2 racers. Lay out the second half and snake-draft it the same way, starting with the player to
+      the left of the start player. Each player ends with **4 racers**, kept as a hidden hand.
+    choose: { pool: racers, count: 12 }
+    when: { players: { min: 3, max: 3 } }
+
+  - id: line-4p
+    title: Draft line (4 players)
+    text: *draft
+    choose: { pool: racers, count: 16 }
+    when: { players: { min: 4, max: 4 } }
+
+  - id: line-5p
+    title: Draft line (5 players)
+    text: *draft
+    choose: { pool: racers, count: 20 }
+    when: { players: { min: 5, max: 5 } }
+
+  - id: line-6p
+    title: Draft line (6 players)
+    text: *draft
+    choose: { pool: racers, count: 24 }
+    when: { players: { min: 6 } }
+
+  - id: first-race
+    title: First race
+    text: >
+      Roll off again, exactly like for the draft: the winner plays first. Everyone picks a racer card from their
+      hand (two with 2 players) and all reveal at the same time, then put the matching tokens on the **Start**
+      space. Each racer runs only once, and later races are worth more points.

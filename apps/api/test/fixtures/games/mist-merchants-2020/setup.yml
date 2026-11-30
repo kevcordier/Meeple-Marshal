@@ -1,0 +1,5 @@
+pools: {}
+steps:
+  - id: board
+    title: Plateau
+    text: Placez le plateau au centre de la table.

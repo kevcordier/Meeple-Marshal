@@ -1,0 +1,24 @@
+# Catan has no score pad: victory points are counted from the pieces and cards on the table.
+# The points needed to win depend on the map and expansions (10 base, 13 Cities & Knights, per scenario otherwise).
+categories:
+  - { id: settlements, label: Settlements, hint: "Number of settlements on the board: 1 point each" }
+  - { id: cities, label: Cities, multiplier: 2, hint: "Number of cities on the board (metropolises included): 2 points each" }
+  - { id: longest-road, label: Longest Road, multiplier: 2, hint: "1 if you hold the Longest Road (or Longest Trade Route) card, worth 2 points; else 0" }
+  - { id: largest-army, label: Largest Army, multiplier: 2, hint: "1 if you hold the Largest Army card (2 points), else 0" }
+  - { id: victory-cards, label: Victory point cards, hint: "Number of victory point cards: 1 point each (Cities & Knights: Printer and Constitution)" }
+  - { id: special-points, label: Seafarers special points, expansion: seafarers, hint: "Catan chits under your settlements, chits collected, pairs of cloth (1 point per 2)…, as the scenario says" }
+  - { id: metropolises, label: Metropolises, multiplier: 2, expansion: cities-and-knights, hint: "Number of metropolises: +2 points each on top of the city" }
+  - { id: defender, label: Defender of Catan, expansion: cities-and-knights, hint: "Number of Defender of Catan cards: 1 point each" }
+  - { id: merchant, label: Merchant, expansion: cities-and-knights, hint: "1 if you control the merchant (1 point), else 0" }
+  - { id: traders-points, label: Traders & Barbarians points, expansion: traders-and-barbarians, hint: "Scenario and variant bonuses: Strongest Ports +2, Wealthiest +1, Poor −2, prisoner pairs, commodities delivered, wagon upgrades, buildings between wagons…" }
+  - { id: harbor-settlements, label: Harbour settlements, multiplier: 2, expansion: explorers-and-pirates, hint: "Number of harbour settlements: 2 points each (settlements are counted above)" }
+  - { id: missions, label: Missions, expansion: explorers-and-pirates, hint: "Points shown next to your markers on the mission cards, plus 1 per mission victory point card" }
+tiebreakers: []
+tiebreakRule: >
+  A tie normally cannot happen: the game ends as soon as a player has **the points needed to win during their own
+  turn**, and that player wins alone. A player who reaches the target during someone else's turn must wait for their
+  own turn.
+
+  **Cloth for Catan** (Seafarers): if the game ends because only 3 villages or fewer still have cloth, the player
+  with the most points wins; on a tie, the one with **more cloth** wins.
+lowestWins: false

@@ -1,0 +1,296 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Ark Nova
+description: >
+  Planifica y construye un zoo moderno y gestionado con criterios científicos. Construye recintos, aloja animales
+  de cinco continentes, contrata patrocinadores y apoya proyectos de conservación. Aumenta el Atractivo y los puntos
+  de conservación de tu zoo hasta que ambos tracks se encuentren.
+  Un juego de estrategia con cartas para 1 a 4 jugadores.
+  De Mathias Wigge (Feuerland Spiele, 2021).
+expansions:
+  marine-worlds: Mundos Marinos
+setup:
+  pools:
+    zoo-maps:
+      map-a:
+        name: Tablero A
+        description: "Recomendado para la primera partida: idéntico para todos, con una ventaja inicial generosa."
+      map-0:
+        name: Tablero 0
+        description: "Idéntico para todos, con más casillas de bonificación. Buena opción a partir de la segunda partida."
+      advanced:
+        name: Tableros avanzados (1–8)
+        description: "Todos distintos, cada uno con su propia habilidad especial. Para jugadores que ya conocen el juego."
+  steps:
+    marine-worlds-components:
+      title: Componentes de Mundos Marinos
+      text: >
+        Añade a la reserva general los acuarios, los nuevos edificios únicos y los quioscos/pabellones adicionales, y
+        las nuevas losetas de Bonificación a las básicas. Baraja las nuevas cartas de Zoo, las cartas de Puntuación
+        final y el Proyecto de conservación básico en sus mazos. **Sustituye** las cartas básicas 001, 003, 005, 008,
+        009, 010, 011, 101, 102, 131, 207, 208, 225, 226, 227, 250, 261 y 262 por sus nuevas versiones, las 20 cartas
+        de Acción básicas por las cartas con el nuevo diseño marcadas con **0**, y la loseta de Bonificación "jugar un
+        patrocinador por dinero" por su nueva versión.
+    board:
+      title: Tablero de juego y ficha de Descanso
+      text: >
+        Coloca el tablero de juego en el centro de la mesa. Pon la ficha de Descanso en la casilla inicial del track de
+        Descanso que corresponda a vuestro número de jugadores.
+    board-solo:
+      title: Tablero de juego (solitario)
+      text: >
+        Coloca el tablero de juego en el centro de la mesa. La ficha de Descanso **no se usa**: coloca la loseta de
+        solitario junto al tablero y pon **7 fichas de jugador** de un color que no se use en las casillas de su
+        columna izquierda.
+    bonus-tiles:
+      title: Losetas de Bonificación
+      text: >
+        Baraja las 9 losetas de Bonificación y coloca una boca arriba en cada una de las **4 casillas de Bonificación
+        amarillas vacías** del tablero (deja vacías las dos casillas amarillas con iconos). Devuelve las otras 5
+        losetas a la caja.
+    reputation-bonus:
+      title: Loseta de Bonificación al final del track de Reputación
+      text: >
+        Coloca 1 loseta de Bonificación más, al azar, detrás de la casilla "1 de Atractivo" junto a la casilla 15 del
+        track de Reputación.
+    zoo-deck:
+      title: Mazo de Zoo y expositor
+      text: >
+        Baraja todas las cartas de Zoo (animales, patrocinadores, proyectos de conservación) en un mazo boca abajo sobre
+        su espacio. Reparte **6 cartas boca abajo** en los espacios del expositor junto al track de Reputación: se
+        revelan al final de la preparación.
+    supply:
+      title: Reserva general
+      text: >
+        Coloca los 2 organizadores junto al tablero como reserva general: recintos, quioscos y pabellones, recintos
+        especiales, edificios únicos, dinero, fichas X y fichas de Multiplicador, Veneno y Constricción. Los
+        componentes se consideran ilimitados: si se agota alguno, usa un sustituto.
+    association-board:
+      title: Tablero de Asociación
+      text: >
+        Coloca el tablero de Asociación junto al tablero de juego, dejando espacio para una fila de cartas por encima y
+        otra por debajo. Pon **1 zoo asociado de cada continente** y **1 universidad de cada tipo** en sus espacios.
+    marine-worlds-association:
+      title: Nuevo tablero de Asociación y universidades
+      text: >
+        Usa el tablero de Asociación de Mundos Marinos en lugar del básico. Coloca la nueva universidad con el icono de
+        "cualquier categoría de animal" en su espacio del tablero, y las 6 nuevas universidades que muestran cada una
+        una categoría de animal junto al tablero.
+    base-projects:
+      title: Proyectos de conservación básicos
+      text: >
+        Baraja las 12 cartas de Proyecto de conservación básico y coloca las **3** primeras boca arriba debajo del
+        tablero de Asociación. Devuelve el resto a la caja.
+    base-projects-4p:
+      title: Proyectos de conservación básicos
+      text: >
+        Baraja las 12 cartas de Proyecto de conservación básico y coloca las **4** primeras boca arriba debajo del
+        tablero de Asociación. Devuelve el resto a la caja.
+    blocked-2p:
+      title: Casillas bloqueadas (2 jugadores)
+      text: >
+        Toma 6 fichas de jugador de un color que no se use y bloquea: el nivel **izquierdo** del Proyecto de
+        conservación básico de la izquierda, el nivel **central** del central y el nivel **derecho** del de la derecha,
+        además de las **3 casillas de la columna izquierda** de la zona de donaciones del tablero de Asociación. Nadie
+        puede usar estas casillas.
+    final-scoring-deck:
+      title: Cartas de Puntuación final
+      text: Baraja las 11 cartas de Puntuación final y colócalas boca abajo junto al tablero de Asociación.
+    start-player:
+      title: Jugador inicial
+      text: Elegid al azar un jugador inicial. Se juega en el sentido de las agujas del reloj.
+    zoo-map:
+      title: Tableros de Zoo
+      text: Cada jugador toma un tablero de Zoo y lo coloca delante de sí por esta cara. Devuelve a la caja los tableros que no se usen.
+    map-a-enclosure:
+      title: Recinto inicial del Tablero A
+      text: >
+        Cada jugador coloca un **recinto estándar de 3 casillas**, con la cara vacía hacia arriba (la que muestra el 3),
+        en las casillas marcadas del Tablero A.
+    advanced-maps:
+      title: Elegir un tablero avanzado
+      text: >
+        Cada jugador roba 2 tableros avanzados al azar y se queda con 1. Alternativa: muestra un tablero avanzado más que
+        el número de jugadores y que cada uno elija uno en orden de turno inverso.
+    action-draft:
+      title: Draft de cartas de Acción alternativas
+      text: >
+        Cada jugador toma **3 cartas al azar** de entre las 20 cartas de Acción alternativas (marcadas 1–4). Quédate 1
+        y pasa 2 a tu izquierda; de las 2 que recibes de tu derecha, quédate 1 y pasa la otra a la izquierda. De tus 3
+        cartas, quédate **2 de tipos de acción distintos** y devuelve la tercera a la caja. Sustituyen a tus cartas
+        estándar de esos tipos. Si las 3 son del mismo tipo, roba 1 carta al azar no repartida de otro tipo y úsala con
+        1 de tus 3.
+    action-draft-solo:
+      title: Cartas de Acción alternativas (solitario)
+      text: >
+        Roba **3 cartas al azar** de entre las 20 cartas de Acción alternativas y quédate **2 de tipos de acción
+        distintos**; sustituyen a tus cartas estándar de esos tipos. Si las 3 son del mismo tipo, roba 1 carta más al
+        azar de otro tipo y úsala con 1 de las 3 primeras.
+    action-cards:
+      title: Cartas de Acción
+      text: >
+        Cada jugador toma un juego de 5 cartas de Acción (Animales, Construir, Cartas, Asociación, Patrocinadores) por la
+        cara **I**. Pon **Animales en la posición 1** (la del extremo izquierdo) y las otras 4 cartas en orden aleatorio
+        en las posiciones 2 a 5.
+    counters:
+      title: Color y marcadores de los jugadores
+      text: >
+        Cada jugador elige un color y toma sus componentes. Coloca tus marcadores de Conservación y de Reputación en la
+        primera casilla de sus tracks. En el track de Atractivo, el jugador inicial empieza en **0**, el segundo
+        jugador en **1**, el tercero en **2** y el cuarto en **3**.
+    counters-solo:
+      title: Color y marcadores (solitario)
+      text: >
+        Elige un color y toma sus componentes. Coloca tus marcadores de Conservación y de Reputación en la primera
+        casilla de sus tracks y tu marcador de Atractivo en el **20** (más difícil: 10, o incluso 0).
+    solo-appeal-tile:
+      title: Loseta de solitario en el track de Atractivo
+      text: >
+        Si empiezas con 10 o 20 de Atractivo, coloca la loseta de Atractivo de solitario (en el juego básico desde 2023,
+        y en Mundos Marinos) en la casilla **35** o **45** del track de Atractivo con esa cara hacia arriba: los
+        patrocinadores que exigen "máx. 25 de Atractivo" permiten entonces hasta 35 o 45.
+    marine-worlds-pieces:
+      title: Piezas de madera de Mundos Marinos
+      text: >
+        Cada jugador usa los marcadores de Mundos Marinos para los 3 tracks y los 7 marcadores con forma de animal para
+        los proyectos de conservación, en lugar de los básicos.
+    tokens-workers:
+      title: Fichas de jugador y trabajadores de la asociación
+      text: >
+        Coloca **7 fichas de jugador** en las casillas de bonificación del borde izquierdo de tu tablero de Zoo y deja
+        el resto a su lado. Pon **1 trabajador de la asociación** en el bloc de notas de tu tablero de Zoo (activo) y
+        los otros **3 tumbados** en los espacios bajo el bloc de notas.
+    money:
+      title: Dinero
+      text: Cada jugador toma **25 de dinero** y lo coloca en el bloc de notas de su tablero de Zoo.
+    final-scoring:
+      title: Cartas de Puntuación final en la mano
+      text: Cada jugador roba **2 cartas de Puntuación final** y las guarda ocultas junto a su tablero de Zoo.
+    starting-hand:
+      title: Mano inicial
+      text: >
+        Cada jugador roba **8 cartas de Zoo**, se queda **4** y descarta las otras 4 boca arriba en el espacio de
+        descarte. Consejo: quédate con 1–2 patrocinadores y 2–3 animales cuyas condiciones puedas cumplir pronto,
+        idealmente con iconos que coincidan con los Proyectos de conservación básicos.
+    reveal-display:
+      title: Revelar el expositor
+      text: Cuando todos hayan elegido su mano, dad la vuelta a las 6 cartas del expositor. Empieza el jugador inicial.
+score:
+  categories:
+    appeal:
+      label: Atractivo
+      hint: "Posición final de tu marcador de Atractivo, tras las cartas de Puntuación final y los efectos de fin de partida de los patrocinadores"
+    target:
+      label: Número objetivo
+      hint: "Valor de Atractivo más bajo de la zona de puntuación de tu marcador de Conservación (tras la puntuación final); se resta"
+    projects:
+      label: Proyectos de conservación apoyados (desempate)
+      hint: "Solo para desempatar, no da puntos: número de fichas de jugador retiradas del borde izquierdo de tu tablero de Zoo. Si persiste el empate: victoria compartida"
+play:
+  turn:
+    action:
+      title: 1. Elige una carta de Acción
+      text: >
+        Elige una de tus 5 cartas de Acción. Su **fuerza** es el número de su posición (de 1 a la izquierda a 5 a la
+        derecha), más 1 por cada ficha X que gastes (decídelo antes de actuar; máximo 5 fichas X en reserva). No se
+        permite no hacer nada.
+    resolve:
+      title: 2. Resuelve la acción
+      text: >
+        Realiza la acción con esa fuerza. Los efectos marcados con "después de terminar" esperan a que la acción haya
+        acabado y la carta se haya movido.
+    slot-one:
+      title: 3. Mueve la carta a la posición 1
+      text: Pon la carta usada en la posición 1 y desplaza una posición a la derecha las cartas que estaban a su izquierda.
+    display:
+      title: 4. Repón el expositor
+      text: >
+        Si se han tomado cartas del expositor, desliza las restantes hacia la carpeta 1 sin cambiar su orden y rellena
+        los huecos con cartas del mazo.
+    waves:
+      title: Iconos de ola
+      text: >
+        Cada vez que se revela una carta con un **icono de ola** al reponer el expositor (no durante la preparación),
+        descarta la carta de la carpeta 1, desliza la fila y vuelve a reponer; un descarte por cada icono de ola
+        revelado.
+    solo-tile:
+      title: 5. Loseta de solitario
+      text: >
+        Mueve la ficha superior de la columna izquierda de la loseta de solitario a la columna derecha. Si era la
+        última, se produce un Descanso ahora.
+    break:
+      title: Descanso
+      text: >
+        Cuando la ficha de Descanso llega al final del track, termina el turno (quien lo provoca gana 1 ficha X) y
+        luego, para todos: descarta hasta el límite de mano (3, o 5 con la universidad), retira las fichas de
+        Multiplicador/Veneno/Constricción, recupera los trabajadores de la asociación y repón zoos asociados y
+        universidades, descarta las carpetas 1–2 del expositor y repón, cobra ingresos (Atractivo, quioscos, iconos de
+        ingresos) y reinicia la ficha de Descanso.
+    game-end:
+      title: Fin de la partida
+      text: >
+        Cuando los marcadores de Atractivo y de Conservación de un jugador llegan a la misma zona de puntuación o se
+        cruzan, termina ese turno y luego cada uno de los demás jugadores juega un último turno. Puntúa las cartas de
+        Puntuación final y los patrocinadores de fin de partida, y después calcula Atractivo menos número objetivo.
+    game-end-solo:
+      title: Fin de la partida en solitario
+      text: >
+        La partida termina tras la 6.ª ronda, cuando solo quedan 2 fichas en la loseta de solitario y mueves la de
+        abajo: no hay Descanso, pasa directamente a la puntuación final. Ganas con 0 o más puntos de victoria.
+  actions:
+    cards:
+      title: Cartas
+      tag: Carta de Acción
+      text: >
+        Avanza 2 la ficha de Descanso. Roba del mazo según la tabla de la carta (y quizá descarta 1), **o** atrapa 1
+        carta a tu elección del expositor con fuerza 5. Cara II: también roba dentro de tu alcance de Reputación;
+        atrapa desde fuerza 3; la Reputación puede superar 9.
+    build:
+      title: Construir
+      tag: Carta de Acción
+      text: >
+        Construye 1 edificio de tamaño hasta la fuerza, pagando 2 de dinero por casilla: recinto estándar, quiosco,
+        pabellón, Granja infantil. Cara II: varios edificios distintos hasta un tamaño total, además del Reptilario y
+        el Gran aviario, y construir en las casillas restringidas.
+    animals:
+      title: Animales
+      tag: Carta de Acción
+      text: >
+        Juega animales de tu mano según la tabla de la carta (0 con fuerza 1, hasta 2 con fuerza 5): cumple las
+        condiciones, paga el coste (−3 por icono de continente con un zoo asociado de ese continente), ocupa un recinto
+        vacío adecuado, gana Atractivo y efectos. Cara II: también desde el expositor dentro de tu alcance de Reputación
+        (+ coste de la carpeta), +1 de Reputación con fuerza 5.
+    association:
+      title: Asociación
+      tag: Carta de Acción
+      text: >
+        Envía un trabajador (2 si ya hay uno allí) a 1 tarea de valor hasta la fuerza: Reputación +2 (valor 2), zoo
+        asociado (3), universidad (4), proyecto de conservación (5). Cara II: varias tareas distintas hasta un valor
+        total, además de 1 donación por 1 punto de conservación.
+    sponsors:
+      title: Patrocinadores
+      tag: Carta de Acción
+      text: >
+        Juega 1 carta de Patrocinador de nivel hasta la fuerza, **o** avanza la ficha de Descanso tantas casillas como
+        la fuerza y toma esa cantidad de dinero. Cara II: varios patrocinadores con nivel total hasta fuerza + 1,
+        también desde el expositor; la opción de Descanso da el doble de dinero.
+    x-token:
+      title: Tomar una ficha X
+      tag: Alternativa
+      text: >
+        Mueve cualquier carta de Acción a la posición 1 como de costumbre y toma 1 ficha X en lugar de realizar su
+        acción (no es posible si ya tienes 5 fichas X).
+    aquariums:
+      title: Acuarios
+      tag: Mundos Marinos
+      text: >
+        Acción de Construir, ya en la cara I: acuario pequeño (tamaño 2) y grande (tamaño 5), uno de cada, junto a al
+        menos 1 casilla de agua; cada uno cuenta como 1 icono de agua. La mayoría de los animales marinos solo viven
+        allí (marcados con fichas, que pueden repartirse entre ambos acuarios).
+    new-university:
+      title: Nueva universidad
+      tag: Mundos Marinos
+      text: >
+        Tarea de universidad, si la universidad de "cualquier categoría de animal" está en el tablero de Asociación y
+        aún no tienes ninguna nueva universidad: toma una con la categoría que elijas (icono + icono de investigación,
+        luego revela cartas hasta una con ese icono y tómala). La universidad del tablero se retira hasta el siguiente
+        Descanso.

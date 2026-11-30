@@ -1,0 +1,17 @@
+categories:
+  - { id: points, label: Points }
+#  - { id: sets, label: Sets, table: { "1": 1, "2": 3, "3": 6 } }
+#  - { id: bonus, label: Bonus, multiplier: 2, expansion: my-expansion }
+tiebreakers: []
+# tiebreakRule: >          # optional markdown, shown when players tie for first place (they then pick the winner)
+#   Most money left wins.
+lowestWins: false
+# rounds:                  # optional: live round scores on the Play page (replace the play.yml aids), see games/README.md
+#   target: 200            # the game ends at the end of the round in which a total reaches it
+#   category: points       # category receiving the final total (default: the first one)
+#   calculator:            # optional; without it, a plain number per player and round
+#     - { id: cards, label: Cards, type: pick, values: [1, 2, 3, 4, 5], unique: true }
+#     - { id: double, label: x2, type: multiplier, factor: 2, appliesTo: [cards] }
+#     - { id: extra, label: Extra points, type: number }
+#     - { id: full-hand, label: Full hand, type: bonus, points: 10, autoWhen: { field: cards, count: 5 } }
+#     - { id: bust, label: Bust, type: zero }

@@ -1,0 +1,11 @@
+steps:
+  - id: no-storm-glass
+    title: "Jenny Needs Help: Storm Glass"
+    text: "The **Storm Glass** Invention is not used in this scenario: remove it, it cannot be drawn by any effect."
+    after: inventions
+  - id: jenny
+    title: Jenny
+    text: >
+      Put Jenny's Wound track (on the Scenario sheet) in play. Until she reaches the camp she suffers 2 wounds each
+      Night phase and cannot be healed.
+    after: inventions

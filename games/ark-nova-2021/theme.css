@@ -1,0 +1,6 @@
+[data-game='ark-nova-2021'] {
+  --game-accent: #0b6b57;           /* deep jungle teal */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eaf6f1;          /* misty mint */
+  --game-font-title: 'Avenir Next', 'Segoe UI', 'Helvetica Neue', sans-serif;
+}

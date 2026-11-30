@@ -1,0 +1,7 @@
+steps:
+  no-storm-glass: { title: "Jenny necesita ayuda: Barómetro", text: "El Invento **Barómetro** no se usa en este escenario: retíralo, ningún efecto puede hacer que se robe." }
+  jenny:
+    title: Jenny
+    text: >
+      Pon en juego el marcador de Heridas de Jenny (en la hoja de Escenario). Hasta que llegue al campamento sufre
+      2 heridas en cada fase de Noche y no puede curarse.

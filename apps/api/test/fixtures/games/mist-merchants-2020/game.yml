@@ -1,0 +1,17 @@
+# Fictional game used by the API e2e tests only. Written in French on purpose (non-English source language).
+name: Les Marchands de Brume
+lang: fr
+bggId: null
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 45 }
+age: 10
+solo: true
+melodiceUrl: null
+description: >
+  Livrez des marchandises à travers la brume.
+released: 2020
+designers: [Ann Example]
+publishers: [Example Games]
+tags: [strategy]
+expansions:
+  - { id: lighthouses, name: Les Phares }

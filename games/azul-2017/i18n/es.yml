@@ -1,0 +1,93 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Azul
+description: >
+  Decora las paredes del Palacio Real de Évora tomando azulejos de colores de las
+  factorías y completando patrones en tu tablero, mientras evitas los azulejos que
+  caen al suelo. Un juego abstracto ligero de draft abierto y colocación de losetas
+  para 2 a 4 jugadores. De Michael Kiesling (Next Move Games, 2017).
+setup:
+  pools:
+    wall-side:
+      colored-wall: { name: Muro de colores, description: "Cada azulejo tiene una casilla fija en el muro. Partida estándar, recomendada para las primeras partidas." }
+      gray-wall: { name: Muro gris (variante), description: "Eliges la casilla de cada azulejo en su fila, pero ningún color puede repetirse en una fila ni en una columna." }
+  steps:
+    wall-side:
+      title: Tableros de jugador
+      text: >
+        Da a cada jugador un tablero, todos por la **misma cara**, y un marcador de puntuación en la casilla **0** de
+        su marcador de puntos.
+    factories-2p:
+      title: Factorías
+      text: Coloca **5** expositores de factoría en círculo, dejando espacio en medio para el centro de la mesa.
+    factories-3p:
+      title: Factorías
+      text: Coloca **7** expositores de factoría en círculo, dejando espacio en medio para el centro de la mesa.
+    factories-4p:
+      title: Factorías
+      text: Coloca los **9** expositores de factoría en círculo, dejando espacio en medio para el centro de la mesa.
+    bag:
+      title: Bolsa de azulejos
+      text: Mete los **100 azulejos** (20 de cada uno de los 5 colores) en la bolsa y mézclalos.
+    first-player:
+      title: Jugador inicial y factorías
+      text: >
+        El jugador que haya visitado Portugal más recientemente toma la **ficha de jugador inicial** y luego llena cada
+        factoría con exactamente **4 azulejos** sacados al azar de la bolsa.
+    cleanup:
+      title: Recoger
+      text: Devuelve a la caja los tableros, marcadores y factorías que no se usen. Ten la tapa de la caja a mano para los azulejos descartados.
+score:
+  categories:
+    wall: { label: Marcador de puntos, hint: "Tu puntuación en el tablero al final de la última fase de alicatado (puntos de azulejos menos penalizaciones del suelo)" }
+    rows: { label: Filas completas, hint: "Número de filas horizontales completas de 5 azulejos (2 puntos cada una)" }
+    columns: { label: Columnas completas, hint: "Número de columnas verticales completas de 5 azulejos (7 puntos cada una)" }
+    colors: { label: Colores completos, hint: "Número de colores con sus 5 azulejos en tu muro (10 puntos cada uno)" }
+  tiebreakRule: >
+    En caso de empate, gana el jugador empatado con más **filas horizontales completas**. Si sigue el empate, los
+    jugadores comparten la victoria.
+play:
+  turn:
+    factory-offer:
+      title: 1. Oferta de las factorías
+      text: >
+        Quien tenga la ficha de jugador inicial la coloca en el centro y juega primero; después, en sentido horario.
+        En tu turno, toma azulejos (ver acciones) y colócalos. La fase termina cuando todas las factorías y el centro
+        están vacíos.
+    wall-tiling:
+      title: 2. Alicatado del muro
+      text: >
+        Todos a la vez, de arriba abajo: mueve el azulejo más a la derecha de cada línea de patrón **completa** a tu
+        muro y puntúalo. Descarta los demás azulejos de esas líneas en la tapa; las líneas incompletas se quedan.
+        Después pierde las penalizaciones de la línea de suelo (**-1 -1 -2 -2 -2 -3 -3**, nunca por debajo de 0) y
+        vacíala.
+    next-round:
+      title: 3. Siguiente ronda o final
+      text: >
+        Si alguien ha completado una **fila horizontal de 5**, la partida termina: suma las bonificaciones (fila +2,
+        columna +7, color completo +10). Si no, quien tenga la ficha de jugador inicial rellena cada factoría con
+        4 azulejos (rellena la bolsa con la tapa si se vacía).
+  actions:
+    take-factory:
+      title: Tomar de una factoría
+      tag: Opción A
+      text: >
+        Toma **todos** los azulejos de un color de una factoría y empuja el resto de esa factoría al centro.
+    take-center:
+      title: Tomar del centro
+      tag: Opción B
+      text: >
+        Toma todos los azulejos de un color del centro. El primero en hacerlo en la ronda también toma la ficha de
+        jugador inicial y la coloca en su línea de suelo.
+    place-tiles:
+      title: Colocar los azulejos
+      tag: Cada turno
+      text: >
+        Pon todos los azulejos tomados en **una sola** línea de patrón, de derecha a izquierda. Una línea solo admite
+        un color, y nunca uno que ya esté en la fila correspondiente de tu muro. Los azulejos sobrantes (o que no
+        quieras) van a la línea de suelo; cuando está llena, los demás van a la tapa.
+    score-tile:
+      title: Puntuar un azulejo del muro
+      tag: Alicatado
+      text: >
+        Sin vecinos: 1 punto. Si no, cuenta los azulejos unidos en horizontal (incluido el nuevo) y los unidos en
+        vertical, y puntúa ambas cantidades.

@@ -1,0 +1,68 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Gloomhaven
+description: >
+  Söldner aus der Stadt Gloomhaven bestreiten gemeinsam Dungeon-Szenarien und spielen pro Zug
+  zwei Fähigkeitenkarten aus einer Hand, die langsam schrumpft. Die Monster handeln nach eigenen
+  Kartenstapeln, und eine verzweigte Kampagne schaltet neue Szenarien, Gegenstände und Klassen frei.
+  Ein kooperatives Taktik-Kampagnenspiel für 1 bis 4 Personen.
+  Von Isaac Childres (Cephalofair Games, 2017).
+
+setup:
+  pools:
+    classes:
+      brute: { name: Brute, description: "Inox-Tank: viele Lebenspunkte, Stoßen und harte Nahkampfangriffe. Handkartenlimit 10." }
+      tinkerer: { name: Tinkerer, description: "Quatryl-Unterstützer: Heilung, Apparate und Fernangriffe. Handkartenlimit 12." }
+      spellweaver: { name: Spellweaver, description: "Orchideen-Magierin: mächtige Elementarzauber, wenig Lebenspunkte. Handkartenlimit 8." }
+      scoundrel: { name: Scoundrel, description: "Menschliche Schurkin: enormer Schaden gegen ein flankiertes Ziel. Handkartenlimit 9." }
+      cragheart: { name: Cragheart, description: "Savvas-Erdformer: Flächenangriffe und Hindernisse. Handkartenlimit 11." }
+      mindthief: { name: Mindthief, description: "Vermling-Trickser: Verstärkungen, Beschwörungen und Gedankenkontrolle. Handkartenlimit 10." }
+  steps:
+    scenario: { title: Szenario wählen, text: "Wählt ein verfügbares Szenario auf dem Kampagnenbogen (oder ein beliebiges im freien Modus). Wer zu einem neuen, nicht verknüpften Szenario reist, muss zuerst ein **Reiseereignis** abhandeln." }
+    classes: { title: Charaktere, text: "Jede Person nimmt ihren Charakter (Neue wählen eine der sechs Startklassen): Charaktertableau, Fähigkeitenkarten, Figur, Marker, Charakterbogen und Angriffsmodifikatorstapel (20 Karten plus Vorteile)." }
+    solo-characters: { title: Solospiel, text: "Spiel **mindestens zwei Charaktere**, jeden mit eigener Hand, eigenem Stapel und eigenem Kampfziel." }
+    level: { title: Szenariostufe, text: "Durchschnittsstufe der Charaktere ÷ 2, **aufgerundet** (normal). Leicht −1, Schwer +1, Sehr schwer +2, zwischen 0 und 7. Sie bestimmt die Monsterstufe, den Fallenschaden (2 + Stufe), das Gold pro Münze und die Bonuserfahrung." }
+    solo-level: { title: Solo-Schwierigkeit, text: "Solo: **+1** auf die Monsterstufe und den Fallenschaden. Goldumrechnung und Bonuserfahrung bleiben gleich." }
+    map: { title: Karte, text: "Baut die Karte laut Szenariobuch auf. Richtet vorerst nur den **Startraum** ein: seine Plättchen und Monster (normal oder Elite je nach Personenzahl). Zieht die Nummern der Monsteraufsteller zufällig." }
+    monsters: { title: Monster, text: "Für jede Monsterart: Werte-Karte auf die Monsterstufe einstellen und ihren Fähigkeitenstapel mischen. Mischt den Monster-Angriffsmodifikatorstapel (20 Karten). Bosse nutzen den Boss-Fähigkeitenstapel." }
+    elements: { title: Elemente, text: "Legt die sechs Elementmarker in die Spalte **Inaktiv** der Elementtafel." }
+    introduction: { title: Einleitung und Sonderregeln, text: "Lest die Einleitung des Szenarios vor und wendet seine Sonderregeln an." }
+    battle-goals: { title: Kampfziele, text: "Teilt jeder Person **zwei** Kampfziele aus; jede behält geheim eines und wirft das andere ab." }
+    hands: { title: Gegenstände und Handkarten, text: "Jede Person rüstet Gegenstände aus (eine −1-Karte pro aufgedruckter −1 in den Stapel) und wählt ihre Hand: so viele Fähigkeitenkarten wie ihr Handkartenlimit, von ihrer Stufe oder niedriger. Lebenspunkte auf das Maximum der Stufe setzen." }
+    events: { title: Ereigniseffekte, text: "Wendet einen eventuellen Effekt des vor dem Szenario abgehandelten Stadt- oder Reiseereignisses an." }
+
+score:
+  categories:
+    experience: { label: Erfahrung, hint: "Durch Fähigkeitenkarten im Szenario gewonnene Erfahrung" }
+    bonus-experience: { label: Bonuserfahrung, hint: "Nur bei Erfolg: 4 + 2 × Szenariostufe, für jeden Charakter (auch erschöpfte)" }
+    gold: { label: Gold, hint: "Erbeutete Münzen × Goldumrechnung der Szenariostufe (2/2/3/3/4/4/5/6 für Stufe 0–7)" }
+    checkmarks: { label: Kampfziel-Häkchen, hint: "Nur bei Erfolg: Häkchen des erfüllten Kampfziels; je 3 Häkchen ergeben einen Vorteil" }
+  tiebreakRule: >
+    Gloomhaven ist kooperativ: Die Gruppe gewinnt oder verliert gemeinsam, es gibt keinen Gleichstand aufzulösen.
+
+play:
+  turn:
+    card-selection: { title: 1. Kartenwahl, text: "Jede Person wählt geheim **zwei Fähigkeitenkarten** und legt eine als **Initiativkarte** obenauf, oder kündigt eine **lange Rast** an. Strategie darf besprochen werden, aber nie genaue Zahlen oder Kartennamen." }
+    initiative: { title: 2. Initiative, text: "Karten aufdecken. Für jede Monsterart auf der Karte eine Fähigkeitenkarte aufdecken. Alle handeln in **aufsteigender** Initiative. Gleichstand: Personen vergleichen ihre zweite Karte; eine Person handelt vor einem Monster; die Gruppe ordnet gleichauf liegende Monsterarten. Lange Rast = Initiative 99." }
+    character-turn: { title: 3. Zug eines Charakters, text: "Führe die **obere** Aktion einer Karte und die **untere** Aktion der anderen nacheinander aus. Jede Karte kann stattdessen als einfacher **Angriff 2** (oben) oder **Bewegung 2** (unten) dienen. Karten mit Verlustsymbol kommen auf den Verloren-Stapel, die übrigen auf den Ablagestapel. Gegenstände sind jederzeit im eigenen Zug nutzbar." }
+    monster-turn: { title: 3. Zug der Monster, text: "Zuerst Eliten, dann normale Monster, nach Aufstellernummer. Jedes Monster bestimmt sein **Fokusziel**, bewegt sich dann und greift an, wie die Fähigkeitenkarte zeigt (Werte werden zur Werte-Karte addiert)." }
+    cleanup: { title: 4. Rundenende, text: "- Jeden Angriffsmodifikatorstapel mischen, aus dem ein **×2** oder **Null** gezogen wurde, und jeden Monster-Fähigkeitenstapel, bei dem ein Mischsymbol gezogen wurde.\n- Jedes Element sinkt eine Stufe (Stark → Schwindend → Inaktiv).\n- Rundenboni entfernen; Personen dürfen eine **kurze Rast** machen.\n" }
+    scenario-end: { title: Szenarioende, text: "Ist das Ziel erreicht, die Runde zu Ende spielen: **Erfolg**. Sind alle Charaktere erschöpft: **Niederlage**.\n\nIn beiden Fällen Erfahrung behalten und Münzen in Gold umrechnen. Nur bei Erfolg: Bonuserfahrung und Kampfziel-Häkchen.\n" }
+  actions:
+    long-rest: { title: Lange Rast, tag: Rast, text: "Dauert die ganze Runde (Initiative 99). In deinem Zug: **eine Ablagekarte deiner Wahl verlieren**, die übrigen auf die Hand nehmen, Heilung 2 auf dich selbst und verbrauchte Gegenstände auffrischen. Mindestens 2 Karten in der Ablage nötig." }
+    short-rest: { title: Kurze Rast, tag: Rast, text: "Am Rundenende: Ablage mischen, **eine zufällige Karte verlieren**, den Rest auf die Hand nehmen. Einmal darfst du 1 Schaden erleiden, um stattdessen eine andere zufällige Karte zu verlieren. Mindestens 2 Karten in der Ablage nötig." }
+    exhaustion: { title: Erschöpfung, tag: Rast, text: "Ein Charakter ist erschöpft unter 1 Lebenspunkt oder wenn er weder zwei Karten spielen noch rasten kann. Seine Figur verlässt das Szenario." }
+    negate-damage: { title: Schaden verhindern, tag: Rast, text: "Statt Schaden zu erleiden: 1 Karte von der Hand oder 2 Karten aus der Ablage verlieren." }
+    focus: { title: Fokus der Monster, tag: Monster, text: "Der Feind, den es mit den **wenigsten Bewegungspunkten** angreifen kann; Gleichstand → der nächste; Gleichstand → der früheste in der Initiativreihenfolge der Runde. Kein Fokus: keine Bewegung, kein Angriff." }
+    monster-move: { title: Bewegung der Monster, tag: Monster, text: "Bewegt sich so wenig wie nötig, um sein Fokusziel (und möglichst viele Ziele) anzugreifen. Fernkampfmonster weichen zurück, um Nachteil zu vermeiden. Meidet Fallen und gefährliches Gelände, wenn möglich." }
+    attack: { title: Angriff, tag: Kampf, text: "**Ein Modifikator pro Ziel** ziehen. Grundangriff + Boni + Gift, dann der Modifikator (×2, Null), dann der Schild des Ziels. Fortlaufende Modifikatoren (Pfeil): weiterziehen und addieren." }
+    advantage: { title: Vorteil / Nachteil, tag: Kampf, text: "Vorteil: 2 ziehen, die bessere nehmen. Nachteil: 2 ziehen, die schlechtere nehmen (fortlaufende Karten ignorieren). Beide heben sich auf. Ein Fernangriff auf einen benachbarten Feind hat Nachteil." }
+    elements: { title: Elemente, tag: Kampf, text: "Ein genutztes Element wird am Ende deines Zuges **Stark**. Ein Element verbrauchen (Stark oder Schwindend) setzt es für einen Bonus auf Inaktiv. Monster verbrauchen immer, wenn sie können." }
+    loot: { title: Plündern, tag: Kampf, text: "Wer eine Bewegung auf einer Münze oder einem Schatz beendet, nimmt sie automatisch. Eine Plündern-Aktion nimmt alle Münzen in Reichweite. Getötete Monster hinterlassen eine Münze (Beschwörungen nicht)." }
+    poison: { title: Gift, tag: Zustände, text: "+1 auf Angriffe gegen die Figur. Durch Heilung entfernt (die sonst nichts heilt)." }
+    wound: { title: Wunde, tag: Zustände, text: "1 Schaden zu Beginn jedes Zuges der Figur. Durch Heilung entfernt." }
+    immobilize: { title: Bewegungsunfähig / Entwaffnet, tag: Zustände, text: "Keine Bewegung (bewegungsunfähig) bzw. kein Angriff (entwaffnet). Endet am Ende des nächsten Zuges der Figur." }
+    stun: { title: Betäubt, tag: Zustände, text: "Weder Fähigkeiten noch Gegenstände (lange Rast bleibt möglich). Endet am Ende des nächsten Zuges der Figur." }
+    muddle: { title: Verwirrt / Gestärkt, tag: Zustände, text: "Nachteil (verwirrt) bzw. Vorteil (gestärkt) bei allen Angriffen. Endet am Ende des nächsten Zuges der Figur." }
+    invisible: { title: Unsichtbar, tag: Zustände, text: "Feinde können sie weder fokussieren noch anvisieren. Endet am Ende ihres nächsten Zuges." }
+    bless-curse: { title: Segen / Fluch, tag: Zustände, text: "Eine ×2-Karte (Segen) bzw. Null-Karte (Fluch) in den Stapel mischen; nach dem Ziehen entfernt. Je höchstens 10." }
+    scenario-level: { title: Tabelle der Szenariostufen, tag: Referenz, text: "| Stufe | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monster | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Gold / Münze | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Fallenschaden | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| Bonus-EP | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }

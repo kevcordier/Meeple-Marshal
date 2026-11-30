@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "El reino de los muertos: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Mapa**: en cuña.
+      - **Losetas**: 5 de Campo (exactamente 2 con claro mágico), 2 Centrales con ciudad (la Azul y la Verde), 1 Central sin ciudad.
+      - El líder de los Cruzados oscuros (el **nigromante**) empieza en nivel **4**. La ciudad Verde es amiga: tú y el ficticio ponéis cada uno un escudo en ella.
+  map:
+    title: "El reino de los muertos: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Losetas**: 2 Centrales con ciudad (la Azul y la Verde), Centrales sin ciudad = jugadores.
+      - **Competitivo**: en cuña (2-3) o abierto limitado a 4 columnas (4); 5 / 7 / 9 de Campo (exactamente 2 / 3 / 4 con claro mágico); nigromante en nivel **jugadores + 3**.
+      - **Cooperativo**: totalmente abierto; 6 / 8 / 10 de Campo (exactamente 3 / 4 / 5 con claro); nigromante en nivel **2 × jugadores + 4**.
+      - La ciudad Verde es amiga: cada jugador pone un escudo en ella, sin líder.
+  rules:
+    title: "El reino de los muertos: reglas especiales"
+    text: |-
+      - Ventajas Relámpago: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por línea cruzada, un dado más en la Fuente y una unidad más en la oferta.
+      - Los enemigos errantes salen de la pila de Cruzados oscuros; el colocado porque un jugador exploró recibe su escudo y **Persecución** contra él desde el turno siguiente.
+      - Cada claro mágico de una loseta de Campo se convierte en **Cementerio** con Cruzados oscuros boca abajo: 1.º dos verdes, 2.º verde + marrón, 3.º rojo, 4.º verde + rojo. Liberadlo (acción, combatid a todos) para obtener una Acción avanzada, un Hechizo, una unidad o un Artefacto (según el orden); después cualquiera que esté allí puede **sellarlo** por 1 maná (no es acción): escudo + 1 de Reputación.
+      - La ciudad Azul recibe el marcador de **Necrópolis** con el nigromante y sus fichas.
+      - **Final**: todos los Cementerios sellados y el nigromante derrotado → un último turno (no para el ficticio).
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos; con The Lost Legion usad las Habilidades interactivas cooperativas, si no retirad las Habilidades interactivas (también las del ficticio).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar entre las restantes y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; reglas de equipo (un solo equipo).

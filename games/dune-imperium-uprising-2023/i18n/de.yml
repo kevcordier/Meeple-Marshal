@@ -1,0 +1,213 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Dune: Imperium – Uprising"
+description: >
+  Führe ein Großes Haus im Krieg um Arrakis. Mit einer Mischung aus Deckbau
+  und Worker Placement spielst du Karten aus, um deine Agenten durch das
+  Imperium zu schicken, Spione zu platzieren, die Gunst von vier Fraktionen
+  zu gewinnen und auf Sandwürmern in die Schlacht zu reiten. Eigenständig;
+  1–4 Personen oder 6 im Teammodus.
+  Von Paul Dennen (Dire Wolf, 2023).
+expansions:
+  rise-of-ix: Aufstieg von Ix
+  immortality: Unsterblichkeit
+  bloodlines: Bloodlines
+setup:
+  pools:
+    leaders:
+      feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Lege den Feyd-Marker auf das Feld ganz links der auf den Anführer gedruckten Trainingsleiste." }
+      gurney-halleck: { name: Gurney Halleck }
+      lady-amber-metulli: { name: Lady Amber Metulli }
+      lady-jessica: { name: Lady Jessica, description: "Beginne mit der Seite Lady Jessica nach oben (nicht Ehrwürdige Mutter Jessica)." }
+      lady-margot-fenring: { name: Lady Margot Fenring }
+      muad-dib: { name: "Muad'Dib" }
+      princess-irulan: { name: Prinzessin Irulan }
+      staban-tuek: { name: Staban Tuek }
+      armand-ecaz: { name: Erzherzog Armand Ecaz }
+      ilesa-ecaz: { name: Ilesa Ecaz, description: "Benötigt die Faltraum-Karten des ursprünglichen Dune: Imperium; nur sie darf sie erwerben." }
+      rhombur-vernius: { name: Prinz Rhombur Vernius }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Zieht seine Start-Intrigenkarten am Ende des Spielaufbaus, sobald alle Anführer gewählt sind." }
+      tessia-vernius: { name: Tessia Vernius, description: "Lege einen Spitzel-Marker auf das Feld 2 jeder Einflussleiste." }
+      yuna-moritani: { name: Prinzessin Yuna Moritani }
+      chani: { name: Chani, description: "Lege den Taktik-Marker auf das Feld ihrer Leiste, das zur Personenzahl passt." }
+      hasimir-fenring: { name: Graf Hasimir Fenring }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek: { name: Esmar Tuek, description: "Lege das Spielplanfeld Tueks Sietch neben den Spielplan: Es ist ein Schöpferfeld." }
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam }
+      liet-kynes: { name: Liet Kynes, description: "Im Spiel zu sechst nicht empfohlen." }
+      piter-de-vries: { name: Piter De Vries, description: "Mische seine 12 Karten Verdrehte Intrigen zu einem eigenen Stapel." }
+      steersman-yrkoon: { name: "Steuermann Y'rkoon", description: "Nimmt sich die 10 Navigationskarten." }
+    choam-module:
+      no-choam: { name: "Ohne CHOAM", description: "Für die ersten Partien empfohlen." }
+      choam: { name: "Mit dem CHOAM-Modul", description: "Verträge für die CHOAM, zusätzliche Karten und Shaddam Corrino IV als Anführer." }
+    go-to-11-variant:
+      standard-goal: { name: Normales Ziel, description: "Übliche Siegpunktvorgabe." }
+      go-to-11: { name: "Bis 11", description: "Ein Siegpunkt mehr zu erreichen, damit die Tleilaxu-Decks Zeit zum Wachsen haben." }
+    tech-module-choice:
+      no-tech-module: { name: Ohne das Tech-Modul }
+      tech-module: { name: Mit dem Tech-Modul, description: "Ixianische Technologie, mit Spice in der Ixianischen Botschaft gekauft, zusätzliche Karten und Kota Odax von Ix als Anführer." }
+    epic-game-mode:
+      standard-game: { name: Normales Spiel, description: "Wer zuerst 10 SP hat." }
+      epic-game: { name: Episches Spiel, description: "Länger und härter: keine Karte Konflikt I, 5 Karten Konflikt III, wer zuerst 12 SP hat." }
+    tech-tiles-choice:
+      no-tech-tiles: { name: Ohne Technologieplättchen }
+      tech-tiles: { name: Technologieplättchen, description: "Kern von Rise of Ix: Ix-Tableau und Technologieplättchen, CHOAM-Auflage mit der Transportleiste, Schlachtschiffe und seine Karten." }
+    bene-tleilax-choice:
+      no-bene-tleilax: { name: Ohne die Bene Tleilax }
+      bene-tleilax: { name: Die Bene Tleilax, description: "Kern von Immortality: Bene-Tleilax-Tableau, Tleilaxu- und Forschungsleiste, Veredelung und seine Karten." }
+    sardaukar-commanders-choice:
+      no-sardaukar-commanders: { name: Ohne Sardaukar-Kommandanten }
+      sardaukar-commanders: { name: Sardaukar-Kommandanten, description: "Kern von Bloodlines: Sardaukar-Kommandanten und ihre Fähigkeiten, neue Konflikt-, Intrigen- und Imperiumskarten." }
+  steps:
+    tech-tiles-choice:
+      title: Technologieplättchen (Rise of Ix)
+      text: >
+        Grundinhalt von Rise of Ix als optionales Modul: das Ix-Tableau mit seinen Technologieplättchen, die
+        CHOAM-Auflage und die Schlachtschiffe. Seine Anführer bleiben in jedem Fall verfügbar.
+    bene-tleilax-choice:
+      title: Die Bene Tleilax (Immortality)
+      text: >
+        Grundinhalt von Immortality als optionales Modul: das Bene-Tleilax-Tableau, die Tleilaxu- und die
+        Forschungsleiste und seine Karten.
+    sardaukar-commanders-choice:
+      title: Sardaukar-Kommandanten (Bloodlines)
+      text: >
+        Grundinhalt von Bloodlines als optionales Modul: die Sardaukar-Kommandanten mit ihren Fähigkeiten und seine
+        Karten. Seine Anführer und das Tech-Modul sind auch ohne ihn spielbar.
+    choam-module: { title: "CHOAM-Modul", text: "Optionales Modul aus der Schachtel, mit anderen Modulen kombinierbar: CHOAM-Verträge hinzunehmen oder nicht. Die Spielregel empfiehlt, mindestens eine Partie ohne es zu spielen." }
+    epic-game-mode:
+      title: Episches Spiel (Aufstieg von Ix)
+      text: >
+        Optionales Modul von Aufstieg von Ix für eine längere, intensivere Partie mit mehreren Personen. Es lässt sich
+        mit den anderen Modulen kombinieren.
+    board:
+      title: Spielplan
+      text: >
+        Lege den Spielplan mit der normalen Seite für 1–4 Personen nach oben (die im Aufbaudiagramm der
+        Spielregel gezeigte). Lege den **Schildwall**-Marker auf seinen markierten Bereich unterhalb der
+        Spice-Raffinerie und die **4 Bündnismarker** auf die markierten Felder der Einflussleisten des Imperators,
+        der Raumgilde, der Bene Gesserit und der Fremen.
+    go-to-11-variant:
+      title: "Bis 11 (Unsterblichkeit)"
+      text: >
+        Optionale Variante von Unsterblichkeit für eine etwas längere Partie, für Erfahrene empfohlen. Sie lässt sich
+        mit den anderen Modulen kombinieren.
+    tech-module-choice:
+      title: Tech-Modul (Bloodlines)
+      text: >
+        Optionale Mini-Erweiterung von Bloodlines (ixianische Technologie). Sie lässt sich mit den anderen Modulen
+        kombinieren, auch mit CHOAM und Aufstieg von Ix.
+    conflict-deck:
+      title: Konfliktstapel
+      text: |
+        Sortiere die Konfliktkarten nach ihrer Rückseite und bilde auf seinem Feld des Spielplans einen Stapel aus **10 Karten**, von unten nach oben:
+
+        - alle **4 Karten Konflikt III**, gemischt;
+        - **5 Karten Konflikt II**, zufällig aus den 9 gezogen;
+        - **1 Karte Konflikt I**, zufällig aus den 3 gezogen.
+
+        Lege die nicht verwendeten Konfliktkarten unbesehen in die Schachtel zurück.
+    cards:
+      title: Kartenstapel
+      text: >
+        Mische den Intrigenstapel und lege ihn verdeckt neben den Spielplan. Mische den Imperiumstapel, lege ihn
+        verdeckt ab und decke **5 Karten** offen auf, um die Imperium-Reihe zu bilden. Lege daneben die beiden
+        Reserve-Stapel bereit: *Den Weg bereiten* und *Das Spice muss fließen*. Ohne das CHOAM-Modul lässt du alle
+        dafür markierten Karten weg.
+    leaders:
+      title: Anführer
+      text: >
+        Alle nehmen sich einen Anführer (gewählt oder zufällig zugeteilt). Anführer zeigen hinter ihrem Namen 1 bis
+        3 Komplexitätssymbole: Wähle für die erste Partie einen Anführer mit nur einem Symbol. Shaddam Corrino IV
+        wird nur mit dem CHOAM-Modul verwendet.
+    bank:
+      title: Bank und Startressourcen
+      text: >
+        Alle mischen ihr **Startdeck aus 10 Karten** und legen es verdeckt links neben ihren Anführer, dann nehmen
+        sie sich **1 Wasser**. Bilde die Bank aus den Solari, dem Spice, dem restlichen Wasser, den Sandwürmern (aus
+        Holz, aus Kunststoff oder beides) und den **4 Schöpferhaken**-Markern. Die Ressourcen sind nicht begrenzt:
+        Nutzt Ersatz, falls sie ausgehen.
+    player-colours:
+      title: Spielmaterial der Personen
+      text: |
+        Alle wählen eine Farbe und nehmen sich das gesamte Material dieser Farbe:
+
+        - **2 Agenten** auf deinen Anführer; dein dritter Agent (der **Schwertmeister**) wartet neben dem Spielplan.
+        - Deinen **Siegpunktmarker** auf die Siegpunktleiste: bei 4 Personen auf **1**, sonst auf 0.
+        - Deinen **Kampfmarker** auf Feld 0 der Kampfleiste.
+        - **4 Würfel** auf das unterste Feld der vier Einflussleisten.
+        - Die übrigen **12 Würfel** sind deine Truppen: Lege **3** davon in die Garnison, die dir am nächsten ist.
+        - Behalte deine 3 Spione, 3 Kontrollmarker und deinen Ratsmitglied-Marker für alle sichtbar in deinem Vorrat.
+    objectives:
+      title: Zielkarten und Startperson
+      text: >
+        Mische die Zielkarten und behalte nur jene, die zu eurer Personenzahl passen (markiert mit 1-3P oder 4/6P).
+        Alle ziehen zufällig eine und legen sie offen in ihren Vorrat: Ihr Schlachtsymbol zählt bei Paaren wie ein
+        gewonnener Konflikt. Wessen Zielkarte den **Startspielermarker** zeigt, nimmt ihn sich.
+    rivals:
+      title: Rivalen
+      text: >
+        Solo: Du trittst gegen **2 Rivalen** an. Zu zweit: Fügt **1 Rivalen** hinzu, der immer als Zweiter spielt
+        (der Startspielermarker wechselt nur zwischen den beiden Personen). Jeder Rivale nutzt statt einer Kartenhand
+        eine Rivalenkarte und den Stapel von Haus Hagal, beginnt mit 1 Wasser und erhält eine eigene Farbe, Truppen,
+        Spione und Marker. Folgt dem Beiheft für die Rivalen, um sie aufzubauen und eine Schwierigkeitsstufe zu wählen.
+    six-player:
+      title: Teamspiel zu sechst
+      text: >
+        Dreht den Spielplan auf seine **Seite für 6 Personen** (links keine Leisten für den Imperator und die Fremen,
+        Umrisse für die Schwertmeister-Marker; sie fügt das Schöpferfeld Habbanya Erg hinzu). Zwei Teams zu je drei:
+        **Muad'Dib** und **Shaddam Corrino IV** sind immer die Kommandanten und sitzen einander gegenüber; die beiden
+        Verbündeten jedes Kommandanten sitzen links und rechts vom gegnerischen Kommandanten, sodass die Züge zwischen
+        den Teams abwechseln. Ein Verbündeter nimmt den Startspielermarker. Baut die Decks und Tableaus der
+        Kommandanten wie im Beiheft für Spiele zu sechst beschrieben auf.
+    start:
+      title: Bereit zum Spielen
+      text: "Deckt die erste Konfliktkarte auf und zieht jeweils 5 Karten: Runde 1 beginnt!"
+
+score:
+  categories:
+    victory-points: { label: Siegpunkte, hint: "Endposition deines Markers auf der Punkteleiste" }
+  tiebreakRule: >
+    Gleichstand: Die betroffenen Spieler vergleichen in dieser Reihenfolge, bis einer mehr hat: **Spice**, dann
+    **Solari**, dann **Wasser**, dann **Truppen in der Garnison** (Schlachtschiffe zählen nicht). Immer noch
+    gleich: Wer von ihnen zuletzt einen Aufdeckzug gemacht hat, gewinnt.
+
+play:
+  turn:
+    round-start:
+      title: 1. Rundenbeginn
+      text: >
+        Deckt die oberste Konfliktkarte auf. Kontrollierst du den darauf genannten Ort, darfst du 1 Truppe aus
+        deinem Vorrat in den Konflikt entsenden. Alle ziehen **5 Karten**.
+    ix-round-start:
+      title: Technologieplättchen
+      text: Dreht eure umgedrehten Technologieplättchen wieder auf die Vorderseite.
+    player-turns:
+      title: 2. Züge der Personen
+      text: >
+        Ab der Startperson im Uhrzeigersinn: ein **Agentenzug** (Karte ausspielen, Agent entsenden) oder ein
+        **Aufdeckzug**. Sobald du aufgedeckt hast, wirst du übersprungen, bis alle aufgedeckt haben.
+    rivals:
+      title: Züge der Rivalen
+      text: Ein Rivale deckt für jeden Agenten, den er entsendet, eine Karte von Haus Hagal auf und entsendet dann bis zu 2 Truppen aus seiner Garnison auf Kampffeldern.
+    combat:
+      title: 3. Kampf
+      text: >
+        Ab der Startperson spielen alle mit einer Einheit im Konflikt Kampf-Intrigen oder passen, bis alle
+        nacheinander passen. Belohnungen nach Stärke (3. Platz nur bei 4 oder 6 Personen); Sandwürmer verdoppeln
+        deine Belohnung. Wer gewinnt, nimmt die Karte und prüft die Schlachtsymbole. Truppen gehen in den Vorrat
+        zurück, Sandwürmer in die Bank.
+    ix-dreadnoughts:
+      title: Schlachtschiffe nach dem Kampf
+      text: >
+        Schlachtschiffe kehren nie in den Vorrat zurück. Wer mit einem Schlachtschiff im Konflikt gewinnt, **muss**
+        eines auf einen Kontrollort ohne Schlachtschiff stellen (bis zum Ende des nächsten Kampfes); die übrigen und die
+        Schlachtschiffe der anderen kehren in die Garnison zurück. Die kontrollierenden Schlachtschiffe der letzten Runde
+        kehren jetzt in ihre Garnison zurück.
+    makers:
+      title: 4. Schöpfer
+      text: Legt 1 Bonus-Spice auf jedes Schöpferfeld (Tiefe Wüste, Hagga-Becken, Kaiserliches Becken) ohne Agent.
+    recall:
+      title: 5. Rückruf
+      text: >
+        Hat jemand **10+ SP** oder ist der Konfliktstapel leer: Spielende (Spielende-Intrigen, dann gewinnt, wer die
+        meisten SP hat). Sonst Agenten zurückrufen und den Startspielermarker im Uhrzeigersinn weitergeben.

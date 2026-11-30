@@ -1,0 +1,24 @@
+# French translation of the CHOAM module steps, keyed by the ids of modules/choam/setup.yml.
+steps:
+  contracts:
+    title: Contrats CHOAM
+    text: >
+      Mélangez les 20 contrats standard face cachée, retournez-en 2 face visible sur leurs emplacements sous le Conseil du
+      Landsraad et laissez les 18 autres face cachée dans la banque. Mélangez les 4 cartes Intrigue CHOAM supplémentaires
+      dans la pioche Intrigue et les 4 cartes Imperium CHOAM supplémentaires dans la pioche Imperium.
+  shaddam:
+    title: Shaddam Corrino IV
+    text: "Avec le Module CHOAM, chaque joueur peut prendre Shaddam Corrino IV comme Leader à la place du sien (facultatif)."
+  ix-contracts:
+    title: "Contrats de départ (L'Avènement d'Ix)"
+    text: >
+      L'Avènement d'Ix recouvre l'un des espaces qui donnent des contrats. Mélangez les 10 contrats de L'Avènement d'Ix
+      au dos vert et distribuez-en 2 à chaque joueur : chacun en choisit un en secret, puis tous le révèlent et le placent
+      face visible dans leur réserve personnelle. Remettez les autres dans la boîte. Les Rivaux ne reçoivent pas de
+      contrat de départ.
+  bloodlines-contracts:
+    title: CHOAM et Bloodlines
+    text: >
+      Mélangez les 8 jetons contrat de Bloodlines avec les autres contrats, ses 5 cartes Imperium CHOAM dans la pioche
+      Imperium et *Coercive Negotiation* dans la pioche Intrigue. Avec le Module Tech, ajoutez *CHOAM Transports* aux
+      tuiles Technologie.

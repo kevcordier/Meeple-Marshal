@@ -1,0 +1,23 @@
+# Spanish translation of the CHOAM module steps, keyed by the ids of modules/choam/setup.yml.
+steps:
+  contracts:
+    title: Contratos CHOAM
+    text: >
+      Baraja boca abajo los 20 contratos estándar, pon 2 boca arriba en sus espacios debajo del Consejo del
+      Landsraad y deja los otros 18 boca abajo en el banco. Baraja las 4 cartas de Intriga CHOAM adicionales en el
+      mazo de Intriga y las 4 cartas del Imperium CHOAM adicionales en el mazo del Imperium.
+  shaddam:
+    title: Shaddam Corrino IV
+    text: "Con el Módulo CHOAM, cualquier jugador puede tomar a Shaddam Corrino IV como Líder en lugar del suyo (opcional)."
+  ix-contracts:
+    title: Contratos iniciales (Rise of Ix)
+    text: >
+      Rise of Ix cubre una de las casillas que dan contratos. Baraja los 10 contratos de Rise of Ix de reverso verde
+      y reparte 2 a cada jugador: cada uno elige uno en secreto, luego todos lo revelan y lo colocan boca arriba en su
+      suministro. Devuelve los demás a la caja. Los Rivales no reciben contrato inicial.
+  bloodlines-contracts:
+    title: CHOAM y Bloodlines
+    text: >
+      Baraja las 8 fichas de contrato de Bloodlines con los demás contratos, sus 5 cartas del Imperium CHOAM en el
+      mazo del Imperium y *Coercive Negotiation* en el mazo de Intriga. Con el Módulo Tecnológico, añade *CHOAM
+      Transports* a las losetas de Tecnología.

@@ -1,0 +1,30 @@
+# German translation of the Bloodlines core steps, keyed by the ids of modules/sardaukar-commanders/setup.yml.
+steps:
+  setup:
+    title: Bloodlines
+    text: |
+      - Nehmt die **7 Sardaukar-Kommandanten** nur einer Sorte (aus Holz oder aus Kunststoff: Sie sind absichtlich
+        begrenzt). Stellt je einen auf diese Felder und lasst dabei Platz für einen Agenten: **Sardaukar,
+        Pflichtbewusster Dienst, Vorräte liefern, Hoher Rat und Unterstützung sammeln**. Bei 4 Personen kommt ein
+        sechster auf **Versammlungshalle**; sonst in die Schachtel zurück. Der letzte kommt in die Bank (für die Karte
+        *Sardaukar Standard*).
+      - Mit Aufstieg von Ix verdeckt dessen Auflage Versammlungshalle und Unterstützung sammeln: Stellt stattdessen
+        einen Kommandanten auf **Schlachtschiff** und bei 4 Personen einen auf **Technologieverhandlung**.
+      - Mische die **14 Kommandanten-Fähigkeiten** verdeckt und decke **4** davon auf.
+      - Fügt die **2 neuen Konfliktkarten** (I und II) zu den anderen hinzu, bevor ihr den Konfliktstapel bildet.
+      - Mische die **15 Intrigen-** und **25 Imperiumkarten** in ihre Stapel (bevor ihr die Imperium-Reihe bildet) und
+        lass dabei die für das CHOAM- oder Tech-Modul markierten weg, außer ihr nutzt das jeweilige Modul.
+  rivals:
+    title: Rivalen und Bloodlines
+    text: >
+      Bloodlines fügt 6 Rivalenkarten hinzu (Kota Odax von Ix nur solo mit dem Tech-Modul). Mische die 2 Karten von
+      Haus Hagal „Tueks Sietch“ nur hinzu, wenn jemand Esmar Tuek spielt. Ein Rivale ignoriert Sardaukar-Kommandanten,
+      bis er seinen Schwertmeister hat (siehe die Regeln von Bloodlines).
+  six-player:
+    title: Bloodlines im Spiel zu sechst
+    text: >
+      Stellt die Sardaukar-Kommandanten auf **Militärische Unterstützung, Vorräte liefern, Hoher Rat, Versammlungshalle
+      und Unterstützung sammeln**, einen sechsten auf das Sardaukar-Feld des Tableaus des Imperators, den letzten in
+      die Bank. Lasst die 2 Kommandanten-Fähigkeiten *Fierce* weg. Vorgeschlagene Verbündete: Chani, Duncan Idaho,
+      Esmar Tuek für Muad'Dib; Graf Hasimir Fenring, Gaius Helen Mohiam, Piter De Vries für Shaddam; Steuermann
+      Y'rkoon oder Kota Odax von Ix auf beiden Seiten.

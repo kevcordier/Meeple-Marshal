@@ -1,0 +1,10 @@
+steps:
+  volcano-start:
+    title: "Isla volcánica: losetas iniciales"
+    text: |
+      - **No** pongas un marcador negro sobre la Pala.
+      - Empieza en la **loseta de Isla 10** (cara de Campamento) y gira la **loseta 8** por su cara de volcán, ambas
+        colocadas como muestra la hoja de Escenario. Los símbolos de la loseta 10 indicados en la hoja se ignoran.
+      - La **Pala** y el **Cuchillo** empiezan construidos (cara de Objeto).
+      - Pon una ficha de **Acción lenta** en el espacio de acción Explorar para toda la partida: cada Exploración
+        necesita 1 peón más.

@@ -1,0 +1,19 @@
+# Game aids shown on the "Play" page while a game is in progress. Optional file.
+# rounds: 5                # number of rounds (omit if the game has no fixed number)
+rotateFirstPlayer: false   # true: the first player passes to the next player each round
+
+turn:                      # how a turn / round goes, in order
+  - id: turn
+    title: Your turn
+    text: Take one action.
+#  - id: solo-only
+#    title: Automa turn
+#    text: Draw an automa card.
+#    when: { players: { max: 1 } }        # same conditions as setup.yml (players, expansion)
+
+actions: []                # actions available during the game
+#  - id: build
+#    title: Build
+#    tag: Main             # optional label (Main, Free, Bonus…)
+#    text: Pay the cost and place a building.
+#    when: { expansion: my-expansion }

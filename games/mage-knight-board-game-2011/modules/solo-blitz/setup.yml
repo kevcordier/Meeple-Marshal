@@ -1,0 +1,15 @@
+# Solo Blitz (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Solo Blitz: map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Map**: wedge. **Tiles**: 6 Countryside, 1 Core city (**level 6**), 1 Core non-city.
+      - **Blitz rules**: start with **1 Fame** and **+2 Reputation**, +1 Fame per level gained, one more die in the Source and one more Unit in the offer.
+    after: tiles
+  - id: rules
+    title: "Solo Blitz: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; no Tactic is removed; team rules (one team).
+      - **End**: when the city is conquered, you have one last turn (not the Dummy). Scoring as Solo Conquest.
+    after: first-round

@@ -1,0 +1,11 @@
+steps:
+  - id: volcano-start
+    title: "Volcano Island: starting tiles"
+    text: |
+      - Do **not** put a black marker on the Shovel.
+      - Start on **Island tile 10** (Camp side up) and flip **tile 8** to its volcano side, both placed as shown on
+        the Scenario sheet. The tile 10 symbols marked on the sheet are ignored.
+      - The **Shovel** and **Knife** start already built (Item side up).
+      - Put a **Time-consuming Action** token on the Explore action space for the whole game: every Explore needs
+        1 extra pawn.
+    after: island

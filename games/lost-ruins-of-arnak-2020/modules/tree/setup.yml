@@ -1,0 +1,8 @@
+# Tree Temple (The Missing Expedition) — research track laid over the main board.
+# Its step comes right after the temple step, i.e. before idols are dealt to the sites.
+steps:
+  - id: idol-chambers
+    title: Idol chambers
+    text: >
+      **Before dealing idols to the sites**, make 2 face-down stacks of **{players} random idol(s)**
+      each and place them on their marked spaces of the track.

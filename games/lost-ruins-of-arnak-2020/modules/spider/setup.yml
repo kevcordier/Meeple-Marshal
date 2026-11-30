@@ -1,0 +1,11 @@
+# Spider Temple (Twisted Paths) — large night-side map, replaces the main board.
+# Not designed to be used with the research track modules of the other expansions.
+steps:
+  - id: dark-tablets
+    title: Dark tablet supply
+    text: Place **{players} dark tablet(s)** (one per player) in each dark tablet space below the sites. Return the rest to the box.
+  - id: rival
+    title: Rival on the Spider Temple
+    text: Shuffle the **Spider Temple action tile** into the rival's stack (11 tiles). The dark tablet supply is set up as for 2 players.
+    when: { players: { max: 1 } }
+    after: solo

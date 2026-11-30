@@ -1,0 +1,16 @@
+steps:
+  map:
+    title: "Die Apokalypse ist da: Karte"
+    text: |-
+      - **Dauer**: 6 Runden (3 Tage, 3 Nächte). 2 Kernplättchen mit Stadt: Die erste aufgedeckte Stadt ist freundlich (ein Schild pro Spieler, ohne Anführer); die zweite hat der Drache zerstört, er bedeckt sie.
+      - **Solo**: Keil; 7 Land-, 2 ohne Stadt; Reiter Stufe 4, Köpfe Stufe 5.
+      - **Kompetitiv** (2 / 3 / 4): Keil, Keil, offen auf 4 Spalten; 7 / 8 / 10 Land-; 1 / 2 / 3 ohne Stadt; Reiter Stufe 5, Köpfe Stufe Spieler + 2.
+      - **Kooperativ**: vollständig offen; 8 / 9 / 11 Land-; 2 / 3 / 4 ohne Stadt; Reiter Stufe 6, Köpfe Stufe Spieler + 4.
+      - Mischt die 4 Reiterkarten verdeckt; haltet die 5 Drachenmarker bereit.
+  rules:
+    title: "Die Apokalypse ist da: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; keine Taktik wird entfernt; Teamregeln (ein Team).
+      - Ein Reiter erscheint nach einer Anzahl aufgedeckter Plättchen (solo / 2: 1, 2, 4, 6; 3: 1, 3, 5, 7; 4: 2, 4, 6, 8) oder spätestens in den Runden 2, 3, 4 und 5. Die Reiter spielen zuletzt: Jeder zieht 2 Felder zu seinem Zielort und zerstört ihn, wodurch ein Drachenkopf um 1 steigt.
+      - Der Drache erscheint mit dem zweiten Stadtplättchen. **Ende**: Drache besiegt → ein letzter Zug (nicht für den Dummy).

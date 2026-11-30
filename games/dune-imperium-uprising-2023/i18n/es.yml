@@ -1,0 +1,239 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Dune: Imperium – Uprising"
+description: >
+  Dirige una Gran Casa en la guerra por Arrakis. Combinando construcción de mazo
+  y colocación de trabajadores, juega cartas para enviar a tus Agentes por todo el
+  Imperio, coloca Espías, gánate el favor de cuatro Facciones y cabalga gusanos de
+  arena hacia la batalla. Juego independiente; de 1 a 4 jugadores, o 6 en un modo
+  por equipos.
+  De Paul Dennen (Dire Wolf, 2023).
+expansions:
+  rise-of-ix: Rise of Ix
+  immortality: Immortality
+  bloodlines: Bloodlines
+setup:
+  pools:
+    leaders:
+      feyd-rautha-harkonnen:
+        name: Feyd-Rautha Harkonnen
+        description: "Coloca la ficha de Feyd en la casilla situada más a la izquierda del track de Entrenamiento impreso en el Líder."
+      gurney-halleck: { name: Gurney Halleck }
+      lady-amber-metulli: { name: Lady Amber Metulli }
+      lady-jessica:
+        name: Lady Jessica
+        description: "Empieza con la cara de Lady Jessica boca arriba (no la de Reverenda Madre Jessica)."
+      lady-margot-fenring: { name: Lady Margot Fenring }
+      muad-dib: { name: "Muad'Dib" }
+      princess-irulan: { name: Princesa Irulan }
+      staban-tuek: { name: Staban Tuek }
+      armand-ecaz: { name: Archiduque Armand Ecaz }
+      ilesa-ecaz:
+        name: Ilesa Ecaz
+        description: "Necesita las cartas de Pliegue espacial del Dune: Imperium original; solo ella puede adquirirlas."
+      rhombur-vernius: { name: Príncipe Rhombur Vernius }
+      hundro-moritani:
+        name: Vizconde Hundro Moritani
+        description: "Roba sus cartas de Intriga iniciales al final de la preparación, una vez elegidos todos los Líderes."
+      tessia-vernius:
+        name: Tessia Vernius
+        description: "Pon una ficha de Fisgón en la casilla 2 de cada track de Influencia."
+      yuna-moritani: { name: Princesa Yuna Moritani }
+      chani:
+        name: Chani
+        description: "Pon la ficha de Tácticas en la casilla de su track que corresponda al número de jugadores."
+      hasimir-fenring: { name: Conde Hasimir Fenring }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek:
+        name: Esmar Tuek
+        description: "Coloca la casilla del tablero del Sietch de Tuek cerca del tablero: es una casilla de Hacedor."
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam }
+      liet-kynes:
+        name: Liet Kynes
+        description: "No recomendado en la partida de seis jugadores."
+      piter-de-vries:
+        name: Piter De Vries
+        description: "Baraja sus 12 cartas de Intrigas retorcidas en un mazo propio."
+      steersman-yrkoon:
+        name: "Timonel Y'rkoon"
+        description: "Toma las 10 cartas de Navegación."
+    choam-module:
+      no-choam: { name: "Sin CHOAM", description: "Recomendado para las primeras partidas." }
+      choam: { name: "Con el Módulo CHOAM", description: "Contratos que cumplir para la CHOAM, cartas adicionales y Shaddam Corrino IV como Líder." }
+    epic-game-mode:
+      standard-game: { name: Partida estándar, description: "El primero en llegar a 10 PV." }
+      epic-game: { name: Partida épica, description: "Más larga y más dura: sin carta de Conflicto I, 5 cartas de Conflicto III, el primero en llegar a 12 PV." }
+    go-to-11-variant:
+      standard-goal: { name: Objetivo estándar, description: "El objetivo habitual de Puntos de Victoria." }
+      go-to-11: { name: Hasta 11, description: "Un Punto de Victoria más que alcanzar, para dar tiempo a que crezcan los mazos Tleilaxu." }
+    tech-module-choice:
+      no-tech-module: { name: Sin el Módulo Tecnológico }
+      tech-module: { name: Con el Módulo Tecnológico, description: "Tecnología ixiana comprada con especia en la Embajada ixiana, cartas adicionales y Kota Odax de Ix como Líder." }
+    tech-tiles-choice:
+      no-tech-tiles: { name: Sin las Losetas de Tecnología }
+      tech-tiles: { name: Losetas de Tecnología, description: "Núcleo de Rise of Ix: tablero de Ix y losetas de Tecnología, tablero adicional de la CHOAM con el track de Transporte, acorazados y sus cartas." }
+    bene-tleilax-choice:
+      no-bene-tleilax: { name: Sin los Bene Tleilax }
+      bene-tleilax: { name: Los Bene Tleilax, description: "Núcleo de Immortality: tablero Bene Tleilax, tracks Tleilaxu y de Investigación, injertos y sus cartas." }
+    sardaukar-commanders-choice:
+      no-sardaukar-commanders: { name: Sin los Comandantes Sardaukar }
+      sardaukar-commanders: { name: Comandantes Sardaukar, description: "Núcleo de Bloodlines: Comandantes Sardaukar y sus Habilidades, nuevas cartas de Conflicto, Intriga e Imperium." }
+  steps:
+    tech-tiles-choice:
+      title: Losetas de Tecnología (Rise of Ix)
+      text: >
+        Contenido base de Rise of Ix como módulo opcional: el tablero de Ix con sus losetas de Tecnología, el tablero
+        adicional de la CHOAM y los acorazados. Sus Líderes siguen disponibles en cualquier caso.
+    bene-tleilax-choice:
+      title: Los Bene Tleilax (Immortality)
+      text: >
+        Contenido base de Immortality como módulo opcional: el tablero Bene Tleilax, los tracks Tleilaxu y de
+        Investigación y sus cartas.
+    sardaukar-commanders-choice:
+      title: Comandantes Sardaukar (Bloodlines)
+      text: >
+        Contenido base de Bloodlines como módulo opcional: los Comandantes Sardaukar con sus Habilidades y sus cartas.
+        Sus Líderes y el Módulo Tecnológico también se usan sin él.
+    choam-module: { title: "Módulo CHOAM", text: "Módulo opcional incluido en la caja, combinable con otros módulos: añadid o no los contratos CHOAM. El reglamento aconseja jugar al menos una partida sin él." }
+    epic-game-mode:
+      title: Partida épica (Rise of Ix)
+      text: >
+        Módulo opcional de Rise of Ix para una partida multijugador más larga e intensa. Puede combinarse con los
+        demás módulos.
+    go-to-11-variant:
+      title: Hasta 11 (Immortality)
+      text: >
+        Variante opcional de Immortality para una partida algo más larga, sugerida para jugadores veteranos. Puede
+        combinarse con los demás módulos.
+    tech-module-choice:
+      title: Módulo Tecnológico (Bloodlines)
+      text: >
+        Miniexpansión opcional de Bloodlines (tecnología ixiana). Puede combinarse con los demás módulos, incluidos
+        CHOAM y Rise of Ix.
+    board:
+      title: Tablero
+      text: >
+        Coloca el tablero con la cara estándar para 1–4 jugadores boca arriba (la que aparece en el diagrama de
+        preparación del reglamento). Pon la ficha de **Muro Escudo** en su zona marcada debajo de la Refinería de
+        especia, y las **4 fichas de Alianza** en las casillas marcadas de los tracks de Influencia del Emperador, la
+        Cofradía Espacial, la Bene Gesserit y los Fremen.
+    conflict-deck:
+      title: Mazo de Conflicto
+      text: |
+        Separa las cartas de Conflicto según su reverso y forma un mazo de **10 cartas** en su espacio del tablero, de abajo arriba:
+
+        - las **4 cartas de Conflicto III**, barajadas;
+        - **5 cartas de Conflicto II**, repartidas al azar de entre las 9;
+        - **1 carta de Conflicto I**, repartida al azar de entre las 3.
+
+        Devuelve a la caja las cartas de Conflicto no utilizadas sin mirarlas.
+    cards:
+      title: Mazos de cartas
+      text: >
+        Baraja el mazo de Intriga y colócalo boca abajo junto al tablero. Baraja el mazo del Imperium, colócalo boca
+        abajo y reparte **5 cartas** boca arriba para formar la Fila del Imperium. Al lado, forma las dos pilas de la
+        Reserva: *Preparar el camino* y *La especia debe fluir*. Sin el Módulo CHOAM, deja fuera todas las cartas
+        marcadas para él.
+    leaders:
+      title: Líderes
+      text: >
+        Cada jugador toma un Líder (elegido o repartido al azar). Los Líderes muestran de 1 a 3 iconos de complejidad
+        tras su nombre: elige un Líder con un solo icono para una primera partida. Shaddam Corrino IV solo se usa con
+        el Módulo CHOAM.
+    bank:
+      title: Banco y recursos iniciales
+      text: >
+        Cada jugador baraja su **mazo inicial de 10 cartas** y lo coloca boca abajo a la izquierda de su Líder, y
+        luego toma **1 de agua**. Forma el banco con los solaris, la especia, el agua restante, los gusanos de arena
+        (de madera, de plástico o ambos) y las **4 fichas de Garfios de Hacedor**. Los recursos no son limitados:
+        sustitúyelos si se agotan.
+    player-colours:
+      title: Componentes de los jugadores
+      text: |
+        Cada jugador elige un color y toma todos sus componentes:
+
+        - **2 Agentes** sobre tu Líder; tu tercer Agente (el **Maestro de Espadas**) espera junto al tablero.
+        - Tu **marcador de puntuación** en el track de puntuación: en el **1** en una partida de 4 jugadores, si no en el 0.
+        - Tu **marcador de combate** en la casilla 0 del track de combate.
+        - **4 cubos** en la casilla inferior de los cuatro tracks de Influencia.
+        - Los otros **12 cubos** son tus tropas: pon **3** en la guarnición más cercana a ti.
+        - Guarda tus 3 Espías, 3 marcadores de Control y tu ficha de Consejero en tu suministro, a la vista de todos.
+    objectives:
+      title: Objetivos y jugador inicial
+      text: >
+        Baraja las cartas de Objetivo, quedándote solo con las que corresponden a vuestro número de jugadores
+        (marcadas 1-3P o 4/6P). Cada jugador roba una al azar y la coloca boca arriba en su suministro: su icono de
+        batalla cuenta como un Conflicto ganado para formar parejas. Quien tenga el Objetivo que muestra el
+        **marcador de jugador inicial** lo toma.
+    rivals:
+      title: Rivales
+      text: >
+        En solitario: te enfrentas a **2 Rivales**. Con dos jugadores: añade **1 Rival**, que siempre juega en segundo
+        lugar (el marcador de jugador inicial solo alterna entre los dos humanos). Cada Rival usa una carta de Rival y
+        el mazo de la Casa Hagal en lugar de una mano de cartas, empieza con 1 de agua y recibe su propio color,
+        tropas, Espías y marcadores. Sigue el suplemento de reglas de los Rivales para prepararlos y elegir un nivel
+        de dificultad.
+    six-player:
+      title: Partida por equipos de seis jugadores
+      text: >
+        Da la vuelta al tablero a su **cara para seis jugadores** (sin los tracks del Emperador ni de los Fremen a la
+        izquierda, con siluetas para las fichas de Maestro de Espadas; añade la casilla de Hacedor de Habbanya Erg).
+        Dos equipos de tres: **Muad'Dib** y **Shaddam Corrino IV** son siempre los Comandantes y se sientan uno frente
+        al otro; los dos Aliados de cada Comandante se sientan a ambos lados del Comandante enemigo, de modo que los
+        turnos alternan entre equipos. Un Aliado toma el marcador de jugador inicial. Prepara los mazos y tableros de
+        los Comandantes como se describe en el suplemento de Partidas de seis jugadores.
+    start:
+      title: Listos para jugar
+      text: "Revelad la primera carta de Conflicto y robad 5 cartas cada uno: ¡empieza la ronda 1!"
+
+score:
+  categories:
+    victory-points: { label: Puntos de victoria, hint: "Posición final de tu marcador en el marcador de puntuación" }
+  tiebreakRule: >
+    Los jugadores empatados comparan, en este orden, hasta que uno tenga más: **especia**, luego **solaris**,
+    luego **agua** y luego **tropas en su guarnición** (los acorazados no cuentan). Si sigue el empate, gana el
+    jugador empatado que haya hecho un turno de revelación más recientemente.
+
+play:
+  turn:
+    round-start:
+      title: 1. Inicio de ronda
+      text: >
+        Revela la carta superior de Conflicto. Si controlas la ubicación que indica, puedes desplegar 1 tropa de tu
+        suministro en el Conflicto. Todos roban **5 cartas**.
+    ix-round-start:
+      title: Losetas de Tecnología
+      text: Vuelve a poner boca arriba tus losetas de Tecnología giradas.
+    player-turns:
+      title: 2. Turnos de los jugadores
+      text: >
+        Desde el jugador inicial, en sentido horario: un **turno de Agente** (juega una carta, envía un Agente) o un
+        **turno de Revelación**. Una vez que has revelado, te saltas tus turnos hasta que todos hayan revelado.
+    rivals:
+      title: Turnos de los Rivales
+      text: >
+        Un Rival revela una carta de la Casa Hagal para enviar cada Agente y luego despliega hasta 2 tropas de su
+        guarnición en las casillas de Combate.
+    combat:
+      title: 3. Combate
+      text: >
+        Desde el jugador inicial, los jugadores con una unidad en el Conflicto juegan Intrigas de Combate o pasan,
+        hasta que todos pasen seguidos. Recompensas según la fuerza (3.er puesto solo con 4 o 6 jugadores); los
+        gusanos de arena duplican tu recompensa. El ganador se queda la carta y comprueba los iconos de batalla. Las
+        tropas vuelven al suministro y los gusanos de arena, al banco.
+    ix-dreadnoughts:
+      title: Acorazados tras el combate
+      text: >
+        Los acorazados nunca vuelven al suministro. El ganador con un acorazado en el Conflicto **debe** poner uno en
+        una ubicación de Control sin acorazado (hasta el final del siguiente Combate); sus otros acorazados y los de los
+        perdedores vuelven a la guarnición. Los acorazados que controlaban una ubicación desde la ronda anterior vuelven
+        ahora a su guarnición.
+    makers:
+      title: 4. Hacedores
+      text: >
+        Pon 1 de especia adicional en cada casilla de Hacedor (Desierto profundo, Cuenca de Hagga, Cuenca Imperial)
+        sin Agente.
+    recall:
+      title: 5. Retirada
+      text: >
+        Alguien con **10+ PV** o el mazo de Conflicto vacío: Final de partida (Intrigas de Final de partida y luego
+        gana quien tenga más PV). Si no, retirad los Agentes y pasad el marcador de jugador inicial en sentido horario.

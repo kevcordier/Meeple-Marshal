@@ -1,0 +1,27 @@
+# Tech Module (Bloodlines): steps grafted into the setup when it is chosen.
+steps:
+  - id: embassy
+    title: Ixian Embassy
+    text: >
+      Place the **Ixian Embassy** board next to the game board. Shuffle the **18 Tech tiles** face down into 3 stacks
+      of 6 on its spaces and turn the top tile of each face up. Without the CHOAM module, leave out *CHOAM Transports*
+      before shuffling (divide the tiles as evenly as possible). Shuffle the 2 Tech Module Intrigue cards and 2 Imperium
+      cards into their decks.
+  - id: with-rise-of-ix
+    title: Tech Module with Rise of Ix
+    text: >
+      With Rise of Ix, do not use the Ixian Embassy: shuffle all Tech tiles together and divide them into 3 stacks on
+      the Ix board. There is then no High Council discount, but Tech Negotiation works as usual.
+    when: { picked: { tech-tiles-choice: [tech-tiles] } }
+  - id: kota-odax
+    title: Kota Odax of Ix
+    text: With the Tech Module, any player may take Kota Odax of Ix as their Leader instead (optional).
+    when: { players: { max: 4 } }
+    after: leaders
+  - id: rivals
+    title: Rivals and the Tech Module
+    text: >
+      Solo only: shuffle the 4 Acquire Tech House Hagal cards in (not with Rise of Ix, whose own cards are used) and
+      you may use Kota Odax of Ix as a Rival.
+    when: { players: { max: 1 } }
+    after: rivals

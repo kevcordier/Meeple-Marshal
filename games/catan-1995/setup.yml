@@ -1,0 +1,430 @@
+# One map per game: the two base layouts, or a scenario of Seafarers, Traders & Barbarians or Explorers & Pirates.
+# Cities & Knights and the Traders & Barbarians variants can be combined with a map: yes/no modules (modules/<id>/).
+# 5–6 players need the 5–6 Player Extension (and the matching extension of each expansion in play).
+pools:
+  board:
+    - { id: beginner, name: Starting map for beginners, description: "Fixed, balanced layout with the starting settlements and roads already placed. Recommended for a first game (3–4 players)." }
+    - { id: variable, name: Variable island, description: "Random terrain, harbours and number tokens, then everyone places their starting pieces in turn." }
+    - { id: sf-new-shores, name: "Seafarers 1: Heading for New Shores", expansion: seafarers, description: "Main island plus small islands with gold fields. 1 bonus point for your first settlement on a small island. 13 points." }
+    - { id: sf-four-islands, name: "Seafarers 2: The Four Islands", expansion: seafarers, description: "Start on 1 or 2 islands of your choice, then score bonus points for each foreign island you settle. 12 points (Six Islands with 5–6 players)." }
+    - { id: sf-fog-island, name: "Seafarers 3: The Fog Island", expansion: seafarers, description: "Explore the fog: the hexes are revealed when a ship or road reaches them. 12 points." }
+    - { id: sf-through-the-desert, name: "Seafarers 4: Through the Desert", expansion: seafarers, description: "A desert belt splits the island: 1 bonus point for your first settlement beyond it or on a small island. 12 points." }
+    - { id: sf-forgotten-tribe, name: "Seafarers 5: The Forgotten Tribe", expansion: seafarers, description: "Reach the islands of the Forgotten Tribe with ships to collect their gifts: victory points, development cards and harbours. 13 points." }
+    - { id: sf-cloth-for-catan, name: "Seafarers 6: Cloth for Catan", expansion: seafarers, description: "Link your ships to the villages of the Forgotten Tribe to receive cloth: 2 cloth = 1 point. 14 points." }
+    - { id: sf-pirate-islands, name: "Seafarers 7: The Pirate Islands", expansion: seafarers, description: "Build warships, survive the pirate fleet and conquer the pirate fortress of your colour. 10 points + your fortress." }
+    - { id: sf-wonders-of-catan, name: "Seafarers 8: The Wonders of Catan", expansion: seafarers, description: "Race to build one of the Wonders of Catan, level by level. Finish it, or lead the wonder race with 10 points." }
+    - { id: sf-new-world, name: "Seafarers 9: New World", expansion: seafarers, description: "Random archipelago built from scratch. 1 bonus point for your first settlement on a foreign island. 12 points." }
+    - { id: tb-fishing, name: "Traders & Barbarians: Fishing on Catan", expansion: traders-and-barbarians, description: "A lake and fishing grounds produce fish tokens to spend on special actions. Beware the old boot. 10 points." }
+    - { id: tb-rivers, name: "Traders & Barbarians: Rivers of Catan", expansion: traders-and-barbarians, description: "Two rivers to bridge, gold for building along them, and a bonus (or penalty) for the richest and poorest. 10 points." }
+    - { id: tb-merchant-trains, name: "Traders & Barbarians: Merchant Trains", expansion: traders-and-barbarians, description: "Wagon trains leave the watering hole; vote with wool and grain on where they go. Buildings between wagons score more. 12 points." }
+    - { id: tb-barbarian-attack, name: "Traders & Barbarians: Barbarian Attack", expansion: traders-and-barbarians, description: "Every building lures barbarians onto the coast; send knights to capture them. 12 points." }
+    - { id: tb-traders-and-barbarians, name: "Traders & Barbarians: Traders & Barbarians", expansion: traders-and-barbarians, description: "Drive your wagon between the castle, quarry and glassworks to deliver commodities, despite the barbarians. 13 points." }
+    - { id: ep-land-ho, name: "Explorers & Pirates 1: Land Ho!", expansion: explorers-and-pirates, description: "Introductory scenario: harbour settlements, ships and settlers to discover two unexplored areas. 8 points." }
+    - { id: ep-pirate-lairs, name: "Explorers & Pirates 2: Pirate Lairs", expansion: explorers-and-pirates, description: "Mission: send crews to capture the pirate lairs hidden on the gold fields. 12 points." }
+    - { id: ep-fish-for-catan, name: "Explorers & Pirates 3: Fish for Catan", expansion: explorers-and-pirates, description: "Missions: pirate lairs, and fish hauls to deliver to the Council of Catan. 15 points." }
+    - { id: ep-spices-for-catan, name: "Explorers & Pirates 4: Spices for Catan", expansion: explorers-and-pirates, description: "Missions: fish hauls, and spices traded in villages that grant lasting advantages. 15 points." }
+    - { id: ep-explorers-and-pirates, name: "Explorers & Pirates 5: Explorers & Pirates", expansion: explorers-and-pirates, description: "The full game with all three missions. 17 points." }
+  # Optional modules (yes/no): the item with a modules/<id>/ folder brings its steps.
+  cities-knights-choice:
+    - { id: no-cities-knights, name: Without Cities & Knights, expansion: cities-and-knights }
+    - { id: cities-knights, name: Cities & Knights, expansion: cities-and-knights, description: "Commodities, city improvements, knights and the barbarian ship; progress cards replace development cards. 13 points." }
+  event-cards-choice:
+    - { id: no-event-cards, name: Dice, expansion: traders-and-barbarians }
+    - { id: event-cards, name: Catan Event Cards, expansion: traders-and-barbarians, description: "A deck of event cards replaces the production dice, for a steadier spread of numbers." }
+  friendly-robber-choice:
+    - { id: no-friendly-robber, name: Usual robber, expansion: traders-and-barbarians }
+    - { id: friendly-robber, name: The Friendly Robber, expansion: traders-and-barbarians, description: "The robber spares players who have only 2 points." }
+  harbors-choice:
+    - { id: no-harbors, name: Without Harbors of Catan, expansion: traders-and-barbarians }
+    - { id: harbors-of-catan, name: Harbors of Catan, expansion: traders-and-barbarians, description: "A Strongest Ports tile worth 2 points; one more point needed to win." }
+
+steps:
+  - id: board
+    title: Island layout
+    text: Choose how the island is built for this game.
+    choose: { pool: board, count: 1 }
+
+  - id: two-players
+    title: Two players
+    text: >
+      Catan is played by 3 to 4 (or 5–6) players. With 2, use the **Catan for Two** rules of Traders & Barbarians
+      or an Explorers & Pirates scenario, which have their own two-player rules.
+    when: { players: { max: 2 } }
+
+  - id: five-six-players
+    title: Five or six players
+    text: >
+      You need the **5–6 Player Extension**, plus the 5–6 extension of each expansion in play (Seafarers,
+      Cities & Knights, Traders & Barbarians, Explorers & Pirates).
+    when: { players: { min: 5 } }
+
+  - id: frame
+    title: Frame
+    text: >
+      Assemble the 6 sea frame pieces by matching the numbers at their ends (1 with 1, 2 with 2…).
+    when: { picked: { board: [beginner, variable] } }
+
+  - id: beginner-map
+    title: Starting map
+    text: >
+      Following the beginner map shown in the rulebook, put the frame together exactly as pictured,
+      lay the **19 terrain hexes**, the harbours and the number tokens in their printed spots.
+      Each colour in play places its **2 settlements and 2 roads** where the map shows them.
+    when: { picked: { board: [beginner] }, players: { max: 4 } }
+
+  - id: beginner-three-players
+    title: Three players
+    text: "Nobody plays the **red** position of the starting map: leave its pieces in the box."
+    when: { picked: { board: [beginner] }, players: { max: 3 } }
+
+  - id: beginner-five-six
+    title: Starting map and 5–6 players
+    text: >
+      The beginner map is only for 3–4 players. With 5 or 6, build the larger variable island of the
+      5–6 Player Extension instead (next step), then place your starting pieces in 2 rounds as for the variable
+      island: highest roll starts, settlement + road clockwise, then counterclockwise for the second settlement,
+      which gives the starting resources.
+    when: { picked: { board: [beginner] }, players: { min: 5 } }
+
+  - id: variable-terrain
+    title: Terrain hexes
+    text: >
+      Shuffle the 19 terrain hexes face down (4 forest, 4 pasture, 4 fields, 3 hills, 3 mountains,
+      1 desert) and lay them face up inside the frame: a centre hex, a ring of 6, then an outer ring of 12.
+    when: { picked: { board: [variable] }, players: { max: 4 } }
+
+  - id: variable-harbours
+    title: Harbours
+    text: >
+      Place the **9 harbour pieces** at random, one on each harbour spot of the frame
+      (or simply shuffle the order of the frame pieces for a lighter variation).
+    when: { picked: { board: [variable] }, players: { max: 4 } }
+
+  - id: variable-numbers
+    title: Number tokens
+    text: >
+      Lay out the 18 number tokens letter side up. Starting from a corner hex of the island, place them
+      in **alphabetical order**, spiralling **counterclockwise** towards the centre, and **skip the desert**.
+
+      For a fully random layout instead, place them in any order but make sure no two red numbers
+      (**6** and **8**) are on adjacent hexes; swap tokens if needed.
+    when: { picked: { board: [variable] }, players: { max: 4 } }
+
+  - id: five-six-board
+    title: Larger island (5–6 players)
+    text: >
+      Insert the 4 extension frame pieces in the base frame: a sea piece at joints 2 and 6, the 2:1 wool harbour
+      at joint 3 and the 3:1 harbour at joint 5. Shuffle all **30 terrain hexes** (base + extension) face down,
+      lay them out as shown in the extension rulebook, then turn them face up without changing their order.
+      Place the **11 harbour pieces** at random. Use only the **28 number tokens of the extension** (A to Zc):
+      from a corner hex, in alphabetical order, spiralling counterclockwise towards the centre, skipping the
+      deserts. The robber starts on either desert.
+    when: { picked: { board: [variable, beginner] }, players: { min: 5 } }
+
+  - id: seafarers-board
+    title: Seafarers frame and harbours
+    text: >
+      Build the frame from the Seafarers pieces and the base frame pieces turned to their **all-sea side** (their
+      printed harbours are not used). Lay the hexes and number tokens exactly as the scenario diagram shows, then
+      shuffle the scenario's **harbour tokens** face down and place them at random on the marked spots. Never use the
+      small base harbour pieces with Seafarers. Each player also takes the **15 ships** of their colour; the black
+      **pirate** ship waits beside the board.
+    when: { picked: { board: [sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world] } }
+
+  - id: seafarers-five-six
+    title: Seafarers with 5–6 players
+    text: >
+      Use the diagram and component table of the same scenario in the **Seafarers 5–6 Player Extension** booklet
+      (The Four Islands becomes **The Six Islands**). Its rules are otherwise those of the 3–4 player scenario.
+    when: { picked: { board: [sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world] }, players: { min: 5 } }
+
+  - id: sf-new-shores-setup
+    title: Heading for New Shores
+    text: >
+      Build the main island like a variable base island, then the small islands of the diagram (9 harbour tokens:
+      5 special 2:1, 4 generic 3:1). Keep **4 Catan chits** (8 with 5–6 players) for the bonus points. The robber
+      starts in the desert, the pirate on the marked sea hex. Starting settlements go on the main island.
+    when: { picked: { board: [sf-new-shores] } }
+
+  - id: sf-four-islands-setup
+    title: The Four Islands
+    text: >
+      Lay out the 4 islands of the diagram (10 harbour tokens: 5 special 2:1, 5 generic 3:1) and keep **20 Catan
+      chits**. The robber starts on a desert, the pirate on the marked sea hex. You may place your 2 starting
+      settlements on the same island or on two different ones: they become your **home islands**.
+    when: { picked: { board: [sf-four-islands] } }
+
+  - id: sf-fog-island-setup
+    title: The Fog Island
+    text: >
+      Lay out the big island, the small gold field islands and the visible sea hexes. Leave the **fog** spaces
+      empty: shuffle their hexes face down in one stack and their number tokens face down in another. The robber
+      starts on a gold field island, the pirate on the marked sea hex. Starting settlements go on the big island.
+    when: { picked: { board: [sf-fog-island] } }
+
+  - id: sf-through-the-desert-setup
+    title: Through the Desert
+    text: >
+      Lay out the map of the diagram and keep **4 Catan chits**. The desert belt cuts off a small strip of land:
+      it and the small islands are **foreign areas**. Starting settlements go on the bigger part of the main
+      island. The robber starts on a desert, the pirate on the marked sea hex.
+    when: { picked: { board: [sf-through-the-desert] } }
+
+  - id: sf-forgotten-tribe-setup
+    title: The Forgotten Tribe
+    text: >
+      Lay out the map. Put the **8 Catan chits** on the marked coastlines, the **6 harbour tokens** face down on their
+      spots (then turn them face up) and the top **4 development cards** face down on their spots. The small islands
+      get no number token. The robber starts on any desert, the pirate on the marked sea hex. Starting settlements go
+      on the main island.
+    when: { picked: { board: [sf-forgotten-tribe] } }
+
+  - id: sf-cloth-for-catan-setup
+    title: Cloth for Catan
+    text: >
+      Lay out the map and place **2 number tokens on each of the 4 small islands**, right on an intersection: each is
+      a village of the Forgotten Tribe. Put **5 Catan chits** (bolts of cloth) next to each village and 10 more as a
+      general supply. The robber starts on the fields hex numbered 12, the pirate on the marked sea hex. After the 2
+      usual placement rounds, everyone places a **third settlement**, starting with the last player and going
+      clockwise; starting resources come from this third settlement.
+
+      With 5–6 players: 12 villages of 5 chits each, a general supply of 10, and the robber starts on the fields hex
+      numbered 11.
+    when: { picked: { board: [sf-cloth-for-catan] } }
+
+  - id: sf-pirate-islands-setup
+    title: The Pirate Islands
+    text: >
+      Lay out the map. Build the **pirate fortresses** of the western islands: 3 Catan chits under a settlement of the
+      matching colour. Each colour in play also places 1 settlement and 1 ship on the eastern island as shown. The
+      black ship is the **pirate fleet**; there is no robber, and the Longest Trade Route and Largest Army cards are
+      not used. After the 2 usual placement rounds on the eastern island, everyone has 3 settlements there.
+
+      3 players: remove the white pieces and the victory point cards. 4 players: victory point cards count as
+      knights. 5 players: do not use the brown pieces.
+    when: { picked: { board: [sf-pirate-islands] } }
+
+  - id: sf-wonders-of-catan-setup
+    title: The Wonders of Catan
+    text: >
+      Lay out the map, put the **Wonder cards** beside the board and give each player **1 Catan chit**. No starting
+      settlement may go on the small islands, the coloured squares or the exclamation-mark intersections. The robber
+      starts on a desert; there is no pirate. With 5–6 players, 7 wonders are available instead of 5.
+    when: { picked: { board: [sf-wonders-of-catan] } }
+
+  - id: sf-new-world-setup
+    title: New World
+    text: >
+      Shuffle the listed hexes face down and lay them out at random in the frame, then place the number tokens at
+      random on the land hexes (no two **6**/**8** side by side: redraw if needed). Starting with the oldest player,
+      each player places a harbour token where land meets sea. The robber and the pirate start on the frame. You
+      may place your 2 starting settlements on one or two islands: they become your **home islands**.
+    when: { picked: { board: [sf-new-world] } }
+
+  - id: tb-fishing-setup
+    title: Fishing on Catan
+    text: >
+      Build a variable island, but replace the desert with the **lake**: place it and 6 random hexes in the inner
+      area, the other 12 hexes around them. Put a random **fishing ground** on each of the 6 marked coastal spots of
+      the frame. Mix the fish tokens and the **old boot** face down. The robber starts off the board. A player whose
+      second settlement touches a fishing ground or the lake also draws 1 fish token.
+    when: { picked: { board: [tb-fishing] } }
+
+  - id: tb-rivers-setup
+    title: Rivers of Catan
+    text: >
+      Return 2 hills, 2 pastures, 2 mountains and 1 desert to the box. Place the **2 river tiles** as shown and the
+      remaining hexes at random. Set aside the **2** token, place the others as usual skipping the swamps, then put
+      the 2 on the hex holding the 12. The robber starts on a swamp. Each player takes **3 bridges**, a building
+      costs aid and a **Poor Catanian** tile. During placement, roads may not use bridge sites; take **1 gold** for
+      each settlement or road placed on a river tile.
+    when: { picked: { board: [tb-rivers] } }
+
+  - id: tb-merchant-trains-setup
+    title: Merchant Trains
+    text: >
+      Return the desert to the box, put the **watering hole** in the centre and the other hexes at random around it.
+      The **trade wagons** and the robber wait beside the board (the robber enters on the first 7 or knight).
+    when: { picked: { board: [tb-merchant-trains] } }
+
+  - id: tb-barbarian-attack-setup
+    title: Barbarian Attack
+    text: >
+      Return 1 forest, the **11** token, the base development cards, the Largest Army card and the robber to the box.
+      Place the **castle** and the desert as shown; 2 hills, 2 forests, 3 pastures, 2 fields and 1 mountains at
+      random on the coast; 1 hills, 1 forest, 1 pasture, 2 fields and 2 mountains inside. Place the number tokens as
+      shown, then 1 barbarian on the 2 and 1 on the 12. Shuffle this scenario's development cards. Each player takes
+      their **6 knights**. Your **second placement is a city**: take 1 resource per adjacent hex.
+    when: { picked: { board: [tb-barbarian-attack] } }
+
+  - id: tb-traders-and-barbarians-setup
+    title: Traders & Barbarians
+    text: >
+      Return 1 pasture, 1 fields, 1 desert, the **2** and **12** tokens, the base development cards, the Longest Road
+      card and the robber to the box. Place the **castle, quarry and glassworks**, the 9 **X** markers and 3
+      barbarians as shown (sides without paths against the frame), number the other hexes as usual. Stack the
+      commodity tokens by their hex. Shuffle this scenario's development cards. Each player takes **5 gold**, a
+      wagon board with its cube on the leftmost hole, and a wagon. Your **second placement is a city** (1 resource per
+      adjacent hex), and your wagon starts on it.
+    when: { picked: { board: [tb-traders-and-barbarians] } }
+
+  - id: tb-five-six
+    title: Traders & Barbarians with 5–6 players
+    text: >
+      Use the board of the same scenario in the **Traders & Barbarians 5–6 Player Extension** (2 lakes for fishing,
+      2 oases for the merchant trains, extra castle hex, quarries and glassworks…). The turn uses the **paired
+      players** rules of the 2023 5–6 extension.
+    when: { picked: { board: [tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] }, players: { min: 5 } }
+
+  - id: ep-board
+    title: Explorers & Pirates board
+    text: >
+      Build the frame of the scenario from the base pieces (face down) and the lettered Explorers & Pirates pieces,
+      as shown in the scenario example. The west is the **starting island**; the two **unexplored areas** in the east
+      are filled face down: green-moon hexes in the north, orange-sun hexes in the south, each with its own face-down
+      stack of number tokens. Put the resource cards, dice and **gold** in the supply. No development cards, no
+      Longest Road or Largest Army, no cities and no robber.
+    when: { picked: { board: [ep-land-ho, ep-pirate-lairs, ep-fish-for-catan, ep-spices-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-land-ho-setup
+    title: Land Ho!
+    text: >
+      Lay the base hexes and number tokens on the starting island exactly as shown. Each player takes 5 settlements,
+      15 roads, 4 harbour settlements, 3 ships, 2 settlers, **2 gold** and a building costs card. Starting positions
+      are fixed: each colour places 1 harbour settlement, 1 settler ship, 1 settlement and 1 road as shown. Take 1
+      resource per hex next to your settlement. 3 players: leave out the fourth colour. 2 players: the unused colours
+      stay as obstacles (only their settler ships are removed).
+    when: { picked: { board: [ep-land-ho] } }
+
+  - id: ep-missions-setup
+    title: Missions and pieces
+    text: >
+      Each player takes 5 settlements, 15 roads, 4 harbour settlements, 3 ships, 2 settlers, 9 crews, 1 pirate ship,
+      **2 gold** and one marker per mission. Put the mission cards of the scenario and their victory point cards
+      beside the board, with every marker on the **S** space. Lay the starting island as the scenario shows (from
+      scenario 3 on, its terrain hexes are shuffled; the number tokens stay as shown).
+    when: { picked: { board: [ep-pirate-lairs, ep-fish-for-catan, ep-spices-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-pirate-lairs-setup
+    title: Pirate Lairs
+    text: >
+      Add the 3 gold field hexes of each colour to the matching unexplored area. Shuffle the **6 pirate lair tokens**
+      number side down into a stack.
+    when: { picked: { board: [ep-pirate-lairs, ep-fish-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-fish-setup
+    title: Fish for Catan
+    text: >
+      Replace sea hex D1 with the **Council of Catan** hex (D2). Add the fish shoal hexes to the unexplored areas and
+      put the **6 fish hauls** beside the board, then roll a die: if it matches a discovered fish shoal, place a haul
+      there.
+    when: { picked: { board: [ep-fish-for-catan, ep-spices-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-spices-setup
+    title: Spices for Catan
+    text: Add the spice hexes to the unexplored areas and put the **24 spice sacks** beside the board.
+    when: { picked: { board: [ep-spices-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-free-setup
+    title: Free placement
+    text: >
+      In the usual placement order, each player places a **harbour settlement** (on a circled intersection) and then a
+      **settlement**, both without roads. Take 1 resource per hex next to your settlement. The last player to place
+      then places a road next to their settlement and a **settler ship** next to their harbour settlement; the others
+      follow clockwise. With 2 players, each also places a neutral harbour settlement and then a neutral settlement.
+    when: { picked: { board: [ep-pirate-lairs, ep-fish-for-catan, ep-spices-for-catan, ep-explorers-and-pirates] } }
+
+  - id: ep-five-six
+    title: Explorers & Pirates with 5–6 players
+    text: >
+      With the **Explorers & Pirates 5–6 Player Extension** (scenarios 2 to 5 only), build the larger board of the
+      scenario from the base game, 5–6 and Explorers & Pirates pieces: 21 land hexes face up at random in the white
+      area with the number discs as shown, the **parrot** and **goose** hexes face down in their areas, sea hexes
+      elsewhere. Mission tracks replace some 3-hex frame pieces, and each mission gives a bonus victory point tile.
+      The highest roll takes the **player 1** marker, the third player to their left the **player 2** marker
+      (paired players).
+    when: { picked: { board: [ep-pirate-lairs, ep-fish-for-catan, ep-spices-for-catan, ep-explorers-and-pirates] }, players: { min: 5 } }
+
+  - id: supply
+    title: Supply
+    text: >
+      Sort the **resource cards** into 5 face-up stacks beside the board. Shuffle the **25 development
+      cards** and put them face down next to them. Place the **Longest Road** and **Largest Army** cards
+      and the 2 dice beside the board, and put the **robber** on the desert.
+    when: { picked: { board: [beginner, variable, sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+
+  - id: five-six-supply
+    title: Extension cards (5–6 players)
+    text: >
+      Add the extension's **25 resource cards** and **9 development cards** to the base ones, and give the 2 new
+      colours (green and brown) their pieces and building costs cards.
+    when: { players: { min: 5 }, picked: { board: [beginner, variable, sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+
+  - id: players
+    title: Player pieces
+    text: >
+      Each player picks a colour and takes its **5 settlements, 4 cities and 15 roads** (no more, no less)
+      and a building costs card. Keep your pieces in front of you.
+    when: { picked: { board: [beginner, variable, sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+
+  - id: cities-knights-choice
+    title: Cities & Knights
+    text: Play with Cities & Knights? It works best with the base island or a Seafarers scenario without fog or many small islands.
+    choose: { pool: cities-knights-choice, count: 1 }
+    when: { expansion: cities-and-knights }
+
+  - id: event-cards-choice
+    title: Catan Event Cards
+    text: Replace the production dice with the event deck?
+    choose: { pool: event-cards-choice, count: 1 }
+    when: { expansion: traders-and-barbarians }
+
+  - id: friendly-robber-choice
+    title: The Friendly Robber
+    text: Play with the friendly robber variant?
+    choose: { pool: friendly-robber-choice, count: 1 }
+    when: { expansion: traders-and-barbarians }
+
+  - id: harbors-choice
+    title: Harbors of Catan
+    text: Play with the Strongest Ports bonus?
+    choose: { pool: harbors-choice, count: 1 }
+    when: { expansion: traders-and-barbarians }
+
+  - id: catan-for-two
+    title: Catan for Two
+    text: >
+      Build a variable island. Each player takes **5 trade tokens**; the other 10 go beside the board. The pieces of
+      2 unused colours become **neutral players**: place 1 neutral settlement (without road) for each on the spots
+      shown in the Traders & Barbarians rulebook, then place your own pieces as usual. Take 2 trade tokens for each of
+      your settlements on the desert and 1 for each on the coast.
+    when: { players: { max: 2 }, expansion: traders-and-barbarians, picked: { board: [variable, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+
+  - id: beginner-start
+    title: Starting resources and first player
+    text: >
+      Each player takes 1 resource card for every terrain hex next to their settlement marked with a
+      **white star**. The **oldest player** goes first.
+    when: { picked: { board: [beginner] }, players: { max: 4 } }
+
+  - id: placement-round-one
+    title: Placement, round one
+    text: >
+      Everyone rolls both dice: the highest roll is the starting player. Going **clockwise**, each player
+      places **1 settlement** on a free intersection and **1 road** touching it. The **distance rule**
+      already applies: no settlement next to another one.
+    when: { picked: { board: [variable, sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+
+  - id: placement-ships
+    title: Starting with a ship
+    text: A starting settlement on the coast may get a **ship** instead of a road.
+    when: { picked: { board: [sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world] } }
+
+  - id: placement-round-two
+    title: Placement, round two
+    text: >
+      The last player of round one starts, then play goes **counterclockwise**: each player places a
+      **second settlement** (anywhere, it need not connect to the first) and a road touching it.
+      Right away, take 1 resource card for each terrain hex next to this second settlement.
+      The starting player, who placed last, takes the first turn.
+    when: { picked: { board: [variable, sf-new-shores, sf-four-islands, sf-fog-island, sf-through-the-desert, sf-forgotten-tribe, sf-cloth-for-catan, sf-pirate-islands, sf-wonders-of-catan, sf-new-world, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }

@@ -1,0 +1,41 @@
+name: Catan
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 13
+players: { min: 2, max: 6 }   # base game 3–4; 5–6 with the 5–6 extensions; 2 with Catan for Two (T&B) or Explorers & Pirates
+duration: { min: 60, max: 120 }
+age: 10
+solo: false
+complexity: medium   # BGG weight ≈ 2.3 (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/catan-1995/
+website: https://www.catan.com/catan
+coverCredit: Box art © Catan GmbH / Catan Studio
+description: >
+  Settle the island of Catan: roll the dice to harvest brick, lumber, wool, grain
+  and ore, trade with your neighbours and the harbours, and spend your resources on
+  roads, settlements and cities. The first to reach 10 victory points on their turn wins.
+  By Klaus Teuber (KOSMOS, 1995).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/13/catan/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 1995
+designers: [Klaus Teuber]
+artists: [Volkan Baga, Tanja Donner, Pete Fenlon, Jason Hawkins, Eric Hibbeler, Michaela Kienle, Andreas Klober, Harald Lieske, Michael Menzel, Marion Pott, Quentin Regnes, Andreas Resch, Matt Schwabel, Klaus Teuber, Stephen Graham Walsh]
+publishers: [KOSMOS]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [economic, negotiation, trading, dice, route-building, hand-management, family, strategy]
+# Rules source: Catan Studio 5th edition rulebook (© 2020 Catan GmbH), via rulespal.com/catan/rulebook and its linked PDF.
+# Expansion rules: RulesPal transcriptions of the Catan Studio rulebooks (Seafarers, Cities & Knights, Traders &
+# Barbarians 2023 edition, Explorers & Pirates, and the 5–6 player extensions).
+# Maps (base layouts and every expansion scenario) are one pool (board); Cities & Knights and the Traders &
+# Barbarians variants are yes/no modules. Scenarios, promos, Geographies and fan expansions are not covered.
+# bggId of the expansions: 5–6 extensions and Explorers & Pirates given by the user (BGG links); Seafarers,
+# Cities & Knights and Traders & Barbarians not contradicted by the user, not checked on BGG from this environment.
+expansions:
+  - { id: five-six-players, name: 5–6 Player Extension, bggId: 2807 }
+  - { id: seafarers, name: Seafarers, bggId: 325 }
+  - { id: seafarers-five-six, name: Seafarers – 5–6 Player Extension, bggId: 4103 }
+  - { id: cities-and-knights, name: Cities & Knights, bggId: 926 }
+  - { id: cities-and-knights-five-six, name: Cities & Knights – 5–6 Player Extension, bggId: 4101 }
+  - { id: traders-and-barbarians, name: Traders & Barbarians, bggId: 27760 }
+  - { id: traders-and-barbarians-five-six, name: Traders & Barbarians – 5–6 Player Extension, bggId: 34691 }
+  - { id: explorers-and-pirates, name: Explorers & Pirates, bggId: 135378 }
+  - { id: explorers-and-pirates-five-six, name: Explorers & Pirates – 5–6 Player Extension, bggId: 144419 }

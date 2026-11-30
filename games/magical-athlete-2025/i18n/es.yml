@@ -1,0 +1,173 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Racer names are kept in English (no `name` key).
+name: Magical Athlete
+description: >
+  Una carrera de tirar y mover llena de caos. Elige en draft un equipo de cuatro
+  corredores, cada uno con un poder disparatado que rompe las reglas, y luego
+  envía uno a cada una de las cuatro carreras: tira, mueve y mira cómo chocan los
+  poderes. Solo puntúan los dos primeros en cruzar la meta, y las últimas carreras
+  valen más. De Richard Garfield y Takashi Ishida (CMYK, 2025).
+setup:
+  pools:
+    racers:
+      alchemist: { description: "Si saca un 1 o un 2 en su movimiento principal, puede mover 4 en su lugar." }
+      baba-yaga: { description: "Hace tropezar a cualquier corredor que se detenga en su casilla y a cualquier corredor en cuya casilla se detenga ella." }
+      banana: { description: "Hace tropezar a todo corredor que la adelante." }
+      blimp: { description: "+3 a su movimiento principal si empieza su turno antes de la segunda curva del circuito; -1 cuando está en ella o la ha pasado." }
+      centaur: { description: "Cada corredor al que adelanta retrocede 2 (nunca por detrás de la casilla de Salida)." }
+      cheerleader: { description: "Antes de su movimiento principal, puede hacer que el corredor o corredores en último lugar muevan 2; si lo hace, después mueve 1." }
+      coach: { description: "Cada corredor en su casilla, incluido él mismo, obtiene +1 a su movimiento principal." }
+      copycat: { description: "Siempre tiene el poder del corredor que va en cabeza en ese momento (elige en caso de empate)." }
+      dicemonger: { description: "Cualquier corredor puede volver a tirar su movimiento principal una vez por turno; cada vez que otro corredor lo hace, mueve 1." }
+      duelist: { description: "Cuando un corredor comparte su casilla, puede desafiarlo a un duelo: ambos tiran y la tirada más alta mueve 2 (gana los empates)." }
+      egg: { description: "Antes de su carrera, roba 3 cartas de corredor del mazo y se queda con el poder de una de ellas." }
+      flip-flop: { description: "Puede renunciar a tirar su movimiento principal para intercambiar su posición con otro corredor." }
+      genius: { description: "Predice la tirada de su movimiento principal; si acierta, juega otro turno después de este." }
+      gunk: { description: "Todos los demás corredores obtienen -1 a su movimiento principal." }
+      hare: { description: "+2 a su movimiento principal, pero se salta su movimiento principal si empieza su turno solo en cabeza." }
+      heckler: { description: "Cuando un corredor termina su turno a 1 casilla o menos de donde lo empezó, mueve 2." }
+      huge-baby: { description: "Ningún otro corredor puede estar en su casilla (salvo en la Salida): se quedan en la casilla de detrás." }
+      hypnotist: { description: "Antes de su movimiento principal, puede teletransportar a otro corredor a su propia casilla." }
+      inchworm: { description: "Cuando otro corredor saca un 1 en su movimiento principal, se salta ese movimiento y él mueve 1." }
+      lackey: { description: "Cuando otro corredor saca un 6 en su movimiento principal, él mueve 2 antes que ese corredor." }
+      leaptoad: { description: "Al moverse, se salta (no cuenta) las casillas ocupadas por corredores." }
+      legs: { description: "Puede renunciar a tirar y mover 5 como movimiento principal." }
+      lovable-loser: { description: "Antes de su movimiento principal, toma una ficha de 1 punto si está solo en último lugar." }
+      magician: { description: "Puede volver a tirar su movimiento principal hasta dos veces y debe quedarse con la última tirada." }
+      mastermind: { description: "En su primer turno, predice el ganador de la carrera; si acierta, la carrera termina de inmediato y él queda 2.º." }
+      mouth: { description: "Cuando se detiene en una casilla con exactamente otro corredor, ese corredor queda eliminado de la carrera." }
+      party-animal: { description: "Antes de su movimiento principal, todos los corredores mueven 1 hacia él; +1 a su movimiento principal por cada otro corredor en su casilla." }
+      rocket-scientist: { description: "Tras tirar su movimiento principal, puede mover el doble de la tirada y después tropieza." }
+      romantic: { description: "Cuando cualquier corredor se detiene en una casilla con exactamente otro corredor, mueve 2." }
+      scoocher: { description: "Mueve 1 cada vez que el poder de otro corredor surte efecto." }
+      sisyphus: { description: "Empieza su carrera con 4 fichas de puntos; con un 6 en su movimiento principal, vuelve teletransportado a la Salida y pierde 1 ficha en lugar de moverse." }
+      skipper: { description: "Cuando alguien saca un 1 en su movimiento principal, juega el siguiente turno; después el juego sigue por su izquierda." }
+      stickler: { description: "Los demás corredores solo pueden cruzar la meta con un movimiento exacto; si se pasarían, no se mueven." }
+      suckerfish: { description: "Cuando un corredor en su casilla se mueve, puede moverse con él hasta su nueva casilla." }
+      third-wheel: { description: "Antes de su movimiento principal, puede teletransportarse a cualquier casilla con exactamente 2 corredores." }
+      twin: { description: "Antes de su carrera, puede copiar el poder de un corredor que haya ganado una carrera anterior." }
+  steps:
+    track:
+      title: Circuito
+      text: >
+        Coloca el circuito en el centro de la mesa, con la cara **Mild Mile** hacia arriba. Las carreras alternan
+        circuito: Mild, Wild, Mild, Wild (o acordad otro calendario, o un único circuito, antes de empezar la partida).
+    point-chips:
+      title: Fichas de puntos
+      text: >
+        Vacía la bolsa de fichas de puntos. Forma una pila con los 4 trofeos de oro y otra con las 4 escarapelas de
+        plata, cada una ordenada con el valor más alto abajo. Deja las fichas de bronce cerca como reserva.
+    racers:
+      title: Mazo y fichas de corredores
+      text: Baraja las 36 cartas de corredor para formar un mazo y extiende las fichas de corredor junto al circuito.
+    dice:
+      title: Dados
+      text: Da un dado a cada jugador.
+    dice-2p:
+      title: Dados (2 jugadores)
+      text: Da dos dados a cada jugador, uno por cada corredor en el circuito.
+    draft-order:
+      title: Tirada para el draft
+      text: >
+        Todos tiran su dado: quien saque más elige primero en el draft. En caso de empate, gana la siguiente tirada
+        más alta; si empatan todos, volved a tirar.
+    line-2p:
+      title: Fila de draft (2 jugadores)
+      text: >
+        Toma estas 16 cartas de corredor del mazo. Coloca las 8 primeras boca arriba y repártelas en draft en
+        serpiente (A B B A A B B A); después coloca las otras 8 y elígelas en el orden inverso (B A A B B A A B).
+        Cada jugador termina con **8 corredores**.
+    line-3p:
+      title: Fila de draft (3 jugadores)
+      text: &draft >
+        Toma estas cartas de corredor del mazo. Coloca la primera mitad boca arriba en fila y repártela en draft en
+        serpiente: en el sentido de las agujas del reloj desde el jugador inicial; después el último jugador vuelve a
+        elegir y el orden regresa en sentido contrario, hasta que todos tengan 2 corredores. Coloca la segunda mitad
+        y haz el draft en serpiente del mismo modo, empezando por el jugador a la izquierda del jugador inicial. Cada
+        jugador termina con **4 corredores**, que guarda como mano oculta.
+    line-4p:
+      title: Fila de draft (4 jugadores)
+      text: *draft
+    line-5p:
+      title: Fila de draft (5 jugadores)
+      text: *draft
+    line-6p:
+      title: Fila de draft (6 jugadores)
+      text: *draft
+    first-race:
+      title: Primera carrera
+      text: >
+        Volved a tirar, exactamente igual que para el draft: quien gane juega primero. Cada uno elige una carta de
+        corredor de su mano (dos con 2 jugadores) y todos la revelan a la vez; después colocad las fichas
+        correspondientes en la casilla de **Salida**. Cada corredor corre una sola vez, y las últimas carreras valen
+        más puntos.
+score:
+  categories:
+    gold: { label: Trofeos de oro, hint: "1.er puesto en una carrera: la ficha de oro superior de la pila (vale 3, 4, 4 y luego 5 puntos en las carreras 1 a 4)" }
+    silver: { label: Escarapelas de plata, hint: "2.º puesto en una carrera: la ficha de plata superior de la pila (vale 1, 2, 2 y luego 3 puntos en las carreras 1 a 4)" }
+    bronze: { label: Fichas de bronce, hint: "Otras fichas de puntos: estrellas de Wild Wilds, Lovable Loser, fichas que conserve Sisyphus" }
+  tiebreakRule: >
+    No hay desempate: los jugadores empatados comparten la victoria y lo celebran juntos.
+play:
+  turn:
+    reveal:
+      title: 1. Antes de la carrera
+      text: >
+        Todos revelan a la vez un corredor de su mano (dos con 2 jugadores) y ponen su ficha en la **Salida**.
+        Resuelve los poderes «antes de mi carrera». Carrera 1: empieza quien ganó la tirada; carreras siguientes:
+        el jugador cuyo corredor terminó más atrás, o fue eliminado primero, en la carrera anterior.
+    main-move:
+      title: 2. Tu turno
+      text: >
+        Tira tu dado y mueve ese número de casillas: es tu **movimiento principal**. Un corredor que ha tropezado se
+        lo salta (en su lugar, vuelve a poner la ficha de pie). Después el turno pasa en el sentido de las agujas del
+        reloj.
+    powers:
+      title: 3. Se activan los poderes
+      text: >
+        Los poderes que dicen *puede* son opcionales; todos los demás son obligatorios. Cuando varios se activan a la
+        vez: primero las casillas del circuito, después el jugador activo y luego los demás jugadores en el sentido
+        de las agujas del reloj.
+    finish:
+      title: 4. Final de la carrera
+      text: >
+        El primer corredor en cruzar la meta toma la ficha de **oro** superior, el segundo la ficha de **plata**
+        superior, y la carrera termina de inmediato. Retira del juego las cartas y fichas de esa carrera y da la
+        vuelta al circuito (Mild, Wild, Mild, Wild).
+    game-end:
+      title: 5. Tras la carrera 4
+      text: Suma todas tus fichas de puntos. Gana quien tenga más puntos; los empatados comparten la victoria.
+  actions:
+    trip:
+      title: Tropezar
+      tag: Término
+      text: >
+        Termina tu movimiento actual y después pon tu ficha boca abajo: te saltas tu próximo movimiento principal (no
+        tiras), pero tu poder sigue funcionando y aún puedes moverte de otras formas.
+    warp:
+      title: Teletransportar
+      tag: Término
+      text: >
+        Pon la ficha en su nueva casilla. Un teletransporte no es un movimiento: no adelanta a nadie ni activa
+        poderes de movimiento.
+    pass:
+      title: Adelantar y compartir casilla
+      tag: Término
+      text: >
+        Adelantas a un corredor cuando un único movimiento empieza detrás de él y termina delante. Dos corredores
+        comparten casilla solo cuando ambos están detenidos en ella. Mover 0 no es moverse. La Salida cuenta como
+        casilla.
+    rock:
+      title: Roca
+      tag: Wild Wilds
+      text: Si te detienes en una casilla de roca, tropiezas.
+    star:
+      title: Estrella
+      tag: Wild Wilds
+      text: Si te detienes en una casilla de estrella, toma una ficha de bronce de 1 punto.
+    arrow:
+      title: Flecha
+      tag: Wild Wilds
+      text: >
+        Si te detienes en una casilla de flecha, mueve el número de casillas indicado en su dirección. Es un
+        movimiento nuevo, nunca parte de tu movimiento principal.

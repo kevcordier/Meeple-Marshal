@@ -1,0 +1,5 @@
+categories:
+  - { id: deliveries, label: Livraisons, multiplier: 2 }
+  - { id: coins, label: Pièces, table: { "5": 1, "10": 5 } }
+tiebreakers: []
+lowestWins: false

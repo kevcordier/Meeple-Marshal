@@ -1,0 +1,31 @@
+# The Lost Relic (shades-of-tezla): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map-solo
+    title: "The Lost Relic: map"
+    text: |-
+      - **Length**: 2 rounds (1 Day, 1 Night). **Map**: open, limited to 3 columns.
+      - **Tiles**: 6 Countryside, 2 Core city, 1 Core non-city.
+    when:
+      players:
+        max: 1
+    after: tiles
+  - id: map
+    title: "The Lost Relic: map"
+    text: |-
+      - **Length**: 2 rounds (1 Day, 1 Night).
+      - **Competitive** (2 / 3 / 4 players): open limited to 3 columns / open limited to 4 / fully open; 6 / 7 / 8 Countryside; Core city = players; Core non-city = players − 1.
+      - **Cooperative** (2 / 3 / 4): open limited to 4 / fully open / fully open; 7 / 8 / 9 Countryside; Core city = players + 1 (with 4 players, Volkare's camp from The Lost Legion is the 5th destroyed city); Core non-city = players.
+    when:
+      players:
+        min: 2
+    after: tiles
+  - id: rules
+    title: "The Lost Relic: special rules"
+    text: |-
+      - One more die in the Source and one more Unit in the offer; remove the Elite Units that can only be recruited in cities.
+      - Every player **starts at level 3** (Starting at a higher level rules) with **9 Fame**; +1 Fame per line crossed, +1 Fame per tile revealed (+1 more with a ruined city).
+      - Rampaging draconum on Core tiles are rampaging green enemies instead. **Cities are destroyed** (no figure, no card; move cost 2, one figure per space), each holds a piece of the relic: put a face-down draconum there, revealed when someone is adjacent; enter and defeat it to take the piece and mark the space.
+      - **End**: all pieces collected → one more turn (not for the Dummy).
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells; with The Lost Legion use the cooperative interactive Skills, otherwise remove the interactive Skills (the Dummy's too).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one among the rest, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; team rules (one team).
+    after: player-area

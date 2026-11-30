@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Las Tierras fracturadas: mapa"
+    text: |-
+      - **Duración**: termina al final del **segundo Día**. Se usan las misiones y la variante del mayor buscador de misiones.
+      - **Solitario**: en cuña; 7 de Campo, 1 con ciudad (nivel 2), 2 sin ciudad.
+      - **Competitivo** (2 / 3 / 4): en cuña, en cuña, abierto limitado a 4 columnas; 8 / 9 / 12 de Campo; 2 con ciudad (niveles 1 y luego 2); 2 / 3 / 4 sin ciudad.
+      - **Cooperativo**: totalmente abierto; 9 / 10 / 13 de Campo; 2 con ciudad (niveles 2 y luego 4); 2 / 3 / 4 sin ciudad.
+      - **Reglas Relámpago**: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por nivel ganado, un dado más en la Fuente y una unidad más en la oferta.
+  rules:
+    title: "Las Tierras fracturadas: reglas"
+    text: |-
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos y las Habilidades interactivas competitivas (usad las cooperativas si las tenéis).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; al final del primer Día y de la primera Noche, retirad una Táctica usada por un jugador; reglas de equipo (un solo equipo).
+      - **Teletransporte** al moverse: a una casilla segura sin lugar y con el mismo terreno, por 1 de Movimiento por casilla revelada (sin provocar). Cada loseta nueva: +1 de Fama y podéis orientarla como queráis. Sin puntuación de ciudades.

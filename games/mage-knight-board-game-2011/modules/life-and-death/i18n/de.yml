@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "Leben und Tod: Karte"
+    text: |-
+      - **Dauer**: 6 Runden (3 Tage, 3 Nächte). **Karte**: Keil.
+      - **Plättchen**: 6 Land- (genau 3 mit magischer Lichtung), 3 Kernplättchen mit Stadt (grüne, rote und eine weitere), 2 ohne Stadt.
+      - Beide **Fraktionsanführer** beginnen auf Stufe **6**. Die dritte Stadt ist freundlich: Du und der Dummy legt je einen Schild darauf, ohne Anführer.
+  map:
+    title: "Leben und Tod: Karte"
+    text: |-
+      - **Dauer**: 6 Runden (3 Tage, 3 Nächte). **Plättchen**: 7 / 9 / 11 Landplättchen bei 2 / 3 / 4 Spielern (genau 3 / 4 / 5 mit magischer Lichtung); 3 Kernplättchen mit Stadt (grüne, rote und eine weitere).
+      - **Kompetitiv**: Keil (2-3 Spieler) oder offen auf 4 Spalten begrenzt (4); Kernplättchen ohne Stadt = Spieler − 1; beide Fraktionsanführer auf Stufe **Spieler + 2**.
+      - **Kooperativ**: vollständig offen; Kernplättchen ohne Stadt = Spieler; Anführer auf Stufe **2 × Spieler + 4**.
+      - Die dritte Stadt ist freundlich: Jeder legt einen Schild darauf, ohne Anführer.
+  rules:
+    title: "Leben und Tod: Sonderregeln"
+    text: |-
+      - Sortiert die grünen, braunen und roten Feindmarker nach Fraktion. Umherstreifende Feinde kommen auf nördlichen Plättchen von den **Dunklen Kreuzrittern**, auf südlichen von den **Elementalisten**, dazwischen von einer zufälligen Fraktion (Manawürfel).
+      - Aufgedeckte magische Lichtung: im Süden → ein grüner und ein brauner Elementalist offen darauf; im Norden → ein Friedhof-Marker darüber, dann ein grüner und ein brauner Dunkler Kreuzritter; dazwischen → Manawürfel.
+      - Befreit eine Lichtung oder einen Friedhof als Aktion (alle Feinde bekämpfen): Artefakt (Lichtung) oder Zauberspruch (Friedhof), euer Schild, +1 Ansehen.
+      - Die grüne Stadt ist nie ein nördliches, die rote nie ein südliches Plättchen. Marker Verborgenes Tal auf die grüne Stadt, Nekropole auf die rote, je mit Fraktionsanführer und Markern (zum Angriff betreten; keine sicheren Felder).
+      - **Ende**: beide Anführer besiegt → ein letzter Zug (nicht für den Dummy).
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche; mit The Lost Legion nutzt die kooperativen interaktiven Fertigkeiten, sonst entfernt die interaktiven Fertigkeiten (auch die des Dummys).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine der übrigen, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; Teamregeln (ein Team).

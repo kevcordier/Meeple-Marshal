@@ -1,0 +1,205 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
+	import ExpansionPicker from '#lib/components/ExpansionPicker.svelte';
+	import { inputToIso, medal, nowForInput } from '#lib/format.ts';
+	import { t } from '#lib/i18n/index.svelte.ts';
+	import { md } from '#lib/markdown.ts';
+	import { clearSession, durationMinutes, loadSession, trackerTotals } from '#lib/session.ts';
+	import { user } from '#lib/user.svelte.ts';
+	import type { ScoreResult } from '@ubc/shared';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const game = $derived(data.game);
+	const def = $derived(game.score!);
+
+	// Arrivée depuis la page Partie : joueurs, extensions et durée de la partie terminée
+	const fromPlay = page.url.searchParams.get('from') === 'play' ? loadSession(page.data.game.slug) : undefined;
+	let expansions = $state<string[]>(fromPlay?.expansions ?? []);
+	// Valeur initiale seulement : la page est recréée quand on change de jeu
+	const initialPlayers = (n: number) =>
+		Array.from({ length: n }, (_, i) => ({
+			name: t('common.player', { n: i + 1 }),
+			values: {} as Record<string, number>
+		}));
+	// Live round scores of the Play page: each player's total goes into the `rounds.category` category
+	const rounds = page.data.game.score?.rounds;
+	const roundTotals = fromPlay?.tracker && rounds ? trackerTotals(rounds, fromPlay.tracker, fromPlay.players.length) : undefined;
+	let players = $state(
+		fromPlay
+			? fromPlay.players.map((name, i) => ({
+					name,
+					values: (roundTotals && rounds ? { [rounds.category]: roundTotals[i] } : {}) as Record<string, number>
+				}))
+			: initialPlayers(Math.max(2, page.data.game.players.min))
+	);
+	let result = $state<ScoreResult>();
+	let error = $state('');
+
+	const categories = $derived(def.categories.filter((c) => !c.expansion || expansions.includes(c.expansion)));
+
+	// Recalcul à chaque saisie
+	$effect(() => {
+		const body = { players: $state.snapshot(players), expansions: [...expansions] };
+		api()
+			.score(game.slug, body)
+			.then((r) => ((result = r), (error = '')))
+			.catch((e) => (error = e.message));
+	});
+
+	const scoreOf = (name: string) => result?.players.find((p) => p.name === name);
+
+	// Tie for first place: show the tiebreak rule and let the players pick the winner ('' = shared victory)
+	const tied = $derived(
+		players.length > 1 ? (result?.players.filter((p) => p.rank === 1).map((p) => p.name) ?? []) : []
+	);
+	let pickedWinner = $state('');
+	const winner = $derived(tied.length > 1 && tied.includes(pickedWinner) ? pickedWinner : '');
+	/** Rank shown in the total row: the other tied players move down once a winner is picked (same as the API) */
+	const rankOf = (name: string) => (winner && tied.includes(name) ? (name === winner ? 1 : 2) : scoreOf(name)?.rank);
+
+	// Enregistrement dans l'historique : l'API recalcule les points à partir des mêmes valeurs
+	let playedAt = $state(nowForInput());
+	let duration = $state<number | undefined>(fromPlay ? durationMinutes(fromPlay, Date.now()) : undefined);
+	let notes = $state('');
+	let saving = $state(false);
+	let saveError = $state('');
+	/** Instantané de la feuille au moment de l'enregistrement : toute modification réactive le bouton */
+	let savedSnapshot = $state('');
+	const snapshot = $derived(JSON.stringify({ players, expansions, playedAt, duration, notes, winner }));
+	const saved = $derived(savedSnapshot === snapshot);
+
+	async function savePlay() {
+		saving = true;
+		saveError = '';
+		try {
+			await api().addPlay(user.name, {
+				slug: game.slug,
+				playedAt: inputToIso(playedAt),
+				durationMinutes: duration || undefined,
+				expansions: [...expansions],
+				players: $state.snapshot(players).map((p) => ({
+					name: p.name,
+					values: p.values,
+					...(winner && { winner: p.name === winner })
+				})),
+				notes: notes || undefined
+			});
+			savedSnapshot = snapshot;
+			if (fromPlay) clearSession(game.slug); // la partie est dans l'historique
+		} catch (e) {
+			saveError = (e as Error).message;
+		} finally {
+			saving = false;
+		}
+	}
+</script>
+
+<div class="card stack">
+	<ExpansionPicker slug={game.slug} expansions={game.expansions} bind:selected={expansions} keepSelection={!!fromPlay} />
+	<div class="scroll">
+		<table>
+			<thead>
+				<tr>
+					<th></th>
+					{#each players as player, i (i)}
+						<th><input bind:value={player.name} aria-label={t('score.playerName', { n: i + 1 })} /></th>
+					{/each}
+				</tr>
+			</thead>
+			<tbody>
+				{#each categories as cat (cat.id)}
+					<tr>
+						<th>
+							{cat.label}
+							{#if cat.hint}<div class="muted hint">{cat.hint}</div>{/if}
+						</th>
+						{#each players as player, i (i)}
+							<td>
+								<input type="number" inputmode="numeric" bind:value={player.values[cat.id]} aria-label="{cat.label}, {player.name}" />
+								{#if cat.multiplier || cat.table}
+									<span class="muted">= {scoreOf(player.name)?.breakdown[cat.id] ?? 0}</span>
+								{/if}
+							</td>
+						{/each}
+					</tr>
+				{/each}
+			</tbody>
+			<tfoot>
+				<tr>
+					<th>{t('score.total')}</th>
+					{#each players as player, i (i)}
+						{@const s = scoreOf(player.name)}
+						<td><strong>{s?.total ?? 0}</strong> {medal(rankOf(player.name))}</td>
+					{/each}
+				</tr>
+			</tfoot>
+		</table>
+	</div>
+	<div class="row">
+		{#if players.length < game.players.max}
+			<button class="ghost" onclick={() => players.push({ name: t('common.player', { n: players.length + 1 }), values: {} })}>
+				{t('score.addPlayer')}
+			</button>
+		{/if}
+		{#if players.length > 1}
+			<button class="ghost" onclick={() => players.pop()}>{t('score.removePlayer')}</button>
+		{/if}
+	</div>
+	{#if error}<p class="error">{error}</p>{/if}
+	{#if tied.length > 1}
+		<section class="tie stack" aria-labelledby="tie-title">
+			<h3 id="tie-title">{t('score.tie.title')}</h3>
+			{#if def.tiebreakRule}<div class="rule" lang={game.locale}>{@html md(def.tiebreakRule)}</div>{/if}
+			<fieldset class="stack">
+				<legend>{t('score.tie.who')}</legend>
+				{#each tied as name (name)}
+					<label class="row"><input type="radio" name="tie-winner" value={name} bind:group={pickedWinner} /> {name}</label>
+				{/each}
+				<label class="row"><input type="radio" name="tie-winner" value="" bind:group={pickedWinner} /> {t('score.tie.shared')}</label>
+			</fieldset>
+		</section>
+	{/if}
+	{#if def.tiebreakers?.length}
+		<p class="muted">
+			{t('score.tiebreakers', {
+				list: def.tiebreakers.map((id) => def.categories.find((c) => c.id === id)?.label ?? id).join(t('score.then'))
+			})}
+		</p>
+	{/if}
+</div>
+
+<section class="card stack save">
+	<h2>{t('history.save')}</h2>
+	{#if !user.name}
+		<p class="muted">{@html t('history.needUserShort')}</p>
+	{:else}
+		<div class="row">
+			<label>{t('history.date')} <input type="datetime-local" bind:value={playedAt} required /></label>
+			<label>{t('history.duration')} <input type="number" min="1" step="5" bind:value={duration} /></label>
+		</div>
+		<label>{t('history.notes')} <textarea bind:value={notes} rows="2" placeholder={t('history.notesPlaceholder')}></textarea></label>
+		<div class="row">
+			<button onclick={savePlay} disabled={saving || saved || !!error || !playedAt}>
+				{saved ? t('history.saved') : t('history.save')}
+			</button>
+			{#if saved}<a href="/games/{game.slug}/history">{t('history.see')}</a>{/if}
+			{#if saveError}<span class="error">{saveError}</span>{/if}
+		</div>
+	{/if}
+</section>
+
+<style>
+	.save { margin-top: 1rem; }
+	.save h2 { margin: 0; font-size: 1.1rem; }
+	textarea { font: inherit; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; }
+	.scroll { overflow-x: auto; }
+	.hint { font-weight: normal; font-size: 0.8rem; }
+	th input { width: 8rem; font-weight: 600; }
+	.tie { border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1rem; }
+	.tie h3 { margin: 0; font-size: 1rem; }
+	.rule :global(p) { margin: 0; }
+	fieldset { border: none; padding: 0; margin: 0; }
+	legend { font-weight: 600; margin-bottom: 0.25rem; }
+</style>

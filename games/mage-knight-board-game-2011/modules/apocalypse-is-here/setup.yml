@@ -1,0 +1,19 @@
+# Apocalypse is Here (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Apocalypse is Here: map"
+    text: |-
+      - **Length**: 6 rounds (3 Days, 3 Nights). 2 Core city tiles: the first city revealed is friendly (a Shield from each player, no leader); the second has been destroyed by the Dragon, which covers it.
+      - **Solo**: wedge; 7 Countryside, 2 Core non-city; Horsemen level 4, heads level 5.
+      - **Competitive** (2 / 3 / 4): wedge, wedge, open limited to 4 columns; 7 / 8 / 10 Countryside; 1 / 2 / 3 Core non-city; Horsemen level 5, heads level players + 2.
+      - **Cooperative**: fully open; 8 / 9 / 11 Countryside; 2 / 3 / 4 Core non-city; Horsemen level 6, heads level players + 4.
+      - Shuffle the 4 Horseman cards face down; keep the 5 Dragon tokens nearby.
+    after: tiles
+  - id: rules
+    title: "Apocalypse is Here: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; no Tactic is removed; team rules (one team).
+      - A Horseman appears after a number of revealed tiles (solo / 2: 1, 2, 4, 6; 3: 1, 3, 5, 7; 4: 2, 4, 6, 8) or at the latest in rounds 2, 3, 4 and 5. Horsemen play last: each moves 2 spaces toward its target site and destroys it, raising a Dragon head by 1.
+      - The Dragon appears with the second city tile. **End**: the Dragon defeated → one last turn (not for the Dummy).
+    after: first-round

@@ -1,0 +1,40 @@
+# Blitz Cooperation (Scenario Book): shorter cooperative scenario, 2 or 3 players plus a Dummy player.
+# Every Full Cooperation rule applies, with the changes below.
+steps:
+  - id: map
+    title: "Blitz Cooperation: map"
+    text: |
+      - **Length**: 4 rounds (2 Days and 2 Nights).
+      - **Map**: fully open (starting tile side B).
+      - **Tile deck**: **7 / 8** Countryside tiles (2 / 3 players), **2 / 3** Core city tiles (as many as players)
+        and **1 / 2** Core non-city tiles (one fewer than players).
+      - **Cities**, in the order they are revealed: levels **5 and 8** (2 players) or **5, 8 and 11** (3 players).
+    after: tiles
+  - id: dummy
+    title: Dummy player
+    text: |
+      Pick at random one Hero **not** in play as the **Dummy player**: Hero card, Round Order token and 16 Basic
+      Action cards only. Give it **3 crystals** matching the dots at the bottom of its Hero card and shuffle its
+      Deed deck. It does not count for the number of mana dice or Units.
+    after: heroes
+  - id: cards
+    title: "Blitz Cooperation: cards and Skills"
+    text: >
+      Remove the 4 interactive Spells (Mana Meltdown, Mana Claim, Mind Read, Energy Flow) from the Spell deck, and
+      each Hero's competitive interactive Skill token.
+    after: player-area
+  - id: power
+    title: "Blitz Cooperation: extra power"
+    text: |
+      - Roll **one more die** into the Source and deal **one more Unit** into the offer than usual.
+      - Every Hero starts with **1 Fame** and **+2 Reputation** (a +1 bonus to Influence from the start).
+      - Each time you cross a line on the Fame track, gain **1 extra Fame**.
+    after: player-area
+  - id: tactics
+    title: "Blitz Cooperation: Tactics"
+    text: |
+      - Each round, the **Dummy player takes a random Tactic first**, then the players choose theirs.
+      - At the end of each Day and each Night, agree on **one Tactic used by a player** (not the Dummy) and remove it
+        from the game (no need on the last Day and the last Night).
+      - All players form a single team (team rules).
+    after: first-round

@@ -1,0 +1,19 @@
+steps:
+  - id: beagle-3-sea
+    title: "Beagle 3: the sea"
+    text: |
+      - Place 2 Island tiles face down (start and destination) to make a **12-hex sea**; scatter **14 Encounter**,
+        **6 Shoal** and **3 Islet** tokens face down; Ship pawn on the start space.
+      - Replace all Inventions with the **6 scenario Invention cards**, and the Adventure decks with the 3
+        **Sailing adventure** cards.
+      - Event deck of **12**: 3 round-icon cards, 3 brown "?", 3 grey "?", 3 green "?".
+      - Keep only the 4 special Discovery tokens, face down.
+    after: scenario
+  - id: beagle-3-crew
+    title: "Beagle 3: crew and ship"
+    text: |
+      - Remove all tokens from the Character sheets. Everyone (Darwin too) heals **6 wounds**; morale +1 if below 0.
+      - Nonperishable food equal to the characters (Darwin included); Weapon level as at the end of Scenario 2.
+      - Ship board: **10 wood and 5 rope** on the Hull; on each damage track a black marker on **I** (maximum
+        repair) or **II** (minimum repair), as repaired in Scenario 2.
+    after: scenario

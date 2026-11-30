@@ -1,0 +1,7 @@
+# French translation of the "Go to 11" variant steps, keyed by the ids of modules/go-to-11/setup.yml.
+steps:
+  target:
+    title: "Jusqu'à 11"
+    text: >
+      La partie se termine à la fin d'une manche où quelqu'un a **11 PV** (avec la Partie épique : 13). Dans une partie
+      à 4 joueurs, tout le monde commence à 0 au lieu de 1 et l'objectif est de 10 (12 avec la Partie épique).

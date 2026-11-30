@@ -1,0 +1,22 @@
+{
+  "name": "ultimate-boardgame-companion",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevcordier/Ultimate-Boardgame-Companion.git"
+  },
+  "homepage": "https://github.com/kevcordier/Ultimate-Boardgame-Companion#readme",
+  "bugs": "https://github.com/kevcordier/Ultimate-Boardgame-Companion/issues",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "pnpm --filter @ubc/shared build && pnpm --parallel --filter api --filter web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "check": "pnpm --filter web check",
+    "db:up": "docker compose up -d db",
+    "db:push": "pnpm --filter api db:push",
+    "new-game": "node scripts/new-game.mjs"
+  }
+}

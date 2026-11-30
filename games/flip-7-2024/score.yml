@@ -1,0 +1,46 @@
+# Flip 7 has no printed score pad: players keep a running total over several rounds until someone reaches 200.
+# One category holds the sum of every round score.
+categories:
+  - id: points
+    label: Total points
+    hint: >
+      Sum of all your round scores. Each round: number cards (doubled by x2), then +2 to +10 modifiers,
+      then +15 for a Flip 7. A bust scores 0.
+tiebreakers: []
+tiebreakRule: >
+  If players are tied for the highest score at the end of the game, **everyone** plays one more round
+  (not only the tied players), then the highest total wins.
+lowestWins: false
+# Live score tracker on the Play page: each round is scored with the calculator below, totals add up until
+# someone reaches 200 at the end of a round. Order matters only for display; the x2 applies to number cards only.
+rounds:
+  target: 200
+  category: points
+  calculator:
+    - id: numbers
+      label: Number cards
+      hint: Tap each number card in front of you.
+      type: pick
+      values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      unique: true
+    - id: double
+      label: x2
+      hint: Doubles the number cards only.
+      type: multiplier
+      factor: 2
+      appliesTo: [numbers]
+    - id: modifiers
+      label: Modifiers
+      type: pick
+      values: [2, 4, 6, 8, 10]
+      unique: true
+    - id: flip-7
+      label: Flip 7
+      hint: Seven different numbers, +15 (ticked automatically).
+      type: bonus
+      points: 15
+      autoWhen: { field: numbers, count: 7 }
+    - id: bust
+      label: Bust
+      hint: Duplicate number, the round scores 0.
+      type: zero

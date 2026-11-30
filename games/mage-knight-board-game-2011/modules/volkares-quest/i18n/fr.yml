@@ -1,0 +1,81 @@
+steps:
+  map:
+    title: "Quête de Volkare : difficulté et carte"
+    text: |-
+      - **Durée** : 6 rounds (3 Jours, 3 Nuits).
+      - **Difficulté** : choisissez un **niveau de Combat** (Audacieux / Héroïque / Légendaire) et un **niveau de Course** (Équitable / Serré / Haletant).
+      - **Carte** : prédéfinie (voir l'illustration du livret), le camp de Volkare à l'opposé du portail. Toutes les tuiles face cachée sauf le camp, la tuile du portail et ses 3 voisines.
+      - **Tuiles** (solo / 2 / 3 / 4 joueurs) : **8 / 9 / 11 / 12** Campagne, **2 / 2 / 3 / 3** Centrales avec cité (plus le camp), **4 / 3 / 4 / 3** Centrales sans cité.
+      - **Niveau des cités** (solo / 2 / 3 / 4) : Audacieux 3 / 4 / 4 / 5, Héroïque 4 / 4 / 5 / 5, Légendaire 4 / 5 / 5 / 6.
+  volkare:
+    title: Volkare
+    text: |-
+      Volkare **remplace le joueur fictif** mais compte comme un joueur : un dé de plus dans la Source et une unité de plus dans l'offre (joueurs réels + 3).
+
+      - **Niveau** (solo / 2 / 3 / 4) : Audacieux 8 / 14 / 20 / 26, Héroïque 10 / 18 / 26 / 34, Légendaire 14 / 26 / 38 / 50. Distribuez son armée face cachée près de son jeton.
+      - Figurine sur la case du camp, un dé de mana sur son jeton.
+      - **Son deck** : 16 Actions de base d'un Héros non joué, les 4 Sorts interactifs et des **Blessures** : 20 / 16 / 12 (Équitable / Serré / Haletant) — ou laissez l'automa de l'application le jouer.
+      - **Unités craintives** (solo / 2 / 3 / 4) : Équitable 1 / 2 / 3 / 4, Serré 2 / 3 / 4 / 5, Haletant 3 / 4 / 5 / 6. Marquez autant de premiers emplacements de l'offre d'unités avec des cristaux de couleurs différentes.
+  cards:
+    title: Cartes et Compétences
+    text: |-
+      - Retirez les 4 Sorts interactifs de la pioche de Sorts : ils vont dans le deck de Volkare.
+      - Utilisez les jetons Compétence interactive coopérative à la place des compétitifs.
+      - **Solo** : tirez au hasard un des autres Héros ; après chacune de vos montées de niveau, ajoutez une de ses Compétences à l'offre commune.
+  course:
+    title: "Quête de Volkare : déroulement"
+    text: |-
+      - **Tactiques** : comme dans le Retour de Volkare (joueurs d'abord, Volkare au hasard ; solo : retirez votre Tactique utilisée à chaque Jour et Nuit).
+      - Quand Volkare arrive à **3 cases du portail**, celui-ci se ferme : un Héros qui s'y trouve est éliminé, et il devient une case normale.
+      - **Le ralentir** : si au moins deux fois plus de ses jetons qu'il n'y a de joueurs sont éliminés avant son prochain tour, il le passe.
+      - **Vous perdez** si Volkare entre dans le portail puis se déplace encore. **Vous gagnez** quand toute son armée est détruite.
+automa:
+  name: Volkare (Quête de Volkare)
+  intro: "L'application joue le deck de Volkare : appuyez sur « Jouer son tour » à chacun de ses tours et appliquez la
+    carte affichée. Avant de commencer, réglez les Blessures selon votre niveau de Course (20 / 16 / 12). Le deck
+    contient les 16 Actions de base d'un Héros non joué (4 par couleur) et les 4 Sorts interactifs (un par couleur —
+    ajustez si les vôtres diffèrent). Son deck n'est jamais remélangé : passez simplement au round suivant."
+  flipDeck:
+    colors:
+      wound:
+        label: Blessure
+        text: "Volkare campe : lancez son dé de mana. Si l'emplacement de l'offre d'unités marqué de cette couleur contient
+          encore une unité, retirez-la du jeu (aucun jeton n'est ajouté à son armée)."
+      green:
+        label: Action verte
+        text: "Relancez un dé vert de la Source (de Jour, un dé or s'il n'y a pas de vert). Volkare avance d'1 case dans la
+          direction de cette couleur sur la carte de scénario, par-dessus les tuiles inexplorées sans les révéler
+          (hors de la carte : 1 case vers le portail à la place). À côté du portail, il y entre toujours ; déjà sur
+          le portail, il gagne. Un Héros sur sa nouvelle case est attaqué."
+      blue:
+        label: Action bleue
+        text: "Relancez un dé bleu de la Source (de Jour, un dé or s'il n'y a pas de bleu). Volkare avance d'1 case dans la
+          direction de cette couleur sur la carte de scénario, par-dessus les tuiles inexplorées sans les révéler
+          (hors de la carte : 1 case vers le portail à la place). À côté du portail, il y entre toujours ; déjà sur
+          le portail, il gagne. Un Héros sur sa nouvelle case est attaqué."
+      white:
+        label: Action blanche
+        text: "Relancez un dé blanc de la Source (de Jour, un dé or s'il n'y a pas de blanc). Volkare avance d'1 case dans
+          la direction de cette couleur sur la carte de scénario, par-dessus les tuiles inexplorées sans les révéler
+          (hors de la carte : 1 case vers le portail à la place). À côté du portail, il y entre toujours ; déjà sur
+          le portail, il gagne. Un Héros sur sa nouvelle case est attaqué."
+      red:
+        label: Action rouge
+        text: "Relancez un dé rouge de la Source (de Jour, un dé or s'il n'y a pas de rouge). Pas de déplacement : il
+          attaque le Héros adjacent ayant le plus de Renommée (s'il y en a un ; égalité : le premier dans l'ordre du
+          round)."
+      green-spell:
+        label: Sort vert
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      blue-spell:
+        label: Sort bleu
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      white-spell:
+        label: Sort blanc
+        text: Comme deux cartes Action de cette couleur à la suite (un seul dé relancé).
+      red-spell:
+        label: Sort rouge
+        text: Relancez un dé rouge de la Source (de Jour, un dé or s'il n'y a pas de rouge). Comme une carte Action rouge,
+          mais si aucun Héros n'est adjacent il regarde à 2 cases (et revient sur sa case après le combat).
+    emptyDeck: "Son deck est vide : cela ne devrait pas arriver dans ce scénario (il a toujours assez de cartes pour
+      atteindre le portail). Vérifiez la composition de son deck."

@@ -1,0 +1,29 @@
+name: Harmonies
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 414317
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 45 }
+age: 10
+solo: true           # official solo mode (score in suns), no automa
+complexity: medium   # BGG weight ≈ 2 (rule of thumb in games/README.md)
+melodiceUrl: https://melodice.org/playlist/harmonies-2024/
+website: https://www.libellud.com/game/harmonies/
+coverCredit: Box art © Libellud (cover art by Maëva da Silva)
+description: >
+  Shape a landscape of rivers, forests, mountains, fields and villages by drafting
+  coloured tokens, then settle animals in the habitats you have built. A puzzle-like
+  game of tile placement and pattern building for 1 to 4 players.
+  By Johan Benvenuto (Libellud, 2024).
+# Facts from the BGG credits page (boardgamegeek.com/boardgame/414317/harmonies/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2024
+designers: [Johan Benvenuto]
+developers: [Matthis Gaciarz, Valentin Gaudicheau, Anouk Girard-Dagnas]
+artists: [Maëva da Silva]
+publishers: [Libellud]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [abstract, puzzle, animals, tile-placement, drafting, set-collection, solo]
+# Rules source: Libellud rulebook (2024, EN), via rulespal.com/harmonies/rulebook and its linked PDF.
+# The Nature's Spirit cards ship in the base box: modelled as an optional module (modules/natures-spirits/).
+# Published expansions (Crescendo, Pulse, mini expansion) are not covered yet.
+expansions: []

@@ -1,0 +1,11 @@
+# Full Conquest (Scenario Book): the standard competitive scenario.
+steps:
+  - id: map
+    title: "Full Conquest: map"
+    text: |
+      - **Length**: 6 rounds (3 Days and 3 Nights).
+      - **Map**: wedge with 2 or 3 players (starting tile side A), fully open with 4 players (side B).
+      - **Tile deck**: **8 / 9 / 11** Countryside tiles (2 / 3 / 4 players), as many Core city tiles as players
+        and one Core non-city tile fewer than players.
+      - **Cities**: every revealed city is **level 4**.
+    after: tiles

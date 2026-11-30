@@ -1,0 +1,26 @@
+# Owl Temple (Twisted Paths) — large day-side map, replaces the main board.
+# Not designed to be used with the research track modules of the other expansions.
+steps:
+  - id: temple-tiles
+    title: Owl Temple tiles
+    text: |
+      This temple uses its own tiles: **leave the regular temple tiles in the box**.
+
+      - **Top of the temple:** place Owl Temple tiles and face-down idols on the piles, following the numbers printed for {players} player(s).
+      - **Research track:** place an Owl Temple tile or a research bonus tile on each marked space (some spaces only in 3- or 4-player games).
+      - **Secret passages:** add Owl Temple tiles and idols to the 6 secret passages.
+      - With The Missing Expedition idols, remove those that are not used with this temple.
+    after: research
+  - id: level-sites
+    title: Owl Temple level sites
+    text: Each level site on the second row starts with **1 face-up idol and 1 face-down idol**.
+    after: sites
+  - id: lantern
+    title: Lantern
+    text: Each player takes a **lantern** research token and keeps it on their player board (it is used once you take a secret passage).
+    after: players
+  - id: rival
+    title: Rival on the Owl Temple
+    text: Shuffle the **Owl Temple action tile** into the rival's stack (11 tiles).
+    when: { players: { max: 1 } }
+    after: solo

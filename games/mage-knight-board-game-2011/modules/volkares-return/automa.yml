@@ -1,0 +1,64 @@
+# Volkare (Volkare's Return): Volkare's deck as a flip-deck automa (see games/README.md).
+name: Volkare (Volkare's Return)
+intro: "The app plays Volkare's deck: press \"Play its turn\" on each of his turns and apply the card shown. Before
+  starting, set the Wounds for your Race level (Epic 18 / 15 / 12, Blitz 16 / 13 / 10). The deck holds the 16 Basic
+  Actions of a Hero not in play (4 per color) and the 4 interactive Spells (one per color — adjust if yours differ).
+  His deck is never reshuffled: just go to the next round."
+flipDeck:
+  colors:
+    - id: wound
+      label: Wound
+      text: "Volkare camps and recruits: roll his mana die. If the Unit-offer slot marked with that color still holds a
+        Unit, remove it from the game and add a gray enemy token to his army."
+    - id: green
+      label: Green Action
+      text: "Reroll a green die of the Source (by Day, a gold one if there is no green die). Volkare moves 1 space: before
+        the city is revealed, in this color's direction on the scenario card (reveal a tile first if he walks off
+        the explored map); once it is revealed, 1 space closer to the city (this color's side on a tie); next to the
+        city, he attacks it. A Hero on his new space is attacked."
+    - id: blue
+      label: Blue Action
+      text: "Reroll a blue die of the Source (by Day, a gold one if there is no blue die). Volkare moves 1 space: before
+        the city is revealed, in this color's direction on the scenario card (reveal a tile first if he walks off
+        the explored map); once it is revealed, 1 space closer to the city (this color's side on a tie); next to the
+        city, he attacks it. A Hero on his new space is attacked."
+    - id: white
+      label: White Action
+      text: "Reroll a white die of the Source (by Day, a gold one if there is no white die). Volkare moves 1 space: before
+        the city is revealed, in this color's direction on the scenario card (reveal a tile first if he walks off
+        the explored map); once it is revealed, 1 space closer to the city (this color's side on a tie); next to the
+        city, he attacks it. A Hero on his new space is attacked."
+    - id: red
+      label: Red Action
+      text: "Reroll a red die of the Source (by Day, a gold one if there is no red die). Before the city is revealed: no
+        move, he attacks the adjacent Hero with the most Fame (if any; tie: earlier in Round Order), without moving.
+        Once it is revealed: he moves like a blue card."
+    - id: green-spell
+      label: Green Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: blue-spell
+      label: Blue Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: white-spell
+      label: White Spell
+      text: Like two Action cards of this color in a row (only one die rerolled).
+    - id: red-spell
+      label: Red Spell
+      text: "Reroll a red die of the Source (by Day, a gold one if there is no red die). Like a red Action card, but if no
+        Hero is adjacent he looks 2 spaces away (and returns to his space after the fight). Once the city is
+        revealed: like a blue Spell."
+  deck:
+    wound: 18
+    green: 4
+    blue: 4
+    white: 4
+    red: 4
+    green-spell: 1
+    blue-spell: 1
+    white-spell: 1
+    red-spell: 1
+  flip: 1
+  reshuffle: false
+  onEmpty: repeat
+  emptyDeck: "Frenzy: his deck is empty (never reshuffled). Each turn he acts as if he revealed a blue Spell (moves or
+    attacks twice), without rerolling any die."

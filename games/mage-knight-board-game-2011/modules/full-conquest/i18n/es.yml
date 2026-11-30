@@ -1,0 +1,9 @@
+steps:
+  map:
+    title: "Conquista total: mapa"
+    text: |
+      - **Duración**: 6 rondas (3 Días y 3 Noches).
+      - **Mapa**: en cuña con 2 o 3 jugadores (loseta inicial cara A), totalmente abierto con 4 (cara B).
+      - **Mazo de losetas**: **8 / 9 / 11** losetas de Campo (2 / 3 / 4 jugadores), tantas losetas Centrales con
+        ciudad como jugadores y una Central sin ciudad menos que jugadores.
+      - **Ciudades**: todas de **nivel 4**.

@@ -1,0 +1,20 @@
+steps:
+  map:
+    title: "Solo-Eroberung: Karte"
+    text: |
+      - **Dauer**: 6 Runden (3 Tage und 3 Nächte).
+      - **Karte**: Keil (Startplättchen Seite A).
+      - **Plättchenstapel**: **7** Landplättchen, **2** Kernplättchen ohne Stadt und **2** Kernplättchen mit Stadt.
+      - **Städte**: die erste aufgedeckte hat **Stufe 5**, die zweite **Stufe 8**.
+  cards:
+    title: "Solo-Eroberung: Karten und Fertigkeiten"
+    text: >
+      Entferne die 4 interaktiven Zaubersprüche (die anderen Spielern schaden: Mana Meltdown, Mana Claim, Mind Read,
+      Energy Flow im Original) aus dem Zauberstapel und die kompetitive interaktive Fertigkeit deines Helden.
+  tactics:
+    title: "Solo-Eroberung: Taktiken"
+    text: |
+      - Jede Runde **wählst du deine Taktik zuerst**; dann nimmt der Dummy-Spieler **zufällig eine** der übrigen.
+        Sie nützt ihm nichts: sie legt nur die Rundenreihenfolge fest.
+      - Am Ende jedes Tages und jeder Nacht **kommen beide benutzten Taktiken aus dem Spiel**: Jede Taktik wird
+        genau einmal benutzt.

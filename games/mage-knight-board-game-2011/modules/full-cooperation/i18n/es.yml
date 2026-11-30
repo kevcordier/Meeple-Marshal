@@ -1,0 +1,27 @@
+steps:
+  map:
+    title: "Cooperación total: mapa"
+    text: |
+      - **Duración**: 6 rondas (3 Días y 3 Noches).
+      - **Mapa**: totalmente abierto (loseta inicial cara B).
+      - **Mazo de losetas**: **8 / 10** losetas de Campo (2 / 3 jugadores), **3 / 4** losetas Centrales con ciudad
+        (una más que jugadores) y **2 / 3** sin ciudad (tantas como jugadores).
+      - **Ciudades**: **nivel 5**, salvo la última revelada: **nivel 8** (2 jugadores) u **11** (3 jugadores).
+  dummy:
+    title: Jugador ficticio
+    text: |
+      Elegid al azar un Héroe que **no** esté en juego como **jugador ficticio**: solo carta de Héroe, ficha de orden
+      de ronda y 16 cartas de Acción básica. Dadle **3 cristales** de los colores de los puntos inferiores de su carta
+      y barajad su mazo. No cuenta para el número de dados de maná ni de unidades.
+  cards:
+    title: "Cooperación total: cartas y Habilidades"
+    text: >
+      Retirad del mazo de Hechizos los 4 Hechizos interactivos (Mana Meltdown, Mana Claim, Mind Read, Energy Flow en
+      el original) y la Habilidad interactiva competitiva de cada Héroe.
+  tactics:
+    title: "Cooperación total: Tácticas"
+    text: |
+      - En cada ronda, el **jugador ficticio toma primero una Táctica al azar** y luego eligen los jugadores.
+      - Al final de cada Día y de cada Noche, acordad **una Táctica usada por un jugador** (no la del ficticio) y
+        retiradla del juego (no hace falta en el último Día ni en la última Noche).
+      - Todos los jugadores forman un único equipo (reglas de equipo).

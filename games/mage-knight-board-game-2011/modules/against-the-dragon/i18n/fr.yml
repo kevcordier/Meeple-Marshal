@@ -1,0 +1,17 @@
+steps:
+  map:
+    title: "Contre le Dragon : carte"
+    text: |-
+      - **Durée** : 4 rounds (2 Jours, 2 Nuits). La tuile Centrale sans cité **3** est toujours utilisée (l'antre).
+      - **Solo** : en coin ; 5 Campagne, 1 avec cité, 2 sans cité ; têtes au niveau 4.
+      - **Compétitif** (2 / 3 / 4) : en coin, en coin, ouverte limitée à 4 colonnes ; 6 / 7 / 9 Campagne ; 1 avec cité ; 1 / 2 / 3 sans cité ; têtes au niveau joueurs + 1.
+      - **Coopératif** : entièrement ouverte ; 6 / 8 / 10 Campagne ; 1 avec cité ; 2 / 3 / 4 sans cité ; têtes au niveau joueurs + 3.
+      - **Règles Éclair** : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par niveau gagné, un dé de plus dans la Source et une unité de plus dans l'offre.
+      La cité est amie : chaque joueur (et le joueur fictif en solo) y place un bouclier, sans chef.
+  rules:
+    title: "Contre le Dragon : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour et de la première Nuit, retirez une Tactique utilisée par un joueur ; règles d'équipe (une seule équipe).
+      - Le Dragon joue **en dernier** à chaque round (son jeton d'ordre en bas) : il détruit un site ou attaque un joueur selon le nombre de joueurs et le numéro de son tour (voir l'aide de jeu). Il cesse de jouer dès que son antre a été attaqué.
+      - **Fin** : le Dragon vaincu → un dernier tour (pas pour le joueur fictif).

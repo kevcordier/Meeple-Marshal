@@ -1,0 +1,60 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# Each era lasts 10 rounds with 2 players, 9 with 3 and 8 with 4 (until the deck and hands run out):
+# the number depends on the player count, so `rounds` is left out.
+rotateFirstPlayer: false   # turn order is set each round by the money spent (least spent plays first)
+
+turn:
+  - id: actions
+    title: 1. Take your actions
+    text: >
+      In turn order, take **2 actions** (only **1** in the very first round of the Canal Era). Discard 1 card for
+      each action; the same action may be taken twice. Put the money you spend on your Character tile.
+  - id: refill
+    title: 2. Refill your hand
+    text: Draw back up to 8 cards. Once the draw deck is empty, hands shrink each round.
+  - id: turn-order
+    title: 3. New turn order
+    text: >
+      The player who spent the least goes first next round, the biggest spender last (ties keep their order).
+      Return the money on the Character tiles to the bank.
+  - id: income
+    title: 4. Income
+    text: >
+      Everyone collects their income level (negative: pay it). If you cannot pay, sell your industry tiles back
+      for half their cost (rounded down), then lose 1 VP per £1 still missing. No income after the last round of
+      the game.
+  - id: era-end
+    title: End of an era
+    text: >
+      When all hands are empty: score links (1 VP per link icon in the connected locations), then flipped
+      industry tiles. After the Canal Era, remove all links and level 1 tiles from the board, refill merchant
+      beer, reshuffle every discard into a new deck and draw 8 cards each.
+
+actions:
+  - id: build
+    title: Build
+    text: >
+      Location card: build in that town. Industry card: build that industry in your network. Pay the mat cost,
+      consume coal and iron, take the lowest tile. Canal Era: one tile per location per player.
+  - id: network
+    title: Network
+    text: >
+      Place a link next to your network. Canal Era: 1 canal for £3. Rail Era: 1 rail for £5 + 1 coal, or 2 rails
+      for £15 + 2 coal + 1 beer from a brewery.
+  - id: develop
+    title: Develop
+    text: Remove 1 or 2 lowest-level tiles from your mat, consuming 1 iron each. Lightbulb potteries cannot be developed.
+  - id: sell
+    title: Sell
+    text: >
+      Flip cotton mills, manufacturers or potteries connected to a merchant that buys them, paying the beer shown.
+      Using merchant beer grants its bonus. Advance your income.
+  - id: loan
+    title: Loan
+    text: Take £30 and move your income marker back 3 income levels (not below level −10).
+  - id: scout
+    title: Scout
+    text: Discard 3 cards to take 1 Wild Location and 1 Wild Industry card (not if you already hold a wild card).
+  - id: pass
+    title: Pass
+    text: Discard a card and do nothing.

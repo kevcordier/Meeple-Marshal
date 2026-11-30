@@ -1,0 +1,19 @@
+steps:
+  temple-tiles:
+    title: Tuiles du Temple du Hibou
+    text: |
+      Ce temple utilise ses propres tuiles : **laissez les tuiles Temple normales dans la boîte**.
+
+      - **Sommet du temple :** placez des tuiles du Temple du Hibou et des idoles face cachée sur les piles, selon les nombres imprimés pour {players} joueur(s).
+      - **Piste de recherche :** placez une tuile du Temple du Hibou ou une tuile bonus de recherche sur chaque emplacement marqué (certains seulement à 3 ou 4 joueurs).
+      - **Passages secrets :** ajoutez des tuiles du Temple du Hibou et des idoles sur les 6 passages secrets.
+      - Avec les idoles de L'Expédition disparue, retirez celles qui ne sont pas utilisées avec ce temple.
+  level-sites:
+    title: Sites de niveau du Temple du Hibou
+    text: "Chaque site de niveau de la deuxième rangée commence avec **1 idole face visible et 1 idole face cachée**."
+  lantern:
+    title: Lanterne
+    text: "Chaque joueur prend un jeton de recherche **lanterne** et le garde sur son plateau individuel (il sert une fois un passage secret emprunté)."
+  rival:
+    title: Rival sur le Temple du Hibou
+    text: "Mélangez la **tuile Action du Temple du Hibou** dans la pile du rival (11 tuiles)."

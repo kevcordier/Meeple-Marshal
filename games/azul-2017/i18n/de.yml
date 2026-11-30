@@ -1,0 +1,93 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Azul
+description: >
+  Verziert die Wände des Königspalasts von Évora: Nehmt farbige Fliesen aus den
+  Manufakturen, vervollständigt Muster auf eurem Tableau und vermeidet Fliesen, die
+  auf den Boden fallen. Ein leichtes abstraktes Spiel mit offenem Draften und
+  Plättchenlegen für 2 bis 4 Personen. Von Michael Kiesling (Next Move Games, 2017).
+setup:
+  pools:
+    wall-side:
+      colored-wall: { name: Farbige Wand, description: "Jede Fliese hat ein festes Feld an der Wand. Standardspiel, empfohlen für die ersten Partien." }
+      gray-wall: { name: Graue Wand (Variante), description: "Ihr wählt das Feld jeder Fliese in ihrer Reihe, aber keine Farbe darf sich in einer Reihe oder Spalte wiederholen." }
+  steps:
+    wall-side:
+      title: Spielertableaus
+      text: >
+        Jede Person erhält ein Spielertableau, alle mit **derselben Seite** nach oben, und einen Wertungsstein auf
+        Feld **0** ihrer Punkteleiste.
+    factories-2p:
+      title: Manufakturen
+      text: Legt **5** Manufakturplättchen im Kreis aus und lasst in der Mitte Platz für die Tischmitte.
+    factories-3p:
+      title: Manufakturen
+      text: Legt **7** Manufakturplättchen im Kreis aus und lasst in der Mitte Platz für die Tischmitte.
+    factories-4p:
+      title: Manufakturen
+      text: Legt alle **9** Manufakturplättchen im Kreis aus und lasst in der Mitte Platz für die Tischmitte.
+    bag:
+      title: Fliesenbeutel
+      text: Gebt alle **100 Fliesen** (je 20 in 5 Farben) in den Beutel und mischt sie.
+    first-player:
+      title: Startspieler und Manufakturen
+      text: >
+        Wer zuletzt in Portugal war, nimmt den **Startspielermarker** und füllt dann jede Manufaktur mit genau
+        **4 zufällig gezogenen Fliesen**.
+    cleanup:
+      title: Aufräumen
+      text: Legt nicht benötigte Tableaus, Wertungssteine und Manufakturen in die Schachtel zurück. Haltet den Schachteldeckel für abgelegte Fliesen bereit.
+score:
+  categories:
+    wall: { label: Punkteleiste, hint: "Euer Punktestand auf dem Tableau nach der letzten Fliesungsphase (Fliesenpunkte minus Bodenreihen-Abzüge)" }
+    rows: { label: Vollständige Reihen, hint: "Anzahl vollständiger waagerechter Reihen aus 5 Fliesen (je 2 Punkte)" }
+    columns: { label: Vollständige Spalten, hint: "Anzahl vollständiger senkrechter Spalten aus 5 Fliesen (je 7 Punkte)" }
+    colors: { label: Vollständige Farben, hint: "Anzahl der Farben, deren 5 Fliesen alle an eurer Wand liegen (je 10 Punkte)" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer mehr **vollständige waagerechte Reihen** hat. Herrscht weiterhin Gleichstand, teilen
+    sich die Beteiligten den Sieg.
+play:
+  turn:
+    factory-offer:
+      title: 1. Musterphase
+      text: >
+        Wer den Startspielermarker hat, legt ihn in die Tischmitte und beginnt; danach geht es im Uhrzeigersinn
+        weiter. In deinem Zug nimmst du Fliesen (siehe Aktionen) und legst sie ab. Die Phase endet, wenn alle
+        Manufakturen und die Tischmitte leer sind.
+    wall-tiling:
+      title: 2. Fliesungsphase
+      text: >
+        Alle gleichzeitig, von oben nach unten: Schiebt die rechte Fliese jeder **vollständigen** Musterreihe an die
+        Wand und wertet sie. Die übrigen Fliesen dieser Reihen kommen in den Deckel; unvollständige Reihen bleiben
+        liegen. Danach verliert ihr die Punkte der Bodenreihe (**-1 -1 -2 -2 -2 -3 -3**, nie unter 0) und leert sie.
+    next-round:
+      title: 3. Nächste Runde oder Spielende
+      text: >
+        Hat jemand eine **waagerechte Reihe aus 5** vervollständigt, endet das Spiel: Zählt die Boni hinzu (Reihe +2,
+        Spalte +7, vollständige Farbe +10). Sonst füllt, wer den Startspielermarker hat, jede Manufaktur mit
+        4 Fliesen auf (ist der Beutel leer, füllt ihn aus dem Deckel nach).
+  actions:
+    take-factory:
+      title: Aus einer Manufaktur nehmen
+      tag: Option A
+      text: >
+        Nimm **alle** Fliesen einer Farbe aus einer Manufaktur und schiebe den Rest dieser Manufaktur in die
+        Tischmitte.
+    take-center:
+      title: Aus der Tischmitte nehmen
+      tag: Option B
+      text: >
+        Nimm alle Fliesen einer Farbe aus der Tischmitte. Wer das in dieser Runde als Erstes tut, nimmt auch den
+        Startspielermarker und legt ihn in die eigene Bodenreihe.
+    place-tiles:
+      title: Fliesen ablegen
+      tag: Jeder Zug
+      text: >
+        Lege alle genommenen Fliesen in **eine** Musterreihe, von rechts nach links. Eine Reihe enthält nur eine Farbe
+        und nie eine Farbe, die schon in der zugehörigen Wandreihe liegt. Überzählige (oder ungewollte) Fliesen kommen
+        in die Bodenreihe; ist sie voll, kommen weitere in den Deckel.
+    score-tile:
+      title: Eine Wandfliese werten
+      tag: Fliesung
+      text: >
+        Keine Nachbarn: 1 Punkt. Sonst zähle die waagerecht verbundenen Fliesen (die neue eingeschlossen) und die
+        senkrecht verbundenen und werte beide Zahlen.

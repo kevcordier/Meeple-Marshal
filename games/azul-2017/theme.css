@@ -1,0 +1,6 @@
+[data-game='azul-2017'] {
+  --game-accent: #1d4e89;           /* the deep cobalt blue of the azulejos */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f7f1e6;          /* glazed off-white tile */
+  --game-font-title: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', serif;
+}

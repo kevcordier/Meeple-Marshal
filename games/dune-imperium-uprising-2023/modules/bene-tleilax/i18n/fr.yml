@@ -1,0 +1,23 @@
+# French translation of the Immortality core steps, keyed by the ids of modules/bene-tleilax/setup.yml.
+steps:
+  setup:
+    title: Immortalité
+    text: |
+      - Mélangez les **30 cartes Imperium** et les **15 cartes Intrigue** d'Immortalité dans leurs pioches avant de
+        former la Rangée de l'Imperium.
+      - Placez le **plateau Bene Tleilax** près de la Rangée de l'Imperium, avec **2 épice** de la banque sur la 4e case
+        de la piste Tleilaxu.
+      - Formez la **rangée Tleilaxu** au-dessus de la Rangée de l'Imperium : la carte *Forces récupérées* à gauche, puis
+        la pioche Tleilaxu mélangée face cachée et **2 cartes** révélées face visible.
+      - Recouvrez la Station de recherche avec le **plateau additionnel Station de recherche** (même si l'espace
+        d'Uprising est différent).
+      - Chaque joueur prend un jeton **Atomiques familiales** et ses 2 nouveaux disques : l'un sur la case la plus à
+        gauche de la piste Tleilaxu, l'autre sur la case la plus à gauche de la piste de Recherche. Dans son deck de
+        départ, il remplace les deux cartes *Dune, la planète désert* par les 2 cartes *Expérimentation*.
+  rivals:
+    title: "Rivaux et Immortalité"
+    text: >
+      En solo uniquement : ajoutez la carte Maison Hagal Station de recherche d'Immortalité et placez un jeton Tleilaxu
+      pour chaque Rival au début de la piste Tleilaxu (les Rivaux n'utilisent jamais la piste de Recherche). Ses cartes
+      Carthag désignent un espace qui n'existe pas dans Uprising : laissez-les de côté. À deux joueurs, le Rival
+      n'utilise aucune des deux pistes.

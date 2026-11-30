@@ -1,0 +1,147 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends when the One Ring is destroyed or Frodo loses all hope.
+# Players take turns clockwise.
+rotateFirstPlayer: false
+
+turn:
+  - id: actions
+    title: 1. Do actions
+    text: >
+      Up to **4 actions** with one of your characters and up to **1 action** with the other, in either order
+      (finish one character before the other). Any mix of actions, the same one several times if you like.
+    when: { players: { min: 2 } }
+  - id: actions-solo
+    title: 1. Do actions (solo)
+    text: >
+      The character with the **solo token** does up to **4 actions**; before or after, **Frodo & Sam** may do
+      **1 bonus action**. All 5 characters share one hand and one set of tokens.
+    when: { players: { max: 1 } }
+  - id: draw-player-cards
+    title: 2. Draw 2 player cards
+    text: >
+      Draw 2 cards together. Resolve any **Skies Darken** card at once (see the aid), then remove it from the game
+      without replacing it. Hand limit **7**: discard or play events down to 7. Each card you cannot draw from an
+      empty deck costs 1 hope.
+  - id: draw-shadow-cards
+    title: 3. Draw shadow cards
+    text: >
+      Flip as many shadow cards as the **threat rate**, one at a time. For each, look at the top of the shadow
+      deck: **red flag** → resolve the top half (Advance), **black banner** → the bottom half (Reinforce). Keep
+      them in the resolve area, then discard them all.
+  - id: solo-token
+    title: Pass the solo token
+    text: >
+      Move the solo token one character to the right (back to the leftmost after the 4th). It never goes on
+      Frodo & Sam.
+    when: { players: { max: 1 } }
+  - id: end
+    title: Victory and defeat
+    text: >
+      **Win**: Frodo destroys the One Ring at Mount Doom after every other objective is complete. **Lose**: the
+      hope marker reaches 0.
+
+actions:
+  - id: travel
+    title: Travel
+    tag: Action
+    text: >
+      Move to a connected location along a normal path, a special path (pay its symbols) or a battle line (either
+      way). Characters and friendly troops in your location may come along (ask other players first). If Frodo
+      moves, the mover spends **1 Stealth** or **rolls a search** at the destination.
+  - id: fellowship
+    title: Fellowship
+    tag: Action
+    text: >
+      With another player's character in your location, and if you both agree: give them, or take from them, a
+      card matching **your region**. Over 7 cards: discard or play an event at once.
+    when: { players: { min: 2 } }
+  - id: prepare
+    title: Prepare
+    tag: Action
+    text: >
+      At a **haven**, discard a region card to take the symbol token shown on it from the supply (not if none
+      is left). Tokens cannot be handed over with Fellowship.
+  - id: prepare-solo
+    title: Prepare (solo)
+    tag: Action
+    text: The character must be in a haven **and** in the region of the card discarded.
+    when: { players: { max: 1 } }
+  - id: muster
+    title: Muster
+    tag: Action
+    text: >
+      At a colored location (not white or red), spend **1 Friendship** to add 1 troop of that location's color
+      there, if the supply has one.
+  - id: attack
+    title: Attack
+    tag: Action
+    text: >
+      Needs friendly and shadow troops in your location. Move the **Eye** to this region, then roll a battle:
+      1 die per friendly troop present (you choose how many, minimum 1, maximum 3).
+  - id: capture
+    title: Capture
+    tag: Action
+    text: >
+      At a shadow stronghold with at least 1 friendly troop and no shadow troops: spend **3 Valor**. It becomes
+      a haven, the Eye moves to the region and you **gain 2 hope**. Captured Moria, Isengard, Dol Guldur or Umbar
+      no longer get shadow troops.
+  - id: destroy-the-ring
+    title: Destroy the One Ring
+    tag: Frodo
+    text: >
+      At Mount Doom, once every other objective is complete: spend **5 Resistance** and make the final search,
+      with 1 extra die per hope missing from the track (maximum 7 dice). If at least 1 hope remains, you win.
+  - id: search
+    title: Rolling a search
+    tag: Dice
+    text: |
+      1 die per Nazgûl in Frodo's region and per shadow troop in his location (his destination when he travels),
+      maximum 7; none present = no roll.
+
+      **Slip By**: nothing · **Weary**: -1 hope · **Exposed**: -1 hope, ignored in a haven · **Recall**: 1 Nazgûl
+      present goes back to Mordor (no effect if Frodo is in Mordor) · **Fate**: characters present may reroll 1
+      die per Resistance spent.
+  - id: battle
+    title: Rolling a battle
+    tag: Dice
+    text: |
+      Attack: 1 die per friendly troop (1 to 3). Started by a card: 1 die per shadow troop (maximum 3), the Eye
+      does not move.
+
+      **Rout**: -1 shadow troop · **Exchange**: -1 shadow and -1 friendly troop · **Overrun**: -1 friendly
+      troop, ignored in a haven · **Nazgûl!**: -2 friendly troops if Nazgûl are present. Then characters present
+      may reroll 1 die per Resistance and remove 1 shadow troop per Valor spent.
+  - id: lost-haven
+    title: Losing a haven
+    tag: Shadow
+    text: >
+      Shadow troops in a haven with no friendly troops: it becomes a shadow stronghold (token) and you lose
+      **3 hope**.
+  - id: skies-darken
+    title: Skies Darken
+    tag: Shadow
+    text: >
+      1. Threat rate +1. 2. Eye already in Frodo's region: -2 hope, otherwise move it there. 3. Add 3 shadow
+      troops to the location shown (battle if friendly troops; -1 hope per troop missing from the supply).
+      4. Shuffle the shadow discard pile onto the shadow deck. Two at once: do it all twice.
+  - id: advance
+    title: Advance (red flag)
+    tag: Shadow
+    text: >
+      Move every shadow troop on the battle line shown 1 space forward, frontmost first (troops at its end stay).
+      Then roll a battle in each location of the line with both kinds of troops, front to back, and check havens.
+  - id: reinforce
+    title: Reinforce (black banner)
+    tag: Shadow
+    text: >
+      Add 1 shadow troop to the location shown (not if captured; -1 hope if the supply is empty), battle if
+      friendly troops are there, then the special order: **Eye to Frodo** (search if already there),
+      **2 Nazgûl closer to Frodo**, or **3 Nazgûl from Mordor to the Eye** (Eye in Mordor: recall 3 instead).
+      Several outcomes possible: the current player chooses.
+  - id: symbols
+    title: Symbols
+    tag: Reference
+    text: >
+      **Valor**: remove 1 shadow troop in a battle · 3 to Capture. **Friendship**: Muster. **Stealth**: Frodo
+      travels without a search. **Resistance**: reroll 1 die · 5 to destroy the One Ring. Spend a region card
+      (any region) or a symbol token.

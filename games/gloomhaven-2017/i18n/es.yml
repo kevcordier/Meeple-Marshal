@@ -1,0 +1,68 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Gloomhaven
+description: >
+  Mercenarios de la ciudad de Gloomhaven afrontan juntos escenarios de mazmorra, jugando dos
+  cartas de habilidad por turno de una mano que se agota poco a poco. Los monstruos actúan según
+  sus propios mazos, y una campaña ramificada desbloquea nuevos escenarios, objetos y clases.
+  Un juego táctico cooperativo de campaña para 1 a 4 jugadores.
+  De Isaac Childres (Cephalofair Games, 2017).
+
+setup:
+  pools:
+    classes:
+      brute: { name: Brute, description: "Tanque inox: muchos puntos de vida, empujones y fuertes ataques cuerpo a cuerpo. Mano de 10 cartas." }
+      tinkerer: { name: Tinkerer, description: "Apoyo quatryl: curaciones, artilugios y ataques a distancia. Mano de 12 cartas." }
+      spellweaver: { name: Spellweaver, description: "Maga orchid: poderosos hechizos elementales, pocos puntos de vida. Mano de 8 cartas." }
+      scoundrel: { name: Scoundrel, description: "Pícara humana: daño enorme a un objetivo flanqueado. Mano de 9 cartas." }
+      cragheart: { name: Cragheart, description: "Savvas de la tierra: ataques de área y obstáculos. Mano de 11 cartas." }
+      mindthief: { name: Mindthief, description: "Vermling astuto: aumentos, invocaciones y control mental. Mano de 10 cartas." }
+  steps:
+    scenario: { title: Elegir el escenario, text: "Elegid un escenario disponible en la hoja de campaña (o cualquiera en modo libre). Viajar a un escenario nuevo no enlazado exige resolver antes un **evento de camino**." }
+    classes: { title: Personajes, text: "Cada jugador toma su personaje (los nuevos eligen una de las seis clases iniciales): tablero, cartas de habilidad, figura, fichas, hoja de personaje y mazo de modificadores de ataque (20 cartas, más las ventajas)." }
+    solo-characters: { title: Partida en solitario, text: "Juega **al menos dos personajes**, cada uno con su mano, su mazo y su objetivo de batalla." }
+    level: { title: Nivel del escenario, text: "Nivel medio de los personajes ÷ 2, **redondeado hacia arriba** (normal). Fácil −1, Difícil +1, Muy difícil +2, entre 0 y 7. Fija el nivel de los monstruos, el daño de las trampas (2 + nivel), el oro por moneda y la experiencia adicional." }
+    solo-level: { title: Dificultad en solitario, text: "En solitario: suma **+1** al nivel de los monstruos y al daño de las trampas. La conversión en oro y la experiencia adicional no cambian." }
+    map: { title: Mapa, text: "Montad el mapa según el libro de escenarios. Preparad solo la **sala inicial** por ahora: sus losetas y monstruos (normales o de élite según el número de jugadores). Sacad al azar los números de las peanas." }
+    monsters: { title: Monstruos, text: "Para cada tipo de monstruo, tomad su carta de estadísticas (al nivel de los monstruos) y barajad su mazo de habilidades. Barajad el mazo de 20 modificadores de ataque de los monstruos. Los jefes usan el mazo de habilidades de Jefe." }
+    elements: { title: Elementos, text: "Colocad las seis fichas de elemento en la columna **Inerte** del tablero de elementos." }
+    introduction: { title: Introducción y reglas especiales, text: "Leed la introducción del escenario y aplicad sus reglas especiales." }
+    battle-goals: { title: Objetivos de batalla, text: "Repartid **dos** objetivos de batalla a cada jugador; cada uno se queda uno en secreto y descarta el otro." }
+    hands: { title: Objetos y manos, text: "Cada jugador equipa sus objetos (añade una carta −1 por cada −1 que muestren) y elige su mano: tantas cartas de habilidad como su tamaño de mano, de su nivel o inferior. Pon los puntos de vida al máximo de su nivel." }
+    events: { title: Efectos de eventos, text: "Aplicad el posible efecto del evento de ciudad o de camino resuelto antes del escenario." }
+
+score:
+  categories:
+    experience: { label: Experiencia, hint: "Experiencia ganada con las cartas de habilidad durante el escenario" }
+    bonus-experience: { label: Experiencia adicional, hint: "Solo con éxito: 4 + 2 × nivel del escenario, para cada personaje (incluso agotado)" }
+    gold: { label: Oro, hint: "Monedas saqueadas × conversión en oro del nivel del escenario (2/2/3/3/4/4/5/6 para los niveles 0–7)" }
+    checkmarks: { label: Marcas de objetivo de batalla, hint: "Solo con éxito: marcas del objetivo de batalla cumplido; cada 3 marcas dan una ventaja" }
+  tiebreakRule: >
+    Gloomhaven es cooperativo: el grupo gana o pierde junto, no hay empate que resolver.
+
+play:
+  turn:
+    card-selection: { title: 1. Selección de cartas, text: "Cada jugador elige en secreto **dos cartas de habilidad** y pone una encima como **carta de iniciativa**, o declara un **descanso largo**. Podéis hablar de estrategia, pero nunca dar cifras exactas ni nombres de cartas." }
+    initiative: { title: 2. Iniciativa, text: "Revelad las cartas. Revelad una carta de habilidad por cada tipo de monstruo en el mapa. Todos actúan por iniciativa **ascendente**. Empates: los jugadores comparan su segunda carta; un jugador va antes que un monstruo; los jugadores ordenan los tipos de monstruo empatados. Descanso largo = iniciativa 99." }
+    character-turn: { title: 3. Turno de un personaje, text: "Realiza la acción **superior** de una carta y la acción **inferior** de la otra, una tras otra. Cualquier carta puede usarse en su lugar como **Ataque 2** básico (arriba) o **Movimiento 2** básico (abajo). Las cartas con el icono de pérdida van a la pila de cartas perdidas, las demás al descarte. Los objetos pueden usarse en cualquier momento de tu turno." }
+    monster-turn: { title: 3. Turno de los monstruos, text: "Primero las élites, luego los monstruos normales, por número de peana. Cada monstruo determina su **foco**, luego se mueve y ataca según su carta de habilidad (valores sumados a su carta de estadísticas)." }
+    cleanup: { title: 4. Fin de la ronda, text: "- Barajad cada mazo de modificadores de ataque del que se haya robado un **×2** o un **Nulo**, y cada mazo de habilidades de monstruo con icono de barajar.\n- Cada elemento baja un nivel (Fuerte → Menguante → Inerte).\n- Retirad los bonus de ronda; los jugadores pueden hacer un **descanso corto**.\n" }
+    scenario-end: { title: Fin del escenario, text: "Cuando se cumple el objetivo, terminad la ronda: **éxito**. Si todos los personajes están agotados: **fracaso**.\n\nEn ambos casos, conservad la experiencia y convertid las monedas en oro. Solo con éxito: experiencia adicional y marcas de objetivo de batalla.\n" }
+  actions:
+    long-rest: { title: Descanso largo, tag: Descanso, text: "Ocupa toda tu ronda (iniciativa 99). En tu turno: **pierde una carta del descarte a tu elección**, recupera las demás en la mano, Curar 2 a ti mismo y recarga tus objetos gastados. Hacen falta 2+ cartas en el descarte." }
+    short-rest: { title: Descanso corto, tag: Descanso, text: "Al final de una ronda: baraja tu descarte, **pierde una carta al azar** y recupera el resto en la mano. Una vez, puedes sufrir 1 daño para perder otra carta al azar en su lugar. Hacen falta 2+ cartas en el descarte." }
+    exhaustion: { title: Agotamiento, tag: Descanso, text: "Un personaje queda agotado por debajo de 1 punto de vida, o cuando no puede ni jugar dos cartas ni descansar. Su figura sale del escenario." }
+    negate-damage: { title: Anular daño, tag: Descanso, text: "En vez de sufrir daño, pierde 1 carta de la mano o 2 cartas del descarte." }
+    focus: { title: Foco de los monstruos, tag: Monstruos, text: "El enemigo al que puede atacar con **menos movimiento**; empate → el más cercano; empate → el primero en el orden de iniciativa de la ronda. Sin foco: ni movimiento ni ataque." }
+    monster-move: { title: Movimiento de los monstruos, tag: Monstruos, text: "Se mueve lo mínimo para atacar a su foco (y a tantos objetivos como pueda). Los monstruos a distancia se alejan para evitar la desventaja. Evita trampas y terreno peligroso si puede." }
+    attack: { title: Ataque, tag: Combate, text: "Roba **un modificador por objetivo**. Ataque base + bonus + veneno, luego el modificador (×2, Nulo), luego el escudo del objetivo. Modificadores encadenados (flecha): roba otra y suma." }
+    advantage: { title: Ventaja / desventaja (ataque), tag: Combate, text: "Ventaja: roba 2 y usa la mejor. Desventaja: roba 2 y usa la peor (se ignoran las encadenadas). Ambas se anulan. Un ataque a distancia contra un enemigo adyacente tiene desventaja." }
+    elements: { title: Elementos, tag: Combate, text: "Usar un elemento lo deja **Fuerte** al final de tu turno. Consumir uno (Fuerte o Menguante) lo devuelve a Inerte a cambio de un bonus. Los monstruos siempre consumen cuando pueden." }
+    loot: { title: Saqueo, tag: Combate, text: "Terminar un movimiento sobre una moneda o un tesoro lo recoge automáticamente. Una acción de Saqueo toma todas las monedas a su alcance. Un monstruo muerto deja una moneda (las invocaciones no)." }
+    poison: { title: Veneno, tag: Estados, text: "+1 a los ataques contra la figura. Se elimina con una curación (que no cura nada más)." }
+    wound: { title: Herida, tag: Estados, text: "1 daño al inicio de cada turno de la figura. Se elimina con una curación." }
+    immobilize: { title: Inmovilizar / Desarmar, tag: Estados, text: "Sin movimiento (inmovilizar) o sin ataque (desarmar). Termina al final del siguiente turno de la figura." }
+    stun: { title: Aturdir, tag: Estados, text: "Ni habilidades ni objetos (aún puede hacer un descanso largo). Termina al final del siguiente turno de la figura." }
+    muddle: { title: Confusión / Fortalecer, tag: Estados, text: "Desventaja (confusión) o ventaja (fortalecer) en todos los ataques. Termina al final del siguiente turno de la figura." }
+    invisible: { title: Invisible, tag: Estados, text: "Los enemigos no pueden enfocarla ni elegirla como objetivo. Termina al final de su siguiente turno." }
+    bless-curse: { title: Bendición / Maldición, tag: Estados, text: "Baraja una carta ×2 (bendición) o Nulo (maldición) en el mazo; se retira al robarla. Máximo 10 de cada." }
+    scenario-level: { title: Tabla de niveles de escenario, tag: Referencia, text: "| Nivel | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monstruos | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Oro / moneda | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Daño de trampas | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| PX adicional | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }

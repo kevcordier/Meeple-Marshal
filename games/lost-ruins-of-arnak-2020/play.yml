@@ -1,0 +1,79 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 5
+rotateFirstPlayer: true   # the first player marker passes to the left at the end of each round
+
+turn:
+  - id: draw
+    title: Start of the round
+    text: Everyone fills their hand up to **5 cards**.
+  - id: turns
+    title: Player turns
+    text: >
+      Starting with the first player, clockwise: **one main action** per turn, plus as many
+      free actions (lightning bolt, assistant, idol) as you like. A turn of free actions only is not allowed.
+  - id: pass
+    title: Passing
+    text: Passing is a main action. A player who has passed plays no more this round; the round ends when everyone has passed.
+  - id: end-of-round
+    title: End of the round
+    text: >
+      Archaeologists come back (+1 Fear card from each guardian site). Keep or discard your hand, shuffle your play
+      area **under** your deck, refresh assistants. Remove the 2 cards next to the moon staff, move it right and
+      refill the row. The first player marker passes left.
+  - id: solo-rival
+    title: The rival
+    text: The rival starts every round and reveals one action tile per turn; it passes only once all 10 tiles are played.
+    when: { players: { max: 1 } }
+  - id: final-scoring
+    title: After round 5
+    text: Archaeologists come back with any Fear, then move on to the score sheet.
+
+actions:
+  - id: dig
+    title: Dig at a site
+    tag: Main
+    text: Pay the travel cost, place an archaeologist on an empty space and resolve the site. Guardians don't block digging.
+  - id: discover
+    title: Discover a new site
+    tag: Main
+    text: >
+      Pay the compass cost (level I or II) + travel, take the idol and its bonus, reveal and resolve the site,
+      then place a **guardian** on it.
+  - id: overcome
+    title: Overcome a guardian
+    tag: Main
+    text: With an archaeologist on its site, pay the cost shown. **5 points** and a boon usable once.
+  - id: buy
+    title: Buy a card
+    tag: Main
+    text: "Item: coins, goes under your deck. Artifact: compasses, use its effect at once for free. Then refill the row."
+  - id: play-card
+    title: Play a card
+    tag: Main
+    text: Resolve its effect. Playing an artifact from your hand costs a tablet.
+  - id: research
+    title: Research
+    tag: Main
+    text: >
+      Move your magnifying glass or notebook up one row by paying the bridge cost (the notebook never passes the
+      glass). First to a bonus space takes the bonus tile.
+  - id: pass
+    title: Pass
+    tag: Main
+    text: You play no more this round.
+  - id: free-effects
+    title: Lightning bolt effects
+    tag: Free
+    text: Card effects marked with a lightning bolt.
+  - id: idol
+    title: Place an idol
+    tag: Free
+    text: On the leftmost empty idol slot of your board, for one of the effects shown (each slot once per game).
+  - id: assistant
+    title: Use an assistant
+    tag: Free
+    text: Exhaust it (turn it sideways) for its effect; it refreshes at the end of the round.
+  - id: boon
+    title: Use a guardian's boon
+    tag: Free
+    text: Flip an overcome guardian to use its boon, once per game.

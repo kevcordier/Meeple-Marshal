@@ -1,0 +1,10 @@
+# Magical Athlete has no score pad: players keep point chips. The categories follow the chip types.
+# Chip values come from the stacks (biggest at the bottom): gold 3/4/4/5 and silver 1/2/2/3 for races 1 to 4.
+categories:
+  - { id: gold, label: Gold trophies, hint: "1st place in a race: the top gold chip of the stack (worth 3, 4, 4 then 5 points over races 1 to 4)" }
+  - { id: silver, label: Silver rosettes, hint: "2nd place in a race: the top silver chip of the stack (worth 1, 2, 2 then 3 points over races 1 to 4)" }
+  - { id: bronze, label: Bronze chips, hint: "Other point chips: Wild Wilds stars, Lovable Loser, chips Sisyphus kept" }
+tiebreakers: []
+tiebreakRule: >
+  There is no tiebreaker: tied players share the victory and celebrate together.
+lowestWins: false

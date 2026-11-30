@@ -1,0 +1,137 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Brass: Birmingham"
+description: >
+  Bâtissez un empire industriel dans les West Midlands pendant la révolution
+  industrielle. Au fil de l'Ère des canaux puis de l'Ère du rail, développez
+  votre réseau, construisez filatures, mines, poteries et brasseries, et
+  vendez vos marchandises à des marchands lointains. Un jeu de stratégie
+  économique pour 2 à 4 joueurs.
+  De Gavan Brown, Matt Tolman et Martin Wallace (Roxley, 2018).
+setup:
+  steps:
+    board:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau au centre de la table, face jour ou face nuit visible (les deux faces se jouent de la même
+        façon). L'argent forme la banque ; les cubes de charbon, les cubes de fer et les tonneaux de bière forment la
+        réserve générale.
+    cards-2p:
+      title: Retirer des cartes et des marchands (2 joueurs)
+      text: >
+        Remettez dans la boîte toutes les cartes Lieu et Industrie et toutes les tuiles Marchand marquées pour
+        **3 ou 4 joueurs** (marquage dans le coin des cartes et en haut des tuiles Marchand). Les cartes des lieux
+        bleus et turquoise ne sont pas dans la pioche (il reste 40 cartes), mais on peut toujours construire dans
+        ces lieux.
+    cards-3p:
+      title: Retirer des cartes et des marchands (3 joueurs)
+      text: >
+        Remettez dans la boîte toutes les cartes Lieu et Industrie et toutes les tuiles Marchand marquées pour
+        **4 joueurs**. Les cartes des lieux turquoise ne sont pas dans la pioche (il
+        reste 54 cartes), mais on peut toujours construire dans ces lieux.
+    cards-4p:
+      title: Cartes et marchands (4 joueurs)
+      text: Les 64 cartes Lieu et Industrie et les 9 tuiles Marchand sont toutes utilisées.
+    draw-deck:
+      title: Pioche et cartes joker
+      text: >
+        Placez les 4 cartes Lieu joker et les 4 cartes Industrie joker face visible, en deux piles séparées, sur
+        leurs emplacements. Mélangez les autres cartes pour former une pioche face cachée.
+    merchants:
+      title: Tuiles Marchand
+      text: >
+        Mélangez les tuiles Marchand et placez-en une face visible sur chaque case Marchand marquée pour votre
+        nombre de joueurs (à 2 joueurs, Warrington et Nottingham restent vides ; à 3, Nottingham reste vide).
+        Placez **1 tonneau de bière** à côté de chaque tuile Marchand qui montre des marchandises (pas sur les
+        tuiles vierges).
+    markets:
+      title: Marchés du charbon et du fer
+      text: >
+        Remplissez le Marché du charbon de cubes noirs en laissant **une case à 1 £** vide. Remplissez le Marché du
+        fer de cubes orange en laissant **les deux cases à 1 £** vides.
+    player-mats:
+      title: Joueurs
+      text: >
+        Chaque joueur choisit une couleur et prend le plateau individuel, la tuile Personnage, les 14 tuiles
+        Liaison et les tuiles Industrie correspondants. Empilez les tuiles Industrie sur les cases
+        correspondantes de votre plateau, le niveau le plus bas au-dessus, face claire visible. Prenez **17 £** à
+        la banque. Placez votre marqueur de PV sur **0** et votre marqueur de revenu sur la case **10** de la
+        piste de progression (niveau de revenu 0 £).
+    hands:
+      title: Mains de départ
+      text: >
+        Chaque joueur pioche **8 cartes**, qu'il garde secrètes en main, puis 1 carte de plus, posée face cachée
+        pour commencer sa défausse.
+    turn-order:
+      title: Ordre du tour
+      text: >
+        Mélangez les tuiles Personnage et placez-les dans un ordre aléatoire sur la piste d'ordre du tour. L'Ère des
+        canaux commence.
+score:
+  categories:
+    victory-points: { label: Points de victoire, hint: "Position finale de votre marqueur sur la piste de progression" }
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui a le **niveau de revenu** le plus élevé l'emporte. Toujours à égalité : celui
+    qui a le plus d'**argent** restant l'emporte. Toujours à égalité : les joueurs se partagent la victoire.
+play:
+  turn:
+    actions:
+      title: 1. Effectuez vos actions
+      text: >
+        Dans l'ordre du tour, effectuez **2 actions** (seulement **1** lors de la toute première manche de l'Ère
+        des canaux). Défaussez 1 carte par action ; la même action peut être effectuée deux fois. Placez l'argent
+        que vous dépensez sur votre tuile Personnage.
+    refill:
+      title: 2. Complétez votre main
+      text: Repiochez jusqu'à avoir 8 cartes. Une fois la pioche épuisée, les mains diminuent à chaque manche.
+    turn-order:
+      title: 3. Nouvel ordre du tour
+      text: >
+        Le joueur qui a le moins dépensé joue en premier à la manche suivante, celui qui a le plus dépensé joue en
+        dernier (en cas d'égalité, l'ordre relatif est conservé). Remettez l'argent des tuiles Personnage à la
+        banque.
+    income:
+      title: 4. Revenu
+      text: >
+        Chacun touche son niveau de revenu (s'il est négatif, payez-le). Si vous ne pouvez pas payer, revendez vos
+        tuiles Industrie pour la moitié de leur coût (arrondie à l'inférieur), puis perdez 1 PV par livre (£1)
+        encore manquante. Pas de revenu après la dernière manche de la partie.
+    era-end:
+      title: Fin d'une ère
+      text: >
+        Quand toutes les mains sont vides : comptez les liaisons (1 PV par icône de liaison dans les lieux reliés),
+        puis les tuiles Industrie retournées. Après l'Ère des canaux, retirez du plateau toutes les liaisons et les
+        tuiles de niveau 1, remettez de la bière aux marchands, mélangez toutes les défausses en une nouvelle
+        pioche et piochez 8 cartes chacun.
+  actions:
+    build:
+      title: Construire
+      text: >
+        Carte Lieu : construisez dans cette ville. Carte Industrie : construisez cette industrie dans votre réseau.
+        Payez le coût indiqué sur votre plateau, consommez le charbon et le fer, prenez la tuile la plus basse.
+        Ère des canaux : une tuile par lieu et par joueur.
+    network:
+      title: Réseau
+      text: >
+        Placez une liaison adjacente à votre réseau. Ère des canaux : 1 canal pour 3 £. Ère du rail : 1 voie ferrée
+        pour 5 £ + 1 charbon, ou 2 voies ferrées pour 15 £ + 2 charbons + 1 bière provenant d'une brasserie.
+    develop:
+      title: Développer
+      text: >
+        Retirez de votre plateau 1 ou 2 tuiles de plus bas niveau, en consommant 1 fer pour chacune. Les poteries
+        marquées d'une ampoule ne peuvent pas être développées.
+    sell:
+      title: Vendre
+      text: >
+        Retournez des filatures, manufactures ou poteries reliées à un marchand qui les achète, en payant la bière
+        indiquée. Utiliser la bière d'un marchand octroie son bonus. Faites progresser votre revenu.
+    loan:
+      title: Emprunter
+      text: Prenez 30 £ et reculez votre marqueur de revenu de 3 niveaux de revenu (pas en dessous du niveau −10).
+    scout:
+      title: Explorer
+      text: >
+        Défaussez 3 cartes pour prendre 1 carte Lieu joker et 1 carte Industrie joker (impossible si vous avez déjà
+        une carte joker en main).
+    pass:
+      title: Passer
+      text: Défaussez une carte et ne faites rien.

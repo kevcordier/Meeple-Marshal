@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Les Terres fracturées : carte"
+    text: |-
+      - **Durée** : fin à la fin du **deuxième Jour**. Les quêtes et la variante du plus grand quêteur sont utilisées.
+      - **Solo** : en coin ; 7 Campagne, 1 avec cité (niveau 2), 2 sans cité.
+      - **Compétitif** (2 / 3 / 4) : en coin, en coin, ouverte limitée à 4 colonnes ; 8 / 9 / 12 Campagne ; 2 avec cité (niveaux 1 puis 2) ; 2 / 3 / 4 sans cité.
+      - **Coopératif** : entièrement ouverte ; 9 / 10 / 13 Campagne ; 2 avec cité (niveaux 2 puis 4) ; 2 / 3 / 4 sans cité.
+      - **Règles Éclair** : commencez avec **1 Renommée** et **+2 Réputation**, +1 Renommée par niveau gagné, un dé de plus dans la Source et une unité de plus dans l'offre.
+  rules:
+    title: "Les Terres fracturées : règles"
+    text: |-
+      - **Solo et coopératif** : un joueur fictif standard ; retirez les 4 Sorts compétitifs et les Compétences interactives compétitives (utilisez les coopératives si vous les avez).
+      - **Tactiques** — solo : vous choisissez d'abord, le joueur fictif en prend une au hasard, les deux Tactiques utilisées quittent le jeu à la fin de chaque Jour et Nuit ; coopératif : le joueur fictif prend d'abord une Tactique au hasard, puis les joueurs ; à la fin du premier Jour et de la première Nuit, retirez une Tactique utilisée par un joueur ; règles d'équipe (une seule équipe).
+      - **Téléportation** pendant le déplacement : vers une case sûre sans site et de même terrain, pour 1 Mouvement par case révélée (sans provoquer). Chaque nouvelle tuile : +1 Renommée, et vous l'orientez comme vous voulez. Pas de décompte des cités.

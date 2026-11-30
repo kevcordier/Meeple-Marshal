@@ -1,0 +1,305 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Official German title (Pegasus Spiele). Scenario and expansion names: German edition names where known, else translated.
+name: "Robinson Crusoe: Abenteuer auf der verfluchten Insel"
+description: >
+  Auf einer feindseligen Insel gestrandet, müssen die Überlebenden gemeinsam
+  Nahrung beschaffen, einen Unterschlupf bauen, die Insel erkunden und das
+  Szenarioziel erreichen, bevor Zeit, Wetter und wilde Tiere sie zermürben.
+  Ein kooperatives Überlebensspiel für 1 bis 4 Spieler mit sehr unterschiedlichen Szenarien.
+  Von Ignacy Trzewiczek und Joanna Kijanka (Portal Games, 2012).
+
+expansions:
+  voyage-of-the-beagle: Die Fahrt der Beagle
+  mystery-tales: Mystery Tales
+  book-of-adventures: Das Buch der Abenteuer
+
+setup:
+  pools:
+    scenarios:
+      castaways: { name: "1. Die Schiffbrüchigen", description: "Einführungsszenario, 12 Runden: Errichtet den Holzstoß des Signalfeuers und baut das Feuer, dann entzündet es, wenn ein Schiff vorbeikommt (Runden 10-12)." }
+      the-cursed-island: { name: "2. Die verfluchte Insel", description: "Baut ein Kreuz auf 5 verschiedenen Inselplättchen und überlebt dann bis zum Rundenende, während sich Nebel über die Insel legt." }
+      jenny-needs-help: { name: "3. Jenny braucht Hilfe", description: "Baut das Floß, rettet die verletzte Jenny, bevor sie stirbt, und baut dann das Rettungsboot zur Flucht." }
+      volcano-island: { name: "4. Die Vulkaninsel", description: "Erkundet genug Felder und besondere Orte, bevor die Lava die Insel verschlingt, und baut dann die Jolle." }
+      cannibal-island: { name: "5. Die Kannibaleninsel", description: "Brennt die Kannibalendörfer nieder, um ihre Stadt zu schwächen, zerstört dann die Stadt und überlebt die Runde." }
+      family-robinson: { name: "6. Familie Robinson", description: "Baut die 9 gezogenen Erfindungen, den Unterschlupf, Dach, Palisade und Waffen, und ernährt die während der Partie geborenen Kinder." }
+      king-kong: { name: "7. Das schreckliche Abenteuer auf King Kongs Insel", description: "Baut 3 Fallen und fangt King Kong dann mit einer besonderen Jagd, während Regisseur und Schauspielerin am Leben bleiben." }
+      beagle-1: { name: "Beagle 1. Die Entdeckungsinsel", description: "Kampagnenstart: Helft Darwin, Exemplare (Pflanzen, Fossilien, seltene Tiere) auf der Insel zu sammeln." }
+      beagle-2: { name: "Beagle 2. Die Beagle reparieren", description: "Fortsetzung auf derselben Insel nach einem Sturm: Repariert die 6 beschädigten Bereiche der Beagle." }
+      beagle-3: { name: "Beagle 3. Über den Ozean", description: "Überquert einen gefährlichen Ozean und vermesst die Untiefen, ohne das Schiff zu verlieren." }
+      beagle-4: { name: "Beagle 4. Die Stammesinsel", description: "10 Runden: Treibt Handel mit den Stämmen und beeindruckt sie, um ihre Geheimnisse zu erfahren, ohne sie zu erzürnen." }
+      beagle-5: { name: "Beagle 5. Krankheit", description: "Kampagnenfinale: Rettet die Mannschaft und Darwins Exemplare vor Krankheit und Verfall." }
+      mystery-tales-1: { name: "Mystery Tales 1. Die Ankunft", description: "Start der Kampagne Die verlorene Stadt Z: Erkundet die 3 Idolplättchen in aufsteigender Reihenfolge." }
+      mystery-tales-2: { name: "Mystery Tales 2. Auf der Suche nach einem geheimnisvollen Tempel", description: "Baut 5 Fackeln und legt eine Kette aus Gebirge-Gebirge-Hügel-Ebene." }
+      mystery-tales-3: { name: "Mystery Tales 3. Das Tempelgelände", description: "Durchsucht die Tempelplättchen und findet die 3 Kartenteile." }
+      mystery-tales-4: { name: "Mystery Tales 4. An den Toren der Stadt", description: "6 Runden: Erkundet Plättchen 24 und baut mindestens 4 verschiedene besondere Erfindungen." }
+      mystery-tales-5: { name: "Mystery Tales 5. Das Ritual", description: "Kampagnenfinale: Findet den Unterschlupf des Mindsponger und baut darauf den Heiligen Kreis." }
+      hunting-convicts: { name: "Mystery Tales 12. Jagd auf Sträflinge", description: "Einzelszenario: Überlebt 11 Runden und fangt die entflohenen Sträflinge." }
+      belly-of-the-beast: { name: "Mystery Tales 13. Im Bauch der Bestie", description: "Einzelszenario, nur Horrormodus: Zerstört 5 Unterschlüpfe, um sofort zu gewinnen." }
+      book-of-adventures: { name: "Ein Szenario aus dem Buch der Abenteuer", description: "Wählt eines der über 50 Szenarien des Buchs (nach Schwierigkeit und Thema sortiert) und folgt seiner Seite." }
+    characters:
+      carpenter: { name: Zimmermann, description: "Baumeister: billigere Bauten, Neuwürfe beim Bauen, zusätzliche Bau-Figur, neue Erfindungen." }
+      cook: { name: Koch, description: "Hält die Gruppe satt und gesund: mehr Nahrung, Heilung, Neuwürfe beim Sammeln, ignoriert Regen." }
+      explorer: { name: Forscher, description: "Kundschafter: Neuwürfe beim Erkunden, wählt Inselplättchen und Entdeckungsmarker, hebt die Moral." }
+      soldier: { name: Soldat, description: "Kämpfer: stärker im Kampf, steuert den Jagdstapel, erhöht Palisade oder Waffen. Mit 1-2 Spielern weniger nützlich." }
+      missionary: { name: Missionar, description: "Charakter aus Die Fahrt der Beagle, in jedem Szenario spielbar (nicht solo empfohlen): schützt Nahrung und Moral, teilt seine Marker." }
+  steps:
+    scenario:
+      title: Spielplan und Szenario
+      text: >
+        Legt den Spielplan in die Tischmitte. Wählt das Szenario (Die Schiffbrüchigen ist für die erste Partie
+        empfohlen; die Basisszenarien werden der Reihe nach schwerer), legt seinen Szenariobogen neben den Spielplan
+        und den Rundenmarker auf das erste Feld seiner Leiste. Der Bogen nennt Ziel, Rundenzahl, Wetterwürfel pro Runde
+        und Sonderregeln; er hat Vorrang vor der Spielregel.
+    characters:
+      title: Charaktere
+      text: >
+        Jeder Spieler zieht zufällig einen Charakterbogen (oder wählt einen) und wählt die männliche oder weibliche
+        Seite (ohne Spieleffekt). Mit 1-2 Spielern nehmt lieber Zimmermann, Koch und Forscher. Unbenutzte Bögen kommen
+        in die Schachtel.
+    player-pieces:
+      title: Spielermaterial
+      text: |
+        Jeder Spieler nimmt:
+
+        - **2 Aktionsfiguren** einer Farbe;
+        - **1 Wundenmarker** auf das quadratische Startfeld links seiner Wundenleiste;
+        - die auf seinem Bogen genannte **persönliche Erfindung**, Erfindungsseite oben, neben den Bogen.
+    inventions:
+      title: Erfindungen
+      text: |
+        - Legt die **9 Basis-Erfindungen** (zwei Pfeile, hellerer Namenshintergrund) mit der Erfindungsseite auf den
+          Spielplan.
+        - Mischt alle anderen Erfindungskarten (auch die unbenutzter Charaktere) zum **Erfindungsstapel**.
+        - Zieht **5** Erfindungen und legt sie dazu.
+        - Legt **1 schwarzen Marker auf die Schaufel** über ihr Strandsymbol (nicht, wenn das Szenario nicht am Strand
+          beginnt).
+    tracks:
+      title: Leisten
+      text: >
+        Weißer Marker auf Feld **0** der Moralleiste; schwarzer Marker auf das oberste Feld (Stufe 0) der Waffenleiste.
+        Unterschlupf, Dach und Palisade beginnen leer.
+    decks:
+      title: Abenteuer-, Tier- und Geheimnisstapel
+      text: |
+        - Sortiert die **Abenteuerkarten** nach Rückseite in Bauen, Sammeln und Erkunden, mischt jeden Stapel und legt
+          sie mit ihren 3 passenden Aktionswürfeln auf den Spielplan.
+        - Mischt die **Tierkarten** zum Tierstapel neben dem Spielplan (der Jagdstapel entsteht im Spiel).
+        - Mischt die **Geheimniskarten** verdeckt neben den Spielplan.
+    island:
+      title: Inselplättchen
+      text: >
+        Legt **Inselplättchen 8** offen auf das linke Feld der mittleren Reihe und das Lagerplättchen mit der
+        Lagerseite darauf. Mischt die 10 übrigen Plättchen verdeckt zu einem Stapel.
+    starting-equipment:
+      title: Startausrüstung
+      text: >
+        Zieht zufällig **2 der 8 Startausrüstungskarten** und legt je 2 weiße Marker darauf (einen pro Nutzung). Sie
+        gehören allen. Legt die übrigen beiseite.
+    supply:
+      title: Entdeckungsmarker und Vorrat
+      text: >
+        Mischt die Entdeckungsmarker verdeckt zu einem Stapel. Legt Ressourcen, Wetterwürfel, neutrale Aktionsfiguren,
+        Marker und Plättchen neben den Spielplan.
+    wreckage:
+      title: Wrack
+      text: >
+        Legt die Wrackkarte **Lebensmittelkisten** auf das rechte Bedrohungsfeld (Variante: zieht zufällig 1 der
+        3 Wrackkarten).
+    event-deck:
+      title: Ereignisstapel
+      text: >
+        Teilt die Ereigniskarten in einen **Buch**-Stapel und einen **Abenteuersymbol**-Stapel. Mischt beide und zieht
+        aus jedem so viele Karten wie **die Hälfte der Szenariorunden** (aufgerundet), z. B. 6 + 6 für die 12 Runden
+        der Schiffbrüchigen. Mischt sie verdeckt auf das Ereignisfeld; der Rest kommt in die Schachtel.
+    arrange-camp:
+      title: Lager einrichten (4 Spieler)
+      text: >
+        Deckt das Aktionsfeld Lager einrichten mit der Karte **Lager einrichten** ab: Jede Aktion dort bringt entweder
+        2 Entschlossenheitsmarker oder +1 Moral, nicht beides.
+    first-player:
+      title: Startspieler
+      text: Der jüngste Spieler erhält den Startspielermarker.
+    friday:
+      title: Freitag (1-2 Spieler)
+      text: >
+        Legt **Freitags Karte** neben den Spielplan mit der **weißen Aktionsfigur** darauf und einen Wundenmarker auf
+        das quadratische Feld seiner Wundenleiste. Die Kosten für Unterschlupf, Dach und Palisade bleiben die des
+        2-Personen-Spiels.
+    dog:
+      title: Solospiel
+      text: >
+        Legt außerdem die **Karte des Hundes** mit der **lila Aktionsfigur** neben den Spielplan. Ihr seid immer
+        Startspieler, die Baukosten sind die des 2-Personen-Spiels, und die Moral steigt zu Beginn jeder Moralphase
+        um 1.
+    darwin:
+      title: "Die Fahrt der Beagle: Darwin"
+      text: >
+        Darwin ist in allen 5 Szenarien zusätzlicher Charakter: sein Charakterbogen, seine Figur und ein Wundenmarker.
+        Er zählt **nicht** als Spieler für Baukosten, kann Startspieler sein, isst, leidet unter dem Wetter und erhält
+        1 Wunde ohne Unterschlupf. Spielt die Szenarien der Reihe nach mit denselben Charakteren; jedes beginnt, wo das
+        vorige endete.
+    crewmen:
+      title: "Die Fahrt der Beagle: Besatzung"
+      text: >
+        Schwierigkeit: Zieht zu Beginn jedes Szenarios **2 / 1 / 0** zufällige Besatzungskarten (Leicht / Normal /
+        Schwer) und gebt sie an seinem Ende zurück.
+    mystery-tales-characters:
+      title: "Mystery Tales: Charaktere und geistige Gesundheit"
+      text: |
+        Statt der Basis-Charakterbögen:
+
+        - Jeder Spieler nimmt ein **Charaktertableau**, 2 Aktionsfiguren, 1 Wundenmarker und 1 **Verstandsmarker** und
+          zieht (oder wählt) eine **Charakterkarte** mit ihren **3 Wahnsinnskarten** verdeckt.
+        - **Kampagne**: Die übrigen Charakterkarten kommen mit der NSC-Seite nach oben, jede mit ihren 3 Wahnsinnskarten
+          und einem Verstandsmarker. **Horrormodus**: Wählt nur **2 NSC** (nicht den Erben), jeder mit 3 Wahnsinnskarten
+          und einem Verstandsmarker.
+        - Legt den schwarzen Marker (Waffen) und den **grünen Marker** (Mystische Waffe) auf Stufe 0.
+    mystery-tales-campaign:
+      title: "Mystery Tales: Kampagnenstapel"
+      text: |
+        Für die Kampagne Die verlorene Stadt Z:
+
+        - Nutzt nur die **neuen Abenteuerkarten** (3 Stapel), nicht die des Grundspiels.
+        - Legt die **Kultistenkarten** auf das Kultistenplättchen; die Basis-Tierkarten bilden allein den Tierstapel.
+        - Entfernt die **Hinweis**-Karten und mischt dann die Basis- und neuen Geheimniskarten zusammen.
+        - Beginnt auf **Inselplättchen 8**; mischt die 10 übrigen neuen Plättchen verdeckt.
+        - Startausrüstung wie üblich (2 von 8, je 2 weiße Marker). Nur Basis-Erfindungen; die neuen Erfindungen von
+          Mystery Tales kommen beiseite.
+        - Nutzt den **Ereignisstapel** des Szenarios; legt das Jagdplättchen und das **Fallen**-Plättchen aus, dessen
+          zwei Nahrungsquellen mit 2 weißen Markern abgedeckt sind. Mit 4 Spielern deckt Lager einrichten ab.
+    mystery-tales-horror:
+      title: "Mystery Tales: Horrormodus"
+      text: |
+        - Fügt den 9 Basis-Erfindungen die 3 Erfindungen von Mystery Tales hinzu (**Steinamulett, Mystischer Speer,
+          Weiße Farbe**).
+        - Mischt **6 Kultistenkarten** in den Basis-Tierstapel.
+        - Ereignisstapel: Zieht aus den **Horror**-Ereigniskarten (rotes Symbol) die Hälfte der Szenariorunden
+          (aufgerundet) aus dem Buchstapel und ebenso viele aus dem Abenteuer-/Wahnsinnsstapel und mischt sie.
+        - Legt das Jagdplättchen und das **Sammel**-Plättchen aus.
+    local-guide:
+      title: "Mystery Tales: Einheimischer Führer (1-3 Spieler)"
+      text: >
+        Nutzt die Karte **Einheimischer Führer** auf der Seite eurer Spielerzahl mit ebenso vielen weißen
+        Aktionsfiguren. Solo nutzt ihr auch den Hund; der Führer kann nicht sterben (er bricht stattdessen zusammen).
+    book-scenario:
+      title: "Das Buch der Abenteuer: Szenarioseite"
+      text: >
+        Baut das Grundspiel wie oben auf und wendet dann die Szenarioseite des Buchs an: Material, Aufbauänderungen,
+        Rundenzahl, Ziel und Sonderregeln ersetzen die eines Szenariobogens.
+
+score:
+  categories:
+    carnivorous-plants: { label: Fleischfressende Pflanzen, hint: "WP der gesammelten Pflanzen (Darwins Kajüte)" }
+    fossils: { label: Fossilien, hint: "WP der Fossilien; nach Darwins „Fossilien restaurieren“ in Szenario 5 ist jedes 1 (erste Nutzung) oder 2 WP (zweite Nutzung) wert" }
+    rare-beasts: { label: Seltene Tiere, hint: "WP der gefangenen seltenen Tiere (z. B. 5 für das erste, 10 für das zweite)" }
+    unique-resources: { label: Einzigartige Ressourcen, hint: "WP der noch unbeschädigten Sätze einzigartiger Ressourcen" }
+    collections: { label: Sammlungen, hint: WP der Sammlungen in Darwins Kajüte }
+    beach-pairs: { label: Strandkartenpaare, hint: Punkte der in Szenario 5 gefundenen Strandkartenpaare }
+    campaign-bonus: { label: Bonus für eine Sitzung, hint: "+10 WP, wenn die ganze Kampagne in einer Sitzung ohne Wiederholung eines Szenarios gespielt wurde" }
+  tiebreakRule: >
+    Robinson Crusoe ist kooperativ: Alle gewinnen oder verlieren gemeinsam und teilen dieselbe Punktzahl, es gibt
+    keinen Gleichstand aufzulösen.
+
+play:
+  turn:
+    event:
+      title: 1. Ereignisphase
+      text: |
+        **In Runde 1 übersprungen.** Der Startspieler zieht vom Ereignisstapel:
+
+        - Abenteuer- oder Geheimniskarte: Wendet ihr Ereignis an (untere Hälfte), werft sie ab und zieht erneut.
+        - Ereigniskarte: Buchsymbol → Effekt des Szenariobogens anwenden; Abenteuersymbol → den Abenteuermarker dieser
+          Farbe auf seinen Stapel legen. Wendet das Ereignis an, legt die Karte dann auf das **rechte** Bedrohungsfeld
+          und schiebt die andere nach links. Eine vom Plan geschobene Karte löst ihren **Bedrohungseffekt** aus.
+    morale:
+      title: 2. Moralphase
+      text: >
+        Der Startspieler erhält oder verliert Entschlossenheitsmarker gemäß dem Feld des Moralmarkers (oberstes Feld:
+        2 Marker oder 1 Wunde heilen). Jeder fehlende Marker = 1 Wunde. Solo: zuerst Moral +1.
+    production:
+      title: 3. Produktionsphase
+      text: Erhaltet 1 Ressource pro nicht erschöpfter Quelle auf dem Inselplättchen des Lagers (plus dortige Bonusmarker).
+    action:
+      title: 4. Aktionsphase
+      text: |
+        **Plant** gemeinsam: Alle Charakterfiguren müssen eingesetzt werden; Voraussetzungen (Ressourcen, Gegenstände,
+        Gelände, Waffenstärke) müssen jetzt erfüllt sein, nur mit verfügbaren Ressourcen. Dann **handelt ab** von links
+        nach rechts auf dem Plan: Bedrohungen, Jagd, Bauen, Sammeln, Erkunden, Lager einrichten, Ausruhen.
+
+        Bauen / Sammeln / Erkunden mit 1 Figur: Würfelt die 3 Würfel dieser Farbe (Wunde, Erfolg, Abenteuer); mit
+        2 Figuren: sicherer Erfolg. +1 Figur pro Plättchen zwischen Lager und Ziel. Erträge kommen bis zum Phasenende in
+        die **zukünftigen Ressourcen**.
+    weather:
+      title: 5. Wetterphase
+      text: |
+        Würfelt die auf dem Szenariobogen für diese Runde gezeigten Wetterwürfel und addiert die Marker im Wetterfeld:
+
+        1. 1 Holz pro **Schneewolke**.
+        2. Wolken über der **Dach**-Stufe: je 1 Holz + 1 Nahrung.
+        3. Würfel **Hungrige Tiere**: 1 Nahrung verlieren, Palisade −1 oder Kampf gegen ein Tier der Stärke 3 (alle).
+        4. Marker **Sturm**: Palisade −1. Jede fehlende Ressource oder Stufe = 1 Wunde pro Charakter.
+    night:
+      title: 6. Nachtphase
+      text: |
+        1. Jeder Charakter isst 1 Nahrung oder erleidet **2 Wunden**.
+        2. Ihr dürft das Lager auf ein benachbartes Plättchen verlegen (Dach und Palisade halbiert, aufgerundet; 0 ohne
+           gebauten Unterschlupf).
+        3. Ohne Unterschlupf (gebaut oder natürlich): je 1 Wunde.
+        4. Nicht gelagerte verderbliche Nahrung verdirbt.
+        5. Fähigkeitsmarker entfernen, Rundenmarker weiterziehen, Startspielermarker weitergeben.
+    game-end:
+      title: Spielende
+      text: >
+        **Sieg**, sobald das Szenarioziel erreicht ist (sofern der Bogen nichts anderes sagt). **Niederlage**, wenn ein
+        Charakter stirbt, die letzte Runde ohne erreichtes Ziel endet oder das Plättchen des Lagers unzugänglich wird.
+  actions:
+    threat: { title: Bedrohung, tag: Aktion, text: "1-2 Figuren (laut Karte) + Kosten: Erhaltet die Belohnung und werft die Karte ab, ihr Bedrohungseffekt wird nie ausgelöst." }
+    hunt:
+      title: Jagd
+      tag: Aktion
+      text: >
+        Genau 2 Figuren, ein Tier muss im Jagdstapel sein. Kämpft gegen das oberste Tier: Wunden = Stärke − Waffenstärke,
+        dann Waffenstärke senken, Nahrung und Felle erhalten, Palisade senken, falls gezeigt.
+    build:
+      title: Bauen
+      tag: Aktion
+      text: >
+        1 Figur + Wurf oder 2 Figuren: Unterschlupf, Dach, Palisade (Unterschlupf nötig; Kosten nach Spielerzahl),
+        +1 Waffe (1 Holz) oder eine Erfindung. Jede Erfindung und der Unterschlupf: ein Versuch pro Runde. Bei
+        Misserfolg kommen die Ressourcen zurück.
+    gather: { title: Sammeln, tag: Aktion, text: "1 Figur + Wurf oder 2 Figuren auf eine Quelle außerhalb des Lagerplättchens: 1 Nahrung oder 1 Holz. Jede Quelle einmal pro Runde." }
+    explore:
+      title: Erkunden
+      tag: Aktion
+      text: >
+        1 Figur + Wurf oder 2 Figuren auf ein Feld neben einem erkundeten Plättchen: neues Plättchen legen, neues Gelände
+        auf den Erfindungen abdecken, ggf. ein Tier hinzufügen, Totem auslösen, Entdeckungsmarker ziehen.
+    arrange-camp: { title: Lager einrichten, tag: Aktion, text: "1 Figur: 2 Entschlossenheitsmarker und +1 Moral (4 Spieler: eins von beiden). Bis zu zweimal pro Charakter." }
+    rest: { title: Ausruhen, tag: Aktion, text: "1 Figur: 1 Wunde heilen (Bett: 2 Wunden + 1 Entschlossenheit; Hängematte: +1 Entschlossenheit). Bis zu zweimal pro Charakter." }
+    unfulfilled-demand:
+      title: Unerfüllte Forderung
+      tag: Regel
+      text: >
+        Alles, was ihr nicht abwerfen oder senken könnt, kostet 1 Wunde pro fehlender Einheit: dem ausführenden
+        Charakter in der Aktionsphase, sonst allen (Kampf in der Ereignisphase: nur Startspieler). Moral auf dem
+        Tiefstand: nichts passiert.
+    friday:
+      title: Freitag
+      tag: Helfer
+      text: >
+        Handelt allein oder unterstützt, führt nie mit einem Spieler aus. Ein „?“ auf seinem Abenteuerwürfel = 1 Wunde
+        statt einer Karte. Ignoriert Ereignisse, Wetter, Nahrung und Unterschlupf; sein Tod beendet die Partie nicht.
+    dog: { title: Der Hund, tag: Helfer, text: "Neutrale Figur für Jagd oder Erkunden in jeder Runde, nur zur Unterstützung; kann nicht sterben." }
+    sanity:
+      title: Verstand und Wahnsinn
+      tag: Mystery Tales
+      text: >
+        Verstandssymbol auf einem Wundenwürfel oder Wahnsinnsmarker auf einem Stapel: 1 Verstand verlieren (Weiße Farbe
+        verhindert es). Wer ein Zusammenbruchsymbol überschreitet, legt den Zusammenbruchsmarker auf das Nachtfeld.
+        Mystische Gegner bekämpft man mit der Stufe der Mystischen Waffe.
+    darwin:
+      title: Darwin
+      tag: Beagle
+      text: >
+        Eine Figur; kann Startspieler sein; isst, leidet unter dem Wetter und erhält 1 Wunde ohne Unterschlupf; zählt
+        nicht für Baukosten. Seine Fähigkeiten kosten Entschlossenheitsmarker.

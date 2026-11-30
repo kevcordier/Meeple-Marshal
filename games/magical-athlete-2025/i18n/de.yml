@@ -1,0 +1,172 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Racer names are kept in English (no official German names known).
+name: Turbo-Flitzpiepen 2000
+description: >
+  Ein Würfel-Laufspiel voller Chaos. Stelle per Draft ein Team aus vier
+  Läufern zusammen, jeder mit einer verrückten, regelbrechenden Fähigkeit,
+  und schicke dann je einen in jedes der vier Rennen: würfeln, ziehen und
+  zusehen, wie die Fähigkeiten aufeinanderprallen. Nur die ersten beiden im
+  Ziel punkten, und spätere Rennen sind mehr wert.
+  Von Richard Garfield und Takashi Ishida (CMYK, 2025).
+setup:
+  pools:
+    racers:
+      alchemist: { description: "Bei einem Hauptzug-Wurf von 1 oder 2 darf er stattdessen 4 Felder ziehen." }
+      baba-yaga: { description: "Lässt jeden Läufer stolpern, der auf ihrem Feld stehen bleibt, und jeden, auf dessen Feld sie stehen bleibt." }
+      banana: { description: "Lässt jeden Läufer stolpern, der sie überholt." }
+      blimp: { description: "+3 auf seinen Hauptzug, solange er seinen Zug vor der zweiten Kurve der Strecke beginnt; -1, sobald er auf oder hinter ihr steht." }
+      centaur: { description: "Jeder Läufer, den er überholt, zieht 2 Felder zurück (nie hinter das Startfeld)." }
+      cheerleader: { description: "Darf vor seinem Hauptzug den oder die Letztplatzierten 2 Felder ziehen lassen; tut er das, zieht er danach 1 Feld." }
+      coach: { description: "Jeder Läufer auf seinem Feld, er selbst eingeschlossen, erhält +1 auf seinen Hauptzug." }
+      copycat: { description: "Hat immer die Fähigkeit des Läufers, der gerade in Führung liegt (bei Gleichstand wählt er)." }
+      dicemonger: { description: "Jeder Läufer darf seinen Hauptzug einmal pro Zug neu würfeln; jedes Mal, wenn ein anderer Läufer das tut, zieht er 1 Feld." }
+      duelist: { description: "Teilt ein Läufer sein Feld, darf er ein Duell ausrufen: Beide würfeln, der höhere Wurf zieht 2 Felder (bei Gleichstand gewinnt er)." }
+      egg: { description: "Zieht vor seinem Rennen 3 Läuferkarten vom Stapel und übernimmt die Fähigkeit von einer davon." }
+      flip-flop: { description: "Darf auf den Wurf für seinen Hauptzug verzichten und stattdessen mit einem anderen Läufer den Platz tauschen." }
+      genius: { description: "Sagt seinen Hauptzug-Wurf voraus; liegt er richtig, macht er nach diesem Zug einen weiteren Zug." }
+      gunk: { description: "Jeder andere Läufer erhält -1 auf seinen Hauptzug." }
+      hare: { description: "+2 auf seinen Hauptzug, setzt seinen Hauptzug aber aus, wenn er seinen Zug allein in Führung beginnt." }
+      heckler: { description: "Beendet ein Läufer seinen Zug höchstens 1 Feld von seinem Ausgangsfeld entfernt, zieht er 2 Felder." }
+      huge-baby: { description: "Kein anderer Läufer darf auf seinem Feld stehen (außer auf Start): Sie landen stattdessen auf dem Feld dahinter." }
+      hypnotist: { description: "Darf vor seinem Hauptzug einen anderen Läufer auf sein eigenes Feld teleportieren." }
+      inchworm: { description: "Würfelt ein anderer Läufer für seinen Hauptzug eine 1, setzt dieser den Zug aus und er zieht 1 Feld." }
+      lackey: { description: "Würfelt ein anderer Läufer für seinen Hauptzug eine 6, zieht er 2 Felder, bevor dieser zieht." }
+      leaptoad: { description: "Beim Ziehen überspringt er Felder mit Läufern darauf (sie werden nicht mitgezählt)." }
+      legs: { description: "Darf auf den Wurf verzichten und als Hauptzug 5 Felder ziehen." }
+      lovable-loser: { description: "Nimmt sich vor seinem Hauptzug einen 1-Punkt-Chip, wenn er allein auf dem letzten Platz liegt." }
+      magician: { description: "Darf seinen Hauptzug bis zu zweimal neu würfeln und muss den letzten Wurf nehmen." }
+      mastermind: { description: "Sagt in seinem ersten Zug den Rennsieger voraus; liegt er richtig, endet das Rennen sofort und er wird Zweiter." }
+      mouth: { description: "Bleibt er auf einem Feld mit genau einem anderen Läufer stehen, scheidet dieser Läufer aus dem Rennen aus." }
+      party-animal: { description: "Vor seinem Hauptzug ziehen alle Läufer 1 Feld auf ihn zu; +1 auf seinen Hauptzug pro anderem Läufer auf seinem Feld." }
+      rocket-scientist: { description: "Darf nach dem Wurf für seinen Hauptzug die doppelte Augenzahl ziehen und stolpert dann." }
+      romantic: { description: "Bleibt ein beliebiger Läufer auf einem Feld mit genau einem anderen Läufer stehen, zieht er 2 Felder." }
+      scoocher: { description: "Zieht jedes Mal 1 Feld, wenn die Fähigkeit eines anderen Läufers wirkt." }
+      sisyphus: { description: "Beginnt sein Rennen mit 4 Punkte-Chips; bei einer 6 im Hauptzug teleportiert er zurück zum Start und verliert 1 Chip, statt zu ziehen." }
+      skipper: { description: "Würfelt irgendjemand für seinen Hauptzug eine 1, ist er als Nächstes am Zug; danach geht es links von ihm weiter." }
+      stickler: { description: "Andere Läufer können die Ziellinie nur mit exakter Augenzahl überqueren; würden sie darüber hinausziehen, ziehen sie nicht." }
+      suckerfish: { description: "Zieht ein Läufer auf seinem Feld, darf er mit ihm auf dessen neues Feld mitziehen." }
+      third-wheel: { description: "Darf sich vor seinem Hauptzug auf ein beliebiges Feld mit genau 2 Läufern teleportieren." }
+      twin: { description: "Darf vor seinem Rennen die Fähigkeit eines Läufers kopieren, der ein früheres Rennen gewonnen hat." }
+  steps:
+    track:
+      title: Rennstrecke
+      text: >
+        Lege die Rennstrecke mit der Seite **Mild Mile** nach oben in die Tischmitte. Die Rennen wechseln die Strecke
+        ab: Mild, Wild, Mild, Wild (oder einigt euch vor Spielbeginn auf eine andere Reihenfolge oder eine einzige
+        Strecke).
+    point-chips:
+      title: Punkte-Chips
+      text: >
+        Leere den Beutel mit den Punkte-Chips aus. Bilde einen Stapel aus den 4 goldenen Pokalen und einen Stapel aus
+        den 4 silbernen Rosetten, jeweils mit dem höchsten Wert ganz unten. Lege die Bronze-Chips als Vorrat bereit.
+    racers:
+      title: Läuferstapel und Läuferfiguren
+      text: Mische die 36 Läuferkarten zu einem Stapel und verteile die Läuferfiguren neben der Strecke.
+    dice:
+      title: Würfel
+      text: Alle erhalten einen Würfel.
+    dice-2p:
+      title: Würfel (2 Personen)
+      text: Alle erhalten zwei Würfel, einen pro Läufer auf der Strecke.
+    draft-order:
+      title: Auswürfeln der Draft-Reihenfolge
+      text: >
+        Alle würfeln mit ihrem Würfel: Wer am höchsten würfelt, wählt zuerst. Bei Gleichstand gewinnt der
+        nächsthöhere Wurf; haben alle gleich gewürfelt, wird neu gewürfelt.
+    line-2p:
+      title: Draft-Reihe (2 Personen)
+      text: >
+        Nimm diese 16 Läuferkarten aus dem Stapel. Lege die ersten 8 offen aus und wählt sie im Schlangen-Draft
+        (A B B A A B B A), lege dann die anderen 8 aus und wählt sie in umgekehrter Reihenfolge (B A A B B A A B).
+        Am Ende hat jede Person **8 Läufer**.
+    line-3p:
+      title: Draft-Reihe (3 Personen)
+      text: &draft >
+        Nimm diese Läuferkarten aus dem Stapel. Lege die erste Hälfte offen in einer Reihe aus und wählt sie im
+        Schlangen-Draft: im Uhrzeigersinn ab der Startperson, dann wählt die letzte Person gleich noch einmal und
+        die Reihenfolge läuft gegen den Uhrzeigersinn zurück, bis alle 2 Läufer haben. Lege die zweite Hälfte aus und
+        wählt sie genauso im Schlangen-Draft, diesmal beginnend links von der Startperson. Am Ende hat jede Person
+        **4 Läufer**, die sie verdeckt auf der Hand hält.
+    line-4p:
+      title: Draft-Reihe (4 Personen)
+      text: *draft
+    line-5p:
+      title: Draft-Reihe (5 Personen)
+      text: *draft
+    line-6p:
+      title: Draft-Reihe (6 Personen)
+      text: *draft
+    first-race:
+      title: Erstes Rennen
+      text: >
+        Würfelt erneut aus, genau wie beim Draft: Wer gewinnt, beginnt. Alle wählen eine Läuferkarte aus ihrer Hand
+        (zu zweit zwei) und alle decken gleichzeitig auf; dann stellt ihr die passenden Figuren auf das Feld
+        **Start**. Jeder Läufer läuft nur einmal, und spätere Rennen bringen mehr Punkte.
+score:
+  categories:
+    gold: { label: Goldene Pokale, hint: "1. Platz in einem Rennen: der oberste Gold-Chip des Stapels (in den Rennen 1 bis 4 nacheinander 3, 4, 4 und 5 Punkte wert)" }
+    silver: { label: Silberne Rosetten, hint: "2. Platz in einem Rennen: der oberste Silber-Chip des Stapels (in den Rennen 1 bis 4 nacheinander 1, 2, 2 und 3 Punkte wert)" }
+    bronze: { label: Bronze-Chips, hint: "Andere Punkte-Chips: Sterne der Wild Wilds, Lovable Loser, von Sisyphus behaltene Chips" }
+  tiebreakRule: >
+    Es gibt keine Gleichstandsregel: Wer gleichauf liegt, teilt sich den Sieg und feiert gemeinsam.
+play:
+  turn:
+    reveal:
+      title: 1. Vor dem Rennen
+      text: >
+        Alle decken gleichzeitig einen Läufer aus ihrer Hand auf (zu zweit zwei) und stellen seine Figur auf
+        **Start**. Handelt Fähigkeiten „vor meinem Rennen“ ab. Rennen 1: Wer das Auswürfeln gewonnen hat, beginnt;
+        spätere Rennen: wessen Läufer im vorigen Rennen am weitesten zurücklag oder als Erster ausgeschieden ist.
+    main-move:
+      title: 2. Dein Zug
+      text: >
+        Würfle und ziehe so viele Felder: dein **Hauptzug**. Ein gestolperter Läufer setzt ihn aus (stelle die Figur
+        stattdessen wieder auf). Dann geht es im Uhrzeigersinn weiter.
+    powers:
+      title: 3. Fähigkeiten auslösen
+      text: >
+        Fähigkeiten mit *darf* oder *kann* sind freiwillig, alle anderen sind Pflicht. Lösen mehrere gleichzeitig aus:
+        zuerst die Felder der Rennstrecke, dann die Person am Zug, dann die anderen im Uhrzeigersinn.
+    finish:
+      title: 4. Ende des Rennens
+      text: >
+        Der erste Läufer über der Ziellinie erhält den obersten **Gold**-Chip, der zweite den obersten
+        **Silber**-Chip, und das Rennen endet sofort. Legt die Karten und Figuren des Rennens aus dem Spiel und dreht
+        die Strecke um (Mild, Wild, Mild, Wild).
+    game-end:
+      title: 5. Nach Rennen 4
+      text: Zählt all eure Punkte-Chips zusammen. Die meisten Punkte gewinnen; bei Gleichstand wird der Sieg geteilt.
+  actions:
+    trip:
+      title: Stolpern
+      tag: Begriff
+      text: >
+        Beende deine aktuelle Bewegung und lege dann deine Figur hin: Du setzt deinen nächsten Hauptzug aus (kein
+        Wurf), aber deine Fähigkeit wirkt weiter und du kannst dich weiterhin auf andere Weise bewegen.
+    warp:
+      title: Teleportieren
+      tag: Begriff
+      text: >
+        Stelle die Figur auf ihr neues Feld. Teleportieren ist keine Bewegung: Es überholt niemanden und löst keine
+        Bewegungsfähigkeiten aus.
+    pass:
+      title: Überholen und Feld teilen
+      tag: Begriff
+      text: >
+        Du überholst einen Läufer, wenn eine einzelne Bewegung hinter ihm beginnt und vor ihm endet. Läufer teilen
+        sich ein Feld nur, wenn beide darauf stehen geblieben sind. 0 Felder zu ziehen ist keine Bewegung. Das
+        Startfeld zählt als Feld.
+    rock:
+      title: Felsen
+      tag: Wild Wilds
+      text: Bleibst du auf einem Felsenfeld stehen, stolperst du.
+    star:
+      title: Stern
+      tag: Wild Wilds
+      text: Bleibst du auf einem Sternfeld stehen, nimm dir einen Bronze-Chip mit 1 Punkt.
+    arrow:
+      title: Pfeil
+      tag: Wild Wilds
+      text: >
+        Bleibst du auf einem Pfeilfeld stehen, ziehe die angegebene Anzahl Felder in Pfeilrichtung. Das ist eine
+        neue Bewegung und nie Teil deines Hauptzugs.

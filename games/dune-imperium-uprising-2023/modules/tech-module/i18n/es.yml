@@ -1,0 +1,23 @@
+# Spanish translation of the Tech Module steps, keyed by the ids of modules/tech-module/setup.yml.
+steps:
+  embassy:
+    title: Embajada ixiana
+    text: >
+      Coloca el tablero de la **Embajada ixiana** junto al tablero de juego. Baraja boca abajo las **18 losetas de
+      Tecnología** en 3 pilas de 6 sobre sus espacios y pon boca arriba la loseta superior de cada pila. Sin el Módulo
+      CHOAM, deja fuera *CHOAM Transports* antes de barajar (reparte las losetas de la forma más equilibrada posible).
+      Baraja las 2 cartas de Intriga y las 2 cartas del Imperium del Módulo Tecnológico en sus mazos.
+  with-rise-of-ix:
+    title: Módulo Tecnológico con Rise of Ix
+    text: >
+      Con Rise of Ix, no uses la Embajada ixiana: baraja juntas todas las losetas de Tecnología y repártelas en 3 pilas
+      sobre el tablero de Ix. En ese caso no hay descuento del Alto Consejo, pero la Negociación tecnológica funciona de
+      la forma habitual.
+  kota-odax:
+    title: Kota Odax de Ix
+    text: "Con el Módulo Tecnológico, cualquier jugador puede tomar a Kota Odax de Ix como Líder en lugar del suyo (opcional)."
+  rivals:
+    title: Rivales y Módulo Tecnológico
+    text: >
+      Solo en solitario: baraja las 4 cartas de Adquirir tecnología de la Casa Hagal (no con Rise of Ix, que usa las
+      suyas propias) y puedes usar a Kota Odax de Ix como Rival.

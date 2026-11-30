@@ -1,0 +1,9 @@
+# Solo Conquest Challenge (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: rules
+    title: Solo Conquest Challenge
+    text: |-
+      - Play **Solo Conquest** (6 rounds, cities level 5 and 8, Dummy player, its Tactic rules), adding your Hero's tiles and set-aside Skill as listed in the rulebook.
+      - At level 2, take the set-aside Skill instead of flipping two; at levels 4, 6, 8, 10, take one of your two flipped Skills (not from the common offer).
+      - **Victory**: both cities conquered **and** your Hero's extra objective completed (see the rules chapter).
+    after: first-round

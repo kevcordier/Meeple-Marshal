@@ -1,0 +1,17 @@
+steps:
+  beagle-3-sea:
+    title: "Beagle 3: das Meer"
+    text: |
+      - Legt 2 Inselplättchen verdeckt aus (Start und Ziel), sodass ein **Meer aus 12 Feldern** entsteht; verteilt
+        verdeckt **14 Begegnungs-**, **6 Untiefen-** und **3 Inselchen-Marker**; Schiffsfigur auf das Startfeld.
+      - Ersetzt alle Erfindungen durch die **6 Erfindungskarten des Szenarios** und die Abenteuerstapel durch die
+        3 **Segelabenteuer**-Karten.
+      - Ereignisstapel aus **12**: 3 Karten mit Rundensymbol, 3 braune „?“, 3 graue „?“, 3 grüne „?“.
+      - Behaltet nur die 4 besonderen Entdeckungsmarker, verdeckt.
+  beagle-3-crew:
+    title: "Beagle 3: Mannschaft und Schiff"
+    text: |
+      - Entfernt alle Marker von den Charakterbögen. Alle (auch Darwin) heilen **6 Wunden**; Moral +1, falls unter 0.
+      - Haltbare Nahrung in Höhe der Charakterzahl (mit Darwin); Waffenstärke wie am Ende von Szenario 2.
+      - Schiffsplan: **10 Holz und 5 Seile** auf den Rumpf; auf jeder Schadensleiste ein schwarzer Marker auf **I**
+        (maximale Reparatur) oder **II** (minimale Reparatur), je nach Reparatur in Szenario 2.

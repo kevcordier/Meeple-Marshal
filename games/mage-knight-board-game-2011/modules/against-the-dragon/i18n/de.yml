@@ -1,0 +1,17 @@
+steps:
+  map:
+    title: "Gegen den Drachen: Karte"
+    text: |-
+      - **Dauer**: 4 Runden (2 Tage, 2 Nächte). Kernplättchen ohne Stadt **3** wird immer benutzt (der Hort).
+      - **Solo**: Keil; 5 Land-, 1 mit Stadt, 2 ohne; Köpfe auf Stufe 4.
+      - **Kompetitiv** (2 / 3 / 4): Keil, Keil, offen auf 4 Spalten; 6 / 7 / 9 Land-; 1 mit Stadt; 1 / 2 / 3 ohne; Köpfe auf Stufe Spieler + 1.
+      - **Kooperativ**: vollständig offen; 6 / 8 / 10 Land-; 1 mit Stadt; 2 / 3 / 4 ohne; Köpfe auf Stufe Spieler + 3.
+      - **Blitz-Regeln**: Start mit **1 Ruhm** und **+2 Ansehen**, +1 Ruhm pro Stufenaufstieg, ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage.
+      Die Stadt ist freundlich: Jeder Spieler (und solo der Dummy) legt einen Schild darauf, ohne Anführer.
+  rules:
+    title: "Gegen den Drachen: Regeln"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages und der ersten Nacht entfernt je eine von einem Spieler benutzte Taktik; Teamregeln (ein Team).
+      - Der Drache spielt in jeder Runde **zuletzt** (sein Reihenfolge-Marker ganz unten): Er zerstört einen Ort oder greift einen Spieler an, je nach Spielerzahl und Nummer seines Zuges (siehe Spielhilfe). Er spielt nicht mehr, sobald sein Hort angegriffen wurde.
+      - **Ende**: Drache besiegt → ein letzter Zug (nicht für den Dummy).

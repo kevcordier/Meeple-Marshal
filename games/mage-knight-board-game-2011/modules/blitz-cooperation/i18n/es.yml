@@ -1,0 +1,33 @@
+steps:
+  map:
+    title: "Cooperación relámpago: mapa"
+    text: |
+      - **Duración**: 4 rondas (2 Días y 2 Noches).
+      - **Mapa**: totalmente abierto (loseta inicial cara B).
+      - **Mazo de losetas**: **7 / 8** losetas de Campo (2 / 3 jugadores), **2 / 3** losetas Centrales con ciudad
+        (tantas como jugadores) y **1 / 2** sin ciudad (una menos que jugadores).
+      - **Ciudades** en orden de revelación: niveles **5 y 8** (2 jugadores) o **5, 8 y 11** (3 jugadores).
+  dummy:
+    title: Jugador ficticio
+    text: |
+      Elegid al azar un Héroe que **no** esté en juego como **jugador ficticio**: solo carta de Héroe, ficha de orden
+      de ronda y 16 cartas de Acción básica. Dadle **3 cristales** de los colores de los puntos inferiores de su carta
+      y barajad su mazo. No cuenta para el número de dados de maná ni de unidades.
+  cards:
+    title: "Cooperación relámpago: cartas y Habilidades"
+    text: >
+      Retirad del mazo de Hechizos los 4 Hechizos interactivos (Mana Meltdown, Mana Claim, Mind Read, Energy Flow en
+      el original) y la Habilidad interactiva competitiva de cada Héroe.
+  power:
+    title: "Cooperación relámpago: poder extra"
+    text: |
+      - **Un dado más** en la Fuente y **una unidad más** en la oferta de lo habitual.
+      - Cada Héroe empieza con **1 de Fama** y **+2 de Reputación** (+1 a la Influencia desde el inicio).
+      - Cada vez que cruces una línea del marcador de Fama, gana **1 de Fama adicional**.
+  tactics:
+    title: "Cooperación relámpago: Tácticas"
+    text: |
+      - En cada ronda, el **jugador ficticio toma primero una Táctica al azar** y luego eligen los jugadores.
+      - Al final de cada Día y de cada Noche, acordad **una Táctica usada por un jugador** (no la del ficticio) y
+        retiradla del juego (no hace falta en el último Día ni en la última Noche).
+      - Todos los jugadores forman un único equipo (reglas de equipo).

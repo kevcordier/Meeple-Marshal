@@ -1,0 +1,6 @@
+[data-game='brass-birmingham-2018'] {
+  --game-accent: #7a4a14;           /* tarnished brass */
+  --game-accent-contrast: #fdf4e3;
+  --game-surface: #efe7da;          /* soot-stained parchment */
+  --game-font-title: 'Baskerville', 'Georgia', 'Times New Roman', serif;
+}

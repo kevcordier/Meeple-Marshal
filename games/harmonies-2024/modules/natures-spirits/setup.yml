@@ -1,0 +1,8 @@
+# Nature's Spirit cards (in the base box): step grafted into the setup when the variant is chosen.
+steps:
+  - id: deal-spirits
+    title: Deal the Spirit cards
+    text: >
+      Shuffle the 10 Nature's Spirit cards and deal **2 face down** to each player. On your first turn, look at
+      them, keep one face up above your Personal board, return the other to the box, and put a Nature's Spirit
+      cube on the card you kept.

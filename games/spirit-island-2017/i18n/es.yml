@@ -1,0 +1,451 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Spirit Island
+description: >
+  Los Invasores están colonizando una isla y extendiendo la Plaga por ella. Cada
+  jugador es un Espíritu de la naturaleza: extiende tu Presencia, juega cartas de
+  Poder y colabora con los Dahan nativos para destruir a los colonos y ahuyentar
+  a los supervivientes con el miedo.
+  Un juego cooperativo de estrategia para 1 a 4 jugadores.
+  De R. Eric Reuss (Greater Than Games, 2017).
+expansions:
+  branch-and-claw: Branch & Claw
+  jagged-earth: Jagged Earth
+  feather-and-flame: Feather & Flame
+  nature-incarnate: Nature Incarnate
+setup:
+  pools:
+    spirits:
+      lightnings-swift-strike:
+        name: "Lightning's Swift Strike"
+        description: "Complejidad baja. Daño rápido y explosivo."
+      river-surges-in-sunlight:
+        name: River Surges in Sunlight
+        description: "Complejidad baja. Mueve Invasores y Dahan por la isla."
+      vital-strength-of-the-earth:
+        name: Vital Strength of the Earth
+        description: "Complejidad baja. Defensa sólida, protege los territorios."
+      shadows-flicker-like-flame:
+        name: Shadows Flicker Like Flame
+        description: "Complejidad baja (el más difícil de los cuatro). Miedo y poderes de largo alcance."
+      thunderspeaker:
+        name: Thunderspeaker
+        description: "Complejidad moderada. Lleva a los Dahan a la batalla."
+      a-spread-of-rampant-green:
+        name: A Spread of Rampant Green
+        description: "Complejidad moderada. Extiende su Presencia y detiene Devastaciones y Construcciones."
+      oceans-hungry-grasp:
+        name: "Ocean's Hungry Grasp"
+        description: "Complejidad alta. Ahoga a los Invasores en los territorios costeros."
+      bringer-of-dreams-and-nightmares:
+        name: Bringer of Dreams and Nightmares
+        description: "Complejidad alta. Aterroriza a los Invasores en lugar de matarlos."
+      sharp-fangs-behind-the-leaves:
+        name: Sharp Fangs Behind the Leaves
+        description: "Usa las fichas de Bestias."
+      keeper-of-the-forbidden-wilds:
+        name: Keeper of the Forbidden Wilds
+        description: "Usa las fichas de Naturaleza salvaje."
+      fractured-days-split-the-sky:
+        name: Fractured Days Split the Sky
+        description: "No necesita las reglas de Branch & Claw."
+      shifting-memory-of-ages:
+        name: Shifting Memory of Ages
+        description: "No necesita las reglas de Branch & Claw."
+      shroud-of-silent-mist:
+        name: Shroud of Silent Mist
+        description: "No necesita las reglas de Branch & Claw."
+      starlight-seeks-its-form:
+        name: Starlight Seeks Its Form
+        description: "No necesita las reglas de Branch & Claw."
+      stones-unyielding-defiance:
+        name: "Stone's Unyielding Defiance"
+        description: "Usa solo las reglas de Jagged Earth."
+      grinning-trickster-stirs-up-trouble:
+        name: Grinning Trickster Stirs Up Trouble
+        description: "Usa las reglas de fichas (reglas de Branch & Claw, incluidas en Jagged Earth)."
+      lure-of-the-deep-wilderness:
+        name: Lure of the Deep Wilderness
+        description: "Usa las reglas de fichas (reglas de Branch & Claw, incluidas en Jagged Earth)."
+      many-minds-move-as-one:
+        name: Many Minds Move as One
+        description: "Usa las reglas de fichas (reglas de Branch & Claw, incluidas en Jagged Earth)."
+      vengeance-as-a-burning-plague:
+        name: Vengeance as a Burning Plague
+        description: "Usa las reglas de fichas (reglas de Branch & Claw, incluidas en Jagged Earth)."
+      volcano-looming-high:
+        name: Volcano Looming High
+        description: "Usa las reglas de fichas (reglas de Branch & Claw, incluidas en Jagged Earth)."
+      heart-of-the-wildfire:
+        name: Heart of the Wildfire
+        description: "Complejidad alta. Añade Plaga al crecer."
+      serpent-slumbering-beneath-the-island:
+        name: Serpent Slumbering Beneath the Island
+        description: "Complejidad alta. Elige dos opciones de Crecimiento."
+      downpour-drenches-the-world:
+        name: Downpour Drenches the World
+        description: "Su Presencia también cuenta como Humedal."
+      finder-of-paths-unseen:
+        name: Finder of Paths Unseen
+        description: "Complejidad muy alta. Mueve piezas y modifica las adyacencias."
+      breath-of-darkness-down-your-spine:
+        name: Breath of Darkness Down Your Spine
+        description: "Espíritu con Encarnación; usa la loseta Oscuridad sin fin."
+      dances-up-earthquakes:
+        name: Dances Up Earthquakes
+        description: "Usa fichas de Temblor y cartas de Poder pendientes."
+      ember-eyed-behemoth:
+        name: Ember-Eyed Behemoth
+        description: "Espíritu con Encarnación."
+      hearth-vigil:
+        name: Hearth-Vigil
+        description: "Espíritu de Nature Incarnate."
+      relentless-gaze-of-the-sun:
+        name: Relentless Gaze of the Sun
+        description: "Puede repetir cartas de Poder desde sus emplazamientos fuertes."
+      towering-roots-of-the-jungle:
+        name: Towering Roots of the Jungle
+        description: "Espíritu con Encarnación; usa fichas de Vitalidad."
+      wandering-voice-keens-delirium:
+        name: Wandering Voice Keens Delirium
+        description: "Espíritu con Encarnación."
+      wounded-waters-bleeding:
+        name: Wounded Waters Bleeding
+        description: "Usa cartas de Sanación."
+    adversaries:
+      no-adversary:
+        name: Sin adversario
+        description: "Recomendado para las primeras partidas (dificultad 0)."
+      brandenburg-prussia:
+        name: El Reino de Brandeburgo-Prusia
+        description: "El mejor primer adversario: cambia sobre todo la preparación; los Invasores avanzan más rápido. Dificultad 1 (base) a 10 (nivel 6)."
+      england:
+        name: El Reino de Inglaterra
+        description: "Construye mucho y se extiende a territorios inexplorados. Dificultad 1 (base) a 10 (nivel 6)."
+      sweden:
+        name: El Reino de Suecia
+        description: "Devastaciones más peligrosas; puede añadir Plaga durante la preparación. Dificultad 1 (base) a 8 (nivel 6)."
+      france:
+        name: El Reino de Francia (Colonia de plantaciones)
+        description: "Extiende los Pueblos rápidamente. Antes de la preparación, conserva solo 7 Pueblos por jugador: pierdes si no se puede colocar un Pueblo. Dificultad base 2."
+      habsburg-monarchy:
+        name: La Monarquía de los Habsburgo
+        description: "Pastores en movimiento: los Pueblos migran hacia las próximas Devastaciones. No necesita las reglas de Branch & Claw. Consulta su panel para la dificultad."
+      russia:
+        name: El Zarato de Rusia
+        description: "Exploradores agresivos. Usa las reglas de fichas (incluidas en Jagged Earth). Consulta su panel para la dificultad."
+      scotland:
+        name: El Reino de Escocia
+        description: "Centro comercial costero: pierdes si demasiados territorios costeros tienen Ciudades. Dificultad 1 (base) a 10 (nivel 6)."
+      habsburg-mining-expedition:
+        name: La Expedición minera de los Habsburgo
+        description: "Territorios mineros donde las Construcciones se convierten en Devastaciones; pierdes si un territorio contiene 8 Invasores/Plaga. Dificultad 3 (nivel 1) a 10 (nivel 6)."
+    scenarios:
+      no-scenario:
+        name: Sin escenario
+        description: "Partida estándar."
+      blitz:
+        name: Blitz
+        description: "Dificultad 0."
+      guard-the-isles-heart:
+        name: "Guard the Isle's Heart"
+        description: "Dificultad 0."
+      rituals-of-terror:
+        name: Rituals of Terror
+        description: "Dificultad 3."
+      dahan-insurrection:
+        name: Dahan Insurrection
+        description: "Dificultad 4."
+      second-wave:
+        name: Second Wave
+        description: "Dificultad 0 (±1 según la partida anterior)."
+      powers-long-forgotten:
+        name: Powers Long Forgotten
+        description: "Dificultad 1 de media, pero muy variable."
+      ward-the-shores:
+        name: Ward the Shores
+        description: "Dificultad 2."
+      rituals-of-destroying-flame:
+        name: Rituals of Destroying Flame
+        description: "Dificultad 3."
+      elemental-invocation:
+        name: Elemental Invocation
+        description: "No necesita las reglas de Branch & Claw. Consulta su panel para la dificultad."
+      the-great-river:
+        name: The Great River
+        description: "No necesita las reglas de Branch & Claw. Consulta su panel para la dificultad."
+      despicable-theft:
+        name: Despicable Theft
+        description: "Usa las reglas de Jagged Earth. Consulta su panel para la dificultad."
+      varied-terrains:
+        name: Varied Terrains
+        description: "Más difícil contra los adversarios que Construyen más."
+      a-diversity-of-spirits:
+        name: A Diversity of Spirits
+        description: "Cambia la experiencia más que las mecánicas."
+      destiny-unfolds:
+        name: Destiny Unfolds
+        description: "Los Poderes que ganas salen de tus cartas de Destino."
+  steps:
+    adversary:
+      title: Adversario
+      text: >
+        Elige primero el adversario: puede cambiar la preparación. Escoge un nivel en su panel (los niveles son
+        acumulativos) y, si hace falta, coloca sus losetas recordatorias bajo los espacios de acción de los
+        Invasores. Su nivel también indica cuántas cartas de Miedo usar y cómo repartirlas.
+    scenario:
+      title: Escenario
+      text: >
+        Un escenario puede combinarse con un adversario; si sus reglas se contradicen, prevalece el escenario.
+        Suma ambas dificultades para obtener una dificultad total aproximada.
+    invader-board:
+      title: Tablero de Invasores y Miedo
+      text: >
+        Coloca el tablero de Invasores a un lado. Pon **4 marcadores de Miedo por jugador** en la reserva de Miedo.
+        Baraja las cartas de Miedo y apila **9** en el espacio del mazo de Miedo, con el separador *Nivel de Terror 3*
+        a 3 cartas del fondo y el separador *Nivel de Terror 2* 3 cartas por encima (tres grupos de 3 cartas).
+    invader-deck:
+      title: Mazo de Invasores
+      text: >
+        Retira 1 carta al azar de cada etapa (la caja contiene 4 cartas de Etapa I, 5 de Etapa II y 6 de Etapa III)
+        y apila el mazo de 12 cartas, de arriba abajo: **3 de Etapa I**, **4 de Etapa II**, **5 de Etapa III**.
+        Colócalo boca abajo en el espacio de Explorar.
+    blight:
+      title: Plaga
+      text: >
+        Coloca una carta de Plaga al azar con la cara Isla Sana hacia arriba en el espacio de Plaga, sin mirar su
+        reverso, y pon sobre ella la cantidad de Plaga que indica **más exactamente 1** (errata oficial, sea cual sea
+        el número de jugadores). Primera partida: sin carta de Plaga, usa la cantidad impresa en el tablero de
+        Invasores (también más 1). Devuelve el resto de la Plaga a la caja.
+    branch-and-claw:
+      title: Branch & Claw
+      text: |
+        - Acopla la extensión al tablero de Invasores y pon sobre ella las fichas de **Bestias, Naturaleza salvaje,
+          Enfermedad y Discordia**.
+        - Baraja el **mazo de Eventos** en su espacio. Ahora **es obligatorio usar una carta de Plaga** (no hay
+          espacio de Plaga impreso).
+        - Mezcla los nuevos Poderes menores y mayores, cartas de Miedo y cartas de Plaga con sus mazos.
+        - Cara temática: solo +1 de dificultad (en lugar de +3).
+    jagged-earth:
+      title: Jagged Earth
+      text: |
+        - Prepara una reserva de fichas de **Tierras yermas** (y de Bestias, Naturaleza salvaje, Enfermedad y
+          Discordia) cerca de la Isla.
+        - Añade los 30 Eventos de Jagged Earth al mazo de Eventos (sin Branch & Claw, forman ellos solos el mazo de
+          Eventos, junto al tablero de Invasores). Es obligatorio usar una carta de Plaga.
+        - Pon todo el montón barajado de cartas de Plaga en el espacio de Plaga y usa la superior; toma la siguiente
+          si alguna vez necesitas otra.
+        - Mezcla los nuevos Poderes menores y mayores, cartas de Miedo y cartas de Plaga con sus mazos (las nuevas
+          cartas de Poder están pensadas para usarse como conjunto). Con Branch & Claw, sustituye su Poder mayor
+          *Sea Monsters* por la nueva copia; sin ella, deja *Sea Monsters* fuera.
+        - Los Aspectos (opcionales, como máximo uno por Espíritu) de los cuatro Espíritus básicos de complejidad
+          baja se eligen junto con los Espíritus.
+    feather-and-flame:
+      title: Feather & Flame
+      text: >
+        Baraja las 10 nuevas cartas de Miedo con las cartas de Miedo. Sus Espíritus, Aspectos (opcionales, como
+        máximo uno por Espíritu), el Reino de Escocia y sus 2 escenarios se suman a las opciones.
+    nature-incarnate:
+      title: Nature Incarnate
+      text: |
+        - Mezcla las nuevas cartas de Poder, Plaga, Evento y Miedo con sus mazos (los Eventos solo si hay mazo de
+          Eventos).
+        - Con Branch & Claw, retira los Eventos *Outpaced*, *War Touches the Island's Shores* y *A Strange Madness
+          Among the Beasts*, el Poder menor *Growth Through Sacrifice* y la carta de Plaga *Tipping Point*.
+        - Conserva los componentes propios de cada Espíritu (Encarnación, Vitalidad, Temblor, Profundidades,
+          cartas de Sanación, Oscuridad sin fin) para los Espíritus y Aspectos que los usan. Los Aspectos de varias
+          cartas se usan como conjunto completo.
+        - Cara temática: añade 1 Vitalidad en los territorios NO1, NO5, NO6 y E7.
+    large-island:
+      title: 5 o 6 jugadores
+      text: >
+        Las partidas de 5 o 6 jugadores necesitan los 2 tableros de isla adicionales de **Jagged Earth** (E y F).
+        Disposiciones equilibradas estándar: "Crab" para 5 tableros, "Two Centers" para 6. Con 4 tableros o menos,
+        evita juntar E con B o F con D (la pequeña letra tachada): concentra los terrenos.
+    starting-tokens:
+      title: Bestias y Enfermedad iniciales
+      text: >
+        En cada tablero de isla, pon **1 Bestias** en el territorio de número más bajo sin iconos de preparación
+        impresos y **1 Enfermedad** en el territorio n.º 2 (el de la Ciudad). Cara temática: coloca en su lugar las
+        fichas que indiquen los iconos de preparación.
+    island:
+      title: La Isla
+      text: >
+        Elige al azar **{players} tablero(s) de isla** (uno por jugador) y únelos para formar la Isla. Cada territorio
+        muestra iconos: coloca los Invasores, Dahan y Plaga correspondientes sacándolos de la caja (no de la carta de
+        Plaga). Usa la cara equilibrada; la cara temática es para jugadores experimentados (+3 de dificultad).
+    supply:
+      title: Reserva
+      text: >
+        Baraja los mazos de Poderes menores y Poderes mayores, dejando espacio para una pila de descarte junto a cada
+        uno. Pon la energía, los Exploradores, los Pueblos, las Ciudades y los Dahan al alcance de todos.
+    spirits:
+      title: Espíritus
+      text: >
+        Cada jugador toma todos los marcadores de Presencia y de un solo turno de un color, y después su panel de
+        Espíritu y sus 4 cartas de Poder únicas (la mano inicial). Los jugadores nuevos toman un Espíritu de
+        complejidad baja y su carta de Progresión de Poderes.
+    presence:
+      title: Presencia inicial
+      text: >
+        Cada Espíritu empieza en un tablero de isla distinto y sigue la preparación del reverso de su panel (siempre
+        al menos una Presencia en ese tablero). Después da la vuelta al panel y cubre cada círculo discontinuo de los
+        dos tracks de Presencia con la Presencia restante; los círculos continuos de más a la izquierda quedan a la
+        vista.
+    solo:
+      title: Partida en solitario
+      text: >
+        Un único tablero de isla forma toda la Isla. Los poderes que tienen como objetivo a *otro Espíritu* pueden
+        tenerte a ti como objetivo, pero sin su bonificación adicional por ayudar a otro Espíritu.
+    first-explore:
+      title: Llegan los Invasores
+      text: >
+        Revela la carta de Invasores superior: los Invasores Exploran en ese tipo de territorio (consulta las reglas de
+        Explorar). Después coloca la carta boca arriba en el espacio de Construir. El primer turno empieza con la fase
+        de Espíritus.
+score:
+  categories:
+    victory: { label: Bonificación por victoria, hint: "10 si los Espíritus ganaron, 0 en caso contrario" }
+    difficulty: { label: Dificultad, hint: "Victoria: 5 × dificultad. Derrota: 2 × dificultad (nivel del adversario + escenario)" }
+    invader-cards: { label: Cartas de Invasores, hint: "Victoria: 2 por carta que quede en el mazo de Invasores. Derrota: 1 por carta que ya no esté en el mazo (descartada o boca arriba)" }
+    dahan: { label: Dahan, hint: "+1 por cada grupo completo de Dahan vivos igual al número de jugadores (Dahan ÷ jugadores, redondeando hacia abajo)" }
+    blight: { label: Plaga, hint: "Plaga en la Isla ÷ número de jugadores, redondeando hacia abajo: -1 punto cada uno" }
+  tiebreakRule: >
+    Spirit Island es cooperativo: todos comparten el mismo resultado y la misma puntuación, no hay empate que
+    deshacer.
+play:
+  turn:
+    spirit-phase:
+      title: 1. Fase de Espíritus
+      text: |
+        Cada Espíritu, en este orden:
+
+        - **Crece**: elige una opción de Crecimiento de tu panel y realízala entera.
+        - **Gana energía**: el número más alto visible en tu track de Energía.
+        - **Juega y paga cartas de Poder** (rápidas y lentas), hasta el número más alto visible en tu track de
+          Jugadas de cartas. Paga ahora todos los costes y gana ahora sus Elementos; no las resuelvas todavía.
+    fast-powers:
+      title: 2. Poderes rápidos
+      text: >
+        Resuelve las cartas de Poder rápidas y los Poderes innatos rápidos (si tus Elementos alcanzan sus umbrales),
+        en cualquier orden. Un poder rápido que no se use ahora se pierde.
+    events:
+      title: "Fase de Invasores: carta de Evento"
+      text: >
+        Justo después de cualquier efecto de Isla Asolada y **antes** de las cartas de Miedo, roba y resuelve
+        **1 Evento**: el Evento principal que corresponda a la salud de la Isla, al Nivel de Terror o a la etapa de
+        los Invasores, y después sus partes de fichas y de Dahan. Eventos de elección: decidid juntos (por defecto,
+        la primera opción).
+    jagged-earth-events:
+      title: "Jagged Earth: Eventos"
+      text: >
+        En el **primer turno**, roba el Evento pero no lo resuelvas.
+    invader-phase:
+      title: 3. Fase de Invasores
+      text: |
+        1. **Isla Asolada**: si la carta de Plaga se ha volteado, aplícala.
+        2. **Miedo**: revela en orden las cartas de Miedo obtenidas y usa el efecto del Nivel de Terror actual.
+        3. **Devastar**, luego **Construir**, luego **Explorar** (revela una nueva carta de Invasores).
+        4. **Avanza** las cartas de Invasores un espacio a la izquierda (la carta de Devastar va al descarte).
+    slow-powers:
+      title: 4. Poderes lentos
+      text: Resuelve las cartas de Poder lentas y los Poderes innatos lentos.
+    time-passes:
+      title: 5. El tiempo pasa
+      text: >
+        Descarta las cartas de Poder jugadas. Los Elementos y el daño desaparecen (endereza las piezas dañadas);
+        retira los marcadores de un solo turno. La energía no gastada se conserva.
+    victory:
+      title: Victoria y derrota
+      text: |
+        **Ganas** de inmediato cuando se cumple la condición del Nivel de Terror actual: nivel 1, ningún Invasor;
+        nivel 2, ningún Pueblo ni Ciudad; nivel 3, ninguna Ciudad; o cuando se obtiene la última carta de Miedo.
+
+        **Pierdes** si la última Plaga sale de la carta de Plaga (sigue sus instrucciones), si un Espíritu no tiene
+        ninguna Presencia en la Isla, o si el mazo de Invasores está vacío cuando hay que Explorar.
+  actions:
+    ravage:
+      title: Devastar
+      tag: Invasores
+      text: >
+        En los territorios del tipo de la carta con Invasores: 1 de daño por Explorador, 2 por Pueblo, 3 por Ciudad
+        (menos Defender). 2 o más de daño al territorio añade **1 Plaga**; cada 2 de daño destruye un Dahan. Después,
+        los Dahan supervivientes infligen 2 de daño cada uno.
+    build:
+      title: Construir
+      tag: Invasores
+      text: En los territorios del tipo de la carta con Invasores, añade una Ciudad si hay más Pueblos que Ciudades; si no, un Pueblo.
+    explore:
+      title: Explorar
+      tag: Invasores
+      text: >
+        Añade 1 Explorador a cada territorio del tipo mostrado que tenga un Pueblo o una Ciudad, o sea adyacente a uno
+        de ellos o al Océano. Bandera en una carta de Etapa II: primero, la Escalada del adversario.
+    blight:
+      title: Añadir Plaga
+      tag: Invasores
+      text: >
+        Destruye 1 Presencia de cada Espíritu en ese territorio. Si el territorio ya tenía Plaga, esta se **propaga**
+        a un territorio adyacente (y así sucesivamente).
+    fear:
+      title: Miedo
+      tag: Espíritus
+      text: >
+        Destruir un Pueblo = 1 de Miedo, una Ciudad = 2 (no al retirarlos o reemplazarlos). Cuando la reserva de Miedo
+        se vacía, obtén la carta de Miedo superior y rellena la reserva.
+    growth:
+      title: Opciones de Crecimiento habituales
+      tag: Espíritus
+      text: Añade 1 Presencia a alcance 2 · Gana 2 de energía · Gana una carta de Poder · Recupera todas tus cartas descartadas.
+    gain-power:
+      title: Ganar una carta de Poder
+      tag: Espíritus
+      text: >
+        Elige menor o mayor, roba 4, quédate 1 y descarta el resto. Tras un Poder mayor, **olvida** una carta de Poder.
+        Con una Progresión de Poderes, toma en su lugar la siguiente carta.
+    beasts:
+      title: Bestias
+      tag: Fichas
+      text: Sin efecto propio; los Poderes y los Eventos las usan para dañar a los Invasores y generar Miedo.
+    wilds:
+      title: Naturaleza salvaje
+      tag: Fichas
+      text: Cuando los Invasores vayan a Explorar el territorio, retira 1 Naturaleza salvaje en su lugar.
+    disease:
+      title: Enfermedad
+      tag: Fichas
+      text: Cuando los Invasores vayan a Construir en el territorio, retira 1 Enfermedad en su lugar.
+    strife:
+      title: Discordia
+      tag: Fichas
+      text: >
+        Se coloca sobre un Invasor. La próxima vez que dañe el territorio o a los Dahan, inflige 0 de daño y pierde
+        1 Discordia (obligatorio). Sin efecto cuando los Invasores dañan a otros Invasores.
+    badlands:
+      title: Tierras yermas
+      tag: Fichas
+      text: >
+        La primera vez que cada Acción daña a los Invasores del territorio, +1 de daño por cada Tierras yermas; lo
+        mismo para el primer daño a los Dahan. Nunca afecta a los efectos de Destruir ni a los Espíritus. Las Tierras
+        yermas permanecen salvo que se retiren.
+    isolate:
+      title: Aislar
+      tag: Espíritus
+      text: >
+        Este turno, los Invasores no Exploran el territorio, este no es origen de Exploradores y, para las piezas de
+        Invasores, no es adyacente a nada (salvo que tú quieras). Las propagaciones de Plaga y la condición de costero
+        no cambian.
+    incarna:
+      title: Encarnación
+      tag: Espíritus
+      text: >
+        Una pieza de Presencia única. En la Isla puede contar como cualquier pieza impresa en ella (siempre como
+        Presencia), elegida en cada Acción; un Espíritu al que solo le queda su Encarnación en la Isla no ha perdido.
+        Potenciar = darle la vuelta para siempre.
+    upgrade-downgrade:
+      title: Mejorar / Degradar
+      tag: Referencia
+      text: "Mejorar = reemplazar por el siguiente Invasor más grande (Explorador → Pueblo → Ciudad); degradar = lo contrario (un Explorador se retira). El daño y la Discordia se mantienen."
+    pieces:
+      title: Salud de las piezas
+      tag: Referencia
+      text: Explorador 1 · Pueblo 2 · Ciudad 3 · Dahan 2. El daño de los Espíritus nunca afecta a los Dahan; el daño se cura al final del turno.

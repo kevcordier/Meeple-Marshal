@@ -1,0 +1,45 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends after the round where someone reaches 10 VP, or after the 10th Conflict.
+rotateFirstPlayer: true   # the First Player marker passes clockwise at the end of each round
+
+turn:
+  - id: round-start
+    title: 1. Round start
+    text: >
+      Reveal the top Conflict card. If you control the location it names, you may deploy 1 troop from your
+      supply to the Conflict. Everyone draws **5 cards**.
+  - id: ix-round-start
+    title: Tech tiles
+    text: Turn your flipped Tech tiles face up again.
+    when: { expansion: rise-of-ix }
+  - id: player-turns
+    title: 2. Player turns
+    text: >
+      From the first player, clockwise: an **Agent turn** (play a card, send an Agent) or a **Reveal turn**.
+      Once you have revealed, your turns are skipped until everyone has revealed.
+  - id: rivals
+    title: Rivals' turns
+    text: A Rival reveals a House Hagal card to send each Agent, then deploys up to 2 troops from its garrison on Combat spaces.
+    when: { players: { max: 2 } }
+  - id: combat
+    title: 3. Combat
+    text: >
+      From the first player, players with a unit in the Conflict play Combat Intrigues or pass, until all pass in a
+      row. Rewards by strength (3rd place only with 4 or 6 players); sandworms double your reward. The winner takes
+      the card and checks battle icons. Troops go back to supply, sandworms to the bank.
+  - id: ix-dreadnoughts
+    title: Dreadnoughts after combat
+    text: >
+      Dreadnoughts never go back to supply. The winner with a dreadnought in the Conflict **must** put one on a
+      Control location without a dreadnought (until the end of the next Combat); its others and the losers'
+      dreadnoughts return to the garrison. Last round's controlling dreadnoughts go back to their garrison now.
+    when: { expansion: rise-of-ix }
+  - id: makers
+    title: 4. Makers
+    text: Put 1 bonus spice on each Maker space (Deep Desert, Hagga Basin, Imperial Basin) without an Agent.
+  - id: recall
+    title: 5. Recall
+    text: >
+      Someone at **10+ VP** or Conflict deck empty: Endgame (Endgame Intrigues, then most VP wins). Otherwise
+      recall Agents and pass the First Player marker clockwise.
+

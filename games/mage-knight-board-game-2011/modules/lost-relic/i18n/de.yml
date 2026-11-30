@@ -1,0 +1,21 @@
+steps:
+  map-solo:
+    title: "Das Verlorene Relikt: Karte"
+    text: |-
+      - **Dauer**: 2 Runden (1 Tag, 1 Nacht). **Karte**: offen, auf 3 Spalten begrenzt.
+      - **Plättchen**: 6 Land-, 2 Kernplättchen mit Stadt, 1 ohne Stadt.
+  map:
+    title: "Das Verlorene Relikt: Karte"
+    text: |-
+      - **Dauer**: 2 Runden (1 Tag, 1 Nacht).
+      - **Kompetitiv** (2 / 3 / 4 Spieler): offen auf 3 Spalten / auf 4 / vollständig offen; 6 / 7 / 8 Landplättchen; Kernplättchen mit Stadt = Spieler; ohne Stadt = Spieler − 1.
+      - **Kooperativ** (2 / 3 / 4): offen auf 4 / vollständig offen / vollständig offen; 7 / 8 / 9 Landplättchen; mit Stadt = Spieler + 1 (zu viert dient Volkares Lager aus The Lost Legion als 5. zerstörte Stadt); ohne Stadt = Spieler.
+  rules:
+    title: "Das Verlorene Relikt: Sonderregeln"
+    text: |-
+      - Ein Würfel mehr in der Quelle und eine Einheit mehr in der Auslage; entfernt die Elite-Einheiten, die nur in Städten rekrutierbar sind.
+      - Jeder **beginnt auf Stufe 3** (Regeln für den Start auf höherer Stufe) mit **9 Ruhm**; +1 Ruhm pro überschrittener Zeile, +1 pro aufgedecktem Plättchen (+1 weiterer mit Ruinenstadt).
+      - Umherstreifende Draconum auf Kernplättchen sind stattdessen umherstreifende grüne Feinde. **Die Städte sind zerstört** (keine Figur, keine Karte; Bewegungskosten 2, eine Figur pro Feld), jede birgt ein Reliktteil: Legt dort einen verdeckten Draconum, aufgedeckt, sobald jemand angrenzt; betretet das Feld und besiegt ihn, um das Teil zu nehmen und das Feld zu markieren.
+      - **Ende**: alle Teile gesammelt → noch ein Zug (nicht für den Dummy).
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche; mit The Lost Legion nutzt die kooperativen interaktiven Fertigkeiten, sonst entfernt die interaktiven Fertigkeiten (auch die des Dummys).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine der übrigen, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; Teamregeln (ein Team).

@@ -1,0 +1,15 @@
+steps:
+  map:
+    title: "Für den Rat: Karte"
+    text: |-
+      - **Dauer**: endet am Ende des **zweiten Tages**. Legt ein Landplättchen mit Dorf oben auf den Stapel.
+      - **Solo**: Keil; 6 Land-, 1 Kernplättchen mit Stadt, 2 ohne.
+      - **Kompetitiv** (2 / 3 / 4): Keil, Keil, offen auf 4 Spalten; 6 / 7 / 9 Land-; 1 mit Stadt; 2 / 3 / 4 ohne.
+      - **Kooperativ**: vollständig offen; 7 / 9 / 11 Land-; 1 mit Stadt; 2 / 3 / 4 ohne.
+      - Die Stadt ist freundlich: Jeder Spieler (und solo der Dummy) legt einen Schild darauf, ohne Anführer. Es werden **Quests** benutzt.
+  rules:
+    title: "Für den Rat: Regeln und Wertung"
+    text: |-
+      - **Solo und kooperativ**: ein normaler Dummy-Spieler; entfernt die 4 kompetitiven Zaubersprüche und die kompetitiven interaktiven Fertigkeiten (nutzt die kooperativen, falls vorhanden).
+      - **Taktiken** — solo: Du wählst zuerst, der Dummy nimmt zufällig eine, beide benutzten Taktiken kommen am Ende jedes Tages und jeder Nacht aus dem Spiel; kooperativ: Der Dummy nimmt zuerst zufällig eine Taktik, dann die Spieler; am Ende des ersten Tages entfernt eine von einem Spieler benutzte Taktik (solo: beide); Teamregeln (ein Team).
+      - **Wertung**: Questpunkte + Ansehensmodifikator (−10 auf dem X-Feld). Kompetitiv: größter Quester +3, größtes Ansehen +3, größter Ruhm +3 (+1 bei Gleichstand); Erfolg, wenn jeder mindestens +1 Ansehen hat. Kooperativ: Das Team erhält die niedrigste Einzelwertung. Solo: Sieg mit mindestens +2 Ansehen.

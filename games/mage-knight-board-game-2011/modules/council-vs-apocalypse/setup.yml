@@ -1,0 +1,15 @@
+# The Council versus the Apocalypse (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "The Council versus the Apocalypse: map"
+    text: |-
+      - **Length**: 6 rounds (3 Days, 3 Nights). **Map** (2 / 3 / 4): wedge, wedge, fully open.
+      - **Countryside** 7 / 9 / 12: always tile 9, then exactly 4 / 5 / 6 other tiles with a mage tower or keep, and 2 / 3 / 5 with neither. **Core city** 3 (blue, white, red), level players + 2. **Core non-city** 1 / 2 / 3.
+      - Before choosing Tactics in round 1, each player picks a side: **Council** (blue), **Apocalypse** (red) or **independent** (white), openly or secretly with mana tokens.
+    after: tiles
+  - id: rules
+    title: "The Council versus the Apocalypse: rules"
+    text: |-
+      - Keeps and mage towers conquered by a faction member belong to the whole faction; others must assault them (half Fame, they replace the Shield). The blue city is allied with the Council, the red city with the Apocalypse, the white city is independent.
+      - **End**: 2 of the 3 cities conquered → everyone has one last turn. **Scoring**: remove Council Shields from the blue city and Apocalypse Shields from the red city; if the blue city fell, Apocalypse players share 24 Fame (independents 12 each); if the red city fell, Council players share 24 (independents 12 each).
+    after: first-round

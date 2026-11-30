@@ -1,0 +1,109 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Harmonies
+description: >
+  Da forma a un paisaje de ríos, bosques, montañas, campos y aldeas tomando
+  fichas de colores y, después, acoge animales en los hábitats que has creado.
+  Un juego de colocación y patrones, tipo rompecabezas, para 1 a 4 jugadores.
+  De Johan Benvenuto (Libellud, 2024).
+setup:
+  pools:
+    board-side:
+      side-a: { name: "Cara A: el Río", description: "El agua puntúa tu río más largo. Recomendada para las primeras partidas." }
+      side-b: { name: "Cara B: las Islas", description: "El agua da 5 puntos por cada isla separada por fichas azules." }
+    natures-spirits-choice:
+      no-natures-spirits: { name: Sin Espíritus de la Naturaleza, description: "Recomendado para las primeras partidas." }
+      natures-spirits: { name: Con Espíritus de la Naturaleza, description: "Cada jugador guarda una carta de Espíritu secreta que puntúa extra por ciertos paisajes." }
+  steps:
+    central-board:
+      title: Tablero central
+      text: Coloca el tablero central en el centro de la mesa por la cara **2-4 jugadores** (5 espacios).
+    central-board-solo:
+      title: Tablero central (solitario)
+      text: Coloca el tablero central por la cara **Solitario** (3 espacios).
+    pouch:
+      title: Bolsa de fichas
+      text: >
+        Mete las 120 fichas en la bolsa (23 azules, 23 grises, 21 marrones, 19 verdes, 19 amarillas, 15 rojas) y
+        mézclalas. Saca **3 fichas** al azar en cada espacio del tablero central.
+    animal-cards:
+      title: Cartas de Animal
+      text: >
+        Baraja las 32 cartas de Animal y coloca **5** bocarriba junto al tablero central; el resto forma el mazo.
+        Deja los cubos de Animal al alcance de todos.
+    animal-cards-solo:
+      title: Cartas de Animal (solitario)
+      text: >
+        Baraja las 32 cartas de Animal y coloca solo **3** bocarriba junto al tablero central; el resto forma el
+        mazo. Deja los cubos de Animal a mano.
+    board-side:
+      title: Cara del tablero personal
+      text: >
+        Cada jugador toma un tablero personal. Todos juegan con la **misma cara**, que solo cambia cómo puntúa el
+        agua. Toma también la carta de ayuda de esa cara.
+    natures-spirits-choice:
+      title: Espíritus de la Naturaleza
+      text: >
+        Variante opcional incluida en la caja. El reglamento aconseja jugar algunas partidas antes de añadirla; si no,
+        deja las 10 cartas de Espíritu y sus 4 cubos en la caja.
+    first-player:
+      title: Jugador inicial
+      text: >
+        Empieza quien haya contemplado más recientemente un paisaje magnífico: gira la flecha del tablero central
+        hacia esa persona. Se juega en el sentido de las agujas del reloj.
+score:
+  categories:
+    trees: { label: Árboles, hint: "Por árbol: altura 1 = 1, altura 2 = 3, altura 3 = 7 puntos" }
+    mountains: { label: Montañas, hint: "Por montaña adyacente a otra montaña: altura 1 = 1, 2 = 3, 3 = 7 puntos (aislada: 0)" }
+    fields: { label: Campos, hint: "Número de grupos de al menos 2 fichas amarillas adyacentes (5 puntos cada uno)" }
+    buildings: { label: Edificios, hint: "Número de edificios rodeados de al menos 3 colores distintos (5 puntos cada uno)" }
+    river: { label: "Agua: Río (cara A)", hint: "Longitud de tu río más largo, contada por el camino más corto, extremos incluidos" }
+    islands: { label: "Agua: Islas (cara B)", hint: "Número de islas separadas por fichas azules (al menos 1), 5 puntos cada una" }
+    animals: { label: Animales, hint: "Suma del valor descubierto más alto de cada carta de Animal (una carta con todos sus cubos vale 0)" }
+    natures-spirit: { label: Espíritu de la Naturaleza, hint: "Puntos de tu carta de Espíritu si su cubo se colocó (solo variante)" }
+  tiebreakRule: >
+    Entre los empatados, gana quien haya colocado más **cubos de Animal** en su tablero personal. Si persiste el empate,
+    comparten la victoria.
+play:
+  turn:
+    actions:
+      title: 1. Tus acciones, en el orden que quieras
+      text: >
+        Toma y coloca 3 fichas (obligatorio). En cualquier momento puedes además tomar 1 carta de Animal y colocar
+        cubos de Animal, incluso entre dos fichas.
+    refill:
+      title: 2. Reponer
+      text: >
+        Saca 3 fichas de la bolsa en el espacio vacío del tablero central y repón las cartas de Animal hasta tener 5
+        bocarriba.
+    refill-solo:
+      title: 2. Reponer (solitario)
+      text: >
+        Devuelve a la caja las 6 fichas que quedan en el tablero central y coloca 3 fichas nuevas de la bolsa en cada
+        uno de los 3 espacios. Si no tomaste carta de Animal este turno, puedes cambiar una carta visible por la
+        primera del mazo. Repón las cartas de Animal hasta tener 3 bocarriba.
+    end-check:
+      title: 3. ¿Fin de la partida?
+      text: >
+        El final se activa cuando la bolsa no puede reponer el tablero central, o cuando un jugador acaba su turno con
+        **2 o menos espacios vacíos** en su tablero. Terminad la ronda para que todos hayan jugado los mismos turnos.
+  actions:
+    take-tokens:
+      title: Tomar y colocar fichas
+      tag: Obligatoria
+      text: >
+        Toma las 3 fichas de un espacio del tablero central y colócalas en tu tablero. Solo se apila para formar
+        árboles (verde sobre 0 a 2 marrones), montañas (1 a 3 grises) o edificios (rojo sobre marrón, gris o rojo);
+        nunca debajo de una ficha ni sobre un cubo.
+    take-animal:
+      title: Tomar 1 carta de Animal
+      tag: Una vez por turno
+      text: >
+        Toma una carta de Animal visible (como máximo 4 cartas sin completar sobre tu tablero) y cubre cada uno de
+        sus espacios con un cubo de Animal.
+    place-cube:
+      title: Colocar cubos de Animal
+      tag: Las que quieras
+      text: >
+        Cuando el hábitat de la carta aparece en tu tablero (en cualquier orientación, con alturas exactas de árboles
+        y montañas), mueve el cubo más bajo de la carta a la ficha indicada, libre de cubos. Un cubo colocado se
+        queda aunque el hábitat cambie después.

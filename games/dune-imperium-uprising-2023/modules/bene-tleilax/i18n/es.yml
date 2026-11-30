@@ -1,0 +1,23 @@
+# Spanish translation of the Immortality core steps, keyed by the ids of modules/bene-tleilax/setup.yml.
+steps:
+  setup:
+    title: Immortality
+    text: |
+      - Baraja las **30 cartas del Imperium** y las **15 cartas de Intriga** de Immortality en sus mazos antes de
+        formar la Fila del Imperium.
+      - Coloca el **tablero Bene Tleilax** cerca de la Fila del Imperium, con **2 de especia** del banco en la cuarta
+        casilla del track Tleilaxu.
+      - Forma la **Fila Tleilaxu** encima de la Fila del Imperium: la carta *Fuerzas recuperadas* a la izquierda,
+        luego el mazo Tleilaxu barajado boca abajo y **2 cartas** repartidas boca arriba.
+      - Cubre la Estación de investigación con la **lámina de la Estación de investigación** (aunque la casilla de
+        Uprising sea distinta).
+      - Cada jugador toma una ficha de **Atómica familiar** y sus 2 discos nuevos: uno en la casilla situada más a la
+        izquierda del track Tleilaxu y otro en la casilla situada más a la izquierda del track de Investigación. En su
+        mazo inicial, sustituye las dos cartas *Dune, el planeta desierto* por las 2 cartas *Experimentación*.
+  rivals:
+    title: Rivales e Immortality
+    text: >
+      Solo en solitario: añade la carta de la Casa Hagal de la Estación de investigación de Immortality y pon una
+      ficha Tleilaxu por cada Rival al inicio del track Tleilaxu (los Rivales nunca usan el track de Investigación).
+      Sus cartas de Carthag nombran una casilla que Uprising no tiene: déjalas fuera. Con dos jugadores, el Rival no
+      usa ninguno de los dos tracks.

@@ -1,0 +1,17 @@
+# Against the Horsemen (apocalypse-dragon): generated from the expansion rulebook data, edit with care.
+steps:
+  - id: map
+    title: "Against the Horsemen: special map"
+    text: |-
+      - **Length**: 4 rounds (2 Days, 2 Nights). **Special map**: Countryside tile 1 face up in the center (its glade is the start space, a portal), 6 Countryside face down around it, then 4 Countryside, 4 Core non-city and 4 city tiles face down (see the rulebook picture). Cities are level 1.
+      - Put the 4 Horsemen face down, one on each Core non-city tile, 6 spaces from the center. Horsemen level: solo 2, competitive = players, cooperative = players + 2.
+      - **Blitz rules**: start with **1 Fame** and **+2 Reputation**, +1 Fame per level gained, one more die in the Source and one more Unit in the offer.
+    after: tiles
+  - id: rules
+    title: "Against the Horsemen: rules"
+    text: |-
+      - **Solo and cooperative**: one standard Dummy player; remove the 4 competitive Spells and the competitive interactive Skills (use the cooperative ones if you have them).
+      - **Tactics** — solo: you choose first, the Dummy takes a random one, both used Tactics leave the game at the end of each Day and Night; cooperative: the Dummy takes a random Tactic first, then the players; at the end of the first Day and of the first Night, remove one Tactic used by a player; team rules (one team).
+      - At the end of each round but the last, each Horseman moves **2 spaces** toward the center (any space). At the end of round 3, the survivors start the ritual: the center becomes a fortified site, a Hero there is out, entering it means fighting all of them.
+      - **End**: all Horsemen defeated → one last turn (not for the Dummy).
+    after: first-round

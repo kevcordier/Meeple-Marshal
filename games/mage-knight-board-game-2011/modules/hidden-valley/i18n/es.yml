@@ -1,0 +1,24 @@
+steps:
+  map-solo:
+    title: "El valle oculto: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Mapa**: en cuña.
+      - **Losetas**: 5 de Campo, 2 Centrales con ciudad (la Blanca y la Verde), 1 Central sin ciudad.
+      - La líder elementalista (la **gran sacerdotisa**) empieza en nivel **4**. La ciudad Verde es amiga: tú y el ficticio ponéis cada uno un escudo en ella.
+  map:
+    title: "El valle oculto: mapa"
+    text: |-
+      - **Duración**: 4 rondas (2 Días, 2 Noches). **Losetas**: 2 Centrales con ciudad (la Blanca y la Verde), Centrales sin ciudad = jugadores.
+      - **Competitivo**: en cuña (2-3) o abierto limitado a 4 columnas (4); 5 / 7 / 9 de Campo; gran sacerdotisa en nivel **jugadores + 3**.
+      - **Cooperativo**: totalmente abierto; 6 / 8 / 10 de Campo; gran sacerdotisa en nivel **2 × jugadores + 4**.
+      - La ciudad Verde es amiga: cada jugador pone un escudo en ella, sin líder.
+  rules:
+    title: "El valle oculto: reglas especiales"
+    text: |-
+      - Ventajas Relámpago: empezad con **1 de Fama** y **+2 de Reputación**, +1 de Fama por línea cruzada, un dado más en la Fuente y una unidad más en la oferta.
+      - **Explorar cuesta el triple** (los modificadores se aplican antes); la Influencia puede usarse como Movimiento para explorar. Derrotar a un Elementalista errante permite colocar una loseta nueva como al explorar, en cualquier lugar.
+      - Los enemigos errantes salen de la pila de Elementalistas y ganan **Emboscada** (salvo los de las losetas iniciales).
+      - La ciudad Blanca recibe el marcador de **Valle oculto** con la gran sacerdotisa y sus fichas; su fortaleza la defienden 2 Elementalistas verdes.
+      - **Final**: la gran sacerdotisa derrotada → un último turno (no para el ficticio).
+      - **Solitario y cooperativo**: un jugador ficticio estándar; retirad los 4 Hechizos competitivos; con The Lost Legion usad las Habilidades interactivas cooperativas, si no retirad las Habilidades interactivas (también las del ficticio).
+      - **Tácticas** — solitario: eliges primero, el ficticio toma una al azar entre las restantes y las dos Tácticas usadas salen del juego al final de cada Día y Noche; cooperativo: el ficticio toma primero una Táctica al azar y luego los jugadores; reglas de equipo (un solo equipo).

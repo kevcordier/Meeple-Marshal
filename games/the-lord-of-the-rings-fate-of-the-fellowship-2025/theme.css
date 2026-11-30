@@ -1,0 +1,6 @@
+[data-game='the-lord-of-the-rings-fate-of-the-fellowship-2025'] {
+  --game-accent: #6e2412;           /* ember red of Mount Doom */
+  --game-accent-contrast: #fbf3dc;  /* parchment */
+  --game-surface: #f4eedf;          /* old map paper */
+  --game-font-title: 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Georgia', serif;
+}

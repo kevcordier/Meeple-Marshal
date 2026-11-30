@@ -1,0 +1,6 @@
+[data-game='catan-1995'] {
+  --game-accent: #a8321e;           /* sunset red of the box */
+  --game-accent-contrast: #fff7e0;
+  --game-surface: #fbf1dc;          /* wheat field */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}
