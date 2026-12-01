@@ -1,0 +1,60 @@
+# Traducción al español. Solo textos, por id de los archivos originales (en inglés).
+# Los nombres de los héroes se mantienen en inglés (nombres propios).
+name: "Slay the Spire: El Juego de Mesa"
+description: >
+  Un ascenso cooperativo de construcción de mazos adaptado del videojuego. Cada
+  jugador lleva un héroe, sube por un mapa ramificado de combates, eventos,
+  mercaderes y hogueras, y mejora su mazo para derrotar al Jefe en la cima de cada
+  Acto. De Gary Dworetsky, Anthony Giovannetti y Casey Yano
+  (Contention Games, 2024).
+
+setup:
+  pools:
+    characters:
+      ironclad: { name: The Ironclad, description: "Rojo. Fuerza, Agotar y la mayor cantidad de PV. Uno de los héroes más fáciles de aprender." }
+      silent: { name: The Silent, description: "Verde. Veneno y Cuchillas. Uno de los héroes más fáciles de aprender." }
+      defect: { name: The Defect, description: "Azul. Canaliza y evoca Orbes de Rayo, Escarcha y Oscuridad. Más difícil de aprender." }
+      watcher: { name: The Watcher, description: "Morado. Milagros, Adivinar, Retener y Posturas. El héroe más difícil." }
+  steps:
+    characters: { title: Héroes, text: "Cada jugador elige un héroe distinto y toma su tablero, su miniatura, su mazo inicial, su mazo de recompensas y su mazo de recompensas raras. Baraja los tres mazos por separado." }
+    player-boards: { title: Tableros y fichas, text: "Saca la bandeja de fichas. En tu tablero de héroe, coloca cubos en Energía **3**, Bloqueo **0** y PV en el **valor impreso más alto**." }
+    decks:
+      title: Mazos del Acto I
+      text: |
+        Coloca estos mazos en pilas separadas. Barájalos todos **excepto Invocaciones, Aturdimiento y Estado**:
+
+        - Encuentros del Acto I, con las cartas **«¡1.er Encuentro!»** aparte
+        - Élites, Invocaciones (sin barajar) y Eventos del Acto I
+        - Reliquias, Pociones, Reliquias de Jefe
+        - Mazos de Aturdimiento, Estado y Maldición
+
+        Las cartas de Ascensión empiezan bloqueadas: déjalas en la caja hasta desbloquearlas.
+    map: { title: Mapa del Acto I, text: "Toma el tablero del Acto I y elige al azar uno de sus mapas. Baraja las fichas de mapa boca abajo, coloca las oscuras en las casillas oscuras y las claras en las claras, y luego dales la vuelta a todas." }
+    boss: { title: Jefe y bota, text: "Elige al azar un Jefe del Acto I (tira el dado y toma el Jefe cuyo dorso coincida) y colócalo boca abajo sobre el icono de Jefe en lo alto del mapa. Pon la bota junto al encuentro más bajo del mapa y cada miniatura en el espacio libre más bajo del tablero." }
+    merchant: { title: Ayuda de juego, text: "Ten a mano el tablero de Ayuda de juego como resumen de reglas. Dale la vuelta por el lado del Mercader cuando llegues a un Mercader." }
+    neow: { title: Bendición de Neow, text: "Baraja el mazo de Bendición de Neow. Cada jugador roba una carta, gana su recompensa roja y elige una de sus tres recompensas azules. Después guarda todas esas cartas." }
+    solo: { title: Bonificación en solitario, text: "Si juegas en solitario, ganas también el Oro indicado para el modo solitario y la reliquia en solitario **Dado trucado** (Loaded Die)." }
+    ascension: { title: Ascensión (opcional), text: "Si habéis desbloqueado niveles de Ascensión y queréis jugar en uno, aplicad ahora sus cambios de preparación y los de todos los niveles inferiores (Élites, Eventos o Encuentros más duros, menos PV máximos, Ascender's Bane…). Ver las reglas, capítulo *Progresión*." }
+    first-encounter: { title: 1.er Encuentro, text: "Coloca una carta «¡1.er Encuentro!» en la fila de cada jugador (ver *Preparación del combate*), baraja tu mazo para formar tu pila de robo y empieza el primer combate." }
+
+play:
+  turn:
+    move: { title: Sala siguiente, text: "Al terminar una sala, sube la bota por un camino hasta la sala siguiente y resuélvela." }
+    start-of-turn: { title: "Combate: inicio del turno", text: "Todos a la vez: Energía a **3** y Bloqueo a **0**, roba **5 cartas** (sin límite de mano; si tu pila de robo se vacía, baraja tus descartes), tira el dado **una sola vez para toda la ronda** (primero los efectos que lo modifican) y luego activa las habilidades de inicio de turno, de inicio de combate y de dado de las reliquias en el orden que quieras." }
+    play: { title: "Combate: jugar", text: "Jugad cartas, pociones y habilidades en el orden que queráis, a la vez. Hablad de objetivos y necesidades sin enseñar la mano. Paga la Energía, elige objetivos, resuelve de arriba abajo y descarta (los Poderes se quedan en juego)." }
+    end-of-turn: { title: "Combate: fin del turno", text: "Activa las habilidades de fin de turno (Orbes, Veneno, Ira…) y descarta toda tu mano salvo las cartas Retenidas." }
+    enemy-turn: { title: Turno de los enemigos, text: "Los enemigos pierden su Bloqueo. Actúan uno a uno: de la fila más alta hacia abajo y de izquierda a derecha en cada fila; el Jefe y los enemigos que «actúan los últimos» van al final. Cada uno golpea al jugador de su fila (los efectos de área golpean a todos). Después baja los cubos de los enemigos con acciones de cubo." }
+    end-of-combat: { title: Fin del combate, text: "Cuando todos los enemigos estén muertos o se hayan ido: habilidades de fin de combate y recompensas (Encuentros: el enemigo de tu fila; Élites y Jefes: todos). Devuelve Poderes, descartes y cartas agotadas a tu mazo, devuelve Estado y Aturdimiento, reinicia Bloqueo y Energía y pierde todas las fichas salvo el Oro. Los jugadores pueden cambiar de fila antes del siguiente combate." }
+    act-end: { title: Jefe derrotado, text: "Gana las recompensas y luego terminad (victoria), guardad la partida o empezad el siguiente Acto: nuevos mazos de Acto, mapa y Jefe; todos se curan por completo y barajan su mazo de recompensas." }
+    solo-die: { title: Dado trucado, text: "Cada ronda, tu Dado trucado puede activar su propia habilidad de dado o la de otra de tus reliquias." }
+  actions:
+    encounter: { title: Encuentro, tag: Sala, text: "Roba un Encuentro por jugador (el primero de todos usa las cartas «¡1.er Encuentro!») y luchad." }
+    elite: { title: Élite, tag: Sala, text: "Roba una Élite, colócala en la fila inferior (sus Invocaciones van en cada fila) y luchad. Todos ganan sus recompensas." }
+    event: { title: Evento, tag: Sala, text: "Roba un Evento. Si tiene opciones entre corchetes amarillos, cada jugador elige una para sí. Para elegir «Pagar» o «Dar» debes tener ya lo que se pide. Después pon el Evento debajo de su mazo." }
+    campfire: { title: Hoguera, tag: Sala, text: "Cada jugador **Descansa** (se cura 3 PV) o **Forja** (mejora una carta)." }
+    treasure: { title: Tesoro, tag: Sala, text: Cada jugador gana una reliquia. }
+    merchant: { title: Mercader, tag: Sala, text: "Coloca 3 reliquias y 3 pociones en el tablero del Mercader; cada jugador revela 3 recompensas de carta. Compra objetos, cartas reveladas según su rareza o paga para eliminar una carta (una vez por jugador y Mercader). El Oro puede pagar la compra de otro jugador." }
+    boss: { title: Jefe, tag: Sala, text: "Revela el Jefe y luchad contra él. Cuenta como presente en todas las filas y actúa el último." }
+    play-card: { title: Jugar una carta, tag: Combate, text: "Paga su Energía (máx. 6), elige objetivos, resuélvela de arriba abajo y luego descártala, agótala o déjala en juego (Poder)." }
+    potion: { title: Usar una poción, tag: Combate, text: "Un solo uso, luego debajo del mazo de Pociones. Máximo 3 pociones cada uno; las pociones son lo único que se puede dar a otro jugador (fuera del combate)." }
+    tokens: { title: Gastar fichas, tag: Combate, text: "Silent: una Cuchilla inflige 1 de daño como Ataque siempre que podrías jugar una carta. Watcher: un Milagro da 1 Energía en cualquier momento." }

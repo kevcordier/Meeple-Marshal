@@ -10,7 +10,12 @@ if (!process.env.DATABASE_URL) {
 
 export default defineConfig({
   dialect: 'postgresql',
-  schema: ['./src/library/library.schema.ts', './src/plays/plays.schema.ts'],
+  schema: [
+    './src/library/library.schema.ts',
+    './src/plays/plays.schema.ts',
+    './src/auth/auth.schema.ts',
+    './src/popularity/popularity.schema.ts',
+  ],
   out: './drizzle',
-  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://ubc:ubc@localhost:5432/ubc' },
+  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://ubc:ubc@localhost:5442/ubc' },
 });

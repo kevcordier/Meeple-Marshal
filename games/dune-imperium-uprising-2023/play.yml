@@ -11,7 +11,7 @@ turn:
   - id: ix-round-start
     title: Tech tiles
     text: Turn your flipped Tech tiles face up again.
-    when: { expansion: rise-of-ix }
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
   - id: player-turns
     title: 2. Player turns
     text: >
@@ -33,7 +33,7 @@ turn:
       Dreadnoughts never go back to supply. The winner with a dreadnought in the Conflict **must** put one on a
       Control location without a dreadnought (until the end of the next Combat); its others and the losers'
       dreadnoughts return to the garrison. Last round's controlling dreadnoughts go back to their garrison now.
-    when: { expansion: rise-of-ix }
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
   - id: makers
     title: 4. Makers
     text: Put 1 bonus spice on each Maker space (Deep Desert, Hagga Basin, Imperial Basin) without an Agent.

@@ -1,0 +1,73 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rotateFirstPlayer: true   # the first player card passes clockwise at the end of each round
+
+turn:
+  - id: flip
+    title: 1. Flip
+    text: >
+      Everyone at once: shuffle your deck face down, then reveal cards one at a time into a **3-by-2 grid**
+      (left to right, top row first) until the 6 slots are filled. Resolve "when placed" abilities before revealing
+      the next card. Simultaneous abilities resolve left to right, top row first.
+  - id: check-fame
+    title: 2. Check Fame
+    text: >
+      Everyone adds up the fame of their grid and marks it with the reference card on the fame card.
+      If someone reached **30 fame**, the highest such player takes the critic's choice card (+3 at the Final Flip;
+      returned to the box if tied) and the game will end.
+    when: { players: { min: 2 } }
+  - id: check-fame-solo
+    title: 2. Check Fame
+    text: "Add up your grid's fame. **30 fame or more: you win!**"
+    when: { players: { max: 1 } }
+  - id: red-button
+    title: Red Button
+    text: >
+      After Check Fame, in turn order, each player may flip their face-up button face down. Those who do shuffle
+      their grid back into their deck, redo the Flip, then everyone redoes Check Fame.
+    when: { expansion: [fliptoons-big-button-mini-expansion-2025, fliptoons-big-button-2-mini-expansion-2026] }
+  - id: market
+    title: 3. Market
+    text: >
+      From the first player, clockwise: up to **2 actions** (Hire and/or Dismiss, in any mix), paid with this round's
+      fame. Unspent fame is lost. Then refill the market and sort it by rank.
+  - id: cleanup
+    title: 4. Cleanup
+    text: >
+      Put your grid back into your deck. With **2 players** (or solo), after the last refill, discard the leftmost
+      and rightmost market cards and refill again. Then pass the first player card clockwise, or go to the Final Flip
+      if someone reached 30 fame.
+  - id: cleanup-season-2
+    title: "With Season 2: cleanup"
+    text: The extra discard of the leftmost and rightmost market cards applies with **4 players or fewer**.
+    when: { expansion: fliptoons-season-2-2026 }
+  - id: solo-loss
+    title: Solo defeat
+    text: If the toon deck cannot fully refill the market, you lose.
+    when: { players: { max: 1 } }
+  - id: final-flip
+    title: Final Flip
+    text: >
+      Everyone does one last Flip and Check Fame; the critic's choice card adds 3. Most fame wins. Tied players
+      reshuffle everything and flip again until one wins.
+    when: { players: { min: 2 } }
+
+actions:
+  - id: hire
+    title: Hire a Toon
+    tag: Market
+    text: >
+      Pay the price above a market card (**3, 4, 7, 10 or 15** fame) and put it on top of your deck
+      (not in your grid).
+  - id: dismiss
+    title: Dismiss a Toon
+    tag: Market
+    text: >
+      Pay **5 fame** to remove a face-up card of your own grid from the game (face up next to your deck).
+      Not allowed if you have fewer than 4 cards in deck and grid.
+  - id: reset-market
+    title: "Reset: Market"
+    tag: Big Button 2
+    text: >
+      Only with the Market reset card: on your Market turn, before any action, flip your Big Button face down,
+      shuffle every market card back into the toon deck and refill the market.
+    when: { expansion: fliptoons-big-button-2-mini-expansion-2026 }

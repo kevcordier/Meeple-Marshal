@@ -11,25 +11,25 @@ pools:
     - { id: cannibal-island, name: "5. Cannibal Island", description: "Burn down the cannibal villages to weaken their city, then destroy the city and survive the round." }
     - { id: family-robinson, name: "6. Family Robinson", description: "Build the 9 drawn Inventions, the Shelter, Roof, Palisade and Weapons, and feed the children born during the game." }
     - { id: king-kong, name: "7. The Dreadful Adventure on King Kong Island", description: "Build 3 Traps, then capture King Kong with a special Hunt while keeping the director and the actress alive." }
-    - { id: beagle-1, name: "Beagle 1. Discovery Island", expansion: voyage-of-the-beagle, description: "Campaign start: help Darwin collect specimens (plants, fossils, rare beasts) on Discovery Island." }
-    - { id: beagle-2, name: "Beagle 2. Repairing the Beagle", expansion: voyage-of-the-beagle, description: "Continues on the same island after a storm: repair the 6 damaged areas of the Beagle." }
-    - { id: beagle-3, name: "Beagle 3. Across the Ocean", expansion: voyage-of-the-beagle, description: "Sail across a dangerous ocean and measure the shoals without losing the ship." }
-    - { id: beagle-4, name: "Beagle 4. Tribal Island", expansion: voyage-of-the-beagle, description: "10 rounds: trade with the tribes and impress them to learn their secrets without angering them." }
-    - { id: beagle-5, name: "Beagle 5. Sickness", expansion: voyage-of-the-beagle, description: "Campaign finale: save the crew and Darwin's specimens from disease and decay." }
-    - { id: mystery-tales-1, name: "Mystery Tales 1. The Arrival", expansion: mystery-tales, description: "Lost City of Z campaign start: explore the 3 idol tiles in ascending order." }
-    - { id: mystery-tales-2, name: "Mystery Tales 2. In Search of a Mysterious Temple", expansion: mystery-tales, description: "Build 5 Torches and lay out a Mountain-Mountain-Hills-Plains chain of tiles." }
-    - { id: mystery-tales-3, name: "Mystery Tales 3. The Temple Grounds", expansion: mystery-tales, description: "Search the temple tiles and find the 3 pieces of the map." }
-    - { id: mystery-tales-4, name: "Mystery Tales 4. Knocking on the City Gates", expansion: mystery-tales, description: "6 rounds: explore tile 24 and build at least 4 different special Inventions." }
-    - { id: mystery-tales-5, name: "Mystery Tales 5. Ritual", expansion: mystery-tales, description: "Campaign finale: find the Mindsponger's lair and build the Sacred Circle on it." }
-    - { id: hunting-convicts, name: "Mystery Tales 12. Hunting Convicts", expansion: mystery-tales, description: "Stand-alone: survive 11 rounds and capture the escaped convicts." }
-    - { id: belly-of-the-beast, name: "Mystery Tales 13. In the Belly of the Beast", expansion: mystery-tales, description: "Stand-alone, Horror mode only: destroy 5 lairs to win at once." }
-    - { id: book-of-adventures, name: A scenario from The Book of Adventures, expansion: book-of-adventures, description: "Pick one of the 50+ scenarios of the book (sorted by difficulty and theme) and follow its page." }
+    - { id: beagle-1, name: "Beagle 1. Discovery Island", expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "Campaign start: help Darwin collect specimens (plants, fossils, rare beasts) on Discovery Island." }
+    - { id: beagle-2, name: "Beagle 2. Repairing the Beagle", expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "Continues on the same island after a storm: repair the 6 damaged areas of the Beagle." }
+    - { id: beagle-3, name: "Beagle 3. Across the Ocean", expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "Sail across a dangerous ocean and measure the shoals without losing the ship." }
+    - { id: beagle-4, name: "Beagle 4. Tribal Island", expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "10 rounds: trade with the tribes and impress them to learn their secrets without angering them." }
+    - { id: beagle-5, name: "Beagle 5. Sickness", expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "Campaign finale: save the crew and Darwin's specimens from disease and decay." }
+    - { id: mystery-tales-1, name: "Mystery Tales 1. The Arrival", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Lost City of Z campaign start: explore the 3 idol tiles in ascending order." }
+    - { id: mystery-tales-2, name: "Mystery Tales 2. In Search of a Mysterious Temple", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Build 5 Torches and lay out a Mountain-Mountain-Hills-Plains chain of tiles." }
+    - { id: mystery-tales-3, name: "Mystery Tales 3. The Temple Grounds", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Search the temple tiles and find the 3 pieces of the map." }
+    - { id: mystery-tales-4, name: "Mystery Tales 4. Knocking on the City Gates", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "6 rounds: explore tile 24 and build at least 4 different special Inventions." }
+    - { id: mystery-tales-5, name: "Mystery Tales 5. Ritual", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Campaign finale: find the Mindsponger's lair and build the Sacred Circle on it." }
+    - { id: hunting-convicts, name: "Mystery Tales 12. Hunting Convicts", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Stand-alone: survive 11 rounds and capture the escaped convicts." }
+    - { id: belly-of-the-beast, name: "Mystery Tales 13. In the Belly of the Beast", expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, description: "Stand-alone, Horror mode only: destroy 5 lairs to win at once." }
+    - { id: book-of-adventures, name: A scenario from The Book of Adventures, expansion: robinson-crusoe-adventures-on-the-cursed-island-the-book-of-adventures-2024, description: "Pick one of the 50+ scenarios of the book (sorted by difficulty and theme) and follow its page." }
   characters:
     - { id: carpenter, name: Carpenter, description: "Builder: cheaper constructions, rerolls on Build, extra Build pawn, new Inventions." }
     - { id: cook, name: Cook, description: "Keeps the group fed and healed: extra food, healing, rerolls on Gather, ignores rain." }
     - { id: explorer, name: Explorer, description: "Scout: rerolls on Explore, picks Island tiles and Discovery tokens, raises morale." }
     - { id: soldier, name: Soldier, description: "Fighter: stronger in combat, controls the Hunting deck, raises Palisade or Weapons. Less useful with 1-2 players." }
-    - { id: missionary, name: Missionary, expansion: voyage-of-the-beagle, description: "Voyage of the Beagle character, usable in any scenario (not advised solo): protects food, morale and shares tokens." }
+    - { id: missionary, name: Missionary, expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, description: "Voyage of the Beagle character, usable in any scenario (not advised solo): protects food, morale and shares tokens." }
 
 steps:
   - id: scenario

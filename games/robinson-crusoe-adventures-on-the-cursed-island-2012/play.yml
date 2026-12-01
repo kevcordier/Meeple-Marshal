@@ -110,11 +110,11 @@ actions:
     text: >
       Sanity icon on a wound die or a Madness token on a deck: lose 1 Sanity (White Paint cancels it). A Breakdown
       icon passed puts the Breakdown token on the Night space. Mystical foes are fought with the Mystical Weapon level.
-    when: { expansion: mystery-tales }
+    when: { expansion: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019 }
   - id: darwin
     title: Darwin
     tag: Beagle
     text: >
       One pawn; can be First Player; eats, suffers weather and 1 wound without shelter; not counted for building
       costs. Abilities cost Determination tokens.
-    when: { expansion: voyage-of-the-beagle }
+    when: { expansion: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013 }

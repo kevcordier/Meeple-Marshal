@@ -493,3 +493,488 @@
   a Beagle scenario without the expansion is refused.
 - pnpm build: ✅ · pnpm test: ✅ (166, 15 files) · pnpm check: ✅ (0 errors / 0 warnings). No API code touched (no e2e).
 - Not checked: game pages in a browser.
+
+## 2026-11-30 — Default dev ports changed
+
+- Change: API 3000 → 3310, web dev 5173 → 5310 (`strictPort`), web preview → 4310, Postgres host port 5432 → 5442
+  (docker-compose, `.env.example`, drizzle config fallback), docs updated.
+- pnpm build: ✅ · pnpm test: ✅ (166, 15 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (8).
+- Not checked: `pnpm dev` started in a browser; existing Postgres volume needs `docker compose up -d` again to rebind.
+
+## 2026-11-30 — Library: merged games list
+
+- Change: home page shows one alphabetical list mixing supported games and BGG collection games, with an
+  All / My collection / Supported filter; collection-only games link to BGG and say they have no rules/setup yet.
+  i18n keys `library.supported|others|othersHint` replaced by `library.games|filter.*|inCollection|notSupported|empty`
+  (en/fr/de/es).
+- pnpm build: ✅ · pnpm test: ✅ (176, 15 files) · pnpm check: ❌ 4 errors, all in `routes/pick/+page.svelte`
+  (`maxDuration` / `pick.*` keys), already failing before this change (in-progress picker work), none in the home page.
+  No API code touched (no e2e).
+- Browser: list without username (14 supported games), owned toggle + "My collection" filter on a test user (reverted).
+- Not checked: collection-only cards (needs a real BGG sync; BGG not reachable here).
+
+### EVAL — 2026-11-30 — picker search criteria (ADR-014)
+- pnpm build: ✅ · pnpm test: ✅ (176, 15 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (11) ·
+  api lint: ✅
+- New specs: `eligible` per criterion, `pickOptions`, `PickerService.pick` (match / no match), `BggClient.parse`
+  (rating, play times, "N/A"), `parseThings` (weight, families, mechanics, weight 0), `fetchThings` (45 ids → 20/20/5);
+  e2e: no match, 400 on inverted time/weight bounds, options route.
+- Dev DB: `drizzle-kit push` added 6 nullable columns to `bgg_items` (103 rows kept).
+- Manual check (`pnpm dev`, web :5310, API :3310, French UI): synced `frisoty` from the picker (66 games: 63 with
+  weight, 21 rated, 192 families / 105 mechanics offered); players 2 + rating ≥ 7 + weight ≤ 3 + "Hand Management" →
+  4 matches and a drawn game with weight/rating shown; cookie `ubc-pick` written; reload restored every criterion,
+  the advanced section and the ticked box; rating 10 + weight ≤ 1 → "no game matches" message; unticking cleared the
+  cookie and a reload showed defaults. No console errors.
+- Not checked: en/de/es UI rendering in the browser (keys type-checked), narrow mobile layout.
+- Found: BLK-015 (HTML entities in BGG names, pre-existing).
+
+## 2026-11-30 — Re-check after merged library list + picker page
+
+- Full run with both changes in the tree: pnpm build ✅ · pnpm test ✅ (176) · pnpm check ✅ (0 errors / 0 warnings)
+  · api e2e ✅ (11).
+
+### EVAL — 2026-11-30 — library list search + picker accordion
+- pnpm build: ✅ · pnpm test: ✅ (176, 15 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (11)
+- Manual check (French UI, `frisoty`): library page shows a closed "À quoi on joue ?" accordion; opened, the full
+  criteria form draws a game (66 candidates with no filter); list search "ÉON" (case/accent-insensitive) → 1 game
+  (Aeon's End), "zzzz" → "Aucun jeu ne correspond à « zzzz »"; `/pick` still shows the same form via `PickerPanel`.
+- Not checked: en/de/es rendering, narrow mobile layout.
+
+### EVAL — 2026-11-30 — BLK-015 HTML entities in BGG names
+- pnpm build: ✅ · pnpm test: ✅ (177, 15 files) · pnpm check: ✅ · api e2e: ✅ (11) · api lint: ✅
+- Manual check: resynced `frisoty` on the dev API → 0 item names and 0 family/mechanic names with entities left
+  (15 names had them before); library page shows "Aeon's End".
+
+### EVAL — 2026-11-30 — library advanced search + "Pick for me"
+- pnpm build: ✅ · pnpm test: ✅ (177, 15 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (11) · api lint: ✅
+- Manual check (French UI, `frisoty`): "À quoi on joue ?" accordion filters the list (players = 1 → 73 → 51 games),
+  "Réinitialiser les critères" shows when a criterion is set; "🎲 Choisis pour moi" highlights a random visible game,
+  scrolls to it and shows a banner; `/pick` still renders the form and draw button.
+- Not checked: en/de/es rendering, narrow mobile layout.
+
+### EVAL — 2026-11-30 — `bgg_items` as listing source (ADR-016)
+- pnpm build: ✅ · pnpm test: ✅ (187, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (11) · api lint: ✅
+- Local Postgres: old `bgg_items` dropped (103 rows), `drizzle-kit push --force` applied. `POST /api/games/reload` →
+  14 catalogue rows (complexity, age, solo, credits, expansions), 94 tag links, 4 translations each (Catan → "Catane").
+  `POST /api/library/frisoty/sync` → 103 owned items, 110 rows in `bgg_items` (7 BGG games linked to catalogue rows),
+  105 mechanics; listing in French shows translated catalogue names and owned expansions.
+- Manual check (French UI): advanced filters show complexity levels (Léger / Intermédiaire / Expert), 38 translated
+  tags and 105 mechanics; "Complexité max. = Léger" + "Coopératif" → 5 games.
+- Not checked: en/de/es rendering, picker result card, a cold API start with an empty database.
+
+### EVAL — 2026-11-30 — criteria panel in the search bar, simplified form
+- pnpm build: ✅ · pnpm test: ✅ (187, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (11) · api lint: ✅
+- Manual check (French UI, `frisoty`): "▸ À quoi on joue ?" button sits between the search field and "Choisis pour
+  moi"; it opens a panel with players, min/max time, complexity (one level), tag, mechanic; complexity "Léger" →
+  73 → 27 games.
+- Not checked: en/de/es rendering, narrow mobile layout, saved-cookie reload.
+
+### EVAL — 2026-11-30 — criteria cookie removed
+- pnpm build: ✅ · pnpm test: ✅ (187, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: not run (API untouched)
+- Manual check (French UI): the criteria panel no longer shows the "save in cookie" checkbox; fields unchanged.
+
+### EVAL — 2026-11-30 — game search page and My library page
+- pnpm build: ✅ · pnpm test: ✅ (187, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: not run (API untouched)
+- Manual check (French UI, `frisoty`): `/` "Tous les jeux" lists 73 games (18 not owned, "Je le possède" unticked),
+  no username form, filters Tous / Ma collection / Pris en charge; `/library` "Ma bibliothèque" lists the 66 owned
+  games with the username/sync form, filters Tous / Pris en charge. Nav shows both links; no console errors.
+- Not checked: en/de/es rendering, no-username state on both pages, empty-collection message.
+
+### EVAL — 2026-11-30 — sort options on the game lists
+- pnpm build: ✅ · pnpm test: ✅ (187, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: not run (API untouched)
+- Manual check (French UI, `/`): "Trier par" select (Nom / Année / Joueurs / Durée / Complexité) + ↑/↓ toggle;
+  by name A→Z, by duration 10 min first, reversed 1000 min first; choice saved in `localStorage` (`ubc:gameSort`).
+- Not checked: `/library` page (same component), en/de/es rendering, year and complexity orders by eye.
+
+### EVAL — 2026-11-30 — page for every game (unsupported ones included)
+- pnpm build: ✅ · pnpm test: ✅ (189, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · api e2e: ✅ (12) · api lint: ✅
+- Manual check (French UI): unsupported games in `/library` link to `/bgg/<id>`; `/bgg/283317` shows thumbnail, kind,
+  "not supported" notice, year/players/duration/complexity, tags, BGG mechanics and a BGG link; `/bgg/230802`
+  (Azul, supported) redirects to `/games/azul-2017`; unknown id → API 404 `bggItemNotFound`.
+- Not checked: en/de/es rendering, expansion pages, mobile width.
+
+### EVAL — 2026-11-30 — complexity badge in the game listing
+- pnpm build: ✅ · pnpm test: ✅ (189, 17 files) · pnpm check: ✅ (0 errors / 0 warnings) · API untouched (no e2e run)
+- Manual check (French UI, `/`): each card with a known complexity shows ●○○/●●○/●●● (green/amber/red) + label
+  ("Intermédiaire", "Expert"); games without a weight show nothing.
+- Not checked: en/de/es rendering, `/library` page (same component).
+
+### EVAL — 2026-11-30 — table `bgg_items` renamed `games`
+- pnpm build: ✅ · pnpm test: ✅ (189, 17 files) · pnpm check: ✅ · api lint: ✅ · api e2e: ✅ (12)
+- Local Postgres: `ALTER TABLE bgg_items RENAME TO games` + constraints/sequence renamed to `games_*` by hand
+  (push wanted to re-add `games_bgg_id_unique` and offered to truncate); `drizzle-kit push` → no changes; 110 rows kept.
+  API: `/api/bgg/items/230802` → 200 (Azul), `POST /api/games/reload` → 201, no server errors. `library_items` was
+  already empty (no synced user), so the library listing was not checked with data.
+
+### EVAL — 2026-11-30 — BGG rank on `games`, default sort by rank
+- pnpm build: ✅ · pnpm test: ✅ (191, 17 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (12)
+- New specs: collection rank parsing (overall `subtype` rank, "Not Ranked" → undefined), `bggRecord`/`catalogRecord`
+  rank handling, library listing sorted by rank (unranked last, by name).
+- `drizzle-kit push` on local Postgres: ✅ (`games.bgg_rank integer` added, no prompt). Not checked: UI in the browser, real BGG sync.
+
+### EVAL — 2026-11-30 — BGG game import form
+- pnpm build: ✅ · pnpm test: ✅ (203, 18 files) · pnpm check: ✅ (0 errors / 0 warnings) · api lint: ✅ · api e2e: ✅ (13)
+- New specs: `BggClient.parseItem` / `fetchItemXml`, `BggImportService` (steps, row update, reuse, errors, expiry),
+  `parseBggId`, e2e import → `/api/bgg/items/:id`.
+- Manual check (French UI, real BGG, running API): `/import` with `https://boardgamegeek.com/boardgame/295947/cascadia`
+  → progress bar through the steps, "« Cascadia » est maintenant disponible", `/games/295947` shows year, players,
+  time, rank #63, complexity, tags, mechanics. Unknown id 999999999 → failed on "fetching", "Jeu BGG inconnu".
+- Not checked: en/de/es rendering, mobile width, an expansion id, a catalogue game id (redirect to `/games/<slug>`).
+
+### EVAL — 2026-11-30 — BGG games listed in the game search
+- pnpm build: ✅ · pnpm test: ✅ (204, 18 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (13)
+- New specs: `LibraryService.bggGames` (catalogue games and expansions left out, rank order), e2e `GET /api/bgg/items`.
+- Manual check (French UI, running API): `/` lists the imported Cascadia (cover, rank #63, complexity, link to
+  `/games/295947`), without the "in collection" mark; the "Ma collection" filter leaves it out.
+- Not checked: Drizzle `listBggGames` against a real Postgres listing with many rows (query only, no schema change).
+
+### EVAL — 2026-11-30 — Game id generated on BGG import (ADR-019)
+- pnpm build: ✅ · pnpm test: ✅ (223, 20 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (13)
+- New specs: `bggSlug`, `LibraryService` id on import/sync, kept on re-import, collision suffix, catalogue folder name
+  reused, BGG row moved aside by a same-name folder.
+- Not checked: Drizzle store against a real Postgres (catalogue detection moved from `slug` to `lang`), no manual UI check.
+
+### EVAL — 2026-11-30 — User accounts (ADR-018)
+- pnpm build: ✅ · pnpm test: ✅ (223, 20 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (15)
+- New specs: `AuthService` (link, single use, 15 min expiry, throttle, unsafe `next`, sessions, owner resolution),
+  `AccountService` (preferences, claim moves library + plays, merge, username taken, deletion); e2e sign-in → claim →
+  `@me` library/plays/picker → 403 on the claimed username → delete account; logout.
+- `db:push` on the dev Postgres: additive only (`users`, `login_tokens`, `sessions`).
+- Manual check (browser, dev Postgres, link read from the log of a second API on :3311): `/login` form → "link on
+  its way"; `/auth/verify` → click → signed in, redirected to `next`; library shows the "link BGG" hint; `/account`
+  links `ubc-claim-test` → its anonymous Ark Nova and play appear in the library / history, anonymous
+  `GET /api/library/ubc-claim-test` → 403 `ownerClaimed`; language and pick criteria saved and restored after reload;
+  sign out → 401; sign in again → same account; delete account → users/sessions/library/plays rows gone.
+- Not checked: real SMTP delivery, en/es rendering of the new pages, mobile width.
+
+### EVAL — 2026-11-30 — Listings from the database only, `pnpm db:seed` (ADR-020)
+- pnpm build: ✅ · pnpm test: ✅ (226, 20 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (15)
+- New specs: `LibraryService.catalogGames` (unseeded folder not listed, summary from the row equals the files',
+  DB data wins, features from files), manual selection of an unseeded game / unknown expansion → 404, in-memory store
+  seeded at start-up but not a persistent one.
+- Manual: `pnpm db:seed` on the local Docker Postgres → 14 games written; `GET /api/games` on the dev API → 14 games
+  with features and covers; seed without `DATABASE_URL` → error message, nothing written.
+- Not checked: the web pages in a browser; the seed refusal on a broken game folder (logic only, not run).
+
+### EVAL — 2026-11-30 — Site footer with BGG attribution
+- pnpm build: ✅ · pnpm test: ✅ (226, 20 files) · pnpm check: ✅ (0 errors) · API untouched (no e2e run).
+- Manual (browser, fr): footer shows "Powered by BGG" badge (link to boardgamegeek.com), data source sentence with
+  link to the BGG XML API terms page, trademark / original-summaries notice, copyright line.
+- Not checked: the official BGG logo requirements (boardgamegeek.com/using_the_xml_api blocked by a bot check),
+  en/de/es rendering, mobile width.
+
+### EVAL — 2026-11-30 — Play history names from the database (ADR-020)
+- pnpm build: ✅ · pnpm test: ✅ (227, 20 files) · pnpm check: ✅ (0 errors) · api lint: ✅ · api e2e: ✅ (15)
+- New spec: a play is named after its `games` row, not game.yml.
+- Not checked: the history page in a browser.
+
+### EVAL — 2026-11-30 — `/games/<id>` links (ADR-020)
+- pnpm build: ✅ · pnpm test: ✅ (227) · pnpm check: ✅ · api lint: ✅ · api e2e: ✅ (15)
+- Manual (French UI, running dev servers): the game list links Slay the Spire to `/games/slay-the-spire-the-board-game-2024`;
+  client navigation and direct load show the BGG page; `/games/ark-nova-2021` 200, `/games/338960` 200, unknown id 404.
+
+### EVAL — 2026-11-30 — Same detail page for every game (ADR-021)
+- pnpm build: ✅ · pnpm test: ✅ (227) · pnpm check: ✅ (0 errors, 1 existing warning in GameBrowser) · api e2e: ✅ (15)
+- Manual (SSR via curl on the dev servers): `/games/slay-the-spire-the-board-game-2024` 200 with BGG cover, "not supported"
+  notice, no tabs nor "New game"; `/games/338960` 200; `/games/ark-nova-2021` 200 with tabs; `/games/342942` → 308
+  `/games/ark-nova-2021`; unknown id 404.
+- Not checked: client-side navigation in a real browser.
+
+### EVAL — 2026-11-30 — Feature icon tooltips + clickable cover in game listings
+- pnpm build: ✅ · pnpm test: ✅ (227) · pnpm check: ✅ (0 errors, 1 existing warning in GameBrowser) · api not touched
+- Not checked: hover/focus tooltip rendering in a real browser.
+
+### EVAL — 2026-11-30 — Full BGG data on sync (ADR-022)
+- pnpm build: ✅ · pnpm test: ✅ (231) · pnpm check: ✅ (0 errors, 1 existing warning in GameBrowser) · api e2e: ✅ (15) · api lint: ✅
+- New tests: `bgg.client.spec.ts` (full `thing` parsing, description cleanup, games + expansions detailed by
+  `fetchCollection`), `library.service.spec.ts` (BGG data saved and kept, single item only, BGG minimum age).
+- Not checked: a real sync against BGG (needs `BGG_API_TOKEN`), `db:push` on Postgres, the BGG game page in a browser.
+
+### EVAL — 2026-11-30 — tables `bgg_item_*` renamed `games_*`
+- pnpm build: ✅ · pnpm test: ✅ (231, 20 files) · pnpm check: ✅ (0 errors, 1 existing warning in GameBrowser.svelte)
+  · api lint: ✅ · api e2e: ✅ (15)
+- Local Postgres: `ALTER TABLE … RENAME` for the 3 tables + their PK/FK constraints renamed to `games_*` by hand;
+  `drizzle-kit push` → no changes detected; rows kept (56 translations, 424 tags, 488 mechanics).
+
+### EVAL — 2026-11-30 — game.yml data read from the database only (ADR-023)
+- pnpm build: ✅ · pnpm test: ✅ (236) · pnpm check: ✅ (0 errors, 2 warnings in GameBrowser.svelte, not touched here) ·
+  api e2e: ✅ (15) · api lint: ✅
+- New tests: `library.service.spec.ts` (per-locale texts and locales in the seed row, game page from the row only,
+  expansion check against the row), `setup.service.spec.ts` (player count and expansions from the row, 404 when not
+  seeded). Loader specs now go through `catalogRecord` → `toGameDetail` (`apps/api/test/served.ts`).
+- Not checked: `db:push` + `db:seed` on Postgres, the game pages in a browser.
+
+### EVAL — 2026-11-30 — Play and log games the app does not support
+- pnpm build: ✅ · pnpm test: ✅ (237) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte) ·
+  api e2e: ✅ (15) · api lint: ✅
+- New tests: `plays.service.spec.ts` (play of a BGG-only game: named from the database in add/list/stats, expansions
+  refused, unknown id → `gameNotFound`), e2e import test extended (POST + GET plays of the imported game).
+- Not checked: the BGG-only game flow in a browser (new game → timer → end → log the play).
+- Browser check (Playwright, dev servers, game `slay-the-spire-the-board-game-2024`): `/games/338960` → redirected to
+  the game id; Overview + History tabs; New game → players → timer directly (no setup, no rule search); End → Log the
+  play → form prefilled (players, 1 min); save → stats + play listed, session cleared, header back to "New game"
+  (after the BLK-018 fix); global history names the game. Remaining 404s/401: layout probing `/api/games/<id>` before
+  the BGG fallback and anonymous `/api/me` (expected). Rerun after fix: build ✅ · tests ✅ (240) · check ✅.
+
+### EVAL — 2026-11-30 — Expansions as a relation (ADR-024)
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte) ·
+  api e2e: ✅ (15) · api lint: ✅
+- New tests: `library.service.spec.ts` (`catalogExpansionRecord`, links by expansion id, rows reused by the next
+  seed and deleted once gone from game.yml, BGG row reused and owned with the game, names kept by a BGG sync).
+- Postgres: `db:push` ✅ (columns `games.expansions` / `games_translations.expansion_names` dropped, `games_expansions`
+  added) · `db:seed` ✅ twice: 27 links to 27 expansion rows, unchanged by the second seed (rows reused); Arnak's 3
+  expansions reuse their BGG rows (slug, BGG id) with their French names.
+- Not checked: the Expansions section in a browser.
+
+### EVAL — 2026-11-30 — Expansion pages without game, linked to the base game
+- pnpm build: ✅ · pnpm test: ✅ (245, assertions added to `library.service.spec.ts` and `plays.service.spec.ts`) ·
+  pnpm check: ✅ (0 errors, 2 existing warnings) · api e2e: ✅ (15) · api lint: ✅
+- Dev servers on Postgres: `GET /api/bgg/items/341254` → `baseGames: [{ id: lost-ruins-of-arnak-2020 }]`;
+  `POST /api/plays` for the expansion → 404; SSR page shows "Jeu de base : …" and the notice, no play/history link.
+- Not checked: the client-side 404 of `/play` and `/history` on an expansion (ssr off) in a browser.
+
+### EVAL — 2026-11-30 — BGG rank on supported game cards (BLK-019)
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte) ·
+  api e2e: n/a (web only)
+- Not checked: the game list in a browser.
+
+### EVAL — 2026-11-30 — BGG data in columns instead of `games.bgg_details` (ADR-025)
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte) ·
+  api e2e: ✅ (15) · api lint: ✅
+- Throwaway database (`ubc_scratch`, `drizzle-kit push`, then dropped): `DrizzleLibraryStore` round trip ✅ — BGG
+  game details read back equal, game without BGG data → no `bgg`, catalogue game keeps its game.yml description /
+  designers / age with its BGG categories and ratings, re-save replaces the category links.
+- Dev database: `bgg_details` dropped by hand (drizzle-kit push asks an interactive rename question otherwise), then
+  `db:push` ✅; `db:import-bgg` of the 214 BGG ids ✅ (214/214): BGG data on 214 rows, 820 category and 1722 family
+  links; `GET /api/bgg/items/<Slay the Spire>` returns the full `bgg` object (description, credits, ratings…).
+
+### EVAL — 2026-12-01 — Melodice link per game, fallback URL, button on the play page (ADR-026)
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte) ·
+  api e2e: ✅ (15) · api lint: ✅
+- Not checked: `db:push` on the dev database (drops `games_translations.melodice_url`, waiting for approval), the
+  play page in a browser.
+
+### EVAL — 2026-12-01 — Global game search (Ctrl+K / Cmd+K)
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte).
+  API not touched, e2e not run.
+- Not checked: the dialog in a real browser (shortcut, keyboard navigation, navigation to the game page).
+
+### EVAL — 2026-12-01 — Global search covers every game
+- The search merges the catalogue with the BGG-known games (`GET /api/bgg/items`, deduplicated by slug / BGG id),
+  expansions included; supported games rank first on ties.
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings). API not touched.
+- Not checked: in a real browser.
+
+### EVAL — 2026-12-01 — Autocomplete in the game listings
+- `lib/game-search.ts` (fold, matchRank, suggest, suggestion builders) and `GameSuggestions.svelte` (listbox) shared
+  by the global search and the search box of `GameBrowser` (game search page and My library).
+- pnpm build: ✅ · pnpm test: ✅ (245) · pnpm check: ✅ (0 errors, 2 existing warnings). API not touched.
+- Not checked: in a real browser.
+
+### EVAL — 2026-12-01 — Popularity score (ADR-027)
+- New `popularity.service.spec.ts` (weights, week/month/all windows with injected `now`, window edges, dedupe, store
+  errors swallowed, compaction leaves every score identical, `keepDays < 30` rejected); `library.service.spec.ts`
+  (`setManual` records once, `syncBgg` records only newly owned games, expansions ignored); `plays.service.spec.ts`
+  (`add` records a play); e2e: view 204 / 400 on bad id, view + library add + play → week score +9, bad period 400.
+- pnpm build: ✅ · pnpm test: ✅ (257, was 245) · pnpm check: ✅ (0 errors, 2 existing warnings in
+  GameBrowser.svelte) · pnpm --filter api test:e2e: ✅ (16) · pnpm --filter api lint: ✅.
+- `node dist/compact-popularity.js --keep-days 10` exits 1 with the minimum message (argument check only).
+- `pnpm db:push` on the dev database: ✅ `game_events` (indexes on `created_at`, `game_id`) and `game_event_totals`
+  (PK `game_id, kind`) created, checked with `\d` in psql.
+- Not checked: `pnpm db:compact-popularity` against PostgreSQL (DrizzlePopularityStore untested on a real database),
+  the sort and the page view in a real browser.
+
+### EVAL — 2026-12-01 — game images from the database only (ADR-028)
+- pnpm build: ✅
+- pnpm test: ✅ (246 tests; `cover.spec.ts` removed with the feature)
+- pnpm check: ✅ (0 errors, 2 warnings: unused `fieldset` / `.hint` selectors in `GameBrowser.svelte`, not touched)
+- pnpm --filter api lint: ✅
+- pnpm --filter api test:e2e: ✅ (16)
+- Manual check: none in a browser; dev database not migrated (`db:push` pending).
+
+### EVAL — 2026-12-01 — New game: Pandemic Legacy: Season 1 (`pandemic-legacy-season-1-2015`)
+- API load (in-memory, port 3999): listed; `GET /api/games/<slug>?lang=en|fr|de|es` ✅ (14 setup steps, 4 turn steps,
+  16 actions, 6 rule chapters per language); rule search ✅ in en/fr/de/es; no WARN/ERROR for the slug in the logs.
+- `POST /setup` with 2 / 3 / 4 players: only `hands-2` / `hands-3` / `hands-4` shown, one character drawn per player ✅.
+- Translation ids checked against the English files (fr/de/es): no missing or unknown ids.
+- pnpm build: ✅ · pnpm test: ✅ (246) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte).
+  API code not touched (no e2e run).
+- Not checked: pages in a real browser; `pnpm db:seed` on the PostgreSQL dev database.
+
+### EVAL — 2026-12-01 — Game sheet: description clamped to 3 lines + "Read more" modal
+- pnpm build: ✅ · pnpm test: ✅ (246) · pnpm check: ✅ (0 errors, 2 existing warnings in GameBrowser.svelte).
+  API not touched (no e2e run).
+- Browser (`/games/ark-nova-2021`, fr): description clamped to 3 lines, "Lire la suite" shown; click opens the modal
+  with the full text; Escape closes it ✅.
+- Not checked: a game with a short description (button should stay hidden, overflow is measured).
+
+### EVAL — 2026-12-01 — Seed fix: expansion row with the fallback slug reused (BLK-020 / LRN-021)
+- New test in `library.service.spec.ts` failed before the fix (two rows with `mist-merchants-2020-lighthouses`),
+  passes after.
+- pnpm build: ✅ · pnpm test: ✅ (247, was 246) · pnpm check: ✅ (0 errors, 2 existing warnings) ·
+  pnpm --filter api test:e2e: ✅ (16) · pnpm --filter api lint: ✅.
+- Not checked: `pnpm db:seed` on the dev database (to be re-run by the developer).
+
+### EVAL — 2026-12-01 — Infinite scroll in the game listings (ADR-029)
+- pnpm build: ✅ · pnpm test: ✅ (247) · pnpm check: ✅ (0 errors, 2 existing warnings). API not touched (no e2e run).
+- Browser (`/`, fr, 161 games): 24 cards on load, scrolling loads 48 → 72 → … → 161 then the sentinel disappears;
+  a search resets to 24 ("24 jeux affichés sur 133"); "Choisis pour moi" renders up to the picked game and scrolls to it ✅.
+- Not checked: `/library` in the browser (same component), mobile viewport.
+
+### EVAL — 2026-12-01 — Missing games/ games inserted at start-up (ADR-030)
+- pnpm build: ✅ · pnpm test: ✅ (248) · pnpm check: ✅ (0 errors, 2 existing warnings) · api test:e2e: ✅ (16) · api lint: ✅.
+- New unit test: persistent store gets the games at start-up, an edited row is kept on reload, a new folder is inserted.
+- Not checked: start-up against a real PostgreSQL database.
+
+### EVAL — 2026-12-01 — Expansion bggIds aligned with the database
+- Compared every game.yml `expansions` with `games_expansions` in the local PostgreSQL: all ids matched except
+  dune-imperium-uprising-2023 (no bggId) → set to 342031 / 367466 / 426129 from the synced Dune: Imperium rows.
+- Spirit Island expansions: no row in the database, left null.
+- pnpm build: ✅ · pnpm test: ✅ (248) · pnpm check: ✅ · api test:e2e: ✅ (16).
+
+### EVAL — 2026-12-01 — Expansions identified by slug (ADR-031)
+- pnpm build: ✅ · pnpm test: ✅ (249) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api test:e2e: ✅ (16) ·
+  api lint: ✅.
+- Every `games/` folder loads in memory mode (no "ignoré" error at start-up).
+- Local PostgreSQL: no `manual.expansions` nor `plays.expansions` stored, so no data rewrite needed.
+- Not checked: `db:push` (drops `games_expansions.key`) + `pnpm db:seed` against the local database.
+
+### EVAL — 2026-12-01 — FlipToons added (fliptoons-2025)
+- API in memory mode: game listed; `?lang=en|fr|de|es` OK (rules served in each language); rule search OK in en/fr;
+  no WARN/ERROR for the slug in the logs.
+- `POST /setup`: 3 players without expansions → base steps only; solo → solo steps + difficulty draw; 6 players with
+  the 3 expansions → Season 2 / Big Button / Big Button 2 steps and reset-card draw.
+- pnpm build: ✅ · pnpm test: ✅ (249) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in GameBrowser.svelte).
+  No API code touched, e2e not run.
+
+### EVAL — 2026-12-01 — Expansions on BGG-only game pages
+- New specs: BGG parsing (outbound expansion links only), `LibraryService.item` (saved vs unknown expansions).
+- pnpm build: ✅ · pnpm test: ✅ (251) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅. Not checked: the Drizzle store against PostgreSQL (`db:push` not run), the page in a browser.
+
+### EVAL — 2026-12-01 — Base games of BGG expansions
+- New specs: BGG parsing (inbound links → `baseGames`), `LibraryService.item` (expansion imported before / after its
+  base game, base game never saved, expansion saved without BGG base games).
+- pnpm build: ✅ · pnpm test: ✅ (253) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅. Not checked: the Drizzle store against PostgreSQL (`db:push` not run), the page in a browser.
+
+### EVAL — 2026-12-01 — Expansions from `games_expansions` only (ADR-034)
+- pnpm build: ✅ · pnpm test: ✅ (250) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅. PostgreSQL: both `games_bgg_*` tables dropped (0 rows), `db:push` → no changes.
+- Dev API on Postgres: `GET /api/bgg/items/dune-imperium-2020?lang=fr` → 3 expansions (Ix, Immortalité, Bloodlines);
+  Rise of Ix `baseGames` → Dune: Imperium + Uprising. Web page of dune-imperium-2020 shows the Extensions card.
+
+### EVAL — 2026-12-01 — Expansion links made at the BGG sync of the expansion
+- New specs: BGG parsing (inbound links → `baseGameIds`, expansions only), `LibraryService` (expansion and base game
+  in one sync, catalogue game left out, no duplicate on resync; base game saved after the expansion → linked by the
+  next expansion sync only).
+- pnpm build: ✅ · pnpm test: ✅ (253) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅. Not checked: `DrizzleLibraryStore.linkExpansions` against PostgreSQL, the pages in a browser.
+
+### EVAL — 2026-12-01 — Game relations (ADR-036)
+- New specs: game.yml `relations` schema (slug / bggId, invalid type and id rejected), BGG `boardgameimplementation`
+  parsing (inbound = reimplements), `LibraryService` (game.yml relations both ways, removed on reseed, unknown target
+  skipped; BGG re-editions linked whichever side is saved last or in one sync; a game.yml relation wins over BGG).
+- BGG check: `thing?id=224517` (Brass: Birmingham) → Lancashire `inbound="true"`, Pittsburgh without → direction
+  confirmed.
+- pnpm build: ✅ · pnpm test: ✅ (261) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅. Not checked: `DrizzleLibraryStore` relation methods against PostgreSQL (`db:push` not run), the page in
+  a browser. Pre-existing: `library.service.spec.ts` line ~451 `baseGameIds` on `Partial<LibraryItem>` fails `tsc`
+  on specs (vitest does not type-check).
+
+### EVAL — 2026-12-01 — Expansion links in `games_relations` (ADR-037)
+- New spec: an expansion link is never replaced by a game.yml or BGG relation (memory store).
+- pnpm build: ✅ · pnpm test: ✅ (262) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (16) ·
+  api lint: ✅.
+- PostgreSQL, scratch database (schema pushed, dropped after): `DrizzleLibraryStore` + `LibraryService` scenarios —
+  catalogue expansion, BGG expansions in sync order, base games, game.yml sequel both ways, BGG re-editions both ways,
+  resync/reseed without duplicates, relation on an expansion pair ignored, removed relation and orphan expansion
+  deleted → all passed.
+- Migration SQL on a dump of the dev database (scratch copy, dropped after): 34 links saved → push → 34 restored
+  (30 catalog, 4 bgg), `games_expansions` and `migration_backup` gone; Dune: Imperium still has 3 expansions, Rise of
+  Ix both base games. The dev database itself is untouched.
+
+### EVAL — 2026-12-01 — Dev database migrated to `games_relations` expansions (ADR-037)
+- Rehearsed on a fresh dump first (the dev database already had the ADR-036 `games_relations`, empty): push =
+  `ADD VALUE 'expansion'`, `DROP TABLE games_expansions`, `ADD COLUMN position` → 34 links restored.
+- Dev database: before (34 saved) → `drizzle-kit push` → after: 34 expansion links (30 catalog, 4 bgg),
+  `games_expansions` and `migration_backup` gone, a second push reports no changes. Dune: Imperium: 3 expansions,
+  Rise of Ix: both base games; 8 catalogue games with expansions as before.
+
+### EVAL — 2026-12-01 — Admin role and relations from the game page (ADR-038)
+- New specs: `AuthService` (ADMIN_EMAILS → admin at sign-in, also for an existing account; `requireAdmin` 401/403),
+  `LibraryService.addRelation` (both ways, replaces the pair's relation, kept over a reseed; unknown game, itself,
+  expansion pair refused), e2e `POST /api/games/:id/relations` (401, 403, 400, 404, 409, 201 + both game pages).
+- pnpm build: ✅ · pnpm test: ✅ (265) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (17) ·
+  api lint: ✅.
+- PostgreSQL, scratch database (schema pushed, dropped after): the admin relation specs + the existing relation /
+  expansion-link specs run against `DrizzleLibraryStore` → passed; `DrizzleAuthStore` role round trip → passed.
+- Browser (in-memory API, ADMIN_EMAILS=admin@example.org, web dev server): signed in as admin, Catan page → "+" →
+  autocomplete "dune" → Dune: Imperium – Uprising, "the chosen game is a sequel to this game" → shown under
+  "Sequels", and Catan shown on the Dune page; signed out: list shown, no "+" button.
+- Not done: `db:push` on the dev database.
+
+
+### 2026-12-01 — BGG import restricted to admins (ADR-039)
+- e2e import spec now covers 401 (signed out), 403 `adminOnly` (player) on start and status, then the admin flow;
+  e2e `signIn` helper shared by the suite and cached per email (a second magic link for the same email failed).
+- pnpm build: ✅ · pnpm test: ✅ (265) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) · api e2e: ✅ (17) ·
+  api lint: ✅.
+- Not done: manual browser check of the hidden nav link / admin-only message.
+
+### 2026-12-01 — Form controls share one height, custom select chevron
+- Buttons, inputs and selects all measure 40.4px in the browser (game list heading, toolbar, sort bar);
+  select chevron now drawn with 0.75rem of right padding instead of the native arrow.
+- pnpm build: ✅ · pnpm test: ✅ (265) · pnpm check: ✅ (0 errors, 2 pre-existing warnings). API not touched.
+
+### 2026-12-01 — Game added: Slay the Spire: The Board Game (`slay-the-spire-the-board-game-2024`)
+- API load check (in-memory, `GAMES_WATCH=false`): listed; detail OK in en/fr/de/es (localized names, `locales`
+  en/fr/de/es, features rules/setup/playAids); rule search hits in each language (poison / gift / veneno);
+  `POST /setup` draws one hero per player, `solo` step only at 1 player, German texts with `?lang=de`; Spanish play
+  aids present. No WARN/ERROR for the game in the API log.
+- pnpm build: ✅ · pnpm test: ✅ (265) · pnpm check: ✅ (0 errors, 2 pre-existing warnings). API code not touched
+  (no e2e run).
+- Not done: manual look at the game pages in the browser.
+
+### 2026-12-01 — Game added: The Crew: Mission Deep Sea (`the-crew-mission-deep-sea-2021`)
+- API load check (in-memory, `GAMES_WATCH=false`): listed; detail OK in en/fr/de/es (official localized names);
+  rule search hits in en (sonar) and de (Tiefenrausch); `POST /setup` gives the Tonoja steps (`tonoja-rows`,
+  `deal-two`) at 2 players and the normal `deal` at 3+; score category `attempts` (lowestWins) and 8 play actions
+  translated. No WARN/ERROR for the game once the explicit relation to BGG 284083 (not in the catalogue) was removed.
+- pnpm build: ✅ · pnpm test: ✅ (265) · pnpm check: ✅ (0 errors, 2 pre-existing warnings). API code not touched
+  (no e2e run).
+- Not done: manual look at the game pages in the browser.
+
+### 2026-12-01 — Lost Ruins of Arnak solo rival (automa difficulty + tiebreaker, ADR-040)
+- pnpm build: ✅ · pnpm test: ✅ (23 files, 286 tests, incl. new `automa-deck.spec.ts`) · pnpm check: ✅ (0 errors,
+  2 pre-existing warnings in GameBrowser.svelte) · `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Manual (running dev servers, fr): `/games/lost-ruins-of-arnak-2020/solo` shows the "Tuiles rouges" picker (0–5);
+  at 2 the deck lists its 2 red tiles, a red card shows the "Rouge" badge and red border and the decision arrow;
+  after the 10th tile the next draw reshuffles with the same red tiles. API `GET …/automa/deck?level=2` OK.
+- Not done: de/es texts of the rival (the game has no de/es translation file: English shown with the notice).
+
+### 2026-12-01 — `withoutExpansion` conditions, conditional and reshuffle automa cards
+- New specs: `apps/api/src/games/conditions.spec.ts` (matches/excludedExpansions with `withoutExpansion`; loader
+  accepts it in setup/play/automa, rejects undeclared slugs in setup, play and automa card `when`, rejects `picked`
+  on an automa card) and `apps/api/src/automa/automa-deck-conditions.spec.ts` (deck filtered by players/when, default
+  1 player, `reshuffle` flag on dealt cards): 21 tests ✅.
+- pnpm build: ✅ · pnpm test: ✅ (286) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in GameBrowser.svelte) ·
+  api e2e: ✅ (17) · api lint: ✅ (no output).
+- Not done: manual browser check of the reshuffle note and of the Play page deck with 2 players (no game uses the
+  new fields yet; Dune: Imperium's automa is being written in another session).
+
+### 2026-12-01 — Arnak rival: Twisted Paths purple tiles, Spider / Owl Temple tiles (ADR-040)
+- pnpm build: ✅ · pnpm test: ✅ (23 files, 287 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) ·
+  `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Manual (running dev servers, fr, Solo tab): without Twisted Paths only "Tuiles rouges" (0–5); with it, red and
+  purple pickers bounded by each other, "Difficulté : 8" for 2 red + 3 purple; Owl Temple rival deals 11 tiles
+  (Temple du Hibou included), purple badge/border, arrows; after the reshuffle the same red/purple actions.
+- Not done: Spider Temple rival only checked by the spec (same code path as Owl); de/es texts.
+
+### 2026-12-01 — Arnak rival objectives (automa round draw, ADR-041)
+- pnpm build: ✅ · pnpm test: ✅ (24 files, 294 tests, incl. new `round-draw.spec.ts`) · pnpm check: ✅ (0 errors,
+  2 pre-existing warnings) · `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Manual (running dev servers, fr, Solo tab): "Jouer avec : Objectifs du rival" only with Twisted Paths, "Par manche
+  2 3 4"; 3 objectives dealt; "L'automa d'abord" gives 2 points, "Vous d'abord" none, "Remplacer" swaps an open one;
+  at the next round (deck run out) 3 new objectives, points kept (2). BLK-025 found and fixed on the way.
+- Not done: de/es game texts (UI keys are translated in the 4 languages).

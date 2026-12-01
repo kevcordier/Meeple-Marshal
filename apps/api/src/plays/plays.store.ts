@@ -19,6 +19,10 @@ export abstract class PlaysStore {
   abstract add(play: StoredPlay): Promise<void>;
   /** `false` si la partie n'existe pas pour ce joueur. */
   abstract delete(username: string, id: string): Promise<boolean>;
+  /** Re-keys every play of `from` to `to` */
+  abstract moveOwner(from: string, to: string): Promise<void>;
+  /** Deletes every play of an owner */
+  abstract deleteOwner(username: string): Promise<void>;
 }
 
 export const byMostRecent = (a: StoredPlay, b: StoredPlay) => b.playedAt.getTime() - a.playedAt.getTime();
@@ -40,5 +44,13 @@ export class MemoryPlaysStore extends PlaysStore {
     const before = this.data.length;
     this.data = this.data.filter((p) => !(p.username === username && p.id === id));
     return this.data.length < before;
+  }
+
+  async moveOwner(from: string, to: string) {
+    for (const p of this.data) if (p.username === from) p.username = to;
+  }
+
+  async deleteOwner(username: string) {
+    this.data = this.data.filter((p) => p.username !== username);
   }
 }

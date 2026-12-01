@@ -1,0 +1,328 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Dune: Imperium"
+description: >
+  Dirige una Gran Casa del Landsraad en la lucha por Arrakis. Combinando
+  construcción de mazo y colocación de trabajadores, juega cartas para enviar
+  a tus Agentes por todo el Imperio, gánate el favor de cuatro Facciones y
+  disputa la especia.
+  De Paul Dennen (Dire Wolf, 2020).
+expansions:
+  dune-imperium-rise-of-ix-2022: Rise of Ix
+  dune-imperium-immortality-2022: Immortality
+  dune-imperium-bloodlines-2025: Bloodlines
+
+setup:
+  pools:
+    leaders:
+      paul-atreides: { name: Paul Atreides, description: "Recomendado para una primera partida." }
+      leto-atreides: { name: Duque Leto Atreides }
+      vladimir-harkonnen: { name: Barón Vladimir Harkonnen, description: "Elige en secreto 2 de las 4 fichas de Barón Harkonnen y colócalas bocabajo sobre tu Líder; devuelve las otras 2 sin enseñarlas." }
+      glossu-rabban: { name: "Glossu «la Bestia» Rabban", description: "Recomendado para una primera partida." }
+      memnon-thorvald: { name: Conde Memnon Thorvald, description: "Recomendado para una primera partida." }
+      ariana-thorvald: { name: Condesa Ariana Thorvald }
+      ilban-richese: { name: Conde Ilban Richese, description: "Recomendado para una primera partida." }
+      helena-richese: { name: Helena Richese }
+      armand-ecaz: { name: Archiduque Armand Ecaz }
+      ilesa-ecaz: { name: Ilesa Ecaz }
+      rhombur-vernius: { name: Príncipe Rhombur Vernius }
+      tessia-vernius: { name: Tessia Vernius, description: "Toma las 4 fichas de Fisgón." }
+      hundro-moritani: { name: Vizconde Hundro Moritani, description: "Usa su habilidad inicial cuando todos hayan robado sus cartas de Intriga iniciales." }
+      yuna-moritani: { name: Princesa Yuna Moritani }
+      chani: { name: Chani, description: "Coloca la ficha de Táctica en la casilla de su track que corresponde al número de jugadores." }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek: { name: Esmar Tuek, description: "Coloca la casilla Sietch de Tuek junto al tablero: es una casilla de Hacedor." }
+      piter-de-vries: { name: Piter De Vries, description: "Baraja sus 12 cartas de Intriga retorcida en un mazo propio." }
+      steersman-yrkoon: { name: "Timonel Y'rkoon", description: "Toma las cartas de Navegación, sin la que coloca o retira un Espía." }
+    rival-leaders:
+      leto-atreides: { name: Duque Leto Atreides }
+      vladimir-harkonnen: { name: Barón Vladimir Harkonnen }
+      glossu-rabban: { name: "Glossu «la Bestia» Rabban", description: "Recomendado para una primera partida en solitario." }
+      memnon-thorvald: { name: Conde Memnon Thorvald, description: "Recomendado para una primera partida en solitario." }
+      ariana-thorvald: { name: Condesa Ariana Thorvald }
+      ilban-richese: { name: Conde Ilban Richese }
+      rhombur-vernius: { name: Príncipe Rhombur Vernius, description: "Su Anillo de sello adquiere una loseta de Tecnología si puede; si no, coloca un Negociador." }
+      hundro-moritani: { name: Vizconde Hundro Moritani, description: "Su Anillo de sello siempre paga 1 especia, si la tiene, para mover su Carguero." }
+      esmar-tuek: { name: Esmar Tuek, description: "No coloques el Sietch de Tuek. Su Anillo de sello toma la especia extra de la casilla que más tenga (la que más especia total tenga si hay empate); si no hay especia extra en ninguna, no hace nada." }
+      piter-de-vries: { name: Piter De Vries }
+    solo-difficulty:
+      mercenary: { name: Mercenario (Novato), description: "Empiezas con 1 Solari y 1 especia más. Los Rivales empiezan sin tropas en la guarnición; sus Maestros de Espadas van bajo la 5.ª carta de Conflicto." }
+      sardaukar: { name: Sardaukar (Veterano), description: "El Mentat cuesta 5 Solaris. Los Rivales empiezan con 3 tropas en la guarnición y 1 carta de Intriga; sus Maestros de Espadas van bajo la 4.ª carta de Conflicto." }
+      mentat: { name: Mentat (Experto), description: "Como Sardaukar, pero los Maestros de Espadas de los Rivales van bajo la 3.ª carta de Conflicto, y los Rivales usan el Despliegue experto." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Experto+), description: "Como Mentat, y nunca puedes conseguir tu Maestro de Espadas." }
+    tech-module-choice:
+      no-tech-module: { name: Sin el Módulo Tecnológico }
+      tech-module: { name: Con el Módulo Tecnológico, description: "Tecnología ixiana comprada con especia en la Embajada ixiana, cartas adicionales y Kota Odax de Ix como Líder." }
+    epic-game-mode:
+      standard-game: { name: Partida estándar, description: "El primero en llegar a 10 PV." }
+      epic-game: { name: Partida épica, description: "Más larga y exigente: sin carta de Conflicto I, 5 cartas de Conflicto III, el primero en llegar a 12 PV." }
+    go-to-11-variant:
+      standard-goal: { name: Objetivo estándar, description: "El objetivo habitual de puntos de victoria." }
+      go-to-11: { name: Hasta 11, description: "Un punto de victoria más, para dar tiempo a que crezcan los mazos Tleilaxu." }
+  steps:
+    board:
+      title: Tablero
+      text: >
+        Coloca el tablero en el centro de la mesa. Tumba al **Mentat** en la casilla de Mentat y pon las **4 fichas de
+        Alianza** en las casillas marcadas de los tracks de Influencia del Emperador, la Cofradía Espacial, la Bene
+        Gesserit y los Fremen.
+    rise-of-ix:
+      title: Rise of Ix
+      text: |
+        - Coloca el **tablero adicional de la CHOAM** sobre la esquina superior derecha del tablero, encima de las casillas
+          originales del Landsraad y la CHOAM (añade el track de Envíos, Acorazado, Negociación tecnológica, Transporte
+          interestelar y Contrabando).
+        - Coloca el **tablero de Ix** junto al tablero. Baraja las **18 losetas de Tecnología** bocabajo en 3 pilas de 6
+          sobre sus espacios y gira la loseta superior de cada pila.
+        - Añade sus **4 cartas de Conflicto** (2 Conflicto I, 1 Conflicto II, 1 Conflicto III) a las demás antes de formar
+          el mazo de Conflicto: ahora una carta de Conflicto III se quedará en la caja.
+        - Baraja sus **17 cartas de Intriga** en el mazo de Intriga y sus **35 cartas de Imperio** en el mazo de Imperio.
+        - Cada jugador toma sus **2 acorazados** (en su reserva) y pone su disco de **Carguero** en la casilla inferior del
+          track de Envíos.
+    immortality:
+      title: Immortality
+      text: |
+        - Coloca el **tablero Bene Tleilax** encima de la fila de Imperio, con **2 de especia** del banco en la 4.ª casilla
+          del track Tleilaxu.
+        - Forma la **fila Tleilaxu**: la carta *Fuerzas recuperadas* a la izquierda, el mazo Tleilaxu barajado bocabajo y
+          **2 cartas** bocarriba.
+        - Cubre la Estación de investigación con el **tablero adicional de la Estación de investigación**.
+        - Baraja sus **30 cartas de Imperio** en el mazo de Imperio y sus **15 cartas de Intriga** en el mazo de Intriga.
+        - Cada jugador toma una ficha de **Atómicas familiares** y sus 2 discos nuevos: uno en la casilla de más a la
+          izquierda del track Tleilaxu y otro en la de más a la izquierda del track de Investigación. En su mazo inicial,
+          sustituye las dos *Dune, el planeta desierto* por las 2 *Experimentación*.
+    bloodlines:
+      title: Bloodlines
+      text: |
+        - Toma los **7 Comandantes Sardaukar** de un solo tipo (madera o plástico). Pon uno en cada una de estas casillas,
+          dejando sitio para un Agente: **Conspirar, Riqueza, Plegar el espacio, Alto Consejo y Reunir tropas**. A 4
+          jugadores, pon un sexto en **Sala de oratoria**; si no, devuélvelo a la caja. El último va al banco.
+        - Con Rise of Ix, su tablero adicional tapa Reunir tropas y Sala de oratoria: pon un Comandante en **Acorazado** en
+          su lugar y, a 4 jugadores, otro en **Negociación tecnológica**.
+        - Baraja las **Habilidades de Comandante Sardaukar** bocabajo, sin las 2 *Feroz*, y gira **4**.
+        - **No** añadas sus 2 cartas de Conflicto. Baraja sus cartas de Intriga e Imperio en sus mazos, sin las marcadas
+          para el Módulo CHOAM o Tecnológico y sin estas cartas exclusivas de Uprising: Intriga *False Orders, Grasp
+          Arrakis, Insider Information, Ripples in the Sand, Sleeper Unit*; Imperio *Arrakis Observer, Eliminate Allies,
+          Holy War, Intelligence Training (×2), Pointing the Way, Shrouded Counsel* (nombres en inglés).
+    tech-module-choice:
+      title: Módulo Tecnológico (Bloodlines)
+      text: >
+        Miniexpansión opcional de Bloodlines (tecnología ixiana), combinable con Rise of Ix y los demás módulos.
+    epic-game-mode:
+      title: Partida épica (Rise of Ix)
+      text: "Modo opcional de Rise of Ix para una partida multijugador más larga e intensa. Puede combinarse con Immortality."
+    go-to-11-variant:
+      title: Hasta 11 (Immortality)
+      text: >
+        Variante opcional de Immortality para una partida algo más larga, sugerida para jugadores veteranos y torneos.
+    conflict-deck:
+      title: Mazo de Conflicto
+      text: |
+        Separa las cartas de Conflicto por su dorso y forma un mazo de **10 cartas** en su espacio, de abajo arriba:
+
+        - **4 cartas de Conflicto III**, barajadas;
+        - **5 cartas de Conflicto II**, al azar;
+        - **1 carta de Conflicto I**, al azar.
+
+        Devuelve las cartas de Conflicto no usadas a la caja sin mirarlas.
+    cards:
+      title: Mazos de cartas
+      text: >
+        Baraja el mazo de Intriga y colócalo bocabajo junto al tablero. Baraja el mazo de Imperio, colócalo bocabajo y
+        reparte **5 cartas** bocarriba para formar la fila de Imperio. Al lado, forma las tres pilas de Reserva:
+        *Enlace en Arrakis*, *La especia debe fluir* y *Plegar el espacio*.
+    leaders:
+      title: Líderes
+      text: >
+        Cada jugador toma un Líder (elegido o al azar). Los Líderes muestran de 1 a 3 iconos de complejidad tras su
+        nombre: elige un Líder de un icono para una primera partida. Por fidelidad a la historia, evita dos Líderes de la
+        misma Casa.
+    bank:
+      title: Mazo inicial y banco
+      text: >
+        Cada jugador baraja su **mazo inicial de 10 cartas**, lo coloca bocabajo a la izquierda de su Líder y toma **1 de
+        agua**. Forma el banco con los Solaris, la especia y el agua restante. Los recursos no están limitados: sustitúyelos
+        si se agotan.
+    player-colours:
+      title: Componentes de los jugadores
+      text: |
+        Cada jugador elige un color y toma todos sus componentes:
+
+        - **2 Agentes** sobre tu Líder; tu tercer Agente (el **Maestro de Espadas**) espera junto al tablero.
+        - Un disco en el track de Puntuación como **marcador de Puntuación**: en **1** a 4 jugadores; si no, en 0.
+        - Tu **marcador de Combate** en la casilla 0 del track de Combate.
+        - **4 cubos** en la casilla inferior de los cuatro tracks de Influencia.
+        - Los **otros 12 cubos** son tus tropas: pon **3** en la guarnición más cercana a ti.
+        - Guarda tu ficha de Consejero y tus 3 marcadores de Control en tu reserva, a la vista de todos.
+    first-player:
+      title: Jugador inicial
+      text: "Elegid al azar un jugador inicial: toma el marcador de Jugador inicial."
+    two-player-rival:
+      title: Casa Hagal (dos jugadores)
+      text: >
+        Una tercera casa, automatizada, hace de aguafiestas. Dale un color a la **Casa Hagal**: un cubo al fondo de cada
+        track de Influencia, ninguna tropa en la guarnición, sus 3 Agentes y el resto de sus cubos en su reserva. Retira las
+        3 cartas de Arrakeen marcadas **1P** del mazo de la Casa Hagal y barájalo (el mazo de Rival de la aplicación lo hace
+        por ti). Nunca puntúa ni recoge nada.
+    solo-rivals:
+      title: Rivales (solitario)
+      text: >
+        Te enfrentas a **2 Rivales**, cada uno jugado por un Líder del que solo usan la habilidad de Anillo de sello. Roba o
+        elige sus Líderes (vuelve a robar si sale el tuyo). Dale a cada uno un color: un cubo al fondo de cada track de
+        Influencia, **2 Agentes** y el resto de sus cubos en su reserva, y **1 de agua**. Retira las cartas marcadas **2P**
+        (la carta Rebarajar y 3 cartas de Arrakeen) del mazo de la Casa Hagal y barájalo (el mazo de Rival de la aplicación
+        lo hace por ti).
+    solo-difficulty:
+      title: Dificultad
+      text: >
+        Elige una dificultad. Mete los dos **Maestros de Espadas** de los Rivales en el mazo de Conflicto bajo el número de
+        cartas que indica: cuando se revele esa carta de Conflicto, cada Rival gana su tercer Agente. Con un Mentat a 5
+        Solaris, pon una ficha de 5 Solaris en la casilla de Mentat. El **Rival a tu izquierda** toma el marcador de
+        Jugador inicial.
+    start:
+      title: Listos para jugar
+      text: "Revelad la primera carta de Conflicto y robad 5 cartas cada uno: ¡empieza la ronda 1!"
+
+score:
+  categories:
+    victory-points: { label: Puntos de victoria, hint: "Posición final de tu marcador en el track de Puntuación, tras las cartas de Intriga de final de partida" }
+  tiebreakRule: >
+    Los jugadores empatados comparan, en este orden, hasta que uno tenga más: **especia**, luego **Solaris**, luego
+    **agua**, luego **tropas en la guarnición** (los acorazados no cuentan).
+
+play:
+  turn:
+    round-start:
+      title: 1. Inicio de ronda
+      text: >
+        Revela la carta de Conflicto superior. Si controlas el lugar que nombra, puedes desplegar 1 tropa de tu reserva en
+        el Conflicto. Todos roban **5 cartas**.
+    ix-round-start: { title: Losetas de Tecnología, text: "Vuelve a girar bocarriba tus losetas de Tecnología giradas." }
+    player-turns:
+      title: 2. Turnos de los jugadores
+      text: >
+        Desde el jugador inicial, en sentido horario: un **turno de Agente** (jugar una carta, enviar un Agente) o un
+        **turno de Revelación**. Tras revelar, pasas tus turnos hasta que todos hayan revelado.
+    house-hagal:
+      title: Turnos de la Casa Hagal
+      text: >
+        Después de **cada turno de Agente del jugador inicial**, la Casa Hagal envía un Agente si le queda alguno: revela
+        cartas de la Casa Hagal hasta que una nombre una casilla libre. En una casilla de Combate, también despliega hasta
+        2 tropas de su guarnición.
+    rivals:
+      title: Turnos de los Rivales
+      text: >
+        Cada Rival juega turnos de Agente en el orden de turno mientras tenga Agentes: revela cartas de la Casa Hagal hasta
+        que una nombre una casilla libre que pueda usar. Nunca juega un turno de Revelación. Gasta 3 Intrigas, 3 de agua,
+        7 Solaris o 7 de especia por 1 PV en cuanto puede.
+    combat:
+      title: 3. Combate
+      text: >
+        Los Rivales con tropas en el Conflicto revelan cada uno una carta de la Casa Hagal y suman sus espadas. Desde el
+        jugador inicial, quienes tengan tropas en el Conflicto juegan Intrigas de Combate o pasan, hasta que todos pasen
+        seguidos. Recompensas según la fuerza (3.er puesto solo a 4 jugadores); un empate en el primer puesto da a los
+        empatados la segunda recompensa. Las tropas vuelven a la reserva.
+    ix-dreadnoughts:
+      title: Acorazados tras el combate
+      text: >
+        Los acorazados nunca vuelven a la reserva. El ganador con un acorazado en el Conflicto **debe** poner uno en un lugar
+        de Control sin acorazado (hasta el final del siguiente Combate); sus otros acorazados y los de los perdedores vuelven
+        a la guarnición. Los acorazados que controlaban un lugar desde la ronda anterior vuelven ahora a su guarnición.
+    makers:
+      title: 4. Hacedores
+      text: "Pon 1 de especia extra en cada casilla de Hacedor (La Gran Llanura, Cuenca de Hagga, Cuenca Imperial) sin Agente."
+    recall:
+      title: 5. Retirada
+      text: >
+        Alguien con **10+ PV** o mazo de Conflicto vacío: final de partida (Intrigas de final de partida, luego gana quien
+        tenga más PV). Si no, devuelve el Mentat a su casilla, retirad los Agentes y pasad el marcador de Jugador inicial en
+        sentido horario.
+  actions:
+    conspire: { title: Conspirar, tag: Emperador, text: "Paga 4 de especia: +1 Influencia Emperador, 5 Solaris, 2 tropas, 1 carta de Intriga." }
+    wealth: { title: Riqueza, tag: Emperador, text: "+1 Influencia Emperador, 2 Solaris." }
+    heighliner: { title: Crucero, tag: Cofradía Espacial, text: "Casilla de Combate. Paga 6 de especia: +1 Influencia Cofradía, 5 tropas, 2 de agua." }
+    foldspace: { title: Plegar el espacio, tag: Cofradía Espacial, text: "+1 Influencia Cofradía, adquiere una carta *Plegar el espacio*." }
+    selective-breeding: { title: Cría selectiva, tag: Bene Gesserit, text: "Paga 2 de especia: +1 Influencia Bene Gesserit, elimina una carta para robar 2 cartas." }
+    secrets: { title: Secretos, tag: Bene Gesserit, text: "+1 Influencia Bene Gesserit, 1 carta de Intriga; cada rival con 4+ Intrigas te da una al azar." }
+    hardy-warriors: { title: Guerreros curtidos, tag: Fremen, text: "Casilla de Combate. Paga 1 de agua: +1 Influencia Fremen, 2 tropas." }
+    stillsuits: { title: Destiltrajes, tag: Fremen, text: "Casilla de Combate. +1 Influencia Fremen, 1 de agua." }
+    hall-of-oratory: { title: Sala de oratoria, tag: Landsraad, text: "1 tropa; +1 Persuasión en tu turno de Revelación." }
+    high-council: { title: Alto Consejo, tag: Landsraad, text: "Una vez por partida. Paga 5 Solaris: ocupa un asiento del Consejo, +2 Persuasión en cada uno de tus turnos de Revelación." }
+    mentat: { title: Mentat, tag: Landsraad, text: "Paga 2 Solaris: roba una carta y toma el Mentat como Agente adicional esta ronda." }
+    rally-troops: { title: Reunir tropas, tag: Landsraad, text: "Paga 4 Solaris: 4 tropas." }
+    swordmaster: { title: Maestro de Espadas, tag: Landsraad, text: "Una vez por partida. Paga 8 Solaris: consigue tu tercer Agente, usable ya esta ronda." }
+    dreadnought: { title: Acorazado, tag: Landsraad, text: "Paga 3 Solaris: pon en servicio un acorazado y/o adquiere Tecnología." }
+    tech-negotiation: { title: Negociación tecnológica, tag: Landsraad, text: "Adquiere Tecnología con -1 de especia, o coloca un Negociador en Ix; +1 Persuasión en tu turno de Revelación." }
+    arrakeen: { title: Arrakeen, tag: Ciudad, text: "Casilla de Combate. 1 tropa, roba una carta. Quien controla: +1 Solari." }
+    carthag: { title: Carthag, tag: Ciudad, text: "Casilla de Combate. 1 tropa, 1 carta de Intriga. Quien controla: +1 Solari." }
+    research-station: { title: Estación de investigación, tag: Ciudad, text: "Casilla de Combate. Paga 2 de agua: roba 3 cartas." }
+    research-station-immortality: { title: Estación de investigación, tag: Ciudad, text: "Casilla de Combate. Paga 2 de agua: roba 2 cartas e investiga." }
+    sietch-tabr: { title: Sietch Tabr, tag: Ciudad, text: "Casilla de Combate. Requiere 2 de Influencia Fremen: 1 tropa, 1 de agua." }
+    imperial-basin: { title: Cuenca Imperial, tag: Comercio de especia, text: "Casilla de Combate. 1 de especia + especia extra. Quien controla: +1 de especia." }
+    hagga-basin: { title: Cuenca de Hagga, tag: Comercio de especia, text: "Casilla de Combate. Paga 1 de agua: 2 de especia + especia extra." }
+    the-great-flat: { title: La Gran Llanura, tag: Comercio de especia, text: "Casilla de Combate. Paga 2 de agua: 3 de especia + especia extra." }
+    secure-contract: { title: Asegurar contrato, tag: Comercio de especia, text: "3 Solaris." }
+    sell-melange: { title: Vender melange, tag: Comercio de especia, text: "Paga de 2 a 5 de especia por los Solaris indicados (un intercambio por turno)." }
+    interstellar-shipping: { title: Transporte interestelar, tag: Comercio de especia, text: "Requiere 2 de Influencia Cofradía Espacial: mueve tu Carguero dos veces." }
+    smuggling: { title: Contrabando, tag: Comercio de especia, text: "1 Solari y mueve tu Carguero." }
+
+automa:
+  name: Casa Hagal
+  intro: >
+    Turno de Agente: revela una carta y envía el Agente del Rival a la casilla que nombra. Si está ocupada (o la carta no
+    se aplica), revela la siguiente. El Rival ignora los costes y efectos de la casilla y solo gana lo que indica la carta;
+    en una casilla de Combate, además despliega hasta 2 tropas de su guarnición. Combate: por cada Rival con tropas en el
+    Conflicto, revela una carta y suma solo sus **espadas** a su fuerza.
+  cards:
+    conspire-1: &conspire { title: Conspirar, text: "+1 Influencia Emperador. Recluta 2 tropas en su guarnición. **Espadas: 4**" }
+    conspire-2: *conspire
+    wealth-1: { title: Riqueza, text: "+1 Influencia Emperador. **Espadas: 3**" }
+    heighliner-1: { title: Crucero, text: "Casilla de Combate. +1 Influencia Cofradía Espacial. Recluta 3 tropas y las despliega. **Espadas: 6**" }
+    foldspace-1: &foldspace { title: Plegar el espacio, text: "+1 Influencia Cofradía Espacial. **Espadas: 1**" }
+    foldspace-2: *foldspace
+    selective-breeding-1: &breeding { title: Cría selectiva, text: "+1 Influencia Bene Gesserit. **Espadas: 2**" }
+    selective-breeding-2: *breeding
+    secrets-1: { title: Secretos, text: "+1 Influencia Bene Gesserit. **Espadas: 1**" }
+    hardy-warriors-1: { title: Guerreros curtidos, text: "Casilla de Combate. +1 Influencia Fremen. Recluta 2 tropas y las despliega. **Espadas: 5**" }
+    stillsuits-1: &stillsuits { title: Destiltrajes, text: "Casilla de Combate. +1 Influencia Fremen. **Espadas: 4**" }
+    stillsuits-2: *stillsuits
+    rally-troops-1: &rally { title: Reunir tropas, text: "Recluta 4 tropas en su guarnición. **Espadas: 3**" }
+    rally-troops-2: *rally
+    hall-of-oratory-1: &hall { title: Sala de oratoria, text: "Recluta 1 tropa en su guarnición. **Espadas: 0**" }
+    hall-of-oratory-2: *hall
+    carthag-1: &carthag { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. **Espadas: 0**" }
+    carthag-2: *carthag
+    carthag-3: *carthag
+    carthag-2p-1: *carthag
+    carthag-2p-2: *carthag
+    carthag-2p-3: *carthag
+    harvest-spice-1: &harvest { title: Cosechar especia, text: "Casilla de Combate. Va a la casilla de Hacedor libre (Cuenca Imperial, Cuenca de Hagga, La Gran Llanura) con más especia extra (con más especia total si hay empate); si no hay especia extra en ninguna casilla de Hacedor libre, revela la siguiente carta. Solitario: el Rival toma toda la especia de la casilla. Dos jugadores: devuelve la especia extra al banco. **Espadas: 2**" }
+    harvest-spice-2: *harvest
+    harvest-spice-3: *harvest
+    harvest-spice-4: *harvest
+    harvest-spice-5: *harvest
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. El Rival usa la habilidad de **Anillo de sello** de su Líder. **Espadas: 1**" }
+    arrakeen-1p-2: *arrakeen1
+    arrakeen-1p-3: *arrakeen1
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. **Espadas: 1**" }
+    arrakeen-2p-2: *arrakeen2
+    arrakeen-2p-3: *arrakeen2
+    reshuffle: { title: Rebarajar, text: "Baraja todas las cartas de la Casa Hagal en un mazo nuevo y revela la siguiente carta." }
+    interstellar-shipping: { title: Transporte interestelar, text: "Con 2+ de Influencia Cofradía Espacial: mueve su Carguero dos veces. Si no, revela la siguiente carta. **Espadas: 3**" }
+    interstellar-shipping-foldspace: { title: Transporte interestelar / Plegar el espacio, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Plegar el espacio, +1 Influencia Cofradía Espacial. **Espadas: 2**" }
+    interstellar-shipping-smuggling: { title: Transporte interestelar / Contrabando, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Contrabando, mueve su Carguero una vez. **Espadas: 2**" }
+    tech-negotiation-1: &technego { title: Negociación tecnológica, text: "Adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento; si no puede, coloca una tropa de su reserva en Ix como Negociador. **Espadas: 0**" }
+    tech-negotiation-2: *technego
+    dreadnought-1p-1: &dread1 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado en su guarnición y adquiere Tecnología. **Espadas: 3**" }
+    dreadnought-1p-2: *dread1
+    dreadnought-2p-1: &dread2 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado y recluta 2 tropas, en su guarnición. **Espadas: 3**" }
+    dreadnought-2p-2: *dread2
+    research-station: { title: Estación de investigación, text: "Casilla de Combate. Avanza 2 casillas en el track Tleilaxu. **Espadas: 0**" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la **izquierda** de la fila Tleilaxu y sustitúyela. **Espadas: 0**" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la **derecha** de la fila Tleilaxu y sustitúyela. **Espadas: 0**" }
+    carthag-tleilaxu: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. **Espadas: 0**" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Solo si un jugador usa a Esmar Tuek (si no, revela la siguiente carta). Si el Sietch de Tuek está libre y tiene especia extra, el Rival va allí: en solitario, toma 1 de especia más la extra; a dos jugadores, la extra vuelve al banco. Si no, revela la siguiente carta. **Espadas: 2**" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Adquirir Tecnología, text: "Solo con el Módulo Tecnológico (si no, revela la siguiente carta). Si el Rival tiene su Maestro de Espadas, adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento. Después revela la siguiente carta para su Agente. **Espadas: 1**" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

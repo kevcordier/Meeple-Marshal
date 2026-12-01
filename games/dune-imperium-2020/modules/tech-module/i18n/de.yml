@@ -1,0 +1,19 @@
+steps:
+  embassy:
+    title: Ixianische Botschaft
+    text: >
+      Lege das Tableau **Ixianische Botschaft** neben den Spielplan. Entferne *CHOAM Transports* und die fünf nur für
+      Uprising gedachten Plättchen (*Advanced Data Analysis, Forbidden Weapons, Ornithopter Fleet, Panopticon, Spy
+      Drones*), mische die übrigen Technologieplättchen verdeckt und verteile sie möglichst gleichmäßig auf 3 Stapel auf
+      seinen Feldern; decke jeweils das oberste auf. Mische die 2 Intrige- und 2 Imperiumkarten des Tech-Moduls in ihre
+      Stapel.
+  with-rise-of-ix:
+    title: Tech-Modul mit Aufstieg von Ix
+    text: >
+      Mit Aufstieg von Ix nutzt du die Ixianische Botschaft nicht: Mische die Plättchen des Tech-Moduls (ohne *CHOAM
+      Transports* und die fünf Uprising-Plättchen) mit denen von Aufstieg von Ix und verteile sie möglichst gleichmäßig auf
+      3 Stapel auf dem Ix-Tableau. Technologieverhandlung funktioniert wie gewohnt, aber es gibt keinen Rabatt durch den
+      Hohen Rat. Mische die 2 Intrige- und 2 Imperiumkarten des Tech-Moduls in ihre Stapel.
+  kota-odax:
+    title: Kota Odax von Ix
+    text: "Mit dem Tech-Modul darf jede Person stattdessen Kota Odax von Ix als Anführer nehmen (optional)."

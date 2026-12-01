@@ -26,7 +26,7 @@ turn:
     text: >
       Whenever a card with a **wave** icon is revealed while refilling the display (not during setup), discard the card
       in folder 1, slide the row down and refill again; one discard per wave icon revealed.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
   - id: solo-tile
     title: 5. Solo tile
     text: >
@@ -103,7 +103,7 @@ actions:
       Build action, side I already: small (size 2) and large (size 5) aquarium, one of each, next to at least 1 water
       space; each counts as 1 water icon. Most marine animals live only there (marked with tokens, may be split over
       both aquariums).
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
   - id: new-university
     title: New university
     tag: Marine Worlds
@@ -111,4 +111,4 @@ actions:
       University task, if the "any animal category" university is on the Association board and you have no new
       university yet: take one with a category of your choice (icon + research icon, then reveal cards until one with
       that icon and take it). The board university leaves until the next break.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }

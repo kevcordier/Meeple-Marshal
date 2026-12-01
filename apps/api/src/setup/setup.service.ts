@@ -14,24 +14,30 @@ import {
 import { AppException } from '../common/i18n.js';
 import { createRng, randomSeed, sample } from '../common/random.js';
 import { GamesService } from '../games/games.service.js';
+import { assertExpansions, LibraryService } from '../library/library.service.js';
 
 // Réexportés pour les modules qui les importaient d'ici (automa…)
 export { available, matches } from '@ubc/shared';
 
 @Injectable()
 export class SetupService {
-  constructor(private readonly games: GamesService) {}
+  constructor(
+    private readonly games: GamesService,
+    private readonly library: LibraryService,
+  ) {}
 
-  resolve(slug: string, req: SetupRequest, locale?: Locale): ResolvedSetup {
+  /** Player count, name and expansions come from the database (game.yml data), the setup from the game folder */
+  async resolve(slug: string, req: SetupRequest, locale?: Locale): Promise<ResolvedSetup> {
+    const summary = await this.library.catalogGame(slug, locale);
     const game = this.games.get(slug, locale);
     const { players } = req;
     const expansions = req.expansions ?? [];
-    const { min, max } = game.summary.players;
+    const { min, max } = summary.players;
     if (players < min || players > max) {
-      throw new AppException(HttpStatus.BAD_REQUEST, 'playerCount', { game: game.summary.name, min, max });
+      throw new AppException(HttpStatus.BAD_REQUEST, 'playerCount', { game: summary.name, min, max });
     }
-    this.games.assertExpansions(game, expansions);
-    if (!game.setup) throw new AppException(HttpStatus.BAD_REQUEST, 'noSetup', { game: game.summary.name });
+    assertExpansions(summary, expansions);
+    if (!game.setup) throw new AppException(HttpStatus.BAD_REQUEST, 'noSetup', { game: summary.name });
 
     const seed = req.seed ?? randomSeed();
     const rng = createRng(seed);

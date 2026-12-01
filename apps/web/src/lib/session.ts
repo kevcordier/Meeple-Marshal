@@ -1,5 +1,5 @@
 import { browser } from '$app/env';
-import { roundScore, type FlipDeckState, type RoundInput, type RoundsDef } from '@ubc/shared';
+import { roundScore, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@ubc/shared';
 
 /** Avancement du paquet automa : le même `seed` redonne le même paquet. */
 export interface AutomaProgress {
@@ -7,6 +7,10 @@ export interface AutomaProgress {
 	/** Carte retournée (-1 = aucune) */
 	index: number;
 	turn: number;
+	/** Card id → difficulty variant it is dealt in (automa difficulty), kept on a reshuffle */
+	variants?: Record<string, string>;
+	/** Round draw (automa.yml → roundDraw, rival objectives) in use: cards dealt per round and where it stands */
+	draw?: { count: number; state: RoundDrawState };
 	/** Flip-deck automa (automa.yml → flipDeck): the simulated deck, absent until it is started */
 	flip?: FlipDeckState;
 }

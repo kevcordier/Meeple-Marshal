@@ -1,0 +1,60 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+# Les noms des héros restent en anglais (noms propres).
+name: "Slay the Spire : Le Jeu de Plateau"
+description: >
+  Une ascension coopérative en construction de deck, adaptée du jeu vidéo. Chaque
+  joueur incarne un héros, gravit une carte à embranchements faite de combats,
+  d'événements, de marchands et de feux de camp, et améliore son deck pour vaincre
+  le Boss au sommet de chaque Acte. De Gary Dworetsky, Anthony Giovannetti et
+  Casey Yano (Contention Games, 2024).
+
+setup:
+  pools:
+    characters:
+      ironclad: { name: L'Ironclad, description: "Rouge. Force, Épuisement et le plus de PV. Un des héros les plus simples à prendre en main." }
+      silent: { name: La Silent, description: "Vert. Poison et Surins. Un des héros les plus simples à prendre en main." }
+      defect: { name: Le Defect, description: "Bleu. Canalise et évoque des Orbes de Foudre, de Givre et de Ténèbres. Plus difficile." }
+      watcher: { name: La Watcher, description: "Violet. Miracles, Prédiction, Rétention et Postures. Le héros le plus difficile." }
+  steps:
+    characters: { title: Héros, text: "Chaque joueur choisit un héros différent et prend son plateau, sa figurine, son deck de départ, son deck de récompenses et son deck de récompenses rares. Mélangez les trois decks séparément." }
+    player-boards: { title: Plateaux et jetons, text: "Sortez le plateau à jetons. Sur votre plateau de héros, placez des cubes sur l'Énergie à **3**, le Blocage à **0** et les PV sur la **plus haute valeur imprimée**." }
+    decks:
+      title: Decks de l'Acte I
+      text: |
+        Disposez ces decks en piles séparées et mélangez-les tous **sauf les Invocations, Étourdissements et Statuts** :
+
+        - Rencontres de l'Acte I, en gardant à part les cartes **« 1re Rencontre ! »**
+        - Élites, Invocations (non mélangées) et Événements de l'Acte I
+        - Reliques, Potions, Reliques de Boss
+        - Decks Étourdissement, Statut et Malédiction
+
+        Les cartes Ascension sont verrouillées au départ : laissez-les dans la boîte jusqu'à leur déblocage.
+    map: { title: Carte de l'Acte I, text: "Prenez le plateau de l'Acte I et choisissez au hasard l'une de ses cartes. Mélangez les jetons de carte face cachée, posez les sombres sur les cases sombres et les clairs sur les cases claires, puis retournez-les tous." }
+    boss: { title: Boss et botte, text: "Tirez un Boss de l'Acte I au hasard (lancez le dé et prenez le Boss dont le dos correspond) et posez-le face cachée sur l'icône de Boss en haut de la carte. Placez la botte à côté de la rencontre la plus basse de la carte et chaque figurine dans l'emplacement libre le plus bas du plateau." }
+    merchant: { title: Aide de jeu, text: "Gardez le plateau Aide de jeu à portée de main comme aide-mémoire. Retournez-le côté Marchand quand vous atteignez un Marchand." }
+    neow: { title: Bénédiction de Neow, text: "Mélangez le deck Bénédiction de Neow. Chaque joueur pioche une carte, gagne sa récompense rouge puis choisit l'une de ses trois récompenses bleues. Rangez ensuite toutes ces cartes." }
+    solo: { title: Bonus solo, text: "En solo, gagnez aussi l'Or indiqué pour le solo et la relique solo **Dé pipé** (Loaded Die)." }
+    ascension: { title: Ascension (facultatif), text: "Si vous avez débloqué des niveaux d'Ascension et voulez en jouer un, appliquez maintenant ses changements de mise en place et ceux de tous les niveaux inférieurs (Élites, Événements ou Rencontres plus durs, PV max réduits, Fléau de l'Ascension…). Voir les règles, chapitre *Progression*." }
+    first-encounter: { title: 1re Rencontre, text: "Placez une carte « 1re Rencontre ! » dans la rangée de chaque joueur (voir *Mise en place du combat*), mélangez votre deck pour former votre pioche et lancez le premier combat." }
+
+play:
+  turn:
+    move: { title: Salle suivante, text: "Une fois une salle terminée, montez la botte le long d'un chemin jusqu'à la salle suivante et résolvez-la." }
+    start-of-turn: { title: "Combat : début du tour", text: "Tous en même temps : Énergie à **3** et Blocage à **0**, piochez **5 cartes** (pas de limite de main ; mélangez votre défausse si la pioche est vide), lancez le dé **une seule fois pour tout le round** (effets modifiant le dé d'abord), puis déclenchez les capacités de début de tour, de début de combat et de dé des reliques dans l'ordre voulu." }
+    play: { title: "Combat : jouer", text: "Jouez cartes, potions et capacités dans l'ordre voulu, ensemble. Parlez des cibles et des besoins, sans montrer vos mains. Payez l'Énergie, choisissez les cibles, résolvez de haut en bas, puis défaussez (les Pouvoirs restent en jeu)." }
+    end-of-turn: { title: "Combat : fin du tour", text: "Déclenchez les capacités de fin de tour (Orbes, Poison, Colère…), puis défaussez toute votre main sauf les cartes Retenues." }
+    enemy-turn: { title: Tour des ennemis, text: "Les ennemis perdent leur Blocage. Ils agissent un par un : de la rangée la plus haute vers le bas, de gauche à droite dans chaque rangée ; le Boss et les ennemis qui « agissent en dernier » passent en dernier. Chacun frappe le joueur de sa rangée (les effets de zone touchent tout le monde). Puis faites descendre les cubes des ennemis à actions à cube." }
+    end-of-combat: { title: Fin du combat, text: "Quand tous les ennemis sont morts ou partis : capacités de fin de combat, puis récompenses (Rencontres : l'ennemi de votre rangée ; Élites et Boss : tout le monde). Remettez Pouvoirs, défausse et cartes épuisées dans votre deck, rendez Statuts et Étourdissements, remettez Blocage et Énergie à zéro et perdez tous vos jetons sauf l'Or. Les joueurs peuvent changer de rangée avant le combat suivant." }
+    act-end: { title: Boss vaincu, text: "Prenez les récompenses, puis arrêtez-vous (victoire), sauvegardez pour plus tard ou lancez l'Acte suivant : nouveaux decks d'Acte, carte et Boss, tout le monde récupère tous ses PV et mélange son deck de récompenses." }
+    solo-die: { title: Dé pipé, text: "À chaque round, votre Dé pipé peut déclencher sa propre capacité de dé ou celle d'une autre de vos reliques." }
+  actions:
+    encounter: { title: Rencontre, tag: Salle, text: "Piochez une Rencontre par joueur (la toute première utilise les cartes « 1re Rencontre ! ») et combattez." }
+    elite: { title: Élite, tag: Salle, text: "Piochez une Élite, placez-la dans la rangée du bas (ses Invocations vont dans chaque rangée) et combattez. Tout le monde gagne ses récompenses." }
+    event: { title: Événement, tag: Salle, text: "Piochez un Événement. Avec des options entre crochets jaunes, chaque joueur en choisit une pour lui-même. Il faut déjà posséder ce que demande une option « Payer » ou « Donner ». Remettez ensuite l'Événement sous son deck." }
+    campfire: { title: Feu de camp, tag: Salle, text: "Chaque joueur **se Repose** (soigne 3 PV) ou **Forge** (améliore une carte)." }
+    treasure: { title: Trésor, tag: Salle, text: Chaque joueur gagne une relique. }
+    merchant: { title: Marchand, tag: Salle, text: "Placez 3 reliques et 3 potions sur le plateau Marchand ; chaque joueur révèle 3 récompenses de cartes. Achetez des objets, des cartes révélées selon leur rareté, ou payez pour retirer une carte (une fois par joueur et par Marchand). L'Or peut payer l'achat d'un autre joueur." }
+    boss: { title: Boss, tag: Salle, text: "Retournez le Boss et combattez-le. Il est considéré comme présent dans chaque rangée et agit en dernier." }
+    play-card: { title: Jouer une carte, tag: Combat, text: "Payez son Énergie (6 max), choisissez les cibles, résolvez-la de haut en bas, puis défaussez-la, épuisez-la ou gardez-la en jeu (Pouvoir)." }
+    potion: { title: Utiliser une potion, tag: Combat, text: "Usage unique, puis sous le deck Potions. 3 potions max chacun ; les potions sont la seule chose qu'on peut donner à un autre joueur (hors combat)." }
+    tokens: { title: Dépenser des jetons, tag: Combat, text: "Silent : un Surin inflige 1 dégât comme une Attaque chaque fois que vous pourriez jouer une carte. Watcher : un Miracle donne 1 Énergie à tout moment." }

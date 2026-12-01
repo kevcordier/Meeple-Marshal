@@ -1,0 +1,28 @@
+name: "The Crew: Mission Deep Sea"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 324856
+players: { min: 2, max: 5 }   # box: 3-5; the rulebook includes a 2-player variant with Tonoja as a dummy crew member
+duration: { min: 20, max: 20 }
+age: 10
+solo: false          # no solo mode nor automa
+complexity: medium   # BGG weight 2.06 (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://www.thamesandkosmos.com/products/the-crew-mission-deep-sea
+description: >
+  A cooperative trick-taking game played as a campaign of deep-sea missions:
+  share out the tasks, then make sure the right crew member wins the right
+  tricks, with communication limited to a single sonar signal each.
+  By Thomas Sing (KOSMOS, 2021).
+# Facts from the BGG XML API (thing 324856). Publishers: original publisher only.
+# Rules source: Thames & Kosmos English rulebook (2021), read through RulesPal (rulespal.com/the-crew-deep-sea/rulebook
+# and its PDF) and the RulesPal FAQ. Missions themselves are left to the logbook (not reproduced).
+# The "Captain for the Day" promo (BGG 350373) is left out on purpose (base game only).
+released: 2021
+designers: [Thomas Sing]
+artists: [Marco Armbruster]
+publishers: [KOSMOS]
+tags: [cooperative, trick-taking, card-game, campaign, deduction]
+# Reimplementation of The Crew: The Quest for Planet Nine (BGG 284083): read from BGG on sync
+# (boardgameimplementation link), so not declared here while that game is not in the catalogue.
+relations: []
+expansions: []

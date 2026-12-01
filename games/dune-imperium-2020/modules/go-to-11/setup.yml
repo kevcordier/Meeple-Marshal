@@ -1,0 +1,8 @@
+# "Go to 11" variant (Immortality): step grafted into the setup when it is chosen.
+steps:
+  - id: target
+    title: Go to 11
+    text: >
+      The game ends at the end of a round where someone has **11 VP**. In a 4-player game, everyone starts at 0
+      instead of 1 and the target is 10.
+    after: player-colours

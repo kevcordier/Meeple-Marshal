@@ -41,7 +41,7 @@ turn:
       Roll all 3 dice. **Ship** on the event die: the barbarians advance 1 space (they attack when they reach Catan).
       **City gate**: everyone whose flip-chart of that colour shows the red die's number draws a progress card. Then
       produce: a city on forest, pasture or mountains gives 1 resource + 1 commodity (paper, cloth, coin).
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: ck-barbarians
     title: Barbarian attack
     text: >
@@ -49,17 +49,17 @@ turn:
       knights. Defence wins: the strongest defender gets a Defender of Catan point (tie: each tied player draws a
       progress card). Barbarians win: the weakest defenders (with cities) each lose a city. Then all knights turn
       inactive and the ship goes back to start.
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: ep-movement
     title: Movement phase (Explorers & Pirates)
     text: >
       After trading and building, move your ships (4 points each, +2 once for 1 wool), load and unload, discover hexes
       and land settlers. No more trading or building afterwards, except landing a settler.
-    when: { expansion: explorers-and-pirates }
+    when: { expansion: catan-explorers-pirates-2013 }
   - id: tb-end-of-turn
     title: End of turn (Traders & Barbarians)
     text: Depending on the scenario, place a wagon after a vote, move your knights and expel barbarians, or drive your wagon.
-    when: { expansion: traders-and-barbarians }
+    when: { expansion: catan-traders-barbarians-2007 }
   - id: victory
     title: Victory
     text: Reaching **10 victory points during your turn** (or the target of the scenario or expansion) ends the game at once and you win.
@@ -121,75 +121,75 @@ actions:
     text: >
       **1 lumber + 1 wool.** On a sea edge next to your coastal settlement or city, or your other ships. A road and a
       ship only connect through a settlement.
-    when: { expansion: seafarers }
+    when: { expansion: catan-seafarers-1997 }
   - id: move-ship
     title: Move a ship
     tag: Seafarers
     text: >
       Once per turn, during building: move the last ship of an **open** route (not built this turn) to another legal
       spot. Not next to the pirate.
-    when: { expansion: seafarers }
+    when: { expansion: catan-seafarers-1997 }
   - id: pirate
     title: Pirate
     tag: Seafarers
     text: On a 7 or a knight, move the **pirate** to a sea hex instead of the robber and steal from a player with a ship there.
-    when: { expansion: seafarers }
+    when: { expansion: catan-seafarers-1997 }
   - id: knight-ck
     title: Build a knight
     tag: Cities & Knights
     text: "**1 wool + 1 ore.** A basic knight, inactive, on a free intersection along your roads."
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: activate-knight
     title: Activate a knight
     tag: Cities & Knights
     text: "**1 grain.** Turn it to its active side; it cannot act in the turn it is activated."
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: promote-knight
     title: Promote a knight
     tag: Cities & Knights
     text: "**1 wool + 1 ore.** Basic to strong; strong to mighty needs the Fortress (blue level 3). Once per knight per turn."
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: knight-actions
     title: Knight actions
     tag: Cities & Knights
     text: >
       An active knight may move along your roads, displace a weaker enemy knight, or chase the robber from an adjacent
       hex (steal as usual). It then turns inactive.
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: city-wall
     title: City wall
     tag: Cities & Knights
     text: "**2 brick.** Under a city (max 3): +2 cards to your safe hand limit on a 7."
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: city-improvement
     title: City improvement
     tag: Cities & Knights
     text: >
       Paper (science), coin (politics) or cloth (trade): level 1 costs 1, each level 1 more. Level 3 gives an ability,
       level 4 first a metropolis (+2 points), level 5 secures it.
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: progress-card
     title: Progress cards
     tag: Cities & Knights
     text: >
       Play any number after the roll (Alchemist before it). Max 4 in hand; victory point cards are played at once.
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
   - id: gold-tb
     title: Spend gold
     tag: Traders & Barbarians
     text: Twice per turn, 2 gold for 1 resource of your choice (Rivers, Barbarian Attack, Traders & Barbarians).
-    when: { expansion: traders-and-barbarians }
+    when: { expansion: catan-traders-barbarians-2007 }
   - id: ep-build
     title: Harbour settlement, settler, crew
     tag: Explorers & Pirates
     text: >
       **Harbour settlement** 2 grain + 2 ore (upgrade of a coastal settlement, 2 points). **Settler** same cost as a
       settlement. **Crew** 1 ore + 1 wool. **Ship** 1 lumber + 1 wool, next to a harbour settlement.
-    when: { expansion: explorers-and-pirates }
+    when: { expansion: catan-explorers-pirates-2013 }
   - id: ep-trade
     title: Trade and gold
     tag: Explorers & Pirates
     text: >
       3:1 with the supply (or 3 identical resources for 1 gold); twice per turn 2 gold for 1 resource. 1 gold when a
       roll gives you nothing (not on a 7).
-    when: { expansion: explorers-and-pirates }
+    when: { expansion: catan-explorers-pirates-2013 }

@@ -1,0 +1,26 @@
+# Epic game mode (Rise of Ix): steps grafted into the setup when it is chosen.
+steps:
+  - id: conflict-deck
+    title: Epic Conflict deck
+    text: >
+      Build the Conflict deck **without any Conflict I card**: 5 random Conflict II cards on top of all 5 Conflict III
+      cards (the 4 of the base game and the one of Rise of Ix).
+    after: conflict-deck
+  - id: starting-deck
+    title: Control the Spice
+    text: Each player replaces one *Dune, the Desert Planet* in their starting deck with one *Control the Spice* (Epic Game Only icon).
+    when: { withoutExpansion: dune-imperium-immortality-2022 }
+    after: bank
+  - id: immortality
+    title: Epic game with Immortality
+    text: >
+      With Immortality, keep the 10 starting cards as they are (with the 2 *Experimentation*): each player puts their
+      *Control the Spice* in their discard pile instead.
+    when: { expansion: dune-imperium-immortality-2022 }
+    after: bank
+  - id: head-start
+    title: Epic start
+    text: >
+      Each player starts with **5 troops** in their garrison instead of 3 and draws **1 Intrigue card**
+      (Viscount Hundro Moritani waits until everyone has drawn). The game ends at **12 VP** instead of 10.
+    after: player-colours

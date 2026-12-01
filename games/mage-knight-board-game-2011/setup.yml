@@ -4,67 +4,67 @@ pools:
   solo-scenarios:
     - { id: solo-conquest, name: Solo Conquest, description: "The standard solo mission: conquer 2 cities in 3 days and 3 nights, racing the Dummy player." }
     - { id: first-reconnaissance-solo, name: First Reconnaissance (solo variant), description: "Training mission: find the city in 2 days and 2 nights. Best for a first game." }
-    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
-    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
-    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
-    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
-    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
-    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
-    - { id: solo-blitz, name: Solo Blitz, expansion: apocalypse-dragon, description: "Short solo conquest (4 rounds): conquer one level 6 city." }
-    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
-    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
-    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
-    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
-    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
-    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
-    - { id: solo-conquest-challenge, name: Solo Conquest Challenge, expansion: apocalypse-dragon, description: "Solo Conquest plus a Hero-specific objective, tiles and scoring." }
+    - { id: volkares-return, name: Volkare's Return, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: solo-blitz, name: Solo Blitz, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Short solo conquest (4 rounds): conquer one level 6 city." }
+    - { id: for-the-council, name: For the Council, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: mage-knight-the-apocalypse-dragon-2026, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: mage-knight-the-apocalypse-dragon-2026, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: solo-conquest-challenge, name: Solo Conquest Challenge, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Solo Conquest plus a Hero-specific objective, tiles and scoring." }
   scenarios:
     - { id: first-reconnaissance, name: First Reconnaissance, description: "Training scenario (3 rounds): explore until someone reveals the city. Strongly recommended for new players." }
     - { id: full-conquest, name: Full Conquest, description: "The standard competitive game (6 rounds): conquer every city." }
     - { id: blitz-conquest, name: Blitz Conquest, description: "Shorter competitive game (4 rounds) with extra power from the start." }
     - { id: full-cooperation, name: Full Cooperation, description: "Cooperative, 2 or 3 players (6 rounds): conquer every city together." }
     - { id: blitz-cooperation, name: Blitz Cooperation, description: "Shorter cooperative game, 2 or 3 players (4 rounds)." }
-    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
-    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
-    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
-    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
-    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
-    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
-    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: apocalypse-dragon, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
-    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
-    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
-    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
-    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
-    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
-    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
-    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: apocalypse-dragon, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
+    - { id: volkares-return, name: Volkare's Return, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: mage-knight-the-apocalypse-dragon-2026, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
+    - { id: for-the-council, name: For the Council, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: mage-knight-the-apocalypse-dragon-2026, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: mage-knight-the-apocalypse-dragon-2026, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
   scenarios-4p:
     - { id: first-reconnaissance, name: First Reconnaissance, description: "Training scenario (3 rounds): explore until someone reveals the city. Strongly recommended for new players." }
     - { id: full-conquest, name: Full Conquest, description: "The standard competitive game (6 rounds): conquer every city." }
     - { id: blitz-conquest, name: Blitz Conquest, description: "Shorter competitive game (4 rounds) with extra power from the start." }
-    - { id: volkares-return, name: Volkare's Return, expansion: lost-legion, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
-    - { id: volkares-quest, name: Volkare's Quest, expansion: lost-legion, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
-    - { id: life-and-death, name: Life and Death, expansion: shades-of-tezla, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
-    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
-    - { id: hidden-valley, name: The Hidden Valley, expansion: shades-of-tezla, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
-    - { id: lost-relic, name: The Lost Relic, expansion: shades-of-tezla, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
-    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: apocalypse-dragon, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
-    - { id: for-the-council, name: For the Council, expansion: apocalypse-dragon, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
-    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: apocalypse-dragon, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
-    - { id: against-the-horsemen, name: Against the Horsemen, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
-    - { id: against-the-dragon, name: Against the Dragon, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
-    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: apocalypse-dragon, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
-    - { id: the-fractured-lands, name: The Fractured Lands, expansion: apocalypse-dragon, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
-    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: apocalypse-dragon, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
+    - { id: volkares-return, name: Volkare's Return, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), Epic (6 rounds) or Blitz (4 rounds): race General Volkare to the city, conquer it, then hold it against his army. Volkare replaces the Dummy player." }
+    - { id: volkares-quest, name: Volkare's Quest, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: "Solo or cooperative (1-4), 6 rounds: avoid Volkare at first, then hunt him down and destroy his army before he goes through the portal." }
+    - { id: life-and-death, name: Life and Death, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "6 rounds, competitive, cooperative or solo: fight into Elementalist and Dark Crusader lands and defeat both avatars of Tezla." }
+    - { id: realm-of-the-dead, name: The Realm of the Dead, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): seal the Graveyards and defeat the Necromancer Lord, hunted by pursuing undead." }
+    - { id: hidden-valley, name: The Hidden Valley, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "4 rounds (Blitz bonuses): find the magically hidden valley and defeat the Elementalist high priestess." }
+    - { id: lost-relic, name: The Lost Relic, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: "2 rounds, starting at level 3: recover the pieces of a broken relic from the ruins of destroyed cities, guarded by dragons." }
+    - { id: first-reconnaissance-coop, name: First Reconnaissance (cooperative), expansion: mage-knight-the-apocalypse-dragon-2026, description: "Cooperative training mission (2-4, 3 rounds) with a Dummy player: find the city together." }
+    - { id: for-the-council, name: For the Council, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Short quest scenario (2 Days): complete quests and keep your Reputation high." }
+    - { id: against-the-apocalypse, name: Against the Apocalypse, expansion: mage-knight-the-apocalypse-dragon-2026, description: "3 rounds (Blitz rules): restore destroyed sites and climb ziggurats and pyramids among possessed enemies." }
+    - { id: against-the-horsemen, name: Against the Horsemen, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): stop the Four Horsemen before they complete their ritual at the central glade." }
+    - { id: against-the-dragon, name: Against the Dragon, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules): reach the lair of the Apocalypse Dragon and defeat its heads while it ravages the land." }
+    - { id: apocalypse-is-here, name: Apocalypse is Here, expansion: mage-knight-the-apocalypse-dragon-2026, description: "6 rounds: stop the Four Horsemen as they destroy sites, then defeat the Apocalypse Dragon." }
+    - { id: the-fractured-lands, name: The Fractured Lands, expansion: mage-knight-the-apocalypse-dragon-2026, description: "4 rounds (Blitz rules), no set goal: explore, teleport, complete quests and conquer." }
+    - { id: council-vs-apocalypse, name: The Council versus the Apocalypse, expansion: mage-knight-the-apocalypse-dragon-2026, description: "Competitive (2-4), 6 rounds: join the Council, the Apocalypse or stay independent, and fight over three allied cities." }
   heroes:
     - { id: arythea, name: Arythea, description: "Blood mage: turns wounds and black mana into power." }
     - { id: goldyx, name: Goldyx, description: "Dragon-kin mage: a master of crystals and mana." }
     - { id: norowas, name: Norowas, description: "Elf lord: a born leader who gets the best out of units." }
     - { id: tovak, name: Tovak, description: "Battle-hardened knight: tough in close combat." }
-    - { id: wolfhawk, name: Wolfhawk, expansion: lost-legion, description: Solitary warrior and hunter (The Lost Legion). }
-    - { id: krang, name: Krang, expansion: krang, description: "Former orc chaos shaman, now serving the Council (Krang)." }
-    - { id: braevalar, name: Braevalar, expansion: shades-of-tezla, description: Storm druid who masters the terrain (Shades of Tezla). }
-    - { id: coral, name: Coral, expansion: apocalypse-dragon, description: Seafaring hero seeking revenge on the Apocalypse Cult (The Apocalypse Dragon). }
+    - { id: wolfhawk, name: Wolfhawk, expansion: mage-knight-board-game-the-lost-legion-expansion-2012, description: Solitary warrior and hunter (The Lost Legion). }
+    - { id: krang, name: Krang, expansion: mage-knight-board-game-krang-character-expansion-2013, description: "Former orc chaos shaman, now serving the Council (Krang)." }
+    - { id: braevalar, name: Braevalar, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, description: Storm druid who masters the terrain (Shades of Tezla). }
+    - { id: coral, name: Coral, expansion: mage-knight-the-apocalypse-dragon-2026, description: Seafaring hero seeking revenge on the Apocalypse Cult (The Apocalypse Dragon). }
 
 steps:
   - id: solo-scenario
@@ -120,7 +120,7 @@ steps:
       - Each original Hero gets a **new unique Basic Action** replacing the card with the same number: the deck stays at 16 cards.
       - Solo and cooperative games: replace each Hero's interactive Skill with its **cooperative Skill** (the Dummy's too).
     when:
-      expansion: lost-legion
+      expansion: mage-knight-board-game-the-lost-legion-expansion-2012
   - id: shades-of-tezla
     title: "Shades of Tezla: components"
     text: |-
@@ -128,7 +128,7 @@ steps:
       - Shuffle the 24 **faction tokens** into two face-down piles, one per faction (or play the "Just Fame" variant: +1 Fame instead of a token).
       - Keep the faction leader tokens and the Graveyard, Necropolis and Hidden Valley markers for the scenarios that use them.
     when:
-      expansion: shades-of-tezla
+      expansion: mage-knight-board-game-shades-of-tezla-expansion-2015
   - id: apocalypse-dragon
     title: "The Apocalypse Dragon: components"
     text: |-
@@ -137,7 +137,7 @@ steps:
       - **Quests** (if the scenario uses them): shuffle the 9 starting Quest cards, set aside players + 2 of them (4 in solo) on top of the Quest deck and reveal 2; the offer grows to players + 2 cards (4 in solo).
       - Keep the Dragon, its 5 head tokens, the Horsemen and the Destroyed Site tokens for the scenarios that use them.
     when:
-      expansion: apocalypse-dragon
+      expansion: mage-knight-the-apocalypse-dragon-2026
   - id: board
     title: Fame and Reputation board
     text: >

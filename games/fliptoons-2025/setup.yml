@@ -1,0 +1,107 @@
+# Season 2 is a stand-alone game: when it is combined with FlipToons, some base steps are replaced by a
+# "With Season 2" step placed right after them (conditions cannot express "without an expansion").
+pools:
+  reset-effects:
+    - { id: reset-grid, name: "Reset: Grid", description: "After Check Fame, flip your Big Button face down to redo your Flip and Check Fame." }
+    - { id: reset-market, name: "Reset: Market", description: "On your Market turn, before any action, flip your Big Button face down to shuffle the whole market back and refill it." }
+  solo-difficulty:
+    - { id: easy, name: Slapstick Starter (easy), description: "Discard 17 cards (67 when combined with Season 2)." }
+    - { id: normal, name: Wacky Workload (normal), description: "Discard 20 cards (70 when combined with Season 2)." }
+    - { id: hard, name: Maniacal Mayhem (hard), description: "Discard 23 cards (73 when combined with Season 2)." }
+
+steps:
+  - id: player-cards
+    title: Reference and fame cards
+    text: >
+      Each player takes a reference card and a fame card. Put the unused ones back in the box.
+
+  - id: starting-deck
+    title: Starting deck
+    text: >
+      Each player takes 6 gray starting cards (rank 0): **2 caterpillars, 1 skunk, 1 dragonfly, 1 bee and 1 snail**.
+      Keep some room next to your deck for the cards you will dismiss. Put the unused starting cards back in the box.
+    when: { players: { min: 2 } }
+
+  - id: starting-deck-solo
+    title: Solo starting deck
+    text: >
+      Take **3 caterpillars, 1 dragonfly, 1 bee and 1 snail** (no skunk in solo).
+    when: { players: { max: 1 } }
+
+  - id: season-2-starting-deck
+    title: "With Season 2: starting decks"
+    text: >
+      Instead, give each player at random one of the two starting decks:
+
+      - FlipToons: 2 caterpillars, 1 skunk, 1 dragonfly, 1 bee, 1 snail;
+      - Season 2: 2 mosquitoes, 1 spider, 1 grasshopper, 1 ladybug, 1 firefly.
+
+      Solo: either 3 caterpillars, 1 dragonfly, 1 bee, 1 snail, or 3 mosquitoes, 1 spider, 1 grasshopper, 1 ladybug
+      (no skunk nor firefly).
+    when: { expansion: fliptoons-season-2-2026 }
+
+  - id: price-cards
+    title: Price cards
+    text: >
+      Lay the **5 price cards** face up in a row in the middle of the table, cheapest on the left:
+      **3, 4, 7, 10, 15** fame.
+
+  - id: season-2-price-cards
+    title: "With Season 2: seven price cards"
+    text: >
+      Instead, lay the 5 FlipToons price cards, then add the Season 2 **3** price card on the far left and its
+      **15** price card on the far right: **3, 3, 4, 7, 10, 15, 15**. With 4 players or fewer, those two
+      Season 2 cards go **"x" side up**.
+    when: { expansion: fliptoons-season-2-2026 }
+
+  - id: solo-pig
+    title: Remove the pig
+    text: Put the pig toon card back in the box; it is not used in solo.
+    when: { players: { max: 1 } }
+
+  - id: big-button
+    title: Big Button
+    text: >
+      Each player places a Red Button card in front of them, face up. Shuffle the **axolotl** cards into the
+      toon cards.
+    when: { expansion: fliptoons-big-button-mini-expansion-2025 }
+
+  - id: big-button-2
+    title: Big Button 2
+    text: >
+      Each player places a Big Button card in front of them, face up. Shuffle the **platypus** cards into the
+      toon cards. Pick the reset effect card shown and place it, button side up, next to the critic's choice card.
+    choose: { pool: reset-effects, count: 1 }
+    when: { expansion: fliptoons-big-button-2-mini-expansion-2026 }
+
+  - id: toon-deck
+    title: Toon deck
+    text: Shuffle all the toon cards and place them face down to form the toon deck.
+
+  - id: market
+    title: Market
+    text: >
+      Reveal the top **5** toon cards and sort them by rank, one under each price card: the lowest rank under the
+      cheapest price card, the highest under the 15.
+
+  - id: season-2-market
+    title: "With Season 2: seven-card market"
+    text: >
+      Instead, reveal **7** cards one at a time and sort them by rank, one under each price card. A card whose rank
+      is already in the market goes under the price card just right of the rightmost card of that rank.
+    when: { expansion: fliptoons-season-2-2026 }
+
+  - id: critics-choice
+    title: Critic's choice and first player
+    text: >
+      Place the critic's choice card face up near the toon deck. The player who most recently watched a cartoon
+      takes the first player card.
+    when: { players: { min: 2 } }
+
+  - id: solo-discard
+    title: Solo difficulty
+    text: >
+      Discard this many cards from the top of the toon deck to a face-up pile. With a Big Button mini-expansion,
+      discard **2 more**. The first player and critic's choice cards are not used.
+    choose: { pool: solo-difficulty, count: 1 }
+    when: { players: { max: 1 } }

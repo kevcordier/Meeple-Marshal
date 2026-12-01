@@ -13,7 +13,7 @@
 
 	async function load() {
 		try {
-			[plays, stats] = await Promise.all([api().plays(user.name, { limit: 50 }), api().playStats(user.name)]);
+			[plays, stats] = await Promise.all([api().plays(user.owner, { limit: 50 }), api().playStats(user.owner)]);
 			error = '';
 		} catch (e) {
 			error = (e as Error).message;
@@ -25,13 +25,13 @@
 	// Recharge si le pseudo ou la langue (noms des jeux) change
 	$effect(() => {
 		void i18n.locale;
-		if (user.name) load();
+		if (user.owner) load();
 	});
 </script>
 
 <h1>{t('history.title')}</h1>
 
-{#if !user.name}
+{#if user.ready && !user.owner}
 	<p>{@html t('history.needUser')}</p>
 {:else if error}
 	<p class="error">{error}</p>

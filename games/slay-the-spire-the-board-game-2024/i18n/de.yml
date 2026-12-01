@@ -1,0 +1,60 @@
+# Deutsche Übersetzung. Nur Texte, nach den IDs der (englischen) Originaldateien.
+# Die Namen der Helden bleiben englisch (Eigennamen).
+name: "Slay the Spire: Das Brettspiel"
+description: >
+  Ein kooperativer Deckbau-Aufstieg nach dem Videospiel. Jede Person spielt einen
+  Helden, klettert über eine verzweigte Karte voller Kämpfe, Ereignisse, Händler und
+  Lagerfeuer und verbessert ihr Deck, um den Boss an der Spitze jedes Akts zu
+  besiegen. Von Gary Dworetsky, Anthony Giovannetti und Casey Yano
+  (Contention Games, 2024).
+
+setup:
+  pools:
+    characters:
+      ironclad: { name: The Ironclad, description: "Rot. Stärke, Erschöpfen und die meisten LP. Einer der einfachsten Helden zum Lernen." }
+      silent: { name: The Silent, description: "Grün. Gift und Shivs. Einer der einfachsten Helden zum Lernen." }
+      defect: { name: The Defect, description: "Blau. Kanalisiert und entfesselt Blitz-, Frost- und Dunkelkugeln. Schwieriger zu lernen." }
+      watcher: { name: The Watcher, description: "Lila. Wunder, Vorhersehen, Behalten und Haltungen. Der schwierigste Held." }
+  steps:
+    characters: { title: Helden, text: "Jede Person wählt einen anderen Helden und nimmt dessen Spielertableau, Miniatur, Startdeck, Belohnungsdeck und Deck seltener Belohnungen. Mischt die drei Decks getrennt." }
+    player-boards: { title: Tableaus und Marker, text: "Nehmt die Markerablage heraus. Legt auf eurem Tableau Würfel auf Energie **3**, Block **0** und LP auf den **höchsten aufgedruckten Wert**." }
+    decks:
+      title: Decks für Akt I
+      text: |
+        Legt diese Decks als getrennte Stapel aus. Mischt alle **außer Beschwörungen, Benommenheit und Status**:
+
+        - Begegnungen aus Akt I, die Karten **„1. Begegnung!“** getrennt halten
+        - Eliten, Beschwörungen (ungemischt) und Ereignisse aus Akt I
+        - Relikte, Tränke, Boss-Relikte
+        - Benommenheits-, Status- und Fluchdeck
+
+        Aufstiegskarten sind anfangs gesperrt: Lasst sie in der Schachtel, bis ihr sie freischaltet.
+    map: { title: Karte für Akt I, text: "Nehmt den Spielplan für Akt I und wählt zufällig eine seiner Karten. Mischt die Kartenmarker verdeckt, legt dunkle auf dunkle Felder und helle auf helle Felder und deckt dann alle auf." }
+    boss: { title: Boss und Stiefel, text: "Bestimmt zufällig einen Boss aus Akt I (würfelt und nehmt den Boss mit der passenden Rückseite) und legt ihn verdeckt auf das Boss-Symbol oben auf der Karte. Stellt den Stiefel neben die unterste Begegnung der Karte und jede Heldenminiatur auf den untersten freien Platz des Spielplans." }
+    merchant: { title: Spielhilfe, text: "Haltet das Spielhilfe-Tableau als Regelübersicht bereit. Dreht es auf die Händlerseite, wenn ihr einen Händler erreicht." }
+    neow: { title: Neows Segen, text: "Mischt das Deck Neows Segen. Jede Person zieht eine Karte, erhält deren rote Belohnung und wählt eine ihrer drei blauen Belohnungen. Legt danach alle diese Karten weg." }
+    solo: { title: Solobonus, text: "Allein spielend erhältst du zusätzlich das für das Solospiel angegebene Gold und das Solo-Relikt **Gezinkter Würfel** (Loaded Die)." }
+    ascension: { title: Aufstieg (optional), text: "Wenn ihr Aufstiegsstufen freigeschaltet habt und auf einer spielen wollt, wendet jetzt ihre Aufbauänderungen und die aller niedrigeren Stufen an (härtere Eliten, Ereignisse oder Begegnungen, weniger max. LP, Ascender's Bane…). Siehe Regeln, Kapitel *Fortschritt*." }
+    first-encounter: { title: 1. Begegnung, text: "Legt eine Karte „1. Begegnung!“ in die Reihe jeder Person (siehe *Kampfaufbau*), mischt euer Deck zum Nachziehstapel und beginnt den ersten Kampf." }
+
+play:
+  turn:
+    move: { title: Nächster Raum, text: "Ist ein Raum erledigt, zieht den Stiefel auf einem Pfad zum nächsten Raum hinauf und handelt ihn ab." }
+    start-of-turn: { title: "Kampf: Zugbeginn", text: "Alle gleichzeitig: Energie auf **3**, Block auf **0**, **5 Karten** ziehen (kein Handlimit; leerer Nachziehstapel: Ablage mischen), **einmal für die ganze Runde** würfeln (würfelverändernde Effekte zuerst), dann Fähigkeiten zu Zugbeginn, Kampfbeginn und Würfel-Relikte in beliebiger Reihenfolge auslösen." }
+    play: { title: "Kampf: Spielen", text: "Spielt Karten, Tränke und Fähigkeiten in beliebiger Reihenfolge, gemeinsam. Sprecht über Ziele und Bedarf, ohne eure Handkarten zu zeigen. Energie zahlen, Ziele wählen, von oben nach unten abhandeln, dann ablegen (Kräfte bleiben im Spiel)." }
+    end-of-turn: { title: "Kampf: Zugende", text: "Fähigkeiten zum Zugende auslösen (Kugeln, Gift, Zorn…), dann die ganze Hand ablegen außer behaltenen Karten." }
+    enemy-turn: { title: Gegnerzug, text: "Gegner verlieren ihren Block. Sie handeln einzeln: von der obersten Reihe abwärts, in jeder Reihe von links nach rechts; der Boss und Gegner, die „zuletzt handeln“, kommen zuletzt. Jeder trifft die Person in seiner Reihe (Flächeneffekte treffen alle). Dann die Würfel der Gegner mit Würfelaktionen nach unten schieben." }
+    end-of-combat: { title: Kampfende, text: "Wenn alle Gegner tot oder fort sind: Fähigkeiten zum Kampfende, dann Belohnungen (Begegnungen: der Gegner deiner Reihe; Eliten und Bosse: alle). Kräfte, Ablage und erschöpfte Karten zurück ins Deck, Status und Benommenheit zurückgeben, Block und Energie zurücksetzen, alle Marker außer Gold verlieren. Vor dem nächsten Kampf dürft ihr die Reihen tauschen." }
+    act-end: { title: Boss besiegt, text: "Belohnungen nehmen, dann aufhören (Sieg), für später speichern oder den nächsten Akt beginnen: neue Akt-Decks, Karte und Boss; alle heilen vollständig und mischen ihr Belohnungsdeck." }
+    solo-die: { title: Gezinkter Würfel, text: "In jeder Runde kann dein Gezinkter Würfel seine eigene Würfelfähigkeit oder die eines anderen deiner Relikte auslösen." }
+  actions:
+    encounter: { title: Begegnung, tag: Raum, text: "Zieht eine Begegnung pro Person (die allererste nutzt die Karten „1. Begegnung!“) und kämpft." }
+    elite: { title: Elite, tag: Raum, text: "Zieht eine Elite, legt sie in die unterste Reihe (ihre Beschwörungen in jede Reihe) und kämpft. Alle erhalten ihre Belohnungen." }
+    event: { title: Ereignis, tag: Raum, text: "Zieht ein Ereignis. Bei Optionen in gelben Klammern wählt jede Person eine für sich. Was eine Option „Zahlen“ oder „Geben“ verlangt, musst du schon besitzen. Danach kommt das Ereignis unter sein Deck." }
+    campfire: { title: Lagerfeuer, tag: Raum, text: "Jede Person **ruht** (3 LP heilen) oder **schmiedet** (eine Karte verbessern)." }
+    treasure: { title: Schatz, tag: Raum, text: Jede Person erhält ein Relikt. }
+    merchant: { title: Händler, tag: Raum, text: "Legt 3 Relikte und 3 Tränke auf das Händlertableau; jede Person deckt 3 Kartenbelohnungen auf. Kauft Gegenstände, aufgedeckte Karten nach Seltenheit oder zahlt für das Entfernen einer Karte (einmal pro Person und Händler). Gold darf den Kauf anderer bezahlen." }
+    boss: { title: Boss, tag: Raum, text: "Deckt den Boss auf und bekämpft ihn. Er gilt als in jeder Reihe und handelt zuletzt." }
+    play-card: { title: Karte spielen, tag: Kampf, text: "Energie zahlen (max. 6), Ziele wählen, von oben nach unten abhandeln, dann ablegen, erschöpfen oder im Spiel lassen (Kraft)." }
+    potion: { title: Trank benutzen, tag: Kampf, text: "Einmalig, danach unter das Trankdeck. Max. 3 Tränke pro Person; Tränke sind das Einzige, was man anderen geben darf (außerhalb des Kampfes)." }
+    tokens: { title: Marker ausgeben, tag: Kampf, text: "Silent: Ein Shiv verursacht 1 Schaden als Angriff, wann immer du eine Karte spielen könntest. Watcher: Ein Wunder gibt jederzeit 1 Energie." }

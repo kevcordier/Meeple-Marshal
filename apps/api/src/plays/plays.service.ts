@@ -12,9 +12,14 @@ import {
 import { randomUUID } from 'node:crypto';
 import { AppException } from '../common/i18n.js';
 import { GamesService } from '../games/games.service.js';
-import { normalizeUsername } from '../library/library.service.js';
+import { assertExpansions, LibraryService, normalizeUsername } from '../library/library.service.js';
+import { PopularityService } from '../popularity/popularity.service.js';
 import { computeScores } from '../scoring/scoring.service.js';
 import { PlaysStore, StoredPlay } from './plays.store.js';
+
+/** What a play needs to know of its game: its name and expansions */
+type GameNames = Pick<GameSummary, 'slug' | 'name' | 'expansions'>;
+type ScoreDef = Parameters<typeof computeScores>[0];
 
 /** Classement « 1, 1, 3 » à partir de scores libres. */
 function rankByScore(scores: number[], lowestWins = false): number[] {
@@ -77,18 +82,20 @@ export class PlaysService {
   constructor(
     private readonly store: PlaysStore,
     private readonly games: GamesService,
+    private readonly library: LibraryService,
+    private readonly popularity: PopularityService,
   ) {}
 
   async list(username: string, slug?: string, locale: Locale = DEFAULT_LOCALE, limit?: number): Promise<Play[]> {
-    const rows = await this.store.list(normalizeUsername(username), slug);
-    const names = this.names(locale);
-    return rows.slice(0, limit).map((p) => this.view(p, names));
+    const rows = (await this.store.list(normalizeUsername(username), slug)).slice(0, limit);
+    const names = await this.names(locale, rows.map((p) => p.slug));
+    return rows.map((p) => this.view(p, names));
   }
 
   async add(username: string, req: PlayRequest, locale: Locale = DEFAULT_LOCALE): Promise<Play> {
-    const game = this.games.get(req.slug, locale);
+    const { game, score } = await this.playable(req.slug, locale);
     const expansions = req.expansions ?? [];
-    this.games.assertExpansions(game, expansions);
+    assertExpansions(game, expansions);
 
     const seen = new Set<string>();
     for (const p of req.players) {
@@ -104,11 +111,30 @@ export class PlaysService {
       playedAt: req.playedAt ? new Date(req.playedAt) : new Date(),
       durationMinutes: req.durationMinutes,
       expansions,
-      players: resolvePlayers({ players: req.players, expansions }, game.score),
+      players: resolvePlayers({ players: req.players, expansions }, score),
       notes: req.notes?.trim() || undefined,
     };
     await this.store.add(play);
-    return this.view(play, this.names(locale));
+    await this.popularity.record('play', [req.slug]);
+    return this.view(play, await this.names(locale, [play.slug]));
+  }
+
+  /**
+   * The game a play is recorded for: a supported game (expansions from the database, score sheet from its folder),
+   * else a game only known from BGG (a `games` row without folder: no expansion, no score sheet). An expansion is
+   * not a game: it is played with its base game.
+   */
+  private async playable(slug: string, locale: Locale): Promise<{ game: GameNames; score?: ScoreDef }> {
+    let game: GameSummary;
+    try {
+      game = await this.library.catalogGame(slug, locale);
+    } catch (e) {
+      if (!(e instanceof AppException) || e.key !== 'gameNotFound') throw e;
+      const [item] = await this.library.items([slug], locale);
+      if (!item || item.kind === 'expansion') throw e;
+      return { game: { slug, name: item.name, expansions: [] } };
+    }
+    return { game, score: this.games.get(slug, locale).score };
   }
 
   async delete(username: string, id: string): Promise<void> {
@@ -117,20 +143,39 @@ export class PlaysService {
     }
   }
 
+  /** Moves the plays of `from` to `to` (account claiming anonymous data) */
+  moveOwner(from: string, to: string): Promise<void> {
+    return this.store.moveOwner(normalizeUsername(from), normalizeUsername(to));
+  }
+
+  /** Deletes the plays of an owner (account deletion) */
+  deleteOwner(owner: string): Promise<void> {
+    return this.store.deleteOwner(normalizeUsername(owner));
+  }
+
   /** Statistiques par jeu, du plus récemment joué au plus ancien. */
   async stats(username: string, slug?: string, locale: Locale = DEFAULT_LOCALE): Promise<GameStats[]> {
     const rows = await this.store.list(normalizeUsername(username), slug);
-    const names = this.names(locale);
+    const names = await this.names(locale, rows.map((p) => p.slug));
     const bySlug = new Map<string, StoredPlay[]>();
     for (const p of rows) bySlug.set(p.slug, [...(bySlug.get(p.slug) ?? []), p]);
     return [...bySlug.entries()].map(([s, list]) => gameStats(s, names.get(s)?.name ?? s, list));
   }
 
-  private names(locale: Locale) {
-    return new Map(this.games.list(locale).map((g) => [g.slug, g]));
+  /**
+   * Names (and expansion names) of the games of `slugs`, from the database like every game listing: the supported
+   * games, then the games only known from BGG
+   */
+  private async names(locale: Locale, slugs: string[]): Promise<Map<string, GameNames>> {
+    const names = new Map<string, GameNames>((await this.library.catalogGames(locale)).map((g) => [g.slug, g]));
+    const missing = [...new Set(slugs)].filter((s) => !names.has(s));
+    for (const item of await this.library.items(missing, locale)) {
+      if (item.id) names.set(item.id, { slug: item.id, name: item.name, expansions: [] });
+    }
+    return names;
   }
 
-  private view(p: StoredPlay, catalog: Map<string, GameSummary>): Play {
+  private view(p: StoredPlay, catalog: Map<string, GameNames>): Play {
     const game = catalog.get(p.slug);
     return {
       ...p,

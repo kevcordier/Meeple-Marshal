@@ -1,0 +1,83 @@
+# Setup at the start of the campaign (January). Steps added later by rule stickers are not listed: they are
+# spoilers, and the physical rulebook tells you where they go.
+pools:
+  characters:
+    - { id: dispatcher, name: Dispatcher, description: "Moves other pawns as if they were his own, or moves any pawn to a city with another pawn." }
+    - { id: generalist, name: Generalist, description: "Takes 5 actions per turn and has room for 4 upgrades." }
+    - { id: medic, name: Medic, description: "Treat Disease removes every cube of one color; clears cured diseases from his city for free." }
+    - { id: scientist, name: Scientist, description: "Needs only 4 City cards of a color to Discover a Cure." }
+    - { id: researcher, name: Researcher, description: "May give any City card when sharing knowledge, whatever city she is in." }
+
+steps:
+  - id: before-first-game
+    title: Before your very first game
+    text: >
+      Stick the **Open Package 8** sticker on door 8 of the package box. Leave every package, dossier door and
+      Legacy card closed: the game tells you when to open them.
+  - id: mission-briefing
+    title: Mission briefing
+    text: >
+      The first time you play a month, read Legacy cards from the top of the deck, one at a time, until you reach
+      one that says **STOP** on the back. Read the briefing and add any new cards to the game. Replaying a lost
+      month: same briefing and objectives, draw no new Legacy card.
+  - id: board
+    title: Board and pieces
+    text: >
+      Put the structures (research stations only, at first) and the 4 piles of disease cubes next to the board.
+      Place a research station on every city with a **starting research station** sticker (only Atlanta at first).
+  - id: markers
+    title: Markers and objectives
+    text: >
+      Outbreaks marker on **0**. The 4 cure markers vial side up below the disease tracking area. Put the
+      current objectives in the objectives area.
+  - id: infection
+    title: Initial infection
+    text: |
+      Infection rate marker on the **leftmost "2"** space. Shuffle the Infection Deck, then:
+
+      - flip 3 cards: **3 cubes** on each city;
+      - flip 3 more: **2 cubes** on each;
+      - flip 3 more: **1 cube** on each.
+
+      18 cubes in all, of each city's color. The 9 cards go face up to the Infection Discard Pile.
+  - id: funded-events
+    title: Funded events
+    text: >
+      As a group, **choose** as many Funded Event cards as your **funding level** (4 for the first January game,
+      between 0 and 10 afterwards). Shuffle them with the City cards (City cards with an unfunded event sticker
+      are always in).
+  - id: hands-2
+    title: Starting hands
+    text: Deal **4 cards** to each player. Hands stay **face up** all game.
+    when: { players: { max: 2 } }
+  - id: hands-3
+    title: Starting hands
+    text: Deal **3 cards** to each player. Hands stay **face up** all game.
+    when: { players: { min: 3, max: 3 } }
+  - id: hands-4
+    title: Starting hands
+    text: Deal **2 cards** to each player. Hands stay **face up** all game.
+    when: { players: { min: 4 } }
+  - id: player-deck
+    title: Player Deck
+    text: >
+      Split the remaining Player cards into **5 face-down piles** as even as possible. Shuffle **1 Epidemic**
+      into each pile, then stack them, smaller piles at the bottom.
+  - id: characters
+    title: Characters
+    text: >
+      Each player picks a character and a color, and takes the matching pawn and Reference card. In your first
+      game, give each character a **name** (it stays for the campaign). Lost characters are destroyed and can
+      no longer be chosen.
+    choose: { pool: characters, perPlayer: 1 }
+  - id: starting-city
+    title: Starting city
+    text: >
+      All pawns start together in **one research station** of your choice (Atlanta in the first game). If no
+      research station is left, start in the ruins of Atlanta.
+  - id: win-bonus
+    title: Win bonus
+    text: If you won the previous month, apply its win bonus now (none for the first game).
+  - id: first-player
+    title: First player
+    text: "Draw a pawn blindly: its owner starts, then play goes clockwise."

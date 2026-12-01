@@ -26,6 +26,6 @@
 		</label>
 	{/if}
 	{#key choice}
-		<AutomaPanel slug={game.slug} {expansions} module={automas[choice]?.module} bind:progress />
+		<AutomaPanel slug={game.slug} {expansions} module={automas[choice]?.module} players={1} bind:progress />
 	{/key}
 </div>

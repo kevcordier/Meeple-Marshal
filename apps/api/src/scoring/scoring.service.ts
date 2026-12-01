@@ -2,6 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import type { Locale, PlayerScore, ScoreCategory, ScoreDef, ScoreRequest, ScoreResult } from '@ubc/shared';
 import { AppException } from '../common/i18n.js';
 import { GamesService } from '../games/games.service.js';
+import { assertExpansions, LibraryService } from '../library/library.service.js';
 
 /** Points d'une catégorie : barème (palier atteint le plus haut) ou valeur × multiplicateur. */
 export function categoryPoints(cat: ScoreCategory, value: number): number {
@@ -55,12 +56,17 @@ export function computeScores(def: ScoreDef, req: ScoreRequest): ScoreResult {
 
 @Injectable()
 export class ScoringService {
-  constructor(private readonly games: GamesService) {}
+  constructor(
+    private readonly games: GamesService,
+    private readonly library: LibraryService,
+  ) {}
 
-  compute(slug: string, req: ScoreRequest, locale?: Locale): ScoreResult {
+  /** Name and expansions come from the database (game.yml data), the score sheet from the game folder */
+  async compute(slug: string, req: ScoreRequest, locale?: Locale): Promise<ScoreResult> {
+    const summary = await this.library.catalogGame(slug, locale);
     const game = this.games.get(slug, locale);
-    if (!game.score) throw new AppException(HttpStatus.BAD_REQUEST, 'noScore', { game: game.summary.name });
-    this.games.assertExpansions(game, req.expansions ?? []);
+    if (!game.score) throw new AppException(HttpStatus.BAD_REQUEST, 'noScore', { game: summary.name });
+    assertExpansions(summary, req.expansions ?? []);
     return computeScores(game.score, req);
   }
 }

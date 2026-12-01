@@ -21,7 +21,10 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "dev": "nest start --watch",
     "db:push": "drizzle-kit push",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:seed": "nest build && node dist/seed.js",
+    "db:import-bgg": "nest build && node dist/import-bgg.js",
+    "db:compact-popularity": "nest build && node dist/compact-popularity.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -31,6 +34,7 @@
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "minisearch": "^7.2.0",
+    "nodemailer": "^10.6.2",
     "postgres": "^4.1.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
@@ -43,6 +47,7 @@
     "@nestjs/testing": "^12.0.1",
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/supertest": "^7.0.0",
     "@vitest/coverage-v8": "^4.1.2",
     "drizzle-kit": "^0.31.11",

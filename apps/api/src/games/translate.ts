@@ -32,7 +32,6 @@ export function applyTranslation(base: GameTexts, tr: TranslationYml, file: stri
     summary: {
       ...summary,
       name: tr.name ?? summary.name,
-      melodiceUrl: tr.melodiceUrl ?? summary.melodiceUrl,
       website: tr.website ?? summary.website,
       expansions: summary.expansions.map((e) => ({ ...e, name: tr.expansions?.[e.id] ?? e.name })),
     },
@@ -100,8 +99,53 @@ export function translateAutoma(base: AutomaDef, tr: AutomaTexts | undefined, wh
     ...base,
     name: tr.name ?? base.name,
     intro: tr.intro ?? base.intro,
-    cards: base.cards.map((c) => ({ ...c, ...cards?.[c.id] })),
+    cards: base.cards.map((c) => {
+      const { variants, ...t } = cards?.[c.id] ?? {};
+      const title = t.title ?? c.title;
+      for (const v of Object.keys(variants ?? {})) {
+        if (!c.variants?.[v]) warnings.push(`${where}.cards.${c.id}.variants.${v}: the card has no such variant`);
+      }
+      if (!c.variants) return { ...c, ...t };
+      const translated = Object.fromEntries(
+        Object.entries(c.variants).map(([v, x]) => {
+          const tv = variants?.[v];
+          // a variant without its own title follows the card's (translated) title
+          return [v, { title: tv?.title ?? (x.title === c.title ? title : x.title), text: tv?.text ?? x.text }];
+        }),
+      );
+      return { ...c, ...t, variants: translated };
+    }),
   };
+  if (base.difficulty) {
+    const trVariants = tr.difficulty?.variants;
+    checkIds(`${where}.difficulty.variants`, base.difficulty.variants.map((v) => v.id), trVariants, warnings);
+    automa.difficulty = {
+      label: tr.difficulty?.label ?? base.difficulty.label,
+      variants: base.difficulty.variants.map((v) => ({
+        ...v,
+        label: trVariants?.[v.id]?.label ?? v.label,
+        ...(v.tag && { tag: trVariants?.[v.id]?.tag ?? v.tag }),
+      })),
+    };
+  }
+  const draw = base.roundDraw;
+  if (draw && tr.roundDraw) {
+    checkIds(`${where}.roundDraw.cards`, draw.cards.map((c) => c.id), tr.roundDraw.cards, warnings);
+    automa.roundDraw = {
+      ...draw,
+      label: tr.roundDraw.label ?? draw.label,
+      intro: draw.intro && (tr.roundDraw.intro ?? draw.intro),
+      cards: draw.cards.map((c) => ({ ...c, ...tr.roundDraw?.cards?.[c.id] })),
+    };
+  }
+  const tie = base.tiebreaker;
+  if (tie && tr.tiebreaker) {
+    checkIds(`${where}.tiebreaker.options`, tie.options.map((o) => o.id), tr.tiebreaker.options, warnings);
+    automa.tiebreaker = {
+      label: tr.tiebreaker.label ?? tie.label,
+      options: tie.options.map((o) => ({ ...o, label: tr.tiebreaker?.options?.[o.id] ?? o.label })),
+    };
+  }
   const flip = base.flipDeck;
   const trFlip = tr.flipDeck;
   if (flip && trFlip) {

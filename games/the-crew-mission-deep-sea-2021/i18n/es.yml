@@ -1,0 +1,43 @@
+# Spanish translation. Title: official Spanish edition (Devir), as listed on BGG. Symbol names (Corrientes,
+# Borrachera de las profundidades…) are descriptive translations, not verified against the Spanish rulebook.
+name: "La Tripulación: Misión Mar Profundo"
+description: >
+  Un juego de bazas cooperativo jugado como una campaña de misiones submarinas:
+  repartid las tareas y haced que el tripulante adecuado gane las bazas
+  adecuadas, con una sola señal de sonar cada uno para comunicaros.
+  De Thomas Sing (KOSMOS, 2021).
+setup:
+  steps:
+    mission: { title: Elegir la misión, text: "Abrid el cuaderno de bitácora en la misión que vais a jugar (mejor en orden: se vuelven más difíciles). Anotad su **dificultad** para vuestro número de jugadores y sus símbolos. Con el símbolo **Terreno desconocido**, robad ahora una carta de color al azar para fijar la comunicación (1–3 normal, 4–6 Corrientes, 7–9 Borrachera de las profundidades; si sale un submarino, robad otra) y volved a barajarla." }
+    deal: { title: Repartir las cartas, text: "Barajad las **40 cartas grandes** (36 cartas de color rosa, azul, verde y amarillo con valores 1–9, más 4 cartas de submarino con 1–4) y repartidlas todas boca abajo. Con 3 jugadores, uno recibe una carta más: quedará una carta tras la última baza." }
+    tonoja-rows: { title: Colocar a Tonoja, text: "Apartad el **submarino 4**. De las otras 39 cartas, poned **7 cartas boca abajo** en fila y **7 cartas boca arriba** encima: esta doble fila es **Tonoja**, la tercera tripulante." }
+    deal-two: { title: Repartir las cartas, text: "Volved a barajar el submarino 4 con las cartas restantes y repartidlas: **13 cartas cada uno**. Decidid dónde se «sienta» Tonoja: juega en su turno como una tercera tripulante." }
+    sonar: { title: Fichas de sonar y cartas recordatorio, text: "Cada jugador coloca una **ficha de sonar** con la cara verde hacia arriba delante de sí y tiene a mano una **carta recordatorio**. Las misiones con **Borrachera de las profundidades** usan fichas comunes (ver las reglas)." }
+    distress: { title: Señal de socorro, text: "Dejad la **ficha de señal de socorro** a mano con la cara inactiva hacia arriba." }
+    tasks-deck: { title: Mazo de tareas, text: "Barajad las **96 cartas pequeñas de tarea** en un mazo boca abajo. Consejo: apartad las tareas usadas para ver otras nuevas y volved a barajarlas solo cuando se agote el mazo." }
+    draw-tasks: { title: Robar las tareas, text: "Salvo que la misión diga otra cosa, robad tareas hasta que su dificultad (el valor para vuestro número de jugadores en el dorso; **con 2 jugadores, el valor para 3**) sume **exactamente** la dificultad de la misión. Descartad cualquier carta que la superaría. Reveladlas una a una en el centro." }
+    captain: { title: Capitán, text: "Quien tenga el **submarino 4** lo anuncia y toma la **ficha de capitán**. El capitán sigue siendo un tripulante normal." }
+    assign-tasks: { title: Repartir las tareas, text: "Empezando por el capitán y en sentido horario, cada uno toma una tarea por turnos hasta que no quede ninguna. Solo se puede pasar si al principio había menos tareas que jugadores. Con 2 jugadores, el capitán también elige por Tonoja. Los símbolos de misión pueden cambiar esto (elección libre, voluntarios)." }
+    distress-choice: { title: ¿Enviar una señal de socorro?, text: "Opcional, antes de que nadie se comunique: girad la ficha de socorro a su cara activa y rodead la casilla de socorro de la misión en el cuaderno. Cada uno pasa una carta (no un submarino) al mismo vecino (izquierda o derecha, decidido entre todos). Después, el capitán sale en la primera baza." }
+score:
+  categories:
+    attempts: { label: Intentos, hint: "Intentos necesarios para superar la misión (como en el cuaderno de bitácora). Sumad 1 si la casilla de socorro de la misión está rodeada. Repartir de nuevo por un reparto imposible no cuenta." }
+  tiebreakRule: >
+    La Tripulación es cooperativo: toda la tripulación comparte el mismo resultado, no hay empate que resolver.
+play:
+  turn:
+    communicate: { title: Antes de la baza, text: "Quien aún tenga su ficha de sonar puede comunicarse ahora (nunca durante una baza): mostrad una carta de color y colocad la ficha arriba (la más alta), en medio (la única) o abajo (la más baja de ese color)." }
+    lead: { title: Salida, text: "El capitán sale en la primera baza; después sale quien ganó la baza anterior. Se puede salir con cualquier carta, submarinos incluidos." }
+    follow: { title: Asistir, text: "En sentido horario, cada uno juega una carta y **debe asistir al palo de salida** (color o submarino) si puede. Si no, juega cualquier carta. Nunca es obligatorio ganar." }
+    tonoja: { title: Turno de Tonoja, text: "El capitán elige, sin discutirlo, cuál de las cartas **boca arriba** de Tonoja juega. La carta de debajo se gira solo después de la baza." }
+    win: { title: Ganar la baza, text: "Gana el **submarino** más alto; sin submarinos, gana la carta más alta del color de salida. El ganador se lleva la baza boca abajo. Solo se puede consultar la última baza ganada." }
+    check: { title: Comprobar las tareas, text: "Girad cada tarea cumplida que ya no pueda fallar. Todas cumplidas: misión superada, anotad el número de intentos en el cuaderno. Una tarea que ya no se puede cumplir: el intento fracasa, repartid de nuevo y volved a intentarlo." }
+  actions:
+    sonar: { title: Comunicarse por sonar, tag: Una vez por intento, text: "Antes de una baza, poned una carta de color (nunca un submarino) boca arriba: sigue en vuestra mano. Ficha arriba = vuestra carta más alta de ese color, en medio = la única, abajo = la más baja. Tomad una carta recordatorio y girad la ficha a su cara roja. Ya no se mueve, aunque el mensaje deje de ser cierto." }
+    distress-signal: { title: Señal de socorro, tag: Opcional, text: "Al principio de un intento, antes de cualquier comunicación: cada uno pasa una carta (no un submarino) al mismo vecino. Una vez activada, sigue activa toda la misión (podéis pasar en cada intento) y suma **1** a los intentos anotados." }
+    currents: { title: Corrientes, tag: Símbolo, text: "Comunicaos como siempre, pero poned la ficha de sonar por la cara roja **junto a** la carta: la tripulación debe adivinar si es vuestra carta más alta, única o más baja de ese color." }
+    rapture: { title: Borrachera de las profundidades, tag: Símbolo, text: "Poned en el centro **dos fichas de sonar menos** que tripulantes (Tonoja cuenta). Cualquiera puede tomar una sin decir nada y comunicarse; un jugador puede usar varias. Cuando se acaban, no hay más comunicación." }
+    unfamiliar-terrain: { title: Terreno desconocido, tag: Símbolo, text: "Antes de repartir, robad una carta de color al azar: 1–3 comunicación normal, 4–6 Corrientes, 7–9 Borrachera de las profundidades. Si sale un submarino, robad otra. Volved a barajarla antes de repartir." }
+    real-time: { title: Misión en tiempo real, tag: Símbolo, text: "Una vez repartidas las tareas, poned en marcha un temporizador (el de la aplicación). Nadie juega ni se comunica antes de que empiece. Si se acaba el tiempo antes de cumplir todas las tareas, el intento fracasa. Se puede jugar sin temporizador, al precio que indique la misión." }
+    volunteers: { title: Se buscan voluntarios, tag: Símbolo, text: "El capitán pregunta una vez a cada jugador, en sentido horario: solo se permite responder «Sí» o «No». El primer voluntario se lleva todas las tareas (si hacen falta dos, se las reparten, al menos una cada uno). Las tareas deben asignarse tras una sola ronda de preguntas." }
+    free-selection: { title: Elección libre de tareas, tag: Símbolo, text: "Hablad libremente sobre quién toma cada tarea, sin revelar vuestras cartas. El reparto puede ser desigual; un jugador puede quedárselas todas." }

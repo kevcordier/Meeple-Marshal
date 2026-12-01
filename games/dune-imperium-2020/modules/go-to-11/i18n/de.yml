@@ -1,0 +1,6 @@
+steps:
+  target:
+    title: Bis 11
+    text: >
+      Die Partie endet am Ende einer Runde, in der jemand **11 SP** hat. Zu viert beginnen alle bei 0 statt 1 und das
+      Ziel ist 10.

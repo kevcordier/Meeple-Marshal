@@ -1,0 +1,205 @@
+pools:
+  leaders:
+    - { id: paul-atreides, name: Paul Atreides, description: "Recommended for a first game." }
+    - { id: leto-atreides, name: Duke Leto Atreides }
+    - { id: vladimir-harkonnen, name: Baron Vladimir Harkonnen, description: "Secretly choose 2 of the 4 Baron Harkonnen tokens and put them face down on your Leader; return the other 2 unseen." }
+    - { id: glossu-rabban, name: "Glossu \"The Beast\" Rabban", description: "Recommended for a first game." }
+    - { id: memnon-thorvald, name: Earl Memnon Thorvald, description: "Recommended for a first game." }
+    - { id: ariana-thorvald, name: Countess Ariana Thorvald }
+    - { id: ilban-richese, name: Count Ilban Richese, description: "Recommended for a first game." }
+    - { id: helena-richese, name: Helena Richese }
+    - { id: armand-ecaz, name: Archduke Armand Ecaz, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: ilesa-ecaz, name: Ilesa Ecaz, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: rhombur-vernius, name: Prince Rhombur Vernius, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: tessia-vernius, name: Tessia Vernius, expansion: dune-imperium-rise-of-ix-2022, description: "Takes the 4 Snooper tokens." }
+    - { id: hundro-moritani, name: Viscount Hundro Moritani, expansion: dune-imperium-rise-of-ix-2022, description: "Uses his starting ability once every player has drawn their starting Intrigue cards." }
+    - { id: yuna-moritani, name: Princess Yuna Moritani, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: chani, name: Chani, expansion: dune-imperium-bloodlines-2025, description: "Put the Tactics token on the space of her track matching the number of players." }
+    - { id: duncan-idaho, name: Duncan Idaho, expansion: dune-imperium-bloodlines-2025 }
+    - { id: esmar-tuek, name: Esmar Tuek, expansion: dune-imperium-bloodlines-2025, description: "Place the Tuek's Sietch board space near the board: it is a Maker space." }
+    - { id: piter-de-vries, name: Piter De Vries, expansion: dune-imperium-bloodlines-2025, description: "Shuffle his 12 Twisted Intrigue cards into a deck of their own." }
+    - { id: steersman-yrkoon, name: "Steersman Y'rkoon", expansion: dune-imperium-bloodlines-2025, description: "Takes the Navigation cards, without the one that places or recalls a Spy." }
+    # Count Hasimir Fenring, Gaius Helen Mohiam and Liet Kynes (Bloodlines) are not used with the original game.
+    # Kota Odax of Ix is only offered by the Tech Module.
+  # Leaders a solo Rival can play: every one except Paul Atreides and Helena Richese.
+  rival-leaders:
+    - { id: leto-atreides, name: Duke Leto Atreides }
+    - { id: vladimir-harkonnen, name: Baron Vladimir Harkonnen }
+    - { id: glossu-rabban, name: "Glossu \"The Beast\" Rabban", description: "Recommended for a first solo game." }
+    - { id: memnon-thorvald, name: Earl Memnon Thorvald, description: "Recommended for a first solo game." }
+    - { id: ariana-thorvald, name: Countess Ariana Thorvald }
+    - { id: ilban-richese, name: Count Ilban Richese }
+    - { id: rhombur-vernius, name: Prince Rhombur Vernius, expansion: dune-imperium-rise-of-ix-2022, description: "His Signet Ring acquires a Tech tile if he can, otherwise places a Negotiator." }
+    - { id: hundro-moritani, name: Viscount Hundro Moritani, expansion: dune-imperium-rise-of-ix-2022, description: "His Signet Ring always pays 1 spice, if he has it, to move his Freighter." }
+    - { id: esmar-tuek, name: Esmar Tuek, expansion: dune-imperium-bloodlines-2025, description: "Do not place Tuek's Sietch. His Signet Ring takes the bonus spice of the space with the most bonus spice (most total spice if tied); with no bonus spice anywhere, it does nothing." }
+    - { id: piter-de-vries, name: Piter De Vries, expansion: dune-imperium-bloodlines-2025 }
+  solo-difficulty:
+    - { id: mercenary, name: Mercenary (Novice), description: "You start with 1 extra Solari and 1 extra spice. Rivals start with no troops in their garrison; their Swordmasters are under the 5th Conflict card." }
+    - { id: sardaukar, name: Sardaukar (Veteran), description: "Mentat costs 5 Solari. Rivals start with 3 garrisoned troops and 1 Intrigue card; their Swordmasters are under the 4th Conflict card." }
+    - { id: mentat, name: Mentat (Expert), description: "As Sardaukar, but the Rival Swordmasters are under the 3rd Conflict card, and Rivals use Expert Troop Deployment." }
+    - { id: kwisatz-haderach, name: Kwisatz Haderach (Expert+), description: "As Mentat, and you can never gain your Swordmaster." }
+  # Optional modules and variants: each one gets its own yes/no pool and step (they can be combined).
+  # The item with a modules/<id>/ folder brings that module's steps and rules.
+  tech-module-choice:
+    - { id: no-tech-module, name: Without the Tech Module, expansion: dune-imperium-bloodlines-2025 }
+    - { id: tech-module, name: With the Tech Module, expansion: dune-imperium-bloodlines-2025, description: "Ixian technology bought with spice at the Ixian Embassy, extra cards and Kota Odax of Ix as a Leader." }
+  epic-game-mode:
+    - { id: standard-game, name: Standard game, expansion: dune-imperium-rise-of-ix-2022, description: "First to 10 VP." }
+    - { id: epic-game, name: Epic game, expansion: dune-imperium-rise-of-ix-2022, description: "Longer and tougher: no Conflict I card, 5 Conflict III cards, first to 12 VP." }
+  go-to-11-variant:
+    - { id: standard-goal, name: Standard goal, expansion: dune-imperium-immortality-2022, description: "Usual Victory Point target." }
+    - { id: go-to-11, name: Go to 11, expansion: dune-imperium-immortality-2022, description: "One more Victory Point to reach, to give Tleilaxu decks time to grow." }
+
+steps:
+  - id: board
+    title: Game board
+    text: >
+      Place the board in the middle of the table. Lay the **Mentat** on its side on the Mentat space, and the
+      **4 Alliance tokens** on the marked spaces of the Emperor, Spacing Guild, Bene Gesserit and Fremen Influence
+      tracks.
+
+  - id: rise-of-ix
+    title: Rise of Ix
+    text: |
+      - Lay the **CHOAM board overlay** on the top-right corner of the board, over the original Landsraad and CHOAM
+        spaces (it adds the Shipping track, Dreadnought, Tech Negotiation, Interstellar Shipping and Smuggling).
+      - Place the **Ix board** next to the game board. Shuffle the **18 Tech tiles** face down into 3 stacks of 6 on its
+        spaces and turn the top tile of each stack face up.
+      - Add its **4 Conflict cards** (2 Conflict I, 1 Conflict II, 1 Conflict III) to the others before building the
+        Conflict deck: one Conflict III card will now stay in the box.
+      - Shuffle its **17 Intrigue** cards into the Intrigue deck and its **35 Imperium** cards into the Imperium deck.
+      - Each player takes their **2 dreadnoughts** (in supply) and puts their **Freighter** disc on the bottom space of
+        the Shipping track.
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
+
+  - id: immortality
+    title: Immortality
+    text: |
+      - Place the **Bene Tleilax board** above the Imperium Row, with **2 spice** from the bank on the 4th space of the
+        Tleilaxu track.
+      - Form the **Tleilaxu Row**: the *Reclaimed Forces* card on the left, the shuffled Tleilaxu deck face down and
+        **2 cards** dealt face up.
+      - Cover the Research Station with the **Research Station overlay**.
+      - Shuffle its **30 Imperium** cards into the Imperium deck and its **15 Intrigue** cards into the Intrigue deck.
+      - Each player takes a **Family Atomics** token and their 2 new discs: one on the leftmost space of the Tleilaxu
+        track, one on the leftmost space of the research track. In their starting deck, they replace both
+        *Dune, the Desert Planet* cards with the 2 *Experimentation* cards.
+    when: { expansion: dune-imperium-immortality-2022 }
+
+  - id: bloodlines
+    title: Bloodlines
+    text: |
+      - Take the **7 Sardaukar Commanders** of one kind only (wooden or plastic). Put one on each of these spaces,
+        leaving room for an Agent: **Conspire, Wealth, Foldspace, High Council and Rally Troops**. In a 4-player game,
+        put a sixth on **Hall of Oratory**; otherwise return it to the box. The last one goes to the bank.
+      - With Rise of Ix, its overlay covers Rally Troops and Hall of Oratory: put one Commander on **Dreadnought**
+        instead and, in a 4-player game, one on **Tech Negotiation**.
+      - Shuffle the **Sardaukar Commander Skills** face down, without the 2 *Fierce* ones, and turn **4** face up.
+      - Do **not** add its 2 Conflict cards. Shuffle its Intrigue and Imperium cards into their decks, leaving out
+        those marked for the CHOAM or Tech Module and these Uprising-only cards: Intrigue *False Orders, Grasp Arrakis,
+        Insider Information, Ripples in the Sand, Sleeper Unit*; Imperium *Arrakis Observer, Eliminate Allies, Holy War,
+        Intelligence Training (×2), Pointing the Way, Shrouded Counsel*.
+    when: { expansion: dune-imperium-bloodlines-2025 }
+
+  - id: tech-module-choice
+    title: Tech Module (Bloodlines)
+    text: >
+      Optional mini-expansion of Bloodlines (Ixian technology), which can be combined with Rise of Ix and the other
+      modules.
+    choose: { pool: tech-module-choice, count: 1 }
+    when: { expansion: dune-imperium-bloodlines-2025 }
+
+  - id: epic-game-mode
+    title: Epic game (Rise of Ix)
+    text: Optional mode of Rise of Ix for a longer, more intense multiplayer game. It can be combined with Immortality.
+    choose: { pool: epic-game-mode, count: 1 }
+    when: { expansion: dune-imperium-rise-of-ix-2022, players: { min: 2 } }
+
+  - id: go-to-11-variant
+    title: Go to 11 (Immortality)
+    text: >
+      Optional variant of Immortality for a slightly longer game, suggested for veterans and tournament players.
+    choose: { pool: go-to-11-variant, count: 1 }
+    when: { expansion: dune-imperium-immortality-2022 }
+
+  - id: conflict-deck
+    title: Conflict deck
+    text: |
+      Sort the Conflict cards by their back and build a **10-card** deck on its board space, from bottom to top:
+
+      - **4 Conflict III** cards, shuffled;
+      - **5 Conflict II** cards, dealt at random;
+      - **1 Conflict I** card, dealt at random.
+
+      Return the unused Conflict cards to the box without looking at them.
+
+  - id: cards
+    title: Card decks
+    text: >
+      Shuffle the Intrigue deck and place it face down next to the board. Shuffle the Imperium deck, place it face
+      down and deal **5 cards** face up to form the Imperium Row. Beside it, make the three Reserve stacks:
+      *Arrakis Liaison*, *The Spice Must Flow* and *Foldspace*.
+
+  - id: leaders
+    title: Leaders
+    text: >
+      Each player takes a Leader (chosen or dealt at random). Leaders show 1 to 3 complexity icons after their
+      name: pick a single-icon Leader for a first game. For the story, avoid two Leaders of the same House.
+    choose: { pool: leaders, perPlayer: 1 }
+
+  - id: bank
+    title: Starting deck and bank
+    text: >
+      Each player shuffles their **10-card starting deck** and places it face down to the left of their Leader,
+      then takes **1 water**. Form the bank with the Solari, spice and remaining water. Resources are not limited:
+      substitute if you run out.
+
+  - id: player-colours
+    title: Player components
+    text: |
+      Each player chooses a colour and takes all of its components:
+
+      - **2 Agents** on your Leader; your third Agent (the **Swordmaster**) waits next to the board.
+      - One disc on the Score track as your **Score marker**: on **1** in a 4-player game, otherwise on 0.
+      - Your **Combat marker** on space 0 of the Combat track.
+      - **4 cubes** on the bottom space of the four Influence tracks.
+      - The other **12 cubes** are your troops: put **3** in the garrison nearest to you.
+      - Keep your Councilor token and 3 Control markers in your supply, in view of everyone.
+
+  - id: first-player
+    title: First player
+    text: Choose a first player at random; they take the First Player marker.
+    when: { players: { min: 2 } }
+
+  - id: two-player-rival
+    title: House Hagal (two players)
+    text: >
+      A third, automated house joins in as a spoiler. Give **House Hagal** a colour: one cube at the bottom of each
+      Influence track, no troops in its garrison, its 3 Agents and the rest of its cubes in its supply. Remove the
+      3 Arrakeen cards marked **1P** from the House Hagal deck and shuffle it (the app's Rival deck does this for
+      you). It never scores nor collects rewards.
+    when: { players: { min: 2, max: 2 } }
+
+  - id: solo-rivals
+    title: Rivals (solo)
+    text: >
+      You face **2 Rivals**, each played by a Leader of which they only use the Signet Ring ability. Draw or choose
+      their Leaders (redraw one you are playing yourself). Give each a colour: one cube at the bottom of each Influence
+      track, **2 Agents** in its supply, the rest of its cubes in its supply, and **1 water**. Remove the cards marked
+      **2P** (the Reshuffle card and 3 Arrakeen cards) from the House Hagal deck and shuffle it (the app's Rival deck
+      does this for you).
+    choose: { pool: rival-leaders, count: 2 }
+    when: { players: { max: 1 } }
+
+  - id: solo-difficulty
+    title: Difficulty
+    text: >
+      Choose a difficulty. Insert both Rival **Swordmasters** into the Conflict deck under the number of cards it
+      gives: when that Conflict card is revealed, each Rival gains its third Agent. With a 5-Solari Mentat, put a
+      5 Solari token on the Mentat space. The **Rival on your left** takes the First Player marker.
+    choose: { pool: solo-difficulty, count: 1 }
+    when: { players: { max: 1 } }
+
+  - id: start
+    title: Ready to play
+    text: "Reveal the first Conflict card and draw 5 cards each: round 1 begins!"

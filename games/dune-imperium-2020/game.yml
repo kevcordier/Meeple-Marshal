@@ -1,0 +1,27 @@
+name: "Dune: Imperium"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 316554
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }
+age: 14
+solo: true
+complexity: medium   # BGG weight 3.08
+melodiceUrl: null
+website: https://www.direwolfdigital.com/dune-imperium/
+description: >
+  Lead a Great House of the Landsraad in the struggle for Arrakis. Combining
+  deck-building and worker placement, play cards to send your Agents across
+  the Imperium, win the favour of four Factions and fight over the spice.
+  By Paul Dennen (Dire Wolf, 2020).
+# Facts from BoardGameGeek (thing 316554). Publishers: original publisher only.
+released: 2020
+designers: [Paul Dennen]
+artists: [Clay Brooks, Derek Herring, Kenan Jackson, Brett Nienburg, Raul Ramos, Nate Storm]
+publishers: [Dire Wolf]
+tags: [sci-fi, worker-placement, deck-building, drafting, solo]
+# Rise of Ix and Immortality are played as a whole when owned; Bloodlines' Tech Module and the Epic game /
+# Go to 11 variants are optional modules (setup choices). Slugs shared with dune-imperium-uprising-2023.
+expansions:
+  - { slug: dune-imperium-rise-of-ix-2022, name: Rise of Ix, bggId: 342031 }
+  - { slug: dune-imperium-immortality-2022, name: Immortality, bggId: 367466 }
+  - { slug: dune-imperium-bloodlines-2025, name: Bloodlines, bggId: 426129 }

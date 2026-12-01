@@ -1,0 +1,43 @@
+# French translation. Title: official French edition (IELLO). Symbol names (Courants, Ivresse des profondeurs…)
+# are descriptive translations, not verified against the French rulebook.
+name: "The Crew : Mission Sous-Marine"
+description: >
+  Un jeu de plis coopératif joué comme une campagne de missions sous-marines :
+  répartissez les tâches, puis faites en sorte que le bon membre d'équipage
+  remporte les bons plis, avec un seul signal sonar chacun pour communiquer.
+  De Thomas Sing (KOSMOS, 2021).
+setup:
+  steps:
+    mission: { title: Choisir la mission, text: "Ouvrez le carnet de bord à la mission jouée (dans l'ordre de préférence : elles deviennent plus difficiles). Notez sa **difficulté** pour votre nombre de joueurs et ses symboles. Avec le symbole **Terrain inconnu**, tirez maintenant une carte couleur au hasard pour fixer la communication (1–3 normale, 4–6 Courants, 7–9 Ivresse des profondeurs ; retirez si c'est un sous-marin), puis remélangez-la." }
+    deal: { title: Distribuer les cartes, text: "Mélangez les **40 grandes cartes** (36 cartes couleur rose, bleu, vert et jaune de 1 à 9, plus 4 cartes sous-marin de 1 à 4) et distribuez-les toutes face cachée. À 3 joueurs, un joueur reçoit une carte de plus : une carte restera après le dernier pli." }
+    tonoja-rows: { title: Installer Tonoja, text: "Mettez le **sous-marin 4** de côté. Parmi les 39 autres cartes, posez **7 cartes face cachée** en ligne, puis **7 cartes face visible** par-dessus : cette double rangée est **Tonoja**, le troisième membre d'équipage." }
+    deal-two: { title: Distribuer les cartes, text: "Remélangez le sous-marin 4 avec les cartes restantes et distribuez-les : **13 cartes chacun**. Décidez où Tonoja « s'assoit » : elle joue à son tour comme un troisième membre d'équipage." }
+    sonar: { title: Jetons sonar et cartes de rappel, text: "Chaque joueur pose un **jeton sonar** face verte devant lui et garde une **carte de rappel** à portée de main. Les missions avec **Ivresse des profondeurs** utilisent des jetons communs (voir les règles)." }
+    distress: { title: Signal de détresse, text: "Posez le **jeton signal de détresse** face inactive à portée de main." }
+    tasks-deck: { title: Pioche de tâches, text: "Mélangez les **96 petites cartes tâche** en une pioche face cachée. Conseil : mettez de côté les tâches utilisées pour en découvrir de nouvelles, et ne les remélangez que quand la pioche est épuisée." }
+    draw-tasks: { title: Tirer les tâches, text: "Sauf indication contraire de la mission, piochez des tâches jusqu'à ce que leur difficulté (la valeur pour votre nombre de joueurs au dos ; **à 2 joueurs, prenez la valeur à 3**) fasse **exactement** la difficulté de la mission. Écartez toute carte qui ferait dépasser. Révélez-les une à une au centre." }
+    captain: { title: Capitaine, text: "Le joueur qui a le **sous-marin 4** l'annonce et prend le **jeton capitaine**. Le capitaine reste un membre d'équipage normal." }
+    assign-tasks: { title: Répartir les tâches, text: "En commençant par le capitaine puis dans le sens horaire, chacun prend une tâche à tour de rôle jusqu'à ce qu'il n'en reste plus. On ne peut passer **que** s'il y avait moins de tâches que de joueurs au départ. À 2 joueurs, le capitaine choisit aussi pour Tonoja. Les symboles de mission peuvent changer cela (choix libre, volontaires)." }
+    distress-choice: { title: Envoyer un signal de détresse ?, text: "Facultatif, avant toute communication : retournez le jeton de détresse sur sa face active et entourez la case détresse de la mission dans le carnet. Chacun passe une carte (pas un sous-marin) au même voisin (à gauche ou à droite, choisi ensemble). Le capitaine entame ensuite le premier pli." }
+score:
+  categories:
+    attempts: { label: Tentatives, hint: "Nombre de tentatives pour réussir la mission (comme dans le carnet de bord). Ajoutez 1 si la case détresse de la mission est entourée. Les redistributions pour une donne impossible ne comptent pas." }
+  tiebreakRule: >
+    The Crew est coopératif : tout l'équipage partage le même résultat, il n'y a pas d'égalité à départager.
+play:
+  turn:
+    communicate: { title: Avant le pli, text: "Qui a encore son jeton sonar peut communiquer maintenant (jamais pendant un pli) : montrez une carte couleur et placez le jeton en haut (la plus forte), au milieu (la seule) ou en bas (la plus faible de cette couleur)." }
+    lead: { title: Entame, text: "Le capitaine entame le premier pli ; ensuite, le gagnant du pli précédent entame. On peut entamer avec n'importe quelle carte, sous-marins compris." }
+    follow: { title: Fournir, text: "Dans le sens horaire, chacun joue une carte et **doit fournir la couleur demandée** (couleur ou sous-marin) s'il le peut. Sinon, il joue n'importe quelle carte. On n'est jamais obligé de gagner." }
+    tonoja: { title: Tour de Tonoja, text: "Le capitaine choisit, sans discussion, laquelle des cartes **visibles** de Tonoja elle joue. Retournez la carte dessous seulement après le pli." }
+    win: { title: Remporter le pli, text: "Le plus fort **sous-marin** gagne ; sans sous-marin, la plus forte carte de la couleur demandée gagne. Le gagnant prend le pli face cachée. Seul le dernier pli remporté peut être consulté." }
+    check: { title: Vérifier les tâches, text: "Retournez chaque tâche accomplie qui ne peut plus échouer. Toutes les tâches réussies : mission accomplie, notez le nombre de tentatives dans le carnet. Une tâche devenue impossible : la tentative échoue, redistribuez et recommencez." }
+  actions:
+    sonar: { title: Communiquer au sonar, tag: Une fois par tentative, text: "Avant un pli, posez une carte couleur (jamais un sous-marin) face visible : elle reste dans votre main. Jeton en haut = votre plus forte de cette couleur, au milieu = votre seule, en bas = votre plus faible. Prenez une carte de rappel, puis retournez le jeton sur sa face rouge. Il ne bouge plus, même si le message devient faux." }
+    distress-signal: { title: Signal de détresse, tag: Facultatif, text: "Au début d'une tentative, avant toute communication : chacun passe une carte (pas un sous-marin) au même voisin. Une fois activé, il reste actif toute la mission (passez une carte à chaque tentative si vous le souhaitez) et ajoute **1** aux tentatives notées." }
+    currents: { title: Courants, tag: Symbole, text: "Communiquez comme d'habitude, mais posez le jeton sonar face rouge **à côté** de la carte : l'équipage doit deviner s'il s'agit de votre plus forte, seule ou plus faible carte de cette couleur." }
+    rapture: { title: Ivresse des profondeurs, tag: Symbole, text: "Placez au centre **deux jetons sonar de moins** que de membres d'équipage (Tonoja compte). Chacun peut en prendre un sans rien dire et communiquer ; un joueur peut en utiliser plusieurs. Quand il n'y en a plus, plus de communication." }
+    unfamiliar-terrain: { title: Terrain inconnu, tag: Symbole, text: "Avant la distribution, tirez une carte couleur au hasard : 1–3 communication normale, 4–6 Courants, 7–9 Ivresse des profondeurs. Retirez si c'est un sous-marin. Remélangez-la avant de distribuer." }
+    real-time: { title: Mission en temps réel, tag: Symbole, text: "Une fois les tâches attribuées, lancez un minuteur (celui de l'application). Personne ne joue ni ne communique avant son départ. Si le temps est écoulé avant que toutes les tâches soient faites, la tentative échoue. Jouer sans minuteur est permis, au prix indiqué par la mission." }
+    volunteers: { title: Volontaires recherchés, tag: Symbole, text: "Le capitaine interroge chaque joueur une fois, dans le sens horaire : seules les réponses « Oui » ou « Non » sont permises. Le premier volontaire prend toutes les tâches (s'il en faut deux, ils se les partagent, au moins une chacun). Les tâches doivent être attribuées après un seul tour de questions." }
+    free-selection: { title: Choix libre des tâches, tag: Symbole, text: "Discutez librement de qui prend quelles tâches, sans révéler vos cartes. La répartition peut être inégale ; un joueur peut toutes les prendre." }

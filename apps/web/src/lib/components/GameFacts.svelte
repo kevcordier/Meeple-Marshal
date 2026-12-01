@@ -16,7 +16,7 @@
 		).filter(([, names]) => names.length)
 	);
 
-	const hasFacts = $derived(!!(game.released || credits.length || game.complexity || game.website || game.bggUrl));
+	const hasFacts = $derived(!!(game.released || credits.length || game.website || game.bggUrl));
 
 	/** Host name shown as the link text (the full URL stays in href) */
 	const websiteHost = $derived.by(() => {
@@ -39,12 +39,6 @@
 						<dd>{formatReleased(game.released, i18n.locale)}</dd>
 					</div>
 				{/if}
-				{#if game.complexity}
-					<div>
-						<dt>{t('game.facts.complexity')}</dt>
-						<dd>{t(`game.complexity.${game.complexity}`)}</dd>
-					</div>
-				{/if}
 				{#each credits as [key, names] (key)}
 					<div>
 						<dt>{tn(key, names.length)}</dt>
@@ -60,7 +54,10 @@
 				{#if game.bggUrl}
 					<div>
 						<dt>{t('game.facts.bgg')}</dt>
-						<dd><a href={game.bggUrl} target="_blank" rel="noopener noreferrer">boardgamegeek.com</a></dd>
+						<dd>
+							<a href={game.bggUrl} target="_blank" rel="noopener noreferrer">boardgamegeek.com</a>
+							{#if game.bggRank}<span class="rank">· {t('library.bggRank', { n: game.bggRank })}</span>{/if}
+						</dd>
 					</div>
 				{/if}
 			</dl>
@@ -83,6 +80,7 @@
 	}
 	dt { color: var(--muted); font-size: 0.8rem; }
 	dd { margin: 0; overflow-wrap: anywhere; }
+	.rank { color: var(--muted); white-space: nowrap; }
 	.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
 	.tags li {
 		padding: 0.1rem 0.6rem;

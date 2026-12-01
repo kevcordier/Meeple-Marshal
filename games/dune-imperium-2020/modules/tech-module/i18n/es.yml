@@ -1,0 +1,18 @@
+steps:
+  embassy:
+    title: Embajada ixiana
+    text: >
+      Coloca el tablero de la **Embajada ixiana** junto al tablero. Retira *CHOAM Transports* y las cinco losetas exclusivas
+      de Uprising (*Advanced Data Analysis, Forbidden Weapons, Ornithopter Fleet, Panopticon, Spy Drones*), baraja las demás
+      losetas de Tecnología bocabajo y repártelas lo más equitativamente posible en 3 pilas sobre sus espacios; gira la
+      loseta superior de cada una. Baraja las 2 cartas de Intriga y las 2 de Imperio del Módulo Tecnológico en sus mazos.
+  with-rise-of-ix:
+    title: Módulo Tecnológico con Rise of Ix
+    text: >
+      Con Rise of Ix, no uses la Embajada ixiana: baraja las losetas del Módulo Tecnológico (sin *CHOAM Transports* ni las
+      cinco exclusivas de Uprising) con las de Rise of Ix y repártelas lo más equitativamente posible en 3 pilas sobre el
+      tablero de Ix. La Negociación tecnológica funciona como siempre, pero no hay descuento del Alto Consejo. Baraja las
+      2 cartas de Intriga y las 2 de Imperio del Módulo Tecnológico en sus mazos.
+  kota-odax:
+    title: Kota Odax de Ix
+    text: "Con el Módulo Tecnológico, cualquier jugador puede tomar a Kota Odax de Ix como Líder (opcional)."

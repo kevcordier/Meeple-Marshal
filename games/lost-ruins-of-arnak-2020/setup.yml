@@ -2,24 +2,24 @@ pools:
   boards:
     - { id: bird, name: Bird Temple, description: "Recommended side for your first game." }
     - { id: snake, name: Snake Temple, description: "Expert side: different travel costs, assistant rescue and Dreadful Tales." }
-    - { id: owl, name: Owl Temple, expansion: twisted-paths, description: "Large day-side map: temple tiles that combine into extra idol slots, and a lantern as a 3rd research token." }
-    - { id: spider, name: Spider Temple, expansion: twisted-paths, description: "Large night-side map: dark tablets, altars and artifacts placed on the research track." }
+    - { id: owl, name: Owl Temple, expansion: lost-ruins-of-arnak-twisted-paths-2025, description: "Large day-side map: temple tiles that combine into extra idol slots, and a lantern as a 3rd research token." }
+    - { id: spider, name: Spider Temple, expansion: lost-ruins-of-arnak-twisted-paths-2025, description: "Large night-side map: dark tablets, altars and artifacts placed on the research track." }
   # Research track used with the main board (Bird or Snake side): the one printed on it, or a module laid over it
   temples:
     - { id: printed, name: Temple printed on the board, description: "No module: use the research track of the side shown." }
-    - { id: monkey, name: Monkey Temple, expansion: expedition-leaders, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
-    - { id: lizard, name: Lizard Temple, expansion: expedition-leaders, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
-    - { id: waterfall, name: Waterfall Temple, expansion: missing-expedition, description: "Research track module from The Missing Expedition: pools, hidden sites, shortcuts and 2 movable waterfall tiles that can block other players." }
-    - { id: tree, name: Tree Temple, expansion: missing-expedition, description: "Research track module from The Missing Expedition: idol rooms where you place unused idols to gain rewards." }
+    - { id: monkey, name: Monkey Temple, expansion: lost-ruins-of-arnak-expedition-leaders-2021, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
+    - { id: lizard, name: Lizard Temple, expansion: lost-ruins-of-arnak-expedition-leaders-2021, description: "Research track module from Expedition Leaders. Temple tiles can be bought lower down the track." }
+    - { id: waterfall, name: Waterfall Temple, expansion: lost-ruins-of-arnak-the-missing-expedition-2023, description: "Research track module from The Missing Expedition: pools, hidden sites, shortcuts and 2 movable waterfall tiles that can block other players." }
+    - { id: tree, name: Tree Temple, expansion: lost-ruins-of-arnak-the-missing-expedition-2023, description: "Research track module from The Missing Expedition: idol rooms where you place unused idols to gain rewards." }
   leaders:
-    - { id: explorer, name: The Explorer, expansion: expedition-leaders }
-    - { id: archaeologist, name: The Archaeologist, expansion: expedition-leaders }
-    - { id: mystic, name: The Mystic, expansion: expedition-leaders }
-    - { id: captain, name: The Captain, expansion: expedition-leaders }
-    - { id: professor, name: The Professor, expansion: expedition-leaders }
-    - { id: falconer, name: The Falconer, expansion: expedition-leaders }
-    - { id: mechanic, name: The Mechanic, expansion: missing-expedition }
-    - { id: journalist, name: The Journalist, expansion: missing-expedition }
+    - { id: explorer, name: The Explorer, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: archaeologist, name: The Archaeologist, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: mystic, name: The Mystic, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: captain, name: The Captain, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: professor, name: The Professor, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: falconer, name: The Falconer, expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
+    - { id: mechanic, name: The Mechanic, expansion: lost-ruins-of-arnak-the-missing-expedition-2023 }
+    - { id: journalist, name: The Journalist, expansion: lost-ruins-of-arnak-the-missing-expedition-2023 }
 
 steps:
   - id: board
@@ -64,7 +64,7 @@ steps:
     title: Twisted Paths
     text: >
       Shuffle the new Twisted Paths sites, guardians and assistants in with the base game ones.
-    when: { expansion: twisted-paths }
+    when: { expansion: lost-ruins-of-arnak-twisted-paths-2025 }
 
   - id: players
     title: Player components
@@ -81,7 +81,7 @@ steps:
       (see the leader's sheet for their specific setup).
     choose: { pool: leaders, perPlayer: 1 }
     # The Missing Expedition leaders (Mechanic, Journalist) join the pool if that expansion is owned.
-    when: { expansion: expedition-leaders }
+    when: { expansion: lost-ruins-of-arnak-expedition-leaders-2021 }
 
   - id: first-player
     title: First player and resources

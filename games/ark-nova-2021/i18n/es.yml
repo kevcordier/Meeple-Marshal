@@ -7,7 +7,7 @@ description: >
   Un juego de estrategia con cartas para 1 a 4 jugadores.
   De Mathias Wigge (Feuerland Spiele, 2021).
 expansions:
-  marine-worlds: Mundos Marinos
+  ark-nova-marine-worlds-2023: Mundos Marinos
 setup:
   pools:
     zoo-maps:

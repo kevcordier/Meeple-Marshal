@@ -40,9 +40,46 @@ export function formatReleased(value: string, locale: string): string {
 export const COMPLEXITIES = ['light', 'medium', 'hard'] as const;
 export type Complexity = (typeof COMPLEXITIES)[number];
 
+/**
+ * Complexity level of a BoardGameGeek average weight (1–5), with the rule of thumb of `games/README.md`:
+ * below 2 → light, 2 to 3.5 → medium, above 3.5 → hard. `undefined` when there is no weight (nobody voted).
+ */
+export function complexityFromWeight(weight: number | undefined): Complexity | undefined {
+  if (!weight || !Number.isFinite(weight) || weight <= 0) return undefined;
+  if (weight < 2) return 'light';
+  return weight <= 3.5 ? 'medium' : 'hard';
+}
+
+/** Order of a complexity level, from 0 (light) to 2 (hard) */
+export const complexityRank = (c: Complexity): number => COMPLEXITIES.indexOf(c);
+
+/**
+ * Tag vocabulary of the app (`tags:` in `game.yml`, translated by the web i18n files under `tags.<id>`).
+ * Ids outside the vocabulary still work in game files (shown humanized).
+ */
+export const TAGS = [
+  'worker-placement', 'deck-building', 'engine-building', 'area-control', 'set-collection', 'tile-placement',
+  'cooperative', 'solo', 'drafting', 'dice', 'exploration', 'adventure', 'economic', 'card-game', 'family', 'party',
+  'strategy', 'abstract', 'fantasy', 'sci-fi', 'historical', 'puzzle', 'push-your-luck', 'hand-management',
+  'resource-management', 'route-building', 'legacy', 'campaign', 'deduction', 'bluffing', 'hidden-roles',
+  'negotiation', 'trading', 'trick-taking', 'roll-and-write', 'real-time', 'wargame', 'mythology', 'horror', 'animals',
+  'racing',
+] as const;
+
 /** BoardGameGeek page of a game or an expansion from its BGG id. */
 export function bggUrl(bggId: number): string {
   return `https://boardgamegeek.com/boardgame/${bggId}`;
+}
+
+/**
+ * BGG id typed by a user: a bare id ("230802") or the URL of a BGG game or expansion page
+ * ("https://boardgamegeek.com/boardgame/230802/azul"). Undefined when no positive id is found.
+ */
+export function parseBggId(input: string): number | undefined {
+  const text = input.trim();
+  const match = /^\d+$/.test(text) ? text : /boardgame(?:expansion)?\/(\d+)/i.exec(text)?.[1];
+  const id = match ? Number(match) : NaN;
+  return Number.isSafeInteger(id) && id > 0 ? id : undefined;
 }
 
 /** Fallback label of a tag id missing from the UI vocabulary: "push-your-luck" → "Push your luck". */

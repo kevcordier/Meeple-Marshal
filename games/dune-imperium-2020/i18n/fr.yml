@@ -1,0 +1,335 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Dune : Imperium"
+description: >
+  Dirigez une Grande Maison du Landsraad dans la lutte pour Arrakis. Mêlant
+  construction de deck et pose d'ouvriers, jouez vos cartes pour envoyer vos
+  Agents à travers l'Imperium, gagnez la faveur de quatre Factions et
+  disputez-vous l'épice.
+  De Paul Dennen (Dire Wolf, 2020).
+expansions:
+  dune-imperium-rise-of-ix-2022: "L'Avènement d'Ix"
+  dune-imperium-immortality-2022: Immortalité
+  dune-imperium-bloodlines-2025: Bloodlines
+
+setup:
+  pools:
+    leaders:
+      paul-atreides: { name: Paul Atréides, description: "Conseillé pour une première partie." }
+      leto-atreides: { name: Duc Leto Atréides }
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen, description: "Choisissez secrètement 2 des 4 jetons Baron Harkonnen et posez-les face cachée sur votre Leader ; rangez les 2 autres sans les montrer." }
+      glossu-rabban: { name: "Glossu « la Bête » Rabban", description: "Conseillé pour une première partie." }
+      memnon-thorvald: { name: Comte Memnon Thorvald, description: "Conseillé pour une première partie." }
+      ariana-thorvald: { name: Comtesse Ariana Thorvald }
+      ilban-richese: { name: Comte Ilban Richese, description: "Conseillé pour une première partie." }
+      helena-richese: { name: Helena Richese }
+      armand-ecaz: { name: Archiduc Armand Ecaz }
+      ilesa-ecaz: { name: Ilesa Ecaz }
+      rhombur-vernius: { name: Prince Rhombur Vernius }
+      tessia-vernius: { name: Tessia Vernius, description: "Prend les 4 jetons Fouineur." }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Utilise sa capacité de départ une fois que chacun a pioché ses cartes Intrigue de départ." }
+      yuna-moritani: { name: Princesse Yuna Moritani }
+      chani: { name: Chani, description: "Placez le jeton Tactique sur la case de sa piste correspondant au nombre de joueurs." }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek: { name: Esmar Tuek, description: "Placez l'espace de plateau Sietch de Tuek près du plateau : c'est un espace Faiseur." }
+      piter-de-vries: { name: Piter de Vries, description: "Mélangez ses 12 cartes Intrigues tordues pour en former une pioche à part." }
+      steersman-yrkoon: { name: "Timonier Y'rkoon", description: "Prend les cartes Navigation, sans celle qui place ou rappelle un Espion." }
+    rival-leaders:
+      leto-atreides: { name: Duc Leto Atréides }
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen }
+      glossu-rabban: { name: "Glossu « la Bête » Rabban", description: "Conseillé pour une première partie solo." }
+      memnon-thorvald: { name: Comte Memnon Thorvald, description: "Conseillé pour une première partie solo." }
+      ariana-thorvald: { name: Comtesse Ariana Thorvald }
+      ilban-richese: { name: Comte Ilban Richese }
+      rhombur-vernius: { name: Prince Rhombur Vernius, description: "Sa Chevalière acquiert une tuile Technologie s'il le peut, sinon place un Négociateur." }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Sa Chevalière paie toujours 1 épice, s'il en a, pour déplacer son Cargo." }
+      esmar-tuek: { name: Esmar Tuek, description: "Ne placez pas le Sietch de Tuek. Sa Chevalière prend l'épice bonus de l'espace qui en a le plus (le plus d'épice au total en cas d'égalité) ; sans épice bonus nulle part, elle ne fait rien." }
+      piter-de-vries: { name: Piter de Vries }
+    solo-difficulty:
+      mercenary: { name: Mercenaire (Novice), description: "Vous commencez avec 1 Solari et 1 épice de plus. Les Rivaux commencent sans troupe en garnison ; leurs Maîtres d'armes sont sous la 5e carte Conflit." }
+      sardaukar: { name: Sardaukar (Vétéran), description: "Le Mentat coûte 5 Solaris. Les Rivaux commencent avec 3 troupes en garnison et 1 carte Intrigue ; leurs Maîtres d'armes sont sous la 4e carte Conflit." }
+      mentat: { name: Mentat (Expert), description: "Comme Sardaukar, mais les Maîtres d'armes des Rivaux sont sous la 3e carte Conflit, et les Rivaux appliquent le Déploiement expert." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Expert+), description: "Comme Mentat, et vous ne pouvez jamais gagner votre Maître d'armes." }
+    tech-module-choice:
+      no-tech-module: { name: Sans le Module Tech }
+      tech-module: { name: Avec le Module Tech, description: "La technologie ixienne achetée avec de l'épice à l'Ambassade ixienne, des cartes supplémentaires et Kota Odax d'Ix comme Leader." }
+    epic-game-mode:
+      standard-game: { name: Partie standard, description: "Le premier à 10 PV." }
+      epic-game: { name: Partie épique, description: "Plus longue et plus exigeante : aucune carte Conflit I, 5 cartes Conflit III, le premier à 12 PV." }
+    go-to-11-variant:
+      standard-goal: { name: Objectif standard, description: "L'objectif habituel en points de victoire." }
+      go-to-11: { name: "Jusqu'à 11", description: "Un point de victoire de plus à atteindre, pour laisser aux decks Tleilaxu le temps de se développer." }
+  steps:
+    board:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau au centre de la table. Couchez le **Mentat** sur l'espace Mentat, et posez les **4 jetons
+        Alliance** sur les cases indiquées des pistes d'Influence de l'Empereur, de la Guilde spatiale, du Bene
+        Gesserit et des Fremen.
+    rise-of-ix:
+      title: "L'Avènement d'Ix"
+      text: |
+        - Posez le **plateau additionnel CHOAM** sur le coin supérieur droit du plateau, sur les espaces d'origine du
+          Landsraad et de la CHOAM (il ajoute la piste de Transport, Cuirassé, Négociation tech., Livraison
+          interstellaire et Contrebande).
+        - Placez le **plateau d'Ix** à côté du plateau. Mélangez les **18 tuiles Technologie** face cachée en 3 piles de
+          6 sur ses emplacements et retournez la tuile du dessus de chaque pile.
+        - Ajoutez ses **4 cartes Conflit** (2 Conflit I, 1 Conflit II, 1 Conflit III) aux autres avant de former la
+          pioche Conflit : une carte Conflit III restera désormais dans la boîte.
+        - Mélangez ses **17 cartes Intrigue** dans la pioche Intrigue et ses **35 cartes Imperium** dans la pioche
+          Imperium.
+        - Chaque joueur prend ses **2 cuirassés** (dans sa réserve) et pose son disque **Cargo** sur la case du bas de
+          la piste de Transport.
+    immortality:
+      title: Immortalité
+      text: |
+        - Placez le **plateau Bene Tleilax** au-dessus de la rangée Imperium, avec **2 épices** de la banque sur la 4e
+          case de la piste Tleilaxu.
+        - Formez la **rangée Tleilaxu** : la carte *Forces reconquises* à gauche, la pioche Tleilaxu mélangée face
+          cachée et **2 cartes** face visible.
+        - Couvrez la Station de recherche avec le **plateau additionnel Station de recherche**.
+        - Mélangez ses **30 cartes Imperium** dans la pioche Imperium et ses **15 cartes Intrigue** dans la pioche
+          Intrigue.
+        - Chaque joueur prend un jeton **Atomiques familiales** et ses 2 nouveaux disques : un sur la case la plus à
+          gauche de la piste Tleilaxu, un sur la case la plus à gauche de la piste de Recherche. Dans son deck de
+          départ, il remplace les deux *Dune, la planète désertique* par les 2 *Expérimentation*.
+    bloodlines:
+      title: Bloodlines
+      text: |
+        - Prenez les **7 Commandants Sardaukar** d'un seul type (bois ou plastique). Posez-en un sur chacun de ces
+          espaces, en laissant la place pour un Agent : **Conspirer, Richesse, Replier l'espace, Haut Conseil et
+          Rallier des troupes**. À 4 joueurs, posez-en un sixième sur **Hall de l'oratoire** ; sinon remettez-le dans la
+          boîte. Le dernier va à la banque.
+        - Avec L'Avènement d'Ix, son plateau additionnel couvre Rallier des troupes et Hall de l'oratoire : posez un
+          Commandant sur **Cuirassé** à la place et, à 4 joueurs, un sur **Négociation tech.**
+        - Mélangez les **Compétences de Commandant Sardaukar** face cachée, sans les 2 *Féroce*, et retournez-en **4**.
+        - N'ajoutez **pas** ses 2 cartes Conflit. Mélangez ses cartes Intrigue et Imperium dans leurs pioches, sans
+          celles marquées pour le Module CHOAM ou Tech et sans ces cartes propres à Uprising : Intrigue *False Orders,
+          Grasp Arrakis, Insider Information, Ripples in the Sand, Sleeper Unit* ; Imperium *Arrakis Observer,
+          Eliminate Allies, Holy War, Intelligence Training (×2), Pointing the Way, Shrouded Counsel* (noms anglais).
+    tech-module-choice:
+      title: Module Tech (Bloodlines)
+      text: >
+        Mini-extension facultative de Bloodlines (technologie ixienne), combinable avec L'Avènement d'Ix et les autres
+        modules.
+    epic-game-mode:
+      title: "Partie épique (L'Avènement d'Ix)"
+      text: "Mode facultatif de L'Avènement d'Ix pour une partie multijoueur plus longue et plus intense. Il est combinable avec Immortalité."
+    go-to-11-variant:
+      title: "Jusqu'à 11 (Immortalité)"
+      text: >
+        Variante facultative d'Immortalité pour une partie un peu plus longue, conseillée aux joueurs aguerris et en
+        tournoi.
+    conflict-deck:
+      title: Pioche Conflit
+      text: |
+        Triez les cartes Conflit selon leur dos et formez une pioche de **10 cartes** sur son emplacement, de bas en
+        haut :
+
+        - **4 cartes Conflit III**, mélangées ;
+        - **5 cartes Conflit II**, tirées au hasard ;
+        - **1 carte Conflit I**, tirée au hasard.
+
+        Rangez les cartes Conflit inutilisées dans la boîte sans les regarder.
+    cards:
+      title: Pioches de cartes
+      text: >
+        Mélangez la pioche Intrigue et placez-la face cachée à côté du plateau. Mélangez la pioche Imperium, placez-la
+        face cachée et révélez **5 cartes** pour former la rangée Imperium. À côté, formez les trois piles de Réserve :
+        *Contact d'Arrakis*, *L'épice doit couler* et *Replier l'espace*.
+    leaders:
+      title: Leaders
+      text: >
+        Chaque joueur prend un Leader (choisi ou tiré au hasard). Les Leaders affichent 1 à 3 icônes de complexité après
+        leur nom : prenez un Leader à une icône pour une première partie. Pour l'histoire, évitez deux Leaders de la
+        même Maison.
+    bank:
+      title: Deck de départ et banque
+      text: >
+        Chaque joueur mélange son **deck de départ de 10 cartes** et le pose face cachée à gauche de son Leader, puis
+        prend **1 eau**. Formez la banque avec les Solaris, l'épice et le reste de l'eau. Les ressources ne sont pas
+        limitées : remplacez-les si besoin.
+    player-colours:
+      title: Matériel des joueurs
+      text: |
+        Chaque joueur choisit une couleur et en prend tout le matériel :
+
+        - **2 Agents** sur votre Leader ; votre troisième Agent (le **Maître d'armes**) attend à côté du plateau.
+        - Un disque sur la piste de Score comme **marqueur de Score** : sur **1** à 4 joueurs, sinon sur 0.
+        - Votre **marqueur de Combat** sur la case 0 de la piste de Combat.
+        - **4 cubes** sur la case du bas des quatre pistes d'Influence.
+        - Les **12 autres cubes** sont vos troupes : mettez-en **3** dans la garnison la plus proche de vous.
+        - Gardez votre jeton Conseiller et vos 3 marqueurs de Contrôle dans votre réserve, à la vue de tous.
+    first-player:
+      title: Premier joueur
+      text: "Tirez au hasard un premier joueur : il prend le marqueur Premier joueur."
+    two-player-rival:
+      title: Maison Hagal (deux joueurs)
+      text: >
+        Une troisième maison, automatisée, joue les trouble-fêtes. Donnez une couleur à la **Maison Hagal** : un cube en
+        bas de chaque piste d'Influence, aucune troupe en garnison, ses 3 Agents et le reste de ses cubes dans sa
+        réserve. Retirez les 3 cartes Arrakeen marquées **1P** de la pioche Maison Hagal et mélangez-la (la pioche Rival
+        de l'application le fait pour vous). Elle ne marque jamais de points et ne collecte rien.
+    solo-rivals:
+      title: Rivaux (solo)
+      text: >
+        Vous affrontez **2 Rivaux**, chacun joué par un Leader dont ils n'utilisent que la capacité de Chevalière. Tirez
+        ou choisissez leurs Leaders (retirez-en un que vous jouez vous-même). Donnez-leur chacun une couleur : un cube
+        en bas de chaque piste d'Influence, **2 Agents** dans sa réserve, le reste de ses cubes dans sa réserve, et
+        **1 eau**. Retirez les cartes marquées **2P** (la carte Rémélanger et 3 cartes Arrakeen) de la pioche Maison
+        Hagal et mélangez-la (la pioche Rival de l'application le fait pour vous).
+    solo-difficulty:
+      title: Difficulté
+      text: >
+        Choisissez une difficulté. Glissez les deux **Maîtres d'armes** des Rivaux dans la pioche Conflit sous le nombre
+        de cartes qu'elle indique : quand cette carte Conflit est révélée, chaque Rival gagne son troisième Agent. Avec
+        un Mentat à 5 Solaris, posez un jeton de 5 Solaris sur l'espace Mentat. Le **Rival à votre gauche** prend le
+        marqueur Premier joueur.
+    start:
+      title: Prêts à jouer
+      text: "Révélez la première carte Conflit et piochez 5 cartes chacun : la manche 1 commence !"
+
+score:
+  categories:
+    victory-points: { label: Points de victoire, hint: "Position finale de votre marqueur sur la piste de Score, après les cartes Intrigue de fin de partie" }
+  tiebreakRule: >
+    Les joueurs à égalité comparent, dans cet ordre, jusqu'à ce que l'un d'eux en ait plus : l'**épice**, puis les
+    **Solaris**, puis l'**eau**, puis les **troupes en garnison** (les cuirassés ne comptent pas).
+
+play:
+  turn:
+    round-start:
+      title: 1. Début de manche
+      text: >
+        Révélez la carte Conflit du dessus. Si vous contrôlez le lieu qu'elle nomme, vous pouvez déployer 1 troupe de
+        votre réserve dans le Conflit. Chacun pioche **5 cartes**.
+    ix-round-start: { title: Tuiles Technologie, text: "Remettez face visible vos tuiles Technologie retournées." }
+    player-turns:
+      title: 2. Tours des joueurs
+      text: >
+        À partir du premier joueur, en sens horaire : un **tour d'Agent** (jouer une carte, envoyer un Agent) ou un
+        **tour de Révélation**. Une fois révélé, vous passez vos tours jusqu'à ce que tout le monde ait révélé.
+    house-hagal:
+      title: Tours de la Maison Hagal
+      text: >
+        Après **chaque tour d'Agent du premier joueur**, la Maison Hagal envoie un Agent s'il lui en reste : révélez
+        des cartes Maison Hagal jusqu'à ce que l'une nomme un espace libre. Sur un espace de Combat, elle déploie aussi
+        jusqu'à 2 troupes de sa garnison.
+    rivals:
+      title: Tours des Rivaux
+      text: >
+        Chaque Rival joue des tours d'Agent dans l'ordre du tour tant qu'il a des Agents : révélez des cartes Maison
+        Hagal jusqu'à ce que l'une nomme un espace libre qu'il peut utiliser. Il ne joue jamais de tour de Révélation.
+        Il dépense 3 Intrigues, 3 eaux, 7 Solaris ou 7 épices contre 1 PV dès qu'il le peut.
+    combat:
+      title: 3. Combat
+      text: >
+        Les Rivaux ayant des troupes dans le Conflit révèlent chacun une carte Maison Hagal et ajoutent ses épées. À
+        partir du premier joueur, ceux qui ont des troupes dans le Conflit jouent des Intrigues de Combat ou passent,
+        jusqu'à ce que tous passent à la suite. Récompenses selon la force (3e place seulement à 4 joueurs) ; une égalité
+        pour la première place donne la deuxième récompense aux ex aequo. Les troupes retournent en réserve.
+    ix-dreadnoughts:
+      title: Cuirassés après le combat
+      text: >
+        Les cuirassés ne retournent jamais en réserve. Le vainqueur ayant un cuirassé dans le Conflit **doit** en poser
+        un sur un lieu de Contrôle sans cuirassé (jusqu'à la fin du Combat suivant) ; ses autres cuirassés et ceux des
+        perdants retournent en garnison. Les cuirassés qui contrôlaient un lieu depuis la manche précédente rentrent en
+        garnison maintenant.
+    makers:
+      title: 4. Faiseurs
+      text: "Posez 1 épice bonus sur chaque espace Faiseur (La grande plaine, Bassin de Hagga, Bassin impérial) sans Agent."
+    recall:
+      title: 5. Rappel
+      text: >
+        Quelqu'un à **10 PV ou plus** ou pioche Conflit vide : fin de partie (Intrigues de fin de partie, puis le plus de
+        PV gagne). Sinon remettez le Mentat sur son espace, rappelez les Agents et passez le marqueur Premier joueur en
+        sens horaire.
+  actions:
+    conspire: { title: Conspirer, tag: Empereur, text: "Payez 4 épices : +1 Influence Empereur, 5 Solaris, 2 troupes, 1 carte Intrigue." }
+    wealth: { title: Richesse, tag: Empereur, text: "+1 Influence Empereur, 2 Solaris." }
+    heighliner: { title: Long-courrier, tag: Guilde spatiale, text: "Espace de Combat. Payez 6 épices : +1 Influence Guilde, 5 troupes, 2 eaux." }
+    foldspace: { title: "Replier l'espace", tag: Guilde spatiale, text: "+1 Influence Guilde, acquérez une carte *Replier l'espace*." }
+    selective-breeding: { title: Sélection génétique, tag: Bene Gesserit, text: "Payez 2 épices : +1 Influence Bene Gesserit, écartez une carte pour piocher 2 cartes." }
+    secrets: { title: Secrets, tag: Bene Gesserit, text: "+1 Influence Bene Gesserit, 1 carte Intrigue ; chaque adversaire ayant 4 Intrigues ou plus vous en donne une au hasard." }
+    hardy-warriors: { title: Guerriers endurcis, tag: Fremen, text: "Espace de Combat. Payez 1 eau : +1 Influence Fremen, 2 troupes." }
+    stillsuits: { title: Distilles, tag: Fremen, text: "Espace de Combat. +1 Influence Fremen, 1 eau." }
+    hall-of-oratory: { title: "Hall de l'oratoire", tag: Landsraad, text: "1 troupe ; +1 Persuasion lors de votre tour de Révélation." }
+    high-council: { title: Haut Conseil, tag: Landsraad, text: "Une fois par partie. Payez 5 Solaris : prenez un siège au Conseil, +2 Persuasion à chacun de vos tours de Révélation." }
+    mentat: { title: Mentat, tag: Landsraad, text: "Payez 2 Solaris : piochez une carte et prenez le Mentat comme Agent supplémentaire cette manche." }
+    rally-troops: { title: Rallier des troupes, tag: Landsraad, text: "Payez 4 Solaris : 4 troupes." }
+    swordmaster: { title: "Maître d'armes", tag: Landsraad, text: "Une fois par partie. Payez 8 Solaris : gagnez votre troisième Agent, utilisable dès cette manche." }
+    dreadnought: { title: Cuirassé, tag: Landsraad, text: "Payez 3 Solaris : mettez en service un cuirassé et/ou acquérez une Technologie." }
+    tech-negotiation: { title: Négociation tech., tag: Landsraad, text: "Acquérez une Technologie à -1 épice, ou placez un Négociateur sur Ix ; +1 Persuasion lors de votre tour de Révélation." }
+    arrakeen: { title: Arrakeen, tag: Ville, text: "Espace de Combat. 1 troupe, piochez une carte. Contrôleur : +1 Solari." }
+    carthag: { title: Carthag, tag: Ville, text: "Espace de Combat. 1 troupe, 1 carte Intrigue. Contrôleur : +1 Solari." }
+    research-station: { title: Station de recherche, tag: Ville, text: "Espace de Combat. Payez 2 eaux : piochez 3 cartes." }
+    research-station-immortality: { title: Station de recherche, tag: Ville, text: "Espace de Combat. Payez 2 eaux : piochez 2 cartes et Recherche." }
+    sietch-tabr: { title: Sietch Tabr, tag: Ville, text: "Espace de Combat. Requiert 2 Influence Fremen : 1 troupe, 1 eau." }
+    imperial-basin: { title: Bassin impérial, tag: Commerce de l'épice, text: "Espace de Combat. 1 épice + épice bonus. Contrôleur : +1 épice." }
+    hagga-basin: { title: Bassin de Hagga, tag: Commerce de l'épice, text: "Espace de Combat. Payez 1 eau : 2 épices + épice bonus." }
+    the-great-flat: { title: La grande plaine, tag: Commerce de l'épice, text: "Espace de Combat. Payez 2 eaux : 3 épices + épice bonus." }
+    secure-contract: { title: Sécuriser un contrat, tag: Commerce de l'épice, text: "3 Solaris." }
+    sell-melange: { title: Vendre du mélange, tag: Commerce de l'épice, text: "Payez de 2 à 5 épices contre les Solaris indiqués (un échange par tour)." }
+    interstellar-shipping: { title: Livraison interstellaire, tag: Commerce de l'épice, text: "Requiert 2 Influence Guilde spatiale : déplacez deux fois votre Cargo." }
+    smuggling: { title: Contrebande, tag: Commerce de l'épice, text: "1 Solari et déplacez votre Cargo." }
+
+automa:
+  name: Maison Hagal
+  intro: >
+    Tour d'Agent : révélez une carte et envoyez l'Agent du Rival sur l'espace qu'elle nomme. Si cet espace est occupé
+    (ou si la carte ne s'applique pas), révélez la suivante. Le Rival ignore les coûts et effets de l'espace et ne gagne
+    que ce qu'indique la carte ; sur un espace de Combat, il déploie aussi jusqu'à 2 troupes de sa garnison. Combat :
+    pour chaque Rival ayant des troupes dans le Conflit, révélez une carte et ajoutez seulement ses **épées** à sa force.
+  cards:
+    conspire-1: &conspire { title: Conspirer, text: "+1 Influence Empereur. Recrute 2 troupes dans sa garnison. **Épées : 4**" }
+    conspire-2: *conspire
+    wealth-1: { title: Richesse, text: "+1 Influence Empereur. **Épées : 3**" }
+    heighliner-1: { title: Long-courrier, text: "Espace de Combat. +1 Influence Guilde spatiale. Recrute 3 troupes et les déploie. **Épées : 6**" }
+    foldspace-1: &foldspace { title: "Replier l'espace", text: "+1 Influence Guilde spatiale. **Épées : 1**" }
+    foldspace-2: *foldspace
+    selective-breeding-1: &breeding { title: Sélection génétique, text: "+1 Influence Bene Gesserit. **Épées : 2**" }
+    selective-breeding-2: *breeding
+    secrets-1: { title: Secrets, text: "+1 Influence Bene Gesserit. **Épées : 1**" }
+    hardy-warriors-1: { title: Guerriers endurcis, text: "Espace de Combat. +1 Influence Fremen. Recrute 2 troupes et les déploie. **Épées : 5**" }
+    stillsuits-1: &stillsuits { title: Distilles, text: "Espace de Combat. +1 Influence Fremen. **Épées : 4**" }
+    stillsuits-2: *stillsuits
+    rally-troops-1: &rally { title: Rallier des troupes, text: "Recrute 4 troupes dans sa garnison. **Épées : 3**" }
+    rally-troops-2: *rally
+    hall-of-oratory-1: &hall { title: "Hall de l'oratoire", text: "Recrute 1 troupe dans sa garnison. **Épées : 0**" }
+    hall-of-oratory-2: *hall
+    carthag-1: &carthag { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. **Épées : 0**" }
+    carthag-2: *carthag
+    carthag-3: *carthag
+    carthag-2p-1: *carthag
+    carthag-2p-2: *carthag
+    carthag-2p-3: *carthag
+    harvest-spice-1: &harvest { title: "Récolter l'épice", text: "Espace de Combat. Va sur l'espace Faiseur libre (Bassin impérial, Bassin de Hagga, La grande plaine) ayant le plus d'épice bonus (le plus d'épice au total en cas d'égalité) ; sans épice bonus sur un espace Faiseur libre, révélez la carte suivante. Solo : le Rival prend toute l'épice de l'espace. Deux joueurs : remettez l'épice bonus à la banque. **Épées : 2**" }
+    harvest-spice-2: *harvest
+    harvest-spice-3: *harvest
+    harvest-spice-4: *harvest
+    harvest-spice-5: *harvest
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. Le Rival utilise la capacité **Chevalière** de son Leader. **Épées : 1**" }
+    arrakeen-1p-2: *arrakeen1
+    arrakeen-1p-3: *arrakeen1
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. **Épées : 1**" }
+    arrakeen-2p-2: *arrakeen2
+    arrakeen-2p-3: *arrakeen2
+    reshuffle: { title: Rémélanger, text: "Mélangez toutes les cartes Maison Hagal pour former une nouvelle pioche, puis révélez la carte suivante." }
+    interstellar-shipping: { title: Livraison interstellaire, text: "Avec 2 Influence Guilde spatiale ou plus : déplace deux fois son Cargo. Sinon, révélez la carte suivante. **Épées : 3**" }
+    interstellar-shipping-foldspace: { title: "Livraison interstellaire / Replier l'espace", text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Replier l'espace, +1 Influence Guilde spatiale. **Épées : 2**" }
+    interstellar-shipping-smuggling: { title: Livraison interstellaire / Contrebande, text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Contrebande, déplace une fois son Cargo. **Épées : 2**" }
+    tech-negotiation-1: &technego { title: Négociation tech., text: "Acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction ; sinon il place une troupe de sa réserve sur Ix comme Négociateur. **Épées : 0**" }
+    tech-negotiation-2: *technego
+    dreadnought-1p-1: &dread1 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé dans sa garnison et acquiert une Technologie. **Épées : 3**" }
+    dreadnought-1p-2: *dread1
+    dreadnought-2p-1: &dread2 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé et recrute 2 troupes, dans sa garnison. **Épées : 3**" }
+    dreadnought-2p-2: *dread2
+    research-station: { title: Station de recherche, text: "Espace de Combat. Avance de 2 cases sur la piste Tleilaxu. **Épées : 0**" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de **gauche** de la rangée Tleilaxu et remplacez-la. **Épées : 0**" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de **droite** de la rangée Tleilaxu et remplacez-la. **Épées : 0**" }
+    carthag-tleilaxu: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. **Épées : 0**" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Seulement si un joueur joue Esmar Tuek (sinon révélez la carte suivante). Si le Sietch de Tuek est libre et porte de l'épice bonus, le Rival y va : en solo, il prend 1 épice plus le bonus ; à deux joueurs, le bonus retourne à la banque. Sinon révélez la carte suivante. **Épées : 2**" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Acquérir une Tech., text: "Seulement avec le Module Tech (sinon révélez la carte suivante). Si le Rival a son Maître d'armes, il acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction. Puis révélez la carte suivante pour son Agent. **Épées : 1**" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

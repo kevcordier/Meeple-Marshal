@@ -15,8 +15,8 @@ categories:
   - { id: cities, label: Cities, hint: "Conquest scenarios: 7 per city you lead, 4 per other city with your Shield on its card; +5 to the Greatest City Conqueror (+2 if tied)" }
   - { id: cities-conquered, label: Cities conquered, multiplier: 10, hint: "Solo and cooperative: 10 per conquered city" }
   - { id: mission, label: Mission bonus, hint: "Solo and cooperative: +15 if all cities are conquered; +30 per round left before the limit; +1 per card left in the Dummy's Deed deck; +5 if the End of the Round was not announced yet; cooperative: +10 if every player leads a city" }
-  - { id: faction-tokens, label: Faction tokens, expansion: shades-of-tezla, hint: 1 per unused faction token at the end }
-  - { id: quests, label: Quest points, expansion: apocalypse-dragon, hint: "Greatest Quester variant: 1 per quest point, +3 to the player with the most (+1 if tied)" }
+  - { id: faction-tokens, label: Faction tokens, expansion: mage-knight-board-game-shades-of-tezla-expansion-2015, hint: 1 per unused faction token at the end }
+  - { id: quests, label: Quest points, expansion: mage-knight-the-apocalypse-dragon-2026, hint: "Greatest Quester variant: 1 per quest point, +3 to the player with the most (+1 if tied)" }
   - { id: scenario-bonus, label: Other scenario points, hint: "Expansion scenarios: Greatest Enemy, Greatest Slayer, Restorer, Ascender, Relic Hunter, relic pieces, Volkare bonus…" }
 tiebreakers: []
 tiebreakRule: >

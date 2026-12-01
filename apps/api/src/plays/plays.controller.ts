@@ -1,6 +1,8 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
 import type { Locale } from '@ubc/shared';
 import { z } from 'zod';
+import { AuthService } from '../auth/auth.service.js';
+import { SessionToken } from '../auth/session.js';
 import { Lang } from '../common/i18n.js';
 import { ZodPipe } from '../common/zod.pipe.js';
 import { PlaysService } from './plays.service.js';
@@ -29,36 +31,55 @@ const listQuery = z.object({
   limit: z.coerce.number().int().positive().max(500).optional(),
 });
 
+/** `:username` is a BGG username (anonymous history) or `@me` (the signed-in account) */
 @Controller('plays/:username')
 export class PlaysController {
-  constructor(private readonly plays: PlaysService) {}
+  constructor(
+    private readonly plays: PlaysService,
+    private readonly auth: AuthService,
+  ) {}
+
+  private async owner(username: string, token?: string) {
+    return (await this.auth.resolveOwner(username, token)).key;
+  }
 
   @Get()
-  list(
+  async list(
     @Param('username') username: string,
     @Query(new ZodPipe(listQuery)) query: z.infer<typeof listQuery>,
+    @SessionToken() token: string | undefined,
     @Lang() locale: Locale,
   ) {
-    return this.plays.list(username, query.game, locale, query.limit);
+    return this.plays.list(await this.owner(username, token), query.game, locale, query.limit);
   }
 
   @Get('stats')
-  stats(@Param('username') username: string, @Query('game') game: string | undefined, @Lang() locale: Locale) {
-    return this.plays.stats(username, game || undefined, locale);
+  async stats(
+    @Param('username') username: string,
+    @Query('game') game: string | undefined,
+    @SessionToken() token: string | undefined,
+    @Lang() locale: Locale,
+  ) {
+    return this.plays.stats(await this.owner(username, token), game || undefined, locale);
   }
 
   @Post()
-  add(
+  async add(
     @Param('username') username: string,
     @Body(new ZodPipe(playRequest)) body: z.infer<typeof playRequest>,
+    @SessionToken() token: string | undefined,
     @Lang() locale: Locale,
   ) {
-    return this.plays.add(username, body, locale);
+    return this.plays.add(await this.owner(username, token), body, locale);
   }
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('username') username: string, @Param('id', new ZodPipe(z.uuid())) id: string) {
-    return this.plays.delete(username, id);
+  async remove(
+    @Param('username') username: string,
+    @Param('id', new ZodPipe(z.uuid())) id: string,
+    @SessionToken() token: string | undefined,
+  ) {
+    return this.plays.delete(await this.owner(username, token), id);
   }
 }

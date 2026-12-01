@@ -8,7 +8,6 @@ solo: false
 complexity: medium   # BGG weight ≈ 2.3 (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/catan-1995/
 website: https://www.catan.com/catan
-coverCredit: Box art © Catan GmbH / Catan Studio
 description: >
   Settle the island of Catan: roll the dice to harvest brick, lumber, wool, grain
   and ore, trade with your neighbours and the harbours, and spend your resources on
@@ -30,12 +29,12 @@ tags: [economic, negotiation, trading, dice, route-building, hand-management, fa
 # bggId of the expansions: 5–6 extensions and Explorers & Pirates given by the user (BGG links); Seafarers,
 # Cities & Knights and Traders & Barbarians not contradicted by the user, not checked on BGG from this environment.
 expansions:
-  - { id: five-six-players, name: 5–6 Player Extension, bggId: 2807 }
-  - { id: seafarers, name: Seafarers, bggId: 325 }
-  - { id: seafarers-five-six, name: Seafarers – 5–6 Player Extension, bggId: 4103 }
-  - { id: cities-and-knights, name: Cities & Knights, bggId: 926 }
-  - { id: cities-and-knights-five-six, name: Cities & Knights – 5–6 Player Extension, bggId: 4101 }
-  - { id: traders-and-barbarians, name: Traders & Barbarians, bggId: 27760 }
-  - { id: traders-and-barbarians-five-six, name: Traders & Barbarians – 5–6 Player Extension, bggId: 34691 }
-  - { id: explorers-and-pirates, name: Explorers & Pirates, bggId: 135378 }
-  - { id: explorers-and-pirates-five-six, name: Explorers & Pirates – 5–6 Player Extension, bggId: 144419 }
+  - { slug: catan-5-6-player-expansion-1996, name: 5–6 Player Extension, bggId: 2807 }
+  - { slug: catan-seafarers-1997, name: Seafarers, bggId: 325 }
+  - { slug: catan-seafarers-5-6-player-extension-1999, name: Seafarers – 5–6 Player Extension, bggId: 4103 }
+  - { slug: catan-cities-knights-1998, name: Cities & Knights, bggId: 926 }
+  - { slug: catan-cities-knights-5-6-player-extension-2000, name: Cities & Knights – 5–6 Player Extension, bggId: 4101 }
+  - { slug: catan-traders-barbarians-2007, name: Traders & Barbarians, bggId: 27760 }
+  - { slug: catan-traders-barbarians-5-6-player-expansion-2008, name: Traders & Barbarians – 5–6 Player Extension, bggId: 34691 }
+  - { slug: catan-explorers-pirates-2013, name: Explorers & Pirates, bggId: 135378 }
+  - { slug: catan-explorers-pirates-5-6-player-extension-2013, name: Explorers & Pirates – 5–6 Player Extension, bggId: 144419 }

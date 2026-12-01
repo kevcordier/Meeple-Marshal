@@ -16,7 +16,7 @@
 	async function remove(play: Play) {
 		if (!confirm(t('history.confirmDelete', { date: formatDateTime(play.playedAt) }))) return;
 		try {
-			await api().deletePlay(user.name, play.id);
+			await api().deletePlay(user.owner, play.id);
 			error = '';
 			ondelete?.(play.id);
 		} catch (e) {

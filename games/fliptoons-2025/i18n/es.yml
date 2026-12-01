@@ -1,0 +1,63 @@
+# Spanish translation. Game and expansion names kept in English; in-game terms (Fama, Contratar, Despedir,
+# Premio de la crítica) are working translations pending the official Spanish edition's terminology.
+name: FlipToons
+description: >
+  Un rápido juego de construcción de mazos sobre el casting de una serie de
+  dibujos animados: baraja tus Toons, revélalos en una cuadrícula de 3×2 y suma
+  la fama que generan; después gástala para contratar nuevas estrellas o
+  despedir a las más flojas. En cuanto alguien llega a 30 de fama, todos hacen
+  un último Flip. De Jordy Adan y Renato Simões (Thunderworks Games, 2025).
+setup:
+  pools:
+    reset-effects:
+      reset-grid: { name: "Reset: Cuadrícula", description: "Tras contar la fama, gira tu Gran Botón boca abajo para repetir tu Flip y tu recuento." }
+      reset-market: { name: "Reset: Mercado", description: "En tu turno de Mercado, antes de cualquier acción, gira tu Gran Botón boca abajo para barajar todo el mercado en el mazo y reponerlo." }
+    solo-difficulty:
+      easy: { name: Slapstick Starter (fácil), description: "Descarta 17 cartas (67 con Season 2)." }
+      normal: { name: Wacky Workload (normal), description: "Descarta 20 cartas (70 con Season 2)." }
+      hard: { name: Maniacal Mayhem (difícil), description: "Descarta 23 cartas (73 con Season 2)." }
+  steps:
+    player-cards: { title: Cartas de referencia y de fama, text: "Cada jugador toma una carta de referencia y una carta de fama. Devuelve las demás a la caja." }
+    starting-deck: { title: Mazo inicial, text: "Cada jugador toma 6 cartas iniciales grises (rango 0): **2 orugas, 1 mofeta, 1 libélula, 1 abeja y 1 caracol**. Deja espacio junto a tu mazo para las cartas despedidas. Devuelve a la caja las cartas iniciales sin usar." }
+    starting-deck-solo: { title: Mazo inicial en solitario, text: "Toma **3 orugas, 1 libélula, 1 abeja y 1 caracol** (sin mofeta en solitario)." }
+    season-2-starting-deck:
+      title: "Con Season 2: mazos iniciales"
+      text: |
+        En su lugar, da al azar a cada jugador uno de los dos mazos iniciales:
+
+        - FlipToons: 2 orugas, 1 mofeta, 1 libélula, 1 abeja, 1 caracol;
+        - Season 2: 2 mosquitos, 1 araña, 1 saltamontes, 1 mariquita, 1 luciérnaga.
+
+        En solitario: o bien 3 orugas, 1 libélula, 1 abeja, 1 caracol, o bien 3 mosquitos, 1 araña, 1 saltamontes, 1 mariquita (sin mofeta ni luciérnaga).
+    price-cards: { title: Cartas de precio, text: "Coloca las **5 cartas de precio** boca arriba en fila en el centro de la mesa, la más barata a la izquierda: **3, 4, 7, 10, 15** de fama." }
+    season-2-price-cards: { title: "Con Season 2: siete cartas de precio", text: "En su lugar, coloca las 5 cartas de precio de FlipToons y añade la carta de precio **3** de Season 2 en el extremo izquierdo y su carta **15** en el extremo derecho: **3, 3, 4, 7, 10, 15, 15**. Con 4 jugadores o menos, esas dos cartas de Season 2 van **por el lado «x»**." }
+    solo-pig: { title: Retirar el cerdo, text: "Devuelve la carta Toon cerdo a la caja; no se usa en solitario." }
+    big-button: { title: Big Button, text: "Cada jugador coloca una carta de Botón Rojo boca arriba delante de sí. Baraja las cartas de **ajolote** con las cartas Toon." }
+    big-button-2: { title: Big Button 2, text: "Cada jugador coloca una carta de Gran Botón boca arriba delante de sí. Baraja las cartas de **ornitorrinco** con las cartas Toon. Toma la carta de efecto de reset indicada y colócala, con el botón a la vista, junto a la carta de Premio de la crítica." }
+    toon-deck: { title: Mazo de Toons, text: "Baraja todas las cartas Toon y colócalas boca abajo para formar el mazo de Toons." }
+    market: { title: Mercado, text: "Revela las **5** primeras cartas Toon y ordénalas por rango, una bajo cada carta de precio: el rango más bajo bajo la más barata, el más alto bajo el 15." }
+    season-2-market: { title: "Con Season 2: mercado de siete cartas", text: "En su lugar, revela **7** cartas una a una y ordénalas por rango, una bajo cada carta de precio. Una carta cuyo rango ya esté en el mercado va bajo la carta de precio justo a la derecha de la carta de ese rango situada más a la derecha." }
+    critics-choice: { title: Premio de la crítica y jugador inicial, text: "Coloca la carta de Premio de la crítica boca arriba junto al mazo de Toons. Quien haya visto dibujos animados más recientemente toma la carta de jugador inicial." }
+    solo-discard: { title: Dificultad en solitario, text: "Descarta ese número de cartas de la parte superior del mazo de Toons a una pila boca arriba. Con una miniexpansión Big Button, descarta **2 más**. Las cartas de jugador inicial y de Premio de la crítica no se usan." }
+score:
+  categories:
+    fame: { label: Fama del último Flip, hint: "Fama que genera tu cuadrícula en el último Flip" }
+    critics-choice: { label: Premio de la crítica, hint: "1 si tienes la carta de Premio de la crítica: +3 de fama" }
+  tiebreakRule: >
+    Los jugadores empatados reúnen todas sus cartas (cuadrícula y mazo), barajan y **vuelven a hacer un Flip y un
+    recuento de fama**. Gana quien tenga más fama; repetid hasta que solo haya un ganador.
+play:
+  turn:
+    flip: { title: 1. Flip, text: "Todos a la vez: baraja tu mazo boca abajo y revela cartas una a una en una **cuadrícula de 3×2** (de izquierda a derecha, primero la fila superior) hasta llenar las 6 casillas. Resuelve las habilidades «al colocarla» antes de revelar la siguiente carta. Las habilidades simultáneas se resuelven de izquierda a derecha, primero la fila superior." }
+    check-fame: { title: 2. Recuento de fama, text: "Cada uno suma la fama de su cuadrícula y la marca con la carta de referencia sobre la carta de fama. Si alguien llega a **30 de fama**, el mejor de ellos toma la carta de Premio de la crítica (+3 en el último Flip; vuelve a la caja en caso de empate) y se desencadena el final." }
+    check-fame-solo: { title: 2. Recuento de fama, text: "Suma la fama de tu cuadrícula. **¡Con 30 o más, ganas!**" }
+    red-button: { title: Botón rojo, text: "Tras el recuento, en orden de turno, cada uno puede girar su botón boca arriba. Quienes lo hagan barajan su cuadrícula en su mazo y repiten el Flip; después todos repiten el recuento." }
+    market: { title: 3. Mercado, text: "Desde el jugador inicial, en sentido horario: hasta **2 acciones** (Contratar y/o Despedir, en cualquier combinación), pagadas con la fama de la ronda. La fama no gastada se pierde. Después repón el mercado y ordénalo por rango." }
+    cleanup: { title: 4. Limpieza, text: "Devuelve tu cuadrícula a tu mazo. Con **2 jugadores** (o en solitario), tras la última reposición, descarta las cartas del mercado del extremo izquierdo y derecho y repón de nuevo. Después pasa la carta de jugador inicial en sentido horario, o ve al último Flip si alguien llegó a 30." }
+    cleanup-season-2: { title: "Con Season 2: limpieza", text: "El descarte adicional de las cartas del mercado de los extremos se aplica con **4 jugadores o menos**." }
+    solo-loss: { title: Derrota en solitario, text: "Si el mazo de Toons no puede reponer el mercado por completo, pierdes." }
+    final-flip: { title: Último Flip, text: "Todos hacen un último Flip y un recuento; el Premio de la crítica suma 3. Gana quien tenga más fama. Los empatados lo barajan todo y vuelven a hacer un Flip hasta que uno gane." }
+  actions:
+    hire: { title: Contratar un Toon, tag: Mercado, text: "Paga el precio que hay sobre una carta del mercado (**3, 4, 7, 10 o 15** de fama) y ponla encima de tu mazo (no en tu cuadrícula)." }
+    dismiss: { title: Despedir un Toon, tag: Mercado, text: "Paga **5 de fama** para retirar para siempre una carta boca arriba de tu cuadrícula (boca arriba junto a tu mazo). No se permite si tienes menos de 4 cartas entre mazo y cuadrícula." }
+    reset-market: { title: "Reset: Mercado", tag: Big Button 2, text: "Solo con la carta Reset Mercado: en tu turno de Mercado, antes de cualquier acción, gira tu Gran Botón boca abajo, baraja todas las cartas del mercado en el mazo de Toons y repón el mercado." }

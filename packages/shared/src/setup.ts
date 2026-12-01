@@ -24,6 +24,7 @@ export function matches(
   if (cond.players?.max !== undefined && players > cond.players.max) return false;
   const wanted = conditionExpansions(cond);
   if (wanted.length && !wanted.some((e) => expansions.includes(e))) return false;
+  if (excludedExpansions(cond).some((e) => expansions.includes(e))) return false;
   for (const [step, ids] of Object.entries(cond.picked ?? {})) {
     const got = picks?.[step];
     if (got === undefined) continue;
@@ -37,6 +38,17 @@ export function matches(
 /** Expansion ids named by a condition (`expansion: id` or `expansion: [id, …]`), in file order; [] = none */
 export const conditionExpansions = (cond: Condition | undefined): string[] =>
   cond?.expansion === undefined ? [] : Array.isArray(cond.expansion) ? cond.expansion : [cond.expansion];
+
+/**
+ * Expansion ids a condition excludes (`withoutExpansion: id` or `withoutExpansion: [id, …]`), in file order;
+ * [] = none. Kept apart from `conditionExpansions`, which lists the expansions a step belongs to.
+ */
+export const excludedExpansions = (cond: Condition | undefined): string[] =>
+  cond?.withoutExpansion === undefined
+    ? []
+    : Array.isArray(cond.withoutExpansion)
+      ? cond.withoutExpansion
+      : [cond.withoutExpansion];
 
 /** Élément disponible : jeu de base ou extension jouée. */
 export const available = (item: { expansion?: string }, expansions: string[]) =>

@@ -47,4 +47,12 @@ export class DrizzlePlaysStore extends PlaysStore implements OnModuleDestroy {
       .returning({ id: plays.id });
     return deleted.length > 0;
   }
+
+  async moveOwner(from: string, to: string) {
+    await this.db.update(plays).set({ username: to }).where(eq(plays.username, from));
+  }
+
+  async deleteOwner(username: string) {
+    await this.db.delete(plays).where(eq(plays.username, username));
+  }
 }

@@ -13,7 +13,7 @@ steps:
       decks. **Replace** base cards 001, 003, 005, 008, 009, 010, 011, 101, 102, 131, 207, 208, 225, 226, 227, 250,
       261 and 262 with their new versions, the 20 base Action cards with the new-layout cards marked **0**, and the
       "play a sponsor for money" Bonus tile with its new version.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
 
   - id: board
     title: Game board and Break token
@@ -39,7 +39,7 @@ steps:
     title: Bonus tile at the end of the Reputation track
     text: >
       Place 1 more random Bonus tile behind the "1 appeal" space next to space 15 of the Reputation track.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
 
   - id: zoo-deck
     title: Zoo deck and display
@@ -67,7 +67,7 @@ steps:
       Use the Marine Worlds Association board instead of the base one. Place the new university with the
       "any animal category" icon on its space on the board, and the 6 new universities showing one animal category
       each beside the board.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
 
   - id: base-projects
     title: Base Conservation Projects
@@ -126,7 +126,7 @@ steps:
       your left; of the 2 you receive from your right, keep 1 and pass the other left. From your 3 cards, keep **2 of
       different action types** and return the third to the box. They replace your standard cards of those types. If
       all 3 are of one type, draw 1 random undealt card of another type and use it with 1 of your 3.
-    when: { players: { min: 2 }, expansion: marine-worlds }
+    when: { players: { min: 2 }, expansion: ark-nova-marine-worlds-2023 }
 
   - id: action-draft-solo
     title: Alternative Action cards (solo)
@@ -134,7 +134,7 @@ steps:
       Draw **3 random** cards among the 20 alternative Action cards and keep **2 of different action types**; they
       replace your standard cards of those types. If all 3 are of one type, draw 1 more random card of another type
       and use it with 1 of the first 3.
-    when: { players: { max: 1 }, expansion: marine-worlds }
+    when: { players: { max: 1 }, expansion: ark-nova-marine-worlds-2023 }
 
   - id: action-cards
     title: Action cards
@@ -163,14 +163,14 @@ steps:
       Starting at 10 or 20 appeal, put the solo appeal tile (in the base game since 2023, and in Marine Worlds) on space
       **35** or **45** of the Appeal track with that side up: sponsors requiring "max. 25 appeal" then allow up to 35
       or 45.
-    when: { players: { max: 1 }, expansion: marine-worlds }
+    when: { players: { max: 1 }, expansion: ark-nova-marine-worlds-2023 }
 
   - id: marine-worlds-pieces
     title: Marine Worlds wooden pieces
     text: >
       Each player uses the Marine Worlds counters for the 3 tracks and the 7 animal-shaped markers for conservation
       projects, instead of the base ones.
-    when: { expansion: marine-worlds }
+    when: { expansion: ark-nova-marine-worlds-2023 }
 
   - id: tokens-workers
     title: Player tokens and association workers

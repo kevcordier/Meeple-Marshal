@@ -8,20 +8,20 @@ pools:
     - { id: muad-dib, name: "Muad'Dib" }
     - { id: princess-irulan, name: Princess Irulan }
     - { id: staban-tuek, name: Staban Tuek }
-    - { id: armand-ecaz, name: Archduke Armand Ecaz, expansion: rise-of-ix }
-    - { id: ilesa-ecaz, name: Ilesa Ecaz, expansion: rise-of-ix, description: "Needs the Foldspace cards of the original Dune: Imperium; only she may acquire them." }
-    - { id: rhombur-vernius, name: Prince Rhombur Vernius, expansion: rise-of-ix }
-    - { id: hundro-moritani, name: Viscount Hundro Moritani, expansion: rise-of-ix, description: "Draws his starting Intrigue cards at the end of setup, once every Leader is chosen." }
-    - { id: tessia-vernius, name: Tessia Vernius, expansion: rise-of-ix, description: "Put a Snooper token on the 2 space of each Influence track." }
-    - { id: yuna-moritani, name: Princess Yuna Moritani, expansion: rise-of-ix }
-    - { id: chani, name: Chani, expansion: bloodlines, description: "Put the Tactics token on the space of her track matching the number of players." }
-    - { id: hasimir-fenring, name: Count Hasimir Fenring, expansion: bloodlines }
-    - { id: duncan-idaho, name: Duncan Idaho, expansion: bloodlines }
-    - { id: esmar-tuek, name: Esmar Tuek, expansion: bloodlines, description: "Place the Tuek's Sietch board space near the board: it is a Maker space." }
-    - { id: gaius-helen-mohiam, name: Gaius Helen Mohiam, expansion: bloodlines }
-    - { id: liet-kynes, name: Liet Kynes, expansion: bloodlines, description: "Not recommended in the six-player game." }
-    - { id: piter-de-vries, name: Piter De Vries, expansion: bloodlines, description: "Shuffle his 12 Twisted Intrigue cards into a deck of their own." }
-    - { id: steersman-yrkoon, name: "Steersman Y'rkoon", expansion: bloodlines, description: "Takes the 10 Navigation cards." }
+    - { id: armand-ecaz, name: Archduke Armand Ecaz, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: ilesa-ecaz, name: Ilesa Ecaz, expansion: dune-imperium-rise-of-ix-2022, description: "Needs the Foldspace cards of the original Dune: Imperium; only she may acquire them." }
+    - { id: rhombur-vernius, name: Prince Rhombur Vernius, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: hundro-moritani, name: Viscount Hundro Moritani, expansion: dune-imperium-rise-of-ix-2022, description: "Draws his starting Intrigue cards at the end of setup, once every Leader is chosen." }
+    - { id: tessia-vernius, name: Tessia Vernius, expansion: dune-imperium-rise-of-ix-2022, description: "Put a Snooper token on the 2 space of each Influence track." }
+    - { id: yuna-moritani, name: Princess Yuna Moritani, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: chani, name: Chani, expansion: dune-imperium-bloodlines-2025, description: "Put the Tactics token on the space of her track matching the number of players." }
+    - { id: hasimir-fenring, name: Count Hasimir Fenring, expansion: dune-imperium-bloodlines-2025 }
+    - { id: duncan-idaho, name: Duncan Idaho, expansion: dune-imperium-bloodlines-2025 }
+    - { id: esmar-tuek, name: Esmar Tuek, expansion: dune-imperium-bloodlines-2025, description: "Place the Tuek's Sietch board space near the board: it is a Maker space." }
+    - { id: gaius-helen-mohiam, name: Gaius Helen Mohiam, expansion: dune-imperium-bloodlines-2025 }
+    - { id: liet-kynes, name: Liet Kynes, expansion: dune-imperium-bloodlines-2025, description: "Not recommended in the six-player game." }
+    - { id: piter-de-vries, name: Piter De Vries, expansion: dune-imperium-bloodlines-2025, description: "Shuffle his 12 Twisted Intrigue cards into a deck of their own." }
+    - { id: steersman-yrkoon, name: "Steersman Y'rkoon", expansion: dune-imperium-bloodlines-2025, description: "Takes the 10 Navigation cards." }
     # Shaddam Corrino IV is only offered by the CHOAM module, Kota Odax of Ix by the Tech Module.
   # Optional modules: several can be combined in one game, so each module gets its own yes/no pool and step.
   # The item with a modules/<id>/ folder brings that module's steps and rules.
@@ -29,23 +29,23 @@ pools:
     - { id: no-choam, name: Without CHOAM, description: "Recommended for your first games." }
     - { id: choam, name: With the CHOAM module, description: "Contracts to fulfil for CHOAM, extra cards and Shaddam Corrino IV as a Leader." }
   go-to-11-variant:
-    - { id: standard-goal, name: Standard goal, expansion: immortality, description: "Usual Victory Point target." }
-    - { id: go-to-11, name: Go to 11, expansion: immortality, description: "One more Victory Point to reach, to give Tleilaxu decks time to grow." }
+    - { id: standard-goal, name: Standard goal, expansion: dune-imperium-immortality-2022, description: "Usual Victory Point target." }
+    - { id: go-to-11, name: Go to 11, expansion: dune-imperium-immortality-2022, description: "One more Victory Point to reach, to give Tleilaxu decks time to grow." }
   tech-module-choice:
-    - { id: no-tech-module, name: Without the Tech Module, expansion: bloodlines }
-    - { id: tech-module, name: With the Tech Module, expansion: bloodlines, description: "Ixian technology bought with spice at the Ixian Embassy, extra cards and Kota Odax of Ix as a Leader." }
+    - { id: no-tech-module, name: Without the Tech Module, expansion: dune-imperium-bloodlines-2025 }
+    - { id: tech-module, name: With the Tech Module, expansion: dune-imperium-bloodlines-2025, description: "Ixian technology bought with spice at the Ixian Embassy, extra cards and Kota Odax of Ix as a Leader." }
   tech-tiles-choice:
-    - { id: no-tech-tiles, name: Without the Tech Tiles, expansion: rise-of-ix }
-    - { id: tech-tiles, name: Tech Tiles, expansion: rise-of-ix, description: "Core of Rise of Ix: Ix board and Tech tiles, CHOAM overlay with the Shipping track, dreadnoughts and its cards." }
+    - { id: no-tech-tiles, name: Without the Tech Tiles, expansion: dune-imperium-rise-of-ix-2022 }
+    - { id: tech-tiles, name: Tech Tiles, expansion: dune-imperium-rise-of-ix-2022, description: "Core of Rise of Ix: Ix board and Tech tiles, CHOAM overlay with the Shipping track, dreadnoughts and its cards." }
   bene-tleilax-choice:
-    - { id: no-bene-tleilax, name: Without the Bene Tleilax, expansion: immortality }
-    - { id: bene-tleilax, name: The Bene Tleilax, expansion: immortality, description: "Core of Immortality: Bene Tleilax board, Tleilaxu and research tracks, grafting and its cards." }
+    - { id: no-bene-tleilax, name: Without the Bene Tleilax, expansion: dune-imperium-immortality-2022 }
+    - { id: bene-tleilax, name: The Bene Tleilax, expansion: dune-imperium-immortality-2022, description: "Core of Immortality: Bene Tleilax board, Tleilaxu and research tracks, grafting and its cards." }
   sardaukar-commanders-choice:
-    - { id: no-sardaukar-commanders, name: Without the Sardaukar Commanders, expansion: bloodlines }
-    - { id: sardaukar-commanders, name: Sardaukar Commanders, expansion: bloodlines, description: "Core of Bloodlines: Sardaukar Commanders and their Skills, new Conflict, Intrigue and Imperium cards." }
+    - { id: no-sardaukar-commanders, name: Without the Sardaukar Commanders, expansion: dune-imperium-bloodlines-2025 }
+    - { id: sardaukar-commanders, name: Sardaukar Commanders, expansion: dune-imperium-bloodlines-2025, description: "Core of Bloodlines: Sardaukar Commanders and their Skills, new Conflict, Intrigue and Imperium cards." }
   epic-game-mode:
-    - { id: standard-game, name: Standard game, expansion: rise-of-ix, description: "First to 10 VP." }
-    - { id: epic-game, name: Epic game, expansion: rise-of-ix, description: "Longer and tougher: no Conflict I card, 5 Conflict III cards, first to 12 VP." }
+    - { id: standard-game, name: Standard game, expansion: dune-imperium-rise-of-ix-2022, description: "First to 10 VP." }
+    - { id: epic-game, name: Epic game, expansion: dune-imperium-rise-of-ix-2022, description: "Longer and tougher: no Conflict I card, 5 Conflict III cards, first to 12 VP." }
 
 steps:
   - id: board
@@ -69,7 +69,7 @@ steps:
       Core content of Rise of Ix, as an optional module: the Ix board with its Tech tiles, the CHOAM overlay and the
       dreadnoughts. Its Leaders stay available either way.
     choose: { pool: tech-tiles-choice, count: 1 }
-    when: { expansion: rise-of-ix }
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
 
   - id: epic-game-mode
     title: Epic game (Rise of Ix)
@@ -77,7 +77,7 @@ steps:
       Optional module of Rise of Ix for a longer, more intense multiplayer game. It can be combined with the other
       modules.
     choose: { pool: epic-game-mode, count: 1 }
-    when: { expansion: rise-of-ix, players: { min: 2, max: 4 } }
+    when: { expansion: dune-imperium-rise-of-ix-2022, players: { min: 2, max: 4 } }
 
   - id: bene-tleilax-choice
     title: The Bene Tleilax (Immortality)
@@ -85,7 +85,7 @@ steps:
       Core content of Immortality, as an optional module: the Bene Tleilax board, the Tleilaxu and research tracks
       and its cards.
     choose: { pool: bene-tleilax-choice, count: 1 }
-    when: { expansion: immortality }
+    when: { expansion: dune-imperium-immortality-2022 }
 
   - id: go-to-11-variant
     title: Go to 11 (Immortality)
@@ -93,7 +93,7 @@ steps:
       Optional variant of Immortality for a slightly longer game, suggested for veterans. It can be combined with the
       other modules.
     choose: { pool: go-to-11-variant, count: 1 }
-    when: { expansion: immortality, players: { max: 4 }, picked: { bene-tleilax-choice: [bene-tleilax] } }
+    when: { expansion: dune-imperium-immortality-2022, players: { max: 4 }, picked: { bene-tleilax-choice: [bene-tleilax] } }
 
   - id: sardaukar-commanders-choice
     title: Sardaukar Commanders (Bloodlines)
@@ -101,7 +101,7 @@ steps:
       Core content of Bloodlines, as an optional module: the Sardaukar Commanders and their Skills, and its cards.
       Its Leaders and the Tech Module can be used without it.
     choose: { pool: sardaukar-commanders-choice, count: 1 }
-    when: { expansion: bloodlines }
+    when: { expansion: dune-imperium-bloodlines-2025 }
 
   - id: tech-module-choice
     title: Tech Module (Bloodlines)
@@ -109,7 +109,7 @@ steps:
       Optional mini-expansion of Bloodlines (Ixian technology). It can be combined with the other modules, including
       CHOAM and Rise of Ix.
     choose: { pool: tech-module-choice, count: 1 }
-    when: { expansion: bloodlines }
+    when: { expansion: dune-imperium-bloodlines-2025 }
 
   - id: conflict-deck
     title: Conflict deck

@@ -30,7 +30,7 @@
 
 ### ADR-002 — Game cover image: a file in the game folder, served by a dedicated route
 - Date: 2026-11-28
-- Status: accepted
+- Status: superseded by ADR-028
 - Context: users want an illustration (cover / box art) per game, shown on the game page and game cards. It must
   stay "game content is data" and must not bloat the API memory (each game is held once per locale).
 - Decision: optional `games/<slug>/cover.webp|jpg|png` (exactly one; the extension sets the MIME type; ≤ 1 MB,
@@ -252,3 +252,439 @@
   whatever the owned expansions.
 - Rejected alternatives: several automas in one `automa.yml` with conditions (duplicates the module mechanism); one
   generic Volkare text for both scenarios (his behaviour differs: exploring vs. walking to the portal).
+
+### ADR-014 — Picker search criteria, BGG thing details and criteria cookie
+- Status: accepted (2026-11-30)
+- Context: the random picker only filtered on players and a max duration. Users want the criteria of a classic BGG
+  random picker: players, min/max playing time, their own min BGG rating, min/max weight, board game family and
+  mechanic, with an option to keep the criteria across visits. The BGG collection call gives the user's rating and
+  play times, but not weight, families or mechanics.
+- Decision:
+  - Contract (`packages/shared`): `PickCriteria` (all optional, absent = no filter; families/mechanics by BGG **id**),
+    `PickRequest = PickCriteria & { username, count? }` (`maxDuration` removed), `PickOptions` and `BggLink`.
+    `LibraryItem` gains `minPlayTime`, `maxPlayTime`, `userRating`, `weight`, `families`, `mechanics`.
+  - Sync: `BggClient.fetchCollection` also calls `/xmlapi2/thing?id=…&stats=1` for the owned games, 20 ids per
+    request (BGG limit), one request at a time with a 1 s pause and the existing 202/429 retry. Values are stored on
+    `bgg_items` (new nullable columns, applied with `drizzle-kit push`); weight 0 and rating "N/A" are stored as unknown.
+  - Filter rules (`eligible`): unknown players/time/weight keep the game; the user's rating, family and mechanic are
+    "must have", so a missing value excludes it. Time compares BGG's nominal `playingTime` to both bounds. The API
+    rejects min > max (400). `GET /api/picker/options/:username` lists the distinct families/mechanics of the games.
+  - Web: `/pick` has the criteria form (selects with "Choose…" = no filter, advanced filters toggle). The "save
+    criteria" box writes cookie `ubc-pick` (versioned JSON `{ v: 1, username, criteria }`, 1 year, `SameSite=Lax`,
+    read and written in the browser only since `/pick` has `ssr = false`); unticking deletes it.
+- Consequences: + every filter uses real BGG data; + no new table. − a sync now makes `ceil(games / 20)` more BGG
+  calls (66 games ≈ 4 calls, a few seconds); a very large collection makes the sync request long. Libraries synced
+  before this change have no weight/families until synced again (the picker offers a sync).
+- Rejected alternatives: a global `bgg_things` cache keyed by bggId with a TTL (fewer BGG calls across users, but a new
+  table and a refresh policy; worth it if syncs become slow); filtering families/mechanics by name (names can change);
+  a server-read cookie (no SSR on `/pick`).
+
+### ADR-015 — Picker filter rules shared with the web app (library advanced search)
+- Context: the library page uses the "What do we play?" criteria as an advanced search on its game list, with a
+  "Pick for me" button drawing one game among the visible ones. Filtering happens in the browser on the library
+  already loaded, so it needs the same rules as the API picker.
+- Decision: `eligible`, `pickOptions` and `hasCriteria` move to `packages/shared/src/pick.ts`; the API picker service
+  re-exports them (its spec still covers them). The criteria form becomes `PickCriteriaFields.svelte` (fields,
+  advanced toggle, reset, cookie toggle), used by `PickerPanel` (`/pick`) and the library page. Supported games
+  outside the collection are matched on catalogue data (players range, max duration); unknown rating/family/mechanic
+  excludes them, as for BGG items. "Pick for me" is a client-side random draw among the visible entries.
+- Consequences: + one source of truth for filter rules; + no extra API call (families/mechanics computed client-side).
+  − shared now holds a little logic, not only types.
+
+### ADR-016 — `bgg_items` as the single source of the library listing
+- Context: the library listing merged per-user BGG rows with the in-memory `games/` catalogue at read time; weight was a
+  BGG float, families/mechanics were jsonb, and the user's own rating was stored. Requested: make `bgg_items` the source
+  of the listing, drop `user_rating`, weight as `light|medium|hard`, families → tags relation, mechanics → relation table,
+  every `game.yml` field in the table, listing from the database only.
+- Decision:
+  - `bgg_items` becomes one row per game/expansion **shared by every user** (identity `id`, unique nullable `bgg_id` and
+    `slug`: catalogue games without BGG id, like the e2e fixture, still get a row). Ownership moves to `library_items`
+    (username, item_id). `weight` is the pgEnum `complexity`. Catalogue columns: slug, lang, age, solo, released,
+    description, website, melodice_url, cover_credit, designers/developers/artists/publishers (text[]), expansions (jsonb);
+    names/descriptions per locale in `bgg_item_translations`.
+  - Tags: `tags` (vocabulary, `TAGS` in `@ubc/shared`) + `bgg_item_tags`. Catalogue games take `game.yml` `tags`; BGG
+    games get tags mapped from their BGG categories, mechanics and families (`apps/api/src/library/bgg-tags.ts`),
+    unmapped names are dropped. Mechanics: `mechanics` (BGG id, name) + `bgg_item_mechanics`.
+  - Merge rule: game.yml wins (name, players, times, complexity, tags); BGG keeps thumbnail and mechanics, and fills
+    complexity/tags only when game.yml has none. BGG weight → complexity with the games/README rule (<2 light, ≤3.5
+    medium, >3.5 hard, `complexityFromWeight`).
+  - `LibraryService` copies the catalogue into the store on every `GamesService` reload (start-up, watch, `POST
+    /api/games/reload`); rows of games removed from `games/` lose their catalogue data (deleted when they have no BGG id).
+    `get`/`syncBgg` wait for the last copy and read only the store.
+  - Picker: `minRating` removed; `minWeight`/`maxWeight` are complexity levels; `familyId` → `tag`. Options: `{ tags,
+    mechanics }`. Pick cookie bumped to v2.
+- Consequences: + no duplicated game data per user; + listing works without `games/` in memory; + translated names come
+  from the DB. − existing `bgg_items` rows were dropped (schema reset, users resync); − owned expansions are computed only
+  for catalogue games present in the listing (an expansion owned without its base game is ignored); − the BGG → tag table
+  is hand-written and partial.
+- Rejected alternatives: keeping per-user rows with copied game.yml data (duplication); storing every BGG family as a tag
+  (noisy, untranslated); a SQL data migration (user chose a reset).
+- Addendum 2026-11-30: table `bgg_items` renamed `games` (Drizzle identifier `games`); child tables
+  (`bgg_item_translations`, `bgg_item_tags`, `bgg_item_mechanics`) keep their names.
+- Addendum 2026-11-30 (2): child tables renamed `games_translations`, `games_tags`, `games_mechanics` (Drizzle
+  identifiers `gamesTranslations`, `gamesTags`, `gamesMechanics`); the `item_id` column keeps its name.
+
+### ADR-017 — BGG game import as an in-memory background job, followed by polling
+- Date: 2026-11-30 · Domain: Library
+- Context: a user must be able to add any BGG game to the shared `games` table from its id, with a progress bar showing
+  the import step. A BGG `thing` request can take seconds (202/429 retries).
+- Decision: `POST /api/bgg/imports { bggId }` answers 202 at once with a job (`BggImport`: id, step, status) and runs
+  the import in the background (`BggImportService`); the web polls `GET /api/bgg/imports/:id` every 800 ms. Steps are
+  shared (`BGG_IMPORT_STEPS`: queued → fetching → saving → done). Jobs live in memory, finished ones are forgotten
+  after 10 minutes; a running import of the same id is reused. Errors are stored untranslated (message key) and
+  rendered in the language of each status request. The row is written with `bggRecord` (game.yml data of a catalogue
+  game still wins). Only existing `games` columns are filled (no age/description for BGG-only games).
+- Consequences: + no new dependency, no DB table; + same merge rules as the collection sync. − a restart loses running
+  imports (the user retries); − one API instance only (jobs are not shared between instances).
+- Rejected alternatives: SSE/WebSocket progress (more moving parts for 3 steps); a synchronous request (no progress);
+  a persisted job table (overkill for a short-lived job).
+
+### ADR-018 — User accounts: email magic link, cookie session, `@me` owner, claim of a BGG username
+- Date: 2026-11-30 · Domain: Library & users (touches Scores, Preparation, shared, web)
+- Context: the library and the play history were keyed by a BGG username typed in the browser: anyone knowing a
+  username could read and change its data, and nothing followed the player across devices. The PRD left the
+  authentication method open; the user chose an email magic link, accounts owning library + plays + preferences, and
+  keeping the anonymous mode with a "claim" of existing username data.
+- Decision:
+  - `apps/api/src/auth` (identity): tables `users` (uuid id, unique email, unique nullable normalized `bgg_username`,
+    `locale`, `pick_criteria` jsonb), `login_tokens` and `sessions` (only the SHA-256 of a token is stored).
+    `POST /api/auth/link { email, next? }` always answers 204 (no account enumeration, one link per email per minute),
+    the link is single-use and valid 15 minutes; `POST /api/auth/verify { token }` creates the account on first use and
+    sets the httpOnly cookie `ubc_session` (30 days, SameSite=Lax, Secure in production); `POST /api/auth/logout`.
+    Mail goes through nodemailer when `SMTP_URL` is set, otherwise the link is logged (dev). Links point to
+    `WEB_URL/auth/verify`. The web page asks for a click before consuming the token (mail scanners prefetch links).
+  - Owner key: library and plays rows keep their `username` column, which now holds an owner key — the normalized
+    BGG username (anonymous) or `user:<uuid>` (account). Routes taking `:username` (and the picker `username`) accept
+    `@me` (the signed-in account, 401 otherwise). A BGG username linked to an account is only reachable by that account
+    (403 `ownerClaimed` for others), whatever the route.
+  - `apps/api/src/account` (`/api/me`: GET, PATCH `{ bggUsername?, locale?, pickCriteria? }`, DELETE): linking a BGG
+    username moves its anonymous library and plays into the account (union of owned games / manual selection, plays
+    re-keyed); deleting the account deletes its library, plays and sessions (GDPR).
+  - Web: `user.owner` is `@me` when signed in, else the BGG username; `/login`, `/auth/verify`, `/account` pages; the
+    account's locale and pick criteria are restored and saved automatically.
+- Consequences: + no new table for library/plays, no data migration (new tables only, `pnpm --filter api db:push`);
+  + anonymous mode unchanged for users without an account. − New dependency `nodemailer`; − claiming is first come,
+  first served: whoever links a BGG username first gets its anonymous data (BGG offers no ownership proof); − the
+  `username` columns are now misnamed (owner keys); − the per-email throttle lives in memory (one API instance).
+- Rejected alternatives: passwords (hashing, reset flow, still needs mail); OAuth (third-party apps and credentials per
+  provider); new `owner_id` columns with a SQL migration (more churn for the same result); GET-consumed links
+  (consumed by mail scanners).
+
+### ADR-019 — Game id `<bgg-name>-<year>` generated for BGG games, stored in `games.slug`
+- Context: games imported from BGG had no string id (only the BGG id), while catalogue games are identified by their
+  `games/` folder name `<english-name>-<year>`.
+- Decision: when a BGG item is first saved (import or collection sync), `LibraryService` gives its row an id
+  `bggSlug(name, year, bggId)` = BGG name in kebab-case (as in BGG URLs) + publication year (BGG id instead of a missing
+  year or a name without latin letters/digits). A taken id gets `-<bggId>` appended. The id is kept on later saves and
+  stored in the existing unique `games.slug` column, exposed as `LibraryItem.id`. Catalogue presence is now read from
+  `games.lang` (set on catalogue rows only), no longer from `slug`; `LibraryItem.slug` still means "supported by the app".
+- Same convention as `games/` folders: adding a folder whose name equals the generated id keeps the same id. A folder
+  without BGG id whose name is held by another BGG row takes it; that row gets `<id>-<bggId>`.
+- Consequences: + no schema change nor migration; + one id format for every game. − Rows saved before this change get
+  an id only on their next BGG save; − removing a game folder clears the id of its row (it gets a new one on the next
+  BGG save). Web routes still use `/games/<bggId>` for games the app does not support.
+
+### ADR-020 — Game listings read the database only; `games/` imported by a seed script
+- Context: `GET /api/games` listed the `games/` folders, while the library and the picker read the `games` table, which
+  the API filled from `games/` at every start-up and reload. Two sources of truth for "which games exist".
+- Decision: every listing reads the `games` table only. `GET /api/games` moves to the Library domain
+  (`CatalogController` → `LibraryService.catalogGames`: rows with catalogue data, `toGameSummary`); the loaded files of
+  a listed game only add its features (`features`, `hasAutoma`, `hasTheme`, `hasCover`, `locales`, translated expansion
+  names). The manual selection checks the slug and expansions against the row. The API no longer writes `games/` into
+  a database: `pnpm db:seed` (`apps/api/src/seed.ts`, built with the API, runs `LibraryService.syncCatalog`) does, and
+  writes nothing when a game folder fails to load (the game would lose its catalogue data). The in-memory store
+  (`LibraryStore.persistent = false`) still seeds itself at start-up and on reload, since no script can reach it.
+- Consequences: + one source for listings; + a broken yml no longer detaches a game at start-up. − After adding or
+  editing a game folder with PostgreSQL, `pnpm db:seed` must be run before the game is listed / its listed data
+  changes; − game pages (`/api/games/:slug`, setup, score, rules, automa) still read the files (features). The play history
+  and stats name their games from the database too (`PlaysService` → `LibraryService.catalogGames`; the Plays module
+  now imports the Library module).
+
+### ADR-020 — `/games/<id>` for every game, BGG-only games served through `reroute`
+- Decision: game lists link every game to `/games/<LibraryItem.id>` (BGG id for rows saved before ids existed).
+  `GET /api/bgg/items/:id` accepts a game id or a BGG id. The universal `reroute` hook (`apps/web/src/hooks.ts`) asks
+  the API for `/games/<id>`: a game without catalogue data (no `slug`) is served by the internal route
+  `/bgg-games/[id]`, the others keep `/games/[slug]`.
+- Consequences: + one URL scheme for every game, the catalogue route untouched. − One extra API call when resolving a
+  `/games/<id>` page (cached per URL by SvelteKit on the client). The former `bggId` param matcher (`src/params.ts`)
+  and its `routes/games/[bggId=bggId]` route are removed.
+
+### ADR-021 — One detail page for every game (supersedes the `reroute` part of ADR-020)
+- Decision: `routes/games/[slug]/+layout.ts` loads `GET /api/games/:slug`; on 404 it loads `GET /api/bgg/items/:id`
+  and shapes the BGG data as a `GameDetail` (`apps/web/src/lib/bgg-game.ts`), with `supported: false` and the BGG
+  thumbnail as cover. A BGG id of a supported game redirects (308) to `/games/<slug>`. BGG-only games show the same
+  header and facts, without the companion (tabs, "New game"); their sub-pages (play, score, solo, history) are 404.
+  The `reroute` hook and the `/bgg-games/[id]` page are dropped.
+- Consequences: + one page and one look for every game; + no extra API call on every `/games/<id>` navigation.
+  − A BGG-only page costs one failed `GET /api/games/:slug` before the BGG lookup.
+
+### ADR-022 — Full BGG data saved by the sync (`games.bgg_details`)
+- Decision: the BGG sync fetches the `thing` data (`stats=1`) of every owned game **and expansion** and keeps all of
+  it as `BggDetails` (`@ubc/shared`): description (plain text), full image, minimum age, alternate names, designers,
+  artists, publishers, categories, families, average rating, geek rating, ratings count, average weight. Stored in one
+  nullable jsonb column `games.bgg_details`, apart from the game.yml columns (`description`, `designers`…) so that the
+  catalogue data keeps winning and `detachCatalog` never erases BGG data. Returned as `LibraryItem.bgg` by
+  `GET /api/bgg/items/:id` only (library and BGG listings stay light). `LibraryItem.age` falls back on the BGG minimum
+  age. The BGG-only detail page shows the description and credits.
+- Consequences: + one sync gives everything BGG knows, expansions included. − Twice as many `thing` requests when a
+  collection has many expansions (20 ids per request, 1 s apart). − Existing databases need `pnpm --filter api db:push`
+  (adds a nullable column, no data change); rows get their details at their next sync or import.
+
+### ADR-023 — The `game.yml` data is read from the database only
+- Decision: at runtime, every use of the `game.yml` data (and of its translations) reads the `games` table:
+  `GET /api/games/:slug` moves to `CatalogController` (`LibraryService.catalogDetail` → `toGameDetail`), and the setup,
+  score, plays and automa routes take the name, player count and expansion ids from `LibraryService.catalogGame` +
+  `assertExpansions` (404 `gameNotFound` when the game is not seeded). The seed now also stores the available locales
+  (`games.locales`) and, per locale, the website, Melodice link, expansion names and text language
+  (`bgg_item_translations.website|melodice_url|expansion_names|text_locale`). `GamesService` keeps loading and
+  validating the folders (the seed's source) and serves only the companion content (setup, score, aids, automas,
+  rules, theme, cover, features); its `list`, `detail` and `assertExpansions` are removed. `POST /api/games/reload`
+  moves to `CatalogController` and returns the supported games from the database.
+- Consequences: + one source of truth for the game facts, edits in the database show everywhere. − Editing
+  `game.yml` needs `pnpm db:seed` before it shows (the in-memory storage still reseeds itself on reload). − Setup,
+  score and automa now depend on the Library domain (module imports `LibraryModule`), and their services are async.
+  − Existing databases need `pnpm --filter api db:push` (new nullable columns) then `pnpm db:seed`.
+
+### ADR-024 — Game expansions as a relation to expansion rows (`games_expansions`)
+- Decision: the jsonb column `games.expansions` and `games_translations.expansion_names` are dropped. The seed writes
+  one `games` row of kind `expansion` per game.yml expansion (`catalogExpansionRecord`): it reuses the row of its BGG
+  id (BGG sync) when there is one, else the row the game was already linked to for that expansion id; a new row
+  without BGG id gets the id `<game id>-<expansion id>`. Its translated names are `games_translations` rows of the
+  expansion row (name only). The new table `games_expansions (game_id, expansion_id, key, position)` links a game to
+  its expansion rows; `key` is the game.yml expansion id still used by the setup/score conditions and the plays.
+  Expansion rows without BGG id that no game links to are deleted after each seed (`deleteOrphanExpansions`).
+  Owned expansions are now the linked rows owned on BGG (by row id, not BGG id). `Expansion` (@ubc/shared) gains
+  `gameId`, `year` and `thumbnail`; the game page lists the expansions in an "Expansions" section, linked to their
+  own page when they have BGG data.
+- Consequences: + one row per expansion, shared by the BGG sync and the catalogue, BGG data (thumbnail, year) shown
+  with the game.yml names. − Existing databases need `pnpm --filter api db:push` (drops the two columns, adds the
+  table) then `pnpm db:seed`. − BGG-only games still show no expansions (BGG `boardgameexpansion` links not stored).
+
+### ADR-025 — BGG data stored in columns, not in `games.bgg_details` (supersedes the storage part of ADR-022)
+- Decision: the jsonb column `games.bgg_details` is dropped. `DrizzleLibraryStore` writes the BGG data into columns:
+  the columns shared with game.yml (`description`, `age`, `designers`, `artists`, `publishers`) hold the game.yml value
+  on a catalogue row, else BGG's; new columns `image`, `alternate_names` (text[]), `average_rating`, `bayes_average`,
+  `average_weight` (real) and `ratings_count`; categories and families become relations like the mechanics
+  (`categories` / `games_categories`, `families` / `games_families`). `alternate_names` is always written (at least
+  `[]`) when the BGG data was imported, and marks it. The `BggDetails` contract (`LibraryItem.bgg`, `GameRecord.bgg`)
+  is unchanged: the store rebuilds it from the columns.
+- Consequences: + queryable BGG data (filter or sort by rating, category, family…), one vocabulary per BGG link type.
+  − On a catalogue row, the BGG description, age and credits are not kept (game.yml wins and the API never showed
+  them). − `detachCatalog` empties the shared columns: a game removed from `games/` loses its BGG description and
+  credits until its next sync or import. − Existing databases need `pnpm --filter api db:push` (drops
+  `bgg_details`, adds the columns and tables), then a BGG sync or `pnpm --filter api db:import-bgg` to fill them.
+
+### ADR-026 — Melodice link: one per game, built from the game id when missing
+- Status: accepted (2026-12-01)
+- Context: the Melodice playlist does not depend on the language; `games_translations.melodice_url` (and the
+  `melodiceUrl:` override of `i18n/<lang>.yml`) were never used. Melodice playlists follow the `name-year` pattern of
+  the game ids.
+- Decision: drop `melodice_url` from `games_translations` and the `melodiceUrl` translation override; keep
+  `games.melodice_url` (from `game.yml`). The web uses `GameSummary.melodiceUrl` when set, else
+  `https://melodice.org/playlist/<slug>/`. The button now only shows on the game being played (`/games/<slug>/play`),
+  not on the game sheet.
+- Consequences: + every game (BGG-only included) gets a Melodice link; − the built URL may lead to a missing playlist
+  when the game id does not match the Melodice one (set `melodiceUrl` in `game.yml` then). Needs `pnpm --filter api
+  db:push` (drops the column; its values were derived from the game files, the seed rewrites the rest).
+
+### ADR-027 — Popularity score: anonymous event log aggregated on read, compacted into totals
+- Status: accepted (2026-12-01)
+- Context: games could only be sorted by BGG rank or by their own data. Users want an in-app popularity ranking built
+  from the activity of every user (games added to a library, played, searched) over rolling windows. Search is
+  client-side, so the API has no search signal.
+- Decision: new domain "Popularity" (`apps/api/src/popularity`, depends on nothing). An append-only, anonymous event
+  log `game_events (game_id, kind, created_at)` — no owner key, so nothing to purge on account deletion or move on
+  account claiming. Signals: `view` = opening the game page `/games/<id>` (the "searched" signal, once per game per
+  browser session), `library` = a game added by hand or newly owned in a BGG sync (expansions ignored, re-adds and
+  identical syncs record nothing), `play` = a recorded play. Removing a game or deleting a play keeps its event
+  (popularity = activity, not current ownership). Scores are aggregated on read (`count(*) group by`) over rolling
+  windows (7 days, 30 days, all time) with weights play ×5, library add ×3, view ×1 (`POPULARITY_WEIGHTS` in
+  `@ubc/shared`). The BGG rank is not part of the score: the web uses it only to break ties of the popularity sort
+  (then the name). `pnpm db:compact-popularity` folds events older than 30 days (the longest window, minimum
+  `--keep-days`) into `game_event_totals (game_id, kind, count)` and deletes them in one transaction; the all-time
+  count is totals + raw events, week/month read raw events only, so every score is unchanged by a compaction.
+  `PopularityService.record` never throws, so a popularity write cannot break a library sync or a play.
+- Consequences: + simple, exact rolling windows; no personal data; the event table stays small with a periodic
+  compaction (cron on the host). − Views are not authenticated: a client can inflate the view count (weight 1, once
+  per session in the web) — acceptable for a public hobby project. − Without a periodic compaction the event table
+  grows (reads stay correct). − Existing databases need `pnpm --filter api db:push` (additive: two new tables).
+  − The in-memory store loses its events on restart.
+
+### ADR-028 — Game images come from the database only (supersedes ADR-002)
+- Status: accepted (2026-12-01)
+- Context: every supported game now has its BGG data in the `games` table (sync / `db:import-bgg`), thumbnail
+  included. The `games/<slug>/cover.*` files duplicated it, weighed on the repository and carried copyright risk.
+- Decision: drop the cover files, `coverCredit` (game.yml, `games.cover_credit` column), `detectCover`
+  (`apps/api/src/games/cover.ts`), the `GET /api/games/:slug/cover` route and `GameSummary.hasCover|coverCredit`.
+  `GameSummary.thumbnail` (from `games.thumbnail`) is the image of the game page header, the game cards and the
+  search suggestions, as it already was for BGG-only games.
+- Consequences: + one image source for every game, no image in the repository. − A supported game without BGG data
+  (no `bggId`, in-memory storage, not yet imported) has no image; − smaller BGG thumbnails instead of ~600 px box art;
+  − existing databases need `pnpm --filter api db:push` (drops `cover_credit`, derived from the game files).
+
+### ADR-029 — Game listings: client-side infinite scroll
+- Status: accepted (2026-12-01)
+- Context: the game search (`/`) and My library (`/library`) render every game at once (160+ cards, more as BGG
+  games get imported). Search, filters, criteria, sort and "Pick for me" all run in `GameBrowser.svelte` on the full
+  list.
+- Decision: keep loading the full list and paginate the rendering only: 24 cards, then 24 more each time a sentinel
+  under the grid comes within 600 px of the viewport (`IntersectionObserver`, re-created per page so tall screens
+  keep filling); a "Show more" button and a "n of total" status are the fallback. The page resets on any search,
+  filter, criteria or sort change; "Pick for me" renders up to the picked game.
+- Consequences: + no API or shared-type change, every filter keeps working on the whole list. − The JSON payload is
+  not reduced; a server-side paginated API would need the filters and sort moved to the API.
+
+### ADR-030 — `games/` is the initial data: missing games inserted at start-up (amends ADR-020)
+- Context: with PostgreSQL, a game folder was only listed after a manual `pnpm db:seed`, because the API skipped
+  `games/` when the store was persistent.
+- Decision: on start-up and on every `games/` reload, `LibraryService.insertMissingCatalog` inserts the games that have
+  no catalogue row yet (matched by slug or BGG id), via `syncCatalog(..., { insertOnly: true })`, which neither
+  detaches other catalogue rows nor deletes orphan expansions. Rows already in the database are never updated by the
+  API. `pnpm db:seed` stays the explicit way to overwrite rows with the files (and to detach removed games). The
+  in-memory store keeps copying the whole catalogue.
+- Consequences: + a fresh database is usable right after `db:push` + `pnpm dev`; + data edited in the database is not
+  overwritten at start-up. − Editing `game.yml` of an existing game still needs `pnpm db:seed`.
+
+### ADR-031 — Expansions identified by their slug (drops `games_expansions.key`)
+- Context: an expansion had two ids: a short `key` scoped to its game (game.yml `expansions[].id`, used by the
+  content conditions, stored in `games_expansions.key`) and the `slug` of its own `games` row (`<game>-<key>` or a BGG
+  slug). The same expansion shared by two games could carry two keys, and the link table duplicated an identifier.
+- Decision: game.yml declares `expansions: [{ slug, name, bggId }]`; the slug follows the game folder convention (BGG
+  name in kebab-case + year, as `bggSlug`) and is the slug of the expansion row. Every reference (`when.expansion`,
+  pool items, score categories, automa cards, `i18n/<lang>.yml` `expansions`) uses it. `games_expansions` keeps only
+  `(game_id, expansion_id, position)`. The seed reuses the row of the BGG id, else the row holding the slug (unless it
+  has another BGG id), writes the game.yml slug on it, and frees the slug from any other row (BGG rows get a new one).
+- Consequences: + one identifier per expansion, shared across games (Dune Imperium / Uprising); + API and web
+  contracts unchanged (`Expansion.id` is now the slug). − longer ids in the game files; − needs `db:push` (column
+  dropped) then `pnpm db:seed`; stored `manual.expansions` / `plays.expansions` with old keys would need a rewrite
+  (none in the dev database at the time).
+
+### ADR-032 — BGG expansion links kept per game (`games_bgg_expansions`)
+- Context: the page of a game without a `games/<slug>/` folder never listed expansions: `games_expansions` only links
+  catalogue games (game.yml) to expansion rows, and BGG-only expansions usually have no row.
+- Decision: the BGG client reads the outbound `boardgameexpansion` links of a base game (`BggDetails.expansions`);
+  they are saved in a new `games_bgg_expansions (item_id, bgg_id, name, position)` relation, with no foreign key to
+  the expansion. `GET /api/bgg/items/:id` of a non-catalogue game returns `LibraryItem.expansions` (`Expansion[]`):
+  an expansion with a row gets its page (`gameId`), name and thumbnail, the others `id: bgg-<bggId>` and a BGG link.
+- Consequences: + expansions shown for every BGG game; + no row needed per expansion. − needs `db:push` (new table);
+  − rows saved earlier get their links on their next BGG sync or import only.
+
+### ADR-033 — BGG base games of an expansion, relation matched on BGG ids
+- Context: an expansion imported from BGG never showed its base game: `baseGames` only read `games_expansions`
+  (game.yml), and the inbound links of the expansion were dropped.
+- Decision: the BGG client reads the inbound `boardgameexpansion` links of an expansion (`BggDetails.baseGames`),
+  saved in a new `games_bgg_base_games (item_id, bgg_id, name, position)` relation (mirror of
+  `games_bgg_expansions`). An expansion's `baseGames` is the union of: catalogue games listing it, games whose
+  `games_bgg_expansions` hold its BGG id (new `GameQuery.bggExpansionIds`), and rows matching its own BGG base game
+  ids; a base game without row is returned with `bggId` only (`BaseGame.id` is now optional, the web links to BGG).
+  No eager import of every expansion at sync (BGG rate limit, hundreds of promos for some games).
+- Consequences: + the relation holds whichever side is imported first, without foreign keys between BGG rows;
+  + expansions saved before this change still find their base game through the game side. − needs `db:push` (new
+  table); − rows saved earlier get their inbound links on their next BGG sync or import only.
+
+### ADR-034 — Expansions and base games read from `games` + `games_expansions` only (supersedes ADR-032, ADR-033)
+- Context: ADR-032/033 added `games_bgg_expansions` and `games_bgg_base_games` to store BGG expansion links. Decision
+  reverted: no extra tables.
+- Decision: both tables dropped (empty at the time) and the BGG link parsing removed. `games_expansions` links are read
+  for every game row: a catalogue game keeps `catalog.expansions`, another one gets `GameRecord.expansions`, returned
+  as `LibraryItem.expansions` by `GET /api/bgg/items/:id`. A BGG sync keeps those links (`bggRecord`). An expansion's
+  `baseGames` only come from `games_expansions` (`BaseGame.id` required again).
+- Consequences: + one relation for every expansion link; − a BGG-only game shows expansions only when a link already
+  exists in `games_expansions` (nothing creates new ones from BGG data).
+
+### ADR-035 — `games_expansions` links made by the BGG sync of an expansion only
+- Context: since ADR-034 a BGG-only game shows expansions only through `games_expansions`, and nothing created those
+  links from BGG data.
+- Decision: the BGG client reads the inbound `boardgameexpansion` links of an expansion (`BggItem.baseGameIds`, an
+  API-internal field, not in `@ubc/shared` and never stored). When an expansion is synced (collection) or imported,
+  `LibraryService.linkBaseGames` adds a `games_expansions` link from each of its BGG base games already saved
+  (`LibraryStore.linkExpansions`, appended after the existing links, existing ones kept). Never from the data of a
+  base game; never to a catalogue game (its expansions stay the game.yml ones); a base game not saved yet is skipped.
+- Consequences: + no new table, a single relation; + base and expansion synced together are linked in one go. − an
+  expansion saved before its base game is only linked by its next sync or import; − existing expansion rows get their
+  links on their next sync or import.
+
+### ADR-036 — Relations between games (`games_relations`: sequel, re-edition, standalone)
+- Context: nothing linked a game to its sequel, its re-editions (Brass: Lancashire → Birmingham) or a standalone
+  version of it.
+- Decision: new `games_relations (game_id, related_id, type, source)` table, PK `(game_id, related_id)`, both foreign
+  keys to `games` (on delete cascade), enums `game_relation_type` (`sequel | reimplementation | standalone`,
+  `GAME_RELATION_TYPES` in `@ubc/shared`) and `game_relation_source` (`catalog | bgg`). A row reads "`game_id` is a
+  `type` of `related_id`". Two sources: game.yml `relations: [{ type, slug | bggId }]` written by the catalogue copy
+  (a full seed replaces every `catalog` link, the start-up insert only those of the games it adds; a target without
+  row is skipped and logged), and the BGG `boardgameimplementation` links (`inbound="true"` = the games it
+  reimplements, checked against BGG on Brass: Birmingham) read at every sync / import, both directions, type
+  `reimplementation`, `onConflictDoNothing` (a game.yml link wins). BGG has no sequel or standalone link. Read via
+  `LibraryStore.findRelations` (both ways) for `GameDetail.relations` and `LibraryItem.relations`
+  (`GET /api/games/:slug`, `GET /api/bgg/items/:id`), shown by `GameRelations.svelte` on the game page.
+- Consequences: + one generic relation, data-driven (game.yml) and filled from BGG for re-editions; + no row needed
+  beyond the two games. − needs `pnpm --filter api db:push` (new table + 2 enums); − existing rows get their BGG
+  re-edition links on their next sync or import only; − a game.yml target added later needs a new `pnpm db:seed`.
+
+### ADR-037 — Expansion links stored in `games_relations` (drops `games_expansions`)
+- Context: after ADR-036 two tables linked a pair of games: `games_expansions` (expansions) and `games_relations`
+  (sequel, re-edition, standalone).
+- Decision: one table. `game_relation_type` gets `expansion` (`GAME_LINK_TYPES` in `library.schema.ts`; the shared
+  `GAME_RELATION_TYPES` stays the related-game types the web shows) and `games_relations` a nullable `position`
+  (order of the expansions of a game). An expansion link reads like the others: `game_id` (the expansion) is an
+  `expansion` of `related_id` (its base game), source `catalog` for game.yml `expansions`, `bgg` for links made at the
+  sync of an expansion (ADR-035). Only `DrizzleLibraryStore` changes: same `LibraryStore` contract, same API.
+  Relation reads and game.yml relation writes leave `type = 'expansion'` rows alone; one link per pair, so an
+  existing expansion link is never turned into a relation (the in-memory store mirrors that rule).
+- Consequences: + a single relation table between games. − `db:push` drops `games_expansions`: the existing links are
+  moved by `apps/api/sql/2026-12-01-expansions-to-games-relations.sql` (save → push → restore; tested on a copy of
+  the dev database: 34 links, 30 catalog / 4 BGG); without it, `pnpm db:seed` restores the game.yml links only and
+  the BGG ones come back at the next sync of each expansion.
+
+### ADR-038 — Admin role and relations added from the game page
+- Context: relations between games only came from game.yml `relations` and BGG re-edition links; an admin should be
+  able to add one from a game page without editing files or reseeding.
+- Decision: `users.role` (`text`, not null, default `user`; `USER_ROLES = ['user', 'admin']` in `@ubc/shared`,
+  `Account.role`). An account becomes `admin` when its email is in `ADMIN_EMAILS` (comma-separated, applied at
+  sign-in) or by setting `users.role` in the database. `AuthService.requireAdmin` → 401 signed out, 403 `adminOnly`.
+  `POST /api/games/:id/relations` `{ relatedId, type, reverse }` (`GameRelationRequest`, `:id` = game id of any
+  `games` row) writes a `games_relations` link with the new source `admin`, replacing any relation of the pair
+  whichever way, and returns the game's relations; 400 for the game itself, 404 for an unknown game, 409 when the pair
+  is an expansion link. An admin link is never replaced by a game.yml relation (either way) nor by a BGG link.
+  Web: `GameRelations.svelte` shows a "+" button to admins (the card is shown even without relations) opening a form:
+  autocomplete over every game (same suggestions as the global search), relation type × direction, submit.
+- Consequences: + relations curated from the UI, kept across seeds. − `db:push` needed (`users.role` column, `admin`
+  value of `game_relation_source`); an admin relation can only be removed in the database for now (no delete route).
+
+### ADR-039 — BGG import restricted to admins
+- Context: importing a BGG game writes into the shared `games` table for every user; any visitor could trigger it.
+- Decision: `POST /api/bgg/imports` and `GET /api/bgg/imports/:id` call `AuthService.requireAdmin` (ADR-038):
+  401 signed out, 403 `adminOnly`. Web: the "Import from BGG" nav link is only shown to admins; `/import` shows an
+  "admins only" message to the other visitors (`import.checking`, `import.adminOnly`).
+- Consequences: + no anonymous writes into `games`. − importing needs an admin account (`ADMIN_EMAILS`).
+
+### ADR-040 — Card-deck automa: difficulty variants, tiebreaker, module automa extending the game's
+- Context: Lost Ruins of Arnak's solo rival plays a stack of 10 tiles where 5 actions come in green / red / purple
+  (Twisted Paths) versions: the player picks how many red (+1 difficulty each) and purple (+2) tiles, the actions are
+  picked at random. The back of each tile shows a left/right decision arrow. The Spider and Owl Temples (Twisted Paths
+  modules) add an 11th tile. The card-deck format had none of this.
+- Decision: generic `automa.yml` fields: `cards[].variants: { <variant>: { title?, text } }`,
+  `difficulty: { label, variants: [{ id, label, tag?, color?, points, expansion? }] }`, `tiebreaker: { label, options }`
+  and, for a module, `extendsGame: true` (the game's automa — translated cards, difficulty, tiebreaker — plus the
+  module's cards, merged per locale in games.service `extendGameAutoma`). The deal lives in
+  `apps/api/src/automa/automa-deck.ts` (`dealAutoma`): `counts=red:2,purple:1` picks random cards per variant (fewest
+  eligible cards first), `variants=<card>:<variant>,…` replays them (kept by the web in `AutomaProgress.variants`
+  across reshuffles and reloads); tiebreaker options are spread evenly over the deck. Contract: `AutomaDeck` in
+  `@ubc/shared`. Web: one picker per offered variant (bounded by the cards left), total level, dealt cards per
+  variant, colored badge, tiebreaker under the card.
+- Consequences: + any automa with harder variants, a random tiebreaker or scenario cards is pure data, without
+  duplicating the base deck. − the tiebreaker is one value per drawn card (Arnak reads it on the next tile's back:
+  same distribution, not the same physical tile); the greedy per-variant deal can fall short when variants overlap in
+  complex ways (fine for "every card has every variant").
+
+### ADR-041 — Automa round draw (rival objectives)
+- Context: Arnak's Rival Objectives mini-expansion (Twisted Paths): at each round, 3 of 5 objective tiles are dealt;
+  the rival scores 2 points for each it completes before you; an objective it already completed on its first turn is
+  replaced. Nothing in the automa format dealt cards per round nor kept a running score.
+- Decision: generic `roundDraw` block in `automa.yml` (`label`, `intro`, `count`, `counts`, `points`, `optional`,
+  `expansion`, `cards`), served by `GET …/automa/deck` only with its expansion in play, inherited by `extendsGame`
+  module automas. Pure helpers in `@ubc/shared/round-draw.ts` (`roundDrawDeal` / `Replace` / `Resolve`), state kept
+  by the web in `AutomaProgress.draw` (dealt again when the deck runs out = new round; not on a `reshuffle` card).
+  Web: `RoundDrawPanel.svelte` (who completed each card first, undo, replace, automa points).
+- Consequences: + any "per-round goals" automa is data. − the "first objective worth 4" tweak is not modelled; a new
+  round is detected by the deck running out, which fits Arnak (the rival plays its whole stack each round).

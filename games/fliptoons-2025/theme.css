@@ -1,0 +1,6 @@
+[data-game='fliptoons-2025'] {
+  --game-accent: #c8102e;           /* cartoon red title */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #fff6d6;          /* warm studio yellow */
+  --game-font-title: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial Black', Arial, sans-serif;
+}

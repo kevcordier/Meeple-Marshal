@@ -8,7 +8,6 @@ solo: true
 complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/lost-ruins-of-arnak-2020/
 website: https://czechgames.com/en/lost-ruins-of-arnak/
-coverCredit: Box art © Czech Games Edition
 description: >
   An expedition lands on the uncharted island of Arnak. Combining worker
   placement and deck-building, send your archaeologists to discover sites,
@@ -24,6 +23,6 @@ artists: [Elwen, Ondřej Hrdina, Jiří Kůs, Mín, Filip Murmak, Jakub Politzer
 publishers: [Czech Games Edition]
 tags: [adventure, exploration, fantasy, card-game, worker-placement, deck-building, hand-management, drafting, solo]
 expansions:
-  - { id: expedition-leaders, name: Expedition Leaders, bggId: 341254 }
-  - { id: missing-expedition, name: The Missing Expedition, bggId: 382350 }
-  - { id: twisted-paths, name: Twisted Paths, bggId: 439816 }
+  - { slug: lost-ruins-of-arnak-expedition-leaders-2021, name: Expedition Leaders, bggId: 341254 }
+  - { slug: lost-ruins-of-arnak-the-missing-expedition-2023, name: The Missing Expedition, bggId: 382350 }
+  - { slug: lost-ruins-of-arnak-twisted-paths-2025, name: Twisted Paths, bggId: 439816 }

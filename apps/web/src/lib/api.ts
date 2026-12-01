@@ -1,13 +1,22 @@
 import type {
-	FlipDeckDef,
+	Account,
+	AccountUpdate,
+	AutomaDeck,
+	BggImport,
 	GameDetail,
+	GameRelationRequest,
 	GameSummary,
 	GameStats,
 	Library,
+	LibraryItem,
+	PickOptions,
 	PickRequest,
 	Play,
 	PlayRequest,
+	RelatedGame,
 	PickResult,
+	PopularityPeriod,
+	PopularityScores,
 	ResolvedSetup,
 	RuleSearchHit,
 	ScoreRequest,
@@ -47,13 +56,25 @@ async function call<T>(f: Fetch, path: string, init?: { method?: string; body?: 
 }
 
 const u = encodeURIComponent;
-
-/** URL of a game's cover image (only meaningful when `GameSummary.hasCover` is true). */
-export const coverUrl = (slug: string) => `/api/games/${u(slug)}/cover`;
+/** { a: x, b: y } → "a:x,b:y" (automa deck query values) */
+const pairs = (o: Record<string, string | number>) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(',');
 
 export const api = (f: Fetch = fetch) => ({
+	/** The signed-in account (401 when signed out) */
+	me: () => call<Account>(f, '/me'),
+	updateMe: (body: AccountUpdate) => call<Account>(f, '/me', { method: 'PATCH', body }),
+	deleteMe: () => call<void>(f, '/me', { method: 'DELETE' }),
+	/** Emails a sign-in link; `next`: page to open once signed in */
+	requestLoginLink: (email: string, next?: string) =>
+		call<void>(f, '/auth/link', { method: 'POST', body: { email, next } }),
+	/** Exchanges the token of a sign-in link for a session (httpOnly cookie) */
+	verifyLogin: (token: string) => call<Account>(f, '/auth/verify', { method: 'POST', body: { token } }),
+	logout: () => call<void>(f, '/auth/logout', { method: 'POST' }),
 	games: () => call<GameSummary[]>(f, '/games'),
 	game: (slug: string) => call<GameDetail>(f, `/games/${u(slug)}`),
+	/** Relates the game `id` to another game (admins only); returns the game's relations */
+	addRelation: (id: string, body: GameRelationRequest) =>
+		call<RelatedGame[]>(f, `/games/${u(id)}/relations`, { method: 'POST', body }),
 	/** `modules` : limite aux règles du jeu + celles de ces modules (absent = tous) */
 	searchRules: (slug: string, q: string, modules?: string[]) =>
 		call<RuleSearchHit[]>(
@@ -64,19 +85,36 @@ export const api = (f: Fetch = fetch) => ({
 		call<ResolvedSetup>(f, `/games/${u(slug)}/setup`, { method: 'POST', body }),
 	score: (slug: string, body: ScoreRequest) =>
 		call<ScoreResult>(f, `/games/${u(slug)}/score`, { method: 'POST', body }),
-	/** `module`: the automa a module (scenario) brings instead of the game's own */
-	automa: (slug: string, expansions: string[], seed?: number, module?: string) =>
-		call<{
-			name: string;
-			intro?: string;
-			reshuffle: boolean;
-			seed: number;
-			cards: { id: string; title: string; text: string }[];
-			flipDeck?: FlipDeckDef;
-		}>(
+	/**
+	 * `module`: the automa a module (scenario) brings instead of the game's own. `hard`: card ids to deal in their hard
+	 * version (same level as a previous deal), else `level` random ones. `players`: player count the cards' `when` is
+	 * checked against (the API defaults to 1).
+	 */
+	automa: (
+		slug: string,
+		expansions: string[],
+		o: {
+			seed?: number;
+			module?: string;
+			/** card id → variant id, as returned by a previous deal */
+			variants?: Record<string, string>;
+			/** variant id → how many random cards */
+			counts?: Record<string, number>;
+			players?: number;
+		} = {}
+	) =>
+		call<AutomaDeck>(
 			f,
-			`/games/${u(slug)}/automa/deck?expansions=${u(expansions.join(','))}${seed !== undefined ? `&seed=${seed}` : ''}${module ? `&module=${u(module)}` : ''}`
+			`/games/${u(slug)}/automa/deck?expansions=${u(expansions.join(','))}${o.seed !== undefined ? `&seed=${o.seed}` : ''}${o.module ? `&module=${u(o.module)}` : ''}${o.variants ? `&variants=${u(pairs(o.variants))}` : ''}${o.counts ? `&counts=${u(pairs(o.counts))}` : ''}${o.players !== undefined ? `&players=${o.players}` : ''}`
 		),
+	/** Every game known from BGG that the app does not support (imported or synced by any user) */
+	bggGames: () => call<LibraryItem[]>(f, '/bgg/items'),
+	/** A game or an expansion known from BGG, supported by the app or not */
+	/** A game known from BGG, by game id (`LibraryItem.id`) or BGG id */
+	bggItem: (id: string | number) => call<LibraryItem>(f, `/bgg/items/${u(String(id))}`),
+	/** Starts the import of a BGG game into the app; follow it with `bggImport` */
+	startBggImport: (bggId: number) => call<BggImport>(f, '/bgg/imports', { method: 'POST', body: { bggId } }),
+	bggImport: (id: string) => call<BggImport>(f, `/bgg/imports/${u(id)}`),
 	library: (username: string) => call<Library>(f, `/library/${u(username)}`),
 	syncBgg: (username: string) => call<Library>(f, `/library/${u(username)}/sync`, { method: 'POST' }),
 	setOwned: (username: string, slug: string, owned: boolean, expansions?: string[]) =>
@@ -85,6 +123,8 @@ export const api = (f: Fetch = fetch) => ({
 			body: { owned, expansions }
 		}),
 	pick: (body: PickRequest) => call<PickResult>(f, '/picker', { method: 'POST', body }),
+	/** Families and mechanics found in a library's games (advanced picker filters) */
+	pickOptions: (username: string) => call<PickOptions>(f, `/picker/options/${u(username)}`),
 	plays: (username: string, opts: { game?: string; limit?: number } = {}) => {
 		const q = new URLSearchParams();
 		if (opts.game) q.set('game', opts.game);
@@ -96,5 +136,9 @@ export const api = (f: Fetch = fetch) => ({
 	addPlay: (username: string, body: PlayRequest) =>
 		call<Play>(f, `/plays/${u(username)}`, { method: 'POST', body }),
 	deletePlay: (username: string, id: string) =>
-		call<void>(f, `/plays/${u(username)}/${u(id)}`, { method: 'DELETE' })
+		call<void>(f, `/plays/${u(username)}/${u(id)}`, { method: 'DELETE' }),
+	/** Popularity scores of the games over a rolling window (games with at least one event) */
+	popularity: (period: PopularityPeriod) => call<PopularityScores>(f, `/popularity?period=${u(period)}`),
+	/** Counts an opening of a game page in its popularity */
+	trackView: (id: string) => call<void>(f, `/popularity/${u(id)}/view`, { method: 'POST' })
 });

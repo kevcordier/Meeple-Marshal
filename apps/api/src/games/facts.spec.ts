@@ -1,9 +1,10 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bggUrl, formatReleased, humanizeTag, parseReleased } from '@ubc/shared';
+import { bggUrl, formatReleased, humanizeTag, parseBggId, parseReleased } from '@ubc/shared';
 import { gameSlugError, gameYml } from './games.schemas.js';
 import { GamesService } from './games.service.js';
+import { servedDetail, servedList } from '../../test/served.js';
 
 const BASE = { name: 'Test Game', players: { min: 1, max: 4 }, duration: { min: 30, max: 60 } };
 const GAME_YML = 'name: Test Game\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\n';
@@ -58,6 +59,19 @@ describe('bggUrl', () => {
   });
 });
 
+describe('parseBggId', () => {
+  it('reads a bare id or the id of a BGG game or expansion URL', () => {
+    expect(parseBggId(' 230802 ')).toBe(230802);
+    expect(parseBggId('https://boardgamegeek.com/boardgame/230802/azul')).toBe(230802);
+    expect(parseBggId('boardgamegeek.com/boardgameexpansion/12345/foo?x=1')).toBe(12345);
+  });
+
+  it('rejects anything else', () => {
+    for (const bad of ['', '0', '-3', '1.5', 'azul', 'https://boardgamegeek.com/user/kevin', '99999999999999999999'])
+      expect(parseBggId(bad)).toBeUndefined();
+  });
+});
+
 describe('gameYml facts fields', () => {
   it('defaults credits and tags to empty lists', () => {
     const meta = gameYml.parse(BASE);
@@ -76,6 +90,28 @@ describe('gameYml facts fields', () => {
   it.each(['2020-13', 'Q4 2020', 20])('rejects released %j', (released) => {
     expect(gameYml.safeParse({ ...BASE, released }).success).toBe(false);
   });
+
+  it('reads the relations to other games by slug or BGG id', () => {
+    expect(gameYml.parse(BASE).relations).toEqual([]);
+    const meta = gameYml.parse({
+      ...BASE,
+      relations: [
+        { type: 'sequel', slug: 'first-game-2010' },
+        { type: 'reimplementation', bggId: 28720 },
+      ],
+    });
+    expect(meta.relations).toEqual([
+      { type: 'sequel', slug: 'first-game-2010', bggId: undefined },
+      { type: 'reimplementation', slug: undefined, bggId: 28720 },
+    ]);
+  });
+
+  it.each([[{ type: 'sequel' }], [{ type: 'prequel', slug: 'a-2000' }], [{ type: 'sequel', slug: 'Not An Id' }]])(
+    'rejects the relation %j',
+    (relation) => {
+      expect(gameYml.safeParse({ ...BASE, relations: [relation] }).success).toBe(false);
+    },
+  );
 
   it('rejects tags that are not kebab-case ids and removes duplicates', () => {
     expect(gameYml.safeParse({ ...BASE, tags: ['Worker Placement'] }).success).toBe(false);
@@ -166,35 +202,35 @@ describe('GamesService game facts', () => {
 
   it('puts released and tags in the summary, credits in the detail, in every locale', () => {
     for (const locale of ['en', 'fr', 'de', 'es'] as const) {
-      expect(games.list(locale).find((g) => g.slug === 'with-facts-2020')).toMatchObject({
+      expect(servedList(games, locale).find((g) => g.slug === 'with-facts-2020')).toMatchObject({
         released: '2020-10',
         tags: ['worker-placement', 'deck-building'],
       });
-      expect(games.detail('with-facts-2020', locale)).toMatchObject({
+      expect(servedDetail(games, 'with-facts-2020', locale)).toMatchObject({
         designers: ['Ann Example', 'Bob Example'],
         developers: ['Dev Example'],
         artists: ['Art Example'],
         publishers: ['Pub Example'],
       });
     }
-    expect(games.list().find((g) => g.slug === 'with-facts-2020')).not.toHaveProperty('designers');
+    expect(servedList(games).find((g) => g.slug === 'with-facts-2020')).not.toHaveProperty('designers');
   });
 
   it('exposes the website, overridden by a translation when it has one', () => {
-    expect(games.detail('with-facts-2020', 'en').website).toBe('https://example.com/with-facts');
-    expect(games.detail('with-facts-2020', 'de').website).toBe('https://example.com/with-facts');
-    expect(games.detail('with-facts-2020', 'fr').website).toBe('https://example.fr/avec-faits');
-    expect(games.detail('bare-year-2019').website).toBeUndefined();
+    expect(servedDetail(games, 'with-facts-2020', 'en').website).toBe('https://example.com/with-facts');
+    expect(servedDetail(games, 'with-facts-2020', 'de').website).toBe('https://example.com/with-facts');
+    expect(servedDetail(games, 'with-facts-2020', 'fr').website).toBe('https://example.fr/avec-faits');
+    expect(servedDetail(games, 'bare-year-2019').website).toBeUndefined();
   });
 
   it('exposes the complexity and the BGG link in every locale, hidden when absent', () => {
     for (const locale of ['en', 'fr', 'de', 'es'] as const) {
-      expect(games.detail('with-facts-2020', locale)).toMatchObject({
+      expect(servedDetail(games, 'with-facts-2020', locale)).toMatchObject({
         complexity: 'medium',
         bggUrl: 'https://boardgamegeek.com/boardgame/312484',
       });
     }
-    const bare = games.detail('bare-year-2019');
+    const bare = servedDetail(games, 'bare-year-2019');
     expect(bare.complexity).toBeUndefined();
     expect(bare.bggUrl).toBeUndefined();
   });
@@ -208,7 +244,7 @@ describe('GamesService game facts', () => {
   });
 
   it('reads a bare year', () => {
-    expect(games.detail('bare-year-2019')).toMatchObject({ released: '2019', tags: [], designers: [], publishers: [] });
+    expect(servedDetail(games, 'bare-year-2019')).toMatchObject({ released: '2019', tags: [], designers: [], publishers: [] });
   });
 
   it('skips a game with an invalid release date', () => {

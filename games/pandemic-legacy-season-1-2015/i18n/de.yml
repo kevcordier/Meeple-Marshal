@@ -1,0 +1,56 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Pandemic Legacy: Season 1"
+description: >
+  Vier Krankheiten breiten sich über den Planeten aus, und euer Team aus Spezialisten hat ein Jahr, um sie
+  einzudämmen. Jede Partie ist ein Monat einer 12-monatigen Kampagne: Sie spielt sich wie Pandemie, doch jede
+  Partie hinterlässt bleibende Spuren (Aufkleber, Narben, Städte in Panik), und versiegelte Pakete schreiben nach
+  und nach die Regeln um. Ein kooperatives Legacy-Spiel für 2 bis 4 Personen. Von Rob Daviau und Matt Leacock
+  (Z-Man Games, 2015).
+
+setup:
+  pools:
+    characters:
+      dispatcher: { name: Krisenmanager, description: "Bewegt andere Spielfiguren wie seine eigene oder bewegt eine beliebige Figur in eine Stadt mit einer anderen Figur." }
+      generalist: { name: Generalist, description: "Hat 5 Aktionen pro Zug und Platz für 4 Verbesserungen." }
+      medic: { name: Sanitäter, description: "Krankheit behandeln entfernt alle Würfel einer Farbe; entfernt geheilte Krankheiten kostenlos aus seiner Stadt." }
+      scientist: { name: Wissenschaftlerin, description: "Braucht nur 4 Stadtkarten einer Farbe, um ein Heilmittel zu entdecken." }
+      researcher: { name: Forscherin, description: "Darf beim Wissen teilen jede Stadtkarte abgeben, egal in welcher Stadt sie ist." }
+  steps:
+    before-first-game: { title: Vor eurer allerersten Partie, text: "Klebt den Aufkleber **Paket 8 öffnen** auf Tür 8 der Paketbox. Lasst alle Pakete, Dossiertüren und Legacy-Karten geschlossen: Das Spiel sagt euch, wann ihr sie öffnen dürft." }
+    mission-briefing: { title: Einsatzbesprechung, text: "Spielt ihr einen Monat zum ersten Mal, lest Legacy-Karten einzeln von oben, bis ihr eine erreicht, auf deren Rückseite **STOP** steht. Lest die Besprechung und nehmt neue Karten ins Spiel. Wiederholung eines verlorenen Monats: gleiche Besprechung und Ziele, keine neue Legacy-Karte." }
+    board: { title: Spielplan und Material, text: "Legt die Bauwerke (anfangs nur Forschungslabore) und die 4 Vorräte an Krankheitswürfeln neben den Spielplan. Stellt ein Forschungslabor in jede Stadt mit einem Aufkleber **Start-Forschungslabor** (anfangs nur Atlanta)." }
+    markers: { title: Marker und Ziele, text: "Ausbruchsmarker auf **0**. Die 4 Heilmittelmarker mit der Phiole nach oben unter den Bereich für Krankheiten. Legt die aktuellen Ziele in den Zielbereich." }
+    infection: { title: Erste Infektionen, text: "Infektionsratenmarker auf das **äußerste linke Feld „2“**. Mischt den Infektionsstapel, dann:\n\n- 3 Karten aufdecken: je **3 Würfel** auf jede Stadt;\n- 3 weitere: je **2 Würfel**;\n- 3 weitere: je **1 Würfel**.\n\nInsgesamt 18 Würfel in der Farbe der jeweiligen Stadt. Die 9 Karten kommen offen auf den Infektions-Ablagestapel.\n" }
+    funded-events: { title: Finanzierte Ereignisse, text: "Wählt **gemeinsam** so viele finanzierte Ereigniskarten, wie eure **Finanzierungsstufe** beträgt (4 in der ersten Januar-Partie, danach zwischen 0 und 10). Mischt sie mit den Stadtkarten (Stadtkarten mit einem Aufkleber für nicht finanzierte Ereignisse sind immer dabei)." }
+    hands-2: { title: Starthände, text: "Gebt jeder Person **4 Karten**. Die Handkarten liegen das ganze Spiel **offen**." }
+    hands-3: { title: Starthände, text: "Gebt jeder Person **3 Karten**. Die Handkarten liegen das ganze Spiel **offen**." }
+    hands-4: { title: Starthände, text: "Gebt jeder Person **2 Karten**. Die Handkarten liegen das ganze Spiel **offen**." }
+    player-deck: { title: Spielerstapel, text: "Teilt die übrigen Spielerkarten in **5 verdeckte Stapel**, möglichst gleich groß. Mischt in jeden Stapel **1 Epidemie**, legt sie dann aufeinander, die kleineren unten." }
+    characters: { title: Charaktere, text: "Jede Person wählt einen Charakter und eine Farbe und nimmt die passende Spielfigur und Übersichtskarte. Gebt in eurer ersten Partie jedem Charakter einen **Namen** (er bleibt für die ganze Kampagne). Verlorene Charaktere werden zerstört und können nicht mehr gewählt werden." }
+    starting-city: { title: Startstadt, text: "Alle Figuren beginnen gemeinsam in **einem Forschungslabor** eurer Wahl (Atlanta in der ersten Partie). Gibt es kein Forschungslabor mehr, beginnt ihr in den Ruinen von Atlanta." }
+    win-bonus: { title: Siegbonus, text: "Habt ihr den vorigen Monat gewonnen, wendet jetzt seinen Siegbonus an (keiner in der ersten Partie)." }
+    first-player: { title: Startspieler, text: "Zieht blind eine Spielfigur: Ihre Besitzerin oder ihr Besitzer beginnt, dann geht es im Uhrzeigersinn weiter." }
+
+play:
+  turn:
+    actions: { title: 1. 4 Aktionen ausführen, text: "Beliebige Kombination der Aktionen unten, auch mehrmals dieselbe (der Generalist hat 5). Sprecht euch frei ab, aber die aktive Person entscheidet. Eine Ereigniskarte zu spielen ist nie eine Aktion." }
+    draw: { title: 2. 2 Spielerkarten ziehen, text: "Zieht die obersten **2** Karten gemeinsam. Weniger als 2 übrig: Die Partie ist **verloren**. Handelt zuerst jede **Epidemie** ab, dann werft ab oder spielt Ereignisse bis auf **7 Karten**." }
+    infect: { title: 3. Städte infizieren, text: "Deckt so viele Infektionskarten auf, wie die **Infektionsrate** angibt, eine nach der anderen: je 1 Würfel in der Farbe der Stadt (keiner, wenn die Krankheit ausgerottet ist). Ein 4. Würfel einer Farbe löst stattdessen einen **Ausbruch** aus." }
+    game-end: { title: Sieg oder Niederlage, text: "**Sieg**, sobald die nötigen Ziele des Monats erfüllt sind, auch mitten im Zug. **Niederlage** sofort, wenn der Ausbruchsmarker das letzte Feld erreicht, die Würfel ausgehen oder jemand keine 2 Spielerkarten ziehen kann.\n\nDanach: Ergebnis und neue Finanzierungsstufe eintragen, **2 Verbesserungen am Spielende** wählen und den Spielplan abräumen.\n" }
+  actions:
+    drive-ferry: { title: Autofahrt / Schifffahrt, tag: Bewegung, text: "Zieht in eine Stadt, die durch eine weiße Linie mit eurer verbunden ist (Linien, die den Spielplan verlassen, laufen auf der anderen Seite weiter)." }
+    direct-flight: { title: Direktflug, tag: Bewegung, text: "Werft eine Stadtkarte ab, um in diese Stadt zu ziehen. Nicht in oder aus einer Stadt in Aufruhr, im Zusammenbruch oder gefallen." }
+    charter-flight: { title: Charterflug, tag: Bewegung, text: "Werft die Karte eurer aktuellen Stadt ab, um in eine beliebige Stadt zu ziehen. Nicht in oder aus einer Stadt in Aufruhr, im Zusammenbruch oder gefallen." }
+    shuttle-flight: { title: Zubringerflug, tag: Bewegung, text: "Zieht von einem Forschungslabor zu einem beliebigen anderen Forschungslabor." }
+    build: { title: Bauwerk errichten, tag: Aktion, text: "Werft die Karte eurer aktuellen Stadt ab, um dort ein Bauwerk zu errichten (je Typ eines pro Stadt). Keines mehr im Vorrat: Versetzt eines vom Spielplan. Kein Forschungslabor in einer Stadt in Aufruhr, im Zusammenbruch oder gefallen." }
+    treat: { title: Krankheit behandeln, tag: Aktion, text: "Entfernt 1 Würfel aus eurer Stadt; **alle** Würfel dieser Farbe, wenn die Krankheit geheilt ist. Wer den letzten Würfel einer **geheilten** Krankheit entfernt, rottet sie aus." }
+    share: { title: Wissen teilen, tag: Aktion, text: "Gebt oder nehmt die Stadtkarte der Stadt, in der ihr beide seid (beide müssen zustimmen). Wer die Karte erhält, beachtet sofort das Handkartenlimit." }
+    cure: { title: Heilmittel entdecken, tag: Aktion, text: "Werft in einem beliebigen Forschungslabor **5 Stadtkarten** einer Farbe ab (Wissenschaftlerin: 4), um diese Krankheit zu heilen. Ist kein Würfel davon auf dem Spielplan, ist sie sofort ausgerottet." }
+    epidemic: { title: Epidemie, tag: Krankheit, text: "1. **Ansteigen**: Infektionsratenmarker 1 Feld vor.\n2. **Infizieren**: unterste Karte des Infektionsstapels, 3 Würfel auf diese Stadt (bis 3 auffüllen, dann Ausbruch, falls schon Würfel dort lagen).\n3. **Intensivieren**: Nur den Infektions-Ablagestapel mischen und auf den Infektionsstapel legen.\n\nDann die Epidemie abwerfen; keine Ersatzkarte. Zwei auf einmal: nacheinander abhandeln.\n" }
+    outbreak: { title: Ausbruch, tag: Krankheit, text: "Ausbruchsmarker +1, **Panikstufe** der Stadt erhöhen, jedem Charakter dort eine **Narbe** geben, dann 1 Würfel dieser Farbe in jede verbundene Stadt. Eine verbundene Stadt mit schon 3 Würfeln bricht in einer Kettenreaktion aus; jede Stadt bricht pro Karte nur einmal aus." }
+    panic: { title: Panikstufen, tag: Krankheit, text: "| Stufe | Zustand | Wirkung |\n| --- | --- | --- |\n| 1 | Instabil | Keine |\n| 2–3 | Aufruhr | Kein Direkt- oder Charterflug hinein oder hinaus; ihr Forschungslabor wird zerstört und keines kann gebaut werden |\n| 4 | Zusammenbruch | 1 Karte ihrer Farbe abwerfen, um per Auto-/Schifffahrt hineinzuziehen |\n| 5 | Gefallen | 2 Karten ihrer Farbe abwerfen, um per Auto-/Schifffahrt hineinzuziehen; ein Charakter, der dort ist, wenn sie fällt, ist verloren |\n\nDie Wirkungen addieren sich.\n" }
+    scars: { title: Narben und verlorene Charaktere, tag: Charaktere, text: "Ein Charakter in einer ausbrechenden Stadt erhält eine Narbe eurer Wahl. Kein freies Narbenfeld oder in einer Stadt, die gerade fällt: Der Charakter ist **verloren** (Karte zerstören). Die Person wirft ihre Hand ab, nimmt den passenden Zivilisten und macht von einem Forschungslabor aus weiter, mit ihren restlichen Aktionen." }
+    events: { title: Ereigniskarten, tag: Karten, text: "Von jeder Person, jederzeit, außer zwischen dem Ziehen einer Karte und ihrem Abhandeln. Keine Aktion. Nach Gebrauch abwerfen. Stadtkarten mit Ereignis-Aufkleber werden als das eine oder das andere gespielt, nie als beides." }
+    hand-limit: { title: Handkartenlimit, tag: Karten, text: "7 Spielerkarten, jederzeit geprüft (nach dem Abhandeln von Epidemien). Werft ab oder spielt Ereignisse, um wieder auf 7 zu kommen. Ablagestapel dürfen immer durchgesehen werden." }
+    funding: { title: Finanzierung nach der Partie, tag: Kampagne, text: "- **Sieg**: Finanzierung −2 (min. 0), weiter zum nächsten Monat.\n- **Niederlage** in der ersten Partie eines Monats: Finanzierung +2 (max. 10), Monat wiederholen.\n- **Niederlage** in der zweiten Partie: Finanzierung +2, trotzdem weiter zum nächsten Monat.\n" }
+    upgrades: { title: Verbesserungen am Spielende, tag: Kampagne, text: "Ob Sieg oder Niederlage, die Gruppe wählt **2** (zweimal dieselbe ist erlaubt):\n\n- Aufkleber **nicht finanziertes Ereignis** auf eine Stadtkarte ohne Aufkleber.\n- **Start-Forschungslabor** in einer Stadt mit Forschungslabor.\n- **Charakter-Verbesserung** für einen Charakter, der diese Partie gespielt hat.\n- **Positive Mutation** für eine in dieser Partie ausgerottete Krankheit (der Reihe nach, Stufen 1 bis 4).\n" }

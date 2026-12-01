@@ -2,6 +2,7 @@ import type { FlipDeckDef } from './automa.js';
 import type { Complexity } from './facts.js';
 import type { Locale } from './locales.js';
 import type { RoundsDef } from './rounds.js';
+import type { RoundDrawDef } from './round-draw.js';
 
 /** Contenu d'un dossier `games/<slug>/`, tel que renvoyé par l'API. */
 
@@ -10,10 +11,52 @@ export interface Range {
   max: number;
 }
 
+/** An expansion of a game: game.yml data, linked to its own `games` row (kind `expansion`) */
 export interface Expansion {
+  /** Game id (slug) of the expansion's own `games` row, declared in game.yml and used by the content conditions */
   id: string;
   name: string;
   bggId?: number;
+  /** Same as `id`, set only when the expansion has BGG data: its page is `/games/<gameId>` */
+  gameId?: string;
+  year?: number;
+  /** BGG thumbnail of the expansion */
+  thumbnail?: string;
+}
+
+/**
+ * How a game derives from another one (`games_relations`): a `sequel` continues it, a `reimplementation` is a new
+ * edition or reworked version of it (BGG "reimplements"), a `standalone` is a stand-alone game or expansion playable
+ * without it.
+ */
+export const GAME_RELATION_TYPES = ['sequel', 'reimplementation', 'standalone'] as const;
+export type GameRelationType = (typeof GAME_RELATION_TYPES)[number];
+
+/**
+ * `POST /api/games/:id/relations` (admin only): relates the game `:id` to another game. `reverse` has the meaning of
+ * `RelatedGame.reverse`: false, the game `:id` is a `type` of `relatedId`; true, `relatedId` is a `type` of `:id`.
+ * Replaces any relation already set between the two games. Answers with the new relations of the game `:id`.
+ */
+export interface GameRelationRequest {
+  /** Game id of the other game (`RelatedGame.id`, `LibraryItem.id`) */
+  relatedId: string;
+  type: GameRelationType;
+  reverse: boolean;
+}
+
+/** A game related to the one shown, with the way they relate */
+export interface RelatedGame {
+  type: GameRelationType;
+  /**
+   * false: the shown game is a `type` of this one (sequel to, re-edition of, standalone of it);
+   * true: this one is a `type` of the shown game (its sequel, re-edition, standalone)
+   */
+  reverse: boolean;
+  /** Game id: its page is `/games/<id>` */
+  id: string;
+  name: string;
+  year?: number;
+  thumbnail?: string;
 }
 
 /**
@@ -41,15 +84,15 @@ export interface GameSummary {
   website?: string;
   /** BoardGameGeek page of the game (derived from `bggId`, see `bggUrl`) */
   bggUrl?: string;
+  /** BoardGameGeek overall rank ("Board Game Rank"), from the `games` table; absent when not ranked or unknown */
+  bggRank?: number;
   /** How heavy the game is to learn and play */
   complexity?: Complexity;
   expansions: Expansion[];
   /** Le jeu a un fichier theme.css */
   hasTheme: boolean;
-  /** The game has a cover image (`cover.webp|jpg|png`), served at `/api/games/<slug>/cover` */
-  hasCover: boolean;
-  /** Attribution of the cover image (e.g. "Box art © Publisher") */
-  coverCredit?: string;
+  /** Small BGG image of the game (cards, suggestions), from the `games` table; absent until imported from BGG */
+  thumbnail?: string;
   /** First release: "YYYY", "YYYY-MM" or "YYYY-MM-DD" (see `formatReleased`) */
   released?: string;
   /** Genre / mechanics / theme tag ids (English kebab-case), labels translated by the web vocabulary */
@@ -68,6 +111,11 @@ export interface Condition {
    * (the base game is always owned)
    */
   expansion?: string | string[];
+  /**
+   * Excluded expansion id, or a list of ids: the condition holds only when NONE of them is in play
+   * (e.g. a base card removed by an expansion). Combined with `expansion` as a logical AND.
+   */
+  withoutExpansion?: string | string[];
   /**
    * Tirages d'étapes précédentes : id d'étape → ids acceptés. L'étape ne s'applique que si
    * l'étape référencée a tiré au moins un de ces éléments (ex. `{ board: [bird, snake] }`).
@@ -190,6 +238,77 @@ export interface AutomaCard {
   title: string;
   text: string;
   expansion?: string;
+  /**
+   * The card is in the deck only when this holds (player count, expansions in play or absent); `picked` is not
+   * allowed (an automa deck does not depend on setup draws). With no `players` given, the deck is dealt for 1 player.
+   */
+  when?: Omit<Condition, 'picked'>;
+  /** Drawing this card reshuffles the whole deck (this card included) before the next draw */
+  reshuffle?: boolean;
+  /** Harder versions of the card by difficulty variant id (`automa.yml` → `difficulty.variants`) */
+  variants?: Record<string, { title: string; text: string }>;
+}
+
+/** A harder version some cards have (Arnak: red tiles, purple tiles). */
+export interface AutomaVariant {
+  id: string;
+  /** Name of the picker, e.g. "Red tiles" */
+  label: string;
+  /** Badge shown on a card dealt in this version, e.g. "Red" */
+  tag?: string;
+  /** CSS color of the badge and card border */
+  color?: string;
+  /** Difficulty points per card dealt in this version */
+  points: number;
+  /** Only offered with this expansion in play */
+  expansion?: string;
+}
+
+/** Difficulty of a card-deck automa: the player picks how many cards are dealt in each harder variant. */
+export interface AutomaDifficulty {
+  /** Name of the total level, e.g. "Difficulty" */
+  label: string;
+  variants: AutomaVariant[];
+}
+
+/** Tiebreaker shown with each drawn card (Arnak's decision arrow); the options are spread evenly over the deck. */
+export interface AutomaTiebreaker {
+  label: string;
+  options: { id: string; label: string }[];
+}
+
+/** A card of a dealt automa deck, in its chosen version. */
+export interface AutomaDrawnCard {
+  id: string;
+  title: string;
+  text: string;
+  /** Id of the difficulty variant the card is dealt in (absent: normal version) */
+  variant?: string;
+  /** Label of the tiebreaker option shown with this card */
+  tiebreaker?: string;
+  /** Reshuffle card: the whole deck is reshuffled before the next draw */
+  reshuffle?: boolean;
+}
+
+/** `GET /api/games/:slug/automa/deck`: a shuffled card deck, or a flip-deck definition. */
+export interface AutomaDeck {
+  name: string;
+  intro?: string;
+  reshuffle: boolean;
+  seed: number;
+  cards: AutomaDrawnCard[];
+  flipDeck?: FlipDeckDef;
+  /**
+   * Present when some cards have harder variants (those of expansions in play): `max` = how many cards can be dealt in
+   * that variant, `cards` = how many cards have at least one variant (the most that can be dealt hard in all)
+   */
+  difficulty?: { label: string; variants: (AutomaVariant & { max: number })[]; cards: number };
+  /** Card id → variant id it is dealt in (pass it back to keep the same difficulty on a reshuffle) */
+  variants: Record<string, string>;
+  /** Name of the tiebreaker shown with each card */
+  tiebreaker?: string;
+  /** Cards dealt at each new round (rival objectives), when its expansion is in play; see round-draw.ts */
+  roundDraw?: RoundDrawDef;
 }
 
 export interface AutomaDef {
@@ -197,6 +316,12 @@ export interface AutomaDef {
   intro?: string;
   /** Card deck drawn one card at a time (empty for a flip-deck automa) */
   cards: AutomaCard[];
+  difficulty?: AutomaDifficulty;
+  tiebreaker?: AutomaTiebreaker;
+  /** Cards dealt at each new round (rival objectives), see round-draw.ts */
+  roundDraw?: RoundDrawDef;
+  /** Module automa: the game's own automa plus these cards (merged at load, see games.service) */
+  extendsGame?: boolean;
   /** Simulated deck of colored cards (Mage Knight's Dummy player), see automa.ts */
   flipDeck?: FlipDeckDef;
   /** Mélanger à nouveau quand la pioche est vide */
@@ -250,6 +375,8 @@ export interface AutomaChoice {
 
 export interface GameDetail extends GameSummary, GameCredits {
   description?: string;
+  /** Games this one is a sequel, re-edition or standalone of, and the reverse (`games_relations`), by name */
+  relations: RelatedGame[];
   /** Automas available, the game's own first (empty or absent = none) */
   automas?: AutomaChoice[];
   setup?: SetupDef;

@@ -8,7 +8,6 @@ solo: true           # official solo mode (score in suns), no automa
 complexity: medium   # BGG weight ≈ 2 (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/harmonies-2024/
 website: https://www.libellud.com/game/harmonies/
-coverCredit: Box art © Libellud (cover art by Maëva da Silva)
 description: >
   Shape a landscape of rivers, forests, mountains, fields and villages by drafting
   coloured tokens, then settle animals in the habitats you have built. A puzzle-like

@@ -7,7 +7,6 @@ age: 14                          # not verified on BGG (unreachable), to confirm
 solo: true           # solo: you run Frodo & Sam plus 4 other characters (no automa)
 complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/the-lord-of-the-rings-fate-of-the-fellowship-2025/
-coverCredit: Box art © Z-Man Games (cover art by Cory Godbey)
 description: >
   A cooperative game on the Pandemic System. Guide Frodo across Middle-earth
   to cast the One Ring into Mount Doom while the Eye of Sauron and the Nazgûl

@@ -1,0 +1,19 @@
+steps:
+  conflict-deck:
+    title: Epischer Konfliktstapel
+    text: >
+      Bilde den Konfliktstapel **ohne Konflikt-I-Karte**: 5 zufällige Konflikt-II-Karten auf alle 5 Konflikt-III-Karten
+      (die 4 des Grundspiels und die von Aufstieg von Ix).
+  starting-deck:
+    title: Das Spice kontrollieren
+    text: "Alle ersetzen in ihrem Startdeck eine *Dune, der Wüstenplanet* durch eine *Das Spice kontrollieren* (Symbol „Nur episches Spiel“)."
+  immortality:
+    title: Episches Spiel mit Unsterblichkeit
+    text: >
+      Mit Unsterblichkeit bleiben die 10 Startkarten, wie sie sind (mit den 2 *Experimentieren*): Alle legen ihre *Das
+      Spice kontrollieren* stattdessen auf ihren Ablagestapel.
+  head-start:
+    title: Epischer Start
+    text: >
+      Alle beginnen mit **5 Truppen** statt 3 in der Garnison und ziehen **1 Intrigekarte** (Vicomte Hundro Moritani
+      wartet, bis alle gezogen haben). Die Partie endet bei **12 SP** statt 10.

@@ -1,0 +1,23 @@
+name: "Pandemic Legacy: Season 1"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 161936
+players: { min: 2, max: 4 }
+duration: { min: 60, max: 60 }   # per game; a campaign is 12 to 24 games
+age: 13
+solo: false          # no official solo mode (one player may run two characters, each with its own turn)
+complexity: medium   # BGG weight 2.83
+melodiceUrl: https://melodice.org/playlist/pandemic-legacy-season-1-2015/
+description: >
+  Four diseases are sweeping the planet and your team of specialists has one year to contain them.
+  Each game is one month of a 12-month campaign: it plays like Pandemic, but every game leaves
+  permanent marks (stickers, scars, panicking cities) and sealed packages slowly rewrite the rules.
+  A cooperative legacy game for 2 to 4 players. By Rob Daviau and Matt Leacock (Z-Man Games, 2015).
+# Facts from the BGG XML API (thing 161936) and the rulebook credits. Publishers: original publisher only.
+# Rules source: official Z-Man Games rulebook (2015/2018 printing, linked from rulespal.com/pandemic-legacy-season-1),
+# summarized. Content is deliberately spoiler-free: only the rules known at the start of the campaign.
+released: 2015
+designers: [Rob Daviau, Matt Leacock]
+artists: [Chris Quilliams]
+publishers: [Z-Man Games]
+tags: [cooperative, legacy, campaign, hand-management, set-collection, trading]
+expansions: []       # none exist (the red and blue boxes are the same game)

@@ -17,6 +17,8 @@
     "check": "pnpm --filter web check",
     "db:up": "docker compose up -d db",
     "db:push": "pnpm --filter api db:push",
+    "db:seed": "pnpm --filter @ubc/shared build && pnpm --filter api db:seed",
+    "db:compact-popularity": "pnpm --filter @ubc/shared build && pnpm --filter api db:compact-popularity",
     "new-game": "node scripts/new-game.mjs"
   }
 }

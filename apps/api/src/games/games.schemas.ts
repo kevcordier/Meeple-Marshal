@@ -1,4 +1,4 @@
-import { COMPLEXITIES, LOCALES, parseReleased } from '@ubc/shared';
+import { COMPLEXITIES, GAME_RELATION_TYPES, LOCALES, parseReleased } from '@ubc/shared';
 import { z } from 'zod';
 
 const range = z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive() });
@@ -44,8 +44,6 @@ export const gameYml = z.object({
   /** light | medium | hard; absent or null = hidden */
   complexity: z.enum(COMPLEXITIES).nullish(),
   description: z.string().nullish(),
-  /** Attribution of the optional cover image (cover.webp|jpg|png) */
-  coverCredit: z.string().nullish(),
   released: released.nullish(),
   designers: names,
   developers: names,
@@ -56,18 +54,38 @@ export const gameYml = z.object({
     .array(id)
     .nullish()
     .transform((x) => [...new Set(x ?? [])]),
+  /** `slug`: game id of the expansion's own `games` row (`<bgg-name>-<year>`), referenced by the content conditions */
   expansions: z
-    .array(z.object({ id, name: z.string(), bggId: z.number().int().nullish() }))
+    .array(z.object({ slug: id, name: z.string(), bggId: z.number().int().nullish() }))
     .nullish()
     .transform((x) => x ?? []),
+  /**
+   * Games this one derives from: it is a `type` (sequel, reimplementation, standalone) of the game with this `slug`
+   * (game id of any `games` row) or `bggId`. A game not in the database yet is skipped until the next seed.
+   */
+  relations: z
+    .array(
+      z
+        .object({ type: z.enum(GAME_RELATION_TYPES), slug: id.nullish(), bggId: z.number().int().positive().nullish() })
+        .refine((r) => !!r.slug || !!r.bggId, 'a relation needs a "slug" or a "bggId"'),
+    )
+    .nullish()
+    .transform((x) => (x ?? []).map((r) => ({ type: r.type, slug: r.slug ?? undefined, bggId: r.bggId ?? undefined }))),
 });
 
 const condition = z.object({
   players: range.partial().optional(),
-  /** One expansion id, or a non-empty list meaning "any of these expansions is in play" */
+  /** One expansion slug, or a non-empty list meaning "any of these expansions is in play" */
   expansion: z.union([id, z.array(id).min(1)]).optional(),
+  /** One expansion slug, or a non-empty list: the condition holds only when none of them is in play */
+  withoutExpansion: z.union([id, z.array(id).min(1)]).optional(),
   /** id d'étape précédente → ids d'éléments acceptés */
   picked: z.record(id, z.array(id).min(1)).optional(),
+});
+
+/** `when:` of an automa card: a condition without `picked` (the deck does not depend on setup draws), rejected if set */
+const cardCondition = condition.extend({
+  picked: z.undefined({ error: 'automa cards cannot use `picked` (the deck does not depend on setup draws)' }).optional(),
 });
 
 const poolItem = z.object({
@@ -224,12 +242,105 @@ export const automaYml = z
     intro: z.string().optional(),
     reshuffle: z.boolean().default(true),
     cards: z
-      .array(z.object({ id, title: z.string(), text: z.string(), expansion: id.optional() }))
+      .array(
+        z.object({
+          id,
+          title: z.string(),
+          text: z.string(),
+          expansion: id.optional(),
+          /** In the deck only when this holds (player count, expansions in play or absent) */
+          when: cardCondition.optional(),
+          /** Drawing this card reshuffles the whole deck (this card included) before the next draw */
+          reshuffle: z.boolean().optional(),
+          /** Harder versions, by difficulty variant id */
+          variants: z.record(id, z.object({ title: z.string().optional(), text: z.string() })).optional(),
+        }),
+      )
       .nullish()
       .transform((x) => x ?? []),
+    difficulty: z
+      .object({
+        label: z.string(),
+        variants: z
+          .array(
+            z.object({
+              id,
+              label: z.string(),
+              tag: z.string().optional(),
+              color: z.string().optional(),
+              points: z.number().positive().default(1),
+              expansion: id.optional(),
+            }),
+          )
+          .min(1),
+      })
+      .optional(),
+    /** Cards dealt at each new round (rival objectives) */
+    roundDraw: z
+      .object({
+        label: z.string(),
+        intro: z.string().optional(),
+        count: z.int().positive(),
+        counts: z.array(z.int().positive()).optional(),
+        points: z.number().nonnegative(),
+        optional: z.boolean().default(false),
+        expansion: id.optional(),
+        cards: z.array(z.object({ id, title: z.string(), text: z.string() })).min(1),
+      })
+      .superRefine((d, ctx) => {
+        const ids = d.cards.map((c) => c.id);
+        if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'duplicate roundDraw card id', path: ['cards'] });
+        for (const n of [d.count, ...(d.counts ?? [])]) {
+          if (n > d.cards.length) ctx.addIssue({ code: 'custom', message: `roundDraw count ${n} is more than its ${d.cards.length} cards`, path: ['counts'] });
+        }
+      })
+      .transform((d) => ({ ...d, counts: [...new Set([d.count, ...(d.counts ?? [])])].sort((a, b) => a - b) }))
+      .optional(),
+    /** Module automa only: the game's own automa (cards, difficulty, tiebreaker) plus the cards of this file */
+    extendsGame: z.boolean().default(false),
+    tiebreaker: z
+      .object({ label: z.string(), options: z.array(z.object({ id, label: z.string() })).min(2) })
+      .optional(),
     flipDeck: flipDeck.optional(),
   })
-  .refine((a) => a.cards.length > 0 || a.flipDeck, 'automa.yml needs cards or a flipDeck');
+  .refine((a) => a.cards.length > 0 || a.flipDeck, 'automa.yml needs cards or a flipDeck')
+  .superRefine((a, ctx) => {
+    const ids = new Set<string>();
+    a.cards.forEach((c, i) => {
+      if (ids.has(c.id)) ctx.addIssue({ code: 'custom', message: `duplicate card id "${c.id}"`, path: ['cards', i, 'id'] });
+      ids.add(c.id);
+    });
+    const variants = new Set<string>();
+    a.difficulty?.variants.forEach((v, i) => {
+      if (variants.has(v.id)) ctx.addIssue({ code: 'custom', message: `duplicate variant id "${v.id}"`, path: ['difficulty', 'variants', i, 'id'] });
+      variants.add(v.id);
+    });
+    a.cards.forEach((c, i) => {
+      for (const v of Object.keys(c.variants ?? {})) {
+        if (!variants.has(v)) ctx.addIssue({ code: 'custom', message: `unknown difficulty variant "${v}"`, path: ['cards', i, 'variants', v] });
+      }
+    });
+    if (a.difficulty && !a.extendsGame && !a.cards.some((c) => c.variants)) {
+      ctx.addIssue({ code: 'custom', message: '`difficulty` needs cards with variants', path: ['difficulty'] });
+    }
+    if (a.extendsGame && (a.difficulty || a.tiebreaker || a.flipDeck || a.roundDraw)) {
+      ctx.addIssue({ code: 'custom', message: '`extendsGame` takes difficulty and tiebreaker from the game automa', path: ['extendsGame'] });
+    }
+    const options = a.tiebreaker?.options.map((o) => o.id) ?? [];
+    if (new Set(options).size !== options.length) {
+      ctx.addIssue({ code: 'custom', message: 'duplicate tiebreaker option id', path: ['tiebreaker', 'options'] });
+    }
+  })
+  // a harder version keeps the card's title unless it has its own
+  .transform((a) => ({
+    ...a,
+    cards: a.cards.map(({ variants, ...c }) => ({
+      ...c,
+      ...(variants && {
+        variants: Object.fromEntries(Object.entries(variants).map(([v, x]) => [v, { title: x.title ?? c.title, text: x.text }])),
+      }),
+    })),
+  }));
 
 /** `play.yml` : aides de jeu affichées pendant la partie. */
 export const playYml = z.object({
@@ -252,7 +363,18 @@ const automaTexts = z
   .object({
     name: z.string(),
     intro: z.string(),
-    cards: texts({ title: z.string(), text: z.string() }),
+    cards: texts({
+      title: z.string(),
+      text: z.string(),
+      variants: z.record(z.string(), z.object({ title: z.string(), text: z.string() }).partial()),
+    }),
+    /** label, and variant id → { label, tag } */
+    difficulty: z
+      .object({ label: z.string(), variants: texts({ label: z.string(), tag: z.string() }) })
+      .partial(),
+    roundDraw: z.object({ label: z.string(), intro: z.string(), cards: texts({ title: z.string(), text: z.string() }) }).partial(),
+    /** label, and option id → label */
+    tiebreaker: z.object({ label: z.string(), options: z.record(z.string(), z.string()) }).partial(),
     flipDeck: z
       .object({
         /** color id → label, or { label, text } */
@@ -276,10 +398,9 @@ export const translationYml = z
   .object({
     name: z.string(),
     description: z.string(),
-    melodiceUrl: z.url(),
     /** Localized official website (e.g. the local publisher's page) */
     website: webUrl,
-    /** id d'extension → nom traduit */
+    /** Expansion slug → translated name */
     expansions: z.record(z.string(), z.string()),
     setup: z
       .object({

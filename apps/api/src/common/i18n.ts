@@ -72,11 +72,23 @@ const MESSAGES = {
     de: 'Zwei Personen haben denselben Namen: {name}',
     es: 'Dos jugadores tienen el mismo nombre: {name}',
   },
+  bggItemNotFound: {
+    fr: 'Jeu BGG inconnu : {bggId}',
+    en: 'Unknown BGG game: {bggId}',
+    de: 'Unbekanntes BGG-Spiel: {bggId}',
+    es: 'Juego de BGG desconocido: {bggId}',
+  },
   playNotFound: {
     fr: 'Partie introuvable : {id}',
     en: 'Play not found: {id}',
     de: 'Partie nicht gefunden: {id}',
     es: 'Partida no encontrada: {id}',
+  },
+  bggImportNotFound: {
+    fr: 'Import BGG inconnu ou expiré : {id}',
+    en: 'Unknown or expired BGG import: {id}',
+    de: 'Unbekannter oder abgelaufener BGG-Import: {id}',
+    es: 'Importación de BGG desconocida o caducada: {id}',
   },
   bggUnreachable: {
     fr: 'BGG injoignable : {error}',
@@ -113,6 +125,54 @@ const MESSAGES = {
     en: 'BGG: {error}',
     de: 'BGG: {error}',
     es: 'BGG: {error}',
+  },
+  unauthenticated: {
+    fr: 'Connectez-vous pour continuer',
+    en: 'Sign in to continue',
+    de: 'Melde dich an, um fortzufahren',
+    es: 'Inicia sesión para continuar',
+  },
+  adminOnly: {
+    fr: 'Réservé aux administrateurs',
+    en: 'Administrators only',
+    de: 'Nur für Administratoren',
+    es: 'Solo para administradores',
+  },
+  relationSelf: {
+    fr: 'Un jeu ne peut pas être lié à lui-même',
+    en: 'A game cannot be related to itself',
+    de: 'Ein Spiel kann nicht mit sich selbst verknüpft werden',
+    es: 'Un juego no puede relacionarse consigo mismo',
+  },
+  relationExpansion: {
+    fr: "Ces deux jeux sont déjà liés comme jeu de base et extension",
+    en: 'These two games are already linked as base game and expansion',
+    de: 'Diese beiden Spiele sind bereits als Grundspiel und Erweiterung verknüpft',
+    es: 'Estos dos juegos ya están vinculados como juego base y expansión',
+  },
+  ownerClaimed: {
+    fr: 'Le pseudo BGG {username} est lié à un compte : connectez-vous à ce compte pour accéder à ses données',
+    en: 'The BGG username {username} is linked to an account: sign in to that account to reach its data',
+    de: 'Der BGG-Name {username} ist mit einem Konto verknüpft: melde dich bei diesem Konto an, um auf seine Daten zuzugreifen',
+    es: 'El usuario de BGG {username} está vinculado a una cuenta: inicia sesión en esa cuenta para acceder a sus datos',
+  },
+  bggUsernameTaken: {
+    fr: 'Le pseudo BGG {username} est déjà lié à un autre compte',
+    en: 'The BGG username {username} is already linked to another account',
+    de: 'Der BGG-Name {username} ist bereits mit einem anderen Konto verknüpft',
+    es: 'El usuario de BGG {username} ya está vinculado a otra cuenta',
+  },
+  invalidLoginLink: {
+    fr: 'Lien de connexion invalide ou expiré : demandez-en un nouveau',
+    en: 'Invalid or expired sign-in link: ask for a new one',
+    de: 'Ungültiger oder abgelaufener Anmeldelink: fordere einen neuen an',
+    es: 'Enlace de inicio de sesión no válido o caducado: pide uno nuevo',
+  },
+  noBggUsername: {
+    fr: 'Aucun pseudo BGG lié au compte : ajoutez-le dans votre compte',
+    en: 'No BGG username linked to the account: add it in your account',
+    de: 'Kein BGG-Name mit dem Konto verknüpft: füge ihn in deinem Konto hinzu',
+    es: 'No hay usuario de BGG vinculado a la cuenta: añádelo en tu cuenta',
   },
 } satisfies Record<string, Record<Locale, string>>;
 

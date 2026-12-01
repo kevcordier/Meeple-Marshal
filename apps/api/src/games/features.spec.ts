@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { GamesService } from './games.service.js';
+import { servedList } from '../../test/served.js';
 
 const GAME_YML = 'name: Test Game\nreleased: 2020\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\n';
 
@@ -17,7 +18,7 @@ describe('GamesService features', () => {
       writeFileSync(join(dir, slug, name), data);
     }
   };
-  const features = (slug: string, locale?: 'en' | 'fr') => games.list(locale).find((g) => g.slug === slug)?.features;
+  const features = (slug: string, locale?: 'en' | 'fr') => servedList(games, locale).find((g) => g.slug === slug)?.features;
 
   beforeAll(() => {
     dir = mkdtempSync(join(tmpdir(), 'ubc-features-'));

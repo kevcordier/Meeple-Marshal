@@ -1,0 +1,6 @@
+steps:
+  target:
+    title: Hasta 11
+    text: >
+      La partida termina al final de una ronda en la que alguien tenga **11 PV**. A 4 jugadores, todos empiezan en 0 en
+      lugar de 1 y el objetivo es 10.

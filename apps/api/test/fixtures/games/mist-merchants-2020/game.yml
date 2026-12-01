@@ -14,4 +14,4 @@ designers: [Ann Example]
 publishers: [Example Games]
 tags: [strategy]
 expansions:
-  - { id: lighthouses, name: Les Phares }
+  - { slug: mist-lighthouses-2021, name: Les Phares }

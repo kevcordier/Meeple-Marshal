@@ -7,3 +7,7 @@ export * from './setup.js';
 export * from './facts.js';
 export * from './rounds.js';
 export * from './automa.js';
+export * from './round-draw.js';
+export * from './pick.js';
+export * from './account.js';
+export * from './popularity.js';

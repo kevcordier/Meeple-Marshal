@@ -8,7 +8,6 @@ solo: true           # solo is the normal cooperative game with Friday and the D
 complexity: hard     # BGG weight above 3.5
 melodiceUrl: https://melodice.org/playlist/robinson-crusoe-adventures-on-the-cursed-island-2012/
 website: https://shopportalgames.com/products/robinson-crusoe-2e
-coverCredit: Box art © Portal Games (cover art by Vincent Dutrait)
 description: >
   Shipwrecked on a hostile island, the survivors must work together to gather
   food, build a shelter, explore the island and reach the scenario goal before
@@ -30,6 +29,6 @@ tags: [cooperative, solo, adventure, exploration, worker-placement, dice, campai
 # 238391 (Mystery Tales) from the BGG files link on boardgamematcher.com, 299441 (Book of Adventures) from
 # dicetower.com's BGG-numbered game page. Check them on BGG when possible.
 expansions:
-  - { id: voyage-of-the-beagle, name: Voyage of the Beagle, bggId: 144722 }
-  - { id: mystery-tales, name: Mystery Tales, bggId: 238391 }
-  - { id: book-of-adventures, name: The Book of Adventures, bggId: 299441 }
+  - { slug: robinson-crusoe-adventures-on-the-cursed-island-voyage-of-the-beagle-2013, name: Voyage of the Beagle, bggId: 144722 }
+  - { slug: robinson-crusoe-adventures-on-the-cursed-island-mystery-tales-2019, name: Mystery Tales, bggId: 238391 }
+  - { slug: robinson-crusoe-adventures-on-the-cursed-island-the-book-of-adventures-2024, name: The Book of Adventures, bggId: 299441 }

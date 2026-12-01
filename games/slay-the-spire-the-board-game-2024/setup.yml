@@ -1,0 +1,75 @@
+pools:
+  characters:
+    - { id: ironclad, name: The Ironclad, description: "Red. Strength, Exhaust and the highest HP. One of the easiest heroes to learn." }
+    - { id: silent, name: The Silent, description: "Green. Poison and Shivs. One of the easiest heroes to learn." }
+    - { id: defect, name: The Defect, description: "Blue. Channels and Evokes Lightning, Frost and Dark Orbs. Harder to learn." }
+    - { id: watcher, name: The Watcher, description: "Purple. Miracles, Scry, Retain and Stances. The hardest hero to learn." }
+
+steps:
+  - id: characters
+    title: Characters
+    text: >
+      Each player picks a different hero and takes its player board, mini, starter deck,
+      card rewards deck and rare rewards deck. Shuffle the three decks separately.
+    choose: { pool: characters, perPlayer: 1 }
+
+  - id: player-boards
+    title: Player boards and tokens
+    text: >
+      Take out the token tray. On your player board, place cubes on Energy **3**, Block **0**
+      and HP at the **highest printed value**.
+
+  - id: decks
+    title: Act I decks
+    text: |
+      Lay out these decks in separate piles. Shuffle them all **except Summons, Daze and Status**:
+
+      - Act I Encounters, with the **"1st Encounter!"** cards kept apart from them
+      - Act I Elites, Act I Summons (unshuffled), Act I Events
+      - Relics, Potions, Boss Relics
+      - Daze, Status and Curse decks
+
+      Ascension cards start locked: leave them in the box until you unlock them.
+
+  - id: map
+    title: Act I map
+    text: >
+      Take the Act I board and pick one of its maps at random. Shuffle the map tokens face down,
+      place dark tokens on the dark spaces and light tokens on the light spaces, then flip them all face up.
+
+  - id: boss
+    title: Boss and boot
+    text: >
+      Pick an Act I Boss at random (roll the die and take the Boss whose card back matches) and place it
+      face down on the Boss icon at the top of the map. Put the boot meeple next to the lowest encounter
+      of the map and each hero mini in the lowest open space of the board.
+
+  - id: merchant
+    title: Player aid
+    text: >
+      Keep the Player Aid board at hand as a rules reminder. Flip it to its Merchant side when you
+      reach a Merchant.
+
+  - id: neow
+    title: Neow's Blessing
+    text: >
+      Shuffle the Neow's Blessing deck. Each player draws one card, gains its red reward, then picks one
+      of its three blue rewards. Then put all Neow's Blessing cards away.
+
+  - id: solo
+    title: Solo bonus
+    text: Playing alone, you also gain the Gold shown for solo play and the **Loaded Die** solo relic.
+    when: { players: { max: 1 } }
+
+  - id: ascension
+    title: Ascension (optional)
+    text: >
+      If you have unlocked Ascension levels and want to play at one, apply its setup changes and those of
+      every lower level now (harder Elites, Events or Encounters, lower max HP, Ascender's Bane…).
+      See the rules, chapter *Progression*.
+
+  - id: first-encounter
+    title: 1st Encounter
+    text: >
+      Place one "1st Encounter!" card in each player's row (see *Combat setup*), shuffle your deck into a
+      draw pile and start the first combat.

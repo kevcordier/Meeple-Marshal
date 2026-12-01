@@ -8,7 +8,6 @@ solo: false
 complexity: light   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/flip-7-2024/
 website: https://theop.games/products/flip-7
-coverCredit: Box art © The Op Games
 description: >
   A fast push-your-luck card game: flip cards one at a time and stop before
   you draw a number you already have. Collect seven different numbers for a

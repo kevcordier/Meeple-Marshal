@@ -1,0 +1,90 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the party climbs the map room by room until the Act Boss.
+rotateFirstPlayer: false
+
+turn:
+  - id: move
+    title: Next room
+    text: When a room is done, move the boot up the map along a path to the next room and resolve it.
+  - id: start-of-turn
+    title: "Combat: start of turn"
+    text: >
+      Everyone at once: set Energy to **3** and Block to **0**, draw **5 cards** (no hand limit; shuffle your
+      discard pile if your draw pile runs out), roll the die **once for the whole round** (die-changing effects
+      first), then trigger start-of-turn, start-of-combat and die relic abilities in any order.
+  - id: play
+    title: "Combat: play"
+    text: >
+      Play cards, use potions and abilities in any order, together. Talk about targets and needs, but don't
+      show your hands. Pay the Energy cost, pick targets, resolve top to bottom, then discard (Powers stay in play).
+  - id: end-of-turn
+    title: "Combat: end of turn"
+    text: Trigger end-of-turn abilities (Orbs, Poison, Wrath…), then discard your whole hand except Retained cards.
+  - id: enemy-turn
+    title: Enemy turn
+    text: >
+      Enemies lose their Block. They act one at a time: from the highest row down, left to right in each row;
+      the Boss and enemies that "act last" go last. Each hits the player in its row (area effects hit everyone).
+      Then slide down the cubes of enemies with cube actions.
+  - id: end-of-combat
+    title: End of combat
+    text: >
+      When every enemy is dead or gone: end-of-combat abilities, then rewards (Encounters: the enemy of your row;
+      Elites and Bosses: everyone). Return Powers, discards and exhausted cards to your deck, put Status and Daze
+      back, reset Block and Energy and lose all tokens except Gold. Players may swap rows before the next combat.
+  - id: act-end
+    title: Boss defeated
+    text: >
+      Gain the rewards, then stop here (victory), save for later, or start the next Act: new Act decks, map and Boss,
+      everyone heals to full HP and reshuffles their card rewards deck.
+  - id: solo-die
+    title: Loaded Die
+    text: Each round, your Loaded Die can trigger its own die ability or the die ability of one of your other relics.
+    when: { players: { max: 1 } }
+
+actions:
+  - id: encounter
+    title: Encounter
+    tag: Room
+    text: Draw one Encounter per player (the very first one uses the "1st Encounter!" cards) and fight.
+  - id: elite
+    title: Elite
+    tag: Room
+    text: Draw one Elite, place it in the bottom row (its Summons go in every row) and fight. Everyone gains its rewards.
+  - id: event
+    title: Event
+    tag: Room
+    text: >
+      Draw an Event. With options in yellow brackets, each player picks one for themselves. You must already have
+      what a "Pay" or "Give" option asks for. Then put the Event at the bottom of its deck.
+  - id: campfire
+    title: Campfire
+    tag: Room
+    text: "Each player either **Rests** (heal 3 HP) or **Smiths** (upgrade one card)."
+  - id: treasure
+    title: Treasure
+    tag: Room
+    text: Each player gains a relic.
+  - id: merchant
+    title: Merchant
+    tag: Room
+    text: >
+      Set out 3 relics and 3 potions on the Merchant board; each player reveals 3 card rewards. Buy items, buy
+      revealed cards by rarity, or pay to remove one card (once per player per Merchant). Gold can pay for another
+      player's purchase.
+  - id: boss
+    title: Boss
+    tag: Room
+    text: Turn the Boss over and fight it. It counts as being in every row and acts last.
+  - id: play-card
+    title: Play a card
+    tag: Combat
+    text: Pay its Energy (max 6 Energy), choose targets, resolve it top to bottom, then discard, Exhaust or keep it in play (Power).
+  - id: potion
+    title: Use a potion
+    tag: Combat
+    text: Single use, then bottom of the potion deck. Max 3 potions each; potions are the only thing you can give to another player (outside combat).
+  - id: tokens
+    title: Spend tokens
+    tag: Combat
+    text: "Silent: a Shiv deals 1 damage as an Attack whenever you could play a card. Watcher: a Miracle gives 1 Energy at any time."

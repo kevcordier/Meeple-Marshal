@@ -3,25 +3,32 @@
 	import ExpansionPicker from '#lib/components/ExpansionPicker.svelte';
 	import { inputToIso, nowForInput } from '#lib/format.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
+	import { durationMinutes, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import type { GameDetail, Play } from '@ubc/shared';
 	import { untrack } from 'svelte';
 
-	/** Saisie libre d'une partie (sans feuille de score) : noms, score facultatif, gagnant. */
-	let { game, onsaved }: { game: GameDetail; onsaved?: (play: Play) => void } = $props();
+	/**
+	 * Saisie libre d'une partie (sans feuille de score) : noms, score facultatif, gagnant.
+	 * `from`: the game just played on the Play page, its players, expansions and timer prefill the form.
+	 */
+	let { game, from, onsaved }: { game: GameDetail; from?: GameSession; onsaved?: (play: Play) => void } = $props();
 
-	const blank = (n: number) => ({
-		name: t('common.player', { n }),
+	const blank = (n: number, name = t('common.player', { n })) => ({
+		name,
 		score: undefined as number | undefined,
 		winner: false
 	});
 	// Valeurs initiales seulement : le parent recrée le formulaire ({#key}) quand on change de jeu
+	const played = untrack(() => from);
 	let players = $state(
-		Array.from({ length: Math.max(2, untrack(() => game.players.min)) }, (_, i) => blank(i + 1))
+		played
+			? played.players.map((name, i) => blank(i + 1, name))
+			: Array.from({ length: Math.max(2, untrack(() => game.players.min)) }, (_, i) => blank(i + 1))
 	);
-	let expansions = $state<string[]>([]);
+	let expansions = $state<string[]>(played ? [...played.expansions] : []);
 	let playedAt = $state(nowForInput());
-	let duration = $state<number>();
+	let duration = $state<number | undefined>(played ? durationMinutes(played, Date.now()) : undefined);
 	let notes = $state('');
 	let saving = $state(false);
 	let error = $state('');
@@ -31,7 +38,7 @@
 		saving = true;
 		error = '';
 		try {
-			const play = await api().addPlay(user.name, {
+			const play = await api().addPlay(user.owner, {
 				slug: game.slug,
 				playedAt: inputToIso(playedAt),
 				durationMinutes: duration || undefined,
@@ -59,7 +66,7 @@
 		<label>{t('history.date')} <input type="datetime-local" bind:value={playedAt} required /></label>
 		<label>{t('history.duration')} <input type="number" min="1" step="5" bind:value={duration} /></label>
 	</div>
-	<ExpansionPicker slug={game.slug} expansions={game.expansions} bind:selected={expansions} />
+	<ExpansionPicker slug={game.slug} expansions={game.expansions} bind:selected={expansions} keepSelection={!!played} />
 	<table>
 		<thead>
 			<tr>

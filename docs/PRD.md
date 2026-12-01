@@ -25,8 +25,8 @@ on logistics and more time playing.
 
 | Domain | Features | State |
 | --- | --- | --- |
-| Catalogue & content | Game pages, searchable markdown rules, themes, cover images, translations, modules | Done |
-| Library & users | BGG collection sync, manual selection, owned expansions | Done (no accounts) |
+| Catalogue & content | Game pages, searchable markdown rules, themes, BGG images, translations, modules | Done |
+| Library & users | BGG collection sync, manual selection, owned expansions | Done (accounts by email magic link, anonymous mode kept) |
 | Game preparation | Filtered random pick, step-by-step setup with draws | Done |
 | In-game companion | Timer, turn order, game aids, live round scores with a per-game calculator (race to N points), rule search, automa, Melodice playlist | Done |
 | Scores & stats | Computed score sheet, play history, per-game/per-player stats | Done |
@@ -39,7 +39,6 @@ on logistics and more time playing.
 
 ## 6. Planned next steps
 
-- User accounts (today: BGG username stored in the browser).
 - api/web Dockerfiles and public hosting.
 - Growing the catalogue (new games via `pnpm new-game`).
 
@@ -56,6 +55,5 @@ on logistics and more time playing.
 
 ## 9. Open questions
 
-- Authentication method for accounts (OAuth? magic link?).
 - Target host and production database.
 - Content contribution policy (community-submitted game files?).

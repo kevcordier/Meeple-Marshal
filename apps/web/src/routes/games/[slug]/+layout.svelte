@@ -1,20 +1,29 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { coverUrl } from '#lib/api.ts';
+	import ComplexityLevel from '#lib/components/ComplexityLevel.svelte';
+	import GameDescription from '#lib/components/GameDescription.svelte';
 	import GameFacts from '#lib/components/GameFacts.svelte';
-	import { i18n, t } from '#lib/i18n/index.svelte.ts';
+	import { i18n, t, tn } from '#lib/i18n/index.svelte.ts';
 	import { loadSession } from '#lib/session.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
 	const game = $derived(data.game);
 	const base = $derived(`/games/${game.slug}`);
+	/** BGG-only game (no `games/` folder): same sheet, a basic game (timer) and its history, no rules or score sheet */
+	const supported = $derived(data.supported);
+	/** An expansion is played with its base game: no "New game", no history */
+	const expansion = $derived(data.expansion);
+	/** BGG image of the game, from the database */
+	const cover = $derived(game.thumbnail);
+	/** Melodice playlist: the game.yml link, else the Melodice URL built from the game id (same `name-year` pattern) */
+	const melodiceUrl = $derived(game.melodiceUrl ?? `https://melodice.org/playlist/${encodeURIComponent(game.slug)}/`);
 	const tabs = $derived(
 		[
-			{ href: base, label: t('game.tabs.rules') },
+			{ href: base, label: supported ? t('game.tabs.rules') : t('game.tabs.about') },
 			game.score && { href: `${base}/score`, label: t('game.tabs.score') },
 			game.hasAutoma && { href: `${base}/solo`, label: t('game.tabs.solo') },
-			{ href: `${base}/history`, label: t('game.tabs.history') }
+			!expansion && { href: `${base}/history`, label: t('game.tabs.history') }
 		].filter((t): t is { href: string; label: string } => !!t)
 	);
 	/** The game itself (players → setup → game) gets a compact header, without the descriptions */
@@ -22,7 +31,7 @@
 	/** A game saved in the browser: offer to continue it (read after navigation, localStorage is client-only) */
 	let inProgress = $state(false);
 	$effect(() => {
-		void page.url.pathname;
+		void page.url.href;
 		inProgress = !!loadSession(game.slug);
 	});
 </script>
@@ -37,47 +46,49 @@
 	<header class="row compact">
 		<a href={base} class="back" aria-label={t('game.backToSheet')}>←</a>
 		<h1 lang={game.locale}>{game.name}</h1>
-		{#if game.melodiceUrl}
-			<a class="button ghost" href={game.melodiceUrl} target="_blank" rel="noopener">{t('game.melodice')}</a>
-		{/if}
+		<a class="button ghost" href={melodiceUrl} target="_blank" rel="noopener">{t('game.melodice')}</a>
 	</header>
 	{:else}
-	<header class:with-cover={game.hasCover}>
-		{#if game.hasCover}
+	<header class:with-cover={!!cover}>
+		{#if cover}
 			<figure class="cover">
-				<img src={coverUrl(game.slug)} alt={game.name} loading="lazy" width="160" height="160" />
-				{#if game.coverCredit}
-					<figcaption class="muted">{t('game.coverCredit', { credit: game.coverCredit })}</figcaption>
-				{/if}
+				<img src={cover} alt={game.name} loading="lazy" width="160" height="160" />
 			</figure>
 		{/if}
 		<div class="stack intro">
 			<div class="row title">
 				<h1 lang={game.locale}>{game.name}</h1>
-				<div class="row">
-					{#if game.melodiceUrl}
-						<a class="button ghost" href={game.melodiceUrl} target="_blank" rel="noopener">{t('game.melodice')}</a>
-					{/if}
+				{#if !expansion}
 					<a class="button" href="{base}/play">{inProgress ? t('game.continueGame') : t('game.newGame')}</a>
-				</div>
+				{/if}
 			</div>
 			<p class="muted">
-				{t('common.playersRange', { ...game.players })} · {t('common.durationRange', { ...game.duration })}{#if game.age}
-					· {game.age}+{/if}
+				{t('common.playersRange', { ...game.players })}{#if game.duration.max}
+					· {t('common.durationRange', { ...game.duration })}{/if}{#if game.age}
+					· {game.age}+{/if}{#if game.complexity}
+					· <ComplexityLevel level={game.complexity} />{/if}
 			</p>
+			{#if data.baseGames.length}
+				<p class="base-games">
+					{tn('game.baseGames', data.baseGames.length)}
+					{#each data.baseGames as baseGame, i (baseGame.id)}{#if i}, {/if}<a href="/games/{encodeURIComponent(baseGame.id)}">{baseGame.name}</a>{/each}
+				</p>
+			{/if}
 			{#if game.locale !== i18n.locale}
 				<p class="notice muted" lang={i18n.locale}>
 					{t('game.untranslated', { language: i18n.languageName(i18n.locale), original: i18n.languageName(game.locale) })}
 				</p>
 			{/if}
-			{#if game.description}<p lang={game.locale}>{game.description}</p>{/if}
+			{#if game.description}<GameDescription text={game.description} title={game.name} lang={game.locale} />{/if}
 			<!-- Facts (release, credits, tags) only on the game's main page, to keep the other tabs compact -->
 			{#if page.url.pathname === base}<GameFacts {game} />{/if}
+			{#if tabs.length > 1}
 			<nav class="row">
 				{#each tabs as tab (tab.href)}
 					<a href={tab.href} aria-current={page.url.pathname === tab.href ? 'page' : undefined}>{tab.label}</a>
 				{/each}
 			</nav>
+			{/if}
 		</div>
 	</header>
 	{/if}
@@ -117,10 +128,10 @@
 		border-radius: var(--radius);
 		background: var(--surface);
 	}
-	figcaption { font-size: 0.75rem; line-height: 1.3; }
 	@media (max-width: 560px) {
 		header.with-cover { grid-template-columns: 1fr; }
 		.cover { max-width: 200px; }
 	}
 	.notice { font-size: 0.9rem; font-style: italic; }
+	.base-games { margin: 0; }
 </style>

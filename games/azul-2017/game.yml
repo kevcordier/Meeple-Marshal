@@ -8,7 +8,6 @@ solo: false
 complexity: light    # BGG weight ≈ 1.8 (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/azul-2017/
 website: https://www.nextmove-games.com/azul/azul-game/
-coverCredit: Box art © Next Move Games / Plan B Games
 description: >
   Decorate the walls of the Royal Palace of Évora by drafting coloured tiles from the
   factory displays and completing patterns on your board, while avoiding the tiles that

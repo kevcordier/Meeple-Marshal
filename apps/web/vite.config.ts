@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-const apiUrl = process.env.API_URL ?? 'http://localhost:3000';
+const apiUrl = process.env.API_URL ?? 'http://localhost:3310';
 
 export default defineConfig({
 	plugins: [
@@ -16,7 +16,10 @@ export default defineConfig({
 		})
 	],
 	server: {
-		// Appels du navigateur vers /api → API NestJS en dev
+		// Browser calls to /api are proxied to the NestJS API in dev
+		port: 5310,
+		strictPort: true,
 		proxy: { '/api': apiUrl }
-	}
+	},
+	preview: { port: 4310 }
 });
