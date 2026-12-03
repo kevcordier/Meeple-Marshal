@@ -1,19 +1,38 @@
 <script lang="ts">
+	import { api } from '#lib/api.ts';
+	import AutomaOptionsPicker from '#lib/components/AutomaOptions.svelte';
 	import ExpansionPicker from '#lib/components/ExpansionPicker.svelte';
 	import PlayerOrder from '#lib/components/PlayerOrder.svelte';
-	import { t } from '#lib/i18n/index.svelte.ts';
-	import { available, choiceSlots, conditionExpansions, matches, type GameDetail, type PoolItem, type SetupStepDef } from '@ubc/shared';
+	import { PLAYER_COLORS, defaultColor } from '#lib/colors.ts';
+	import { randomRobotName } from '#lib/robots.ts';
+	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
+	import type { AutomaOptions } from '#lib/session.ts';
+	import {
+		automaPlays,
+		automaSeats,
+		available,
+		choiceSlots,
+		conditionExpansions,
+		matches,
+		type AutomaDeck,
+		type GameDetail,
+		type PoolItem,
+		type SetupStepDef
+	} from '@ubc/shared';
+	import { untrack } from 'svelte';
 
 	/**
 	 * First step of a new game: players and turn order, expansions, and the players' choices
-	 * for the setup draws (characters, modules…).
+	 * for the setup draws (characters, modules…), and the automa when it can be played with that many players.
 	 */
 	let {
 		game,
 		names = $bindable(),
 		colors = $bindable(),
+		bots = $bindable(),
 		expansions = $bindable(),
 		choices = $bindable(),
+		automa = $bindable(),
 		keepSelection = false,
 		onsubmit
 	}: {
@@ -21,17 +40,25 @@
 		names: string[];
 		/** Colour id per player, aligned with `names` */
 		colors: string[];
+		/** Automa seats in the turn order (`bots[i]` for `names[i]`), added and removed with the automa */
+		bots: boolean[];
 		/** Expansions owned, hence in play: their content is turned on module by module */
 		expansions: string[];
 		/** One id per draw slot, '' = random */
 		choices: Record<string, string[]>;
+		/** Automa played or not, and its options (difficulty, round draw); used only when `automaPlays` */
+		automa: { on: boolean; options: AutomaOptions };
 		/** Do not replace `expansions` with the owned ones (selection restored from a session) */
 		keepSelection?: boolean;
 		/** `skipSetup`: the game is already set up on the table, go straight to the game */
 		onsubmit: (request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) => void;
 	} = $props();
 
-	const players = $derived(names.length);
+	/** Human players only: the automa seats do not count for the setup nor the automa */
+	const humanNames = $derived(names.filter((_, i) => !bots[i]));
+	const players = $derived(humanNames.length);
+	/** Rank of a row of the turn order among the human players */
+	const humanIndex = (row: number) => names.slice(0, row).filter((_, i) => !bots[i]).length;
 
 	interface ChoiceStep {
 		step: SetupStepDef;
@@ -102,6 +129,49 @@
 	const expansionGroups = $derived(
 		game.expansions.filter((e) => expansions.includes(e.id) && stepsOf(e.id).length)
 	);
+	// ---- Automa: the game's own one, when it can be played with this many players (Arnak: solo, Dune: 1-2)
+	const ownAutoma = $derived(game.automas?.find((a) => !a.module));
+	const automaActive = $derived(!!ownAutoma && automaPlays(ownAutoma, players));
+	/** Its definition (options offered depend on the expansions in play) */
+	let automaDeck = $state<AutomaDeck>();
+	async function loadAutoma() {
+		try {
+			automaDeck = await api().automa(game.slug, expansions, { players });
+		} catch {
+			automaDeck = undefined; // no options shown; the automa can still be turned on or off
+		}
+	}
+	const automaKey = $derived(automaActive ? expansions.join(',') : undefined);
+	$effect(() => {
+		if (automaKey !== undefined) untrack(loadAutoma);
+	});
+	onLocaleChange(() => {
+		if (automaKey !== undefined) loadAutoma();
+	});
+
+	// The automa takes its seats in the turn order (Dune solo: 2 rivals), named after a famous robot or AI
+	const wantedBots = $derived(automaActive && automa.on && ownAutoma ? automaSeats(ownAutoma, players) : 0);
+	$effect(() => {
+		const want = wantedBots;
+		const have = bots.filter(Boolean).length;
+		if (want !== have) untrack(() => seatBots(want - have));
+	});
+	/** Adds (`delta` > 0, at the end) or removes (the last ones) automa seats */
+	function seatBots(delta: number) {
+		const rows = names.map((name, i) => ({ name, color: colors[i] ?? defaultColor(i), bot: !!bots[i] }));
+		for (let k = 0; k < delta; k++) {
+			const color = PLAYER_COLORS.find((c) => !rows.some((r) => r.color === c.id))?.id ?? defaultColor(rows.length);
+			rows.push({ name: randomRobotName(rows.map((r) => r.name)), color, bot: true });
+		}
+		for (let k = 0; k < -delta; k++) {
+			const last = rows.findLastIndex((r) => r.bot);
+			if (last >= 0) rows.splice(last, 1);
+		}
+		names = rows.map((r) => r.name);
+		colors = rows.map((r) => r.color);
+		bots = rows.map((r) => r.bot);
+	}
+
 	/** Value of a slot, ignored when the item is no longer available (module removed…); an unchecked module is off */
 	function valueAt(c: ChoiceStep, i: number): string {
 		const id = choices[c.step.id]?.[i] ?? '';
@@ -120,7 +190,7 @@
 		Array.from({ length: c.slots }, (_, k) => k !== i && valueAt(c, k) === id).some(Boolean);
 
 	function slotLabel(c: ChoiceStep, i: number): string {
-		if (c.perPlayer) return names[Math.floor(i / c.perPlayer)] || t('common.player', { n: Math.floor(i / c.perPlayer) + 1 });
+		if (c.perPlayer) return humanNames[Math.floor(i / c.perPlayer)] || t('common.player', { n: Math.floor(i / c.perPlayer) + 1 });
 		return c.slots > 1 ? t('setup.slot', { n: i + 1 }) : '';
 	}
 
@@ -137,8 +207,14 @@
 		);
 	}
 
-	/** Players reordered / removed: their per-player choices (character…) follow them */
-	function followPlayers(indices: number[]) {
+	/** Players reordered / removed (`indices`: old rows, in the new order): their per-player choices follow them */
+	function followPlayers(rows: number[]) {
+		// `bots` is already in the new order: rebuild the old one to know which old rows were human, and their rank
+		const oldBots: boolean[] = [];
+		rows.forEach((from, k) => (oldBots[from] = !!bots[k]));
+		// a removed row (absent from `rows`) was a human player: the automa seats are never removed by hand
+		const oldHuman = (row: number) => Array.from({ length: row }, (_, i) => !oldBots[i]).filter(Boolean).length;
+		const indices = rows.filter((from) => !oldBots[from]).map(oldHuman);
 		const next = { ...choices };
 		for (const c of choiceSteps) {
 			if (!c.perPlayer) continue;
@@ -252,9 +328,10 @@
 				<p class="error">{c.step.title} — {t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
 			{/if}
 		{/each}
-		<PlayerOrder bind:players={names} bind:colors onreorder={followPlayers} min={game.players.min} max={game.players.max}>
-			{#snippet extra(p)}
-				{#each perPlayerSteps as c (c.step.id)}
+		<PlayerOrder bind:players={names} bind:colors bind:bots onreorder={followPlayers} min={game.players.min} max={game.players.max}>
+			{#snippet extra(row)}
+				{@const p = humanIndex(row)}
+				{#each bots[row] ? [] : perPlayerSteps as c (c.step.id)}
 					{#each { length: c.perPlayer ?? 1 }, k}
 						{@const i = p * (c.perPlayer ?? 1) + k}
 						<select
@@ -273,6 +350,24 @@
 			{/snippet}
 		</PlayerOrder>
 	</fieldset>
+
+	{#if automaActive && ownAutoma}
+		<fieldset class="stack automa">
+			<legend class="muted">{t('play.automa')}</legend>
+			<label class="toggle">
+				<input type="checkbox" bind:checked={() => automa.on, (on) => (automa = { ...automa, on })} />
+				<span>
+					<strong>{t('play.automaUse', { name: automaDeck?.name ?? ownAutoma.name })}</strong>
+					<small class="muted">{t('play.automaHint')}</small>
+				</span>
+			</label>
+			{#if automa.on && automaDeck && !automaDeck.flipDeck && (automaDeck.difficulty || automaDeck.roundDraw)}
+				<div class="row">
+					<AutomaOptionsPicker deck={automaDeck} bind:options={() => automa.options, (options) => (automa = { ...automa, options })} />
+				</div>
+			{/if}
+		</fieldset>
+	{/if}
 </form>
 
 <style>
@@ -288,7 +383,7 @@
 		box-shadow: 0 6px 8px -6px color-mix(in srgb, var(--text) 15%, transparent);
 	}
 	.hint { margin: 0; font-size: 0.9rem; }
-	.choices, .players { border: none; padding: 0; margin: 0; }
+	.choices, .players, .automa { border: none; padding: 0; margin: 0; }
 	legend { padding: 0; margin-bottom: 0.25rem; }
 	.choice { gap: 0.35rem; }
 	.toggle { display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer; }

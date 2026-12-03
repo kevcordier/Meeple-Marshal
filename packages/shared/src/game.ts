@@ -314,6 +314,10 @@ export interface AutomaDeck {
 export interface AutomaDef {
   name: string;
   intro?: string;
+  /** Human player counts the automa is played with (`automa.yml` → `players`); absent = any count */
+  players?: Partial<Range>;
+  /** Seats it takes in the turn order: one number, or per human player count (missing count = 1) */
+  seats?: AutomaSeats;
   /** Card deck drawn one card at a time (empty for a flip-deck automa) */
   cards: AutomaCard[];
   difficulty?: AutomaDifficulty;
@@ -371,7 +375,14 @@ export interface AutomaChoice {
   /** Module id (`modules/<id>/automa.yml`); absent = the game's `automa.yml` */
   module?: string;
   name: string;
+  /** Human player counts it is played with (absent = any count), see `automaPlays` */
+  players?: Partial<Range>;
+  /** Seats it takes in the turn order (absent = 1), see `automaSeats` */
+  seats?: AutomaSeats;
 }
+
+/** Automa seats in the turn order: one number, or a number per human player count (Dune: 2 rivals solo, 1 at 2) */
+export type AutomaSeats = number | Record<string, number>;
 
 export interface GameDetail extends GameSummary, GameCredits {
   description?: string;

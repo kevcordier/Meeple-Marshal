@@ -144,6 +144,19 @@ cards:
   - { id: x1, title: …, text: …, expansion: my-game-my-expansion-2021 }
 ```
 
+**Player count** (`players: { min, max }`, either bound optional; absent = any count): the human player counts the
+automa is played with, e.g. `players: { max: 1 }` for a solo-only rival (Arnak), `players: { max: 2 }` for Dune:
+Imperium's House Hagal. Within that range, the *Play* page's game mode step offers to play with the automa (on by
+default) and to pick its options (difficulty, round draw), which start its deck as soon as the game starts; outside
+it, the automa is not offered in game. A module automa with `extendsGame` keeps the game's range unless it sets its
+own. Helper: `automaPlays` in `@ubc/shared`.
+
+**Seats** (`seats`, default 1): how many seats the automa takes in the turn order, as one number or per human player
+count (`seats: { 1: 2, 2: 1 }`: Dune's 2 Rivals solo, House Hagal at 2 players; a missing count means 1). When the
+automa is on, the game mode step adds these seats to the player list, named after famous robots and AIs
+(`apps/web/src/lib/robots.ts`), with a robot badge; they play in the turn order and are on the score sheet, but the
+setup, the game aids and the automa deck only count the human players. Helper: `automaSeats` in `@ubc/shared`.
+
 **Card conditions and reshuffle cards**: a card may carry a `when:` (see *Conditions*: `players`, `expansion`,
 `withoutExpansion`; not `picked`) to be in the deck only for some player counts or expansion sets, and
 `reshuffle: true` to make the whole deck (that card included) be reshuffled before the next draw. Example (Dune:

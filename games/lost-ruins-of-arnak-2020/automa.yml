@@ -5,6 +5,7 @@
 # Each tile's back shows a left or right arrow (5 of each in the stack): the decision arrow (`tiebreaker`).
 # The Spider and Owl Temples add their own tile: modules/spider/automa.yml, modules/owl/automa.yml (extendsGame).
 name: Rival expedition
+players: { max: 1 }   # solo variant only
 intro: >
   The app replaces the rival's action stack. Choose how many red (and, with Twisted Paths, purple) tiles you play
   against; the actions are picked at random. Show a new tile on every rival turn: the rival starts every round and does

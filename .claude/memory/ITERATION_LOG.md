@@ -621,3 +621,16 @@
   BLK-025 (options not following the expansions) fixed.
 - Verified: see EVALS 2026-12-01 "Arnak rival objectives".
 - Open / to pick up: "first objective worth 4" tweak not modelled; de/es game texts.
+
+### 2026-12-01 — Automa setup in the game mode step
+- Done: `automa.yml` → `players` (Arnak `max: 1`, Dune `max: 2`), `automaPlays`, Automa block in the game mode step
+  (on/off, difficulty and round-draw options via the new `AutomaOptions.svelte`, shared with `AutomaPanel`), deck
+  started with those options in game, automa hidden when off or out of range; UI keys in en/fr/de/es; docs (ADR-042).
+- Verified: see EVALS 2026-12-01 "Automa setup in the game mode step".
+- Open / to pick up: Mage Knight's Dummy player has no `players` range (still offered at any count).
+
+### 2026-12-01 — Automa seats in the player list
+- Done: `automa.yml` → `seats` (Dune `{ 1: 2, 2: 1 }`), robot / AI names, robot rows in `PlayerOrder` and the game's
+  turn order (`GameSession.bots`, `humanCount`), docs and tests (ADR-042 update).
+- Verified: see EVALS 2026-12-01 "Automa seats in the player list".
+- Open / to pick up: robots are seated last (Arnak's rival should start every round: move it first by hand).

@@ -9,6 +9,7 @@
 	import {
 		elapsedMs,
 		formatClock,
+		humanCount,
 		newTracker,
 		nextPlayer,
 		roundOrder,
@@ -16,7 +17,7 @@
 		type GameSession
 	} from '#lib/session.ts';
 	import { untrack } from 'svelte';
-	import { matches, type GameDetail, type PlayAction, type RuleSearchHit, type RuleSection } from '@ubc/shared';
+	import { automaPlays, matches, type GameDetail, type PlayAction, type RuleSearchHit, type RuleSection } from '@ubc/shared';
 
 	/**
 	 * Last step of a game: timer, turn order, rule search, automa, and either the live round scores
@@ -36,10 +37,14 @@
 		onnew: () => void;
 	} = $props();
 
-	// ---- Automa: the one brought by a module (scenario) drawn at setup, else the game's own
-	const automaChoice = $derived(
-		game.automas?.find((a) => a.module && session.modules?.includes(a.module)) ?? game.automas?.find((a) => !a.module)
-	);
+	// ---- Automa: the one brought by a module (scenario) drawn at setup, else the game's own; none when it was turned
+	// off in the game mode step or cannot be played with this many players (Arnak's rival: solo only)
+	const automaChoice = $derived.by(() => {
+		if (session.automaSetup?.on === false) return undefined;
+		const choice =
+			game.automas?.find((a) => a.module && session.modules?.includes(a.module)) ?? game.automas?.find((a) => !a.module);
+		return choice && automaPlays(choice, humanCount(session)) ? choice : undefined;
+	});
 
 	// ---- Timer
 	let now = $state(Date.now());
@@ -152,7 +157,8 @@
 	}
 
 	// ---- Game aids (play.yml), filtered by player count and expansions
-	const players = $derived(session.players.length);
+	/** Human players: the automa seats do not count for the game aids nor the automa deck */
+	const players = $derived(humanCount(session));
 	const turnSteps = $derived(game.play?.turn.filter((s) => matches(s.when, players, session.expansions)) ?? []);
 	const actionGroups = $derived.by(() => {
 		const groups = new Map<string, PlayAction[]>();
@@ -208,7 +214,7 @@
 				<li class:current={i === session.current && !allPassed && !session.endedAt} class:passed>
 					<button class="ghost who" onclick={() => (session.current = i)} aria-label={t('play.turnOf', { name })}>
 						<span class="pos" style={colorStyle(session.colors?.[i])}>{pos + 1}</span>
-						<span class="name">{name}</span>
+						<span class="name">{#if session.bots?.[i]}<span class="bot" title={t('play.automaSeat')}>🤖</span>{/if}{name}</span>
 						{#if pos === 0}<span class="badge">{t('play.firstPlayer')}</span>{/if}
 						{#if passed}<span class="badge muted">{t('play.passed')}</span>{/if}
 					</button>
@@ -269,7 +275,7 @@
 	<section class="card stack">
 		<h2>{t('play.automa')}</h2>
 		{#key automaChoice.module}
-			<AutomaPanel slug={game.slug} expansions={session.expansions} module={automaChoice.module} {players} bind:progress={session.automa} />
+			<AutomaPanel slug={game.slug} expansions={session.expansions} module={automaChoice.module} {players} preset={session.automaSetup?.options} bind:progress={session.automa} />
 		{/key}
 	</section>
 {/if}
@@ -334,6 +340,7 @@
 		padding: 0.2rem 0.4rem;
 	}
 	.players li.current { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+	.players .bot { margin-right: 0.3rem; }
 	.players li.passed .name { text-decoration: line-through; opacity: 0.6; }
 	.who { flex: 1; display: flex; align-items: center; gap: 0.5rem; border: none; color: var(--text); text-align: left; padding: 0.3rem; }
 	.pos {
