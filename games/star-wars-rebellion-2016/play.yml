@@ -1,0 +1,149 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends as soon as a faction meets its victory condition.
+# The Rebels always act first in each phase; no first player rotation.
+rotateFirstPlayer: false
+
+turn:
+  - id: assignment
+    title: 1. Assignment Phase
+    text: >
+      **Rebels first, then the Empire**: put mission cards from your hand face down and place **1 or 2 leaders**
+      from your pool on each. Leaders left in the pool will move units, oppose missions or join combats. You may
+      flip an *Assignment* action card instead of assigning a leader.
+  - id: command
+    title: 2. Command Phase
+    text: >
+      **Starting with the Rebels**, take turns: **activate a system**, **reveal a mission**, or **pass**. Once you
+      pass, you are skipped for the rest of the phase. The phase ends when everyone has passed.
+  - id: team-order
+    title: Team game turn order
+    text: >
+      In the Command Phase, players act in the order of the **initiative numbers** next to their role on the
+      faction sheets (#1, #2…). On your turn, use one of **your** leaders. With 3 players the lone Rebel takes two
+      turns, one per role.
+    when: { players: { min: 3 } }
+  - id: retrieve
+    title: 3.1 Retrieve leaders
+    text: All leaders go back to their pools; missions still holding leaders return to hand.
+  - id: draw-missions
+    title: 3.2 Draw missions
+    text: Each side draws **2 mission cards**, then discards down to **10**.
+  - id: probes
+    title: 3.3 Launch probe droids
+    text: "The Empire draws **2 probe cards** and keeps them hidden: the base is not in those systems."
+  - id: draw-objective
+    title: 3.4 Draw objective
+    text: >
+      The Rebels draw **1 objective** (no hand limit). Objectives marked *Start of Refresh Phase* had to be played
+      before step 3.1.
+  - id: time
+    title: 3.5 Advance time
+    text: |
+      Move the time marker 1 space. If the reputation marker is on that space, **the Rebels win**. Then:
+
+      - **Recruit icon**: each side draws 2 action cards, keeps 1 and recruits a leader shown on it; the other
+        card goes to the bottom of the action deck.
+      - **Build icon**: each side puts one unit per resource icon of its loyal systems (subjugated: only the
+        left-most icon) on the build queue space given by the number. No building from a system with a sabotage
+        marker or enemy units.
+  - id: deploy
+    title: 3.6 Deploy units
+    text: >
+      **Rebels first**: slide the build queue down 1 space (every round). Units leaving space 1 deploy to your
+      loyal or subjugated systems (Rebels: also the Rebel Base space), **max 2 per system**, never where there are
+      enemy units or a sabotage marker. Units you don't deploy stay on space 1.
+  - id: win
+    title: Victory
+    text: >
+      **Empire**: Imperial units in the revealed Rebel base's system with no Rebel units left, or the base's system
+      destroyed by the Death Star. **Rebels**: the reputation marker reaches the time marker. Both are checked at
+      any time.
+
+actions:
+  - id: activate
+    title: Activate a system
+    tag: Command
+    text: >
+      Place a leader **from your pool** (with at least one tactic value) in any system. Move ships in from
+      **adjacent** systems; each ship carries ground units and TIE Fighters up to its transport capacity. Nothing
+      can leave a system holding one of your leaders. Combat follows if both sides share a theater.
+  - id: reveal-mission
+    title: Reveal a mission
+    tag: Command
+    text: >
+      Flip a mission whose leaders match its **skill requirement**, declare the system and move the leaders there.
+      *Resolve*: happens automatically. *Attempt*: succeeds unless opposed. Starting missions go back to hand,
+      others are discarded.
+  - id: oppose
+    title: Oppose a mission
+    tag: Reaction
+    text: >
+      When the opponent **attempts** a mission, send **one** leader from your pool to that system. Each side rolls
+      one die per matching skill icon: hit and direct hit = 1 success, special = 2. The attacker needs **more**
+      successes; a tie fails. A leader pictured on the card adds 2 successes.
+  - id: pass
+    title: Pass
+    tag: Command
+    text: You take no more turns this Command Phase, but may still oppose missions and add leaders to combats.
+  - id: play-objective
+    title: Play an objective
+    tag: Rebels
+    text: >
+      When you meet its requirement at the stated time, reveal it and move the reputation marker toward the time
+      marker by its value. Only **one objective per combat** and **one per Refresh Phase**.
+  - id: combat-start
+    title: "Combat: add leader and draw tactics"
+    tag: Combat
+    text: >
+      A side with no leader in the system may add one from its pool (current player first); then *Start of Combat*
+      action cards. Each side draws space and ground tactic cards equal to its best leader's tactic values.
+    when: { withoutExpansion: star-wars-rebellion-rise-of-the-empire-2017 }
+  - id: combat-start-rote
+    title: "Combat: add leader"
+    tag: Combat
+    text: >
+      A side with no leader in the system may add one from its pool (current player first); then *Start of Combat*
+      action cards. No cards are drawn: tactic values let you **reroll** dice instead.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+  - id: battle
+    title: Space battle, then ground battle
+    tag: Combat
+    text: >
+      The current player attacks with all units of the theater, then the opponent. Roll the attack dice (max
+      **5 red + 5 black**), use combat actions, assign damage (hit → matching health colour, direct hit → any),
+      the defender may block, then units with damage ≥ health are destroyed.
+  - id: tactic-cards
+    title: Combat actions
+    tag: Combat
+    text: >
+      Spend a **special** die to draw a tactic card of this theater, or play tactic cards (a card with the special
+      icon costs one special die). Unused cards can be kept for later in this combat.
+    when: { withoutExpansion: star-wars-rebellion-rise-of-the-empire-2017 }
+  - id: cinematic-tactics
+    title: Cinematic tactic cards
+    tag: Combat
+    text: >
+      Before each space and each ground battle round, both sides secretly pick **1 advanced tactic card** of that
+      theater, reveal together and (current player first) resolve its top **or** bottom ability. Discarded cards
+      come back only once your deck is empty.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+  - id: cinematic-actions
+    title: Reroll and repair
+    tag: Combat
+    text: >
+      Once per attack, **reroll** up to your leader's tactic value in dice. Spend a **special** die to remove 1
+      damage from one of your units of that die's colour. Units are destroyed at the **end** of the battle round.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+  - id: retreat
+    title: Retreat
+    tag: Combat
+    text: >
+      After each combat round (current player first), a side **with a leader** there may move it and all its
+      units to an adjacent system it holds or has units in, never toward enemy units or where the attacker came
+      from. The Empire cannot retreat with a Death Star in the combat.
+  - id: death-star-plans
+    title: Death Star Plans
+    tag: Rebels
+    text: >
+      After both space attacks of a round, with **at least one fighter** in the system, reveal *Death Star Plans*
+      and roll **3 dice**: one **direct hit** destroys the Death Star and scores the card; otherwise keep it.

@@ -1,0 +1,341 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Game and expansion names from the German edition (Heidelberger Spieleverlag). In-game terms (Anführer, Sonden,
+# Bauleiste…) and card names were not checked against the German rulebook: card names stay in English, in italics.
+name: "Star Wars: Rebellion"
+description: >
+  Das Galaktische Imperium und die Rebellenallianz kämpfen um die ganze Galaxis. Das Imperium baut Flotten und
+  den Todesstern, um die versteckte Rebellenbasis aufzuspüren; die Rebellen schicken ihre Helden auf geheime
+  Missionen, sabotieren und gewinnen Systeme für sich, um genug Ansehen zu erlangen, bevor die Zeit abläuft.
+  Von Corey Konieczka (Fantasy Flight Games, 2016).
+expansions:
+  star-wars-rebellion-rise-of-the-empire-2017: Aufstieg des Imperiums
+
+setup:
+  pools:
+    start:
+      first-game: { name: Erste Partie, description: "Feste Karte aus dem Lernheft, keine Start-Aktionskarten. Für die erste Partie empfohlen." }
+      full-setup: { name: Vollständiger Aufbau, description: "Zufällige Start-Loyalität aus dem Sondenstapel, freie Platzierung der Starteinheiten des Grundspiels, je 2 Start-Aktionskarten." }
+      rise-of-the-empire: { name: Starteinheiten aus Aufstieg des Imperiums, description: "Zufällige Start-Loyalität, die Einheitenlisten der Erweiterung und ein Todesstern im Bau in einem abgelegenen System." }
+  steps:
+    factions:
+      title: Fraktionen
+      text: >
+        Legt fest, wer das **Galaktische Imperium** und wer die **Rebellenallianz** spielt (bei Uneinigkeit
+        zufällig). Jede Seite nimmt ihre Miniaturen, Anführer, Loyalitätsmarker, ihr Fraktionstableau, ihre
+        Missionskarten und Aktionskarten.
+    team-roles:
+      title: Rollen im Team
+      text: >
+        Jedes Team teilt sich in einen **Admiral** (Schiffe, Raumschlachten, Bauen und Stationieren von Einheiten,
+        Rekrutieren) und einen **General** (Bodenschlachten, Hand der Missionskarten; Sondenkarten beim Imperium,
+        Zielkarten bei den Rebellen). Dreht die Fraktionstableaus auf ihre **Teamspiel**-Seite: Jede Rolle hat ihren
+        eigenen Anführer-Vorrat.
+    three-players:
+      title: Drei Spieler
+      text: >
+        Zwei Spieler teilen sich das Imperium (Admiral und General). Der einzelne Rebellenspieler nutzt ebenfalls die
+        Teamspiel-Seite und spielt **beide** Rollen, mit zwei Zügen pro Runde (blaue und orange Anführer getrennt).
+    rote-components:
+      title: Karten und Einheiten aus Aufstieg des Imperiums
+      text: |
+        Jeder Spieler legt seine **Einheiten-Übersicht** unter sein Fraktionstableau: Diese Einheiten werden normal
+        gebaut.
+
+        Nehmt die Grundspielkarten heraus, die die Erweiterung ersetzt (gleicher Name, mit Erweiterungssymbol): die
+        Rebellenmission *Sabotage*, die Rebellen-Aktionskarte *Son of Skywalker*, die imperiale Aktionskarte *Good
+        Intel* und beide Exemplare der imperialen Mission *Construct Super Star Destroyer*. Mischt die neuen Aktions-
+        und Missionskarten in ihre Stapel; legt die neuen Anführer, Würfel, Marker und Figuren in den Vorrat.
+    leaders:
+      title: Start-Anführer
+      text: >
+        Jede Seite legt ihre **4 Anführer ohne Rekrutierungssymbol** in ihren Anführer-Vorrat (Teamspiel: 2 in den
+        Vorrat jeder Rolle). Anführer mit Rekrutierungssymbol warten neben dem Spielplan, bis sie rekrutiert werden.
+    board:
+      title: Spielplan und Zeitleiste
+      text: >
+        Legt die beiden Hälften des Spielplans in der Tischmitte aneinander. Setzt den **Zeitmarker** auf Feld **1**
+        der Zeitleiste und den **Ansehensmarker** auf Feld **14**.
+    start:
+      title: Ausgangslage
+      text: >
+        Wählt, wie die Galaxis beginnt. Davon hängt ab, wie Loyalität und Starteinheiten unten platziert werden.
+    objectives:
+      title: Zielstapel
+      text: >
+        Sortiert die Ziele nach der römischen Zahl auf der Rückseite (I, II, III) und mischt jeden Stapel. Stapelt
+        sie auf dem Zielfeld: **III unten, dann II, dann I oben**. Der Rebellenspieler (Teamspiel: der
+        Rebellen-General) zieht **1 Ziel** und hält es geheim.
+    objectives-rote:
+      title: Zielstapel (Aufstieg des Imperiums)
+      text: |
+        Sortiert die Ziele nach der Zahl auf der Rückseite und baut den Stapel in drei Schichten:
+
+        - **Stufe III** (unten): 1 *Death Star Plans* + 4 zufällige Karten der Stufe III, gemischt.
+        - **Stufe II** (Mitte): 1 *Death Star Plans* + 4 zufällige Karten der Stufe II, gemischt.
+        - **Stufe I** (oben): 5 zufällige Karten der Stufe I.
+
+        Legt die übrigen Ziele unbesehen in die Schachtel. Der Rebellenspieler (Teamspiel: der Rebellen-General)
+        zieht **1 Ziel** und hält es geheim.
+    action-decks:
+      title: Aktionsstapel
+      text: >
+        Jede Seite mischt ihre Aktionskarten **mit Rekrutierungssymbol** zu ihrem Aktionsstapel, verdeckt neben dem
+        Fraktionstableau. Die Start-Aktionskarten (ohne Rekrutierungssymbol) bleiben vorerst beiseite.
+    tactics:
+      title: Taktikkarten, Marker und Würfel
+      text: >
+        Mischt die Taktikstapel für **Raum** und **Boden** getrennt und legt sie mit allen Markern und Würfeln in
+        Reichweite.
+    tactics-rote:
+      title: Erweiterte Taktikkarten, Marker und Würfel
+      text: >
+        Legt die Taktikkarten des Grundspiels in die Schachtel. Jede Seite nimmt **ihre eigenen** erweiterten
+        Taktikstapel für Raum und Boden (cineastischer Kampf, siehe Regeln). Legt Marker, Würfel (auch die grünen)
+        und Zielmarker bereit.
+    missions:
+      title: Missionskarten
+      text: |
+        - **Startmissionen** (gebogener Pfeil unten): Jede Seite legt ihre 4 beiseite.
+        - **Projekte** (weißer Stern unten rechts): Der imperiale Spieler mischt sie zum Projektstapel auf dem
+          Projektfeld des Spielplans.
+        - **Übrige Missionen**: Jede Seite mischt sie zu ihrem Missionsstapel, verdeckt neben dem Fraktionstableau.
+    mission-sets:
+      title: Missionssets (Aufstieg des Imperiums)
+      text: |
+        Die Erweiterung bringt ein zweites Missionsset, markiert mit einem **Darth-Vader-Symbol**. Startmissionen,
+        Projekte und Karten mit **Anführersymbol** werden immer verwendet.
+
+        - **Erste Partie mit der Erweiterung**: Beide Seiten behalten nur die Karten mit Darth-Vader- oder
+          Anführersymbol.
+        - **Spätere Partien**: Jede Seite wählt geheim eine Karte aus ihrem Missionsstapel, dann decken beide
+          gleichzeitig auf. Ein Darth-Vader-Symbol heißt, diese Seite spielt das Set aus Aufstieg des Imperiums
+          (Vader- und Anführersymbole behalten); ein Anführersymbol oder kein Symbol heißt Grundset (Vader-Karten
+          entfernen). Im Teamspiel entscheidet der General.
+
+        Entfernte Karten kommen in die Schachtel, dann mischt jede Seite ihren Missionsstapel neu.
+    first-game-layout:
+      title: Karte der ersten Partie
+      text: |
+        Entfernt die Karten **Corellia, Mandalore, Saleucami, Sullust** und **Mustafar** aus dem Sondenstapel,
+        mischt ihn und legt ihn zurück auf sein Feld. Platziert dann:
+
+        - **Rebellenbasis-Feld**: 1 X-Wing, 1 Y-Wing, 3 Rebellensoldaten, 1 Luftgleiter.
+        - **Bothawui**: 1 Corellianische Korvette, 1 Rebellentransporter, 1 X-Wing, 1 Y-Wing, 3 Rebellensoldaten,
+          1 Luftgleiter, Rebellen-Loyalität.
+        - **Kashyyyk** und **Naboo**: Rebellen-Loyalität.
+        - **Coruscant**: 1 Sternzerstörer, 1 Angriffsträger, 2 TIE-Jäger, 3 Sturmtruppler, 1 AT-AT, 1 AT-ST.
+        - **Corellia**: 1 Angriffsträger, 1 Sturmtruppler, imperiale Loyalität.
+        - **Mandalore**: 1 Todesstern, 4 TIE-Jäger, 2 Sturmtruppler, 1 AT-ST, imperiale Loyalität.
+        - **Saleucami**: 1 Sternzerstörer, 2 TIE-Jäger, 2 Sturmtruppler, 1 AT-ST, imperiale Loyalität.
+        - **Sullust**: 1 Sternzerstörer, 2 TIE-Jäger, 2 Sturmtruppler, 1 AT-ST, Unterwerfungsmarker.
+        - **Mustafar**: 1 Angriffsträger, 2 TIE-Jäger, 2 Sturmtruppler, 1 AT-ST, Unterwerfungsmarker.
+
+        Start-Aktionskarten werden nicht verwendet: Legt sie in die Schachtel. Beim Rekrutieren in dieser Partie
+        ignoriert ihr die Fähigkeiten der Aktionskarten.
+    loyalty:
+      title: Start-Loyalität
+      text: >
+        Mischt den Sondenstapel und deckt Karten auf, bis **3 Rebellen-** und **5 imperiale** Systeme erschienen
+        sind (auf der Sondenkarte angegeben). Legt einen **Rebellen-Loyalitätsmarker** auf jedes Rebellensystem,
+        einen **Unterwerfungsmarker** auf die ersten **2** imperialen Systeme und einen **imperialen
+        Loyalitätsmarker** auf die übrigen **3**. Legt die 5 imperialen Sondenkarten in die Schachtel und mischt die
+        anderen zurück in den Sondenstapel.
+    units:
+      title: Starteinheiten
+      text: |
+        - **Imperium**: 3 Sternzerstörer, 3 Angriffsträger, 12 TIE-Jäger, 12 Sturmtruppler, 5 AT-ST, 1 AT-AT und
+          1 Todesstern, in beliebigen Systemen mit imperialer Loyalität oder Unterwerfung, mit **mindestens
+          1 Bodeneinheit in jedem imperialen System**.
+        - **Rebellen**: 1 Corellianische Korvette, 1 Rebellentransporter, 2 X-Wings, 2 Y-Wings, 6 Rebellensoldaten
+          und 2 Luftgleiter, auf dem Rebellenbasis-Feld und/oder in **einem** Rebellen- oder neutralen System.
+
+        Im Teamspiel platzieren die Admirale die Einheiten.
+    units-rote:
+      title: Starteinheiten (Aufstieg des Imperiums)
+      text: |
+        - **Imperium**: Setzt 1 Todesstern auf Feld **3** der Bauleiste. Wählt ein **abgelegenes** System und
+          platziert dort 4 TIE-Jäger, 1 Sturmtruppler und 1 Todesstern im Bau, dann legt die Sondenkarte dieses
+          Systems in die Schachtel. Platziert danach 8 TIE-Jäger, 3 Angriffsträger, 3 Sternzerstörer, 2 TIE-Striker,
+          12 Sturmtruppler, 4 AT-ST, 2 Angriffspanzer und 1 AT-AT in Systemen mit imperialer Loyalität, Unterwerfung
+          oder dem Todesstern im Bau, mit **mindestens 1 Bodeneinheit in jedem imperialen System**.
+        - **Rebellen**: 1 X-Wing, 1 Y-Wing, 1 U-Wing, 1 Rebellentransporter, 1 Corellianische Korvette,
+          5 Rebellensoldaten, 2 Luftgleiter und 1 Rebel Vanguard, auf dem Rebellenbasis-Feld und/oder in **einem**
+          Rebellen- oder neutralen System.
+
+        Im Teamspiel platzieren die Admirale die Einheiten.
+    starting-actions:
+      title: Start-Aktionskarten
+      text: >
+        Jede Seite zieht **2 zufällige Start-Aktionskarten** (ohne Rekrutierungssymbol) und behält sie verdeckt; die
+        übrigen kommen unbesehen in die Schachtel. Handelt jede **Immediate**-Karte sofort ab. Teamspiel: Gebt jede
+        Karte dem Spieler, der den abgebildeten Anführer kontrolliert (beliebig, wenn keiner abgebildet ist).
+    base:
+      title: Rebellenbasis
+      text: >
+        Der Rebellenspieler wählt geheim eine Karte aus dem Sondenstapel und schiebt sie verdeckt unter das Feld
+        **Standort** der Rebellenbasis: Dort versteckt sich die Basis. Mischt den Sondenstapel und legt ihn auf sein
+        Feld. Erste Partie: Wählt ein System ohne benachbarte imperiale Einheiten. Teamspiel: Bei Uneinigkeit
+        entscheidet der Rebellen-General.
+    starting-hand:
+      title: Starthand
+      text: >
+        Jede Seite nimmt ihre 4 Startmissionen und zieht **2 Karten** von ihrem Missionsstapel (Teamspiel: Der
+        General zieht und hält die Hand). Haltet eure Hand geheim. Die erste Runde beginnt mit der Zuweisungsphase!
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn deine Fraktion gewonnen hat, sonst 0" }
+    objectives: { label: Erfüllte Ziele, hint: "Rebellen: Anzahl gewerteter Zielkarten. Imperium: 0" }
+    time: { label: Zeitleiste, hint: "Feld des Zeitmarkers bei Spielende (gleicher Wert für alle)" }
+  tiebreakRule: >
+    In Star Wars: Rebellion gibt es kein Unentschieden: Die Partie endet sofort, wenn eine Fraktion ihre
+    Siegbedingung erfüllt, und diese Fraktion gewinnt. Im Teamspiel gewinnen beide Spieler des Siegerteams gemeinsam.
+
+play:
+  turn:
+    assignment:
+      title: 1. Zuweisungsphase
+      text: >
+        **Zuerst die Rebellen, dann das Imperium**: Legt Missionskarten verdeckt aus und setzt **1 oder 2 Anführer**
+        aus eurem Vorrat darauf. Anführer im Vorrat bewegen später Einheiten, widersetzen sich Missionen oder greifen
+        in Kämpfe ein. Statt einen Anführer zuzuweisen, könnt ihr eine *Assignment*-Aktionskarte aufdecken.
+    command:
+      title: 2. Befehlsphase
+      text: >
+        **Beginnend mit den Rebellen** abwechselnd: **ein System aktivieren**, **eine Mission aufdecken** oder
+        **passen**. Wer gepasst hat, wird für den Rest der Phase übersprungen; sie endet, wenn alle gepasst haben.
+    team-order:
+      title: Zugreihenfolge im Teamspiel
+      text: >
+        In der Befehlsphase handeln die Spieler in der Reihenfolge der **Initiativzahlen** neben ihrer Rolle auf den
+        Fraktionstableaus (#1, #2 …). In deinem Zug nutzt du einen **deiner** Anführer. Zu dritt hat der Rebell zwei
+        Züge, einen pro Rolle.
+    retrieve:
+      title: 3.1 Anführer zurückholen
+      text: Alle Anführer kehren in ihren Vorrat zurück; Missionen, auf denen noch Anführer stehen, kommen auf die Hand.
+    draw-missions:
+      title: 3.2 Missionen ziehen
+      text: Jede Seite zieht **2 Missionskarten** und wirft dann auf **10** ab.
+    probes:
+      title: 3.3 Sondendroiden starten
+      text: "Das Imperium zieht **2 Sondenkarten** und hält sie geheim: Dort ist die Basis nicht."
+    draw-objective:
+      title: 3.4 Ziel ziehen
+      text: >
+        Die Rebellen ziehen **1 Ziel** (kein Handkartenlimit). Ziele mit *Start of Refresh Phase* mussten vor
+        Schritt 3.1 gespielt werden.
+    time:
+      title: 3.5 Zeit voranschreiten
+      text: |
+        Zieht den Zeitmarker 1 Feld vor. Steht der Ansehensmarker auf diesem Feld, **gewinnen die Rebellen**. Dann:
+
+        - **Rekrutierungssymbol**: Jede Seite zieht 2 Aktionskarten, behält 1 und rekrutiert einen darauf
+          abgebildeten Anführer; die andere Karte kommt unter den Aktionsstapel.
+        - **Bausymbol**: Jede Seite setzt pro Ressourcensymbol ihrer loyalen Systeme (unterworfene: nur das linke
+          Symbol) eine Einheit auf das Feld der Bauleiste, das die Zahl angibt. Kein Bauen aus Systemen mit
+          Sabotagemarker oder feindlichen Einheiten.
+    deploy:
+      title: 3.6 Einheiten stationieren
+      text: >
+        **Zuerst die Rebellen**: Die Bauleiste rückt 1 Feld vor (jede Runde). Einheiten, die Feld 1 verlassen, werden
+        in euren loyalen oder unterworfenen Systemen stationiert (Rebellen: auch auf dem Rebellenbasis-Feld),
+        **höchstens 2 pro System**, nie bei feindlichen Einheiten oder einem Sabotagemarker. Nicht stationierte
+        Einheiten bleiben auf Feld 1.
+    win:
+      title: Sieg
+      text: >
+        **Imperium**: Imperiale Einheiten im System der aufgedeckten Rebellenbasis und keine Rebelleneinheiten mehr
+        dort, oder das Basissystem vom Todesstern zerstört. **Rebellen**: Der Ansehensmarker erreicht den Zeitmarker.
+        Jederzeit geprüft.
+  actions:
+    activate:
+      title: System aktivieren
+      tag: Befehl
+      text: >
+        Setze einen Anführer **aus deinem Vorrat** (mit mindestens einem Taktikwert) in ein beliebiges System. Ziehe
+        Schiffe aus **benachbarten** Systemen hinein; jedes Schiff transportiert Bodeneinheiten und TIE-Jäger bis zu
+        seiner Transportkapazität. Nichts verlässt ein System, in dem einer deiner Anführer steht. Teilen beide Seiten
+        einen Schauplatz, folgt ein Kampf.
+    reveal-mission:
+      title: Mission aufdecken
+      tag: Befehl
+      text: >
+        Decke eine Mission auf, deren Anführer die **Fertigkeitsanforderung** erfüllen, nenne das System und versetze
+        die Anführer dorthin. *Resolve*: Die Wirkung tritt automatisch ein. *Attempt*: Erfolg, außer jemand widersetzt
+        sich. Startmissionen kommen zurück auf die Hand, andere werden abgeworfen.
+    oppose:
+      title: Sich einer Mission widersetzen
+      tag: Reaktion
+      text: >
+        Wenn der Gegner eine Mission **versucht**, schicke **einen** Anführer aus deinem Vorrat in das System. Jede
+        Seite würfelt einen Würfel pro passendem Fertigkeitssymbol: Treffer und Volltreffer = 1 Erfolg, Spezial = 2.
+        Der Angreifer braucht **mehr** Erfolge; Gleichstand scheitert. Ein auf der Karte abgebildeter Anführer
+        bringt 2 Erfolge.
+    pass:
+      title: Passen
+      tag: Befehl
+      text: Du hast in dieser Phase keine Züge mehr, kannst dich aber noch Missionen widersetzen und Anführer zu Kämpfen hinzufügen.
+    play-objective:
+      title: Ziel ausspielen
+      tag: Rebellen
+      text: >
+        Erfüllst du die Anforderung zum angegebenen Zeitpunkt, decke es auf und ziehe den Ansehensmarker um seinen
+        Wert zum Zeitmarker hin. **Ein Ziel pro Kampf** und **eines pro Auffrischungsphase**.
+    combat-start:
+      title: "Kampf: Anführer hinzufügen und Taktiken ziehen"
+      tag: Kampf
+      text: >
+        Eine Seite ohne Anführer im System kann einen aus ihrem Vorrat hinzufügen (aktiver Spieler zuerst); dann
+        *Start of Combat*-Aktionskarten. Jede Seite zieht Raum- und Bodentaktikkarten gemäß den Taktikwerten ihres
+        besten Anführers.
+    combat-start-rote:
+      title: "Kampf: Anführer hinzufügen"
+      tag: Kampf
+      text: >
+        Eine Seite ohne Anführer im System kann einen aus ihrem Vorrat hinzufügen (aktiver Spieler zuerst); dann
+        *Start of Combat*-Aktionskarten. Es werden keine Karten gezogen: Taktikwerte erlauben stattdessen
+        **Neuwürfe**.
+    battle:
+      title: Raumschlacht, dann Bodenschlacht
+      tag: Kampf
+      text: >
+        Der aktive Spieler greift mit allen Einheiten des Schauplatzes an, dann der Gegner. Würfelt die
+        Angriffswürfel (max. **5 rote + 5 schwarze**), nutzt Kampfaktionen, verteilt Schaden (Treffer → passende
+        Lebensfarbe, Volltreffer → beliebig), der Verteidiger darf blocken, dann werden Einheiten mit
+        Schaden ≥ Leben zerstört.
+    tactic-cards:
+      title: Kampfaktionen
+      tag: Kampf
+      text: >
+        Gib einen **Spezial**-Würfel aus, um eine Taktikkarte dieses Schauplatzes zu ziehen, oder spiele Taktikkarten
+        (eine Karte mit Spezialsymbol kostet einen Spezialwürfel). Unbenutzte Karten kannst du später in diesem Kampf
+        nutzen.
+    cinematic-tactics:
+      title: Cineastische Taktikkarten
+      tag: Kampf
+      text: >
+        Vor jeder Runde Raum- und Bodenschlacht wählt jede Seite geheim **1 erweiterte Taktikkarte** dieses
+        Schauplatzes; deckt gemeinsam auf und handelt (aktiver Spieler zuerst) die obere **oder** untere Fähigkeit ab.
+        Abgeworfene Karten kommen erst zurück, wenn dein Stapel leer ist.
+    cinematic-actions:
+      title: Neu würfeln und reparieren
+      tag: Kampf
+      text: >
+        Einmal pro Angriff bis zu so viele Würfel **neu würfeln**, wie der Taktikwert deines Anführers beträgt. Gib
+        einen **Spezial**-Würfel aus, um 1 Schaden von einer deiner Einheiten in der Würfelfarbe zu entfernen.
+        Einheiten werden am **Ende** der Schlachtrunde zerstört.
+    retreat:
+      title: Rückzug
+      tag: Kampf
+      text: >
+        Nach jeder Kampfrunde (aktiver Spieler zuerst) darf eine Seite **mit Anführer** vor Ort ihn und alle ihre
+        Einheiten in ein benachbartes System ziehen, das sie kontrolliert oder in dem sie Einheiten hat, nie zu
+        feindlichen Einheiten oder dorthin, woher der Angreifer kam. Das Imperium kann sich mit einem Todesstern im
+        Kampf nicht zurückziehen.
+    death-star-plans:
+      title: Todesstern-Pläne
+      tag: Rebellen
+      text: >
+        Nach beiden Raumangriffen einer Runde, mit **mindestens einem Jäger** im System, decke *Death Star Plans* auf
+        und würfle **3 Würfel**: Ein **Volltreffer** zerstört den Todesstern und wertet die Karte; sonst behältst
+        du sie.

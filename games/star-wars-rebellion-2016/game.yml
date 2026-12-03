@@ -1,0 +1,29 @@
+name: "Star Wars: Rebellion"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 187645
+players: { min: 2, max: 4 }   # 3–4 players: team game (Admiral and General on each side)
+duration: { min: 180, max: 240 }
+age: 14
+solo: false          # no official solo mode nor automa
+complexity: hard     # BGG weight 3.76
+melodiceUrl: null    # no verified playlist
+description: >
+  The Galactic Empire and the Rebel Alliance clash across the whole galaxy. The Empire builds
+  fleets and the Death Star to hunt down the hidden Rebel base; the Rebels send heroes on secret
+  missions, sabotage and sway systems to gain enough reputation before time runs out.
+  By Corey Konieczka (Fantasy Flight Games, 2016).
+# Facts from the BGG XML API (thing 187645, and 226840 for the expansion).
+# Publishers: original publisher only (localized editions are listed on BGG). BGG lists no developer.
+# Rules source: Fantasy Flight Games "Learn to Play" and "Rules Reference" (2016), read through the PDFs linked by
+# RulesPal (rulespal.com/star-wars-rebellion/rulebook), the Rise of the Empire rulesheet
+# (rulespal.com/star-wars-rebellion-rise-of-the-empire/rulebook) and the RulesPal FAQ (incl. FFG FAQ May 2019).
+released: 2016
+designers: [Corey Konieczka]
+artists: [Matt Allsopp, David Ardila, Balaskas, Tiziano Baracchi, Ryan Barger, Jorge Barrero, Cassandre Bolan, Jon Bosco, Matt Bradbury, Adam Burn, Alexandre Dainche, Christina Davis, Anthony Devine, Allen Douglas, Jose Mikhail Elloso, Tony Foti, Michele Frigo, Mariusz Gandzel, Zach Graves, Richard Hanuschek, Andrew Johanson, Jeff Lee Johnson, Jason Juta, Adam Lane, Ignacio Bazán Lazcano, Ralph McQuarrie, Mark Molnar, Jake Murray, Ameen Naksewee, David Auden Nash, Mike Nash, Maciej Rebisz, Alexandru Sabo, Tony Shasteen, Stephen Somers, Matthew Starbuck, Nicholas Stohlman, Angela Sung, Darren Tan, Ryan Valle, Jose Vega, VIKO, Magali Villeneuve, Jacob Walker, Ben Zweifel]
+publishers: [Fantasy Flight Games]
+# Tags: BGG categories (Science Fiction, Wargame) and mechanisms (area majority, dice rolling, hand management,
+# hidden movement) that exist in the tag vocabulary.
+tags: [sci-fi, wargame, strategy, area-control, dice, hand-management, deduction]
+relations: []
+expansions:
+  - { slug: star-wars-rebellion-rise-of-the-empire-2017, name: Rise of the Empire, bggId: 226840 }

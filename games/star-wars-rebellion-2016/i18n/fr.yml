@@ -1,0 +1,350 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Game and expansion names from the French edition (Edge). In-game terms (meneurs, sondes, file de production…)
+# and card names were not checked against the French rulebook: card names stay in English, in italics.
+name: "Star Wars : Rébellion"
+description: >
+  L'Empire galactique et l'Alliance rebelle s'affrontent dans toute la galaxie. L'Empire bâtit des flottes et
+  l'Étoile de la Mort pour débusquer la base rebelle cachée ; les Rebelles envoient leurs héros en missions
+  secrètes, sabotent et rallient des systèmes pour gagner assez de réputation avant que le temps ne s'écoule.
+  Par Corey Konieczka (Fantasy Flight Games, 2016).
+expansions:
+  star-wars-rebellion-rise-of-the-empire-2017: L'Avènement de l'Empire
+
+setup:
+  pools:
+    start:
+      first-game: { name: Première partie, description: "Carte fixe du livret d'apprentissage, sans cartes Action de départ. Conseillé pour une première partie." }
+      full-setup: { name: Mise en place complète, description: "Loyauté de départ tirée au hasard dans la pioche Sonde, placement libre des unités de départ du jeu de base, 2 cartes Action de départ chacun." }
+      rise-of-the-empire: { name: Unités de départ de L'Avènement de l'Empire, description: "Loyauté de départ au hasard, listes d'unités de l'extension et Étoile de la Mort en construction dans un système isolé." }
+  steps:
+    factions:
+      title: Camps
+      text: >
+        Décidez qui joue l'**Empire galactique** et qui joue l'**Alliance rebelle** (au hasard en cas de désaccord).
+        Chaque camp prend ses figurines, ses meneurs, ses marqueurs de loyauté, sa fiche de faction, ses cartes
+        Mission et ses cartes Action.
+    team-roles:
+      title: Rôles en équipe
+      text: >
+        Chaque équipe se répartit entre un **Amiral** (vaisseaux, batailles spatiales, construction et déploiement
+        des unités, recrutement) et un **Général** (batailles terrestres, main de cartes Mission ; cartes Sonde pour
+        l'Empire, cartes Objectif pour les Rebelles). Retournez les fiches de faction sur leur face **Partie en
+        équipe** : chaque rôle a sa propre réserve de meneurs.
+    three-players:
+      title: Trois joueurs
+      text: >
+        Deux joueurs se partagent l'Empire (Amiral et Général). Le joueur rebelle seul utilise aussi la face Partie
+        en équipe et joue **les deux** rôles, avec deux tours par manche (meneurs bleus et orange utilisés
+        séparément).
+    rote-components:
+      title: Cartes et unités de L'Avènement de l'Empire
+      text: |
+        Chaque joueur place sa **fiche de référence des unités** sous sa fiche de faction : ces unités se
+        construisent normalement.
+
+        Retirez les cartes du jeu de base remplacées par l'extension (même nom, avec l'icône de l'extension) : la
+        mission rebelle *Sabotage*, la carte Action rebelle *Son of Skywalker*, la carte Action impériale *Good
+        Intel* et les deux exemplaires de la mission impériale *Construct Super Star Destroyer*. Mélangez les
+        nouvelles cartes Action et Mission dans leurs pioches ; ajoutez les nouveaux meneurs, dés, marqueurs et
+        figurines à la réserve.
+    leaders:
+      title: Meneurs de départ
+      text: >
+        Chaque camp place ses **4 meneurs sans icône de recrutement** dans sa réserve de meneurs (en équipe : 2 dans
+        la réserve de chaque rôle). Les meneurs avec une icône de recrutement attendent à côté du plateau.
+    board:
+      title: Plateau et piste du temps
+      text: >
+        Assemblez les deux moitiés du plateau au centre de la table. Placez le **marqueur de temps** sur la case
+        **1** de la piste du temps et le **marqueur de réputation** sur la case **14**.
+    start:
+      title: Situation de départ
+      text: >
+        Choisissez comment la galaxie démarre : ce choix décide de la façon de placer la loyauté et les unités de
+        départ ci-dessous.
+    objectives:
+      title: Pioche Objectif
+      text: >
+        Triez les objectifs selon le chiffre romain de leur dos (I, II, III) et mélangez chaque pile. Empilez-les sur
+        la case Objectifs : **III en dessous, puis II, puis I au-dessus**. Le joueur rebelle (en équipe : le Général
+        rebelle) pioche **1 objectif** et le garde secret.
+    objectives-rote:
+      title: Pioche Objectif (L'Avènement de l'Empire)
+      text: |
+        Triez les objectifs selon le chiffre de leur dos, puis montez la pioche en trois couches :
+
+        - **Étape III** (dessous) : 1 *Death Star Plans* + 4 cartes d'étape III au hasard, mélangées.
+        - **Étape II** (milieu) : 1 *Death Star Plans* + 4 cartes d'étape II au hasard, mélangées.
+        - **Étape I** (dessus) : 5 cartes d'étape I au hasard.
+
+        Rangez les objectifs inutilisés dans la boîte sans les regarder. Le joueur rebelle (en équipe : le Général
+        rebelle) pioche **1 objectif** et le garde secret.
+    action-decks:
+      title: Pioches Action
+      text: >
+        Chaque camp mélange ses cartes Action **avec une icône de recrutement** pour former sa pioche Action, face
+        cachée près de sa fiche de faction. Gardez de côté les cartes Action de départ (sans icône de recrutement).
+    tactics:
+      title: Cartes Tactique, marqueurs et dés
+      text: >
+        Mélangez séparément les pioches Tactique **spatiale** et **terrestre** et posez-les à portée de main, avec
+        tous les marqueurs et les dés.
+    tactics-rote:
+      title: Cartes Tactique avancées, marqueurs et dés
+      text: >
+        Rangez les cartes Tactique du jeu de base. Chaque camp prend **ses propres** pioches Tactique avancées
+        spatiale et terrestre (combat cinématique, voir les règles). Posez à portée les marqueurs, les dés (dés verts
+        compris) et les marqueurs Cible.
+    missions:
+      title: Cartes Mission
+      text: |
+        - **Missions de départ** (flèche courbe en bas) : chaque camp met ses 4 de côté.
+        - **Projets** (étoile blanche en bas à droite) : le joueur impérial les mélange pour former la pioche
+          Projet, sur la case Projets du plateau.
+        - **Autres missions** : chaque camp les mélange pour former sa pioche Mission, face cachée près de sa fiche
+          de faction.
+    mission-sets:
+      title: Jeux de missions (L'Avènement de l'Empire)
+      text: |
+        L'extension apporte un second jeu de missions, marquées d'une **icône Dark Vador**. Les missions de départ,
+        les projets et les cartes avec une **icône de meneur** sont toujours utilisés.
+
+        - **Première partie avec l'extension** : les deux camps ne gardent que les cartes avec une icône Dark Vador
+          ou de meneur.
+        - **Parties suivantes** : chaque camp choisit en secret une carte de sa pioche Mission, puis les deux la
+          révèlent en même temps. Une icône Dark Vador : ce camp joue le jeu de L'Avènement de l'Empire (il garde les
+          icônes Vador et meneur) ; une icône de meneur ou aucune icône : le jeu de base (il retire les cartes Vador).
+          En équipe, le Général décide.
+
+        Les cartes retirées retournent dans la boîte, puis chaque camp remélange sa pioche Mission.
+    first-game-layout:
+      title: Carte de la première partie
+      text: |
+        Retirez les cartes **Corellia, Mandalore, Saleucami, Sullust** et **Mustafar** de la pioche Sonde,
+        mélangez-la et remettez-la sur sa case. Puis placez :
+
+        - **Case Base rebelle** : 1 X-wing, 1 Y-wing, 3 Soldats rebelles, 1 Speeder.
+        - **Bothawui** : 1 Corvette corellienne, 1 Transport rebelle, 1 X-wing, 1 Y-wing, 3 Soldats rebelles,
+          1 Speeder, loyauté rebelle.
+        - **Kashyyyk** et **Naboo** : loyauté rebelle.
+        - **Coruscant** : 1 Destroyer stellaire, 1 Transport d'assaut, 2 Chasseurs TIE, 3 Stormtroopers, 1 AT-AT,
+          1 AT-ST.
+        - **Corellia** : 1 Transport d'assaut, 1 Stormtrooper, loyauté impériale.
+        - **Mandalore** : 1 Étoile de la Mort, 4 Chasseurs TIE, 2 Stormtroopers, 1 AT-ST, loyauté impériale.
+        - **Saleucami** : 1 Destroyer stellaire, 2 Chasseurs TIE, 2 Stormtroopers, 1 AT-ST, loyauté impériale.
+        - **Sullust** : 1 Destroyer stellaire, 2 Chasseurs TIE, 2 Stormtroopers, 1 AT-ST, marqueur
+          d'assujettissement.
+        - **Mustafar** : 1 Transport d'assaut, 2 Chasseurs TIE, 2 Stormtroopers, 1 AT-ST, marqueur
+          d'assujettissement.
+
+        Les cartes Action de départ ne servent pas : rangez-les dans la boîte. Lors des recrutements de cette
+        partie, ignorez les effets des cartes Action.
+    loyalty:
+      title: Loyauté de départ
+      text: >
+        Mélangez la pioche Sonde et révélez des cartes jusqu'à obtenir **3 systèmes rebelles** et **5 systèmes
+        impériaux** (indiqué sur la carte Sonde). Placez un marqueur de **loyauté rebelle** sur chaque système
+        rebelle, un marqueur d'**assujettissement** sur les **2** premiers systèmes impériaux et un marqueur de
+        **loyauté impériale** sur les **3** autres. Rangez les 5 cartes Sonde impériales dans la boîte et
+        remélangez les autres dans la pioche Sonde.
+    units:
+      title: Unités de départ
+      text: |
+        - **Empire** : 3 Destroyers stellaires, 3 Transports d'assaut, 12 Chasseurs TIE, 12 Stormtroopers, 5 AT-ST,
+          1 AT-AT et 1 Étoile de la Mort, dans des systèmes à loyauté impériale ou assujettis, avec **au moins
+          1 unité terrestre dans chaque système impérial**.
+        - **Rebelles** : 1 Corvette corellienne, 1 Transport rebelle, 2 X-wings, 2 Y-wings, 6 Soldats rebelles et
+          2 Speeders, sur la case Base rebelle et/ou dans **un seul** système rebelle ou neutre.
+
+        En équipe, ce sont les Amiraux qui placent les unités.
+    units-rote:
+      title: Unités de départ (L'Avènement de l'Empire)
+      text: |
+        - **Empire** : placez 1 Étoile de la Mort sur la case **3** de la file de production. Choisissez un système
+          **isolé** et placez-y 4 Chasseurs TIE, 1 Stormtrooper et 1 Étoile de la Mort en construction, puis rangez
+          la carte Sonde de ce système dans la boîte. Placez ensuite 8 Chasseurs TIE, 3 Transports d'assaut,
+          3 Destroyers stellaires, 2 TIE Strikers, 12 Stormtroopers, 4 AT-ST, 2 Chars d'assaut et 1 AT-AT dans des
+          systèmes à loyauté impériale, assujettis ou abritant l'Étoile de la Mort en construction, avec **au moins
+          1 unité terrestre dans chaque système impérial**.
+        - **Rebelles** : 1 X-wing, 1 Y-wing, 1 U-wing, 1 Transport rebelle, 1 Corvette corellienne, 5 Soldats
+          rebelles, 2 Speeders et 1 Rebel Vanguard, sur la case Base rebelle et/ou dans **un seul** système rebelle
+          ou neutre.
+
+        En équipe, ce sont les Amiraux qui placent les unités.
+    starting-actions:
+      title: Cartes Action de départ
+      text: >
+        Chaque camp pioche **2 cartes Action de départ** au hasard (sans icône de recrutement) et les garde face
+        cachée ; les autres retournent dans la boîte sans être regardées. Résolvez aussitôt toute carte
+        **Immédiate**. En équipe : donnez chaque carte au joueur qui contrôle le meneur représenté (n'importe lequel
+        s'il n'y en a pas).
+    base:
+      title: Base rebelle
+      text: >
+        Le joueur rebelle choisit en secret une carte de la pioche Sonde et la glisse face cachée sous la case
+        **Emplacement** de la base rebelle : c'est là que se cache la base. Mélangez la pioche Sonde et remettez-la
+        sur sa case. Première partie : choisissez un système sans unité impériale adjacente. En équipe : le Général
+        rebelle tranche en cas de désaccord.
+    starting-hand:
+      title: Main de départ
+      text: >
+        Chaque camp prend ses 4 missions de départ et pioche **2 cartes** de sa pioche Mission (en équipe : le
+        Général pioche et tient la main). Gardez votre main secrète. La première manche commence par la phase
+        d'Affectation !
+
+score:
+  categories:
+    victory: { label: Victoire, hint: "1 si votre camp a gagné, 0 sinon" }
+    objectives: { label: Objectifs remplis, hint: "Rebelles : nombre de cartes Objectif marquées. Empire : 0" }
+    time: { label: Piste du temps, hint: "Case du marqueur de temps à la fin de la partie (même valeur pour tous)" }
+  tiebreakRule: >
+    Il n'y a pas d'égalité dans Star Wars : Rébellion : la partie s'arrête dès qu'un camp remplit sa condition de
+    victoire, et ce camp gagne. En équipe, les deux joueurs de l'équipe gagnante gagnent ensemble.
+
+play:
+  turn:
+    assignment:
+      title: 1. Phase d'Affectation
+      text: >
+        **Les Rebelles d'abord, puis l'Empire** : posez des cartes Mission face cachée et placez **1 ou 2 meneurs**
+        de votre réserve sur chacune. Les meneurs restés en réserve déplaceront des unités, s'opposeront aux missions
+        ou rejoindront des combats. Vous pouvez retourner une carte Action *Assignment* au lieu d'affecter un meneur.
+    command:
+      title: 2. Phase de Commandement
+      text: >
+        **En commençant par les Rebelles**, jouez à tour de rôle : **activer un système**, **révéler une mission** ou
+        **passer**. Qui a passé est ignoré jusqu'à la fin de la phase, qui s'achève quand tout le monde a passé.
+    team-order:
+      title: Ordre du tour en équipe
+      text: >
+        En phase de Commandement, les joueurs agissent selon les **numéros d'initiative** indiqués à côté de leur rôle
+        sur les fiches de faction (n°1, n°2…). À votre tour, utilisez un de **vos** meneurs. À 3 joueurs, le Rebelle
+        joue deux tours, un par rôle.
+    retrieve:
+      title: 3.1 Récupérer les meneurs
+      text: Tous les meneurs retournent dans leur réserve ; les missions qui portent encore des meneurs reviennent en main.
+    draw-missions:
+      title: 3.2 Piocher des missions
+      text: Chaque camp pioche **2 cartes Mission**, puis défausse jusqu'à **10**.
+    probes:
+      title: 3.3 Lancer les droïdes sondes
+      text: "L'Empire pioche **2 cartes Sonde** et les garde secrètes : la base n'est pas dans ces systèmes."
+    draw-objective:
+      title: 3.4 Piocher un objectif
+      text: >
+        Les Rebelles piochent **1 objectif** (pas de limite de main). Les objectifs *Start of Refresh Phase* devaient
+        être joués avant l'étape 3.1.
+    time:
+      title: 3.5 Avancer le temps
+      text: |
+        Avancez le marqueur de temps d'1 case. Si le marqueur de réputation est sur cette case, **les Rebelles
+        gagnent**. Puis :
+
+        - **Icône de recrutement** : chaque camp pioche 2 cartes Action, en garde 1 et recrute un meneur qui y figure ;
+          l'autre carte va sous la pioche Action.
+        - **Icône de construction** : chaque camp place une unité par icône de ressource de ses systèmes loyaux
+          (assujettis : seulement l'icône la plus à gauche) sur la case de la file de production indiquée par le
+          nombre. Aucune construction depuis un système saboté ou contenant des unités ennemies.
+    deploy:
+      title: 3.6 Déployer les unités
+      text: >
+        **Les Rebelles d'abord** : faites avancer la file de production d'1 case (à chaque manche). Les unités qui
+        quittent la case 1 se déploient dans vos systèmes loyaux ou assujettis (Rebelles : aussi la case Base
+        rebelle), **2 au maximum par système**, jamais avec des unités ennemies ou un marqueur de sabotage. Les unités
+        non déployées restent sur la case 1.
+    win:
+      title: Victoire
+      text: >
+        **Empire** : des unités impériales dans le système de la base rebelle révélée, sans unité rebelle restante, ou
+        le système de la base détruit par l'Étoile de la Mort. **Rebelles** : le marqueur de réputation atteint le
+        marqueur de temps. Vérifié à tout moment.
+  actions:
+    activate:
+      title: Activer un système
+      tag: Commandement
+      text: >
+        Placez un meneur **de votre réserve** (avec au moins une valeur tactique) dans n'importe quel système. Faites-y
+        entrer des vaisseaux depuis les systèmes **adjacents** ; chaque vaisseau transporte des unités terrestres et
+        des Chasseurs TIE dans la limite de sa capacité de transport. Rien ne quitte un système où se trouve un de vos
+        meneurs. Un combat suit si les deux camps partagent un théâtre.
+    reveal-mission:
+      title: Révéler une mission
+      tag: Commandement
+      text: >
+        Retournez une mission dont les meneurs remplissent l'**exigence de compétence**, annoncez le système et
+        déplacez-y les meneurs. *Resolve* : l'effet a lieu automatiquement. *Attempt* : réussite sauf opposition. Les
+        missions de départ reviennent en main, les autres sont défaussées.
+    oppose:
+      title: S'opposer à une mission
+      tag: Réaction
+      text: >
+        Quand l'adversaire **tente** une mission, envoyez **un** meneur de votre réserve dans ce système. Chaque camp
+        lance un dé par icône de compétence correspondante : touche et touche directe = 1 succès, spécial = 2.
+        L'attaquant doit obtenir **plus** de succès ; une égalité échoue. Un meneur représenté sur la carte ajoute
+        2 succès.
+    pass:
+      title: Passer
+      tag: Commandement
+      text: Vous ne jouez plus de tour pendant cette phase, mais pouvez encore vous opposer aux missions et ajouter des meneurs aux combats.
+    play-objective:
+      title: Jouer un objectif
+      tag: Rebelles
+      text: >
+        Quand vous remplissez son exigence au moment indiqué, révélez-le et avancez le marqueur de réputation vers le
+        marqueur de temps de sa valeur. **Un seul objectif par combat** et **un par phase de Ravitaillement**.
+    combat-start:
+      title: "Combat : ajouter un meneur et piocher des tactiques"
+      tag: Combat
+      text: >
+        Un camp sans meneur dans le système peut en ajouter un de sa réserve (joueur actif d'abord) ; puis les cartes
+        Action *Start of Combat*. Chaque camp pioche des cartes Tactique spatiales et terrestres égales aux valeurs
+        tactiques de son meilleur meneur.
+    combat-start-rote:
+      title: "Combat : ajouter un meneur"
+      tag: Combat
+      text: >
+        Un camp sans meneur dans le système peut en ajouter un de sa réserve (joueur actif d'abord) ; puis les cartes
+        Action *Start of Combat*. On ne pioche pas de cartes : les valeurs tactiques permettent de **relancer** des dés.
+    battle:
+      title: Bataille spatiale, puis terrestre
+      tag: Combat
+      text: >
+        Le joueur actif attaque avec toutes ses unités du théâtre, puis l'adversaire. Lancez les dés d'attaque
+        (**5 rouges + 5 noirs** max), utilisez des actions de combat, attribuez les dégâts (touche → couleur de PV
+        correspondante, touche directe → n'importe laquelle), le défenseur peut bloquer, puis les unités avec
+        dégâts ≥ PV sont détruites.
+    tactic-cards:
+      title: Actions de combat
+      tag: Combat
+      text: >
+        Dépensez un dé **spécial** pour piocher une carte Tactique de ce théâtre, ou jouez des cartes Tactique (une
+        carte à icône spéciale coûte un dé spécial). Les cartes inutilisées peuvent servir plus tard dans ce combat.
+    cinematic-tactics:
+      title: Cartes Tactique cinématiques
+      tag: Combat
+      text: >
+        Avant chaque round de bataille spatiale et terrestre, chaque camp choisit en secret **1 carte Tactique
+        avancée** de ce théâtre ; révélez ensemble puis (joueur actif d'abord) résolvez son effet du haut **ou** du
+        bas. Les cartes défaussées ne reviennent qu'une fois votre pioche vide.
+    cinematic-actions:
+      title: Relancer et réparer
+      tag: Combat
+      text: >
+        Une fois par attaque, **relancez** autant de dés que la valeur tactique de votre meneur. Dépensez un dé
+        **spécial** pour retirer 1 dégât d'une de vos unités de la couleur du dé. Les unités sont détruites à la
+        **fin** du round de bataille.
+    retreat:
+      title: Retraite
+      tag: Combat
+      text: >
+        Après chaque round de combat (joueur actif d'abord), un camp **ayant un meneur** sur place peut le déplacer
+        avec toutes ses unités vers un système adjacent qu'il contrôle ou où il a des unités, jamais vers des unités
+        ennemies ni d'où l'attaquant est venu. L'Empire ne peut pas battre en retraite avec une Étoile de la Mort dans
+        le combat.
+    death-star-plans:
+      title: Plans de l'Étoile de la Mort
+      tag: Rebelles
+      text: >
+        Après les deux attaques spatiales d'un round, avec **au moins un chasseur** sur place, révélez *Death Star
+        Plans* et lancez **3 dés** : une **touche directe** détruit l'Étoile de la Mort et marque la carte ; sinon,
+        gardez-la.

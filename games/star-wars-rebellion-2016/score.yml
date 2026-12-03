@@ -1,0 +1,13 @@
+# Star Wars: Rebellion has no points and no score pad: a faction wins immediately when its victory condition is met
+# (Empire: conquers or destroys the Rebel base's system; Rebels: reputation marker reaches the time marker).
+# These categories only keep a record of how the game went. In a team game, enter the same values for both
+# players of a team.
+categories:
+  - { id: victory, label: Victory, hint: "1 if your faction won, 0 otherwise" }
+  - { id: objectives, label: Objectives fulfilled, hint: "Rebels: number of objective cards scored. Empire: 0" }
+  - { id: time, label: Time track, hint: "Space of the time marker when the game ended (same value for everyone)" }
+tiebreakers: [victory]
+tiebreakRule: >
+  There is no tie in Star Wars: Rebellion: the game ends at once when one faction meets its victory condition,
+  and that faction wins. In a team game both players of the winning team win together.
+lowestWins: false
