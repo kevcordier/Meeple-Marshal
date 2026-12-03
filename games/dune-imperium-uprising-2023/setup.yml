@@ -23,6 +23,29 @@ pools:
     - { id: piter-de-vries, name: Piter De Vries, expansion: dune-imperium-bloodlines-2025, description: "Shuffle his 12 Twisted Intrigue cards into a deck of their own." }
     - { id: steersman-yrkoon, name: "Steersman Y'rkoon", expansion: dune-imperium-bloodlines-2025, description: "Takes the 10 Navigation cards." }
     # Shaddam Corrino IV is only offered by the CHOAM module, Kota Odax of Ix by the Tech Module.
+  # Rival cards (1 and 2 players): Swordmaster value from the card (lower = harder).
+  rival-cards:
+    - { id: vladimir-harkonnen, name: Baron Vladimir Harkonnen, description: "Swordmaster 6." }
+    - { id: glossu-rabban, name: "Glossu \"The Beast\" Rabban", description: "Swordmaster 7. Streamlined Rival: never wins; meant for two-player games." }
+    - { id: staban-tuek, name: Staban Tuek, description: "Swordmaster 9. Recommended for a first solo game." }
+    - { id: lady-amber-metulli, name: Lady Amber Metulli, description: "Swordmaster 9. Streamlined Rival: never wins; meant for two-player games." }
+    - { id: gurney-halleck, name: Gurney Halleck, description: "Swordmaster 8. Recommended for a first solo game." }
+    - { id: lady-margot-fenring, name: Lady Margot Fenring, description: "Swordmaster 8. Recommended for a first solo game." }
+    - { id: princess-irulan, name: Princess Irulan, description: "Swordmaster 7." }
+    - { id: lady-jessica, name: Lady Jessica, description: "Swordmaster 6." }
+    - { id: feyd-rautha-harkonnen, name: Feyd-Rautha Harkonnen, description: "Swordmaster 4." }
+    - { id: muad-dib, name: "Muad'Dib", description: "Swordmaster 4." }
+    - { id: duncan-idaho, name: Duncan Idaho, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 8." }
+    - { id: piter-de-vries, name: Piter De Vries, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 7." }
+    - { id: chani, name: Chani, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 6." }
+    - { id: hasimir-fenring, name: Count Hasimir Fenring, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 5." }
+    - { id: gaius-helen-mohiam, name: Gaius Helen Mohiam, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 4." }
+    - { id: kota-odax, name: Kota Odax of Ix, expansion: dune-imperium-bloodlines-2025, description: "Swordmaster 7. Solo with the Tech Module only: redraw otherwise." }
+  solo-difficulty:
+    - { id: mercenary, name: Mercenary (Novice), description: "Rivals start with no troops in their garrison; you start with an Intrigue card." }
+    - { id: sardaukar, name: Sardaukar (Veteran), description: "No adjustments." }
+    - { id: mentat, name: Mentat (Expert), description: "As Sardaukar, with the Brutal Escalation, Expert Deployment and Smart Politics variants." }
+    - { id: kwisatz-haderach, name: Kwisatz Haderach (Expert+), description: "As Mentat, and you can never gain your Swordmaster." }
   # Optional modules: several can be combined in one game, so each module gets its own yes/no pool and step.
   # The item with a modules/<id>/ folder brings that module's steps and rules.
   choam-module:
@@ -168,9 +191,34 @@ steps:
     text: >
       Solo: you face **2 Rivals**. Two players: add **1 Rival**, who always plays second (the First Player marker
       only alternates between the two humans). Each Rival uses a Rival card and the House Hagal deck instead of a
-      hand of cards, starts with 1 water, and gets its own colour, troops, Spies and markers. Follow the Rivals
-      rules supplement to set them up and choose a difficulty level.
+      hand of cards. Give each a colour: one cube at the bottom of each Influence track, **3 troops** in its garrison
+      (none at Mercenary level), the rest in its supply, **2 Agents**, its 3 Spies and **1 water** in its supply, and
+      its Swordmaster next to the board. Solo: remove the **Reshuffle** card (marked 2P) from the House Hagal deck
+      (the app's Rival deck does this for you).
     when: { players: { max: 2 } }
+
+  - id: solo-rivals
+    title: Rival cards (solo)
+    text: >
+      Draw or choose **2 Rival cards** (Swordmaster 8 or more is recommended for a first game). Rivals get an
+      Objective card like you.
+    choose: { pool: rival-cards, count: 2 }
+    when: { players: { max: 1 } }
+
+  - id: solo-difficulty
+    title: Difficulty
+    text: Choose a difficulty and adjust the setup accordingly.
+    choose: { pool: solo-difficulty, count: 1 }
+    when: { players: { max: 1 } }
+
+  - id: two-player-rival
+    title: Rival card (two players)
+    text: >
+      Draw or choose **1 Rival card** as your shared opponent; the Streamlined Rivals (Lady Amber Metulli, Glossu "The
+      Beast" Rabban) are recommended for a first game. Give the Rival the Ornithopter Objective and deal the other two
+      at random.
+    choose: { pool: rival-cards, count: 1 }
+    when: { players: { min: 2, max: 2 } }
 
   - id: six-player
     title: Six-player team game

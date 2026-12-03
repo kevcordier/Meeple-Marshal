@@ -1,0 +1,93 @@
+# House Hagal deck of Uprising: directs the Rivals of 1- and 2-player games (Rival cards are drawn at setup).
+# Composition and card contents read from the printed card faces (scans used by the Chatanga/DuneImmorality
+# Tabletop Simulator mod, branch "rakis": scripts/modules/Deck.lua and HagalCard.lua); rules from the official
+# Uprising Rules Supplements (Dire Wolf, 2023-10-12), including "Combining Uprising with Rise of Ix and Immortality".
+# Note: the supplement lists 37 House Hagal cards including Reshuffle; the mod deals 37 + Reshuffle (one copy more,
+# unidentified). Each physical card is one entry (ids suffixed -1, -2…).
+# Rise of Ix / Immortality content is a setup module in this game (tech-tiles, bene-tleilax): the deck cannot see
+# that choice, so module cards say to reveal the next card without the module (same odds as removing them).
+name: House Hagal
+intro: >
+  Agent turn: reveal a card and send the Rival's Agent to the space it names. If that space is occupied (or the card
+  does not apply), reveal the next one. The Rival ignores the space's costs and effects and only gains what the card
+  says; on a Combat space it also deploys up to 2 troops from its garrison. "Priority 1 / 2 / 3" means the Faction at
+  that position on its Rival card. Combat: for each Rival with a unit in the Conflict, reveal a card and add only its
+  swords to its strength.
+reshuffle: true
+cards:
+  # --- Spies: they send no Agent ---
+  - { id: place-spy-choam, title: Place Spy (yellow), text: "Place a Spy on the CHOAM observation post if it is free, otherwise on the rightmost free yellow (Spice Trade) observation post. Then reveal another card for its Agent. Swords: 2" }
+  - { id: place-spy-city, title: Place Spy (blue), text: "Place a Spy on the rightmost free blue (City) observation post. Then reveal another card for its Agent. Swords: 2" }
+  - { id: place-spy-landsraad, title: Place Spy (green), text: "Place a Spy on the rightmost free green (Landsraad) observation post. Then reveal another card for its Agent. Swords: 2" }
+  # --- Emperor ---
+  - { id: sardaukar-1, title: Sardaukar, text: &sardaukar "+1 Emperor Influence. Recruit 2 troops to its garrison. Swords: 4" }
+  - { id: sardaukar-2, title: Sardaukar, text: *sardaukar }
+  - { id: dutiful-service, title: Dutiful Service, text: "+1 Emperor Influence. Swords: 2" }
+  # --- Spacing Guild ---
+  - { id: heighliner, title: Heighliner, text: "Combat space. +1 Spacing Guild Influence. Recruit 3 troops and deploy them. Swords: 5" }
+  - { id: deliver-supplies-heighliner-1, title: Deliver Supplies / Heighliner, text: &deliver "Conflict I or II: Deliver Supplies, +1 Spacing Guild Influence. Conflict III: Heighliner (Combat space), +1 Spacing Guild Influence, recruit 2 troops and deploy them. Swords: 1" }
+  - { id: deliver-supplies-heighliner-2, title: Deliver Supplies / Heighliner, text: *deliver }
+  # --- Bene Gesserit ---
+  - { id: espionage-1, title: Espionage, text: &espionage "+1 Bene Gesserit Influence. Place a Spy on the Faction observation post of its highest-priority Faction with a free post. Swords: 2" }
+  - { id: espionage-2, title: Espionage, text: *espionage }
+  - { id: secrets, title: Secrets, text: "+1 Bene Gesserit Influence. Each opponent holding 4 or more Intrigue cards gives it one at random. Swords: 1" }
+  # --- Fremen ---
+  - { id: desert-tactics-1, title: Desert Tactics, text: &tactics "Combat space. +1 Fremen Influence. Recruit 1 troop and deploy it. If it has Maker Hooks, it destroys the Shield Wall. Swords: 3" }
+  - { id: desert-tactics-2, title: Desert Tactics, text: *tactics }
+  - { id: fremkit-1, title: Fremkit, text: &fremkit "Combat space. +1 Fremen Influence. Swords: 1" }
+  - { id: fremkit-2, title: Fremkit, text: *fremkit }
+  # --- Landsraad and CHOAM: removed by Rise of Ix's Tech tiles (the overlay covers these spaces) ---
+  - { id: assembly-hall, title: Assembly Hall, text: &hall "Draw 1 Intrigue card. With 2+ Emperor Influence: +1 Influence with its priority-1 Faction. Swords: 0", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: assembly-hall-ix, title: Assembly Hall, text: "With the Tech tiles module (Rise of Ix), reveal the next card instead. Otherwise: draw 1 Intrigue card; with 2+ Emperor Influence, +1 Influence with its priority-1 Faction. Swords: 0", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: gather-support-troop, title: Gather Support, text: "Recruit 1 troop to its garrison. Swords: 0", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: gather-support-troop-ix, title: Gather Support, text: "With the Tech tiles module (Rise of Ix), reveal the next card instead. Otherwise: recruit 1 troop to its garrison. Swords: 0", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: gather-support-influence, title: Gather Support, text: "Recruit 1 troop to its garrison. With 2+ Emperor Influence: +1 Influence with its priority-2 Faction. Swords: 2", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: gather-support-influence-ix, title: Gather Support, text: "With the Tech tiles module (Rise of Ix), reveal the next card instead. Otherwise: recruit 1 troop to its garrison; with 2+ Emperor Influence, +1 Influence with its priority-2 Faction. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: accept-contract-shipping-3, title: Accept Contract / Shipping, text: "0–1 Spacing Guild Influence: Accept Contract, gain 2 Solari. 2+: Shipping, gain 2 Solari and +1 Influence with its priority-3 Faction. Swords: 2", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: accept-contract-shipping-3-ix, title: Accept Contract / Shipping, text: "With the Tech tiles module (Rise of Ix), reveal the next card instead. Otherwise, 0–1 Spacing Guild Influence: Accept Contract, gain 2 Solari; 2+: Shipping, gain 2 Solari and +1 Influence with its priority-3 Faction. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: accept-contract-shipping-1, title: Accept Contract / Shipping, text: "0–1 Spacing Guild Influence: Accept Contract, gain 2 Solari. 2+: Shipping, gain 2 Solari and +1 Influence with its priority-1 Faction. Swords: 2", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: accept-contract-shipping-1-ix, title: Accept Contract / Shipping, text: "With the Tech tiles module (Rise of Ix), reveal the next card instead. Otherwise, 0–1 Spacing Guild Influence: Accept Contract, gain 2 Solari; 2+: Shipping, gain 2 Solari and +1 Influence with its priority-1 Faction. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  # --- City ---
+  # One Research Station is replaced by Immortality's in a solo game with the Bene Tleilax module.
+  - { id: research-station-1, title: Research Station, text: &research "Combat space. Recruit 2 troops and deploy them. Swords: 2" }
+  - { id: research-station-2, title: Research Station, text: *research, when: { withoutExpansion: dune-imperium-immortality-2022 } }
+  - { id: research-station-2-duo, title: Research Station, text: *research, when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
+  - { id: research-station-2-solo, title: Research Station, text: "With the Bene Tleilax module (Immortality), reveal the next card instead. Otherwise: Combat space, recruit 2 troops and deploy them. Swords: 2", when: { expansion: dune-imperium-immortality-2022, players: { max: 1 } } }
+  - { id: spice-refinery-1, title: Spice Refinery, text: &refinery "Combat space. The Rival uses the Signet Ring ability of its Rival card. Swords: 1" }
+  - { id: spice-refinery-2, title: Spice Refinery, text: *refinery }
+  - { id: spice-refinery-3, title: Spice Refinery, text: *refinery }
+  - { id: arrakeen-1, title: Arrakeen, text: &arrakeen "Combat space. Recruit 1 troop and deploy it. The Rival uses the Signet Ring ability of its Rival card. Swords: 1" }
+  - { id: arrakeen-2, title: Arrakeen, text: *arrakeen }
+  # --- Desert ---
+  - { id: sietch-tabr-1, title: Sietch Tabr, text: &sietch "Without 2+ Fremen Influence, reveal the next card. Combat space. It takes a Maker Hooks token (if it has none), recruits 1 troop and deploys it, and gains 1 water. Swords: 3" }
+  - { id: sietch-tabr-2, title: Sietch Tabr, text: *sietch }
+  - { id: sietch-tabr-3, title: Sietch Tabr, text: *sietch }
+  - { id: hagga-imperial-1, title: Hagga Basin / Imperial Basin, text: &basin "Combat space. Goes to the one with the most bonus spice (Hagga Basin if tied); if neither has bonus spice, reveal the next card. It takes the bonus spice. If it has Maker Hooks, it destroys the Shield Wall; at Hagga Basin it then summons 1 sandworm if it can, otherwise it also gains the base spice. Swords: 2" }
+  - { id: hagga-imperial-2, title: Hagga Basin / Imperial Basin, text: *basin }
+  - { id: hagga-imperial-3, title: Hagga Basin / Imperial Basin, text: *basin }
+  - { id: hagga-imperial-4, title: Hagga Basin / Imperial Basin, text: *basin }
+  - { id: deep-desert-1, title: Deep Desert, text: &deep "If Deep Desert has no bonus spice, reveal the next card. Combat space. It takes the bonus spice; with Maker Hooks it summons 2 sandworms if it can, otherwise it also gains the base spice. Swords: 2" }
+  - { id: deep-desert-2, title: Deep Desert, text: *deep }
+  # --- Two players only (marked 2P) ---
+  - { id: reshuffle, title: Reshuffle, text: "Shuffle every House Hagal card into a new deck, then reveal the next card.", reshuffle: true, when: { players: { min: 2 } } }
+  # --- Rise of Ix (Tech tiles module); its Foldspace / Interstellar Shipping card is left out, as recommended ---
+  - { id: ix-interstellar-shipping, title: Interstellar Shipping, text: "Only with the Tech tiles module (otherwise reveal the next card). With 2+ Spacing Guild Influence: move its Freighter twice. Otherwise, reveal the next card. Swords: 3", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: ix-interstellar-shipping-smuggling, title: Interstellar Shipping / Smuggling, text: "Only with the Tech tiles module (otherwise reveal the next card). With 2+ Spacing Guild Influence: Interstellar Shipping, move its Freighter twice. Otherwise: Smuggling, move its Freighter once. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: ix-tech-negotiation-1, title: Tech Negotiation, text: &technego "Only with the Tech tiles module (otherwise reveal the next card). Acquire the most expensive House Hagal Tech tile it can, with a 1-spice discount; if it can't, it places a troop from its supply on Ix as a Negotiator. Swords: 0", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: ix-tech-negotiation-2, title: Tech Negotiation, text: *technego, expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: ix-dreadnought-1p-1, title: Dreadnought, text: &dread1 "Only with the Tech tiles module (otherwise reveal the next card). Skip if it already has 2 dreadnoughts. Commission a dreadnought to its garrison and Acquire Tech. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: ix-dreadnought-1p-2, title: Dreadnought, text: *dread1, expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: ix-dreadnought-2p-1, title: Dreadnought, text: &dread2 "Only with the Tech tiles module (otherwise reveal the next card). Skip if it already has 2 dreadnoughts. Commission a dreadnought and recruit 2 troops, to its garrison. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
+  - { id: ix-dreadnought-2p-2, title: Dreadnought, text: *dread2, expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
+  # --- Immortality (Bene Tleilax module, solo only) ---
+  - { id: imm-research-station, title: Research Station, text: "Only with the Bene Tleilax module (otherwise reveal the next card). Combat space. Advance 2 spaces on the Tleilaxu track. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: imm-tleilaxu-left, title: Carthag (Tleilaxu), text: "Only with the Bene Tleilax module (otherwise reveal the next card). Uprising has no Carthag: ignore the space and the troop. Advance 1 space on the Tleilaxu track and replace the left card of the Tleilaxu Row, then reveal another card for its Agent. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: imm-tleilaxu-right, title: Carthag (Tleilaxu), text: "Only with the Bene Tleilax module (otherwise reveal the next card). Uprising has no Carthag: ignore the space and the troop. Advance 1 space on the Tleilaxu track and replace the right card of the Tleilaxu Row, then reveal another card for its Agent. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: imm-tleilaxu, title: Carthag (Tleilaxu), text: "Only with the Bene Tleilax module (otherwise reveal the next card). Uprising has no Carthag: ignore the space and the troop. Advance 1 space on the Tleilaxu track, then reveal another card for its Agent. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  # --- Bloodlines ---
+  - { id: tueks-sietch-1, title: "Tuek's Sietch", text: &tuek "Only if a player uses Esmar Tuek (otherwise reveal the next card). If Tuek's Sietch is free and holds bonus spice, the Rival goes there and takes 1 spice plus the bonus; otherwise reveal the next card. Swords: 2", expansion: dune-imperium-bloodlines-2025 }
+  - { id: tueks-sietch-2, title: "Tuek's Sietch", text: *tuek, expansion: dune-imperium-bloodlines-2025 }
+  - { id: acquire-tech-1, title: Acquire Tech, text: &tech "Only with the Tech Module and without Rise of Ix's Tech tiles (otherwise reveal the next card). If the Rival has its Swordmaster (Kota Odax: always), it acquires the most expensive House Hagal Tech tile it can, with a 1-spice discount. Then reveal another card for its Agent. Swords: 1", expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 } } }
+  - { id: acquire-tech-2, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 } } }
+  - { id: acquire-tech-3, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 } } }
+  - { id: acquire-tech-4, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 } } }

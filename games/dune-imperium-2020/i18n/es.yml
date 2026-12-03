@@ -271,58 +271,58 @@ automa:
     Turno de Agente: revela una carta y envía el Agente del Rival a la casilla que nombra. Si está ocupada (o la carta no
     se aplica), revela la siguiente. El Rival ignora los costes y efectos de la casilla y solo gana lo que indica la carta;
     en una casilla de Combate, además despliega hasta 2 tropas de su guarnición. Combate: por cada Rival con tropas en el
-    Conflicto, revela una carta y suma solo sus **espadas** a su fuerza.
+    Conflicto, revela una carta y suma solo sus espadas a su fuerza.
   cards:
-    conspire-1: &conspire { title: Conspirar, text: "+1 Influencia Emperador. Recluta 2 tropas en su guarnición. **Espadas: 4**" }
+    conspire-1: &conspire { title: Conspirar, text: "+1 Influencia Emperador. Recluta 2 tropas en su guarnición. Espadas: 4" }
     conspire-2: *conspire
-    wealth-1: { title: Riqueza, text: "+1 Influencia Emperador. **Espadas: 3**" }
-    heighliner-1: { title: Crucero, text: "Casilla de Combate. +1 Influencia Cofradía Espacial. Recluta 3 tropas y las despliega. **Espadas: 6**" }
-    foldspace-1: &foldspace { title: Plegar el espacio, text: "+1 Influencia Cofradía Espacial. **Espadas: 1**" }
+    wealth-1: { title: Riqueza, text: "+1 Influencia Emperador. Espadas: 3" }
+    heighliner-1: { title: Crucero, text: "Casilla de Combate. +1 Influencia Cofradía Espacial. Recluta 3 tropas y las despliega. Espadas: 6" }
+    foldspace-1: &foldspace { title: Plegar el espacio, text: "+1 Influencia Cofradía Espacial. Espadas: 1" }
     foldspace-2: *foldspace
-    selective-breeding-1: &breeding { title: Cría selectiva, text: "+1 Influencia Bene Gesserit. **Espadas: 2**" }
+    selective-breeding-1: &breeding { title: Cría selectiva, text: "+1 Influencia Bene Gesserit. Espadas: 2" }
     selective-breeding-2: *breeding
-    secrets-1: { title: Secretos, text: "+1 Influencia Bene Gesserit. **Espadas: 1**" }
-    hardy-warriors-1: { title: Guerreros curtidos, text: "Casilla de Combate. +1 Influencia Fremen. Recluta 2 tropas y las despliega. **Espadas: 5**" }
-    stillsuits-1: &stillsuits { title: Destiltrajes, text: "Casilla de Combate. +1 Influencia Fremen. **Espadas: 4**" }
+    secrets-1: { title: Secretos, text: "+1 Influencia Bene Gesserit. Espadas: 1" }
+    hardy-warriors-1: { title: Guerreros curtidos, text: "Casilla de Combate. +1 Influencia Fremen. Recluta 2 tropas y las despliega. Espadas: 5" }
+    stillsuits-1: &stillsuits { title: Destiltrajes, text: "Casilla de Combate. +1 Influencia Fremen. Espadas: 4" }
     stillsuits-2: *stillsuits
-    rally-troops-1: &rally { title: Reunir tropas, text: "Recluta 4 tropas en su guarnición. **Espadas: 3**" }
+    rally-troops-1: &rally { title: Reunir tropas, text: "Recluta 4 tropas en su guarnición. Espadas: 3" }
     rally-troops-2: *rally
-    hall-of-oratory-1: &hall { title: Sala de oratoria, text: "Recluta 1 tropa en su guarnición. **Espadas: 0**" }
+    hall-of-oratory-1: &hall { title: Sala de oratoria, text: "Recluta 1 tropa en su guarnición. Espadas: 0" }
     hall-of-oratory-2: *hall
-    carthag-1: &carthag { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. **Espadas: 0**" }
+    carthag-1: &carthag { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Espadas: 0" }
     carthag-2: *carthag
     carthag-3: *carthag
     carthag-2p-1: *carthag
     carthag-2p-2: *carthag
     carthag-2p-3: *carthag
-    harvest-spice-1: &harvest { title: Cosechar especia, text: "Casilla de Combate. Va a la casilla de Hacedor libre (Cuenca Imperial, Cuenca de Hagga, La Gran Llanura) con más especia extra (con más especia total si hay empate); si no hay especia extra en ninguna casilla de Hacedor libre, revela la siguiente carta. Solitario: el Rival toma toda la especia de la casilla. Dos jugadores: devuelve la especia extra al banco. **Espadas: 2**" }
+    harvest-spice-1: &harvest { title: Cosechar especia, text: "Casilla de Combate. Va a la casilla de Hacedor libre (Cuenca Imperial, Cuenca de Hagga, La Gran Llanura) con más especia extra (con más especia total si hay empate); si no hay especia extra en ninguna casilla de Hacedor libre, revela la siguiente carta. Solitario: el Rival toma toda la especia de la casilla. Dos jugadores: devuelve la especia extra al banco. Espadas: 2" }
     harvest-spice-2: *harvest
     harvest-spice-3: *harvest
     harvest-spice-4: *harvest
     harvest-spice-5: *harvest
-    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. El Rival usa la habilidad de **Anillo de sello** de su Líder. **Espadas: 1**" }
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. El Rival usa la habilidad de Anillo de sello de su Líder. Espadas: 1" }
     arrakeen-1p-2: *arrakeen1
     arrakeen-1p-3: *arrakeen1
-    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. **Espadas: 1**" }
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Espadas: 1" }
     arrakeen-2p-2: *arrakeen2
     arrakeen-2p-3: *arrakeen2
     reshuffle: { title: Rebarajar, text: "Baraja todas las cartas de la Casa Hagal en un mazo nuevo y revela la siguiente carta." }
-    interstellar-shipping: { title: Transporte interestelar, text: "Con 2+ de Influencia Cofradía Espacial: mueve su Carguero dos veces. Si no, revela la siguiente carta. **Espadas: 3**" }
-    interstellar-shipping-foldspace: { title: Transporte interestelar / Plegar el espacio, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Plegar el espacio, +1 Influencia Cofradía Espacial. **Espadas: 2**" }
-    interstellar-shipping-smuggling: { title: Transporte interestelar / Contrabando, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Contrabando, mueve su Carguero una vez. **Espadas: 2**" }
-    tech-negotiation-1: &technego { title: Negociación tecnológica, text: "Adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento; si no puede, coloca una tropa de su reserva en Ix como Negociador. **Espadas: 0**" }
+    interstellar-shipping: { title: Transporte interestelar, text: "Con 2+ de Influencia Cofradía Espacial: mueve su Carguero dos veces. Si no, revela la siguiente carta. Espadas: 3" }
+    interstellar-shipping-foldspace: { title: Transporte interestelar / Plegar el espacio, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Plegar el espacio, +1 Influencia Cofradía Espacial. Espadas: 2" }
+    interstellar-shipping-smuggling: { title: Transporte interestelar / Contrabando, text: "Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Contrabando, mueve su Carguero una vez. Espadas: 2" }
+    tech-negotiation-1: &technego { title: Negociación tecnológica, text: "Adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento; si no puede, coloca una tropa de su reserva en Ix como Negociador. Espadas: 0" }
     tech-negotiation-2: *technego
-    dreadnought-1p-1: &dread1 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado en su guarnición y adquiere Tecnología. **Espadas: 3**" }
+    dreadnought-1p-1: &dread1 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado en su guarnición y adquiere Tecnología. Espadas: 3" }
     dreadnought-1p-2: *dread1
-    dreadnought-2p-1: &dread2 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado y recluta 2 tropas, en su guarnición. **Espadas: 3**" }
+    dreadnought-2p-1: &dread2 { title: Acorazado, text: "Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado y recluta 2 tropas, en su guarnición. Espadas: 3" }
     dreadnought-2p-2: *dread2
-    research-station: { title: Estación de investigación, text: "Casilla de Combate. Avanza 2 casillas en el track Tleilaxu. **Espadas: 0**" }
-    carthag-tleilaxu-left: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la **izquierda** de la fila Tleilaxu y sustitúyela. **Espadas: 0**" }
-    carthag-tleilaxu-right: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la **derecha** de la fila Tleilaxu y sustitúyela. **Espadas: 0**" }
-    carthag-tleilaxu: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. **Espadas: 0**" }
-    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Solo si un jugador usa a Esmar Tuek (si no, revela la siguiente carta). Si el Sietch de Tuek está libre y tiene especia extra, el Rival va allí: en solitario, toma 1 de especia más la extra; a dos jugadores, la extra vuelve al banco. Si no, revela la siguiente carta. **Espadas: 2**" }
+    research-station: { title: Estación de investigación, text: "Casilla de Combate. Avanza 2 casillas en el track Tleilaxu. Espadas: 0" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la izquierda de la fila Tleilaxu y sustitúyela. Espadas: 0" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Retira la carta de la derecha de la fila Tleilaxu y sustitúyela. Espadas: 0" }
+    carthag-tleilaxu: { title: Carthag, text: "Casilla de Combate. Recluta 1 tropa y la despliega. Avanza 1 casilla en el track Tleilaxu. Espadas: 0" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Solo si un jugador usa a Esmar Tuek (si no, revela la siguiente carta). Si el Sietch de Tuek está libre y tiene especia extra, el Rival va allí: en solitario, toma 1 de especia más la extra; a dos jugadores, la extra vuelve al banco. Si no, revela la siguiente carta. Espadas: 2" }
     tueks-sietch-2: *tuek
-    acquire-tech-1: &acqtech { title: Adquirir Tecnología, text: "Solo con el Módulo Tecnológico (si no, revela la siguiente carta). Si el Rival tiene su Maestro de Espadas, adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento. Después revela la siguiente carta para su Agente. **Espadas: 1**" }
+    acquire-tech-1: &acqtech { title: Adquirir Tecnología, text: "Solo con el Módulo Tecnológico (si no, revela la siguiente carta). Si el Rival tiene su Maestro de Espadas, adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento. Después revela la siguiente carta para su Agente. Espadas: 1" }
     acquire-tech-2: *acqtech
     acquire-tech-3: *acqtech
     acquire-tech-4: *acqtech

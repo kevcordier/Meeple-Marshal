@@ -13,6 +13,28 @@ expansions:
   dune-imperium-bloodlines-2025: Bloodlines
 setup:
   pools:
+    rival-cards:
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen, description: "Maître d'armes 6." }
+      glossu-rabban: { name: "Glossu « la Bête » Rabban", description: "Maître d'armes 7. Rival simplifié : ne gagne jamais ; prévu pour les parties à deux joueurs." }
+      staban-tuek: { name: Staban Tuek, description: "Maître d'armes 9. Conseillé pour une première partie solo." }
+      lady-amber-metulli: { name: Dame Amber Metulli, description: "Maître d'armes 9. Rival simplifié : ne gagne jamais ; prévu pour les parties à deux joueurs." }
+      gurney-halleck: { name: Gurney Halleck, description: "Maître d'armes 8. Conseillé pour une première partie solo." }
+      lady-margot-fenring: { name: Dame Margot Fenring, description: "Maître d'armes 8. Conseillé pour une première partie solo." }
+      princess-irulan: { name: Princesse Irulan, description: "Maître d'armes 7." }
+      lady-jessica: { name: Dame Jessica, description: "Maître d'armes 6." }
+      feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Maître d'armes 4." }
+      muad-dib: { name: "Muad'Dib", description: "Maître d'armes 4." }
+      duncan-idaho: { name: Duncan Idaho, description: "Maître d'armes 8." }
+      piter-de-vries: { name: Piter de Vries, description: "Maître d'armes 7." }
+      chani: { name: Chani, description: "Maître d'armes 6." }
+      hasimir-fenring: { name: Comte Hasimir Fenring, description: "Maître d'armes 5." }
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam, description: "Maître d'armes 4." }
+      kota-odax: { name: "Kota Odax d'Ix", description: "Maître d'armes 7. Seulement en solo avec le Module Tech : sinon retirez-en un autre." }
+    solo-difficulty:
+      mercenary: { name: Mercenaire (Novice), description: "Les Rivaux commencent sans troupe en garnison ; vous commencez avec une carte Intrigue." }
+      sardaukar: { name: Sardaukar (Vétéran), description: "Aucun ajustement." }
+      mentat: { name: Mentat (Expert), description: "Comme Sardaukar, avec les variantes Escalade brutale, Déploiement expert et Politique avisée." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Expert+), description: "Comme Mentat, et vous ne pouvez jamais gagner votre Maître d'armes." }
     leaders:
       feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Placez le jeton Feyd sur la case la plus à gauche de la piste d'entraînement imprimée sur le Leader." }
       gurney-halleck: { name: Gurney Halleck }
@@ -58,6 +80,18 @@ setup:
       no-sardaukar-commanders: { name: Sans les Commandants Sardaukar }
       sardaukar-commanders: { name: Commandants Sardaukar, description: "Cœur de Bloodlines : Commandants Sardaukar et leurs Compétences, nouvelles cartes Conflit, Intrigue et Imperium." }
   steps:
+    solo-rivals:
+      title: Cartes Rival (solo)
+      text: >
+        Tirez ou choisissez **2 cartes Rival** (un Maître d'armes de 8 ou plus est conseillé pour une première partie).
+        Les Rivaux reçoivent une carte Objectif comme vous.
+    solo-difficulty: { title: Difficulté, text: "Choisissez une difficulté et adaptez la mise en place." }
+    two-player-rival:
+      title: Carte Rival (deux joueurs)
+      text: >
+        Tirez ou choisissez **1 carte Rival** comme adversaire commun ; les Rivaux simplifiés (Dame Amber Metulli,
+        Glossu « la Bête » Rabban) sont conseillés pour une première partie. Donnez au Rival l'Objectif Ornithoptère et
+        distribuez les deux autres au hasard.
     tech-tiles-choice:
       title: "Tuiles Technologie (L'Avènement d'Ix)"
       text: >
@@ -144,10 +178,12 @@ setup:
     rivals:
       title: Rivaux
       text: >
-        En solo, vous affrontez **2 Rivaux**. À deux joueurs, ajoutez **1 Rival**, qui joue toujours en second (le marqueur
-        Premier joueur n'alterne qu'entre les deux humains). Chaque Rival utilise une carte Rival et la pioche Maison Hagal
-        au lieu d'une main de cartes, commence avec 1 eau et reçoit sa propre couleur, ses troupes, ses Espions et ses
-        marqueurs. Suivez le livret de règles des Rivaux pour leur mise en place et le choix d'un niveau de difficulté.
+        En solo, vous affrontez **2 Rivaux**. À deux joueurs, ajoutez **1 Rival**, qui joue toujours en second (le
+        marqueur Premier joueur n'alterne qu'entre les deux humains). Chaque Rival utilise une carte Rival et la pioche
+        Maison Hagal au lieu d'une main de cartes. Donnez-lui une couleur : un cube en bas de chaque piste d'Influence,
+        **3 troupes** en garnison (aucune au niveau Mercenaire), le reste dans sa réserve, **2 Agents**, ses 3 Espions et
+        **1 eau** dans sa réserve, et son Maître d'armes à côté du plateau. En solo, retirez la carte **Rémélanger**
+        (marquée 2P) de la pioche Maison Hagal (la pioche Rival de l'application le fait pour vous).
     six-player:
       title: Partie à six joueurs par équipes
       text: >
@@ -208,3 +244,76 @@ play:
       text: >
         Quelqu'un à **10 PV ou plus** ou pioche Conflit vide : fin de partie (Intrigues Fin de partie, puis le plus de PV
         l'emporte). Sinon, rappelez les Agents et passez le marqueur Premier joueur dans le sens horaire.
+
+automa:
+  name: Maison Hagal
+  intro: >
+    Tour d'Agent : révélez une carte et envoyez l'Agent du Rival sur l'espace qu'elle nomme. Si cet espace est occupé
+    (ou si la carte ne s'applique pas), révélez la suivante. Le Rival ignore les coûts et effets de l'espace et ne gagne
+    que ce qu'indique la carte ; sur un espace de Combat, il déploie aussi jusqu'à 2 troupes de sa garnison.
+    « Priorité 1 / 2 / 3 » désigne la Faction à cette position sur sa carte Rival. Combat : pour chaque Rival ayant une
+    unité dans le Conflit, révélez une carte et ajoutez seulement ses épées à sa force.
+  cards:
+    place-spy-choam: { title: Placer un Espion (jaune), text: "Placez un Espion sur le poste d'observation de la CHOAM s'il est libre, sinon sur le poste jaune (Commerce de l'épice) libre le plus à droite. Puis révélez une autre carte pour son Agent. Épées : 2" }
+    place-spy-city: { title: Placer un Espion (bleu), text: "Placez un Espion sur le poste d'observation bleu (Ville) libre le plus à droite. Puis révélez une autre carte pour son Agent. Épées : 2" }
+    place-spy-landsraad: { title: Placer un Espion (vert), text: "Placez un Espion sur le poste d'observation vert (Landsraad) libre le plus à droite. Puis révélez une autre carte pour son Agent. Épées : 2" }
+    sardaukar-1: &sardaukar { title: Sardaukar, text: "+1 Influence Empereur. Recrute 2 troupes dans sa garnison. Épées : 4" }
+    sardaukar-2: *sardaukar
+    dutiful-service: { title: Service dévoué, text: "+1 Influence Empereur. Épées : 2" }
+    heighliner: { title: Heighliner, text: "Espace de Combat. +1 Influence Guilde spatiale. Recrute 3 troupes et les déploie. Épées : 5" }
+    deliver-supplies-heighliner-1: &deliver { title: Livrer des fournitures / Heighliner, text: "Conflit I ou II : Livrer des fournitures, +1 Influence Guilde spatiale. Conflit III : Heighliner (espace de Combat), +1 Influence Guilde spatiale, recrute 2 troupes et les déploie. Épées : 1" }
+    deliver-supplies-heighliner-2: *deliver
+    espionage-1: &espionage { title: Espionnage, text: "+1 Influence Bene Gesserit. Place un Espion sur le poste d'observation de Faction libre de sa Faction la plus prioritaire. Épées : 2" }
+    espionage-2: *espionage
+    secrets: { title: Secrets, text: "+1 Influence Bene Gesserit. Chaque adversaire ayant 4 cartes Intrigue ou plus lui en donne une au hasard. Épées : 1" }
+    desert-tactics-1: &tactics { title: Tactiques du désert, text: "Espace de Combat. +1 Influence Fremen. Recrute 1 troupe et la déploie. S'il a les Crochets de faiseur, il détruit le Mur-Bouclier. Épées : 3" }
+    desert-tactics-2: *tactics
+    fremkit-1: &fremkit { title: Fremkit, text: "Espace de Combat. +1 Influence Fremen. Épées : 1" }
+    fremkit-2: *fremkit
+    assembly-hall: { title: "Salle de l'Assemblée", text: "Pioche 1 carte Intrigue. Avec 2 Influence Empereur ou plus : +1 Influence auprès de sa Faction de priorité 1. Épées : 0" }
+    assembly-hall-ix: { title: "Salle de l'Assemblée", text: "Avec le module Tuiles Technologie (L'Avènement d'Ix), révélez plutôt la carte suivante. Sinon : pioche 1 carte Intrigue ; avec 2 Influence Empereur ou plus, +1 Influence auprès de sa Faction de priorité 1. Épées : 0" }
+    gather-support-troop: { title: Rallier des soutiens, text: "Recrute 1 troupe dans sa garnison. Épées : 0" }
+    gather-support-troop-ix: { title: Rallier des soutiens, text: "Avec le module Tuiles Technologie (L'Avènement d'Ix), révélez plutôt la carte suivante. Sinon : recrute 1 troupe dans sa garnison. Épées : 0" }
+    gather-support-influence: { title: Rallier des soutiens, text: "Recrute 1 troupe dans sa garnison. Avec 2 Influence Empereur ou plus : +1 Influence auprès de sa Faction de priorité 2. Épées : 2" }
+    gather-support-influence-ix: { title: Rallier des soutiens, text: "Avec le module Tuiles Technologie (L'Avènement d'Ix), révélez plutôt la carte suivante. Sinon : recrute 1 troupe dans sa garnison ; avec 2 Influence Empereur ou plus, +1 Influence auprès de sa Faction de priorité 2. Épées : 2" }
+    accept-contract-shipping-3: { title: Accepter un contrat / Expédition, text: "0–1 Influence Guilde spatiale : Accepter un contrat, gagne 2 Solaris. 2 ou plus : Expédition, gagne 2 Solaris et +1 Influence auprès de sa Faction de priorité 3. Épées : 2" }
+    accept-contract-shipping-3-ix: { title: Accepter un contrat / Expédition, text: "Avec le module Tuiles Technologie (L'Avènement d'Ix), révélez plutôt la carte suivante. Sinon, 0–1 Influence Guilde spatiale : Accepter un contrat, gagne 2 Solaris ; 2 ou plus : Expédition, gagne 2 Solaris et +1 Influence auprès de sa Faction de priorité 3. Épées : 2" }
+    accept-contract-shipping-1: { title: Accepter un contrat / Expédition, text: "0–1 Influence Guilde spatiale : Accepter un contrat, gagne 2 Solaris. 2 ou plus : Expédition, gagne 2 Solaris et +1 Influence auprès de sa Faction de priorité 1. Épées : 2" }
+    accept-contract-shipping-1-ix: { title: Accepter un contrat / Expédition, text: "Avec le module Tuiles Technologie (L'Avènement d'Ix), révélez plutôt la carte suivante. Sinon, 0–1 Influence Guilde spatiale : Accepter un contrat, gagne 2 Solaris ; 2 ou plus : Expédition, gagne 2 Solaris et +1 Influence auprès de sa Faction de priorité 1. Épées : 2" }
+    research-station-1: &research { title: Station de recherche, text: "Espace de Combat. Recrute 2 troupes et les déploie. Épées : 2" }
+    research-station-2: *research
+    research-station-2-duo: *research
+    research-station-2-solo: { title: Station de recherche, text: "Avec le module Bene Tleilax (Immortalité), révélez plutôt la carte suivante. Sinon : espace de Combat, recrute 2 troupes et les déploie. Épées : 2" }
+    spice-refinery-1: &refinery { title: "Raffinerie d'épice", text: "Espace de Combat. Le Rival utilise la capacité Chevalière de sa carte Rival. Épées : 1" }
+    spice-refinery-2: *refinery
+    spice-refinery-3: *refinery
+    arrakeen-1: &arrakeen { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. Le Rival utilise la capacité Chevalière de sa carte Rival. Épées : 1" }
+    arrakeen-2: *arrakeen
+    sietch-tabr-1: &sietch { title: Sietch Tabr, text: "Sans 2 Influence Fremen ou plus, révélez la carte suivante. Espace de Combat. Il prend un jeton Crochets de faiseur (s'il n'en a pas), recrute 1 troupe et la déploie, et gagne 1 eau. Épées : 3" }
+    sietch-tabr-2: *sietch
+    sietch-tabr-3: *sietch
+    hagga-imperial-1: &basin { title: Bassin de Hagga / Bassin impérial, text: "Espace de Combat. Va sur celui qui a le plus d'épice bonus (le Bassin de Hagga en cas d'égalité) ; si aucun n'en a, révélez la carte suivante. Il prend l'épice bonus. S'il a les Crochets de faiseur, il détruit le Mur-Bouclier ; au Bassin de Hagga il appelle alors 1 ver des sables s'il le peut, sinon il gagne aussi l'épice de base. Épées : 2" }
+    hagga-imperial-2: *basin
+    hagga-imperial-3: *basin
+    hagga-imperial-4: *basin
+    deep-desert-1: &deep { title: Désert profond, text: "Si le Désert profond n'a pas d'épice bonus, révélez la carte suivante. Espace de Combat. Il prend l'épice bonus ; avec les Crochets de faiseur il appelle 2 vers des sables s'il le peut, sinon il gagne aussi l'épice de base. Épées : 2" }
+    deep-desert-2: *deep
+    reshuffle: { title: Rémélanger, text: "Mélangez toutes les cartes Maison Hagal pour former une nouvelle pioche, puis révélez la carte suivante." }
+    ix-interstellar-shipping: { title: Livraison interstellaire, text: "Seulement avec le module Tuiles Technologie (sinon révélez la carte suivante). Avec 2 Influence Guilde spatiale ou plus : déplace deux fois son Cargo. Sinon, révélez la carte suivante. Épées : 3" }
+    ix-interstellar-shipping-smuggling: { title: Livraison interstellaire / Contrebande, text: "Seulement avec le module Tuiles Technologie (sinon révélez la carte suivante). Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Contrebande, déplace une fois son Cargo. Épées : 2" }
+    ix-tech-negotiation-1: &technego { title: Négociation tech., text: "Seulement avec le module Tuiles Technologie (sinon révélez la carte suivante). Acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction ; sinon il place une troupe de sa réserve sur Ix comme Négociateur. Épées : 0" }
+    ix-tech-negotiation-2: *technego
+    ix-dreadnought-1p-1: &dread1 { title: Cuirassé, text: "Seulement avec le module Tuiles Technologie (sinon révélez la carte suivante). Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé dans sa garnison et acquiert une Technologie. Épées : 3" }
+    ix-dreadnought-1p-2: *dread1
+    ix-dreadnought-2p-1: &dread2 { title: Cuirassé, text: "Seulement avec le module Tuiles Technologie (sinon révélez la carte suivante). Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé et recrute 2 troupes, dans sa garnison. Épées : 3" }
+    ix-dreadnought-2p-2: *dread2
+    imm-research-station: { title: Station de recherche, text: "Seulement avec le module Bene Tleilax (sinon révélez la carte suivante). Espace de Combat. Avance de 2 cases sur la piste Tleilaxu. Épées : 0" }
+    imm-tleilaxu-left: { title: Carthag (Tleilaxu), text: "Seulement avec le module Bene Tleilax (sinon révélez la carte suivante). Uprising n'a pas de Carthag : ignorez l'espace et la troupe. Avance d'1 case sur la piste Tleilaxu et remplacez la carte de gauche de la rangée Tleilaxu, puis révélez une autre carte pour son Agent. Épées : 0" }
+    imm-tleilaxu-right: { title: Carthag (Tleilaxu), text: "Seulement avec le module Bene Tleilax (sinon révélez la carte suivante). Uprising n'a pas de Carthag : ignorez l'espace et la troupe. Avance d'1 case sur la piste Tleilaxu et remplacez la carte de droite de la rangée Tleilaxu, puis révélez une autre carte pour son Agent. Épées : 0" }
+    imm-tleilaxu: { title: Carthag (Tleilaxu), text: "Seulement avec le module Bene Tleilax (sinon révélez la carte suivante). Uprising n'a pas de Carthag : ignorez l'espace et la troupe. Avance d'1 case sur la piste Tleilaxu, puis révélez une autre carte pour son Agent. Épées : 0" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Seulement si un joueur joue Esmar Tuek (sinon révélez la carte suivante). Si le Sietch de Tuek est libre et porte de l'épice bonus, le Rival y va et prend 1 épice plus le bonus ; sinon révélez la carte suivante. Épées : 2" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Acquérir une Tech., text: "Seulement avec le Module Tech et sans les tuiles Technologie de L'Avènement d'Ix (sinon révélez la carte suivante). Si le Rival a son Maître d'armes (Kota Odax : toujours), il acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction. Puis révélez une autre carte pour son Agent. Épées : 1" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

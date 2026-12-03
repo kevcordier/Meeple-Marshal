@@ -979,7 +979,29 @@
   at the next round (deck run out) 3 new objectives, points kept (2). BLK-025 found and fixed on the way.
 - Not done: de/es game texts (UI keys are translated in the 4 languages).
 
-### 2026-12-01 — Automa setup in the game mode step (ADR-042)
+### 2026-12-01 — Dune: Imperium (dune-imperium-2020) added, with Rise of Ix, Immortality, Bloodlines and House Hagal
+- API load (PORT=3999, in-memory): game listed; `?lang=en|fr|de|es` OK (72 rule sections each, translated setup /
+  aids / score); no WARN/ERROR for the game (no unknown translation ids); rules search `dreadnought` (en) and
+  `cuirassé` (fr) hit the Rise of Ix chapter.
+- House Hagal deck (ADR-042) vs the rulebooks: solo base 27 cards, two players base 28 (with Reshuffle, flagged);
+  all expansions solo 33 / two players 31; Bloodlines alone solo 33 (4 Acquire Tech). Setup with Rise of Ix +
+  Bloodlines grafts `tech-module--with-rise-of-ix` and `--kota-odax`, not the Ixian Embassy step.
+- pnpm build: ✅ · pnpm test: ✅ (24 files, 294 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in
+  GameBrowser.svelte) · `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Not done: manual browser check (Solo tab deck, Play page with 2 players and the reshuffle note); de/es board-space
+  and card names are not checked against the published German/Spanish editions.
+
+### 2026-12-01 — Dune: Imperium, manual browser check (dev servers, fr)
+- `pnpm db:seed` run first: the dev DB row was inserted before the translations existed (page said "not translated").
+- Solo tab: 27-card deck, solo Arrakeen card with the Signet Ring; intro/card markdown asterisks found and removed
+  (BLK-028).
+- Play page, 2 players + Rise of Ix: setup lists the Rise of Ix and 2-player House Hagal steps, an Ix Leader drawn;
+  aids show the House Hagal turn and dreadnoughts; board spaces swapped (Dreadnought, Tech Negotiation, Interstellar
+  Shipping, Smuggling; no Rally Troops / Hall of Oratory / Secure Contract / Sell Melange). Deck request
+  `players=2`, 29 cards; Reshuffle card drawn at turn 19 with its note, next draw a fresh deck (28 left). Console:
+  only 401/403 from signed-out `/api/me` and library calls.
+- Not done: de/es and the Immortality / Bloodlines paths in the browser (covered by the API checks).
+### 2026-12-01 — Automa setup in the game mode step (ADR-043)
 - pnpm build: ✅ · pnpm test: ✅ (25 files, 297 tests, incl. new `automa-players.spec.ts`) · pnpm check: ✅ (0 errors,
   2 pre-existing warnings) · `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
 - Manual (worktree dev servers on 3311/5311, in-memory storage, fr, *Play* page): Arnak 1 player shows "Jouer avec

@@ -13,6 +13,28 @@ expansions:
   dune-imperium-bloodlines-2025: Bloodlines
 setup:
   pools:
+    rival-cards:
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen, description: "Schwertmeister 6." }
+      glossu-rabban: { name: "Glossu „die Bestie“ Rabban", description: "Schwertmeister 7. Vereinfachter Rivale: gewinnt nie; für Partien zu zweit gedacht." }
+      staban-tuek: { name: Staban Tuek, description: "Schwertmeister 9. Für die erste Solopartie empfohlen." }
+      lady-amber-metulli: { name: Lady Amber Metulli, description: "Schwertmeister 9. Vereinfachter Rivale: gewinnt nie; für Partien zu zweit gedacht." }
+      gurney-halleck: { name: Gurney Halleck, description: "Schwertmeister 8. Für die erste Solopartie empfohlen." }
+      lady-margot-fenring: { name: Lady Margot Fenring, description: "Schwertmeister 8. Für die erste Solopartie empfohlen." }
+      princess-irulan: { name: Prinzessin Irulan, description: "Schwertmeister 7." }
+      lady-jessica: { name: Lady Jessica, description: "Schwertmeister 6." }
+      feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Schwertmeister 4." }
+      muad-dib: { name: "Muad'Dib", description: "Schwertmeister 4." }
+      duncan-idaho: { name: Duncan Idaho, description: "Schwertmeister 8." }
+      piter-de-vries: { name: Piter De Vries, description: "Schwertmeister 7." }
+      chani: { name: Chani, description: "Schwertmeister 6." }
+      hasimir-fenring: { name: Graf Hasimir Fenring, description: "Schwertmeister 5." }
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam, description: "Schwertmeister 4." }
+      kota-odax: { name: Kota Odax von Ix, description: "Schwertmeister 7. Nur solo mit dem Tech-Modul: sonst neu ziehen." }
+    solo-difficulty:
+      mercenary: { name: Söldner (Einsteiger), description: "Rivalen beginnen ohne Truppen in der Garnison; du beginnst mit einer Intrigekarte." }
+      sardaukar: { name: Sardaukar (Veteran), description: "Keine Anpassungen." }
+      mentat: { name: Mentat (Experte), description: "Wie Sardaukar, mit den Varianten Brutale Eskalation, Experten-Aufstellung und Kluge Politik." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Experte+), description: "Wie Mentat, und du kannst nie deinen Schwertmeister erhalten." }
     leaders:
       feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Lege den Feyd-Marker auf das Feld ganz links der auf den Anführer gedruckten Trainingsleiste." }
       gurney-halleck: { name: Gurney Halleck }
@@ -58,6 +80,18 @@ setup:
       no-sardaukar-commanders: { name: Ohne Sardaukar-Kommandanten }
       sardaukar-commanders: { name: Sardaukar-Kommandanten, description: "Kern von Bloodlines: Sardaukar-Kommandanten und ihre Fähigkeiten, neue Konflikt-, Intrigen- und Imperiumskarten." }
   steps:
+    solo-rivals:
+      title: Rivalenkarten (solo)
+      text: >
+        Zieh oder wähle **2 Rivalenkarten** (für die erste Partie wird ein Schwertmeisterwert von 8 oder mehr empfohlen).
+        Rivalen erhalten wie du eine Zielkarte.
+    solo-difficulty: { title: Schwierigkeit, text: "Wähle eine Schwierigkeit und passe den Aufbau an." }
+    two-player-rival:
+      title: Rivalenkarte (zu zweit)
+      text: >
+        Zieht oder wählt **1 Rivalenkarte** als gemeinsamen Gegner; die vereinfachten Rivalen (Lady Amber Metulli, Glossu
+        „die Bestie“ Rabban) sind für die erste Partie empfohlen. Gebt dem Rivalen das Ornithopter-Ziel und verteilt die
+        anderen beiden zufällig.
     tech-tiles-choice:
       title: Technologieplättchen (Rise of Ix)
       text: >
@@ -146,10 +180,12 @@ setup:
     rivals:
       title: Rivalen
       text: >
-        Solo: Du trittst gegen **2 Rivalen** an. Zu zweit: Fügt **1 Rivalen** hinzu, der immer als Zweiter spielt
-        (der Startspielermarker wechselt nur zwischen den beiden Personen). Jeder Rivale nutzt statt einer Kartenhand
-        eine Rivalenkarte und den Stapel von Haus Hagal, beginnt mit 1 Wasser und erhält eine eigene Farbe, Truppen,
-        Spione und Marker. Folgt dem Beiheft für die Rivalen, um sie aufzubauen und eine Schwierigkeitsstufe zu wählen.
+        Solo: Du trittst gegen **2 Rivalen** an. Zu zweit: Fügt **1 Rivalen** hinzu, der immer als Zweiter spielt (der
+        Startspielermarker wechselt nur zwischen den beiden Personen). Jeder Rivale nutzt statt einer Kartenhand eine
+        Rivalenkarte und den Stapel von Haus Hagal. Gib ihm eine Farbe: einen Würfel unten auf jede Einflussleiste,
+        **3 Truppen** in die Garnison (keine auf Stufe Söldner), den Rest in seinen Vorrat, **2 Agenten**, seine 3 Spione
+        und **1 Wasser** in seinen Vorrat und seinen Schwertmeister neben den Spielplan. Solo: Entferne die Karte **Neu
+        mischen** (mit 2P markiert) aus dem Haus-Hagal-Stapel (der Rivalenstapel der App erledigt das).
     six-player:
       title: Teamspiel zu sechst
       text: >
@@ -211,3 +247,76 @@ play:
       text: >
         Hat jemand **10+ SP** oder ist der Konfliktstapel leer: Spielende (Spielende-Intrigen, dann gewinnt, wer die
         meisten SP hat). Sonst Agenten zurückrufen und den Startspielermarker im Uhrzeigersinn weitergeben.
+
+automa:
+  name: Haus Hagal
+  intro: >
+    Agentenzug: Deck eine Karte auf und entsende den Agenten des Rivalen auf das genannte Feld. Ist es besetzt (oder gilt
+    die Karte nicht), deck die nächste auf. Der Rivale ignoriert Kosten und Effekte des Feldes und erhält nur, was die
+    Karte zeigt; auf einem Kampffeld entsendet er außerdem bis zu 2 Truppen aus seiner Garnison. „Priorität 1 / 2 / 3“
+    ist die Fraktion an dieser Stelle seiner Rivalenkarte. Kampf: Für jeden Rivalen mit einer Einheit im Konflikt deck
+    eine Karte auf und addiere nur ihre Schwerter zu seiner Stärke.
+  cards:
+    place-spy-choam: { title: Spion platzieren (gelb), text: "Platziere einen Spion auf dem CHOAM-Beobachtungsposten, wenn er frei ist, sonst auf dem freien gelben Posten (Spicehandel) ganz rechts. Deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 2" }
+    place-spy-city: { title: Spion platzieren (blau), text: "Platziere einen Spion auf dem freien blauen Beobachtungsposten (Stadt) ganz rechts. Deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 2" }
+    place-spy-landsraad: { title: Spion platzieren (grün), text: "Platziere einen Spion auf dem freien grünen Beobachtungsposten (Landsraad) ganz rechts. Deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 2" }
+    sardaukar-1: &sardaukar { title: Sardaukar, text: "+1 Einfluss Imperator. Rekrutiert 2 Truppen in seine Garnison. Schwerter: 4" }
+    sardaukar-2: *sardaukar
+    dutiful-service: { title: Pflichtdienst, text: "+1 Einfluss Imperator. Schwerter: 2" }
+    heighliner: { title: Heighliner, text: "Kampffeld. +1 Einfluss Raumgilde. Rekrutiert 3 Truppen und entsendet sie. Schwerter: 5" }
+    deliver-supplies-heighliner-1: &deliver { title: Vorräte liefern / Heighliner, text: "Konflikt I oder II: Vorräte liefern, +1 Einfluss Raumgilde. Konflikt III: Heighliner (Kampffeld), +1 Einfluss Raumgilde, rekrutiert 2 Truppen und entsendet sie. Schwerter: 1" }
+    deliver-supplies-heighliner-2: *deliver
+    espionage-1: &espionage { title: Spionage, text: "+1 Einfluss Bene Gesserit. Platziert einen Spion auf dem freien Fraktions-Beobachtungsposten seiner höchsten Prioritätsfraktion. Schwerter: 2" }
+    espionage-2: *espionage
+    secrets: { title: Geheimnisse, text: "+1 Einfluss Bene Gesserit. Wer 4 oder mehr Intrigekarten hat, gibt ihm eine zufällige. Schwerter: 1" }
+    desert-tactics-1: &tactics { title: Wüstentaktik, text: "Kampffeld. +1 Einfluss Fremen. Rekrutiert 1 Truppe und entsendet sie. Hat er Schöpferhaken, zerstört er den Schildwall. Schwerter: 3" }
+    desert-tactics-2: *tactics
+    fremkit-1: &fremkit { title: Fremkit, text: "Kampffeld. +1 Einfluss Fremen. Schwerter: 1" }
+    fremkit-2: *fremkit
+    assembly-hall: { title: Versammlungshalle, text: "Zieht 1 Intrigekarte. Mit 2+ Einfluss Imperator: +1 Einfluss bei seiner Fraktion mit Priorität 1. Schwerter: 0" }
+    assembly-hall-ix: { title: Versammlungshalle, text: "Mit dem Modul Technologieplättchen (Aufstieg von Ix) deck stattdessen die nächste Karte auf. Sonst: zieht 1 Intrigekarte; mit 2+ Einfluss Imperator +1 Einfluss bei seiner Fraktion mit Priorität 1. Schwerter: 0" }
+    gather-support-troop: { title: Unterstützung sammeln, text: "Rekrutiert 1 Truppe in seine Garnison. Schwerter: 0" }
+    gather-support-troop-ix: { title: Unterstützung sammeln, text: "Mit dem Modul Technologieplättchen (Aufstieg von Ix) deck stattdessen die nächste Karte auf. Sonst: rekrutiert 1 Truppe in seine Garnison. Schwerter: 0" }
+    gather-support-influence: { title: Unterstützung sammeln, text: "Rekrutiert 1 Truppe in seine Garnison. Mit 2+ Einfluss Imperator: +1 Einfluss bei seiner Fraktion mit Priorität 2. Schwerter: 2" }
+    gather-support-influence-ix: { title: Unterstützung sammeln, text: "Mit dem Modul Technologieplättchen (Aufstieg von Ix) deck stattdessen die nächste Karte auf. Sonst: rekrutiert 1 Truppe in seine Garnison; mit 2+ Einfluss Imperator +1 Einfluss bei seiner Fraktion mit Priorität 2. Schwerter: 2" }
+    accept-contract-shipping-3: { title: Vertrag annehmen / Verschiffung, text: "0–1 Einfluss Raumgilde: Vertrag annehmen, erhält 2 Solari. 2+: Verschiffung, erhält 2 Solari und +1 Einfluss bei seiner Fraktion mit Priorität 3. Schwerter: 2" }
+    accept-contract-shipping-3-ix: { title: Vertrag annehmen / Verschiffung, text: "Mit dem Modul Technologieplättchen (Aufstieg von Ix) deck stattdessen die nächste Karte auf. Sonst, 0–1 Einfluss Raumgilde: Vertrag annehmen, erhält 2 Solari; 2+: Verschiffung, erhält 2 Solari und +1 Einfluss bei seiner Fraktion mit Priorität 3. Schwerter: 2" }
+    accept-contract-shipping-1: { title: Vertrag annehmen / Verschiffung, text: "0–1 Einfluss Raumgilde: Vertrag annehmen, erhält 2 Solari. 2+: Verschiffung, erhält 2 Solari und +1 Einfluss bei seiner Fraktion mit Priorität 1. Schwerter: 2" }
+    accept-contract-shipping-1-ix: { title: Vertrag annehmen / Verschiffung, text: "Mit dem Modul Technologieplättchen (Aufstieg von Ix) deck stattdessen die nächste Karte auf. Sonst, 0–1 Einfluss Raumgilde: Vertrag annehmen, erhält 2 Solari; 2+: Verschiffung, erhält 2 Solari und +1 Einfluss bei seiner Fraktion mit Priorität 1. Schwerter: 2" }
+    research-station-1: &research { title: Forschungsstation, text: "Kampffeld. Rekrutiert 2 Truppen und entsendet sie. Schwerter: 2" }
+    research-station-2: *research
+    research-station-2-duo: *research
+    research-station-2-solo: { title: Forschungsstation, text: "Mit dem Modul Bene Tleilax (Unsterblichkeit) deck stattdessen die nächste Karte auf. Sonst: Kampffeld, rekrutiert 2 Truppen und entsendet sie. Schwerter: 2" }
+    spice-refinery-1: &refinery { title: Spice-Raffinerie, text: "Kampffeld. Der Rivale nutzt die Siegelring-Fähigkeit seiner Rivalenkarte. Schwerter: 1" }
+    spice-refinery-2: *refinery
+    spice-refinery-3: *refinery
+    arrakeen-1: &arrakeen { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Der Rivale nutzt die Siegelring-Fähigkeit seiner Rivalenkarte. Schwerter: 1" }
+    arrakeen-2: *arrakeen
+    sietch-tabr-1: &sietch { title: Sietch Tabr, text: "Ohne 2+ Einfluss Fremen deck die nächste Karte auf. Kampffeld. Er nimmt einen Schöpferhaken-Marker (falls er keinen hat), rekrutiert 1 Truppe, entsendet sie und erhält 1 Wasser. Schwerter: 3" }
+    sietch-tabr-2: *sietch
+    sietch-tabr-3: *sietch
+    hagga-imperial-1: &basin { title: Hagga-Becken / Kaiserliches Becken, text: "Kampffeld. Geht auf das Feld mit dem meisten Bonus-Spice (bei Gleichstand Hagga-Becken); hat keines Bonus-Spice, deck die nächste Karte auf. Er nimmt das Bonus-Spice. Hat er Schöpferhaken, zerstört er den Schildwall; im Hagga-Becken ruft er dann 1 Sandwurm, wenn er kann, sonst erhält er auch das Grund-Spice. Schwerter: 2" }
+    hagga-imperial-2: *basin
+    hagga-imperial-3: *basin
+    hagga-imperial-4: *basin
+    deep-desert-1: &deep { title: Tiefe Wüste, text: "Liegt in der Tiefen Wüste kein Bonus-Spice, deck die nächste Karte auf. Kampffeld. Er nimmt das Bonus-Spice; mit Schöpferhaken ruft er 2 Sandwürmer, wenn er kann, sonst erhält er auch das Grund-Spice. Schwerter: 2" }
+    deep-desert-2: *deep
+    reshuffle: { title: Neu mischen, text: "Mische alle Haus-Hagal-Karten zu einem neuen Stapel und deck dann die nächste Karte auf." }
+    ix-interstellar-shipping: { title: Interstellarer Transport, text: "Nur mit dem Modul Technologieplättchen (sonst deck die nächste Karte auf). Mit 2+ Einfluss Raumgilde: bewegt seinen Frachter zweimal. Sonst deck die nächste Karte auf. Schwerter: 3" }
+    ix-interstellar-shipping-smuggling: { title: Interstellarer Transport / Schmuggel, text: "Nur mit dem Modul Technologieplättchen (sonst deck die nächste Karte auf). Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Schmuggel, bewegt seinen Frachter einmal. Schwerter: 2" }
+    ix-tech-negotiation-1: &technego { title: Technologieverhandlung, text: "Nur mit dem Modul Technologieplättchen (sonst deck die nächste Karte auf). Erwirbt das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt; sonst stellt er eine Truppe aus seinem Vorrat als Unterhändler auf Ix. Schwerter: 0" }
+    ix-tech-negotiation-2: *technego
+    ix-dreadnought-1p-1: &dread1 { title: Schlachtschiff, text: "Nur mit dem Modul Technologieplättchen (sonst deck die nächste Karte auf). Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in seiner Garnison in Dienst und erwirbt Technologie. Schwerter: 3" }
+    ix-dreadnought-1p-2: *dread1
+    ix-dreadnought-2p-1: &dread2 { title: Schlachtschiff, text: "Nur mit dem Modul Technologieplättchen (sonst deck die nächste Karte auf). Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in Dienst und rekrutiert 2 Truppen, in seine Garnison. Schwerter: 3" }
+    ix-dreadnought-2p-2: *dread2
+    imm-research-station: { title: Forschungsstation, text: "Nur mit dem Modul Bene Tleilax (sonst deck die nächste Karte auf). Kampffeld. Rückt 2 Felder auf der Tleilaxu-Leiste vor. Schwerter: 0" }
+    imm-tleilaxu-left: { title: Carthag (Tleilaxu), text: "Nur mit dem Modul Bene Tleilax (sonst deck die nächste Karte auf). Uprising hat kein Carthag: Ignoriere Feld und Truppe. Rückt 1 Feld auf der Tleilaxu-Leiste vor und ersetze die linke Karte der Tleilaxu-Reihe, deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 0" }
+    imm-tleilaxu-right: { title: Carthag (Tleilaxu), text: "Nur mit dem Modul Bene Tleilax (sonst deck die nächste Karte auf). Uprising hat kein Carthag: Ignoriere Feld und Truppe. Rückt 1 Feld auf der Tleilaxu-Leiste vor und ersetze die rechte Karte der Tleilaxu-Reihe, deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 0" }
+    imm-tleilaxu: { title: Carthag (Tleilaxu), text: "Nur mit dem Modul Bene Tleilax (sonst deck die nächste Karte auf). Uprising hat kein Carthag: Ignoriere Feld und Truppe. Rückt 1 Feld auf der Tleilaxu-Leiste vor, deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 0" }
+    tueks-sietch-1: &tuek { title: Tueks Sietch, text: "Nur wenn jemand Esmar Tuek spielt (sonst deck die nächste Karte auf). Ist Tueks Sietch frei und liegt dort Bonus-Spice, geht der Rivale dorthin und nimmt 1 Spice plus den Bonus; sonst deck die nächste Karte auf. Schwerter: 2" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Technologie erwerben, text: "Nur mit dem Tech-Modul und ohne die Technologieplättchen von Aufstieg von Ix (sonst deck die nächste Karte auf). Hat der Rivale seinen Schwertmeister (Kota Odax: immer), erwirbt er das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt. Deck dann eine weitere Karte für seinen Agenten auf. Schwerter: 1" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

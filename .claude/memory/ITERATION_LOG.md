@@ -622,16 +622,26 @@
 - Verified: see EVALS 2026-12-01 "Arnak rival objectives".
 - Open / to pick up: "first objective worth 4" tweak not modelled; de/es game texts.
 
+### 2026-12-01 — Dune: Imperium
+- Done: `games/dune-imperium-2020/` (game.yml, setup with leaders / solo Rival leaders / difficulty pools, score,
+  play aids with every board space, 11 rules chapters, House Hagal `automa.yml` of 50 card entries, modules
+  tech-module / epic-game / go-to-11, en/fr/de/es). Rules rephrased from RulesPal (base, Rise of Ix, Immortality,
+  Bloodlines); House Hagal card swords cross-checked with the Chatanga/DuneImmorality TTS mod. Format extension
+  `withoutExpansion` + conditional / reshuffle automa cards (ADR-042, done by the orchestrator agent; its ADR entry
+  was lost to a concurrent edit and re-added).
+- Verified: see EVALS 2026-12-01 "Dune: Imperium".
+- Open / to pick up: Tuek's Sietch and Acquire Tech Hagal cards can't see the Leader / Tech Module pick (text says
+  to skip); no cover image; Uprising's game.yml could declare a relation to this game; de/es names unchecked.
 ### 2026-12-01 — Automa setup in the game mode step
 - Done: `automa.yml` → `players` (Arnak `max: 1`, Dune `max: 2`), `automaPlays`, Automa block in the game mode step
   (on/off, difficulty and round-draw options via the new `AutomaOptions.svelte`, shared with `AutomaPanel`), deck
-  started with those options in game, automa hidden when off or out of range; UI keys in en/fr/de/es; docs (ADR-042).
+  started with those options in game, automa hidden when off or out of range; UI keys in en/fr/de/es; docs (ADR-043).
 - Verified: see EVALS 2026-12-01 "Automa setup in the game mode step".
 - Open / to pick up: Mage Knight's Dummy player has no `players` range (still offered at any count).
 
 ### 2026-12-01 — Automa seats in the player list
 - Done: `automa.yml` → `seats` (Dune `{ 1: 2, 2: 1 }`), robot / AI names, robot rows in `PlayerOrder` and the game's
-  turn order (`GameSession.bots`, `humanCount`), docs and tests (ADR-042 update).
+  turn order (`GameSession.bots`, `humanCount`), docs and tests (ADR-043 update).
 - Verified: see EVALS 2026-12-01 "Automa seats in the player list".
 - Open / to pick up: robots are seated last (Arnak's rival should start every round: move it first by hand).
 
