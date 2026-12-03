@@ -235,3 +235,14 @@
   The PDF's answer also beat the summary on a fact (*Death Star Plans* needs a direct hit, not a special).
 - YAML: `text: The Empire … hidden: the base …` (unquoted, with `: ` inside) made the whole game silently skipped
   ("Nested mappings are not allowed in compact mappings"). Quote one-line texts that contain `: `, or use `>`.
+
+### LRN-028 — Automa texts are plain text ([BLK-028](BLOCKERS.md))
+- Fix: removed the `**` from `games/dune-imperium-2020/automa.yml` and the `automa:` part of its fr/de/es files.
+- Lesson: setup, play aids and rules are markdown, but automa `intro` and card `text` are not; write them without
+  markup (or render them as markdown in `AutomaPanel` first, a generic change).
+
+### LRN-029 — Do not build in a checkout whose dev server is running ([BLK-029](BLOCKERS.md))
+- Fix: restart `pnpm dev` (the built `dist` itself was fine: `PORT=3399 node dist/main.js` served the games).
+- Lesson: run `pnpm build` / `pnpm test` from a worktree, or stop `pnpm dev` first; to preview a worktree next to a
+  running dev server, use other ports (`PORT=3311` for the API, `API_URL=http://localhost:3311` + `--port 5311`
+  for the web).

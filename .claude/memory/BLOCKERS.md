@@ -276,3 +276,17 @@
 - Status: resolved → [LRN-026](LEARNINGS.md)
 - Symptom: the `add-game` session worktree only held `LICENSE`: its branch came from `master` (unrelated "Initial
   commit"), while the project lives on `main`. `games/` did not exist.
+
+### BLK-028 — Dune: Imperium automa texts showed markdown asterisks
+- Date: 2026-12-01
+- Domain: Game content
+- Status: resolved → [LRN-028](LEARNINGS.md)
+- Symptom: found in the browser (Solo tab, fr): the House Hagal intro showed `**épées**` literally; card texts used
+  `**Swords: N**` too. `AutomaPanel` renders automa `intro` and card `text` as plain text, unlike setup / aids / rules.
+
+### BLK-029 — `pnpm build` during `pnpm dev` takes the API down
+- Date: 2026-12-03
+- Domain: Tooling
+- Status: resolved → [LRN-029](LEARNINGS.md)
+- Symptom: after `pnpm build` in the checkout where `pnpm dev` was running, the web on :5310 answered 502: `nest build`
+  rewrote `apps/api/dist`, the API run by `nest start --watch` stopped, and touching a source file did not restart it.

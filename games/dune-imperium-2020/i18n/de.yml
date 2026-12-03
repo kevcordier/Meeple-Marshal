@@ -275,58 +275,58 @@ automa:
     Agentenzug: Deck eine Karte auf und entsende den Agenten des Rivalen auf das genannte Feld. Ist es besetzt (oder gilt
     die Karte nicht), deck die nächste auf. Der Rivale ignoriert Kosten und Effekte des Feldes und erhält nur, was die
     Karte zeigt; auf einem Kampffeld entsendet er außerdem bis zu 2 Truppen aus seiner Garnison. Kampf: Für jeden
-    Rivalen mit Truppen im Konflikt deck eine Karte auf und addiere nur ihre **Schwerter** zu seiner Stärke.
+    Rivalen mit Truppen im Konflikt deck eine Karte auf und addiere nur ihre Schwerter zu seiner Stärke.
   cards:
-    conspire-1: &conspire { title: Verschwörung, text: "+1 Einfluss Imperator. Rekrutiert 2 Truppen in seine Garnison. **Schwerter: 4**" }
+    conspire-1: &conspire { title: Verschwörung, text: "+1 Einfluss Imperator. Rekrutiert 2 Truppen in seine Garnison. Schwerter: 4" }
     conspire-2: *conspire
-    wealth-1: { title: Reichtum, text: "+1 Einfluss Imperator. **Schwerter: 3**" }
-    heighliner-1: { title: Heighliner, text: "Kampffeld. +1 Einfluss Raumgilde. Rekrutiert 3 Truppen und entsendet sie. **Schwerter: 6**" }
-    foldspace-1: &foldspace { title: Faltraum, text: "+1 Einfluss Raumgilde. **Schwerter: 1**" }
+    wealth-1: { title: Reichtum, text: "+1 Einfluss Imperator. Schwerter: 3" }
+    heighliner-1: { title: Heighliner, text: "Kampffeld. +1 Einfluss Raumgilde. Rekrutiert 3 Truppen und entsendet sie. Schwerter: 6" }
+    foldspace-1: &foldspace { title: Faltraum, text: "+1 Einfluss Raumgilde. Schwerter: 1" }
     foldspace-2: *foldspace
-    selective-breeding-1: &breeding { title: Selektive Zucht, text: "+1 Einfluss Bene Gesserit. **Schwerter: 2**" }
+    selective-breeding-1: &breeding { title: Selektive Zucht, text: "+1 Einfluss Bene Gesserit. Schwerter: 2" }
     selective-breeding-2: *breeding
-    secrets-1: { title: Geheimnisse, text: "+1 Einfluss Bene Gesserit. **Schwerter: 1**" }
-    hardy-warriors-1: { title: Zähe Krieger, text: "Kampffeld. +1 Einfluss Fremen. Rekrutiert 2 Truppen und entsendet sie. **Schwerter: 5**" }
-    stillsuits-1: &stillsuits { title: Destillanzüge, text: "Kampffeld. +1 Einfluss Fremen. **Schwerter: 4**" }
+    secrets-1: { title: Geheimnisse, text: "+1 Einfluss Bene Gesserit. Schwerter: 1" }
+    hardy-warriors-1: { title: Zähe Krieger, text: "Kampffeld. +1 Einfluss Fremen. Rekrutiert 2 Truppen und entsendet sie. Schwerter: 5" }
+    stillsuits-1: &stillsuits { title: Destillanzüge, text: "Kampffeld. +1 Einfluss Fremen. Schwerter: 4" }
     stillsuits-2: *stillsuits
-    rally-troops-1: &rally { title: Truppen sammeln, text: "Rekrutiert 4 Truppen in seine Garnison. **Schwerter: 3**" }
+    rally-troops-1: &rally { title: Truppen sammeln, text: "Rekrutiert 4 Truppen in seine Garnison. Schwerter: 3" }
     rally-troops-2: *rally
-    hall-of-oratory-1: &hall { title: Halle der Redekunst, text: "Rekrutiert 1 Truppe in seine Garnison. **Schwerter: 0**" }
+    hall-of-oratory-1: &hall { title: Halle der Redekunst, text: "Rekrutiert 1 Truppe in seine Garnison. Schwerter: 0" }
     hall-of-oratory-2: *hall
-    carthag-1: &carthag { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. **Schwerter: 0**" }
+    carthag-1: &carthag { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Schwerter: 0" }
     carthag-2: *carthag
     carthag-3: *carthag
     carthag-2p-1: *carthag
     carthag-2p-2: *carthag
     carthag-2p-3: *carthag
-    harvest-spice-1: &harvest { title: Spice ernten, text: "Kampffeld. Geht auf das freie Schöpferfeld (Kaiserliches Becken, Hagga-Becken, Die Große Fläche) mit dem meisten Bonus-Spice (bei Gleichstand dem meisten Spice insgesamt); liegt auf keinem freien Schöpferfeld Bonus-Spice, deck die nächste Karte auf. Solo: Der Rivale nimmt alles Spice dort. Zu zweit: Das Bonus-Spice kommt in die Bank zurück. **Schwerter: 2**" }
+    harvest-spice-1: &harvest { title: Spice ernten, text: "Kampffeld. Geht auf das freie Schöpferfeld (Kaiserliches Becken, Hagga-Becken, Die Große Fläche) mit dem meisten Bonus-Spice (bei Gleichstand dem meisten Spice insgesamt); liegt auf keinem freien Schöpferfeld Bonus-Spice, deck die nächste Karte auf. Solo: Der Rivale nimmt alles Spice dort. Zu zweit: Das Bonus-Spice kommt in die Bank zurück. Schwerter: 2" }
     harvest-spice-2: *harvest
     harvest-spice-3: *harvest
     harvest-spice-4: *harvest
     harvest-spice-5: *harvest
-    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Der Rivale nutzt die **Siegelring**-Fähigkeit seines Anführers. **Schwerter: 1**" }
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Der Rivale nutzt die Siegelring-Fähigkeit seines Anführers. Schwerter: 1" }
     arrakeen-1p-2: *arrakeen1
     arrakeen-1p-3: *arrakeen1
-    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. **Schwerter: 1**" }
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Schwerter: 1" }
     arrakeen-2p-2: *arrakeen2
     arrakeen-2p-3: *arrakeen2
     reshuffle: { title: Neu mischen, text: "Mische alle Haus-Hagal-Karten zu einem neuen Stapel und deck dann die nächste Karte auf." }
-    interstellar-shipping: { title: Interstellarer Transport, text: "Mit 2+ Einfluss Raumgilde: bewegt seinen Frachter zweimal. Sonst deck die nächste Karte auf. **Schwerter: 3**" }
-    interstellar-shipping-foldspace: { title: Interstellarer Transport / Faltraum, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Faltraum, +1 Einfluss Raumgilde. **Schwerter: 2**" }
-    interstellar-shipping-smuggling: { title: Interstellarer Transport / Schmuggel, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Schmuggel, bewegt seinen Frachter einmal. **Schwerter: 2**" }
-    tech-negotiation-1: &technego { title: Technologieverhandlung, text: "Erwirbt das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt; sonst stellt er eine Truppe aus seinem Vorrat als Unterhändler auf Ix. **Schwerter: 0**" }
+    interstellar-shipping: { title: Interstellarer Transport, text: "Mit 2+ Einfluss Raumgilde: bewegt seinen Frachter zweimal. Sonst deck die nächste Karte auf. Schwerter: 3" }
+    interstellar-shipping-foldspace: { title: Interstellarer Transport / Faltraum, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Faltraum, +1 Einfluss Raumgilde. Schwerter: 2" }
+    interstellar-shipping-smuggling: { title: Interstellarer Transport / Schmuggel, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Schmuggel, bewegt seinen Frachter einmal. Schwerter: 2" }
+    tech-negotiation-1: &technego { title: Technologieverhandlung, text: "Erwirbt das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt; sonst stellt er eine Truppe aus seinem Vorrat als Unterhändler auf Ix. Schwerter: 0" }
     tech-negotiation-2: *technego
-    dreadnought-1p-1: &dread1 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in seiner Garnison in Dienst und erwirbt Technologie. **Schwerter: 3**" }
+    dreadnought-1p-1: &dread1 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in seiner Garnison in Dienst und erwirbt Technologie. Schwerter: 3" }
     dreadnought-1p-2: *dread1
-    dreadnought-2p-1: &dread2 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in Dienst und rekrutiert 2 Truppen, in seine Garnison. **Schwerter: 3**" }
+    dreadnought-2p-1: &dread2 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in Dienst und rekrutiert 2 Truppen, in seine Garnison. Schwerter: 3" }
     dreadnought-2p-2: *dread2
-    research-station: { title: Forschungsstation, text: "Kampffeld. Rückt 2 Felder auf der Tleilaxu-Leiste vor. **Schwerter: 0**" }
-    carthag-tleilaxu-left: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die **linke** Karte der Tleilaxu-Reihe und ersetze sie. **Schwerter: 0**" }
-    carthag-tleilaxu-right: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die **rechte** Karte der Tleilaxu-Reihe und ersetze sie. **Schwerter: 0**" }
-    carthag-tleilaxu: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. **Schwerter: 0**" }
-    tueks-sietch-1: &tuek { title: Tueks Sietch, text: "Nur wenn jemand Esmar Tuek spielt (sonst deck die nächste Karte auf). Ist Tueks Sietch frei und liegt dort Bonus-Spice, geht der Rivale dorthin: solo nimmt er 1 Spice plus den Bonus; zu zweit kommt der Bonus in die Bank zurück. Sonst deck die nächste Karte auf. **Schwerter: 2**" }
+    research-station: { title: Forschungsstation, text: "Kampffeld. Rückt 2 Felder auf der Tleilaxu-Leiste vor. Schwerter: 0" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die linke Karte der Tleilaxu-Reihe und ersetze sie. Schwerter: 0" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die rechte Karte der Tleilaxu-Reihe und ersetze sie. Schwerter: 0" }
+    carthag-tleilaxu: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Schwerter: 0" }
+    tueks-sietch-1: &tuek { title: Tueks Sietch, text: "Nur wenn jemand Esmar Tuek spielt (sonst deck die nächste Karte auf). Ist Tueks Sietch frei und liegt dort Bonus-Spice, geht der Rivale dorthin: solo nimmt er 1 Spice plus den Bonus; zu zweit kommt der Bonus in die Bank zurück. Sonst deck die nächste Karte auf. Schwerter: 2" }
     tueks-sietch-2: *tuek
-    acquire-tech-1: &acqtech { title: Technologie erwerben, text: "Nur mit dem Tech-Modul (sonst deck die nächste Karte auf). Hat der Rivale seinen Schwertmeister, erwirbt er das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt. Deck dann die nächste Karte für seinen Agenten auf. **Schwerter: 1**" }
+    acquire-tech-1: &acqtech { title: Technologie erwerben, text: "Nur mit dem Tech-Modul (sonst deck die nächste Karte auf). Hat der Rivale seinen Schwertmeister, erwirbt er das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt. Deck dann die nächste Karte für seinen Agenten auf. Schwerter: 1" }
     acquire-tech-2: *acqtech
     acquire-tech-3: *acqtech
     acquire-tech-4: *acqtech

@@ -689,7 +689,19 @@
 - Consequences: + any "per-round goals" automa is data. − the "first objective worth 4" tweak is not modelled; a new
   round is detected by the deck running out, which fits Arnak (the rival plays its whole stack each round).
 
-### ADR-042 — Automa player count and setup in the game mode step
+### ADR-042 — `withoutExpansion` conditions, conditional and reshuffle automa cards
+- Context: Dune: Imperium's House Hagal deck depends on the player count (solo keeps 3 "Arrakeen 1P" cards, two players
+  use 3 "Arrakeen 2P" cards and a Reshuffle card) and on expansions removing base cards (Rise of Ix removes Rally
+  Troops and Hall of Oratory, Immortality replaces the Carthag cards in solo). Automa cards only had `expansion:` (add).
+- Decision: `Condition.withoutExpansion` (slug or list: holds only when none is in play; AND with the other fields;
+  works wherever `when:` works, slugs must be declared). Automa cards take `when` (players, expansion,
+  withoutExpansion; `picked` rejected at load) and `reshuffle: true` (after it is drawn, the web deals a fresh shuffle).
+  `GET …/automa/deck?players=` filters with `matches()`; without `players` it deals for 1 player. The Play page sends
+  the session's player count, the Solo tab 1.
+- Consequences: + player-count and "removed by an expansion" decks are data. − a card depending on a setup pick
+  (e.g. a Leader in play) still needs a "skip if…" text; the "cards left" counter shows the old deal until the next
+  draw after a reshuffle card.
+### ADR-043 — Automa player count and setup in the game mode step
 - Context: the automa (Arnak's rival, Dune's House Hagal) only applies to some player counts (Arnak: solo; Dune:
   1–2 players), yet the *Play* page showed it at any count, and its options (difficulty, round draw) were only picked
   in game.

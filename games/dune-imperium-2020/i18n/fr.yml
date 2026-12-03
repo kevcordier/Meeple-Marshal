@@ -278,58 +278,58 @@ automa:
     Tour d'Agent : révélez une carte et envoyez l'Agent du Rival sur l'espace qu'elle nomme. Si cet espace est occupé
     (ou si la carte ne s'applique pas), révélez la suivante. Le Rival ignore les coûts et effets de l'espace et ne gagne
     que ce qu'indique la carte ; sur un espace de Combat, il déploie aussi jusqu'à 2 troupes de sa garnison. Combat :
-    pour chaque Rival ayant des troupes dans le Conflit, révélez une carte et ajoutez seulement ses **épées** à sa force.
+    pour chaque Rival ayant des troupes dans le Conflit, révélez une carte et ajoutez seulement ses épées à sa force.
   cards:
-    conspire-1: &conspire { title: Conspirer, text: "+1 Influence Empereur. Recrute 2 troupes dans sa garnison. **Épées : 4**" }
+    conspire-1: &conspire { title: Conspirer, text: "+1 Influence Empereur. Recrute 2 troupes dans sa garnison. Épées : 4" }
     conspire-2: *conspire
-    wealth-1: { title: Richesse, text: "+1 Influence Empereur. **Épées : 3**" }
-    heighliner-1: { title: Long-courrier, text: "Espace de Combat. +1 Influence Guilde spatiale. Recrute 3 troupes et les déploie. **Épées : 6**" }
-    foldspace-1: &foldspace { title: "Replier l'espace", text: "+1 Influence Guilde spatiale. **Épées : 1**" }
+    wealth-1: { title: Richesse, text: "+1 Influence Empereur. Épées : 3" }
+    heighliner-1: { title: Long-courrier, text: "Espace de Combat. +1 Influence Guilde spatiale. Recrute 3 troupes et les déploie. Épées : 6" }
+    foldspace-1: &foldspace { title: "Replier l'espace", text: "+1 Influence Guilde spatiale. Épées : 1" }
     foldspace-2: *foldspace
-    selective-breeding-1: &breeding { title: Sélection génétique, text: "+1 Influence Bene Gesserit. **Épées : 2**" }
+    selective-breeding-1: &breeding { title: Sélection génétique, text: "+1 Influence Bene Gesserit. Épées : 2" }
     selective-breeding-2: *breeding
-    secrets-1: { title: Secrets, text: "+1 Influence Bene Gesserit. **Épées : 1**" }
-    hardy-warriors-1: { title: Guerriers endurcis, text: "Espace de Combat. +1 Influence Fremen. Recrute 2 troupes et les déploie. **Épées : 5**" }
-    stillsuits-1: &stillsuits { title: Distilles, text: "Espace de Combat. +1 Influence Fremen. **Épées : 4**" }
+    secrets-1: { title: Secrets, text: "+1 Influence Bene Gesserit. Épées : 1" }
+    hardy-warriors-1: { title: Guerriers endurcis, text: "Espace de Combat. +1 Influence Fremen. Recrute 2 troupes et les déploie. Épées : 5" }
+    stillsuits-1: &stillsuits { title: Distilles, text: "Espace de Combat. +1 Influence Fremen. Épées : 4" }
     stillsuits-2: *stillsuits
-    rally-troops-1: &rally { title: Rallier des troupes, text: "Recrute 4 troupes dans sa garnison. **Épées : 3**" }
+    rally-troops-1: &rally { title: Rallier des troupes, text: "Recrute 4 troupes dans sa garnison. Épées : 3" }
     rally-troops-2: *rally
-    hall-of-oratory-1: &hall { title: "Hall de l'oratoire", text: "Recrute 1 troupe dans sa garnison. **Épées : 0**" }
+    hall-of-oratory-1: &hall { title: "Hall de l'oratoire", text: "Recrute 1 troupe dans sa garnison. Épées : 0" }
     hall-of-oratory-2: *hall
-    carthag-1: &carthag { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. **Épées : 0**" }
+    carthag-1: &carthag { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Épées : 0" }
     carthag-2: *carthag
     carthag-3: *carthag
     carthag-2p-1: *carthag
     carthag-2p-2: *carthag
     carthag-2p-3: *carthag
-    harvest-spice-1: &harvest { title: "Récolter l'épice", text: "Espace de Combat. Va sur l'espace Faiseur libre (Bassin impérial, Bassin de Hagga, La grande plaine) ayant le plus d'épice bonus (le plus d'épice au total en cas d'égalité) ; sans épice bonus sur un espace Faiseur libre, révélez la carte suivante. Solo : le Rival prend toute l'épice de l'espace. Deux joueurs : remettez l'épice bonus à la banque. **Épées : 2**" }
+    harvest-spice-1: &harvest { title: "Récolter l'épice", text: "Espace de Combat. Va sur l'espace Faiseur libre (Bassin impérial, Bassin de Hagga, La grande plaine) ayant le plus d'épice bonus (le plus d'épice au total en cas d'égalité) ; sans épice bonus sur un espace Faiseur libre, révélez la carte suivante. Solo : le Rival prend toute l'épice de l'espace. Deux joueurs : remettez l'épice bonus à la banque. Épées : 2" }
     harvest-spice-2: *harvest
     harvest-spice-3: *harvest
     harvest-spice-4: *harvest
     harvest-spice-5: *harvest
-    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. Le Rival utilise la capacité **Chevalière** de son Leader. **Épées : 1**" }
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. Le Rival utilise la capacité Chevalière de son Leader. Épées : 1" }
     arrakeen-1p-2: *arrakeen1
     arrakeen-1p-3: *arrakeen1
-    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. **Épées : 1**" }
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Espace de Combat. Recrute 1 troupe et la déploie. Épées : 1" }
     arrakeen-2p-2: *arrakeen2
     arrakeen-2p-3: *arrakeen2
     reshuffle: { title: Rémélanger, text: "Mélangez toutes les cartes Maison Hagal pour former une nouvelle pioche, puis révélez la carte suivante." }
-    interstellar-shipping: { title: Livraison interstellaire, text: "Avec 2 Influence Guilde spatiale ou plus : déplace deux fois son Cargo. Sinon, révélez la carte suivante. **Épées : 3**" }
-    interstellar-shipping-foldspace: { title: "Livraison interstellaire / Replier l'espace", text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Replier l'espace, +1 Influence Guilde spatiale. **Épées : 2**" }
-    interstellar-shipping-smuggling: { title: Livraison interstellaire / Contrebande, text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Contrebande, déplace une fois son Cargo. **Épées : 2**" }
-    tech-negotiation-1: &technego { title: Négociation tech., text: "Acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction ; sinon il place une troupe de sa réserve sur Ix comme Négociateur. **Épées : 0**" }
+    interstellar-shipping: { title: Livraison interstellaire, text: "Avec 2 Influence Guilde spatiale ou plus : déplace deux fois son Cargo. Sinon, révélez la carte suivante. Épées : 3" }
+    interstellar-shipping-foldspace: { title: "Livraison interstellaire / Replier l'espace", text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Replier l'espace, +1 Influence Guilde spatiale. Épées : 2" }
+    interstellar-shipping-smuggling: { title: Livraison interstellaire / Contrebande, text: "Avec 2 Influence Guilde spatiale ou plus : Livraison interstellaire, déplace deux fois son Cargo. Sinon : Contrebande, déplace une fois son Cargo. Épées : 2" }
+    tech-negotiation-1: &technego { title: Négociation tech., text: "Acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction ; sinon il place une troupe de sa réserve sur Ix comme Négociateur. Épées : 0" }
     tech-negotiation-2: *technego
-    dreadnought-1p-1: &dread1 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé dans sa garnison et acquiert une Technologie. **Épées : 3**" }
+    dreadnought-1p-1: &dread1 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé dans sa garnison et acquiert une Technologie. Épées : 3" }
     dreadnought-1p-2: *dread1
-    dreadnought-2p-1: &dread2 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé et recrute 2 troupes, dans sa garnison. **Épées : 3**" }
+    dreadnought-2p-1: &dread2 { title: Cuirassé, text: "Ignorée s'il a déjà 2 cuirassés. Met en service un cuirassé et recrute 2 troupes, dans sa garnison. Épées : 3" }
     dreadnought-2p-2: *dread2
-    research-station: { title: Station de recherche, text: "Espace de Combat. Avance de 2 cases sur la piste Tleilaxu. **Épées : 0**" }
-    carthag-tleilaxu-left: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de **gauche** de la rangée Tleilaxu et remplacez-la. **Épées : 0**" }
-    carthag-tleilaxu-right: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de **droite** de la rangée Tleilaxu et remplacez-la. **Épées : 0**" }
-    carthag-tleilaxu: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. **Épées : 0**" }
-    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Seulement si un joueur joue Esmar Tuek (sinon révélez la carte suivante). Si le Sietch de Tuek est libre et porte de l'épice bonus, le Rival y va : en solo, il prend 1 épice plus le bonus ; à deux joueurs, le bonus retourne à la banque. Sinon révélez la carte suivante. **Épées : 2**" }
+    research-station: { title: Station de recherche, text: "Espace de Combat. Avance de 2 cases sur la piste Tleilaxu. Épées : 0" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de gauche de la rangée Tleilaxu et remplacez-la. Épées : 0" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Retirez la carte de droite de la rangée Tleilaxu et remplacez-la. Épées : 0" }
+    carthag-tleilaxu: { title: Carthag, text: "Espace de Combat. Recrute 1 troupe et la déploie. Avance d'1 case sur la piste Tleilaxu. Épées : 0" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Seulement si un joueur joue Esmar Tuek (sinon révélez la carte suivante). Si le Sietch de Tuek est libre et porte de l'épice bonus, le Rival y va : en solo, il prend 1 épice plus le bonus ; à deux joueurs, le bonus retourne à la banque. Sinon révélez la carte suivante. Épées : 2" }
     tueks-sietch-2: *tuek
-    acquire-tech-1: &acqtech { title: Acquérir une Tech., text: "Seulement avec le Module Tech (sinon révélez la carte suivante). Si le Rival a son Maître d'armes, il acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction. Puis révélez la carte suivante pour son Agent. **Épées : 1**" }
+    acquire-tech-1: &acqtech { title: Acquérir une Tech., text: "Seulement avec le Module Tech (sinon révélez la carte suivante). Si le Rival a son Maître d'armes, il acquiert la tuile Technologie Maison Hagal la plus chère possible, avec 1 épice de réduction. Puis révélez la carte suivante pour son Agent. Épées : 1" }
     acquire-tech-2: *acqtech
     acquire-tech-3: *acqtech
     acquire-tech-4: *acqtech

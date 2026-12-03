@@ -13,6 +13,28 @@ expansions:
   dune-imperium-bloodlines-2025: Bloodlines
 setup:
   pools:
+    rival-cards:
+      vladimir-harkonnen: { name: Barón Vladimir Harkonnen, description: "Maestro de Espadas 6." }
+      glossu-rabban: { name: "Glossu «la Bestia» Rabban", description: "Maestro de Espadas 7. Rival simplificado: nunca gana; pensado para partidas de dos jugadores." }
+      staban-tuek: { name: Staban Tuek, description: "Maestro de Espadas 9. Recomendado para una primera partida en solitario." }
+      lady-amber-metulli: { name: Lady Amber Metulli, description: "Maestro de Espadas 9. Rival simplificado: nunca gana; pensado para partidas de dos jugadores." }
+      gurney-halleck: { name: Gurney Halleck, description: "Maestro de Espadas 8. Recomendado para una primera partida en solitario." }
+      lady-margot-fenring: { name: Lady Margot Fenring, description: "Maestro de Espadas 8. Recomendado para una primera partida en solitario." }
+      princess-irulan: { name: Princesa Irulan, description: "Maestro de Espadas 7." }
+      lady-jessica: { name: Lady Jessica, description: "Maestro de Espadas 6." }
+      feyd-rautha-harkonnen: { name: Feyd-Rautha Harkonnen, description: "Maestro de Espadas 4." }
+      muad-dib: { name: "Muad'Dib", description: "Maestro de Espadas 4." }
+      duncan-idaho: { name: Duncan Idaho, description: "Maestro de Espadas 8." }
+      piter-de-vries: { name: Piter De Vries, description: "Maestro de Espadas 7." }
+      chani: { name: Chani, description: "Maestro de Espadas 6." }
+      hasimir-fenring: { name: Conde Hasimir Fenring, description: "Maestro de Espadas 5." }
+      gaius-helen-mohiam: { name: Gaius Helen Mohiam, description: "Maestro de Espadas 4." }
+      kota-odax: { name: Kota Odax de Ix, description: "Maestro de Espadas 7. Solo en solitario con el Módulo Tecnológico: si no, roba otra." }
+    solo-difficulty:
+      mercenary: { name: Mercenario (Novato), description: "Los Rivales empiezan sin tropas en la guarnición; tú empiezas con una carta de Intriga." }
+      sardaukar: { name: Sardaukar (Veterano), description: "Sin ajustes." }
+      mentat: { name: Mentat (Experto), description: "Como Sardaukar, con las variantes Escalada brutal, Despliegue experto y Política astuta." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Experto+), description: "Como Mentat, y nunca puedes conseguir tu Maestro de Espadas." }
     leaders:
       feyd-rautha-harkonnen:
         name: Feyd-Rautha Harkonnen
@@ -78,6 +100,18 @@ setup:
       no-sardaukar-commanders: { name: Sin los Comandantes Sardaukar }
       sardaukar-commanders: { name: Comandantes Sardaukar, description: "Núcleo de Bloodlines: Comandantes Sardaukar y sus Habilidades, nuevas cartas de Conflicto, Intriga e Imperium." }
   steps:
+    solo-rivals:
+      title: Cartas de Rival (solitario)
+      text: >
+        Roba o elige **2 cartas de Rival** (para una primera partida se recomienda un Maestro de Espadas de 8 o más). Los
+        Rivales reciben una carta de Objetivo como tú.
+    solo-difficulty: { title: Dificultad, text: "Elige una dificultad y ajusta la preparación." }
+    two-player-rival:
+      title: Carta de Rival (dos jugadores)
+      text: >
+        Robad o elegid **1 carta de Rival** como rival común; los Rivales simplificados (Lady Amber Metulli, Glossu «la
+        Bestia» Rabban) se recomiendan para una primera partida. Dad al Rival el Objetivo Ornitóptero y repartid los otros
+        dos al azar.
     tech-tiles-choice:
       title: Losetas de Tecnología (Rise of Ix)
       text: >
@@ -168,10 +202,11 @@ setup:
       title: Rivales
       text: >
         En solitario: te enfrentas a **2 Rivales**. Con dos jugadores: añade **1 Rival**, que siempre juega en segundo
-        lugar (el marcador de jugador inicial solo alterna entre los dos humanos). Cada Rival usa una carta de Rival y
-        el mazo de la Casa Hagal en lugar de una mano de cartas, empieza con 1 de agua y recibe su propio color,
-        tropas, Espías y marcadores. Sigue el suplemento de reglas de los Rivales para prepararlos y elegir un nivel
-        de dificultad.
+        lugar (el marcador de jugador inicial solo alterna entre los dos humanos). Cada Rival usa una carta de Rival y el
+        mazo de la Casa Hagal en lugar de una mano de cartas. Dale un color: un cubo al fondo de cada track de Influencia,
+        **3 tropas** en la guarnición (ninguna en nivel Mercenario), el resto en su reserva, **2 Agentes**, sus 3 Espías y
+        **1 de agua** en su reserva, y su Maestro de Espadas junto al tablero. En solitario, retira la carta **Rebarajar**
+        (marcada 2P) del mazo de la Casa Hagal (el mazo de Rival de la aplicación lo hace por ti).
     six-player:
       title: Partida por equipos de seis jugadores
       text: >
@@ -237,3 +272,76 @@ play:
       text: >
         Alguien con **10+ PV** o el mazo de Conflicto vacío: Final de partida (Intrigas de Final de partida y luego
         gana quien tenga más PV). Si no, retirad los Agentes y pasad el marcador de jugador inicial en sentido horario.
+
+automa:
+  name: Casa Hagal
+  intro: >
+    Turno de Agente: revela una carta y envía el Agente del Rival a la casilla que nombra. Si está ocupada (o la carta no
+    se aplica), revela la siguiente. El Rival ignora los costes y efectos de la casilla y solo gana lo que indica la carta;
+    en una casilla de Combate, además despliega hasta 2 tropas de su guarnición. «Prioridad 1 / 2 / 3» es la Facción en
+    esa posición de su carta de Rival. Combate: por cada Rival con una unidad en el Conflicto, revela una carta y suma
+    solo sus espadas a su fuerza.
+  cards:
+    place-spy-choam: { title: Colocar Espía (amarillo), text: "Coloca un Espía en el puesto de observación de la CHOAM si está libre; si no, en el puesto amarillo (Comercio de especia) libre más a la derecha. Luego revela otra carta para su Agente. Espadas: 2" }
+    place-spy-city: { title: Colocar Espía (azul), text: "Coloca un Espía en el puesto de observación azul (Ciudad) libre más a la derecha. Luego revela otra carta para su Agente. Espadas: 2" }
+    place-spy-landsraad: { title: Colocar Espía (verde), text: "Coloca un Espía en el puesto de observación verde (Landsraad) libre más a la derecha. Luego revela otra carta para su Agente. Espadas: 2" }
+    sardaukar-1: &sardaukar { title: Sardaukar, text: "+1 Influencia Emperador. Recluta 2 tropas en su guarnición. Espadas: 4" }
+    sardaukar-2: *sardaukar
+    dutiful-service: { title: Servicio leal, text: "+1 Influencia Emperador. Espadas: 2" }
+    heighliner: { title: Heighliner, text: "Casilla de Combate. +1 Influencia Cofradía Espacial. Recluta 3 tropas y las despliega. Espadas: 5" }
+    deliver-supplies-heighliner-1: &deliver { title: Entregar suministros / Heighliner, text: "Conflicto I o II: Entregar suministros, +1 Influencia Cofradía Espacial. Conflicto III: Heighliner (casilla de Combate), +1 Influencia Cofradía Espacial, recluta 2 tropas y las despliega. Espadas: 1" }
+    deliver-supplies-heighliner-2: *deliver
+    espionage-1: &espionage { title: Espionaje, text: "+1 Influencia Bene Gesserit. Coloca un Espía en el puesto de observación de Facción libre de su Facción más prioritaria. Espadas: 2" }
+    espionage-2: *espionage
+    secrets: { title: Secretos, text: "+1 Influencia Bene Gesserit. Cada rival con 4 o más cartas de Intriga le da una al azar. Espadas: 1" }
+    desert-tactics-1: &tactics { title: Tácticas del desierto, text: "Casilla de Combate. +1 Influencia Fremen. Recluta 1 tropa y la despliega. Si tiene los Garfios de Hacedor, destruye el Muro Escudo. Espadas: 3" }
+    desert-tactics-2: *tactics
+    fremkit-1: &fremkit { title: Fremkit, text: "Casilla de Combate. +1 Influencia Fremen. Espadas: 1" }
+    fremkit-2: *fremkit
+    assembly-hall: { title: Sala de Asambleas, text: "Roba 1 carta de Intriga. Con 2+ de Influencia Emperador: +1 Influencia con su Facción de prioridad 1. Espadas: 0" }
+    assembly-hall-ix: { title: Sala de Asambleas, text: "Con el módulo Losetas de Tecnología (Rise of Ix), revela en su lugar la siguiente carta. Si no: roba 1 carta de Intriga; con 2+ de Influencia Emperador, +1 Influencia con su Facción de prioridad 1. Espadas: 0" }
+    gather-support-troop: { title: Reunir apoyos, text: "Recluta 1 tropa en su guarnición. Espadas: 0" }
+    gather-support-troop-ix: { title: Reunir apoyos, text: "Con el módulo Losetas de Tecnología (Rise of Ix), revela en su lugar la siguiente carta. Si no: recluta 1 tropa en su guarnición. Espadas: 0" }
+    gather-support-influence: { title: Reunir apoyos, text: "Recluta 1 tropa en su guarnición. Con 2+ de Influencia Emperador: +1 Influencia con su Facción de prioridad 2. Espadas: 2" }
+    gather-support-influence-ix: { title: Reunir apoyos, text: "Con el módulo Losetas de Tecnología (Rise of Ix), revela en su lugar la siguiente carta. Si no: recluta 1 tropa en su guarnición; con 2+ de Influencia Emperador, +1 Influencia con su Facción de prioridad 2. Espadas: 2" }
+    accept-contract-shipping-3: { title: Aceptar contrato / Envío, text: "0–1 de Influencia Cofradía Espacial: Aceptar contrato, gana 2 Solaris. 2+: Envío, gana 2 Solaris y +1 Influencia con su Facción de prioridad 3. Espadas: 2" }
+    accept-contract-shipping-3-ix: { title: Aceptar contrato / Envío, text: "Con el módulo Losetas de Tecnología (Rise of Ix), revela en su lugar la siguiente carta. Si no, 0–1 de Influencia Cofradía Espacial: Aceptar contrato, gana 2 Solaris; 2+: Envío, gana 2 Solaris y +1 Influencia con su Facción de prioridad 3. Espadas: 2" }
+    accept-contract-shipping-1: { title: Aceptar contrato / Envío, text: "0–1 de Influencia Cofradía Espacial: Aceptar contrato, gana 2 Solaris. 2+: Envío, gana 2 Solaris y +1 Influencia con su Facción de prioridad 1. Espadas: 2" }
+    accept-contract-shipping-1-ix: { title: Aceptar contrato / Envío, text: "Con el módulo Losetas de Tecnología (Rise of Ix), revela en su lugar la siguiente carta. Si no, 0–1 de Influencia Cofradía Espacial: Aceptar contrato, gana 2 Solaris; 2+: Envío, gana 2 Solaris y +1 Influencia con su Facción de prioridad 1. Espadas: 2" }
+    research-station-1: &research { title: Estación de investigación, text: "Casilla de Combate. Recluta 2 tropas y las despliega. Espadas: 2" }
+    research-station-2: *research
+    research-station-2-duo: *research
+    research-station-2-solo: { title: Estación de investigación, text: "Con el módulo Bene Tleilax (Immortality), revela en su lugar la siguiente carta. Si no: casilla de Combate, recluta 2 tropas y las despliega. Espadas: 2" }
+    spice-refinery-1: &refinery { title: Refinería de especia, text: "Casilla de Combate. El Rival usa la habilidad de Anillo de sello de su carta de Rival. Espadas: 1" }
+    spice-refinery-2: *refinery
+    spice-refinery-3: *refinery
+    arrakeen-1: &arrakeen { title: Arrakeen, text: "Casilla de Combate. Recluta 1 tropa y la despliega. El Rival usa la habilidad de Anillo de sello de su carta de Rival. Espadas: 1" }
+    arrakeen-2: *arrakeen
+    sietch-tabr-1: &sietch { title: Sietch Tabr, text: "Sin 2+ de Influencia Fremen, revela la siguiente carta. Casilla de Combate. Toma una ficha de Garfios de Hacedor (si no tiene), recluta 1 tropa y la despliega, y gana 1 de agua. Espadas: 3" }
+    sietch-tabr-2: *sietch
+    sietch-tabr-3: *sietch
+    hagga-imperial-1: &basin { title: Cuenca de Hagga / Cuenca Imperial, text: "Casilla de Combate. Va a la que tenga más especia extra (la Cuenca de Hagga si hay empate); si ninguna tiene, revela la siguiente carta. Toma la especia extra. Si tiene Garfios de Hacedor, destruye el Muro Escudo; en la Cuenca de Hagga invoca entonces 1 gusano de arena si puede; si no, gana también la especia base. Espadas: 2" }
+    hagga-imperial-2: *basin
+    hagga-imperial-3: *basin
+    hagga-imperial-4: *basin
+    deep-desert-1: &deep { title: Desierto profundo, text: "Si el Desierto profundo no tiene especia extra, revela la siguiente carta. Casilla de Combate. Toma la especia extra; con Garfios de Hacedor invoca 2 gusanos de arena si puede; si no, gana también la especia base. Espadas: 2" }
+    deep-desert-2: *deep
+    reshuffle: { title: Rebarajar, text: "Baraja todas las cartas de la Casa Hagal en un mazo nuevo y revela la siguiente carta." }
+    ix-interstellar-shipping: { title: Transporte interestelar, text: "Solo con el módulo Losetas de Tecnología (si no, revela la siguiente carta). Con 2+ de Influencia Cofradía Espacial: mueve su Carguero dos veces. Si no, revela la siguiente carta. Espadas: 3" }
+    ix-interstellar-shipping-smuggling: { title: Transporte interestelar / Contrabando, text: "Solo con el módulo Losetas de Tecnología (si no, revela la siguiente carta). Con 2+ de Influencia Cofradía Espacial: Transporte interestelar, mueve su Carguero dos veces. Si no: Contrabando, mueve su Carguero una vez. Espadas: 2" }
+    ix-tech-negotiation-1: &technego { title: Negociación tecnológica, text: "Solo con el módulo Losetas de Tecnología (si no, revela la siguiente carta). Adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento; si no puede, coloca una tropa de su reserva en Ix como Negociador. Espadas: 0" }
+    ix-tech-negotiation-2: *technego
+    ix-dreadnought-1p-1: &dread1 { title: Acorazado, text: "Solo con el módulo Losetas de Tecnología (si no, revela la siguiente carta). Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado en su guarnición y adquiere Tecnología. Espadas: 3" }
+    ix-dreadnought-1p-2: *dread1
+    ix-dreadnought-2p-1: &dread2 { title: Acorazado, text: "Solo con el módulo Losetas de Tecnología (si no, revela la siguiente carta). Se ignora si ya tiene 2 acorazados. Pone en servicio un acorazado y recluta 2 tropas, en su guarnición. Espadas: 3" }
+    ix-dreadnought-2p-2: *dread2
+    imm-research-station: { title: Estación de investigación, text: "Solo con el módulo Bene Tleilax (si no, revela la siguiente carta). Casilla de Combate. Avanza 2 casillas en el track Tleilaxu. Espadas: 0" }
+    imm-tleilaxu-left: { title: Carthag (Tleilaxu), text: "Solo con el módulo Bene Tleilax (si no, revela la siguiente carta). Uprising no tiene Carthag: ignora la casilla y la tropa. Avanza 1 casilla en el track Tleilaxu y sustituye la carta de la izquierda de la fila Tleilaxu; luego revela otra carta para su Agente. Espadas: 0" }
+    imm-tleilaxu-right: { title: Carthag (Tleilaxu), text: "Solo con el módulo Bene Tleilax (si no, revela la siguiente carta). Uprising no tiene Carthag: ignora la casilla y la tropa. Avanza 1 casilla en el track Tleilaxu y sustituye la carta de la derecha de la fila Tleilaxu; luego revela otra carta para su Agente. Espadas: 0" }
+    imm-tleilaxu: { title: Carthag (Tleilaxu), text: "Solo con el módulo Bene Tleilax (si no, revela la siguiente carta). Uprising no tiene Carthag: ignora la casilla y la tropa. Avanza 1 casilla en el track Tleilaxu; luego revela otra carta para su Agente. Espadas: 0" }
+    tueks-sietch-1: &tuek { title: Sietch de Tuek, text: "Solo si un jugador usa a Esmar Tuek (si no, revela la siguiente carta). Si el Sietch de Tuek está libre y tiene especia extra, el Rival va allí y toma 1 de especia más la extra; si no, revela la siguiente carta. Espadas: 2" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Adquirir Tecnología, text: "Solo con el Módulo Tecnológico y sin las losetas de Tecnología de Rise of Ix (si no, revela la siguiente carta). Si el Rival tiene su Maestro de Espadas (Kota Odax: siempre), adquiere la loseta de Tecnología de la Casa Hagal más cara que pueda pagar, con 1 de especia de descuento. Luego revela otra carta para su Agente. Espadas: 1" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

@@ -10,66 +10,66 @@ intro: >
   Agent turn: reveal a card and send the Rival's Agent to the space it names. If that space is occupied (or the
   card does not apply), reveal the next one. The Rival ignores the space's costs and effects and only gains what the
   card says; on a Combat space it also deploys up to 2 troops from its garrison. Combat: for each Rival with troops
-  in the Conflict, reveal a card and add only its **swords** to its strength.
+  in the Conflict, reveal a card and add only its swords to its strength.
 reshuffle: true
 cards:
   # --- Base game, any player count ---
-  - { id: conspire-1, title: Conspire, text: "+1 Emperor Influence. Recruit 2 troops to its garrison. **Swords: 4**" }
-  - { id: conspire-2, title: Conspire, text: "+1 Emperor Influence. Recruit 2 troops to its garrison. **Swords: 4**" }
-  - { id: wealth-1, title: Wealth, text: "+1 Emperor Influence. **Swords: 3**" }
-  - { id: heighliner-1, title: Heighliner, text: "Combat space. +1 Spacing Guild Influence. Recruit 3 troops and deploy them. **Swords: 6**" }
-  - { id: foldspace-1, title: Foldspace, text: "+1 Spacing Guild Influence. **Swords: 1**" }
-  - { id: foldspace-2, title: Foldspace, text: "+1 Spacing Guild Influence. **Swords: 1**" }
-  - { id: selective-breeding-1, title: Selective Breeding, text: "+1 Bene Gesserit Influence. **Swords: 2**" }
-  - { id: selective-breeding-2, title: Selective Breeding, text: "+1 Bene Gesserit Influence. **Swords: 2**" }
-  - { id: secrets-1, title: Secrets, text: "+1 Bene Gesserit Influence. **Swords: 1**" }
-  - { id: hardy-warriors-1, title: Hardy Warriors, text: "Combat space. +1 Fremen Influence. Recruit 2 troops and deploy them. **Swords: 5**" }
-  - { id: stillsuits-1, title: Stillsuits, text: "Combat space. +1 Fremen Influence. **Swords: 4**" }
-  - { id: stillsuits-2, title: Stillsuits, text: "Combat space. +1 Fremen Influence. **Swords: 4**" }
-  - { id: rally-troops-1, title: Rally Troops, text: "Recruit 4 troops to its garrison. **Swords: 3**", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
-  - { id: rally-troops-2, title: Rally Troops, text: "Recruit 4 troops to its garrison. **Swords: 3**", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
-  - { id: hall-of-oratory-1, title: Hall of Oratory, text: "Recruit 1 troop to its garrison. **Swords: 0**", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
-  - { id: hall-of-oratory-2, title: Hall of Oratory, text: "Recruit 1 troop to its garrison. **Swords: 0**", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: conspire-1, title: Conspire, text: "+1 Emperor Influence. Recruit 2 troops to its garrison. Swords: 4" }
+  - { id: conspire-2, title: Conspire, text: "+1 Emperor Influence. Recruit 2 troops to its garrison. Swords: 4" }
+  - { id: wealth-1, title: Wealth, text: "+1 Emperor Influence. Swords: 3" }
+  - { id: heighliner-1, title: Heighliner, text: "Combat space. +1 Spacing Guild Influence. Recruit 3 troops and deploy them. Swords: 6" }
+  - { id: foldspace-1, title: Foldspace, text: "+1 Spacing Guild Influence. Swords: 1" }
+  - { id: foldspace-2, title: Foldspace, text: "+1 Spacing Guild Influence. Swords: 1" }
+  - { id: selective-breeding-1, title: Selective Breeding, text: "+1 Bene Gesserit Influence. Swords: 2" }
+  - { id: selective-breeding-2, title: Selective Breeding, text: "+1 Bene Gesserit Influence. Swords: 2" }
+  - { id: secrets-1, title: Secrets, text: "+1 Bene Gesserit Influence. Swords: 1" }
+  - { id: hardy-warriors-1, title: Hardy Warriors, text: "Combat space. +1 Fremen Influence. Recruit 2 troops and deploy them. Swords: 5" }
+  - { id: stillsuits-1, title: Stillsuits, text: "Combat space. +1 Fremen Influence. Swords: 4" }
+  - { id: stillsuits-2, title: Stillsuits, text: "Combat space. +1 Fremen Influence. Swords: 4" }
+  - { id: rally-troops-1, title: Rally Troops, text: "Recruit 4 troops to its garrison. Swords: 3", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: rally-troops-2, title: Rally Troops, text: "Recruit 4 troops to its garrison. Swords: 3", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: hall-of-oratory-1, title: Hall of Oratory, text: "Recruit 1 troop to its garrison. Swords: 0", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: hall-of-oratory-2, title: Hall of Oratory, text: "Recruit 1 troop to its garrison. Swords: 0", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
   # Base Carthag cards: replaced by Immortality's in a solo game only (Immortality's cards are solo-only).
-  - { id: carthag-1, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { withoutExpansion: dune-imperium-immortality-2022 } }
-  - { id: carthag-2, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { withoutExpansion: dune-imperium-immortality-2022 } }
-  - { id: carthag-3, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { withoutExpansion: dune-imperium-immortality-2022 } }
-  - { id: carthag-2p-1, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
-  - { id: carthag-2p-2, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
-  - { id: carthag-2p-3, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 0**", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
-  - { id: harvest-spice-1, title: Harvest Spice, text: &harvest "Combat space. Goes to the free Maker space (Imperial Basin, Hagga Basin, The Great Flat) with the most bonus spice (most total spice if tied); with no bonus spice on a free Maker space, reveal the next card. Solo: the Rival takes all the spice there. Two players: return the bonus spice to the bank. **Swords: 2**" }
+  - { id: carthag-1, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { withoutExpansion: dune-imperium-immortality-2022 } }
+  - { id: carthag-2, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { withoutExpansion: dune-imperium-immortality-2022 } }
+  - { id: carthag-3, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { withoutExpansion: dune-imperium-immortality-2022 } }
+  - { id: carthag-2p-1, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
+  - { id: carthag-2p-2, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
+  - { id: carthag-2p-3, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Swords: 0", when: { expansion: dune-imperium-immortality-2022, players: { min: 2 } } }
+  - { id: harvest-spice-1, title: Harvest Spice, text: &harvest "Combat space. Goes to the free Maker space (Imperial Basin, Hagga Basin, The Great Flat) with the most bonus spice (most total spice if tied); with no bonus spice on a free Maker space, reveal the next card. Solo: the Rival takes all the spice there. Two players: return the bonus spice to the bank. Swords: 2" }
   - { id: harvest-spice-2, title: Harvest Spice, text: *harvest }
   - { id: harvest-spice-3, title: Harvest Spice, text: *harvest }
   - { id: harvest-spice-4, title: Harvest Spice, text: *harvest }
   - { id: harvest-spice-5, title: Harvest Spice, text: *harvest }
   # --- Base game, solo only (marked 1P) ---
-  - { id: arrakeen-1p-1, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's **Signet Ring** ability. **Swords: 1**", when: { players: { max: 1 } } }
-  - { id: arrakeen-1p-2, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's **Signet Ring** ability. **Swords: 1**", when: { players: { max: 1 } } }
-  - { id: arrakeen-1p-3, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's **Signet Ring** ability. **Swords: 1**", when: { players: { max: 1 } } }
+  - { id: arrakeen-1p-1, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's Signet Ring ability. Swords: 1", when: { players: { max: 1 } } }
+  - { id: arrakeen-1p-2, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's Signet Ring ability. Swords: 1", when: { players: { max: 1 } } }
+  - { id: arrakeen-1p-3, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. The Rival uses its Leader's Signet Ring ability. Swords: 1", when: { players: { max: 1 } } }
   # --- Base game, two players only (marked 2P) ---
-  - { id: arrakeen-2p-1, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 1**", when: { players: { min: 2 } } }
-  - { id: arrakeen-2p-2, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 1**", when: { players: { min: 2 } } }
-  - { id: arrakeen-2p-3, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. **Swords: 1**", when: { players: { min: 2 } } }
+  - { id: arrakeen-2p-1, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. Swords: 1", when: { players: { min: 2 } } }
+  - { id: arrakeen-2p-2, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. Swords: 1", when: { players: { min: 2 } } }
+  - { id: arrakeen-2p-3, title: Arrakeen, text: "Combat space. Recruit 1 troop and deploy it. Swords: 1", when: { players: { min: 2 } } }
   - { id: reshuffle, title: Reshuffle, text: "Shuffle every House Hagal card into a new deck, then reveal the next card.", reshuffle: true, when: { players: { min: 2 } } }
   # --- Rise of Ix ---
-  - { id: interstellar-shipping, title: Interstellar Shipping, text: "With 2+ Spacing Guild Influence: move its Freighter twice. Otherwise, reveal the next card. **Swords: 3**", expansion: dune-imperium-rise-of-ix-2022 }
-  - { id: interstellar-shipping-foldspace, title: Interstellar Shipping / Foldspace, text: "With 2+ Spacing Guild Influence: Interstellar Shipping, move its Freighter twice. Otherwise: Foldspace, +1 Spacing Guild Influence. **Swords: 2**", expansion: dune-imperium-rise-of-ix-2022 }
-  - { id: interstellar-shipping-smuggling, title: Interstellar Shipping / Smuggling, text: "With 2+ Spacing Guild Influence: Interstellar Shipping, move its Freighter twice. Otherwise: Smuggling, move its Freighter once. **Swords: 2**", expansion: dune-imperium-rise-of-ix-2022 }
-  - { id: tech-negotiation-1, title: Tech Negotiation, text: "Acquire the most expensive House Hagal Tech tile it can, with a 1-spice discount; if it can't, it places a troop from its supply on Ix as a Negotiator. **Swords: 0**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
-  - { id: tech-negotiation-2, title: Tech Negotiation, text: "Acquire the most expensive House Hagal Tech tile it can, with a 1-spice discount; if it can't, it places a troop from its supply on Ix as a Negotiator. **Swords: 0**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
-  - { id: dreadnought-1p-1, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought to its garrison and Acquire Tech. **Swords: 3**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
-  - { id: dreadnought-1p-2, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought to its garrison and Acquire Tech. **Swords: 3**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
-  - { id: dreadnought-2p-1, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought and recruit 2 troops, to its garrison. **Swords: 3**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
-  - { id: dreadnought-2p-2, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought and recruit 2 troops, to its garrison. **Swords: 3**", expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
+  - { id: interstellar-shipping, title: Interstellar Shipping, text: "With 2+ Spacing Guild Influence: move its Freighter twice. Otherwise, reveal the next card. Swords: 3", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: interstellar-shipping-foldspace, title: Interstellar Shipping / Foldspace, text: "With 2+ Spacing Guild Influence: Interstellar Shipping, move its Freighter twice. Otherwise: Foldspace, +1 Spacing Guild Influence. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: interstellar-shipping-smuggling, title: Interstellar Shipping / Smuggling, text: "With 2+ Spacing Guild Influence: Interstellar Shipping, move its Freighter twice. Otherwise: Smuggling, move its Freighter once. Swords: 2", expansion: dune-imperium-rise-of-ix-2022 }
+  - { id: tech-negotiation-1, title: Tech Negotiation, text: "Acquire the most expensive House Hagal Tech tile it can, with a 1-spice discount; if it can't, it places a troop from its supply on Ix as a Negotiator. Swords: 0", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: tech-negotiation-2, title: Tech Negotiation, text: "Acquire the most expensive House Hagal Tech tile it can, with a 1-spice discount; if it can't, it places a troop from its supply on Ix as a Negotiator. Swords: 0", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: dreadnought-1p-1, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought to its garrison and Acquire Tech. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: dreadnought-1p-2, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought to its garrison and Acquire Tech. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { max: 1 } } }
+  - { id: dreadnought-2p-1, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought and recruit 2 troops, to its garrison. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
+  - { id: dreadnought-2p-2, title: Dreadnought, text: "Skip if it already has 2 dreadnoughts. Commission a dreadnought and recruit 2 troops, to its garrison. Swords: 3", expansion: dune-imperium-rise-of-ix-2022, when: { players: { min: 2 } } }
   # --- Immortality (solo only) ---
-  - { id: research-station, title: Research Station, text: "Combat space. Advance 2 spaces on the Tleilaxu track. **Swords: 0**", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
-  - { id: carthag-tleilaxu-left, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. Remove the **left** card of the Tleilaxu Row and replace it. **Swords: 0**", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
-  - { id: carthag-tleilaxu-right, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. Remove the **right** card of the Tleilaxu Row and replace it. **Swords: 0**", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
-  - { id: carthag-tleilaxu, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. **Swords: 0**", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: research-station, title: Research Station, text: "Combat space. Advance 2 spaces on the Tleilaxu track. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: carthag-tleilaxu-left, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. Remove the left card of the Tleilaxu Row and replace it. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: carthag-tleilaxu-right, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. Remove the right card of the Tleilaxu Row and replace it. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
+  - { id: carthag-tleilaxu, title: Carthag, text: "Combat space. Recruit 1 troop and deploy it. Advance 1 space on the Tleilaxu track. Swords: 0", expansion: dune-imperium-immortality-2022, when: { players: { max: 1 } } }
   # --- Bloodlines ---
-  - { id: tueks-sietch-1, title: "Tuek's Sietch", text: &tuek "Only if a player uses Esmar Tuek (otherwise reveal the next card). If Tuek's Sietch is free and holds bonus spice, the Rival goes there: solo, it takes 1 spice plus the bonus; two players, the bonus returns to the bank. Otherwise reveal the next card. **Swords: 2**", expansion: dune-imperium-bloodlines-2025 }
+  - { id: tueks-sietch-1, title: "Tuek's Sietch", text: &tuek "Only if a player uses Esmar Tuek (otherwise reveal the next card). If Tuek's Sietch is free and holds bonus spice, the Rival goes there: solo, it takes 1 spice plus the bonus; two players, the bonus returns to the bank. Otherwise reveal the next card. Swords: 2", expansion: dune-imperium-bloodlines-2025 }
   - { id: tueks-sietch-2, title: "Tuek's Sietch", text: *tuek, expansion: dune-imperium-bloodlines-2025 }
-  - { id: acquire-tech-1, title: Acquire Tech, text: &tech "Only with the Tech Module (otherwise reveal the next card). If the Rival has its Swordmaster, it acquires the most expensive House Hagal Tech tile it can, with a 1-spice discount. Then reveal the next card for its Agent. **Swords: 1**", expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 }, withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: acquire-tech-1, title: Acquire Tech, text: &tech "Only with the Tech Module (otherwise reveal the next card). If the Rival has its Swordmaster, it acquires the most expensive House Hagal Tech tile it can, with a 1-spice discount. Then reveal the next card for its Agent. Swords: 1", expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 }, withoutExpansion: dune-imperium-rise-of-ix-2022 } }
   - { id: acquire-tech-2, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 }, withoutExpansion: dune-imperium-rise-of-ix-2022 } }
   - { id: acquire-tech-3, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 }, withoutExpansion: dune-imperium-rise-of-ix-2022 } }
   - { id: acquire-tech-4, title: Acquire Tech, text: *tech, expansion: dune-imperium-bloodlines-2025, when: { players: { max: 1 }, withoutExpansion: dune-imperium-rise-of-ix-2022 } }
