@@ -63,9 +63,15 @@ export interface GameRelationDecl {
 }
 
 /** Automas a player can pick: the game's own first, then the ones brought by modules */
+/** Player range and seats of an automa, only the fields it sets */
+const automaSeating = (a: AutomaDef): Pick<AutomaChoice, 'players' | 'seats'> => ({
+  ...(a.players && { players: a.players }),
+  ...(a.seats !== undefined && { seats: a.seats }),
+});
+
 export const automaChoices = (g: LoadedGame): AutomaChoice[] => [
-  ...(g.automa ? [{ name: g.automa.name }] : []),
-  ...Object.entries(g.moduleAutomas).map(([module, a]) => ({ module, name: a.name })),
+  ...(g.automa ? [{ name: g.automa.name, ...automaSeating(g.automa) }] : []),
+  ...Object.entries(g.moduleAutomas).map(([module, a]) => ({ module, name: a.name, ...automaSeating(a) })),
 ];
 
 /** Les versions d'un jeu, une par langue de l'app. */
@@ -449,6 +455,8 @@ export function extendGameAutoma(game: AutomaDef, module: AutomaDef): AutomaDef 
     ...game,
     name: module.name,
     intro: module.intro ?? game.intro,
+    players: module.players ?? game.players,
+    seats: module.seats ?? game.seats,
     cards: [...game.cards, ...module.cards],
   };
 }

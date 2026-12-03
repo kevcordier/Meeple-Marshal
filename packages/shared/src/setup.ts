@@ -1,4 +1,4 @@
-import type { Condition, SetupChoice } from './game.js';
+import type { AutomaChoice, Condition, SetupChoice } from './game.js';
 
 /**
  * Règles de mise en place partagées entre l'API (tirage) et le front (formulaire de choix),
@@ -57,3 +57,13 @@ export const available = (item: { expansion?: string }, expansions: string[]) =>
 /** Nombre d'éléments à tirer pour une étape `choose` (perPlayer est prioritaire sur count). */
 export const choiceSlots = (choose: SetupChoice, players: number) =>
   choose.perPlayer ? choose.perPlayer * players : (choose.count ?? 1);
+
+/** Can this automa be played with `players` human players? (`automa.yml` → `players`, absent = any count) */
+export const automaPlays = (automa: Pick<AutomaChoice, 'players'>, players: number): boolean =>
+  matches(automa.players ? { players: automa.players } : undefined, players, []);
+
+/** How many seats the automa takes in the turn order with `players` human players (`automa.yml` → `seats`, default 1) */
+export function automaSeats(automa: Pick<AutomaChoice, 'seats'>, players: number): number {
+  const seats = automa.seats ?? 1;
+  return typeof seats === 'number' ? seats : (seats[String(players)] ?? 1);
+}

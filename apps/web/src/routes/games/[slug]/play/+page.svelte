@@ -6,15 +6,18 @@
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import {
 		clearSession,
+		humanCount,
 		lastColors,
 		lastPlayers,
 		loadSession,
 		rememberPlayers,
 		saveSession,
 		sessionPhase,
+		type AutomaOptions,
 		type GameSession
 	} from '#lib/session.ts';
 	import { defaultColor } from '#lib/colors.ts';
+	import { automaPlays } from '@ubc/shared';
 	import { untrack } from 'svelte';
 	import type { PageProps } from './$types';
 
@@ -43,8 +46,13 @@
 	}
 	let names = $state(defaultNames());
 	let colors = $state(defaultColors());
+	/** Automa seats in the turn order, aligned with `names` (seated by the form when the automa is on) */
+	let bots = $state<boolean[]>([]);
 	let expansions = $state<string[]>([]);
 	let choices = $state<Record<string, string[]>>({});
+	/** Automa played or not, and its options: on by default */
+	const defaultAutoma = (): { on: boolean; options: AutomaOptions } => ({ on: true, options: { counts: {} } });
+	let automa = $state(defaultAutoma());
 	/** Draft restored from a session: keep its expansions instead of the owned ones */
 	let restored = $state(false);
 
@@ -64,20 +72,28 @@
 	function create(request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) {
 		const players = names.map((n, i) => n.trim() || t('common.player', { n: i + 1 }));
 		const playerColors = players.map((_, i) => colors[i] ?? defaultColor(i));
-		rememberPlayers(players, playerColors);
+		const seats = players.map((_, i) => !!bots[i]);
+		// the next game is prefilled with the human players only
+		rememberPlayers(players.filter((_, i) => !seats[i]), playerColors.filter((_, i) => !seats[i]));
+		// Set up in the game mode step only when the game's automa can be played with this many players
+		const own = game.automas?.find((a) => !a.module);
+		const humans = humanCount({ players, bots: seats });
+		const automaSetup = own && automaPlays(own, humans) ? $state.snapshot(automa) : undefined;
 		session = {
 			slug: game.slug,
 			phase: 'setup',
 			setup: { choices: request.choices, done: [] },
 			players,
 			colors: playerColors,
+			...(seats.some(Boolean) && { bots: seats }),
 			first: 0,
 			current: 0,
 			passed: [],
 			round: 1,
 			startedAt: Date.now(),
 			pausedMs: 0,
-			expansions: [...expansions]
+			expansions: [...expansions],
+			automaSetup
 		};
 		if (request.skipSetup) start();
 	}
@@ -95,7 +111,9 @@
 		if (!session) return;
 		names = [...session.players];
 		colors = [...(session.colors ?? colors)];
+		bots = [...(session.bots ?? [])];
 		expansions = [...session.expansions];
+		if (session.automaSetup) automa = structuredClone($state.snapshot(session.automaSetup));
 		choices = Object.fromEntries(
 			Object.entries(session.setup?.choices ?? {}).map(([id, slots]) => [id, slots.map((s) => s ?? '')])
 		);
@@ -110,8 +128,10 @@
 		session = undefined;
 		names = defaultNames();
 		colors = defaultColors();
+		bots = [];
 		restored = false;
 		choices = {};
+		automa = defaultAutoma();
 	}
 </script>
 
@@ -124,12 +144,12 @@
 </ol>
 
 {#if !session}
-	<GameConfigForm {game} bind:names bind:colors bind:expansions bind:choices keepSelection={restored} onsubmit={create} />
+	<GameConfigForm {game} bind:names bind:colors bind:bots bind:expansions bind:choices bind:automa keepSelection={restored} onsubmit={create} />
 {:else if phase === 'setup' && game.setup && session.setup}
 	<SetupChecklist
 		{game}
-		players={session.players}
-		colors={session.colors}
+		players={session.players.filter((_, i) => !session!.bots?.[i])}
+		colors={session.colors?.filter((_, i) => !session!.bots?.[i])}
 		expansions={session.expansions}
 		bind:progress={session.setup}
 		bind:modules={session.modules}

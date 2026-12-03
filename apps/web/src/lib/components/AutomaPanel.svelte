@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
+	import AutomaOptionsPicker from '#lib/components/AutomaOptions.svelte';
 	import FlipDeckPanel from '#lib/components/FlipDeckPanel.svelte';
 	import RoundDrawPanel from '#lib/components/RoundDrawPanel.svelte';
 	import { onLocaleChange, t, tn } from '#lib/i18n/index.svelte.ts';
-	import type { AutomaProgress } from '#lib/session.ts';
+	import type { AutomaOptions, AutomaProgress } from '#lib/session.ts';
 	import { roundDrawDeal } from '@ubc/shared';
 	import { untrack } from 'svelte';
 
@@ -16,6 +17,7 @@
 		expansions,
 		module,
 		players = 1,
+		preset,
 		progress = $bindable()
 	}: {
 		slug: string;
@@ -24,6 +26,8 @@
 		module?: string;
 		/** Human player count: cards with a `when` on players are dealt for it (1 on the Solo tab) */
 		players?: number;
+		/** Options picked in the game mode step: the deck starts with them at once (card deck), no picker shown */
+		preset?: AutomaOptions;
 		progress?: AutomaProgress;
 	} = $props();
 
@@ -31,11 +35,8 @@
 	let deck = $state<Deck>();
 	let error = $state('');
 
-	/** Difficulty picked before starting: variant id → how many cards are dealt in it */
-	let counts = $state<Record<string, number>>({});
-	/** Round draw (rival objectives) picked before starting: used or not (optional ones start off), cards per round */
-	let useDraw = $state<boolean>();
-	let drawCount = $state<number>();
+	/** Difficulty and round draw (rival objectives) picked before starting, kept for a restart */
+	let options = $state<AutomaOptions>(untrack(() => $state.snapshot(preset) ?? { counts: {} }));
 
 	async function load(seed?: number, variants?: Record<string, string>, counts?: Record<string, number>): Promise<Deck | undefined> {
 		error = '';
@@ -53,20 +54,25 @@
 	});
 
 	async function start() {
-		const d = await load(undefined, undefined, $state.snapshot(counts));
+		const d = await load(undefined, undefined, $state.snapshot(options.counts));
 		if (!d) return;
 		const def = d.roundDraw;
-		const count = drawCount ?? def?.count ?? 0;
-		const draw = def && (useDraw ?? !def.optional) ? { count, state: roundDrawDeal(def, count, Math.random) } : undefined;
+		const count = options.drawCount ?? def?.count ?? 0;
+		const draw = def && (options.useDraw ?? !def.optional) ? { count, state: roundDrawDeal(def, count, Math.random) } : undefined;
 		progress = { seed: d.seed, index: -1, turn: 0, variants: d.variants, draw };
 	}
 
 	// Not started yet: the definition is loaded at once (flip deck: the panel asks for the starting counters; card deck:
-	// the difficulty and round-draw options), and again when the expansions change (they decide the options offered)
+	// the difficulty and round-draw options), and again when the expansions change (they decide the options offered).
+	// Options picked in the game mode step: a card deck starts right away with them.
 	const expansionsKey = $derived(expansions.join(','));
 	$effect(() => {
 		void expansionsKey;
-		if (!untrack(() => progress)) untrack(() => load());
+		if (untrack(() => progress)) return;
+		untrack(async () => {
+			const d = await load();
+			if (preset && d && !d.flipDeck && !progress) await start();
+		});
 	});
 	const flipDeck = $derived(deck?.flipDeck);
 
@@ -99,11 +105,6 @@
 	const card = $derived(deck && progress && progress.index >= 0 ? deck.cards[progress.index] : undefined);
 	const remaining = $derived(deck && progress ? deck.cards.length - progress.index - 1 : 0);
 	const variantOf = (id?: string) => deck?.difficulty?.variants.find((v) => v.id === id);
-	/** Cards still free for a variant picker: the cards with a variant minus those already taken by the other pickers */
-	const pickable = (id: string, max: number) => {
-		const others = Object.entries(counts).reduce((n, [v, c]) => (v === id ? n : n + c), 0);
-		return Math.min(max, (deck?.difficulty?.cards ?? 0) - others);
-	};
 	/** Total difficulty level: sum of each variant's points × cards */
 	const level = (byVariant: Record<string, number>) =>
 		Object.entries(byVariant).reduce((n, [v, c]) => n + (variantOf(v)?.points ?? 0) * c, 0);
@@ -140,30 +141,8 @@
 {:else}
 <div class="stack automa">
 	<div class="row">
-		{#if deck?.difficulty && !progress}
-			{#each deck.difficulty.variants as v (v.id)}
-				<label class="row">
-					{v.label}
-					<select bind:value={() => counts[v.id] ?? 0, (n) => (counts = { ...counts, [v.id]: Number(n) })}>
-						{#each Array.from({ length: pickable(v.id, v.max) + 1 }, (_, i) => i) as n (n)}<option value={n}>{n}</option>{/each}
-					</select>
-				</label>
-			{/each}
-			<span class="muted">{t('solo.level', { label: deck.difficulty.label, n: level(counts) })}</span>
-		{/if}
-		{#if deck?.roundDraw && !progress}
-			{@const rd = deck.roundDraw}
-			{#if rd.optional}
-				<label class="row"><input type="checkbox" bind:checked={() => useDraw ?? false, (v) => (useDraw = v)} /> {t('solo.draw.use', { label: rd.label })}</label>
-			{/if}
-			{#if (useDraw ?? !rd.optional) && rd.counts.length > 1}
-				<label class="row">
-					{t('solo.draw.count')}
-					<select bind:value={() => drawCount ?? rd.count, (n) => (drawCount = Number(n))}>
-						{#each rd.counts as n (n)}<option value={n}>{n}</option>{/each}
-					</select>
-				</label>
-			{/if}
+		{#if deck && !progress && !preset}
+			<AutomaOptionsPicker {deck} bind:options />
 		{/if}
 		<button class:ghost={!!progress} onclick={start}>{progress ? t('solo.restart') : t('solo.start')}</button>
 	</div>

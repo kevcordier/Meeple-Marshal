@@ -240,6 +240,10 @@ export const automaYml = z
   .object({
     name: z.string(),
     intro: z.string().optional(),
+    /** Human player counts the automa is played with (absent: any count) */
+    players: range.partial().optional(),
+    /** Seats it takes in the turn order: one number, or per human player count (`{ 1: 2, 2: 1 }`) */
+    seats: z.union([z.int().nonnegative(), z.record(z.string().regex(/^\d+$/), z.int().nonnegative())]).optional(),
     reshuffle: z.boolean().default(true),
     cards: z
       .array(

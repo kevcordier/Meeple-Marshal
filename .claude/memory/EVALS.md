@@ -978,3 +978,20 @@
   2 3 4"; 3 objectives dealt; "L'automa d'abord" gives 2 points, "Vous d'abord" none, "Remplacer" swaps an open one;
   at the next round (deck run out) 3 new objectives, points kept (2). BLK-025 found and fixed on the way.
 - Not done: de/es game texts (UI keys are translated in the 4 languages).
+
+### 2026-12-01 — Automa setup in the game mode step (ADR-042)
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 297 tests, incl. new `automa-players.spec.ts`) · pnpm check: ✅ (0 errors,
+  2 pre-existing warnings) · `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Manual (worktree dev servers on 3311/5311, in-memory storage, fr, *Play* page): Arnak 1 player shows "Jouer avec
+  l'automa : Expédition rivale" + red tiles picker; 3 red tiles then "Lancer la partie" → deck started at
+  "Difficulté : 3". Dune: block at 1 and 2 players, not at 3; Arnak 2 players: no block. Dune 2 players unticked →
+  no automa section in game, `automaSetup.on: false` saved.
+- Not done: setup-checklist path (same `create` code) and Twisted Paths options (purple, objectives) only by code reading.
+
+### 2026-12-01 — Automa seats in the player list
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 299 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings) ·
+  `pnpm --filter api test:e2e`: ✅ (17) · `pnpm --filter api lint`: ✅.
+- Manual (worktree dev servers 3311/5311, fr): Dune 1 player → "Joueur 1, 🤖 Cortana, 🤖 K-2SO"; 2 players → one robot;
+  3 → none; Arnak 1 → one robot, 2 → none. Dune: adding a 2nd human drops to 1 robot, unticking the automa removes
+  it, ticking adds a new one; robot moved first/last, Joueur 2's leader follows; setup shows 2 human leader picks;
+  game turn order "Joueur 1, Joueur 2, 🤖 Robby" with the Automa panel.

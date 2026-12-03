@@ -4,6 +4,8 @@
 # implementation (github.com/Chatanga/DuneImmorality, scripts/modules/Deck.lua and HagalCard.lua).
 # Each physical card is one entry (ids suffixed -1, -2…).
 name: House Hagal
+players: { max: 2 }   # 1 player (2 Rivals) or 2 players (House Hagal as a third)
+seats: { 1: 2, 2: 1 }  # seats in the turn order: 2 Rivals solo, House Hagal at 2 players
 intro: >
   Agent turn: reveal a card and send the Rival's Agent to the space it names. If that space is occupied (or the
   card does not apply), reveal the next one. The Rival ignores the space's costs and effects and only gains what the

@@ -688,3 +688,20 @@
   Web: `RoundDrawPanel.svelte` (who completed each card first, undo, replace, automa points).
 - Consequences: + any "per-round goals" automa is data. − the "first objective worth 4" tweak is not modelled; a new
   round is detected by the deck running out, which fits Arnak (the rival plays its whole stack each round).
+
+### ADR-042 — Automa player count and setup in the game mode step
+- Context: the automa (Arnak's rival, Dune's House Hagal) only applies to some player counts (Arnak: solo; Dune:
+  1–2 players), yet the *Play* page showed it at any count, and its options (difficulty, round draw) were only picked
+  in game.
+- Decision: optional `players: { min, max }` in `automa.yml` (absent = any count), served in `AutomaChoice.players`,
+  inherited by `extendsGame` module automas; `automaPlays` helper in `@ubc/shared`. The game mode step
+  (`GameConfigForm`) shows an Automa block (on by default + `AutomaOptions` pickers) when the game's own automa plays
+  with the current player count; the choice goes to `GameSession.automaSetup`, the in-game `AutomaPanel` starts the
+  deck at once with those options (`preset`), and no automa is shown when turned off or out of range.
+- Consequences: + per-count automas are data. − a module automa (scenario) drawn at setup uses the game automa's
+  options (fine for `extendsGame`; flip decks still ask their counters in game).
+- Update (automa seats): `seats` in `automa.yml` (number or per human count, default 1; Dune `{ 1: 2, 2: 1 }`) and
+  `automaSeats`. With the automa on, the form adds that many rows to the turn order, named after famous robots / AIs
+  (`apps/web/src/lib/robots.ts`), kept in `GameSession.bots` (aligned with `players`): they play in the turn order and
+  are on the score sheet, while the setup, aids and deck count humans only (`humanCount`); per-player choices are for
+  humans only; remembered names skip them.

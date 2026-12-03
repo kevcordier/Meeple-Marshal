@@ -5,11 +5,13 @@
 
 	/**
 	 * Player names in turn order, each with a colour (several players may share one: teams).
-	 * `colors[i]` belongs to `players[i]`: both lists move together.
+	 * `colors[i]` belongs to `players[i]`: both lists move together, and so does `bots` (automa seats: shown with a
+	 * robot badge, never removed here, not counted in `min` / `max`).
 	 */
 	let {
 		players = $bindable(),
 		colors = $bindable(),
+		bots = $bindable([]),
 		min,
 		max,
 		onreorder,
@@ -17,6 +19,9 @@
 	}: {
 		players: string[];
 		colors: string[];
+		/** Automa seats (`bots[i]` for `players[i]`); missing entries are human players */
+		bots?: boolean[];
+		/** Human players bounds */
 		min: number;
 		max: number;
 		/** New order as old indices (`indices[newIndex] = oldIndex`), so per-player data can follow */
@@ -32,8 +37,10 @@
 	function reorder(indices: number[]) {
 		const names = indices.map((i) => players[i]);
 		const cols = indices.map((i) => colors[i] ?? defaultColor(i));
+		const robots = indices.map((i) => !!bots[i]);
 		players = names;
 		colors = cols;
+		bots = robots;
 		picking = undefined;
 		onreorder?.(indices);
 	}
@@ -59,8 +66,11 @@
 	function add() {
 		const free = PLAYER_COLORS.find((c) => !colors.includes(c.id))?.id ?? defaultColor(players.length);
 		colors = [...players.map((_, i) => colors[i] ?? defaultColor(i)), free];
-		players = [...players, t('common.player', { n: players.length + 1 })];
+		bots = [...players.map((_, i) => !!bots[i]), false];
+		players = [...players, t('common.player', { n: humans + 1 })];
 	}
+
+	const humans = $derived(players.filter((_, i) => !bots[i]).length);
 
 	const remove = (i: number) => reorder(players.map((_, k) => k).filter((k) => k !== i));
 
@@ -88,11 +98,12 @@
 					aria-label={t('play.pickColor', { name, color: colorName(color) })}
 					title={colorName(color)}>{i + 1}</button
 				>
+				{#if bots[i]}<span class="bot" title={t('play.automaSeat')} aria-label={t('play.automaSeat')}>🤖</span>{/if}
 				<input bind:value={players[i]} required aria-label={t('score.playerName', { n: i + 1 })} />
 				{#if extra}<span class="extra row">{@render extra(i)}</span>{/if}
 				<button type="button" class="ghost icon" onclick={() => move(i, -1)} disabled={i === 0} aria-label={t('play.moveUp', { name })}>↑</button>
 				<button type="button" class="ghost icon" onclick={() => move(i, 1)} disabled={i === players.length - 1} aria-label={t('play.moveDown', { name })}>↓</button>
-				{#if players.length > min}
+				{#if !bots[i] && humans > min}
 					<button type="button" class="ghost icon" onclick={() => remove(i)} aria-label={t('play.remove', { name })}>✕</button>
 				{/if}
 			</div>
@@ -116,7 +127,7 @@
 	{/each}
 </ol>
 <div class="row">
-	{#if players.length < max}
+	{#if humans < max}
 		<button type="button" class="ghost" onclick={add}>{t('score.addPlayer')}</button>
 	{/if}
 	{#if players.length > 1}
@@ -159,5 +170,6 @@
 		border: 2px solid var(--border);
 	}
 	.swatch[aria-checked='true'] { outline: 2px solid var(--text); outline-offset: 2px; }
+	.bot { flex: none; font-size: 1.1rem; }
 	.icon { padding: 0.3rem 0.6rem; }
 </style>

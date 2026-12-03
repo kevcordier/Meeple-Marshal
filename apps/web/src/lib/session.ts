@@ -15,6 +15,16 @@ export interface AutomaProgress {
 	flip?: FlipDeckState;
 }
 
+/** Automa options picked before it starts (difficulty, round draw), in the game mode step or the automa panel. */
+export interface AutomaOptions {
+	/** Difficulty variant id → how many cards are dealt in it */
+	counts: Record<string, number>;
+	/** Round draw (rival objectives) used; absent = its default (an optional one is off) */
+	useDraw?: boolean;
+	/** Round-draw cards dealt per round; absent = its default count */
+	drawCount?: number;
+}
+
 /** Where a session stands: setup checklist first (optional), then the game itself. */
 export type SessionPhase = 'setup' | 'playing';
 
@@ -57,6 +67,11 @@ export interface GameSession {
 	setup?: SetupProgress;
 	/** Noms dans l'ordre du tour (le premier commence la manche 1) */
 	players: string[];
+	/**
+	 * Seats played by the automa (`bots[i]` for `players[i]`): in the turn order and on the score sheet, but not
+	 * counted as players for the setup, the game aids or the automa deck (see `humanCount`)
+	 */
+	bots?: boolean[];
 	/** Colour id of each player (`colors[i]` belongs to `players[i]`), see lib/colors.ts; shared colour = team */
 	colors?: string[];
 	/** Index (dans `players`) du premier joueur de la manche en cours */
@@ -78,6 +93,11 @@ export interface GameSession {
 	/** Modules tirés à la mise en place : la recherche de règles s'y limite */
 	modules?: string[];
 	automa?: AutomaProgress;
+	/**
+	 * Automa set up in the game mode step: `on: false` = played without it; `options` start it as soon as the game
+	 * starts. Absent (sessions saved before) = the automa panel asks for its options in game.
+	 */
+	automaSetup?: { on: boolean; options: AutomaOptions };
 	/** Live round scores, for games whose score.yml has `rounds` */
 	tracker?: RoundTracker;
 }
@@ -105,6 +125,9 @@ function write(key: string, value: unknown) {
 		// stockage plein ou désactivé : la partie continue sans être sauvegardée
 	}
 }
+
+/** Human players only: what the setup, the game aids and the automa deck count as players */
+export const humanCount = (s: Pick<GameSession, 'players' | 'bots'>) => s.players.filter((_, i) => !s.bots?.[i]).length;
 
 export const loadSession = (slug: string) => read<GameSession>(sessionKey(slug));
 export const saveSession = (session: GameSession) => write(sessionKey(session.slug), session);
