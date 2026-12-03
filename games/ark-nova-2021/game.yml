@@ -8,7 +8,6 @@ solo: true
 complexity: hard   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: null
 website: https://feuerland-spiele.de/en/games/arche-nova/
-coverCredit: Box art © Feuerland Spiele
 description: >
   Plan and build a modern, scientifically managed zoo. Build enclosures, house
   animals from five continents, hire sponsors and support conservation projects.
@@ -26,4 +25,4 @@ tags: [strategy, animals, engine-building, hand-management, tile-placement, set-
 # Rules sources: Feuerland English rulebook v1.0; Marine Worlds: Feuerland German rulebook V1
 # ("Arche Nova: Wasserwelten", feuerland-spiele.de); RulesPal FAQ.
 expansions:
-  - { id: marine-worlds, name: Marine Worlds, bggId: 368966 }
+  - { slug: ark-nova-marine-worlds-2023, name: Marine Worlds, bggId: 368966 }

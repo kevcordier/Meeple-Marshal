@@ -1,0 +1,63 @@
+# German translation. Game and expansion names kept in English; in-game terms (Ruhm, Anheuern, Entlassen,
+# Kritikerpreis) are working translations pending the official German edition's terminology.
+name: FlipToons
+description: >
+  Ein schnelles Deckbau-Spiel rund um das Casting einer Zeichentrickserie: Mischt
+  eure Toons, deckt sie in einem 3×2-Raster auf und zählt den Ruhm, den sie
+  bringen. Gebt ihn aus, um neue Stars anzuheuern oder schwache zu entlassen.
+  Sobald jemand 30 Ruhm erreicht, machen alle einen letzten Flip. Von Jordy Adan
+  und Renato Simões (Thunderworks Games, 2025).
+setup:
+  pools:
+    reset-effects:
+      reset-grid: { name: "Reset: Raster", description: "Nach der Ruhmwertung den Big Button verdeckt umdrehen, um Flip und Ruhmwertung zu wiederholen." }
+      reset-market: { name: "Reset: Markt", description: "In deinem Marktzug vor jeder Aktion den Big Button verdeckt umdrehen, um den ganzen Markt in den Stapel zu mischen und neu aufzufüllen." }
+    solo-difficulty:
+      easy: { name: Slapstick Starter (leicht), description: "17 Karten abwerfen (67 mit Season 2)." }
+      normal: { name: Wacky Workload (normal), description: "20 Karten abwerfen (70 mit Season 2)." }
+      hard: { name: Maniacal Mayhem (schwer), description: "23 Karten abwerfen (73 mit Season 2)." }
+  steps:
+    player-cards: { title: Übersichts- und Ruhmkarten, text: "Jeder nimmt eine Übersichtskarte und eine Ruhmkarte. Die übrigen kommen in die Schachtel zurück." }
+    starting-deck: { title: Startdeck, text: "Jeder nimmt 6 graue Startkarten (Rang 0): **2 Raupen, 1 Stinktier, 1 Libelle, 1 Biene und 1 Schnecke**. Lasst neben eurem Deck Platz für entlassene Karten. Ungenutzte Startkarten kommen in die Schachtel zurück." }
+    starting-deck-solo: { title: Solo-Startdeck, text: "Nimm **3 Raupen, 1 Libelle, 1 Biene und 1 Schnecke** (kein Stinktier im Solospiel)." }
+    season-2-starting-deck:
+      title: "Mit Season 2: Startdecks"
+      text: |
+        Stattdessen erhält jeder zufällig eines der beiden Startdecks:
+
+        - FlipToons: 2 Raupen, 1 Stinktier, 1 Libelle, 1 Biene, 1 Schnecke;
+        - Season 2: 2 Mücken, 1 Spinne, 1 Grashüpfer, 1 Marienkäfer, 1 Glühwürmchen.
+
+        Solo: entweder 3 Raupen, 1 Libelle, 1 Biene, 1 Schnecke oder 3 Mücken, 1 Spinne, 1 Grashüpfer, 1 Marienkäfer (weder Stinktier noch Glühwürmchen).
+    price-cards: { title: Preiskarten, text: "Legt die **5 Preiskarten** offen in einer Reihe in die Tischmitte, die günstigste links: **3, 4, 7, 10, 15** Ruhm." }
+    season-2-price-cards: { title: "Mit Season 2: sieben Preiskarten", text: "Legt stattdessen die 5 FlipToons-Preiskarten aus und ergänzt die **3**-Preiskarte von Season 2 ganz links und ihre **15** ganz rechts: **3, 3, 4, 7, 10, 15, 15**. Bei höchstens 4 Spielern liegen diese beiden Season-2-Karten mit der **„x“-Seite** nach oben." }
+    solo-pig: { title: Schwein entfernen, text: "Lege die Toon-Karte Schwein in die Schachtel zurück; sie wird solo nicht benutzt." }
+    big-button: { title: Big Button, text: "Jeder legt eine Roter-Knopf-Karte offen vor sich. Mischt die **Axolotl**-Karten unter die Toon-Karten." }
+    big-button-2: { title: Big Button 2, text: "Jeder legt eine Big-Button-Karte offen vor sich. Mischt die **Schnabeltier**-Karten unter die Toon-Karten. Nehmt die angezeigte Reset-Effektkarte und legt sie mit der Knopfseite nach oben neben die Kritikerpreis-Karte." }
+    toon-deck: { title: Toon-Stapel, text: "Mischt alle Toon-Karten und legt sie verdeckt als Toon-Stapel bereit." }
+    market: { title: Markt, text: "Deckt die obersten **5** Toon-Karten auf und sortiert sie nach Rang, je eine unter jede Preiskarte: der niedrigste Rang unter die günstigste, der höchste unter die 15." }
+    season-2-market: { title: "Mit Season 2: Markt mit sieben Karten", text: "Deckt stattdessen **7** Karten einzeln auf und sortiert sie nach Rang, je eine unter jede Preiskarte. Eine Karte, deren Rang schon im Markt liegt, kommt unter die Preiskarte direkt rechts neben der am weitesten rechts liegenden Karte dieses Rangs." }
+    critics-choice: { title: Kritikerpreis und Startspieler, text: "Legt die Kritikerpreis-Karte offen neben den Toon-Stapel. Wer zuletzt einen Zeichentrickfilm gesehen hat, erhält die Startspielerkarte." }
+    solo-discard: { title: Solo-Schwierigkeit, text: "Wirf so viele Karten vom Toon-Stapel offen ab. Mit einer Big-Button-Mini-Erweiterung **2 mehr**. Startspieler- und Kritikerpreis-Karte werden nicht benutzt." }
+score:
+  categories:
+    fame: { label: Ruhm im letzten Flip, hint: "Ruhm deines Rasters im letzten Flip" }
+    critics-choice: { label: Kritikerpreis, hint: "1, wenn du die Kritikerpreis-Karte hast: +3 Ruhm" }
+  tiebreakRule: >
+    Die Gleichstehenden sammeln all ihre Karten (Raster und Deck), mischen und machen **erneut Flip und Ruhmwertung**.
+    Der meiste Ruhm gewinnt; wiederholt das, bis es nur noch einen Sieger gibt.
+play:
+  turn:
+    flip: { title: 1. Flip, text: "Alle gleichzeitig: Mische dein Deck verdeckt und decke Karten einzeln in ein **3×2-Raster** auf (von links nach rechts, obere Reihe zuerst), bis alle 6 Felder belegt sind. Fähigkeiten „beim Auslegen“ werden abgehandelt, bevor die nächste Karte aufgedeckt wird. Gleichzeitige Fähigkeiten von links nach rechts, obere Reihe zuerst." }
+    check-fame: { title: 2. Ruhmwertung, text: "Jeder zählt den Ruhm seines Rasters und markiert ihn mit der Übersichtskarte auf der Ruhmkarte. Erreicht jemand **30 Ruhm**, nimmt der Beste von ihnen die Kritikerpreis-Karte (+3 im letzten Flip; bei Gleichstand zurück in die Schachtel) und das Spielende wird ausgelöst." }
+    check-fame-solo: { title: 2. Ruhmwertung, text: "Zähle den Ruhm deines Rasters. **30 oder mehr: Du gewinnst!**" }
+    red-button: { title: Roter Knopf, text: "Nach der Ruhmwertung darf reihum jeder seinen offenen Knopf verdeckt umdrehen. Wer das tut, mischt sein Raster ins Deck und wiederholt den Flip; danach wiederholen alle die Ruhmwertung." }
+    market: { title: 3. Markt, text: "Ab dem Startspieler im Uhrzeigersinn: bis zu **2 Aktionen** (Anheuern und/oder Entlassen, beliebig kombiniert), bezahlt mit dem Ruhm dieser Runde. Nicht ausgegebener Ruhm verfällt. Dann den Markt auffüllen und nach Rang sortieren." }
+    cleanup: { title: 4. Aufräumen, text: "Lege dein Raster zurück in dein Deck. Zu **zweit** (oder solo) nach dem letzten Auffüllen die Marktkarte ganz links und ganz rechts abwerfen und erneut auffüllen. Dann die Startspielerkarte im Uhrzeigersinn weitergeben – oder zum letzten Flip, wenn jemand 30 erreicht hat." }
+    cleanup-season-2: { title: "Mit Season 2: Aufräumen", text: "Das zusätzliche Abwerfen der Marktkarten ganz links und ganz rechts gilt bei **höchstens 4 Spielern**." }
+    solo-loss: { title: Solo-Niederlage, text: "Kann der Toon-Stapel den Markt nicht vollständig auffüllen, verlierst du." }
+    final-flip: { title: Letzter Flip, text: "Alle machen einen letzten Flip und eine Ruhmwertung; der Kritikerpreis bringt +3. Der meiste Ruhm gewinnt. Bei Gleichstand mischen die Betroffenen alles und flippen erneut, bis einer gewinnt." }
+  actions:
+    hire: { title: Toon anheuern, tag: Markt, text: "Zahle den Preis über einer Marktkarte (**3, 4, 7, 10 oder 15** Ruhm) und lege sie oben auf dein Deck (nicht in dein Raster)." }
+    dismiss: { title: Toon entlassen, tag: Markt, text: "Zahle **5 Ruhm**, um eine offene Karte deines Rasters dauerhaft zu entfernen (offen neben dein Deck). Nicht erlaubt, wenn du in Deck und Raster zusammen weniger als 4 Karten hast." }
+    reset-market: { title: "Reset: Markt", tag: Big Button 2, text: "Nur mit der Karte Reset Markt: In deinem Marktzug vor jeder Aktion den Big Button verdeckt umdrehen, alle Marktkarten in den Toon-Stapel mischen und den Markt auffüllen." }

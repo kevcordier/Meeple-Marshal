@@ -8,7 +8,6 @@ solo: true           # solo is the normal game with a single island board (no au
 complexity: hard   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: https://melodice.org/playlist/spirit-island-2017/
 website: https://shop.greaterthangames.com/products/spirit-island
-coverCredit: Box art © Greater Than Games (cover art by Joshua Wright)
 description: >
   Invaders are colonizing an island and spreading blight across it. Each player
   is a Spirit of nature: grow your presence, play power cards and work together
@@ -28,7 +27,7 @@ tags: [cooperative, solo, strategy, fantasy, hand-management]
 # /spirit-island-feather-flame, -promo-pack-1, -promo-pack-2 and /spirit-island-nature-incarnate/rulebook).
 # Expansion BGG ids: not verified yet (BGG unreachable), left null.
 expansions:
-  - { id: branch-and-claw, name: Branch & Claw, bggId: null }
-  - { id: jagged-earth, name: Jagged Earth, bggId: null }
-  - { id: feather-and-flame, name: Feather & Flame, bggId: null }
-  - { id: nature-incarnate, name: Nature Incarnate, bggId: null }
+  - { slug: spirit-island-branch-claw-2017, name: Branch & Claw, bggId: null }
+  - { slug: spirit-island-jagged-earth-2020, name: Jagged Earth, bggId: null }
+  - { slug: spirit-island-feather-flame-2022, name: Feather & Flame, bggId: null }
+  - { slug: spirit-island-nature-incarnate-2023, name: Nature Incarnate, bggId: null }

@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ubc
       POSTGRES_DB: ubc
     ports:
-      - "5432:5432"
+      - "5442:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
 

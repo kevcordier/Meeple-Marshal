@@ -8,9 +8,9 @@ description: >
   joueurs, ou 6 en mode par équipes.
   De Paul Dennen (Dire Wolf, 2023).
 expansions:
-  rise-of-ix: "L'Avènement d'Ix"
-  immortality: Immortalité
-  bloodlines: Bloodlines
+  dune-imperium-rise-of-ix-2022: "L'Avènement d'Ix"
+  dune-imperium-immortality-2022: Immortalité
+  dune-imperium-bloodlines-2025: Bloodlines
 setup:
   pools:
     leaders:

@@ -137,7 +137,7 @@
 		onback={backToConfig}
 	/>
 {:else}
-	<GameInProgress {game} bind:session={() => session!, (v) => (session = v)} onnew={newGame} />
+	<GameInProgress {game} supported={data.supported} bind:session={() => session!, (v) => (session = v)} onnew={newGame} />
 {/if}
 
 <style>

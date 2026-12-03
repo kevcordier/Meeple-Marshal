@@ -1,0 +1,6 @@
+[data-game='dune-imperium-2020'] {
+  --game-accent: #7a3412;           /* deep spice orange */
+  --game-accent-contrast: #fff7ea;
+  --game-surface: #f2e4c9;          /* Arrakis sand */
+  --game-font-title: 'Optima', 'Candara', 'Segoe UI', sans-serif;
+}

@@ -1,7 +1,7 @@
 categories:
   - { id: points, label: Points }
 #  - { id: sets, label: Sets, table: { "1": 1, "2": 3, "3": 6 } }
-#  - { id: bonus, label: Bonus, multiplier: 2, expansion: my-expansion }
+#  - { id: bonus, label: Bonus, multiplier: 2, expansion: my-game-my-expansion-2021 }
 tiebreakers: []
 # tiebreakRule: >          # optional markdown, shown when players tie for first place (they then pick the winner)
 #   Most money left wins.

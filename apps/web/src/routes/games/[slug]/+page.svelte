@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import GameExpansions from '#lib/components/GameExpansions.svelte';
+	import GameRelations from '#lib/components/GameRelations.svelte';
 	import RuleSearch from '#lib/components/RuleSearch.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
+	import { api } from '#lib/api.ts';
 	import { md } from '#lib/markdown.ts';
 	import type { RuleSearchHit } from '@ubc/shared';
 	import type { PageProps } from './$types';
@@ -23,10 +26,37 @@
 			.flat()
 			.find((i) => i.id === id)?.name ?? id;
 
+	/**
+	 * Popularity: an opening of the game page counts once per game per browser session (the "searched" signal).
+	 * Expansions are not scored; errors are ignored.
+	 */
+	$effect(() => {
+		if (data.expansion) return;
+		const id = game.slug;
+		const key = `ubc:viewed:${id}`;
+		try {
+			if (sessionStorage.getItem(key)) return;
+			sessionStorage.setItem(key, '1');
+		} catch {
+			// Storage unavailable: the view is still counted
+		}
+		api()
+			.trackView(id)
+			.catch(() => {});
+	});
+
 	const jump = (hit: RuleSearchHit) =>
 		document.getElementById(hit.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 </script>
 
+<GameExpansions expansions={game.expansions} locale={game.locale} />
+<GameRelations gameId={game.slug} relations={game.relations} />
+
+{#if data.expansion}
+	<p class="card muted">{t('bggGame.expansionNotice')}</p>
+{:else if !data.supported}
+	<p class="card muted">{t('bggGame.notSupported')}</p>
+{:else}
 <RuleSearch slug={game.slug} {modules} onselect={jump} sticky />
 
 {#if modules && game.rules.some((r) => r.module)}
@@ -52,6 +82,7 @@
 	</article>
 {:else}
 	<p class="muted">{@html t('rules.none', { path: `games/${game.slug}/rules/` })}</p>
+{/if}
 {/if}
 
 <style>

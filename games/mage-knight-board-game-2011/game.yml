@@ -7,7 +7,6 @@ age: 14
 solo: true           # Solo Conquest scenario, with the automated Dummy player
 complexity: hard     # BGG weight above 4
 melodiceUrl: https://melodice.org/playlist/mage-knight-board-game-2011/
-coverCredit: Box art © WizKids (cover art by J. Lonnee)
 description: >
   Lead a Mage Knight through an unexplored corner of the Atlantean Empire: build
   your deck, recruit units, conquer keeps and mage towers, raid dungeons and
@@ -26,7 +25,7 @@ tags: [deck-building, exploration, adventure, fantasy, solo, cooperative, hand-m
 # RulesPal (rulespal.com/mage-knight-the-apocalypse-dragon/rulebook). Expansion BGG ids: 130704 and 416403 from their
 # BGG pages, 144763 (Krang) from Wikipedia's BGG citation, 176130 (Shades of Tezla) from its BGG forum URL.
 expansions:
-  - { id: lost-legion, name: The Lost Legion, bggId: 130704 }
-  - { id: krang, name: Krang Character Expansion, bggId: 144763 }
-  - { id: shades-of-tezla, name: Shades of Tezla, bggId: 176130 }
-  - { id: apocalypse-dragon, name: The Apocalypse Dragon, bggId: 416403 }
+  - { slug: mage-knight-board-game-the-lost-legion-expansion-2012, name: The Lost Legion, bggId: 130704 }
+  - { slug: mage-knight-board-game-krang-character-expansion-2013, name: Krang Character Expansion, bggId: 144763 }
+  - { slug: mage-knight-board-game-shades-of-tezla-expansion-2015, name: Shades of Tezla, bggId: 176130 }
+  - { slug: mage-knight-the-apocalypse-dragon-2026, name: The Apocalypse Dragon, bggId: 416403 }

@@ -1,0 +1,89 @@
+# Game aids for one mission attempt: a trick is played until every task is done (or one fails).
+rotateFirstPlayer: false   # the captain leads the first trick, then the winner of each trick leads the next
+
+turn:
+  - id: communicate
+    title: Before the trick
+    text: >
+      Anyone who still has their sonar token may communicate now (never during a trick): show one color card and
+      place the token on top (highest), middle (only) or bottom (lowest of that color).
+  - id: lead
+    title: Lead
+    text: >
+      The captain leads the first trick; afterwards the winner of the previous trick leads. Any card may be led,
+      submarines included.
+  - id: follow
+    title: Follow suit
+    text: >
+      Clockwise, each player plays one card and **must follow the led suit** (color or submarine) if they can.
+      Otherwise they play any card. You never have to win.
+  - id: tonoja
+    title: Tonoja's turn
+    text: >
+      The captain picks which of Tonoja's **face-up** cards she plays, without discussion. Turn up the card
+      underneath only after the trick.
+    when: { players: { max: 2 } }
+  - id: win
+    title: Win the trick
+    text: >
+      The highest **submarine** wins; with no submarine, the highest card of the led color wins. The winner takes the
+      trick face down. Only the last trick won may be looked at.
+  - id: check
+    title: Check the tasks
+    text: >
+      Flip each task that is fulfilled and can no longer fail. All tasks done: mission complete, write the number of
+      attempts in the logbook. A task that can no longer be done: the attempt fails, re-deal and try again.
+
+actions:
+  - id: sonar
+    title: Communicate with sonar
+    tag: Once per attempt
+    text: >
+      Before a trick, lay a color card (never a submarine) face up: it stays in your hand. Token on top = your
+      highest card of that color, middle = your only one, bottom = your lowest. Take a reminder card, then turn the
+      token red. It never moves, even if the message stops being true.
+  - id: distress-signal
+    title: Distress signal
+    tag: Optional
+    text: >
+      At the start of an attempt, before any communication: everyone passes one non-submarine card to the same
+      neighbor. Once activated it stays active for the whole mission (pass at every attempt if you wish) and adds
+      **1** to the attempts recorded.
+  - id: currents
+    title: Currents
+    tag: Symbol
+    text: >
+      Communicate as usual, but put the sonar token red side up **next to** the card: the crew must guess whether it
+      is your highest, only or lowest card of that color.
+  - id: rapture
+    title: Rapture of the Deep
+    tag: Symbol
+    text: >
+      Put **two fewer** sonar tokens than crew members in the middle (Tonoja counts as a crew member). Anyone may take
+      one silently and communicate; a player may use several. When they are gone, no more communication.
+  - id: unfamiliar-terrain
+    title: Unfamiliar terrain
+    tag: Symbol
+    text: >
+      Before dealing, draw a random color card: 1–3 normal communication, 4–6 Currents, 7–9 Rapture of the Deep.
+      Redraw a submarine. Shuffle it back before dealing.
+  - id: real-time
+    title: Real-time mission
+    tag: Symbol
+    text: >
+      Once the tasks are assigned, start a timer (use the app's timer). No card may be played and nobody may
+      communicate before it starts. Time runs out before all tasks are done: the attempt fails. Playing without the
+      timer is allowed, at the cost stated by the mission.
+  - id: volunteers
+    title: Volunteers wanted
+    tag: Symbol
+    text: >
+      The captain asks each player once, clockwise: answers are only "Yes" or "No". The first volunteer takes every
+      task (with two volunteers wanted, they split them, at least one each). Tasks must be assigned after one round
+      of questions.
+  - id: free-selection
+    title: Free selection of tasks
+    tag: Symbol
+    text: >
+      Discuss freely who takes which tasks, without revealing your cards. The split may be uneven; one player may take
+      them all.

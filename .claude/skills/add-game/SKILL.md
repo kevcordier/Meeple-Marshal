@@ -104,11 +104,11 @@ Write everything in **English**, with **English kebab-case ids**. Keep `lang: en
 
 | File | What to put in it |
 | --- | --- |
-| `game.yml` | `name`, `bggId`, `players`, `duration`, `age`, `solo`, `complexity` (`light` / `medium` / `hard` from the BGG weight, rule of thumb in `games/README.md`), `melodiceUrl` (only if the playlist URL is verified, else `null`), a 2–4 line `description` ending with designers, publisher and year, `expansions` (`id`, `name`, `bggId`). Game facts from the BGG credits: `released` (year, or `YYYY-MM[-DD]` if known), `designers`, `developers`, `artists`, `publishers` (original publisher first); leave out anything you cannot verify. BGG pages return 403 to automated fetches and its XML API needs `BGG_API_TOKEN`: if neither works, ask the user to paste the content of `https://boardgamegeek.com/boardgame/<bggId>/<name>/credits` (it also lists categories and mechanisms, useful for tags). Only the original publisher goes in `publishers`, not localized editions. `tags`: 4–9 ids from the vocabulary in `games/README.md`; propose a new vocabulary entry (with en/fr/de/es labels in the web i18n files) only if really needed. |
+| `game.yml` | `name`, `bggId`, `players`, `duration`, `age`, `solo`, `complexity` (`light` / `medium` / `hard` from the BGG weight, rule of thumb in `games/README.md`), `melodiceUrl` (only if the playlist URL is verified, else `null`), a 2–4 line `description` ending with designers, publisher and year, `expansions` (`slug`, `name`, `bggId`; the slug is the expansion's BGG name in kebab-case + year, e.g. `ark-nova-marine-worlds-2023`). Game facts from the BGG credits: `released` (year, or `YYYY-MM[-DD]` if known), `designers`, `developers`, `artists`, `publishers` (original publisher first); leave out anything you cannot verify. BGG pages return 403 to automated fetches and its XML API needs `BGG_API_TOKEN`: if neither works, ask the user to paste the content of `https://boardgamegeek.com/boardgame/<bggId>/<name>/credits` (it also lists categories and mechanisms, useful for tags). Only the original publisher goes in `publishers`, not localized editions. `tags`: 4–9 ids from the vocabulary in `games/README.md`; propose a new vocabulary entry (with en/fr/de/es labels in the web i18n files) only if really needed. |
 | `setup.yml` | Ordered `steps` (`id`, `title`, `text`), `pools` for anything drawn or chosen (`choose: { pool, count \| perPlayer }`), `when:` for player-count / expansion / `picked` conditions. |
 | `score.yml` | One category per column of the official score pad, with `multiplier`, `table`, `hint`, `expansion` as needed; `tiebreakers` (category ids); `tiebreakRule` (rephrased official tiebreak rule, markdown, shown on a tie); `lowestWins`. |
 | `play.yml` | `rounds` if fixed, `rotateFirstPlayer`, `turn` steps in order, `actions` with an optional `tag`. |
-| `automa.yml` | Only if the developer asked for it in step 0 and the game has an official solo automa: `name`, `intro`, `reshuffle`, `cards` (`id`, `title`, `text`). |
+| `automa.yml` | Only if the developer asked for it in step 0 and the game has an official solo automa: `name`, `intro`, `reshuffle`, `cards` (`id`, `title`, `text`; optional `when` for player-count or expansion-dependent cards, incl. `withoutExpansion` for base cards an expansion removes, and `reshuffle: true` for a reshuffle card). |
 | `rules/NN-<chapter>.md` | One file per chapter, numbered to sort (`01-overview.md`, `02-round.md`…). Headings `#`/`##` so the rule search can index sections. |
 | `theme.css` | `[data-game='<slug>']` with `--game-accent`, `--game-accent-contrast`, `--game-surface`, `--game-font-title`, inspired by the box art. Check accent/contrast legibility. |
 | `cover.webp` (or `.jpg` / `.png`) | Optional, only with a rights-cleared image (publisher press kit preferred): one file, ≤ 1 MB, ~600 px wide webp recommended. Credit it with `coverCredit:` in `game.yml`. Never invent or scrape an image without clear rights. |
@@ -117,8 +117,8 @@ Write everything in **English**, with **English kebab-case ids**. Keep `lang: en
 Content rules (non-negotiable):
 
 - **Never copy rulebook text.** Rephrase and summarize in your own words; keep numbers and rule facts exact.
-- Each expansion-only element carries `expansion: <id>` (pool items, score categories) or
-  `when: { expansion: <id> }` (steps, turn steps, actions). Every expansion id used must be declared in `game.yml`.
+- Each expansion-only element carries `expansion: <slug>` (pool items, score categories) or
+  `when: { expansion: <slug> }` (steps, turn steps, actions). Every expansion slug used must be declared in `game.yml`.
 - Solo-only content uses `when: { players: { max: 1 } }`.
 - `text` fields are markdown; use `>` folded blocks for long text and quote strings containing `:` or `#`.
 

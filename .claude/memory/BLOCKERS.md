@@ -167,3 +167,105 @@
 - Reproduction: any `{ title: A, B, text: "…" }` inline mapping in `i18n/<lang>.yml`.
 - Leads: found by walking every parsed YAML file for `null` values (only the intentional `bggId: null` remained after
   the fix).
+
+### BLK-015 — BGG names keep numeric HTML entities (`Aeon&#039;s End`)
+- Date: 2026-11-30
+- Domain: Library
+- Status: resolved (→ [LRN-016](LEARNINGS.md))
+- Symptom: after a BGG sync, `bgg_items.name` holds `Aeon&#039;s End`; the picker and library show the raw entity.
+- Reproduction: sync `frisoty`, `select name from bgg_items where name like '%&#%'`.
+- Leads: the collection XML double-encodes the apostrophe; `fast-xml-parser` decodes `&amp;` but leaves the numeric
+  entity. Pre-existing (collection parser not changed by ADR-014); may also affect family/mechanic names. Fix by
+  decoding numeric/HTML entities in `BggClient` (parser `htmlEntities` option or a decode step), with a spec.
+
+### BLK-016 — Vite dev server keeps serving a moved-then-recreated route file
+- Date: 2026-11-30
+- Domain: Web
+- Status: resolved (→ [LRN-017](LEARNINGS.md))
+- Symptom: after `git mv routes/+page.svelte lib/components/GameBrowser.svelte` and writing a new `+page.svelte`, the
+  running dev server still served the old page (old title, username form on `/`).
+- Reproduction: move a route file away and recreate it at the same path while `pnpm dev` runs.
+
+### BLK-017 — Specs fail while another session edits the same files
+- Date: 2026-11-30
+- Domain: Library (process)
+- Status: resolved (→ [LRN-018](LEARNINGS.md))
+- Symptom: new `AccountService` specs saw an empty library after a claim; the same specs passed unchanged a minute
+  later. Another Claude session working in the same checkout (BGG import ids) was rewriting
+  `library.service.ts` / `library.store.ts` between two runs.
+- Reproduction: two sessions writing `apps/api/src/library/*` in the same folder at the same time.
+
+### BLK-018 — "Continue the game" still shown after logging the ended game
+- Date: 2026-11-30
+- Domain: Scores & stats / In-game companion (web)
+- Status: resolved (→ [LRN-019](LEARNINGS.md))
+- Symptom: browser test of a BGG-only game: after "Save this play" on `/games/<id>/history?from=play`, the session
+  was cleared but the header button still read "Continue the game". A first fix with
+  `goto(..., { noScroll, keepFocus })` threw `goto_options_removed`.
+- Reproduction: play a game without score sheet → End → Log the play → Save.
+
+### BLK-019 — BGG rank shown on a supported game's page but not on its card in the game list
+- Date: 2026-11-30
+- Domain: Catalogue (web)
+- Status: resolved (→ [LRN-020](LEARNINGS.md))
+- Symptom: Ark Nova shows "BGG rank #…" on `/games/ark-nova-2021` but not on its card in the game list, and the
+  default "BGG rank" sort puts it at the end with the unranked games.
+- Reproduction: open the game list with a supported game that is not in the user's collection.
+
+### BLK-020 — `pnpm db:seed` fails: duplicate slug for an expansion without BGG id
+- Date: 2026-12-01
+- Domain: Library (API, catalogue seed)
+- Status: resolved (→ [LRN-021](LEARNINGS.md))
+- Symptom: `pnpm db:seed` → `DrizzleQueryError … duplicate key value violates unique constraint "games_slug_unique"`,
+  `Key (slug)=(dune-imperium-uprising-2023-bloodlines) already exists`.
+- Reproduction (dev database): Dune Uprising's `bloodlines` link points to row 206 (BGG 426129, from an older
+  game.yml that gave Bloodlines this BGG id); row 236 already holds the fallback slug
+  `dune-imperium-uprising-2023-bloodlines` (no BGG id, linked to nothing). `game.yml` lists Bloodlines without BGG id.
+- Leads: `saveCatalogExpansions` looks for an existing expansion row by BGG id or by the current link (only when the
+  link's BGG id is unchanged); it never looks at the fallback slug, so it inserts a second row with that slug.
+  The orphan clean-up (`deleteOrphanExpansions`) runs last and is never reached. Row 236 was most likely left by an
+  earlier seed that failed after writing the expansion rows (the seed is not one transaction).
+
+### BLK-021 — No "without expansion" condition for content replaced by an expansion
+- Date: 2026-12-01
+- Domain: Preparation | Companion
+- Status: open (worked around, no code change)
+- Symptom: FlipToons combined with FlipToons: Season 2 replaces base setup steps (7 price cards, 7-card market,
+  random starting decks) and the 2-player cleanup rule; `when:` can only require an expansion, not exclude one.
+  Likewise `players` is one range per game (1–4 per box, 8 when combined) and play aids cannot use `picked`
+  (Big Button 2 reset card).
+- Workaround: base steps stay unconditional, followed by "With Season 2: instead…" steps; players set to 1–8 with a
+  comment; the Market reset action says "only with the Market reset card".
+- Possible generic extension: `when: { notExpansion: <slug> }` (or `expansion: { not: … }`) and expansion-specific
+  player ranges — to be planned through the orchestrator if more games need it.
+
+### BLK-022 — A reseed re-adds a game.yml relation next to an admin relation set the other way
+- Date: 2026-12-01
+- Domain: Library
+- Status: resolved → [LRN-022](LEARNINGS.md)
+- Symptom: found by the new spec while adding admin relations (ADR-038): an admin link `B → A` and a game.yml link
+  `A → B` are two different ordered pairs, so `replaceCatalogRelations` inserted the game.yml one again and the page
+  showed two relations for the same two games.
+
+
+### BLK-023 — Translated automa card kept the English title in its hard version
+- Date: 2026-12-01
+- Domain: Games
+- Status: resolved → [LRN-023](LEARNINGS.md)
+- Symptom: found by the new `automa-deck.spec.ts` while adding the Arnak rival (ADR-040): the schema fills a hard
+  version's missing title with the card's title at parse time, so in French a red tile showed "Buy an item".
+
+### BLK-024 — Random variant deal gave fewer purple cards than asked
+- Date: 2026-12-01
+- Domain: Automa
+- Status: resolved → [LRN-024](LEARNINGS.md)
+- Symptom: found by `automa-deck.spec.ts` while adding Twisted Paths purple tiles (ADR-040): with red on 3 cards and
+  purple on 2 of them, `counts=red:1,purple:2` could deal 1 purple, red having taken a card only purple-eligible ones
+  shared.
+
+### BLK-025 — Automa options did not follow the expansions ticked on the Solo tab
+- Date: 2026-12-01
+- Domain: Web
+- Status: resolved → [LRN-025](LEARNINGS.md)
+- Symptom: found in the browser while adding the rival objectives (ADR-041): ticking Twisted Paths did not show the
+  purple-tile picker nor the objectives until the opponent was changed — the deck definition was loaded only once.

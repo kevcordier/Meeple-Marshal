@@ -1,0 +1,22 @@
+# Tech Module (Bloodlines): steps grafted into the setup when it is chosen.
+steps:
+  - id: embassy
+    title: Ixian Embassy
+    text: >
+      Place the **Ixian Embassy** board next to the game board. Leave out *CHOAM Transports* and the five
+      Uprising-only tiles (*Advanced Data Analysis, Forbidden Weapons, Ornithopter Fleet, Panopticon, Spy Drones*),
+      shuffle the other Tech tiles face down and divide them as evenly as possible into 3 stacks on its spaces; turn the
+      top tile of each face up. Shuffle the 2 Tech Module Intrigue cards and 2 Imperium cards into their decks.
+    when: { withoutExpansion: dune-imperium-rise-of-ix-2022 }
+  - id: with-rise-of-ix
+    title: Tech Module with Rise of Ix
+    text: >
+      With Rise of Ix, do not use the Ixian Embassy: shuffle the Tech Module tiles (without *CHOAM Transports* and the
+      five Uprising-only tiles) with those of Rise of Ix and divide them as evenly as possible into 3 stacks on the Ix
+      board. Tech Negotiation works as usual, but there is no High Council discount. Shuffle the 2 Tech Module Intrigue
+      cards and 2 Imperium cards into their decks.
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
+  - id: kota-odax
+    title: Kota Odax of Ix
+    text: With the Tech Module, any player may take Kota Odax of Ix as their Leader instead (optional).
+    after: leaders

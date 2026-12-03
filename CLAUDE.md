@@ -24,7 +24,7 @@ pnpm monorepo (Node >= 22):
 Commands:
 
 ```sh
-pnpm dev                     # API :3000, web :5173
+pnpm dev                     # API :3310, web :5310
 pnpm build                   # shared, api, web
 pnpm test                    # unit tests
 pnpm --filter api test:e2e   # API e2e tests

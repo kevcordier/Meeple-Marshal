@@ -1,0 +1,6 @@
+[data-game='the-crew-mission-deep-sea-2021'] {
+  --game-accent: #0b4f6c;           /* deep-sea blue of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #e8f3f7;          /* pale water tint */
+  --game-font-title: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif;
+}

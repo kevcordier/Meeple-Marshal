@@ -6,6 +6,7 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import { scoreYml } from './games.schemas.js';
 import { GamesService } from './games.service.js';
+import { servedDetail } from '../../test/served.js';
 
 // Same shape as games/flip-7-2024/score.yml, kept here so content changes do not break the tests.
 const FLIP7_SCORE = `
@@ -160,15 +161,15 @@ describe('GamesService with score rounds', () => {
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
   it('loads a game with score rounds and no play.yml, listed with game aids', () => {
-    const game = games.detail(slug);
+    const game = servedDetail(games, slug);
     expect(game.play).toBeUndefined();
     expect(game.score!.rounds!.target).toBe(200);
     expect(game.features).toEqual(['playAids', 'score']);
   });
 
   it('translates calculator labels and hints, keeping everything else', () => {
-    const fr = games.detail(slug, 'fr').score!.rounds!;
-    const en = games.detail(slug).score!.rounds!;
+    const fr = servedDetail(games, slug, 'fr').score!.rounds!;
+    const en = servedDetail(games, slug).score!.rounds!;
     expect(fr.calculator!.find((f) => f.id === 'numbers')).toMatchObject({ label: 'Cartes Nombre', type: 'pick' });
     expect(fr.calculator!.find((f) => f.id === 'bust')).toMatchObject({ label: 'Sauté', hint: 'La manche rapporte 0' });
     // untranslated texts keep the original; ids, values and order are unchanged

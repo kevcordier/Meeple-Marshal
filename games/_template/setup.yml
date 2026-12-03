@@ -1,7 +1,7 @@
 pools: {}
 #  characters:
 #    - { id: a, name: Character A }
-#    - { id: b, name: Character B, expansion: my-expansion }
+#    - { id: b, name: Character B, expansion: my-game-my-expansion-2021 }
 
 steps:
   - id: board
@@ -11,7 +11,7 @@ steps:
 #    title: Characters
 #    text: Each player takes their character.
 #    choose: { pool: characters, perPlayer: 1 }
-#    when: { players: { min: 2 }, expansion: my-expansion }
-#    # Any of several expansions: when: { expansion: [my-expansion, other-expansion] }
+#    when: { players: { min: 2 }, expansion: my-game-my-expansion-2021 }
+#    # Any of several expansions: when: { expansion: [my-game-my-expansion-2021, my-game-other-expansion-2022] }
 #    # Only if an earlier step drew one of these items:
 #    # when: { picked: { board: [side-a, side-b] } }

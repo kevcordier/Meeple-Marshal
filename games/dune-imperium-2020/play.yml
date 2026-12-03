@@ -1,0 +1,85 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends after the round where someone reaches 10 VP, or after the 10th Conflict.
+rotateFirstPlayer: true   # the First Player marker passes clockwise at the end of each round
+
+turn:
+  - id: round-start
+    title: 1. Round start
+    text: >
+      Reveal the top Conflict card. If you control the location it names, you may deploy 1 troop from your
+      supply to the Conflict. Everyone draws **5 cards**.
+  - id: ix-round-start
+    title: Tech tiles
+    text: Turn your flipped Tech tiles face up again.
+    when: { expansion: [dune-imperium-rise-of-ix-2022, dune-imperium-bloodlines-2025] }
+  - id: player-turns
+    title: 2. Player turns
+    text: >
+      From the first player, clockwise: an **Agent turn** (play a card, send an Agent) or a **Reveal turn**.
+      Once you have revealed, your turns are skipped until everyone has revealed.
+  - id: house-hagal
+    title: House Hagal's turns
+    text: >
+      After **each Agent turn of the first player**, House Hagal sends an Agent if it has one left: reveal House
+      Hagal cards until one names an unoccupied space. On a Combat space it also deploys up to 2 troops from its
+      garrison.
+    when: { players: { min: 2, max: 2 } }
+  - id: rivals
+    title: Rivals' turns
+    text: >
+      Each Rival takes Agent turns in turn order while it has Agents: reveal House Hagal cards until one names an
+      unoccupied space it can use. It never takes a Reveal turn. It spends 3 Intrigue, 3 water, 7 Solari or 7 spice
+      for 1 VP as soon as it can.
+    when: { players: { max: 1 } }
+  - id: combat
+    title: 3. Combat
+    text: >
+      Rivals with troops in the Conflict each reveal a House Hagal card and add its swords. From the first player,
+      players with troops in the Conflict play Combat Intrigues or pass, until all pass in a row. Rewards by
+      strength (3rd place only with 4 players); a tie for first gives the tied players the second reward. Troops go
+      back to supply.
+  - id: ix-dreadnoughts
+    title: Dreadnoughts after combat
+    text: >
+      Dreadnoughts never go back to supply. The winner with a dreadnought in the Conflict **must** put one on a
+      Control location without a dreadnought (until the end of the next Combat); its others and the losers'
+      dreadnoughts return to the garrison. Last round's controlling dreadnoughts go back to their garrison now.
+    when: { expansion: dune-imperium-rise-of-ix-2022 }
+  - id: makers
+    title: 4. Makers
+    text: Put 1 bonus spice on each Maker space (The Great Flat, Hagga Basin, Imperial Basin) without an Agent.
+  - id: recall
+    title: 5. Recall
+    text: >
+      Someone at **10+ VP** or Conflict deck empty: Endgame (Endgame Intrigues, then most VP wins). Otherwise
+      return the Mentat to its space, recall Agents and pass the First Player marker clockwise.
+
+# Board spaces, as a quick reference (tag = Agent icon).
+actions:
+  - { id: conspire, title: Conspire, tag: Emperor, text: "Pay 4 spice: +1 Emperor Influence, 5 Solari, 2 troops, 1 Intrigue card." }
+  - { id: wealth, title: Wealth, tag: Emperor, text: "+1 Emperor Influence, 2 Solari." }
+  - { id: heighliner, title: Heighliner, tag: Spacing Guild, text: "Combat space. Pay 6 spice: +1 Guild Influence, 5 troops, 2 water." }
+  - { id: foldspace, title: Foldspace, tag: Spacing Guild, text: "+1 Guild Influence, acquire a *Foldspace* card." }
+  - { id: selective-breeding, title: Selective Breeding, tag: Bene Gesserit, text: "Pay 2 spice: +1 Bene Gesserit Influence, trash a card to draw 2 cards." }
+  - { id: secrets, title: Secrets, tag: Bene Gesserit, text: "+1 Bene Gesserit Influence, 1 Intrigue card; each opponent holding 4+ Intrigues gives you one at random." }
+  - { id: hardy-warriors, title: Hardy Warriors, tag: Fremen, text: "Combat space. Pay 1 water: +1 Fremen Influence, 2 troops." }
+  - { id: stillsuits, title: Stillsuits, tag: Fremen, text: "Combat space. +1 Fremen Influence, 1 water." }
+  - { id: hall-of-oratory, title: Hall of Oratory, tag: Landsraad, text: "1 troop; +1 Persuasion in your Reveal turn.", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: high-council, title: High Council, tag: Landsraad, text: "Once per game. Pay 5 Solari: take a Council seat, +2 Persuasion in each of your Reveal turns." }
+  - { id: mentat, title: Mentat, tag: Landsraad, text: "Pay 2 Solari: draw a card and take the Mentat as an extra Agent this round." }
+  - { id: rally-troops, title: Rally Troops, tag: Landsraad, text: "Pay 4 Solari: 4 troops.", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: swordmaster, title: Swordmaster, tag: Landsraad, text: "Once per game. Pay 8 Solari: gain your third Agent, usable this round." }
+  - { id: dreadnought, title: Dreadnought, tag: Landsraad, text: "Pay 3 Solari: commission a dreadnought and/or Acquire Tech.", when: { expansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: tech-negotiation, title: Tech Negotiation, tag: Landsraad, text: "Acquire Tech at -1 spice, or place a Negotiator on Ix; +1 Persuasion in your Reveal turn.", when: { expansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: arrakeen, title: Arrakeen, tag: City, text: "Combat space. 1 troop, draw a card. Controller: +1 Solari." }
+  - { id: carthag, title: Carthag, tag: City, text: "Combat space. 1 troop, 1 Intrigue card. Controller: +1 Solari." }
+  - { id: research-station, title: Research Station, tag: City, text: "Combat space. Pay 2 water: draw 3 cards.", when: { withoutExpansion: dune-imperium-immortality-2022 } }
+  - { id: research-station-immortality, title: Research Station, tag: City, text: "Combat space. Pay 2 water: draw 2 cards and research.", when: { expansion: dune-imperium-immortality-2022 } }
+  - { id: sietch-tabr, title: Sietch Tabr, tag: City, text: "Combat space. Requires 2 Fremen Influence: 1 troop, 1 water." }
+  - { id: imperial-basin, title: Imperial Basin, tag: Spice Trade, text: "Combat space. 1 spice + bonus spice. Controller: +1 spice." }
+  - { id: hagga-basin, title: Hagga Basin, tag: Spice Trade, text: "Combat space. Pay 1 water: 2 spice + bonus spice." }
+  - { id: the-great-flat, title: The Great Flat, tag: Spice Trade, text: "Combat space. Pay 2 water: 3 spice + bonus spice." }
+  - { id: secure-contract, title: Secure Contract, tag: Spice Trade, text: "3 Solari.", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: sell-melange, title: Sell Melange, tag: Spice Trade, text: "Pay 2 to 5 spice for the Solari shown (one exchange per turn).", when: { withoutExpansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: interstellar-shipping, title: Interstellar Shipping, tag: Spice Trade, text: "Requires 2 Spacing Guild Influence: move your Freighter twice.", when: { expansion: dune-imperium-rise-of-ix-2022 } }
+  - { id: smuggling, title: Smuggling, tag: Spice Trade, text: "1 Solari and move your Freighter.", when: { expansion: dune-imperium-rise-of-ix-2022 } }

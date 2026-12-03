@@ -9,7 +9,7 @@ description: >
   Ein kartengetriebenes Strategiespiel für 1 bis 4 Personen.
   Von Mathias Wigge (Feuerland Spiele, 2021).
 expansions:
-  marine-worlds: Wasserwelten
+  ark-nova-marine-worlds-2023: Wasserwelten
 setup:
   pools:
     zoo-maps:

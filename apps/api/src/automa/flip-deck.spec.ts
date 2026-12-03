@@ -3,6 +3,7 @@ import { parse } from 'yaml';
 import { createRng } from '../common/random.js';
 import { automaYml } from '../games/games.schemas.js';
 import { GamesService } from '../games/games.service.js';
+import { servedDetail } from '../../test/served.js';
 
 // Same shape as games/mage-knight-board-game-2011/automa.yml, kept here so content changes do not break the tests.
 const DUMMY = `
@@ -185,7 +186,7 @@ describe('flip-deck automa (automa.yml)', () => {
     expect(volkare.flipDeck!.colors.find((c) => c.id === 'wound')?.label).toBe('Verwundung');
     expect(volkare.flipDeck!.colors.every((c) => c.text)).toBe(true);
     // the game's own automa first, then one entry per module automa
-    const automas = games.detail('mage-knight-board-game-2011', 'fr').automas!;
+    const automas = servedDetail(games, 'mage-knight-board-game-2011', 'fr').automas!;
     expect(automas[0]).toEqual({ name: 'Joueur fictif' });
     expect(automas.flatMap((a) => (a.module ? [a.module] : [])).sort((a, b) => a.localeCompare(b))).toEqual(['volkares-quest', 'volkares-return']);
   });

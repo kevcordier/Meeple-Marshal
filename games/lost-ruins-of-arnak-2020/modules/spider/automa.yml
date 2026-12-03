@@ -1,0 +1,16 @@
+# Twisted Paths rulebook, "Solo Variants: Spider Temple" (p. 8): the rival's stack gets the Spider Temple tile (11 tiles).
+extendsGame: true
+name: Rival expedition (Spider Temple)
+intro: >
+  The rival's stack holds its 10 usual tiles plus the Spider Temple tile (11 tiles). Choose how many red or purple
+  tiles you play against, then show a new tile on every rival turn; the tile after the last one starts a new round.
+  At the end, the rival loses no points for its dark tablets but scores the altar majorities like a player.
+cards:
+  - id: spider-temple
+    title: Spider Temple
+    text: |
+      Round I: nothing · II: place an artifact · III: invoke an altar · IV and V: invoke an altar, then place an artifact.
+      Invoke an altar: put a dark tablet from the supply below the topmost altar holding an artifact, wherever its
+      magnifying glass is. Place an artifact: take the leftmost or rightmost artifact of the card row (arrow), put it
+      on the lowest empty altar with a dark tablet below it; nothing if its magnifying glass is not above that altar.
+      No dark tablet left: skip.

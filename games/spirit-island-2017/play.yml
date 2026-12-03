@@ -23,12 +23,12 @@ turn:
       Right after any Blighted Island effect and **before** the Fear cards, draw and resolve **1 Event**: the
       primary Event matching the Island's health, the Terror Level or the Invader stage, then its token and Dahan
       parts. Choice Events: decide together (default: the first option).
-    when: { expansion: [branch-and-claw, jagged-earth] }
+    when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }
   - id: jagged-earth-events
     title: "Jagged Earth: Events"
     text: >
       On the **first turn**, draw the Event but don't resolve it.
-    when: { expansion: jagged-earth }
+    when: { expansion: spirit-island-jagged-earth-2020 }
   - id: invader-phase
     title: 3. Invader phase
     text: |
@@ -97,50 +97,50 @@ actions:
     title: Beasts
     tag: Tokens
     text: No effect of their own; Powers and Events use them to damage Invaders and generate Fear.
-    when: { expansion: [branch-and-claw, jagged-earth] }
+    when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }
   - id: wilds
     title: Wilds
     tag: Tokens
     text: When Invaders would Explore into the land, remove 1 Wilds instead.
-    when: { expansion: [branch-and-claw, jagged-earth] }
+    when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }
   - id: disease
     title: Disease
     tag: Tokens
     text: When Invaders would Build in the land, remove 1 Disease instead.
-    when: { expansion: [branch-and-claw, jagged-earth] }
+    when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }
   - id: strife
     title: Strife
     tag: Tokens
     text: >
       Placed on one Invader. The next time it damages the land or Dahan, it deals 0 damage and loses 1 Strife
       (mandatory). No effect when Invaders damage other Invaders.
-    when: { expansion: [branch-and-claw, jagged-earth] }
+    when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }
   - id: badlands
     title: Badlands
     tag: Tokens
     text: >
       The first time each Action damages Invaders in the land, +1 damage per Badlands; same for the first damage to
       Dahan. Never affects Destroy effects or Spirits. Badlands stay unless removed.
-    when: { expansion: jagged-earth }
+    when: { expansion: spirit-island-jagged-earth-2020 }
   - id: isolate
     title: Isolate
     tag: Spirits
     text: >
       This turn, Invaders don't Explore into the land, it is not a source of Explorers, and for Invader pieces it is
       adjacent to nothing (unless you want it to be). Blight cascades and coastal status are unchanged.
-    when: { expansion: [jagged-earth, feather-and-flame, nature-incarnate] }
+    when: { expansion: [spirit-island-jagged-earth-2020, spirit-island-feather-flame-2022, spirit-island-nature-incarnate-2023] }
   - id: incarna
     title: Incarna
     tag: Spirits
     text: >
       A unique Presence piece. On the Island it may count as any piece printed on it (always Presence), chosen per
       Action; a Spirit with only its Incarna left on the Island has not lost. Empower = flip it for good.
-    when: { expansion: nature-incarnate }
+    when: { expansion: spirit-island-nature-incarnate-2023 }
   - id: upgrade-downgrade
     title: Upgrade / Downgrade
     tag: Reference
     text: Upgrade = replace with the next larger Invader (Explorer → Town → City); downgrade = the reverse (an Explorer is removed). Damage and Strife stay.
-    when: { expansion: nature-incarnate }
+    when: { expansion: spirit-island-nature-incarnate-2023 }
   - id: pieces
     title: Health of pieces
     tag: Reference

@@ -16,4 +16,4 @@ actions: []                # actions available during the game
 #    title: Build
 #    tag: Main             # optional label (Main, Free, Bonus…)
 #    text: Pay the cost and place a building.
-#    when: { expansion: my-expansion }
+#    when: { expansion: my-game-my-expansion-2021 }

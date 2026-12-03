@@ -11,7 +11,6 @@ solo: false
 complexity: medium   # light | medium | hard (BGG weight: < 2 light, 2–3.5 medium, > 3.5 hard)
 melodiceUrl: null
 # website: https://publisher.example/products/game-name   # official website (absolute URL), shown on the game page
-# coverCredit: Box art © Publisher   # attribution of the optional cover.webp|jpg|png (see games/README.md)
 description: >
   Short presentation.
 released: YEAR              # required, first release: YYYY, YYYY-MM or YYYY-MM-DD (year = the slug's year)
@@ -20,4 +19,5 @@ released: YEAR              # required, first release: YYYY, YYYY-MM or YYYY-MM-
 # artists: []
 # publishers: [Original Publisher]
 # tags: [worker-placement, deck-building]        # ids from the vocabulary in games/README.md
-expansions: []       # - { id: my-expansion, name: My expansion, bggId: 123 }
+relations: []        # - { type: sequel | reimplementation | standalone, slug: other-game-2015 }  (or bggId: 123)
+expansions: []       # - { slug: my-game-my-expansion-2021, name: My expansion, bggId: 123 }  (slug: BGG name + year)

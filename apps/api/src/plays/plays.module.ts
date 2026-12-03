@@ -1,12 +1,15 @@
 import { Logger, Module } from '@nestjs/common';
+import { AuthModule } from '../auth/auth.module.js';
 import { GamesModule } from '../games/games.module.js';
+import { PopularityModule } from '../popularity/popularity.module.js';
+import { LibraryModule } from '../library/library.module.js';
 import { DrizzlePlaysStore } from './drizzle-plays.store.js';
 import { PlaysController } from './plays.controller.js';
 import { PlaysService } from './plays.service.js';
 import { MemoryPlaysStore, PlaysStore } from './plays.store.js';
 
 @Module({
-  imports: [GamesModule],
+  imports: [GamesModule, PopularityModule, LibraryModule, AuthModule],
   controllers: [PlaysController],
   providers: [
     PlaysService,
@@ -20,5 +23,6 @@ import { MemoryPlaysStore, PlaysStore } from './plays.store.js';
       },
     },
   ],
+  exports: [PlaysService],
 })
 export class PlaysModule {}

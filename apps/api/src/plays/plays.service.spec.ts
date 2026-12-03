@@ -2,8 +2,13 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { GamesService } from '../games/games.service.js';
+import type { BggClient } from '../library/bgg.client.js';
+import { LibraryService } from '../library/library.service.js';
+import { MemoryLibraryStore } from '../library/library.store.js';
 import { PlaysService, resolvePlayers } from './plays.service.js';
 import { MemoryPlaysStore } from './plays.store.js';
+import { PopularityService } from '../popularity/popularity.service.js';
+import { MemoryPopularityStore } from '../popularity/popularity.store.js';
 
 const score = {
   categories: [
@@ -76,13 +81,14 @@ describe('resolvePlayers', () => {
 describe('PlaysService', () => {
   let dir: string;
   let plays: PlaysService;
+  let library: LibraryService;
 
-  beforeAll(() => {
+  beforeAll(async () => {
     dir = mkdtempSync(join(tmpdir(), 'ubc-plays-'));
     mkdirSync(join(dir, 'test-game-2020'));
     writeFileSync(
       join(dir, 'test-game-2020', 'game.yml'),
-      'name: Jeu test\nreleased: 2020\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\nexpansions:\n  - { id: ext, name: Extension }\n',
+      'name: Jeu test\nreleased: 2020\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\nexpansions:\n  - { slug: ext, name: Extension }\n',
     );
     writeFileSync(
       join(dir, 'test-game-2020', 'score.yml'),
@@ -90,7 +96,9 @@ describe('PlaysService', () => {
     );
     const games = new GamesService(dir);
     games.reload();
-    plays = new PlaysService(new MemoryPlaysStore(), games);
+    library = new LibraryService(new MemoryLibraryStore(), {} as BggClient, games, new PopularityService(new MemoryPopularityStore()));
+    await library.syncCatalog(games.all());
+    plays = new PlaysService(new MemoryPlaysStore(), games, library, new PopularityService(new MemoryPopularityStore()));
   });
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -142,5 +150,65 @@ describe('PlaysService', () => {
   it("n'affiche que les parties du joueur demandé", async () => {
     expect(await plays.list('quelquun')).toEqual([]);
     expect(await plays.stats('quelquun')).toEqual([]);
+  });
+
+  it('records a game only known from BGG (no folder): no expansion, no score sheet, named from the database', async () => {
+    const store = new MemoryLibraryStore();
+    const games = new GamesService(dir);
+    games.reload();
+    const lib = new LibraryService(store, {} as BggClient, games, new PopularityService(new MemoryPopularityStore()));
+    const service = new PlaysService(new MemoryPlaysStore(), games, lib, new PopularityService(new MemoryPopularityStore()));
+    await lib.syncCatalog(games.all());
+    await store.upsertGames([{ bggId: 42, slug: 'bgg-only-2021', kind: 'game', name: 'BGG Only', tags: [], mechanics: [] }]);
+
+    const play = await service.add('kevin', {
+      slug: 'bgg-only-2021',
+      durationMinutes: 50,
+      players: [{ name: 'A', score: 3 }, { name: 'B', score: 7 }],
+    });
+    expect(play).toMatchObject({ gameName: 'BGG Only', durationMinutes: 50, expansions: [] });
+    expect(play.players.map((p) => [p.name, p.rank, p.winner])).toEqual([['A', 2, false], ['B', 1, true]]);
+    expect((await service.list('kevin', 'bgg-only-2021'))[0].gameName).toBe('BGG Only');
+    expect((await service.stats('kevin'))[0]).toMatchObject({ slug: 'bgg-only-2021', gameName: 'BGG Only', plays: 1 });
+
+    await expect(
+      service.add('kevin', { slug: 'bgg-only-2021', expansions: ['ext'], players: [{ name: 'A' }] }),
+    ).rejects.toMatchObject({ key: 'unknownExpansions' });
+    await expect(service.add('kevin', { slug: 'nowhere', players: [{ name: 'A' }] })).rejects.toMatchObject({
+      key: 'gameNotFound',
+    });
+    // An expansion is played with its base game, never on its own
+    await store.upsertGames([{ bggId: 43, slug: 'an-expansion-2022', kind: 'expansion', name: 'Exp', tags: [], mechanics: [] }]);
+    await expect(service.add('kevin', { slug: 'an-expansion-2022', players: [{ name: 'A' }] })).rejects.toMatchObject({
+      key: 'gameNotFound',
+    });
+  });
+
+  it('names the games from the database, not from games/', async () => {
+    const store = new MemoryLibraryStore();
+    const games = new GamesService(dir);
+    games.reload();
+    const lib = new LibraryService(store, {} as BggClient, games, new PopularityService(new MemoryPopularityStore()));
+    const service = new PlaysService(new MemoryPlaysStore(), games, lib, new PopularityService(new MemoryPopularityStore()));
+    await lib.syncCatalog(games.all());
+    const [row] = await store.findGames({ slugs: ['test-game-2020'] });
+    await store.upsertGames([{ ...row, name: 'Renamed in DB', catalog: { ...row.catalog!, texts: {} } }]);
+    const play = await service.add('kevin', { slug: 'test-game-2020', players: [{ name: 'A', score: 1 }] });
+    expect(play.gameName).toBe('Renamed in DB');
+  });
+
+  it('records a popularity event for each play', async () => {
+    const games = new GamesService(dir);
+    games.reload();
+    const popularity = new PopularityService(new MemoryPopularityStore());
+    const lib = new LibraryService(new MemoryLibraryStore(), {} as BggClient, games, popularity);
+    const service = new PlaysService(new MemoryPlaysStore(), games, lib, popularity);
+    await lib.syncCatalog(games.all());
+    const record = vi.spyOn(popularity, 'record');
+    await service.add('kevin', { slug: 'test-game-2020', players: [{ name: 'A', score: 1 }] });
+    expect(record).toHaveBeenCalledWith('play', ['test-game-2020']);
+    expect((await popularity.scores('week')).entries).toEqual([
+      { id: 'test-game-2020', score: 5, views: 0, libraryAdds: 0, plays: 1 },
+    ]);
   });
 });

@@ -6,15 +6,15 @@ description: >
   Straßen, Siedlungen und Städte. Wer in seinem Zug als Erstes 10 Siegpunkte hat,
   gewinnt. Von Klaus Teuber (KOSMOS, 1995).
 expansions:
-  five-six-players: Ergänzung 5–6 Spieler
-  seafarers: Seefahrer
-  seafarers-five-six: Seefahrer – Ergänzung 5–6 Spieler
-  cities-and-knights: Städte & Ritter
-  cities-and-knights-five-six: Städte & Ritter – Ergänzung 5–6 Spieler
-  traders-and-barbarians: Händler & Barbaren
-  traders-and-barbarians-five-six: Händler & Barbaren – Ergänzung 5–6 Spieler
-  explorers-and-pirates: Entdecker & Piraten
-  explorers-and-pirates-five-six: Entdecker & Piraten – Ergänzung 5–6 Spieler
+  catan-5-6-player-expansion-1996: Ergänzung 5–6 Spieler
+  catan-seafarers-1997: Seefahrer
+  catan-seafarers-5-6-player-extension-1999: Seefahrer – Ergänzung 5–6 Spieler
+  catan-cities-knights-1998: Städte & Ritter
+  catan-cities-knights-5-6-player-extension-2000: Städte & Ritter – Ergänzung 5–6 Spieler
+  catan-traders-barbarians-2007: Händler & Barbaren
+  catan-traders-barbarians-5-6-player-expansion-2008: Händler & Barbaren – Ergänzung 5–6 Spieler
+  catan-explorers-pirates-2013: Entdecker & Piraten
+  catan-explorers-pirates-5-6-player-extension-2013: Entdecker & Piraten – Ergänzung 5–6 Spieler
 setup:
   pools:
     board:

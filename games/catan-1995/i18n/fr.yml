@@ -6,15 +6,15 @@ description: >
   en routes, colonies et villes. Le premier à atteindre 10 points de victoire pendant
   son tour l'emporte. De Klaus Teuber (KOSMOS, 1995).
 expansions:
-  five-six-players: Extension 5–6 joueurs
-  seafarers: Marins
-  seafarers-five-six: Marins – Extension 5–6 joueurs
-  cities-and-knights: Villes et Chevaliers
-  cities-and-knights-five-six: Villes et Chevaliers – Extension 5–6 joueurs
-  traders-and-barbarians: Marchands et Barbares
-  traders-and-barbarians-five-six: Marchands et Barbares – Extension 5–6 joueurs
-  explorers-and-pirates: Explorateurs et Pirates
-  explorers-and-pirates-five-six: Explorateurs et Pirates – Extension 5–6 joueurs
+  catan-5-6-player-expansion-1996: Extension 5–6 joueurs
+  catan-seafarers-1997: Marins
+  catan-seafarers-5-6-player-extension-1999: Marins – Extension 5–6 joueurs
+  catan-cities-knights-1998: Villes et Chevaliers
+  catan-cities-knights-5-6-player-extension-2000: Villes et Chevaliers – Extension 5–6 joueurs
+  catan-traders-barbarians-2007: Marchands et Barbares
+  catan-traders-barbarians-5-6-player-expansion-2008: Marchands et Barbares – Extension 5–6 joueurs
+  catan-explorers-pirates-2013: Explorateurs et Pirates
+  catan-explorers-pirates-5-6-player-extension-2013: Explorateurs et Pirates – Extension 5–6 joueurs
 setup:
   pools:
     board:

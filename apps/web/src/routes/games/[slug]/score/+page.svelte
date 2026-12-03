@@ -74,7 +74,7 @@
 		saving = true;
 		saveError = '';
 		try {
-			await api().addPlay(user.name, {
+			await api().addPlay(user.owner, {
 				slug: game.slug,
 				playedAt: inputToIso(playedAt),
 				durationMinutes: duration || undefined,
@@ -172,7 +172,7 @@
 
 <section class="card stack save">
 	<h2>{t('history.save')}</h2>
-	{#if !user.name}
+	{#if user.ready && !user.owner}
 		<p class="muted">{@html t('history.needUserShort')}</p>
 	{:else}
 		<div class="row">

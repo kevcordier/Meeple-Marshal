@@ -1,0 +1,56 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Pandemic Legacy : Saison 1"
+description: >
+  Quatre maladies ravagent la planète et votre équipe de spécialistes a un an pour les contenir.
+  Chaque partie est un mois d'une campagne de 12 mois : elle se joue comme Pandémie, mais chaque partie
+  laisse des traces permanentes (autocollants, cicatrices, villes en panique) et des paquets scellés
+  réécrivent peu à peu les règles. Un jeu legacy coopératif pour 2 à 4 joueurs.
+  De Rob Daviau et Matt Leacock (Z-Man Games, 2015).
+
+setup:
+  pools:
+    characters:
+      dispatcher: { name: Répartiteur, description: "Déplace les pions des autres comme les siens, ou déplace un pion vers une ville où se trouve un autre pion." }
+      generalist: { name: Généraliste, description: "Effectue 5 actions par tour et a de la place pour 4 améliorations." }
+      medic: { name: Médecin, description: "Traiter une maladie retire tous les cubes d'une couleur ; élimine gratuitement les maladies guéries de sa ville." }
+      scientist: { name: Scientifique, description: "N'a besoin que de 4 cartes Ville d'une couleur pour Découvrir un remède." }
+      researcher: { name: Chercheuse, description: "Peut donner n'importe quelle carte Ville en partageant des connaissances, quelle que soit sa ville." }
+  steps:
+    before-first-game: { title: Avant votre toute première partie, text: "Collez l'autocollant **Ouvrir le paquet 8** sur la porte 8 de la boîte des paquets. Laissez fermés tous les paquets, portes de dossier et cartes Legacy : le jeu vous dira quand les ouvrir." }
+    mission-briefing: { title: Briefing de mission, text: "La première fois que vous jouez un mois, lisez les cartes du dessus du paquet Legacy, une à une, jusqu'à en trouver une marquée **STOP** au verso. Lisez le briefing et ajoutez les nouvelles cartes au jeu. Mois perdu rejoué : même briefing et mêmes objectifs, ne piochez aucune nouvelle carte Legacy." }
+    board: { title: Plateau et pièces, text: "Placez les structures (seulement des centres de recherche au début) et les 4 réserves de cubes maladie près du plateau. Placez un centre de recherche sur chaque ville portant un autocollant **centre de recherche de départ** (seulement Atlanta au début)." }
+    markers: { title: Marqueurs et objectifs, text: "Marqueur d'éclosions sur **0**. Les 4 marqueurs remède, côté fiole visible, sous la zone de suivi des maladies. Placez les objectifs en cours dans la zone des objectifs." }
+    infection: { title: Propagation initiale, text: "Marqueur de vitesse de propagation sur la case **« 2 » la plus à gauche**. Mélangez le paquet Propagation, puis :\n\n- retournez 3 cartes : **3 cubes** sur chaque ville ;\n- retournez-en 3 autres : **2 cubes** sur chacune ;\n- retournez-en 3 autres : **1 cube** sur chacune.\n\n18 cubes en tout, de la couleur de chaque ville. Les 9 cartes vont face visible dans la défausse Propagation.\n" }
+    funded-events: { title: Événements financés, text: "Ensemble, **choisissez** autant de cartes Événement financé que votre **niveau de financement** (4 pour la première partie de janvier, entre 0 et 10 ensuite). Mélangez-les avec les cartes Ville (les cartes Ville portant un autocollant d'événement non financé sont toujours incluses)." }
+    hands-2: { title: Mains de départ, text: "Distribuez **4 cartes** à chaque joueur. Les mains restent **face visible** toute la partie." }
+    hands-3: { title: Mains de départ, text: "Distribuez **3 cartes** à chaque joueur. Les mains restent **face visible** toute la partie." }
+    hands-4: { title: Mains de départ, text: "Distribuez **2 cartes** à chaque joueur. Les mains restent **face visible** toute la partie." }
+    player-deck: { title: Paquet Joueur, text: "Répartissez les cartes Joueur restantes en **5 piles face cachée** aussi égales que possible. Mélangez **1 Épidémie** dans chaque pile, puis empilez-les, les plus petites en dessous." }
+    characters: { title: Personnages, text: "Chaque joueur choisit un personnage et une couleur, et prend le pion et la carte Aide de jeu correspondants. Lors de votre première partie, donnez un **nom** à chaque personnage (il le garde toute la campagne). Les personnages perdus sont détruits et ne peuvent plus être choisis." }
+    starting-city: { title: Ville de départ, text: "Tous les pions commencent ensemble dans **un centre de recherche** de votre choix (Atlanta lors de la première partie). S'il ne reste aucun centre de recherche, commencez dans les ruines d'Atlanta." }
+    win-bonus: { title: Bonus de victoire, text: "Si vous avez gagné le mois précédent, appliquez maintenant son bonus de victoire (aucun pour la première partie)." }
+    first-player: { title: Premier joueur, text: "Tirez un pion à l'aveugle : son propriétaire commence, puis on joue dans le sens horaire." }
+
+play:
+  turn:
+    actions: { title: 1. Effectuer 4 actions, text: "N'importe quelle combinaison des actions ci-dessous, plusieurs fois la même si vous voulez (le Généraliste en a 5). Discutez librement, mais le joueur actif décide. Jouer une carte Événement n'est jamais une action." }
+    draw: { title: 2. Piocher 2 cartes Joueur, text: "Piochez ensemble les **2** cartes du dessus. Moins de 2 cartes restantes : la partie est **perdue**. Résolvez d'abord toute **Épidémie**, puis défaussez ou jouez des Événements pour revenir à **7 cartes**." }
+    infect: { title: 3. Propager les villes, text: "Retournez autant de cartes Propagation que la **vitesse de propagation**, une par une : 1 cube de la couleur de la ville sur chacune (aucun si cette maladie est éradiquée). Un 4e cube d'une couleur provoque une **éclosion** à la place." }
+    game-end: { title: Victoire ou défaite, text: "**Victoire** dès que les objectifs requis du mois sont remplis, même en plein tour. **Défaite** immédiate si le marqueur d'éclosions atteint la dernière case, si les cubes viennent à manquer, ou si un joueur ne peut pas piocher 2 cartes Joueur.\n\nEnsuite : notez le résultat et le nouveau niveau de financement, choisissez **2 améliorations de fin de partie** et videz le plateau.\n" }
+  actions:
+    drive-ferry: { title: Voiture / Transbordeur, tag: Déplacement, text: "Allez dans une ville reliée à la vôtre par une ligne blanche (les lignes qui sortent du plateau reviennent de l'autre côté)." }
+    direct-flight: { title: Vol direct, tag: Déplacement, text: "Défaussez une carte Ville pour aller dans cette ville. Ni vers ni depuis une ville en émeutes, en effondrement ou tombée." }
+    charter-flight: { title: Vol charter, tag: Déplacement, text: "Défaussez la carte de votre ville actuelle pour aller n'importe où. Ni vers ni depuis une ville en émeutes, en effondrement ou tombée." }
+    shuttle-flight: { title: Navette, tag: Déplacement, text: "Allez d'un centre de recherche à n'importe quel autre centre de recherche." }
+    build: { title: Construire une structure, tag: Action, text: "Défaussez la carte de votre ville actuelle pour y placer une structure (une de chaque type par ville). S'il n'en reste plus dans la réserve, déplacez-en une du plateau. Pas de centre de recherche dans une ville en émeutes, en effondrement ou tombée." }
+    treat: { title: Traiter une maladie, tag: Action, text: "Retirez 1 cube de votre ville ; **tous** les cubes de cette couleur si la maladie est guérie. Retirer le dernier cube d'une maladie **guérie** l'éradique." }
+    share: { title: Partager des connaissances, tag: Action, text: "Donnez ou prenez la carte Ville de la ville où vous êtes tous les deux (les deux joueurs doivent être d'accord). Celui qui reçoit applique aussitôt la limite de main." }
+    cure: { title: Découvrir un remède, tag: Action, text: "Dans n'importe quel centre de recherche, défaussez **5 cartes Ville** d'une couleur (Scientifique : 4) pour guérir cette maladie. S'il n'en reste aucun cube sur le plateau, elle est aussitôt éradiquée." }
+    epidemic: { title: Épidémie, tag: Maladie, text: "1. **Accélération** : marqueur de vitesse de propagation +1 case.\n2. **Infection** : carte du dessous du paquet Propagation, 3 cubes sur cette ville (jusqu'à 3, puis une éclosion si elle en avait déjà).\n3. **Intensification** : mélangez uniquement la défausse Propagation et placez-la sur le paquet Propagation.\n\nPuis défaussez l'Épidémie ; pas de carte de remplacement. Deux à la fois : résolvez-les l'une après l'autre.\n" }
+    outbreak: { title: Éclosion, tag: Maladie, text: "Marqueur d'éclosions +1, augmentez le **niveau de panique** de la ville, donnez une **cicatrice** à chaque personnage présent, puis 1 cube de cette couleur sur chaque ville reliée. Une ville reliée déjà à 3 cubes subit une éclosion en chaîne ; une ville ne subit qu'une éclosion par carte." }
+    panic: { title: Niveaux de panique, tag: Maladie, text: "| Niveau | État | Effet |\n| --- | --- | --- |\n| 1 | Instable | Aucun |\n| 2–3 | Émeutes | Ni Vol direct ni Vol charter vers ou depuis la ville ; son centre de recherche est détruit et on ne peut pas en construire |\n| 4 | En effondrement | Défaussez 1 carte de sa couleur pour y entrer en Voiture/Transbordeur |\n| 5 | Tombée | Défaussez 2 cartes de sa couleur pour y entrer en Voiture/Transbordeur ; un personnage présent quand elle tombe est perdu |\n\nLes effets se cumulent.\n" }
+    scars: { title: Cicatrices et personnages perdus, tag: Personnages, text: "Un personnage dans une ville qui subit une éclosion reçoit une cicatrice de votre choix. Plus d'emplacement de cicatrice libre, ou présent dans une ville quand elle tombe : le personnage est **perdu** (détruisez sa carte). Son joueur défausse sa main, prend le Civil correspondant et continue depuis un centre de recherche, en gardant ses actions restantes." }
+    events: { title: Cartes Événement, tag: Cartes, text: "Par n'importe quel joueur, à tout moment, sauf entre la pioche d'une carte et sa résolution. Ce n'est pas une action. Défaussez-la après usage. Une carte Ville portant un autocollant d'événement se joue comme l'une ou l'autre, jamais les deux." }
+    hand-limit: { title: Limite de main, tag: Cartes, text: "7 cartes Joueur, vérifiée à tout moment (après la résolution des Épidémies). Défaussez ou jouez des Événements pour revenir à 7. Les défausses peuvent toujours être consultées." }
+    funding: { title: Financement après la partie, tag: Campagne, text: "- **Victoire** : financement −2 (min. 0), passez au mois suivant.\n- **Défaite** à la première partie d'un mois : financement +2 (max. 10), rejouez le mois.\n- **Défaite** à la seconde partie : financement +2, passez quand même au mois suivant.\n" }
+    upgrades: { title: Améliorations de fin de partie, tag: Campagne, text: "Victoire ou défaite, le groupe en choisit **2** (deux fois la même est permis) :\n\n- Autocollant d'**événement non financé** sur une carte Ville sans autocollant.\n- **Centre de recherche de départ** sur une ville qui a un centre de recherche.\n- **Amélioration de personnage** pour un personnage qui a joué cette partie.\n- **Mutation positive** pour une maladie éradiquée cette partie (dans l'ordre, niveaux 1 à 4).\n" }

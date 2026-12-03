@@ -144,3 +144,80 @@
   Always diff against a backup to check that only additions happened.
 - Sources: Mage Knight expansion rulebooks are official PDFs on mageknight.net (Lost Legion and Shades of Tezla have a
   text layer; Krang and the Ultimate Edition expansion booklet are images — OCR with macOS Vision via a Swift script).
+
+### LRN-016 — Decode HTML entities in BGG texts after XML parsing ([BLK-015](BLOCKERS.md))
+- Root cause: BGG writes apostrophes as `&#039;` in collection names and double-encodes them in `thing` link values
+  (`&amp;#039;`); `fast-xml-parser` only decodes the five XML entities, so `Aeon&#039;s End` reached the UI.
+- Fix: `decodeEntities` in `bgg.client.ts` (numeric decimal/hex references + amp/lt/gt/quot/apos/nbsp, unknown
+  entities kept) applied to item names and family/mechanic names. Specs: `decodeEntities`, an `&#039;` name in
+  `BggClient.parse`, an `&amp;#039;` family in `parseThings`. Stored libraries are fixed by their next BGG sync.
+- Prevention: any new text read from BGG goes through `decodeEntities`.
+
+### LRN-017 — Touch recreated files so Vite drops its stale transform ([BLK-016](BLOCKERS.md))
+- Root cause: the watcher missed the delete + recreate of the same path, so Vite kept the cached transform.
+- Fix: `touch` the recreated files (or restart `pnpm dev`); check with `curl localhost:5310/src/routes/+page.svelte`.
+- Prevention: after moving/recreating route files, verify the served module before trusting a manual check.
+
+### Renaming a table with `drizzle-kit push` (2026-11-30)
+- Lesson: push cannot tell a rename from drop + create, and constraint names embed the table name
+  (`<table>_<col>_unique`, `<child>_<col>_<table>_id_fk`), so it then wants to re-add them and offers to truncate.
+- Do: `ALTER TABLE old RENAME TO new`, rename every `old_*` constraint and the identity sequence by hand in one
+  transaction, then `drizzle-kit push` must report "No changes detected".
+
+### LRN-018 — Check file mtimes and running sessions before debugging a flaky failure ([BLK-017](BLOCKERS.md))
+- Fix: no code change; the failure disappeared once the other session stopped writing. Edits were re-applied on top of
+  its version, never overwritten.
+- Lesson: when files change under you (`stat` shows writes you did not make), list the sessions sharing the folder,
+  wait until they are idle, re-read the files, then rerun. Parallel sessions touching one domain should use worktrees.
+
+### LRN-019 — Re-read browser state on URL change, and use `reset: false` with `goto` ([BLK-018](BLOCKERS.md))
+- Fix: the history page drops `?from=play` after saving (`goto(pathname, { replaceState: true, reset: false })`) and
+  the game layout reads the saved session again on every `page.url.href` change (was `pathname` only).
+- Lesson: localStorage-derived UI in a layout only refreshes on what its `$effect` reads; change the URL to signal it.
+  This SvelteKit version replaced `goto`'s `noScroll` / `keepFocus` with `reset: false`.
+
+### LRN-020 — A list merging several entry types must read each field from every type ([BLK-019](BLOCKERS.md))
+- Root cause: `GameBrowser.svelte` read the rank from the `LibraryItem` only (`item.rank`). A supported game outside
+  the collection has no `item`; its rank is in `GameSummary.bggRank`, and `asItem()` (used for filters and sort)
+  did not copy it.
+- Fix: `asItem()` maps `rank: game.bggRank`; the card shows `item?.rank ?? game?.bggRank`.
+- Prevention: when a field is added to `GameSummary` or `LibraryItem`, check `asItem()` and the card in
+  `GameBrowser.svelte`, which bridge the two types.
+
+### LRN-021 — The seed reuses the expansion row that already holds the fallback slug ([BLK-020](BLOCKERS.md))
+- Root cause: `LibraryService.saveCatalogExpansions` found an expansion row only by BGG id or by the game's current
+  link (when that link's BGG id was unchanged). When the link pointed elsewhere (an old BGG id) and another row
+  already held the fallback slug `<game>-<expansion-id>` (left unlinked by an interrupted seed), it inserted a second
+  row with that slug → `games_slug_unique` violation, every seed failing before the orphan clean-up.
+- Fix: the lookup also loads the rows with the fallback slugs, and an expansion without BGG id reuses the BGG-less
+  expansion row that holds its fallback slug. Test: `library.service.spec.ts` "reuses the expansion row holding the
+  fallback slug…".
+- Lesson: when a write derives a unique key (slug), the lookup that decides insert vs update must also search by
+  that key. The seed is not a single transaction: a failure can leave rows that the next run must tolerate.
+
+### LRN-022 — An admin relation protects its pair both ways ([BLK-022](BLOCKERS.md))
+- Fix: `replaceCatalogRelations` (memory and Drizzle) skips a game.yml link when the pair has an admin link in either
+  direction; `setRelation` deletes the relation of the pair both ways before inserting. Test:
+  `library.service.spec.ts` "sets admin relations both ways…" (also run against PostgreSQL on a scratch database).
+- Lesson: `games_relations` is keyed by ordered pair, but a relation is about an unordered pair of games: any rule
+  "this link wins over that one" must look at both directions.
+
+
+### LRN-023 — Defaults copied at parse time must follow translations ([BLK-023](BLOCKERS.md))
+- Fix: `translateAutoma` gives a hard version the translated card title when its title was inherited (same as the
+  original card title) and no hard title is translated. Test: `automa-deck.spec.ts` "translates hard versions…" and
+  "serves the Lost Ruins of Arnak rival…".
+- Lesson: a value defaulted from another field during parsing is frozen in the original language; the translation
+  overlay must re-apply the default, or the default must be resolved after translation.
+
+### LRN-024 — Deal the most constrained choice first ([BLK-024](BLOCKERS.md))
+- Fix: `dealAutoma` deals the variants by ascending number of eligible cards. Test: `automa-deck.spec.ts` "counts deal
+  that many random cards in each variant…".
+- Lesson: a greedy random assignment over overlapping sets must start with the smallest set; the declaration order
+  of the data is not a safe order.
+
+### LRN-025 — Reload a definition whose content depends on a filter ([BLK-025](BLOCKERS.md))
+- Fix: `AutomaPanel` reloads the deck definition whenever the expansions change while the automa is not started.
+  Checked in the browser (pickers appear / disappear with the Twisted Paths box).
+- Lesson: when the server filters a definition by an input (expansions), a "load once" effect is a bug as soon as
+  that input can change on the same page; track the input, not just "is it loaded".

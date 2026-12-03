@@ -1,0 +1,55 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Pandemic Legacy: Temporada 1"
+description: >
+  Cuatro enfermedades asolan el planeta y vuestro equipo de especialistas tiene un año para contenerlas.
+  Cada partida es un mes de una campaña de 12 meses: se juega como Pandemic, pero cada partida deja
+  huellas permanentes (pegatinas, cicatrices, ciudades en pánico) y unas cajas selladas reescriben poco a poco
+  las reglas. Un juego legacy cooperativo para 2 a 4 jugadores. De Rob Daviau y Matt Leacock (Z-Man Games, 2015).
+
+setup:
+  pools:
+    characters:
+      dispatcher: { name: Despachador, description: "Mueve los peones de los demás como si fueran suyos, o mueve cualquier peón a una ciudad con otro peón." }
+      generalist: { name: Generalista, description: "Hace 5 acciones por turno y tiene espacio para 4 mejoras." }
+      medic: { name: Médico, description: "Tratar enfermedad retira todos los cubos de un color; limpia gratis las enfermedades curadas de su ciudad." }
+      scientist: { name: Científica, description: "Solo necesita 4 cartas de Ciudad de un color para Descubrir una cura." }
+      researcher: { name: Investigadora, description: "Puede dar cualquier carta de Ciudad al compartir conocimiento, esté en la ciudad que esté." }
+  steps:
+    before-first-game: { title: Antes de vuestra primera partida, text: "Pegad la pegatina **Abrir caja 8** en la puerta 8 de la caja de paquetes. Dejad cerrados todos los paquetes, puertas de dosier y cartas Legacy: el juego os dirá cuándo abrirlos." }
+    mission-briefing: { title: Informe de misión, text: "La primera vez que juguéis un mes, leed las cartas Legacy desde la parte superior del mazo, una a una, hasta llegar a una con **STOP** en el dorso. Leed el informe y añadid al juego las cartas nuevas. Si repetís un mes perdido: mismo informe y mismos objetivos, no se roba ninguna carta Legacy nueva." }
+    board: { title: Tablero y piezas, text: "Colocad las estructuras (al principio, solo centros de investigación) y las 4 reservas de cubos de enfermedad junto al tablero. Poned un centro de investigación en cada ciudad con una pegatina de **centro de investigación inicial** (al principio, solo Atlanta)." }
+    markers: { title: Marcadores y objetivos, text: "Marcador de brotes en **0**. Los 4 marcadores de cura con el vial boca arriba bajo la zona de seguimiento de enfermedades. Colocad los objetivos actuales en la zona de objetivos." }
+    infection: { title: Infección inicial, text: "Marcador de ritmo de infección en la casilla **\"2\" situada más a la izquierda**. Barajad el mazo de Infección y luego:\n\n- revelad 3 cartas: **3 cubos** en cada ciudad;\n- revelad 3 más: **2 cubos** en cada una;\n- revelad 3 más: **1 cubo** en cada una.\n\n18 cubos en total, del color de cada ciudad. Las 9 cartas van boca arriba a la pila de descarte de Infección.\n" }
+    funded-events: { title: Eventos financiados, text: "En grupo, **elegid** tantas cartas de Evento financiado como vuestro **nivel de financiación** (4 en la primera partida de enero, entre 0 y 10 después). Barajadlas con las cartas de Ciudad (las cartas de Ciudad con una pegatina de evento no financiado siempre están)." }
+    hands-2: { title: Manos iniciales, text: "Repartid **4 cartas** a cada jugador. Las manos están **boca arriba** toda la partida." }
+    hands-3: { title: Manos iniciales, text: "Repartid **3 cartas** a cada jugador. Las manos están **boca arriba** toda la partida." }
+    hands-4: { title: Manos iniciales, text: "Repartid **2 cartas** a cada jugador. Las manos están **boca arriba** toda la partida." }
+    player-deck: { title: Mazo de Jugador, text: "Dividid las cartas de Jugador restantes en **5 montones boca abajo** lo más iguales posible. Barajad **1 Epidemia** en cada montón y apiladlos, con los más pequeños abajo." }
+    characters: { title: Personajes, text: "Cada jugador elige un personaje y un color, y toma el peón y la carta de Referencia correspondientes. En vuestra primera partida, dad un **nombre** a cada personaje (lo conserva toda la campaña). Los personajes perdidos se destruyen y ya no pueden elegirse." }
+    starting-city: { title: Ciudad inicial, text: "Todos los peones empiezan juntos en **un centro de investigación** de vuestra elección (Atlanta en la primera partida). Si no queda ningún centro de investigación, empezad en las ruinas de Atlanta." }
+    win-bonus: { title: Bonificación por victoria, text: "Si ganasteis el mes anterior, aplicad ahora su bonificación por victoria (ninguna en la primera partida)." }
+    first-player: { title: Jugador inicial, text: "Sacad un peón a ciegas: su dueño empieza y el juego sigue en el sentido de las agujas del reloj." }
+
+play:
+  turn:
+    actions: { title: 1. Haz 4 acciones, text: "Cualquier combinación de las acciones de abajo, la misma varias veces si quieres (el Generalista hace 5). Hablad libremente, pero decide el jugador activo. Jugar una carta de Evento nunca es una acción." }
+    draw: { title: 2. Roba 2 cartas de Jugador, text: "Roba juntas las **2** cartas superiores. Si quedan menos de 2: la partida está **perdida**. Resuelve primero cualquier **Epidemia** y luego descarta o juega Eventos hasta quedarte con **7 cartas**." }
+    infect: { title: 3. Infecta ciudades, text: "Revela tantas cartas de Infección como el **ritmo de infección**, una a una: 1 cubo del color de la ciudad en cada una (ninguno si esa enfermedad está erradicada). Un 4.º cubo de un color provoca un **brote** en su lugar." }
+    game-end: { title: Victoria o derrota, text: "**Ganáis** en cuanto se cumplen los objetivos exigidos del mes, aunque sea a mitad de turno. **Perdéis** al instante si el marcador de brotes llega a la última casilla, si se acaban los cubos o si un jugador no puede robar 2 cartas de Jugador.\n\nDespués: anotad el resultado y el nuevo nivel de financiación, elegid **2 mejoras de final de partida** y vaciad el tablero.\n" }
+  actions:
+    drive-ferry: { title: En coche/ferry, tag: Movimiento, text: "Muévete a una ciudad unida a la tuya por una línea blanca (las líneas que salen del tablero dan la vuelta)." }
+    direct-flight: { title: Vuelo directo, tag: Movimiento, text: "Descarta una carta de Ciudad para moverte a esa ciudad. No hacia ni desde una ciudad con disturbios, colapsando o caída." }
+    charter-flight: { title: Vuelo chárter, tag: Movimiento, text: "Descarta la carta de tu ciudad actual para moverte a cualquier lugar. No hacia ni desde una ciudad con disturbios, colapsando o caída." }
+    shuttle-flight: { title: Puente aéreo, tag: Movimiento, text: "Muévete de un centro de investigación a cualquier otro centro de investigación." }
+    build: { title: Construir una estructura, tag: Acción, text: "Descarta la carta de tu ciudad actual para colocar allí una estructura (una de cada tipo por ciudad). Si no quedan en la reserva: mueve una del tablero. Ningún centro de investigación en una ciudad con disturbios, colapsando o caída." }
+    treat: { title: Tratar enfermedad, tag: Acción, text: "Retira 1 cubo de tu ciudad; **todos** los cubos de ese color si la enfermedad está curada. Retirar el último cubo de una enfermedad **curada** la erradica." }
+    share: { title: Compartir conocimiento, tag: Acción, text: "Da o toma la carta de Ciudad de la ciudad en la que estáis ambos (los dos jugadores deben estar de acuerdo). Quien la recibe aplica el límite de mano de inmediato." }
+    cure: { title: Descubrir una cura, tag: Acción, text: "En cualquier centro de investigación, descarta **5 cartas de Ciudad** de un color (Científica: 4) para curar esa enfermedad. Si no queda ningún cubo suyo en el tablero, queda erradicada al instante." }
+    epidemic: { title: Epidemia, tag: Enfermedad, text: "1. **Aumentar**: marcador de ritmo de infección +1 casilla.\n2. **Infectar**: carta inferior del mazo de Infección, 3 cubos en esa ciudad (hasta 3, y luego un brote si ya tenía alguno).\n3. **Intensificar**: baraja solo la pila de descarte de Infección y ponla sobre el mazo de Infección.\n\nLuego descarta la Epidemia; no se roba carta de reemplazo. Dos a la vez: resuélvelas una tras otra.\n" }
+    outbreak: { title: Brote, tag: Enfermedad, text: "Marcador de brotes +1, sube el **nivel de pánico** de la ciudad, pon una **cicatriz** a cada personaje que esté allí y luego 1 cubo de ese color en cada ciudad conectada. Una ciudad conectada que ya tenga 3 sufre un brote en cadena; cada ciudad sufre un brote solo una vez por carta." }
+    panic: { title: Niveles de pánico, tag: Enfermedad, text: "| Nivel | Estado | Efecto |\n| --- | --- | --- |\n| 1 | Inestable | Ninguno |\n| 2–3 | Disturbios | Ni Vuelo directo ni Vuelo chárter hacia o desde ella; su centro de investigación se destruye y no se puede construir ninguno |\n| 4 | Colapsando | Descarta 1 carta de su color para entrar En coche/ferry |\n| 5 | Caída | Descarta 2 cartas de su color para entrar En coche/ferry; un personaje que esté allí cuando cae se pierde |\n\nLos efectos se acumulan.\n" }
+    scars: { title: Cicatrices y personajes perdidos, tag: Personajes, text: "Un personaje en una ciudad que sufre un brote recibe una cicatriz a vuestra elección. Sin hueco libre para la cicatriz, o en una ciudad cuando cae: el personaje se **pierde** (destruid su carta). Su jugador descarta su mano, toma el Civil correspondiente y sigue desde un centro de investigación, conservando las acciones que le queden." }
+    events: { title: Cartas de Evento, tag: Cartas, text: "Cualquier jugador, en cualquier momento, salvo entre robar una carta y resolverla. No es una acción. Se descarta tras usarla. Las cartas de Ciudad con una pegatina de evento se juegan como una cosa o la otra, nunca ambas." }
+    hand-limit: { title: Límite de mano, tag: Cartas, text: "7 cartas de Jugador, comprobado en todo momento (tras resolver las Epidemias). Descarta o juega Eventos para volver a 7. Las pilas de descarte se pueden consultar siempre." }
+    funding: { title: Financiación tras la partida, tag: Campaña, text: "- **Victoria**: financiación −2 (mín. 0), pasad al mes siguiente.\n- **Derrota** en la primera partida de un mes: financiación +2 (máx. 10), repetid el mes.\n- **Derrota** en la segunda partida: financiación +2, pasad al mes siguiente igualmente.\n" }
+    upgrades: { title: Mejoras de final de partida, tag: Campaña, text: "Ganéis o perdáis, el grupo elige **2** (se puede elegir la misma dos veces):\n\n- Pegatina de **evento no financiado** en una carta de Ciudad sin pegatina.\n- **Centro de investigación inicial** en una ciudad que tenga un centro de investigación.\n- **Mejora de personaje** para un personaje que haya jugado esta partida.\n- **Mutación positiva** para una enfermedad erradicada en esta partida (en orden, niveles 1 a 4).\n" }

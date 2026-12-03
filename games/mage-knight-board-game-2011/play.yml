@@ -127,7 +127,7 @@ actions:
       win the reward of that path and mark it. **Deep mine**: choose the crystal color. **Refugee camp**: recruit any
       Unit (+1 for keep/tower/monastery Units, +3 for city-only ones)."
     when:
-      expansion: lost-legion
+      expansion: mage-knight-board-game-the-lost-legion-expansion-2012
   - id: volkare-combat
     title: Fighting Volkare
     tag: Lost Legion
@@ -135,14 +135,14 @@ actions:
       targeted: kill all his troops (in the Ranged phase to avoid his attack). Assaulting him costs no Reputation.
       Cooperative fights: split elite (white/red) and common (gray/green) tokens, deal them at random."
     when:
-      expansion: lost-legion
+      expansion: mage-knight-board-game-the-lost-legion-expansion-2012
   - id: krang-skills
     title: Flip Back Skills
     tag: Krang
     text: Battle Frenzy, Shamanic Ritual and Arcane Disguise can be flipped face up again during the same round under
       their condition (once per turn), then used again.
     when:
-      expansion: krang
+      expansion: mage-knight-board-game-krang-character-expansion-2013
   - id: tezla-factions
     title: Factions and new abilities
     tag: Shades of Tezla
@@ -151,7 +151,7 @@ actions:
       the first enemy you attack gets +X Armor. **Vampiric**: +1 Armor per wound it causes. **Ambush**: provoked from
       2 spaces away. **Pursuit**: moves 1 space toward its Hero after their movement, then attacks."
     when:
-      expansion: shades-of-tezla
+      expansion: mage-knight-board-game-shades-of-tezla-expansion-2015
   - id: faction-leaders
     title: Fighting a faction leader
     tag: Shades of Tezla
@@ -159,7 +159,7 @@ actions:
       your Shield (multiples mark several levels); the level marker moves down only after combat; level 1 marked =
       defeated. Fame per level defeated, no faction token.
     when:
-      expansion: shades-of-tezla
+      expansion: mage-knight-board-game-shades-of-tezla-expansion-2015
   - id: apocalypse-rules
     title: Possessed enemies and new sites
     tag: Apocalypse Dragon
@@ -169,7 +169,7 @@ actions:
       **Ziggurat / pyramid**: 3 floors, each with a trap (roll dice) then a possessed enemy; win the floor's reward
       and a faction token."
     when:
-      expansion: apocalypse-dragon
+      expansion: mage-knight-the-apocalypse-dragon-2026
   - id: dragon-turn
     title: The Dragon's turn (Against the Dragon)
     tag: Apocalypse Dragon
@@ -180,4 +180,4 @@ actions:
       the same way; heads fight at the round number as level; sites protect (fortified/mine: 2 heads stopped, other
       inhabited site: 1, glade: pay mana per head)."
     when:
-      expansion: apocalypse-dragon
+      expansion: mage-knight-the-apocalypse-dragon-2026

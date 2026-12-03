@@ -1,0 +1,63 @@
+# French translation. Game and expansion names kept in English; in-game terms (Célébrité, Engager, Renvoyer,
+# Choix des critiques) are working translations pending the official French edition's terminology.
+name: FlipToons
+description: >
+  Un jeu de deck-building rapide sur le casting d'un dessin animé : mélangez vos
+  Toons, retournez-les dans une grille de 3 sur 2 et additionnez la célébrité
+  qu'ils rapportent, puis dépensez-la pour engager de nouvelles stars ou renvoyer
+  les plus faibles. Dès que quelqu'un atteint 30 de célébrité, tout le monde fait
+  un dernier Flip. De Jordy Adan et Renato Simões (Thunderworks Games, 2025).
+setup:
+  pools:
+    reset-effects:
+      reset-grid: { name: "Reset : Grille", description: "Après le décompte de célébrité, retournez votre Gros Bouton face cachée pour refaire votre Flip et votre décompte." }
+      reset-market: { name: "Reset : Marché", description: "À votre tour de Marché, avant toute action, retournez votre Gros Bouton face cachée pour remélanger tout le marché dans la pioche et le remplir." }
+    solo-difficulty:
+      easy: { name: Slapstick Starter (facile), description: "Défaussez 17 cartes (67 avec Season 2)." }
+      normal: { name: Wacky Workload (normal), description: "Défaussez 20 cartes (70 avec Season 2)." }
+      hard: { name: Maniacal Mayhem (difficile), description: "Défaussez 23 cartes (73 avec Season 2)." }
+  steps:
+    player-cards: { title: Cartes Aide et Célébrité, text: "Chaque joueur prend une carte Aide et une carte Célébrité. Remettez les autres dans la boîte." }
+    starting-deck: { title: Deck de départ, text: "Chaque joueur prend 6 cartes de départ grises (rang 0) : **2 chenilles, 1 mouffette, 1 libellule, 1 abeille et 1 escargot**. Gardez de la place à côté de votre deck pour les cartes renvoyées. Remettez les cartes de départ inutilisées dans la boîte." }
+    starting-deck-solo: { title: Deck de départ solo, text: "Prenez **3 chenilles, 1 libellule, 1 abeille et 1 escargot** (pas de mouffette en solo)." }
+    season-2-starting-deck:
+      title: "Avec Season 2 : decks de départ"
+      text: |
+        À la place, donnez au hasard à chaque joueur l'un des deux decks de départ :
+
+        - FlipToons : 2 chenilles, 1 mouffette, 1 libellule, 1 abeille, 1 escargot ;
+        - Season 2 : 2 moustiques, 1 araignée, 1 sauterelle, 1 coccinelle, 1 luciole.
+
+        En solo : soit 3 chenilles, 1 libellule, 1 abeille, 1 escargot, soit 3 moustiques, 1 araignée, 1 sauterelle, 1 coccinelle (ni mouffette ni luciole).
+    price-cards: { title: Cartes Prix, text: "Alignez les **5 cartes Prix** face visible au centre de la table, la moins chère à gauche : **3, 4, 7, 10, 15** de célébrité." }
+    season-2-price-cards: { title: "Avec Season 2 : sept cartes Prix", text: "À la place, alignez les 5 cartes Prix de FlipToons, puis ajoutez la carte Prix **3** de Season 2 tout à gauche et sa carte **15** tout à droite : **3, 3, 4, 7, 10, 15, 15**. À 4 joueurs ou moins, ces deux cartes de Season 2 sont posées **côté « x »**." }
+    solo-pig: { title: Retirer le cochon, text: "Remettez la carte Toon cochon dans la boîte ; elle n'est pas utilisée en solo." }
+    big-button: { title: Big Button, text: "Chaque joueur pose une carte Bouton rouge face visible devant lui. Mélangez les cartes **axolotl** aux cartes Toon." }
+    big-button-2: { title: Big Button 2, text: "Chaque joueur pose une carte Gros Bouton face visible devant lui. Mélangez les cartes **ornithorynque** aux cartes Toon. Prenez la carte Effet de reset indiquée et posez-la, côté bouton visible, à côté de la carte Choix des critiques." }
+    toon-deck: { title: Pioche Toon, text: "Mélangez toutes les cartes Toon et posez-les face cachée pour former la pioche Toon." }
+    market: { title: Marché, text: "Révélez les **5** premières cartes Toon et triez-les par rang, une sous chaque carte Prix : le plus petit rang sous la carte la moins chère, le plus grand sous le 15." }
+    season-2-market: { title: "Avec Season 2 : marché de sept cartes", text: "À la place, révélez **7** cartes une à une et triez-les par rang, une sous chaque carte Prix. Une carte dont le rang est déjà présent va sous la carte Prix juste à droite de la carte de même rang la plus à droite." }
+    critics-choice: { title: Choix des critiques et premier joueur, text: "Posez la carte Choix des critiques face visible près de la pioche Toon. La dernière personne à avoir regardé un dessin animé prend la carte Premier joueur." }
+    solo-discard: { title: Difficulté solo, text: "Défaussez ce nombre de cartes du dessus de la pioche Toon, face visible. Avec une mini-extension Big Button, défaussez-en **2 de plus**. Les cartes Premier joueur et Choix des critiques ne servent pas." }
+score:
+  categories:
+    fame: { label: Célébrité du dernier Flip, hint: "Célébrité rapportée par votre grille lors du dernier Flip" }
+    critics-choice: { label: Choix des critiques, hint: "1 si vous avez la carte Choix des critiques : +3 de célébrité" }
+  tiebreakRule: >
+    Les joueurs à égalité rassemblent toutes leurs cartes (grille et deck), mélangent, puis **refont un Flip et un
+    décompte de célébrité**. Le plus de célébrité l'emporte ; recommencez jusqu'à n'avoir qu'un gagnant.
+play:
+  turn:
+    flip: { title: 1. Flip, text: "Tous en même temps : mélangez votre deck face cachée, puis révélez les cartes une à une dans une **grille de 3 sur 2** (de gauche à droite, rangée du haut d'abord) jusqu'à remplir les 6 cases. Résolvez les capacités « quand posée » avant de révéler la carte suivante. Les capacités simultanées se résolvent de gauche à droite, rangée du haut d'abord." }
+    check-fame: { title: 2. Décompte de célébrité, text: "Chacun additionne la célébrité de sa grille et l'indique avec la carte Aide sur la carte Célébrité. Si quelqu'un atteint **30 de célébrité**, le meilleur d'entre eux prend la carte Choix des critiques (+3 au dernier Flip ; remise dans la boîte en cas d'égalité) et la partie va se terminer." }
+    check-fame-solo: { title: 2. Décompte de célébrité, text: "Additionnez la célébrité de votre grille. **30 ou plus : vous gagnez !**" }
+    red-button: { title: Bouton rouge, text: "Après le décompte, dans l'ordre du tour, chacun peut retourner son bouton face visible. Ceux qui le font remélangent leur grille dans leur deck, refont le Flip, puis tout le monde refait le décompte." }
+    market: { title: 3. Marché, text: "Depuis le premier joueur, en sens horaire : jusqu'à **2 actions** (Engager et/ou Renvoyer, dans n'importe quelle combinaison), payées avec la célébrité de la manche. La célébrité non dépensée est perdue. Puis remplissez le marché et triez-le par rang." }
+    cleanup: { title: 4. Nettoyage, text: "Remettez votre grille dans votre deck. À **2 joueurs** (ou en solo), après le dernier remplissage, défaussez les cartes du marché la plus à gauche et la plus à droite, puis remplissez à nouveau. Passez ensuite la carte Premier joueur en sens horaire, ou passez au dernier Flip si quelqu'un a atteint 30." }
+    cleanup-season-2: { title: "Avec Season 2 : nettoyage", text: "La défausse supplémentaire des cartes du marché la plus à gauche et la plus à droite s'applique à **4 joueurs ou moins**." }
+    solo-loss: { title: Défaite en solo, text: "Si la pioche Toon ne peut pas remplir entièrement le marché, vous perdez." }
+    final-flip: { title: Dernier Flip, text: "Tout le monde fait un dernier Flip et un décompte ; la carte Choix des critiques ajoute 3. Le plus de célébrité gagne. Les joueurs à égalité remélangent tout et refont un Flip jusqu'à ce que l'un d'eux gagne." }
+  actions:
+    hire: { title: Engager un Toon, tag: Marché, text: "Payez le prix au-dessus d'une carte du marché (**3, 4, 7, 10 ou 15** de célébrité) et posez-la sur votre deck (pas dans votre grille)." }
+    dismiss: { title: Renvoyer un Toon, tag: Marché, text: "Payez **5 de célébrité** pour retirer définitivement une carte face visible de votre grille (face visible à côté de votre deck). Interdit s'il vous reste moins de 4 cartes entre deck et grille." }
+    reset-market: { title: "Reset : Marché", tag: Big Button 2, text: "Uniquement avec la carte Reset Marché : à votre tour de Marché, avant toute action, retournez votre Gros Bouton face cachée, remélangez toutes les cartes du marché dans la pioche Toon et remplissez le marché." }

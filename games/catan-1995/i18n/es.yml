@@ -6,15 +6,15 @@ description: >
   en carreteras, poblados y ciudades. Gana quien llegue primero a 10 puntos de victoria
   durante su turno. De Klaus Teuber (KOSMOS, 1995).
 expansions:
-  five-six-players: Ampliación 5–6 jugadores
-  seafarers: Navegantes
-  seafarers-five-six: Navegantes – Ampliación 5–6 jugadores
-  cities-and-knights: Ciudades y Caballeros
-  cities-and-knights-five-six: Ciudades y Caballeros – Ampliación 5–6 jugadores
-  traders-and-barbarians: Mercaderes y Bárbaros
-  traders-and-barbarians-five-six: Mercaderes y Bárbaros – Ampliación 5–6 jugadores
-  explorers-and-pirates: Exploradores y Piratas
-  explorers-and-pirates-five-six: Exploradores y Piratas – Ampliación 5–6 jugadores
+  catan-5-6-player-expansion-1996: Ampliación 5–6 jugadores
+  catan-seafarers-1997: Navegantes
+  catan-seafarers-5-6-player-extension-1999: Navegantes – Ampliación 5–6 jugadores
+  catan-cities-knights-1998: Ciudades y Caballeros
+  catan-cities-knights-5-6-player-extension-2000: Ciudades y Caballeros – Ampliación 5–6 jugadores
+  catan-traders-barbarians-2007: Mercaderes y Bárbaros
+  catan-traders-barbarians-5-6-player-expansion-2008: Mercaderes y Bárbaros – Ampliación 5–6 jugadores
+  catan-explorers-pirates-2013: Exploradores y Piratas
+  catan-explorers-pirates-5-6-player-extension-2013: Exploradores y Piratas – Ampliación 5–6 jugadores
 setup:
   pools:
     board:

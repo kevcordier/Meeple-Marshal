@@ -16,7 +16,6 @@ from `released` in `game.yml` (which is therefore required).
 | `play.yml` | Game aids for the *Play* page: rounds, turn steps, available actions | no |
 | `rules/*.md` | Rules, one file per chapter, sorted by name | no |
 | `theme.css` | CSS variables under `[data-game='<slug>']` | no |
-| `cover.webp` / `cover.jpg` / `cover.png` | Cover / box-art image, shown on the game page and game cards (see below) | no |
 | `i18n/<lang>.yml` | Text translations (`fr`, `de`, `es`, `en`) | no |
 | `rules/<lang>/*.md` | Translated rules | no |
 | `modules/<id>/` | A pool item with its own setup steps and rules (see below) | no |
@@ -42,32 +41,64 @@ Optional fields shown in an "about the game" block on the game page (empty ones 
 `resource-management`, `route-building`, `legacy`, `campaign`, `deduction`, `bluffing`, `hidden-roles`,
 `negotiation`, `trading`, `trick-taking`, `roll-and-write`, `real-time`, `wargame`, `mythology`, `horror`, `animals`, `racing`.
 An id missing from the vocabulary still works (shown as words: `space-opera` → "Space opera"); to add one for good,
-add `tags.<id>` to the four i18n files.
+add `tags.<id>` to the four i18n files and the id to `TAGS` in `packages/shared/src/facts.ts` (BGG games get tags
+from their BGG categories/mechanics through `apps/api/src/library/bgg-tags.ts`).
 
-## Cover image
+The app reads the `game.yml` data (and its translations: names, descriptions, websites, expansion
+names) from the database (`games`) only: listings, game page, player count and expansion checks. A new folder is
+inserted into it by the API at start-up and on every reload (folder watch in dev); a game already in the database is
+never updated by the API: run the seed `pnpm db:seed` after editing `game.yml` or an `i18n/<lang>.yml` file of an
+existing game, or after removing a folder. A folder without its database row is not listed nor served; the files only add the companion
+content (rules, setup, score, aids, automa, theme) of a listed game. Without `DATABASE_URL` (in-memory storage), the API copies
+the whole catalogue at start-up and on every reload.
 
-An optional illustration of the game, served at `/api/games/<slug>/cover`:
+## Game image
 
-- **Exactly one** file named `cover.webp`, `cover.jpg` or `cover.png` (the extension sets the image type).
-  Several cover files, or a file over **1 MB**, make the game fail to load (reported in the API logs).
-- Recommended: **webp, about 600 px wide**, well under the limit (a few hundred KB at most).
-- Box art is copyrighted: prefer the publisher's press-kit images, and **credit the rights holder** with
-  `coverCredit:` in `game.yml` (e.g. `coverCredit: Box art © Czech Games Edition`), shown under the cover.
-  Without a rights-cleared image, leave the game without a cover.
+A game folder holds no image: the game page and cards show the BGG thumbnail stored in the database (`games.thumbnail`),
+filled by a BGG sync or import (`pnpm --filter api db:import-bgg`) of the game's `bggId`.
 
 ## Conditions (`when`)
 
-A setup step (`setup.yml`, `modules/<id>/setup.yml`) or a game aid (`play.yml` turn steps and actions) can carry a
-`when:` condition; it applies only when every field given matches:
+A setup step (`setup.yml`, `modules/<id>/setup.yml`), a game aid (`play.yml` turn steps and actions) or an automa
+card (`automa.yml` → `cards`) can carry a `when:` condition; it applies only when every field given matches:
 
 - `players: { min, max }` — player count range (either bound optional).
-- `expansion: <id>` — that expansion is in play; `expansion: [<id>, <id>]` — **any** of these expansions is in play
-  (e.g. content shipped in two boxes: `when: { expansion: [branch-and-claw, jagged-earth] }`).
-- `picked: { <step-id>: [<item-id>, …] }` — an earlier setup step drew one of these items (setup only).
+- `expansion: <slug>` — that expansion is in play; `expansion: [<slug>, <slug>]` — **any** of these expansions is in
+  play (e.g. content shipped in two boxes:
+  `when: { expansion: [spirit-island-branch-claw-2017, spirit-island-jagged-earth-2020] }`).
+- `withoutExpansion: <slug>` or `withoutExpansion: [<slug>, …]` — **none** of these expansions is in play (base
+  content an expansion removes or replaces, e.g. `when: { withoutExpansion: dune-imperium-rise-of-ix-2022 }`).
+  Combined with `expansion` like any other field (all must hold).
+- `picked: { <step-id>: [<item-id>, …] }` — an earlier setup step drew one of these items (setup only; an automa
+  card with `picked` fails to load).
 
-Every expansion id (in `when`, and the `expansion:` of pool items, score categories and automa cards) must be
+An expansion is identified by its **slug**: the game id of its own row in the `games` table, following the convention
+of the game folders (BGG name in kebab-case + publication year, e.g. `lost-ruins-of-arnak-expedition-leaders-2021` for
+"Lost Ruins of Arnak: Expedition Leaders", 2021), so that a BGG sync of the expansion lands on the same id. It is
+declared in `game.yml` (`expansions: [{ slug, name, bggId }]`), and the game files and `i18n/<lang>.yml`
+(`expansions: { <slug>: <name> }`) reference it by that slug. Games declaring the same slug share the expansion row.
+
+Every expansion slug (in `when`, `expansion` and `withoutExpansion` alike, and the `expansion:` of pool items, score categories and automa cards) must be
 declared under `expansions:` in `game.yml`, otherwise the game fails to load (reported in the API logs). Pool items,
-score categories and automa cards take a single `expansion:` id.
+score categories and automa cards take a single `expansion:` slug.
+
+## Related games (`relations`)
+
+`game.yml` can list the games this one derives from:
+
+```yaml
+relations:
+  - { type: sequel, slug: first-game-2015 }      # this game is a sequel to first-game-2015
+  - { type: reimplementation, bggId: 28720 }     # a re-edition / reworked version of BGG game 28720
+  - { type: standalone, slug: big-box-game-2018 } # a stand-alone game or expansion playable without it
+```
+
+- `type`: `sequel`, `reimplementation` or `standalone`; the entry always reads "this game is a `<type>` of …".
+- `slug` (game id of any `games` row, supported by the app or imported from BGG) or `bggId`; `slug` is tried first.
+- The relation is shown on the pages of both games. A related game not in the database yet is skipped (logged) until
+  the next `pnpm db:seed`.
+- Re-editions are also read from BGG (`boardgameimplementation` links) when a game is synced or imported; a
+  `game.yml` relation wins over the BGG one for the same pair of games.
 
 ## Modules
 
@@ -110,8 +141,80 @@ name: The rival
 intro: Draw one card on each rival turn.   # optional
 cards:
   - { id: a1, title: Take the lowest card, text: … }
-  - { id: x1, title: …, text: …, expansion: my-expansion }
+  - { id: x1, title: …, text: …, expansion: my-game-my-expansion-2021 }
 ```
+
+**Card conditions and reshuffle cards**: a card may carry a `when:` (see *Conditions*: `players`, `expansion`,
+`withoutExpansion`; not `picked`) to be in the deck only for some player counts or expansion sets, and
+`reshuffle: true` to make the whole deck (that card included) be reshuffled before the next draw. Example (Dune:
+Imperium's House Hagal deck):
+
+```yaml
+cards:
+  - { id: arrakeen-solo, title: Arrakeen, text: …, when: { players: { max: 1 } } }
+  - { id: arrakeen-duel, title: Arrakeen, text: …, when: { players: { min: 2, max: 2 } } }
+  - { id: reshuffle, title: Reshuffle, text: …, when: { players: { min: 2, max: 2 } }, reshuffle: true }
+  - { id: carthag, title: Carthag, text: …, when: { withoutExpansion: dune-imperium-immortality-2022 } }
+```
+
+Route: `GET /api/games/:slug/automa/deck?players=<n>` deals the deck for `n` players (the *Play* page passes the
+session's player count). Without `players` the deck is dealt for **1 player** (the *Solo* tab context): a card with a
+`players` bound stays only if that bound admits 1. Each dealt card carries `reshuffle: true` when it is a reshuffle
+card.
+
+**Difficulty and tiebreaker** (card deck, e.g. Lost Ruins of Arnak's rival): a card may have harder versions, one per
+difficulty variant (`variants: { <variant>: { title?, text } }`, the title defaults to the card's). Before starting,
+the player picks how many cards to deal in each variant (`difficulty.variants`, those of expansions not in play are
+not offered); the cards are picked at random (the variant with the fewest cards first, a card is never dealt in two
+variants) and stay the same for the whole game (reshuffles included). Each dealt card shows the variant's `tag`
+badge in its `color`; the total level is the sum of `points` × cards. With `tiebreaker`, each drawn card shows one of
+its options, spread evenly over the deck (Arnak's decision arrow: as many left as right arrows).
+
+```yaml
+difficulty:
+  label: Difficulty
+  variants:
+    - { id: red, label: Red tiles, tag: Red, color: "#b3261e", points: 1 }
+    - { id: purple, label: Purple tiles, tag: Purple, points: 2, expansion: my-game-my-expansion-2021 }
+tiebreaker:
+  label: Decision arrow
+  options: [{ id: left, label: "← Left" }, { id: right, label: "Right →" }]
+cards:
+  - id: buy
+    title: Buy an item
+    text: The cheapest one.
+    variants: { red: { text: The most expensive one. }, purple: { text: Two cards. } }
+```
+
+Route: `GET /api/games/:slug/automa/deck?counts=red:2,purple:1` deals random cards per variant; the response's
+`variants` (card id → variant id), passed back as `variants=buy:red,…`, keeps the same cards on the next deal.
+Translations: `cards.<id>.variants.<variant>.title/text`, `difficulty.label`, `difficulty.variants.<id>.label/tag`,
+`tiebreaker.label`, `tiebreaker.options.<id>`.
+
+**Round draw** (`roundDraw`, card deck, e.g. Arnak's rival objectives): a small pool of cards dealt at the start of
+every round (when the deck is reshuffled because it is empty; not on a `reshuffle` card). The player marks each dealt
+card as completed first by the automa (it scores `points`, totalled over the game) or by a player, may undo, and may
+replace an open card by one left in the pool (the replaced card is out for the round). With `optional: true` the
+player opts in before starting; `counts` are the other numbers of cards per round they may pick; `expansion` offers
+it only with that expansion in play. Helpers: `roundDrawDeal`, `roundDrawReplace`, `roundDrawResolve` in
+`@ubc/shared`. Translations: `roundDraw.label`, `roundDraw.intro`, `roundDraw.cards.<id>.title/text`.
+
+```yaml
+roundDraw:
+  label: Rival objectives
+  count: 3
+  counts: [2, 4]
+  points: 2
+  optional: true
+  expansion: my-game-my-expansion-2021
+  cards:
+    - { id: buy-item, title: Buy an item, text: Be the first to buy an item this round. }
+```
+
+**Module automa extending the game's** (`extendsGame: true` in `modules/<id>/automa.yml`): the game's own automa
+(its cards, translated, its difficulty and tiebreaker) plus the cards of this file, under this file's `name` (and
+`intro`, else the game's). Such a file has no `difficulty`, `tiebreaker`, `roundDraw` nor `flipDeck`, and its card ids must not
+repeat the game's. Arnak: the Spider and Owl Temples add their tile to the rival's stack.
 
 **Flip deck** (`flipDeck`): the app simulates an automated player's deck of colored cards, as Mage Knight's Dummy
 player. Each turn it flips `flip` cards to its discard pile; with `extraPerCounter`, it then flips one more card per
@@ -163,10 +266,11 @@ turn:                     # how a turn / round goes, in order
   - { id: draw, title: Start of the round, text: Fill your hand up to 5 cards. }
   - { id: rival, title: The rival, text: …, when: { players: { max: 1 } } }
 actions:                  # available actions; `tag` is an optional label
-  - { id: dig, title: Dig at a site, tag: Main, text: …, when: { expansion: my-expansion } }
+  - { id: dig, title: Dig at a site, tag: Main, text: …, when: { expansion: my-game-my-expansion-2021 } }
 ```
 
-`text` is markdown; `when` takes `players` and `expansion` (one id or a list, any of) like `setup.yml`. Translations go under `play:` in
+`text` is markdown; `when` takes `players`, `expansion` (one id or a list, any of) and `withoutExpansion` (none of)
+like `setup.yml`. Translations go under `play:` in
 `i18n/<lang>.yml` (`turn.<id>.title/text`, `actions.<id>.title/text/tag`).
 
 ## Live round scores (`score.yml` → `rounds`)

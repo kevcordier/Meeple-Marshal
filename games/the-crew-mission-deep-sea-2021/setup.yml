@@ -1,0 +1,67 @@
+# Generic mission preparation: the mission itself (difficulty, special rules, symbols) is read in the logbook,
+# which is not reproduced here. 2-player steps (Tonoja) replace the normal deal.
+pools: {}
+
+steps:
+  - id: mission
+    title: Choose the mission
+    text: >
+      Open the logbook at the mission you are playing (in order is recommended: they get harder). Note its
+      **difficulty** for your crew size and its symbols. With the **Unfamiliar terrain** symbol, draw a random
+      color card now to set the communication rule (1–3 normal, 4–6 Currents, 7–9 Rapture of the Deep; redraw a
+      submarine), then shuffle it back.
+  - id: deal
+    title: Deal the playing cards
+    text: >
+      Shuffle the **40 large playing cards** (36 color cards in pink, blue, green and yellow, valued 1–9, plus
+      4 submarine cards valued 1–4) and deal them all face down. With 3 players, one player gets an extra card:
+      one card will be left over after the last trick.
+    when: { players: { min: 3 } }
+  - id: tonoja-rows
+    title: Lay out Tonoja
+    text: >
+      Set the **submarine 4** aside. From the other 39 cards, lay **7 cards face down** in a row, then
+      **7 cards face up** on top of them: this double row is **Tonoja**, the third crew member.
+    when: { players: { max: 2 } }
+  - id: deal-two
+    title: Deal the playing cards
+    text: >
+      Shuffle the submarine 4 back into the remaining cards and deal them out: **13 cards each**. Decide where
+      Tonoja "sits" at the table; she plays in turn like a third crew member.
+    when: { players: { max: 2 } }
+  - id: sonar
+    title: Sonar tokens and reminder cards
+    text: >
+      Each player places a **sonar token** green side up in front of them and keeps a **reminder card** at hand.
+      Missions with **Rapture of the Deep** use shared tokens instead (see the rules).
+  - id: distress
+    title: Distress signal
+    text: Put the **distress signal token** inactive side up within reach.
+  - id: tasks-deck
+    title: Task deck
+    text: >
+      Shuffle the **96 small task cards** into a face-down deck. Tip: keep the used ones aside so you see new tasks,
+      and shuffle them back in only when the deck runs out.
+  - id: draw-tasks
+    title: Draw the tasks
+    text: >
+      Unless the mission says otherwise, draw task cards until their difficulty (the value for your crew size on
+      the back; **use the 3-player value with 2 players**) adds up **exactly** to the mission's difficulty. Skip any
+      card that would overshoot. Lay them face up in the middle one by one.
+  - id: captain
+    title: Captain
+    text: >
+      Whoever holds the **submarine 4** says so and takes the **captain token**. The captain is still a regular
+      crew member.
+  - id: assign-tasks
+    title: Share out the tasks
+    text: >
+      Starting with the captain and going clockwise, each player takes one task in turn until all are taken. A player
+      may pass **only** if there were fewer tasks than players at the start. In 2-player games the captain also
+      chooses for Tonoja. Mission symbols may change this (free selection, volunteers).
+  - id: distress-choice
+    title: Send a distress signal?
+    text: >
+      Optional, before anyone communicates: flip the distress token to its active side and circle the mission's
+      distress space in the logbook. Everyone passes one non-submarine card to the same neighbor (left or right,
+      chosen together). The captain then leads the first trick.

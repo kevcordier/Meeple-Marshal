@@ -1,0 +1,43 @@
+# German translation. Title: official German edition (KOSMOS). Symbol names (Strömung, Tiefenrausch…) are
+# descriptive translations, not verified against the German rulebook.
+name: "Die Crew: Mission Tiefsee"
+description: >
+  Ein kooperatives Stichspiel als Kampagne aus Tiefsee-Missionen: Verteilt die
+  Aufträge und sorgt dafür, dass das richtige Crewmitglied die richtigen Stiche
+  macht, wobei jeder nur ein einziges Sonarsignal zur Verständigung hat.
+  Von Thomas Sing (KOSMOS, 2021).
+setup:
+  steps:
+    mission: { title: Mission wählen, text: "Schlagt das Logbuch bei der gespielten Mission auf (am besten der Reihe nach: sie werden schwerer). Merkt euch ihren **Schwierigkeitsgrad** für eure Spielerzahl und ihre Symbole. Beim Symbol **Unbekanntes Terrain** zieht ihr jetzt eine zufällige Farbkarte für die Kommunikationsregel (1–3 normal, 4–6 Strömung, 7–9 Tiefenrausch; bei einem U-Boot neu ziehen) und mischt sie wieder ein." }
+    deal: { title: Spielkarten verteilen, text: "Mischt die **40 großen Spielkarten** (36 Farbkarten in Pink, Blau, Grün und Gelb mit den Werten 1–9 sowie 4 U-Boot-Karten mit 1–4) und verteilt alle verdeckt. Zu dritt bekommt ein Spieler eine Karte mehr: Nach dem letzten Stich bleibt eine Karte übrig." }
+    tonoja-rows: { title: Tonoja auslegen, text: "Legt das **U-Boot 4** beiseite. Von den übrigen 39 Karten legt ihr **7 Karten verdeckt** in eine Reihe und **7 Karten offen** darauf: Diese Doppelreihe ist **Tonoja**, das dritte Crewmitglied." }
+    deal-two: { title: Spielkarten verteilen, text: "Mischt das U-Boot 4 wieder unter die restlichen Karten und verteilt sie: **13 Karten pro Person**. Legt fest, wo Tonoja „sitzt“: Sie spielt reihum wie ein drittes Crewmitglied." }
+    sonar: { title: Sonarmarker und Erinnerungskarten, text: "Jeder legt einen **Sonarmarker** mit der grünen Seite nach oben vor sich und hält eine **Erinnerungskarte** bereit. Missionen mit **Tiefenrausch** nutzen stattdessen gemeinsame Marker (siehe Regeln)." }
+    distress: { title: Notsignal, text: "Legt den **Notsignal-Marker** mit der inaktiven Seite nach oben bereit." }
+    tasks-deck: { title: Auftragsstapel, text: "Mischt die **96 kleinen Auftragskarten** zu einem verdeckten Stapel. Tipp: Legt benutzte Aufträge beiseite, damit ihr neue seht, und mischt sie erst wieder ein, wenn der Stapel leer ist." }
+    draw-tasks: { title: Aufträge ziehen, text: "Sofern die Mission nichts anderes sagt, zieht ihr Aufträge, bis ihre Schwierigkeit (der Wert für eure Spielerzahl auf der Rückseite; **zu zweit den Wert für 3**) **genau** den Schwierigkeitsgrad der Mission ergibt. Überspringt jede Karte, die ihn überschreiten würde. Deckt sie nacheinander in der Mitte auf." }
+    captain: { title: Kapitän, text: "Wer das **U-Boot 4** hat, sagt es an und nimmt den **Kapitänsmarker**. Der Kapitän bleibt ein normales Crewmitglied." }
+    assign-tasks: { title: Aufträge verteilen, text: "Beginnend beim Kapitän nimmt reihum im Uhrzeigersinn jeder einen Auftrag, bis alle vergeben sind. Passen darf man **nur**, wenn es zu Beginn weniger Aufträge als Spieler gab. Zu zweit wählt der Kapitän auch für Tonoja. Missionssymbole können das ändern (freie Wahl, Freiwillige)." }
+    distress-choice: { title: Notsignal senden?, text: "Optional, bevor jemand kommuniziert: Dreht den Notsignal-Marker auf die aktive Seite und kreist das Notsignal-Feld der Mission im Logbuch ein. Jeder gibt eine Karte (kein U-Boot) an denselben Nachbarn weiter (links oder rechts, gemeinsam gewählt). Dann spielt der Kapitän zum ersten Stich aus." }
+score:
+  categories:
+    attempts: { label: Versuche, hint: "Anzahl der Versuche bis zum Erfolg der Mission (wie im Logbuch). Plus 1, wenn das Notsignal-Feld der Mission eingekreist ist. Neues Austeilen wegen einer unmöglichen Verteilung zählt nicht." }
+  tiebreakRule: >
+    Die Crew ist kooperativ: Die ganze Crew teilt dasselbe Ergebnis, es gibt keinen Gleichstand aufzulösen.
+play:
+  turn:
+    communicate: { title: Vor dem Stich, text: "Wer seinen Sonarmarker noch hat, darf jetzt kommunizieren (nie während eines Stichs): Zeigt eine Farbkarte und legt den Marker oben (höchste), in die Mitte (einzige) oder unten (niedrigste Karte dieser Farbe) darauf." }
+    lead: { title: Ausspielen, text: "Der Kapitän spielt zum ersten Stich aus; danach spielt der Gewinner des vorigen Stichs aus. Jede Karte darf ausgespielt werden, auch U-Boote." }
+    follow: { title: Farbe bedienen, text: "Im Uhrzeigersinn spielt jeder eine Karte und **muss die ausgespielte Farbe bedienen** (Farbe oder U-Boot), wenn er kann. Sonst spielt er eine beliebige Karte. Man muss nie stechen." }
+    tonoja: { title: Tonojas Zug, text: "Der Kapitän wählt ohne Absprache, welche von Tonojas **offenen** Karten sie spielt. Die Karte darunter wird erst nach dem Stich aufgedeckt." }
+    win: { title: Stich gewinnen, text: "Das höchste **U-Boot** gewinnt; ohne U-Boot gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner nimmt den Stich verdeckt. Nur der zuletzt gewonnene Stich darf angesehen werden." }
+    check: { title: Aufträge prüfen, text: "Dreht jeden Auftrag um, der erfüllt ist und nicht mehr scheitern kann. Alle Aufträge erfüllt: Mission geschafft, tragt die Anzahl der Versuche ins Logbuch ein. Ein Auftrag ist nicht mehr zu schaffen: Der Versuch scheitert, neu austeilen und noch einmal." }
+  actions:
+    sonar: { title: Per Sonar kommunizieren, tag: Einmal pro Versuch, text: "Legt vor einem Stich eine Farbkarte (nie ein U-Boot) offen aus: Sie bleibt Teil eurer Hand. Marker oben = eure höchste Karte dieser Farbe, Mitte = eure einzige, unten = eure niedrigste. Nehmt eine Erinnerungskarte und dreht den Marker auf Rot. Er wird nie verschoben, auch wenn die Aussage nicht mehr stimmt." }
+    distress-signal: { title: Notsignal, tag: Optional, text: "Zu Beginn eines Versuchs, vor jeder Kommunikation: Jeder gibt eine Karte (kein U-Boot) an denselben Nachbarn weiter. Einmal aktiviert, bleibt es die ganze Mission aktiv (ihr dürft bei jedem Versuch weitergeben) und erhöht die notierten Versuche um **1**." }
+    currents: { title: Strömung, tag: Symbol, text: "Kommuniziert wie üblich, legt den Sonarmarker aber mit der roten Seite **neben** die Karte: Die Crew muss erraten, ob es eure höchste, einzige oder niedrigste Karte dieser Farbe ist." }
+    rapture: { title: Tiefenrausch, tag: Symbol, text: "Legt **zwei Sonarmarker weniger**, als es Crewmitglieder gibt, in die Mitte (Tonoja zählt mit). Jeder darf sich wortlos einen nehmen und kommunizieren; ein Spieler darf mehrere nutzen. Sind sie aufgebraucht, ist keine Kommunikation mehr möglich." }
+    unfamiliar-terrain: { title: Unbekanntes Terrain, tag: Symbol, text: "Vor dem Austeilen eine zufällige Farbkarte ziehen: 1–3 normale Kommunikation, 4–6 Strömung, 7–9 Tiefenrausch. Bei einem U-Boot neu ziehen. Vor dem Austeilen wieder einmischen." }
+    real-time: { title: Echtzeit-Mission, tag: Symbol, text: "Sobald die Aufträge verteilt sind, startet einen Timer (den der App). Vor dem Start darf niemand Karten spielen oder kommunizieren. Läuft die Zeit ab, bevor alle Aufträge erfüllt sind, scheitert der Versuch. Ohne Timer zu spielen ist erlaubt, zum Preis, den die Mission nennt." }
+    volunteers: { title: Freiwillige gesucht, tag: Symbol, text: "Der Kapitän fragt jeden Spieler einmal im Uhrzeigersinn: Erlaubt sind nur „Ja“ oder „Nein“. Der erste Freiwillige bekommt alle Aufträge (werden zwei gebraucht, teilen sie sie auf, mindestens einen pro Person). Die Aufträge müssen nach einer einzigen Fragerunde vergeben sein." }
+    free-selection: { title: Freie Auftragswahl, tag: Symbol, text: "Besprecht offen, wer welche Aufträge übernimmt, ohne eure Karten zu verraten. Die Verteilung darf ungleich sein; ein Spieler darf alle nehmen." }

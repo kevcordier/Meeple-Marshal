@@ -1,0 +1,332 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Dune: Imperium"
+description: >
+  Führe ein Großes Haus des Landsraads im Kampf um Arrakis. Mit einer
+  Mischung aus Deckbau und Worker Placement spielst du Karten aus, um deine
+  Agenten durch das Imperium zu schicken, die Gunst von vier Fraktionen zu
+  gewinnen und um das Spice zu kämpfen.
+  Von Paul Dennen (Dire Wolf, 2020).
+expansions:
+  dune-imperium-rise-of-ix-2022: Aufstieg von Ix
+  dune-imperium-immortality-2022: Unsterblichkeit
+  dune-imperium-bloodlines-2025: Bloodlines
+
+setup:
+  pools:
+    leaders:
+      paul-atreides: { name: Paul Atreides, description: "Für die erste Partie empfohlen." }
+      leto-atreides: { name: Herzog Leto Atreides }
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen, description: "Wähle geheim 2 der 4 Baron-Harkonnen-Marker und lege sie verdeckt auf deinen Anführer; lege die anderen 2 ungesehen zurück." }
+      glossu-rabban: { name: "Glossu „die Bestie“ Rabban", description: "Für die erste Partie empfohlen." }
+      memnon-thorvald: { name: Graf Memnon Thorvald, description: "Für die erste Partie empfohlen." }
+      ariana-thorvald: { name: Gräfin Ariana Thorvald }
+      ilban-richese: { name: Graf Ilban Richese, description: "Für die erste Partie empfohlen." }
+      helena-richese: { name: Helena Richese }
+      armand-ecaz: { name: Erzherzog Armand Ecaz }
+      ilesa-ecaz: { name: Ilesa Ecaz }
+      rhombur-vernius: { name: Prinz Rhombur Vernius }
+      tessia-vernius: { name: Tessia Vernius, description: "Nimmt die 4 Schnüffler-Marker." }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Nutzt seine Startfähigkeit, sobald alle ihre Start-Intrigekarten gezogen haben." }
+      yuna-moritani: { name: Prinzessin Yuna Moritani }
+      chani: { name: Chani, description: "Lege den Taktik-Marker auf das Feld ihrer Leiste, das der Personenzahl entspricht." }
+      duncan-idaho: { name: Duncan Idaho }
+      esmar-tuek: { name: Esmar Tuek, description: "Lege das Spielfeld Tueks Sietch neben den Spielplan: Es ist ein Schöpferfeld." }
+      piter-de-vries: { name: Piter De Vries, description: "Mische seine 12 verdrehten Intrigekarten zu einem eigenen Stapel." }
+      steersman-yrkoon: { name: "Steuermann Y'rkoon", description: "Nimmt die Navigationskarten, ohne die, die einen Spion platziert oder zurückruft." }
+    rival-leaders:
+      leto-atreides: { name: Herzog Leto Atreides }
+      vladimir-harkonnen: { name: Baron Vladimir Harkonnen }
+      glossu-rabban: { name: "Glossu „die Bestie“ Rabban", description: "Für die erste Solopartie empfohlen." }
+      memnon-thorvald: { name: Graf Memnon Thorvald, description: "Für die erste Solopartie empfohlen." }
+      ariana-thorvald: { name: Gräfin Ariana Thorvald }
+      ilban-richese: { name: Graf Ilban Richese }
+      rhombur-vernius: { name: Prinz Rhombur Vernius, description: "Sein Siegelring erwirbt ein Technologieplättchen, wenn er kann, sonst platziert er einen Unterhändler." }
+      hundro-moritani: { name: Vicomte Hundro Moritani, description: "Sein Siegelring zahlt immer 1 Spice, falls vorhanden, um seinen Frachter zu bewegen." }
+      esmar-tuek: { name: Esmar Tuek, description: "Lege Tueks Sietch nicht aus. Sein Siegelring nimmt das Bonus-Spice des Feldes mit dem meisten Bonus-Spice (bei Gleichstand dem meisten Spice insgesamt); ohne Bonus-Spice bewirkt er nichts." }
+      piter-de-vries: { name: Piter De Vries }
+    solo-difficulty:
+      mercenary: { name: Söldner (Einsteiger), description: "Du beginnst mit 1 Solari und 1 Spice mehr. Rivalen beginnen ohne Truppen in der Garnison; ihre Schwertmeister liegen unter der 5. Konfliktkarte." }
+      sardaukar: { name: Sardaukar (Veteran), description: "Mentat kostet 5 Solari. Rivalen beginnen mit 3 Truppen in der Garnison und 1 Intrigekarte; ihre Schwertmeister liegen unter der 4. Konfliktkarte." }
+      mentat: { name: Mentat (Experte), description: "Wie Sardaukar, aber die Schwertmeister der Rivalen liegen unter der 3. Konfliktkarte, und Rivalen nutzen die Experten-Truppenaufstellung." }
+      kwisatz-haderach: { name: Kwisatz Haderach (Experte+), description: "Wie Mentat, und du kannst nie deinen Schwertmeister erhalten." }
+    tech-module-choice:
+      no-tech-module: { name: Ohne das Tech-Modul }
+      tech-module: { name: Mit dem Tech-Modul, description: "Ixianische Technologie, mit Spice in der Ixianischen Botschaft gekauft, zusätzliche Karten und Kota Odax von Ix als Anführer." }
+    epic-game-mode:
+      standard-game: { name: Normales Spiel, description: "Wer zuerst 10 SP hat." }
+      epic-game: { name: Episches Spiel, description: "Länger und härter: keine Konflikt-I-Karte, 5 Konflikt-III-Karten, wer zuerst 12 SP hat." }
+    go-to-11-variant:
+      standard-goal: { name: Normales Ziel, description: "Das übliche Siegpunkteziel." }
+      go-to-11: { name: Bis 11, description: "Ein Siegpunkt mehr, damit Tleilaxu-Decks Zeit zum Wachsen haben." }
+  steps:
+    board:
+      title: Spielplan
+      text: >
+        Lege den Spielplan in die Tischmitte. Lege den **Mentat** auf die Seite auf das Mentat-Feld und die
+        **4 Bündnismarker** auf die markierten Felder der Einflussleisten des Imperators, der Raumgilde, der Bene
+        Gesserit und der Fremen.
+    rise-of-ix:
+      title: Aufstieg von Ix
+      text: |
+        - Lege die **CHOAM-Auflage** auf die obere rechte Ecke des Spielplans, über die ursprünglichen Landsraad- und
+          CHOAM-Felder (sie bringt die Frachtleiste, Schlachtschiff, Technologieverhandlung, Interstellarer Transport und
+          Schmuggel).
+        - Lege das **Ix-Tableau** neben den Spielplan. Mische die **18 Technologieplättchen** verdeckt zu 3 Stapeln à 6
+          auf seine Felder und decke das oberste Plättchen jedes Stapels auf.
+        - Füge seine **4 Konfliktkarten** (2 Konflikt I, 1 Konflikt II, 1 Konflikt III) den anderen hinzu, bevor du den
+          Konfliktstapel bildest: Eine Konflikt-III-Karte bleibt nun in der Schachtel.
+        - Mische seine **17 Intrigekarten** in den Intrigestapel und seine **35 Imperiumkarten** in den Imperiumstapel.
+        - Alle nehmen ihre **2 Schlachtschiffe** (in den Vorrat) und stellen ihre **Frachter**-Scheibe auf das unterste
+          Feld der Frachtleiste.
+    immortality:
+      title: Unsterblichkeit
+      text: |
+        - Lege das **Bene-Tleilax-Tableau** über die Imperiumsreihe, mit **2 Spice** aus der Bank auf dem 4. Feld der
+          Tleilaxu-Leiste.
+        - Bilde die **Tleilaxu-Reihe**: links die Karte *Zurückgewonnene Truppen*, den gemischten Tleilaxu-Stapel verdeckt
+          und **2 Karten** offen.
+        - Bedecke die Forschungsstation mit der **Forschungsstation-Auflage**.
+        - Mische seine **30 Imperiumkarten** in den Imperiumstapel und seine **15 Intrigekarten** in den Intrigestapel.
+        - Alle nehmen einen **Familienatomwaffen**-Marker und ihre 2 neuen Scheiben: eine auf das Feld ganz links der
+          Tleilaxu-Leiste, eine auf das Feld ganz links der Forschungsleiste. In ihrem Startdeck ersetzen sie beide
+          *Dune, der Wüstenplanet* durch die 2 *Experimentieren*.
+    bloodlines:
+      title: Bloodlines
+      text: |
+        - Nimm die **7 Sardaukar-Kommandanten** nur einer Sorte (Holz oder Kunststoff). Stelle je einen auf diese Felder
+          und lass Platz für einen Agenten: **Verschwörung, Reichtum, Faltraum, Hoher Rat und Truppen sammeln**. Zu viert
+          stellst du einen sechsten auf **Halle der Redekunst**; sonst kommt er zurück in die Schachtel. Der letzte kommt
+          in die Bank.
+        - Mit Aufstieg von Ix bedeckt dessen Auflage Truppen sammeln und Halle der Redekunst: Stelle stattdessen einen
+          Kommandanten auf **Schlachtschiff** und, zu viert, einen auf **Technologieverhandlung**.
+        - Mische die **Sardaukar-Kommandanten-Fähigkeiten** verdeckt, ohne die 2 *Wilden*, und decke **4** auf.
+        - Füge seine 2 Konfliktkarten **nicht** hinzu. Mische seine Intrige- und Imperiumkarten in ihre Stapel, ohne die
+          für das CHOAM- oder Tech-Modul markierten und ohne diese nur für Uprising gedachten Karten: Intrige *False
+          Orders, Grasp Arrakis, Insider Information, Ripples in the Sand, Sleeper Unit*; Imperium *Arrakis Observer,
+          Eliminate Allies, Holy War, Intelligence Training (×2), Pointing the Way, Shrouded Counsel* (englische Namen).
+    tech-module-choice:
+      title: Tech-Modul (Bloodlines)
+      text: >
+        Optionale Mini-Erweiterung von Bloodlines (ixianische Technologie), mit Aufstieg von Ix und den anderen Modulen
+        kombinierbar.
+    epic-game-mode:
+      title: Episches Spiel (Aufstieg von Ix)
+      text: "Optionaler Modus von Aufstieg von Ix für eine längere, intensivere Partie mit mehreren Personen. Er lässt sich mit Unsterblichkeit kombinieren."
+    go-to-11-variant:
+      title: Bis 11 (Unsterblichkeit)
+      text: >
+        Optionale Variante von Unsterblichkeit für eine etwas längere Partie, für Erfahrene und Turniere empfohlen.
+    conflict-deck:
+      title: Konfliktstapel
+      text: |
+        Sortiere die Konfliktkarten nach ihrer Rückseite und bilde auf ihrem Feld einen Stapel aus **10 Karten**, von
+        unten nach oben:
+
+        - **4 Konflikt-III-Karten**, gemischt;
+        - **5 Konflikt-II-Karten**, zufällig gezogen;
+        - **1 Konflikt-I-Karte**, zufällig gezogen.
+
+        Lege die übrigen Konfliktkarten ungesehen zurück in die Schachtel.
+    cards:
+      title: Kartenstapel
+      text: >
+        Mische den Intrigestapel und lege ihn verdeckt neben den Spielplan. Mische den Imperiumstapel, lege ihn verdeckt
+        hin und decke **5 Karten** als Imperiumsreihe auf. Daneben bildest du die drei Reservestapel:
+        *Arrakis-Verbindung*, *Das Spice muss fließen* und *Faltraum*.
+    leaders:
+      title: Anführer
+      text: >
+        Alle nehmen einen Anführer (gewählt oder zufällig). Anführer zeigen hinter ihrem Namen 1 bis 3
+        Komplexitätssymbole: Nimm für die erste Partie einen Anführer mit einem Symbol. Der Geschichte zuliebe vermeidet
+        ihr zwei Anführer desselben Hauses.
+    bank:
+      title: Startdeck und Bank
+      text: >
+        Alle mischen ihr **Startdeck aus 10 Karten**, legen es verdeckt links neben ihren Anführer und nehmen **1 Wasser**.
+        Bilde die Bank aus Solari, Spice und dem übrigen Wasser. Die Ressourcen sind nicht begrenzt: Ersetze sie bei
+        Bedarf.
+    player-colours:
+      title: Spielmaterial
+      text: |
+        Alle wählen eine Farbe und nehmen deren gesamtes Material:
+
+        - **2 Agenten** auf deinen Anführer; dein dritter Agent (der **Schwertmeister**) wartet neben dem Spielplan.
+        - Eine Scheibe als **Punktemarker** auf die Punkteleiste: zu viert auf **1**, sonst auf 0.
+        - Deinen **Kampfmarker** auf Feld 0 der Kampfleiste.
+        - **4 Würfel** auf das unterste Feld der vier Einflussleisten.
+        - Die **12 übrigen Würfel** sind deine Truppen: Lege **3** in die Garnison, die dir am nächsten ist.
+        - Behalte deinen Ratsherrenmarker und deine 3 Kontrollmarker für alle sichtbar in deinem Vorrat.
+    first-player:
+      title: Startperson
+      text: "Bestimmt zufällig die Startperson: Sie nimmt den Startspielermarker."
+    two-player-rival:
+      title: Haus Hagal (zu zweit)
+      text: >
+        Ein drittes, automatisiertes Haus spielt den Störenfried. Gib **Haus Hagal** eine Farbe: einen Würfel unten auf
+        jede Einflussleiste, keine Truppen in der Garnison, seine 3 Agenten und die übrigen Würfel in seinen Vorrat.
+        Entferne die 3 mit **1P** markierten Arrakeen-Karten aus dem Haus-Hagal-Stapel und mische ihn (der Rivalenstapel
+        der App erledigt das). Es punktet nie und sammelt nichts.
+    solo-rivals:
+      title: Rivalen (solo)
+      text: >
+        Du trittst gegen **2 Rivalen** an, jeweils von einem Anführer gespielt, von dem sie nur die Siegelring-Fähigkeit
+        nutzen. Zieh oder wähle ihre Anführer (zieh neu, wenn du ihn selbst spielst). Gib jedem eine Farbe: einen Würfel
+        unten auf jede Einflussleiste, **2 Agenten** und die übrigen Würfel in seinen Vorrat, und **1 Wasser**. Entferne
+        die mit **2P** markierten Karten (die Karte Neu mischen und 3 Arrakeen-Karten) aus dem Haus-Hagal-Stapel und mische
+        ihn (der Rivalenstapel der App erledigt das).
+    solo-difficulty:
+      title: Schwierigkeit
+      text: >
+        Wähle eine Schwierigkeit. Schiebe die beiden **Schwertmeister** der Rivalen unter so viele Karten in den
+        Konfliktstapel, wie sie angibt: Wird diese Konfliktkarte aufgedeckt, erhält jeder Rivale seinen dritten Agenten.
+        Bei einem Mentat für 5 Solari lege einen 5-Solari-Marker auf das Mentat-Feld. Der **Rivale links von dir** nimmt
+        den Startspielermarker.
+    start:
+      title: Los geht's
+      text: "Deckt die erste Konfliktkarte auf und zieht je 5 Karten: Runde 1 beginnt!"
+
+score:
+  categories:
+    victory-points: { label: Siegpunkte, hint: "Endposition deines Markers auf der Punkteleiste, nach den Endspiel-Intrigekarten" }
+  tiebreakRule: >
+    Gleichauf liegende Personen vergleichen in dieser Reihenfolge, bis jemand mehr hat: **Spice**, dann **Solari**,
+    dann **Wasser**, dann **Truppen in der Garnison** (Schlachtschiffe zählen nicht).
+
+play:
+  turn:
+    round-start:
+      title: 1. Rundenbeginn
+      text: >
+        Deckt die oberste Konfliktkarte auf. Kontrollierst du den genannten Ort, darfst du 1 Truppe aus deinem Vorrat in
+        den Konflikt entsenden. Alle ziehen **5 Karten**.
+    ix-round-start: { title: Technologieplättchen, text: "Dreht eure umgedrehten Technologieplättchen wieder offen." }
+    player-turns:
+      title: 2. Spielzüge
+      text: >
+        Ab der Startperson im Uhrzeigersinn: ein **Agentenzug** (Karte ausspielen, Agenten entsenden) oder ein
+        **Aufdeckzug**. Nach deinem Aufdeckzug setzt du aus, bis alle aufgedeckt haben.
+    house-hagal:
+      title: Züge von Haus Hagal
+      text: >
+        Nach **jedem Agentenzug der Startperson** entsendet Haus Hagal einen Agenten, falls es noch einen hat: Deckt
+        Haus-Hagal-Karten auf, bis eine ein freies Feld nennt. Auf einem Kampffeld entsendet es außerdem bis zu 2 Truppen
+        aus seiner Garnison.
+    rivals:
+      title: Züge der Rivalen
+      text: >
+        Jeder Rivale macht in Zugreihenfolge Agentenzüge, solange er Agenten hat: Deckt Haus-Hagal-Karten auf, bis eine
+        ein freies Feld nennt, das er nutzen kann. Er macht nie einen Aufdeckzug. Er gibt 3 Intrigen, 3 Wasser, 7 Solari
+        oder 7 Spice für 1 SP aus, sobald er kann.
+    combat:
+      title: 3. Kampf
+      text: >
+        Rivalen mit Truppen im Konflikt decken je eine Haus-Hagal-Karte auf und addieren ihre Schwerter. Ab der
+        Startperson spielen alle mit Truppen im Konflikt Kampf-Intrigen oder passen, bis alle nacheinander passen.
+        Belohnungen nach Stärke (3. Platz nur zu viert); bei Gleichstand um Platz 1 erhalten die Gleichauf liegenden die
+        zweite Belohnung. Truppen kommen in den Vorrat zurück.
+    ix-dreadnoughts:
+      title: Schlachtschiffe nach dem Kampf
+      text: >
+        Schlachtschiffe kommen nie in den Vorrat zurück. Wer gewinnt und ein Schlachtschiff im Konflikt hat, **muss**
+        eines auf einen Kontrollort ohne Schlachtschiff stellen (bis zum Ende des nächsten Kampfes); seine übrigen und
+        die der Verlierenden kommen in die Garnison. Schlachtschiffe, die seit der letzten Runde kontrollieren, kehren
+        jetzt in ihre Garnison zurück.
+    makers:
+      title: 4. Schöpfer
+      text: "Legt 1 Bonus-Spice auf jedes Schöpferfeld (Die Große Fläche, Hagga-Becken, Kaiserliches Becken) ohne Agenten."
+    recall:
+      title: 5. Rückruf
+      text: >
+        Jemand hat **10+ SP** oder der Konfliktstapel ist leer: Spielende (Endspiel-Intrigen, dann gewinnen die meisten
+        SP). Sonst kommt der Mentat auf sein Feld, ruft die Agenten zurück und gebt den Startspielermarker im
+        Uhrzeigersinn weiter.
+  actions:
+    conspire: { title: Verschwörung, tag: Imperator, text: "Zahle 4 Spice: +1 Einfluss Imperator, 5 Solari, 2 Truppen, 1 Intrigekarte." }
+    wealth: { title: Reichtum, tag: Imperator, text: "+1 Einfluss Imperator, 2 Solari." }
+    heighliner: { title: Heighliner, tag: Raumgilde, text: "Kampffeld. Zahle 6 Spice: +1 Einfluss Gilde, 5 Truppen, 2 Wasser." }
+    foldspace: { title: Faltraum, tag: Raumgilde, text: "+1 Einfluss Gilde, erwirb eine *Faltraum*-Karte." }
+    selective-breeding: { title: Selektive Zucht, tag: Bene Gesserit, text: "Zahle 2 Spice: +1 Einfluss Bene Gesserit, entferne eine Karte, um 2 Karten zu ziehen." }
+    secrets: { title: Geheimnisse, tag: Bene Gesserit, text: "+1 Einfluss Bene Gesserit, 1 Intrigekarte; wer 4+ Intrigen hat, gibt dir eine zufällige." }
+    hardy-warriors: { title: Zähe Krieger, tag: Fremen, text: "Kampffeld. Zahle 1 Wasser: +1 Einfluss Fremen, 2 Truppen." }
+    stillsuits: { title: Destillanzüge, tag: Fremen, text: "Kampffeld. +1 Einfluss Fremen, 1 Wasser." }
+    hall-of-oratory: { title: Halle der Redekunst, tag: Landsraad, text: "1 Truppe; +1 Überzeugung in deinem Aufdeckzug." }
+    high-council: { title: Hoher Rat, tag: Landsraad, text: "Einmal pro Partie. Zahle 5 Solari: nimm einen Ratssitz, +2 Überzeugung in jedem deiner Aufdeckzüge." }
+    mentat: { title: Mentat, tag: Landsraad, text: "Zahle 2 Solari: Zieh eine Karte und nimm den Mentat als zusätzlichen Agenten für diese Runde." }
+    rally-troops: { title: Truppen sammeln, tag: Landsraad, text: "Zahle 4 Solari: 4 Truppen." }
+    swordmaster: { title: Schwertmeister, tag: Landsraad, text: "Einmal pro Partie. Zahle 8 Solari: Erhalte deinen dritten Agenten, schon in dieser Runde nutzbar." }
+    dreadnought: { title: Schlachtschiff, tag: Landsraad, text: "Zahle 3 Solari: Stelle ein Schlachtschiff in Dienst und/oder erwirb Technologie." }
+    tech-negotiation: { title: Technologieverhandlung, tag: Landsraad, text: "Erwirb Technologie mit -1 Spice oder platziere einen Unterhändler auf Ix; +1 Überzeugung in deinem Aufdeckzug." }
+    arrakeen: { title: Arrakeen, tag: Stadt, text: "Kampffeld. 1 Truppe, zieh eine Karte. Kontrolle: +1 Solari." }
+    carthag: { title: Carthag, tag: Stadt, text: "Kampffeld. 1 Truppe, 1 Intrigekarte. Kontrolle: +1 Solari." }
+    research-station: { title: Forschungsstation, tag: Stadt, text: "Kampffeld. Zahle 2 Wasser: Zieh 3 Karten." }
+    research-station-immortality: { title: Forschungsstation, tag: Stadt, text: "Kampffeld. Zahle 2 Wasser: Zieh 2 Karten und forsche." }
+    sietch-tabr: { title: Sietch Tabr, tag: Stadt, text: "Kampffeld. Erfordert 2 Einfluss Fremen: 1 Truppe, 1 Wasser." }
+    imperial-basin: { title: Kaiserliches Becken, tag: Spicehandel, text: "Kampffeld. 1 Spice + Bonus-Spice. Kontrolle: +1 Spice." }
+    hagga-basin: { title: Hagga-Becken, tag: Spicehandel, text: "Kampffeld. Zahle 1 Wasser: 2 Spice + Bonus-Spice." }
+    the-great-flat: { title: Die Große Fläche, tag: Spicehandel, text: "Kampffeld. Zahle 2 Wasser: 3 Spice + Bonus-Spice." }
+    secure-contract: { title: Vertrag sichern, tag: Spicehandel, text: "3 Solari." }
+    sell-melange: { title: Melange verkaufen, tag: Spicehandel, text: "Zahle 2 bis 5 Spice für die gezeigten Solari (ein Tausch pro Zug)." }
+    interstellar-shipping: { title: Interstellarer Transport, tag: Spicehandel, text: "Erfordert 2 Einfluss Raumgilde: Bewege deinen Frachter zweimal." }
+    smuggling: { title: Schmuggel, tag: Spicehandel, text: "1 Solari und bewege deinen Frachter." }
+
+automa:
+  name: Haus Hagal
+  intro: >
+    Agentenzug: Deck eine Karte auf und entsende den Agenten des Rivalen auf das genannte Feld. Ist es besetzt (oder gilt
+    die Karte nicht), deck die nächste auf. Der Rivale ignoriert Kosten und Effekte des Feldes und erhält nur, was die
+    Karte zeigt; auf einem Kampffeld entsendet er außerdem bis zu 2 Truppen aus seiner Garnison. Kampf: Für jeden
+    Rivalen mit Truppen im Konflikt deck eine Karte auf und addiere nur ihre **Schwerter** zu seiner Stärke.
+  cards:
+    conspire-1: &conspire { title: Verschwörung, text: "+1 Einfluss Imperator. Rekrutiert 2 Truppen in seine Garnison. **Schwerter: 4**" }
+    conspire-2: *conspire
+    wealth-1: { title: Reichtum, text: "+1 Einfluss Imperator. **Schwerter: 3**" }
+    heighliner-1: { title: Heighliner, text: "Kampffeld. +1 Einfluss Raumgilde. Rekrutiert 3 Truppen und entsendet sie. **Schwerter: 6**" }
+    foldspace-1: &foldspace { title: Faltraum, text: "+1 Einfluss Raumgilde. **Schwerter: 1**" }
+    foldspace-2: *foldspace
+    selective-breeding-1: &breeding { title: Selektive Zucht, text: "+1 Einfluss Bene Gesserit. **Schwerter: 2**" }
+    selective-breeding-2: *breeding
+    secrets-1: { title: Geheimnisse, text: "+1 Einfluss Bene Gesserit. **Schwerter: 1**" }
+    hardy-warriors-1: { title: Zähe Krieger, text: "Kampffeld. +1 Einfluss Fremen. Rekrutiert 2 Truppen und entsendet sie. **Schwerter: 5**" }
+    stillsuits-1: &stillsuits { title: Destillanzüge, text: "Kampffeld. +1 Einfluss Fremen. **Schwerter: 4**" }
+    stillsuits-2: *stillsuits
+    rally-troops-1: &rally { title: Truppen sammeln, text: "Rekrutiert 4 Truppen in seine Garnison. **Schwerter: 3**" }
+    rally-troops-2: *rally
+    hall-of-oratory-1: &hall { title: Halle der Redekunst, text: "Rekrutiert 1 Truppe in seine Garnison. **Schwerter: 0**" }
+    hall-of-oratory-2: *hall
+    carthag-1: &carthag { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. **Schwerter: 0**" }
+    carthag-2: *carthag
+    carthag-3: *carthag
+    carthag-2p-1: *carthag
+    carthag-2p-2: *carthag
+    carthag-2p-3: *carthag
+    harvest-spice-1: &harvest { title: Spice ernten, text: "Kampffeld. Geht auf das freie Schöpferfeld (Kaiserliches Becken, Hagga-Becken, Die Große Fläche) mit dem meisten Bonus-Spice (bei Gleichstand dem meisten Spice insgesamt); liegt auf keinem freien Schöpferfeld Bonus-Spice, deck die nächste Karte auf. Solo: Der Rivale nimmt alles Spice dort. Zu zweit: Das Bonus-Spice kommt in die Bank zurück. **Schwerter: 2**" }
+    harvest-spice-2: *harvest
+    harvest-spice-3: *harvest
+    harvest-spice-4: *harvest
+    harvest-spice-5: *harvest
+    arrakeen-1p-1: &arrakeen1 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Der Rivale nutzt die **Siegelring**-Fähigkeit seines Anführers. **Schwerter: 1**" }
+    arrakeen-1p-2: *arrakeen1
+    arrakeen-1p-3: *arrakeen1
+    arrakeen-2p-1: &arrakeen2 { title: Arrakeen, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. **Schwerter: 1**" }
+    arrakeen-2p-2: *arrakeen2
+    arrakeen-2p-3: *arrakeen2
+    reshuffle: { title: Neu mischen, text: "Mische alle Haus-Hagal-Karten zu einem neuen Stapel und deck dann die nächste Karte auf." }
+    interstellar-shipping: { title: Interstellarer Transport, text: "Mit 2+ Einfluss Raumgilde: bewegt seinen Frachter zweimal. Sonst deck die nächste Karte auf. **Schwerter: 3**" }
+    interstellar-shipping-foldspace: { title: Interstellarer Transport / Faltraum, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Faltraum, +1 Einfluss Raumgilde. **Schwerter: 2**" }
+    interstellar-shipping-smuggling: { title: Interstellarer Transport / Schmuggel, text: "Mit 2+ Einfluss Raumgilde: Interstellarer Transport, bewegt seinen Frachter zweimal. Sonst: Schmuggel, bewegt seinen Frachter einmal. **Schwerter: 2**" }
+    tech-negotiation-1: &technego { title: Technologieverhandlung, text: "Erwirbt das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt; sonst stellt er eine Truppe aus seinem Vorrat als Unterhändler auf Ix. **Schwerter: 0**" }
+    tech-negotiation-2: *technego
+    dreadnought-1p-1: &dread1 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in seiner Garnison in Dienst und erwirbt Technologie. **Schwerter: 3**" }
+    dreadnought-1p-2: *dread1
+    dreadnought-2p-1: &dread2 { title: Schlachtschiff, text: "Übersprungen, wenn er schon 2 Schlachtschiffe hat. Stellt ein Schlachtschiff in Dienst und rekrutiert 2 Truppen, in seine Garnison. **Schwerter: 3**" }
+    dreadnought-2p-2: *dread2
+    research-station: { title: Forschungsstation, text: "Kampffeld. Rückt 2 Felder auf der Tleilaxu-Leiste vor. **Schwerter: 0**" }
+    carthag-tleilaxu-left: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die **linke** Karte der Tleilaxu-Reihe und ersetze sie. **Schwerter: 0**" }
+    carthag-tleilaxu-right: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. Entferne die **rechte** Karte der Tleilaxu-Reihe und ersetze sie. **Schwerter: 0**" }
+    carthag-tleilaxu: { title: Carthag, text: "Kampffeld. Rekrutiert 1 Truppe und entsendet sie. Rückt 1 Feld auf der Tleilaxu-Leiste vor. **Schwerter: 0**" }
+    tueks-sietch-1: &tuek { title: Tueks Sietch, text: "Nur wenn jemand Esmar Tuek spielt (sonst deck die nächste Karte auf). Ist Tueks Sietch frei und liegt dort Bonus-Spice, geht der Rivale dorthin: solo nimmt er 1 Spice plus den Bonus; zu zweit kommt der Bonus in die Bank zurück. Sonst deck die nächste Karte auf. **Schwerter: 2**" }
+    tueks-sietch-2: *tuek
+    acquire-tech-1: &acqtech { title: Technologie erwerben, text: "Nur mit dem Tech-Modul (sonst deck die nächste Karte auf). Hat der Rivale seinen Schwertmeister, erwirbt er das teuerste Haus-Hagal-Technologieplättchen, das er bezahlen kann, mit 1 Spice Rabatt. Deck dann die nächste Karte für seinen Agenten auf. **Schwerter: 1**" }
+    acquire-tech-2: *acqtech
+    acquire-tech-3: *acqtech
+    acquire-tech-4: *acqtech

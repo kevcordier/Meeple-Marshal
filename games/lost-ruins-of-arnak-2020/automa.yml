@@ -1,0 +1,140 @@
+# Solo rival (rulebook, "Solo Variant", pp. 20-21): a stack of 10 action tiles, reshuffled every round.
+# The 5 archaeologist tiles are always used; the 5 other actions are green tiles by default, each replaceable by its
+# red version (+1 difficulty) or, with Twisted Paths ("Solo Mini-Expansions: Purple Actions", p. 10), its purple
+# version (+2 difficulty). The player picks how many red and purple tiles; which actions are picked at random.
+# Each tile's back shows a left or right arrow (5 of each in the stack): the decision arrow (`tiebreaker`).
+# The Spider and Owl Temples add their own tile: modules/spider/automa.yml, modules/owl/automa.yml (extendsGame).
+name: Rival expedition
+intro: >
+  The app replaces the rival's action stack. Choose how many red (and, with Twisted Paths, purple) tiles you play
+  against; the actions are picked at random. Show a new tile on every rival turn: the rival starts every round and does
+  not pass until its stack is played out. The next tile after that starts a new round (the stack is reshuffled). The
+  rival gains no resources nor Fear cards; when it has to choose, it takes the leftmost or rightmost option, as the
+  decision arrow shows. With purple tiles, the rival also gets a notebook token.
+reshuffle: true
+difficulty:
+  label: Difficulty
+  variants:
+    - { id: red, label: Red tiles, tag: Red, color: "#b3261e", points: 1 }
+    - id: purple
+      label: Purple tiles
+      tag: Purple
+      color: "#6a3d9a"
+      points: 2
+      expansion: lost-ruins-of-arnak-twisted-paths-2025
+# Twisted Paths, "Solo Mini-Expansions: Rival Objectives" (p. 9): optional, 3 of 5 objectives dealt each round
+# (2 or 4 as a tweak); the rival scores 2 points (a 2-point temple tile) for each one it completes first.
+roundDraw:
+  label: Rival objectives
+  intro: >
+    Dealt before your first turn of the round. If the rival's first tile already completed one, replace it. An
+    objective counts even when done by a free action or effect (a free item counts as buying one). The rival's points
+    are added to its final score (2-point temple tiles; when they run out, it trades three for a 6-point tile).
+  count: 3
+  counts: [2, 4]
+  points: 2
+  optional: true
+  expansion: lost-ruins-of-arnak-twisted-paths-2025
+  cards:
+    - { id: buy-item, title: Buy an item, text: Be the first to buy an item this round. }
+    - { id: discover, title: Discover a site, text: Be the first to discover a new site this round. }
+    - id: archaeologists
+      title: Archaeologists out
+      text: >
+        Be the first to have many archaeologists on the main board: 3 for the rival, 2 for you (the Explorer's snacks
+        count as archaeologists).
+    - { id: buy-artifact, title: Buy an artifact, text: Be the first to buy an artifact this round. }
+    - id: research
+      title: Research
+      text: Be the first to research with a magnifying glass or lantern this round (the rival's notebook does not count).
+tiebreaker:
+  label: Decision arrow
+  options:
+    - { id: left, label: "← Left" }
+    - { id: right, label: "Right →" }
+cards:
+  - id: dig-coin
+    title: "Dig at a site: coins"
+    text: &dig >
+      Put a rival archaeologist on a free space of a site that gives this resource, to keep it from you. Prefer the
+      highest row, then the site on the arrow's side. If every such space is taken, the rival does nothing.
+  - { id: dig-compass, title: "Dig at a site: compasses", text: *dig }
+  - { id: dig-tablet, title: "Dig at a site: tablets", text: *dig }
+  - { id: dig-arrowhead, title: "Dig at a site: arrowheads", text: *dig }
+  - { id: dig-jewel, title: "Dig at a site: jewels", text: *dig }
+  - id: discover
+    title: Discover a new site
+    text: |
+      Round I: level I site, with a guardian · II: level I site · III: level I site, with a guardian · IV: level II site · V: nothing.
+      Among level I sites, prefer the bottom row, then the arrow's side. Put a rival archaeologist there and give the
+      rival its idol (a new type face up, a duplicate face down on −1). Place the site tile, and a guardian only when
+      shown.
+    variants:
+      red:
+        text: |
+          Round I: level I site · II: level I site, with a guardian · III: level I site · IV: level II site, with a guardian · V: level II site.
+          Among level I sites, prefer the bottom row, then the arrow's side. Put a rival archaeologist there and give
+          the rival its idol (a new type face up, a duplicate face down on −1). Place the site tile, and a guardian
+          only when shown.
+      purple:
+        text: |
+          Round I: level I site, with a guardian · II: level I site · III: level I site, with a guardian · IV: level II site · V: level II site, with a guardian.
+          Same choice and idols as usual. At the end of the game, each rival idol scores 1 more point (4 face up,
+          3 on −1) while this purple tile is in the game.
+  - id: research
+    title: Research
+    text: |
+      Round V: nothing.
+      The rival's magnifying glass moves up one row (arrow to choose a space); remove the bonus tile there (at the Lost
+      Temple, the top tile of the stack; already there: it takes a 6-point tile). It then takes the top assistant of
+      the highest supply stack (arrow for ties) out of the game.
+    variants:
+      red:
+        text: |
+          Every round, including round V.
+          The rival's magnifying glass moves up one row (arrow to choose a space); remove the bonus tile there (at the
+          Lost Temple, the top tile of the stack; already there: it takes a 6-point tile). It then takes the top
+          assistant of the highest supply stack (arrow for ties) out of the game.
+      purple:
+        text: |
+          Every round. In round V, the magnifying glass moves up twice (it may take 2 temple tiles).
+          Each move: up one row (arrow to choose a space), removing the bonus tile there (at the Lost Temple, the top
+          tile of the stack; already there: a 6-point tile). It then takes the top assistant of the highest supply
+          stack (arrow for ties) out of the game.
+  - id: guardian
+    title: Overcome a guardian
+    text: |
+      Round V: nothing.
+      The rival takes a guardian from a site where it has an archaeologist (highest row first, then the arrow's side).
+      None: it researches instead, without taking an assistant.
+    variants:
+      red:
+        text: |
+          Every round, including round V.
+          The rival takes a guardian from a site where it has an archaeologist (highest row first, then the arrow's
+          side). None: it researches instead, without taking an assistant.
+      purple:
+        text: |
+          Every round. As the red tile (guardian, else research without an assistant), then the rival's notebook moves
+          up one row, no higher than its magnifying glass or lantern. The notebook removes bonus tiles and scores its
+          points at the end.
+  - id: item
+    title: Buy an item
+    text: The rival takes the item worth the fewest points (arrow for ties) onto its board, then refill the card row.
+    variants:
+      red:
+        text: The rival takes the item worth the most points (arrow for ties) onto its board, then refill the card row.
+      purple:
+        text: >
+          The rival takes both the item worth the most points and the artifact worth the fewest (arrow for ties) onto
+          its board, then refill the card row.
+  - id: artifact
+    title: Buy an artifact
+    text: The rival takes the artifact worth the fewest points (arrow for ties) onto its board, then refill the card row.
+    variants:
+      red:
+        text: The rival takes the artifact worth the most points (arrow for ties) onto its board, then refill the card row.
+      purple:
+        text: >
+          The rival takes both the artifact worth the most points and the item worth the fewest (arrow for ties) onto
+          its board, then refill the card row.

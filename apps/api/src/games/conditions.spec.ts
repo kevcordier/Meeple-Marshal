@@ -1,9 +1,10 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { conditionExpansions, matches } from '@ubc/shared';
+import { conditionExpansions, excludedExpansions, matches } from '@ubc/shared';
 import { SetupService } from '../setup/setup.service.js';
 import { GamesService, undeclaredExpansions } from './games.service.js';
+import { seededLibrary, servedList } from '../../test/served.js';
 
 describe('when.expansion — single id or list (any of)', () => {
   it('matches a single id only when that expansion is in play', () => {
@@ -39,19 +40,52 @@ describe('when.expansion — single id or list (any of)', () => {
   });
 });
 
+describe('when.withoutExpansion — none of these expansions in play', () => {
+  it('holds only when the excluded expansion is absent', () => {
+    expect(matches({ withoutExpansion: 'a' }, 2, [])).toBe(true);
+    expect(matches({ withoutExpansion: 'a' }, 2, ['b'])).toBe(true);
+    expect(matches({ withoutExpansion: 'a' }, 2, ['a'])).toBe(false);
+    expect(matches({ withoutExpansion: 'a' }, 2, ['a', 'b'])).toBe(false);
+  });
+
+  it('fails as soon as any expansion of a list is in play', () => {
+    const cond = { withoutExpansion: ['a', 'b'] };
+    expect(matches(cond, 2, [])).toBe(true);
+    expect(matches(cond, 2, ['c'])).toBe(true);
+    expect(matches(cond, 2, ['a'])).toBe(false);
+    expect(matches(cond, 2, ['b'])).toBe(false);
+  });
+
+  it('combines with expansion and players (all must hold)', () => {
+    const cond = { expansion: 'a', withoutExpansion: 'b', players: { max: 2 } };
+    expect(matches(cond, 2, ['a'])).toBe(true);
+    expect(matches(cond, 2, ['a', 'b'])).toBe(false);
+    expect(matches(cond, 2, [])).toBe(false);
+    expect(matches(cond, 3, ['a'])).toBe(false);
+  });
+
+  it('normalizes the excluded ids to a list, apart from the required ones', () => {
+    expect(excludedExpansions(undefined)).toEqual([]);
+    expect(excludedExpansions({ expansion: 'a' })).toEqual([]);
+    expect(excludedExpansions({ withoutExpansion: 'b' })).toEqual(['b']);
+    expect(excludedExpansions({ withoutExpansion: ['b', 'c'] })).toEqual(['b', 'c']);
+    expect(conditionExpansions({ withoutExpansion: 'b' })).toEqual([]);
+  });
+});
+
 describe('GamesService — expansion ids used by the content are declared in game.yml', () => {
   let dir: string;
   let games: GamesService;
 
   const GAME_YML =
     'name: Test Game\nreleased: 2020\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\n' +
-    'expansions:\n  - { id: exp-a, name: A }\n  - { id: exp-b, name: B }\n';
+    'expansions:\n  - { slug: exp-a, name: A }\n  - { slug: exp-b, name: B }\n';
   const addGame = (slug: string, files: Record<string, string>) => {
     mkdirSync(join(dir, slug));
     writeFileSync(join(dir, slug, 'game.yml'), GAME_YML);
     for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, slug, name), data);
   };
-  const loaded = (slug: string) => games.list().some((g) => g.slug === slug);
+  const loaded = (slug: string) => servedList(games).some((g) => g.slug === slug);
 
   beforeAll(() => {
     dir = mkdtempSync(join(tmpdir(), 'ubc-conditions-'));
@@ -73,6 +107,32 @@ describe('GamesService — expansion ids used by the content are declared in gam
         'pools:\n  heroes:\n    - { id: h1, name: Hero, expansion: exp-typo }\n' +
         'steps:\n  - { id: hero, title: Hero, text: Pick., choose: { pool: heroes } }\n',
     });
+    addGame('without-2020', {
+      'setup.yml':
+        'steps:\n' +
+        '  - { id: board, title: Board, text: Place the board. }\n' +
+        '  - { id: classic, title: Classic, text: Base tokens., when: { withoutExpansion: [exp-a, exp-b] } }\n',
+      'play.yml': 'turn:\n  - { id: events, title: Events, text: Draw., when: { withoutExpansion: exp-a } }\n',
+      'automa.yml':
+        'name: Rival\ncards:\n' +
+        '  - { id: c1, title: C1, text: Act., when: { withoutExpansion: exp-a, players: { max: 1 } } }\n' +
+        '  - { id: c2, title: C2, text: Shuffle., when: { players: { min: 2 } }, reshuffle: true }\n',
+    });
+    addGame('without-setup-typo-2020', {
+      'setup.yml': 'steps:\n  - { id: tokens, title: Tokens, text: Add tokens., when: { withoutExpansion: [exp-a, exp-typo] } }\n',
+    });
+    addGame('without-play-typo-2020', {
+      'play.yml': 'actions:\n  - { id: hunt, title: Hunt, text: Hunt., when: { withoutExpansion: exp-typo } }\n',
+    });
+    addGame('automa-when-typo-2020', {
+      'automa.yml': 'name: Rival\ncards:\n  - { id: c1, title: C1, text: Act., when: { withoutExpansion: exp-typo } }\n',
+    });
+    addGame('automa-expansion-typo-2020', {
+      'automa.yml': 'name: Rival\ncards:\n  - { id: c1, title: C1, text: Act., when: { expansion: [exp-typo] } }\n',
+    });
+    addGame('automa-picked-2020', {
+      'automa.yml': 'name: Rival\ncards:\n  - { id: c1, title: C1, text: Act., when: { picked: { board: [b1] } } }\n',
+    });
     addGame('empty-list-2020', {
       'setup.yml': 'steps:\n  - { id: tokens, title: Tokens, text: Add tokens., when: { expansion: [] } }\n',
     });
@@ -82,13 +142,14 @@ describe('GamesService — expansion ids used by the content are declared in gam
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-  it('loads a game whose list ids are all declared, and resolves the step with any of them', () => {
+  it('loads a game whose list ids are all declared, and resolves the step with any of them', async () => {
     expect(loaded('any-of-2020')).toBe(true);
-    const setup = new SetupService(games);
-    const ids = (expansions: string[]) => setup.resolve('any-of-2020', { players: 2, expansions }).steps.map((s) => s.id);
-    expect(ids(['exp-a'])).toContain('tokens');
-    expect(ids(['exp-b'])).toContain('tokens');
-    expect(ids([])).not.toContain('tokens');
+    const setup = new SetupService(games, seededLibrary(games));
+    const ids = async (expansions: string[]) =>
+      (await setup.resolve('any-of-2020', { players: 2, expansions })).steps.map((s) => s.id);
+    expect(await ids(['exp-a'])).toContain('tokens');
+    expect(await ids(['exp-b'])).toContain('tokens');
+    expect(await ids([])).not.toContain('tokens');
   });
 
   it('rejects an undeclared id inside a list, in setup.yml and play.yml', () => {
@@ -98,6 +159,32 @@ describe('GamesService — expansion ids used by the content are declared in gam
 
   it('rejects an undeclared expansion on a pool item', () => {
     expect(loaded('pool-typo-2020')).toBe(false);
+  });
+
+  it('loads withoutExpansion in setup, play and automa cards, and drops the step when an excluded one is in play', async () => {
+    expect(loaded('without-2020')).toBe(true);
+    const setup = new SetupService(games, seededLibrary(games));
+    const ids = async (expansions: string[]) =>
+      (await setup.resolve('without-2020', { players: 2, expansions })).steps.map((s) => s.id);
+    expect(await ids([])).toContain('classic');
+    expect(await ids(['exp-a'])).not.toContain('classic');
+    expect(await ids(['exp-b'])).not.toContain('classic');
+    const automa = games.get('without-2020', 'en').automa!;
+    expect(automa.cards.map((c) => [c.id, c.when, c.reshuffle])).toEqual([
+      ['c1', { withoutExpansion: 'exp-a', players: { max: 1 } }, undefined],
+      ['c2', { players: { min: 2 } }, true],
+    ]);
+  });
+
+  it('rejects an undeclared id in withoutExpansion, in setup.yml, play.yml and automa cards', () => {
+    expect(loaded('without-setup-typo-2020')).toBe(false);
+    expect(loaded('without-play-typo-2020')).toBe(false);
+    expect(loaded('automa-when-typo-2020')).toBe(false);
+    expect(loaded('automa-expansion-typo-2020')).toBe(false);
+  });
+
+  it('rejects `picked` in an automa card condition', () => {
+    expect(loaded('automa-picked-2020')).toBe(false);
   });
 
   it('rejects an empty list', () => {

@@ -5,3 +5,19 @@ steps:
   rival:
     title: Rival sur le Temple de l'Araignée
     text: "Mélangez la **tuile Action du Temple de l'Araignée** dans la pile du rival (11 tuiles). La réserve de tablettes sombres est mise en place comme à 2 joueurs."
+automa:
+  name: Expédition rivale (Temple de l'Araignée)
+  intro: >
+    La pile du rival contient ses 10 tuiles habituelles plus la tuile du Temple de l'Araignée (11 tuiles). Choisissez
+    combien de tuiles rouges ou violettes vous affrontez, puis montrez une nouvelle tuile à chaque tour du rival ; la
+    tuile suivant la dernière lance une nouvelle manche. En fin de partie, le rival ne perd pas de points pour ses
+    tablettes sombres mais marque les majorités d'autels comme un joueur.
+  cards:
+    spider-temple:
+      title: Temple de l'Araignée
+      text: |
+        Manche I : rien · II : placer un artefact · III : invoquer un autel · IV et V : invoquer un autel, puis placer un artefact.
+        Invoquer un autel : posez une tablette sombre de la réserve sous l'autel le plus haut qui porte un artefact, où
+        que soit sa loupe. Placer un artefact : prenez l'artefact le plus à gauche ou le plus à droite de la rangée
+        (flèche), posez-le sur l'autel vide le plus bas avec une tablette sombre dessous ; rien si sa loupe n'est pas
+        au-dessus de cet autel. Plus de tablette sombre : rien.

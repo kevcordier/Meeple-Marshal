@@ -8,7 +8,6 @@ solo: true
 complexity: medium   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: null
 website: https://www.direwolfdigital.com/dune-imperium-uprising/
-coverCredit: Box art © Dire Wolf
 description: >
   Lead a Great House in the war for Arrakis. Combining deck-building and
   worker placement, play cards to send your Agents across the Imperium,
@@ -26,7 +25,7 @@ publishers: [Dire Wolf]
 tags: [sci-fi, worker-placement, deck-building, drafting, solo]
 # The CHOAM module comes in the base box: it is a setup choice (one yes/no setup step per module, folder modules/choam/), not an expansion.
 expansions:
-  # bggId to verify on BGG (not available here): the original Dune: Imperium expansion, playable with Uprising.
-  - { id: rise-of-ix, name: Rise of Ix }
-  - { id: immortality, name: Immortality }
-  - { id: bloodlines, name: Bloodlines }
+  # The original Dune: Imperium expansions, playable with Uprising (bggIds taken from the synced BGG rows in the database).
+  - { slug: dune-imperium-rise-of-ix-2022, name: Rise of Ix, bggId: 342031 }
+  - { slug: dune-imperium-immortality-2022, name: Immortality, bggId: 367466 }
+  - { slug: dune-imperium-bloodlines-2025, name: Bloodlines, bggId: 426129 }

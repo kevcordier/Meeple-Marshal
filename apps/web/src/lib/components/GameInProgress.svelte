@@ -25,10 +25,13 @@
 	let {
 		game,
 		session = $bindable(),
+		supported = true,
 		onnew
 	}: {
 		game: GameDetail;
 		session: GameSession;
+		/** False for a game only known from BGG (no `games/` folder): no rules to search, no game aids to suggest */
+		supported?: boolean;
 		/** Abandon / leave this game and start a new one */
 		onnew: () => void;
 	} = $props();
@@ -183,7 +186,7 @@
 				{#if game.score}
 					<a class="button" href="/games/{game.slug}/score?from=play">{t('play.toScore')}</a>
 				{:else}
-					<a class="button" href="/games/{game.slug}/history">{t('play.logPlay')}</a>
+					<a class="button" href="/games/{game.slug}/history?from=play">{t('play.logPlay')}</a>
 				{/if}
 				<button class="ghost" onclick={reopen}>{t('play.reopen')}</button>
 			</div>
@@ -246,7 +249,9 @@
 	/>
 {/if}
 
-<RuleSearch slug={game.slug} modules={session.modules} onselect={selectRule} />
+{#if game.rules.length}
+	<RuleSearch slug={game.slug} modules={session.modules} onselect={selectRule} />
+{/if}
 {#if rule}
 	<article class="card rule" lang={game.rulesLocale}>
 		<div class="row between">
@@ -264,7 +269,7 @@
 	<section class="card stack">
 		<h2>{t('play.automa')}</h2>
 		{#key automaChoice.module}
-			<AutomaPanel slug={game.slug} expansions={session.expansions} module={automaChoice.module} bind:progress={session.automa} />
+			<AutomaPanel slug={game.slug} expansions={session.expansions} module={automaChoice.module} {players} bind:progress={session.automa} />
 		{/key}
 	</section>
 {/if}
@@ -302,7 +307,7 @@
 			</section>
 		{/if}
 	</div>
-{:else}
+{:else if supported}
 	<p class="muted hint">{@html t('play.noAids', { path: `games/${game.slug}/play.yml` })}</p>
 {/if}
 

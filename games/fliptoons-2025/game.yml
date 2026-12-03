@@ -1,0 +1,29 @@
+name: FlipToons
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 449185
+# Box: 1–4 players. Combining FlipToons with FlipToons: Season 2 supports up to 8 (the format has one range per game).
+players: { min: 1, max: 8 }
+duration: { min: 15, max: 30 }
+age: 10
+solo: true
+complexity: light    # BGG weight 1.66
+melodiceUrl: null
+description: >
+  A quick deck-building game of cartoon casting: shuffle your toons, flip them
+  into a 3-by-2 grid and add up the fame they generate, then spend it to hire
+  new stars or dismiss weak ones. Once someone reaches 30 fame, everyone does a
+  Final Flip. By Jordy Adan and Renato Simões (Thunderworks Games, 2025).
+# Facts from the BGG XML API (thing 449185).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: Thunderworks Games rulebooks (FlipToons © 2025, Season 2 © 2026, Big Button and Big Button 2
+# mini-expansions), via RulesPal.
+released: 2025
+designers: [Jordy Adan, Renato Simões]
+artists: [Diego Sá]
+publishers: [Thunderworks Games]
+tags: [card-game, deck-building, animals, family, solo]
+expansions:
+  - { slug: fliptoons-big-button-mini-expansion-2025, name: "FlipToons: Big Button Mini-Expansion", bggId: 449362 }
+  - { slug: fliptoons-big-button-2-mini-expansion-2026, name: "FlipToons: Big Button 2 Mini-Expansion", bggId: 474020 }
+  # Stand-alone game that can be combined with FlipToons (BGG "integration"); modelled here as the combined game.
+  - { slug: fliptoons-season-2-2026, name: "FlipToons: Season 2", bggId: 473739 }

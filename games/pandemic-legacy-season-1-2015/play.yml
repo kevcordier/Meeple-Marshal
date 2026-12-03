@@ -1,0 +1,132 @@
+# Game aids shown on the "Play" page. Spoiler-free: only the rules known at the start of the campaign.
+# No fixed number of rounds: players take turns until the objectives are met or the game is lost.
+rotateFirstPlayer: false
+
+turn:
+  - id: actions
+    title: 1. Do 4 actions
+    text: >
+      Any mix of the actions below, the same one several times if you like (the Generalist gets 5). Talk it over
+      freely, but the active player decides. Playing an Event card is never an action.
+  - id: draw
+    title: 2. Draw 2 Player cards
+    text: >
+      Draw the top **2** cards together. Fewer than 2 left: the game is **lost**. Resolve any **Epidemic** first,
+      then discard or play Events down to **7 cards**.
+  - id: infect
+    title: 3. Infect cities
+    text: >
+      Flip as many Infection cards as the **infection rate**, one by one: 1 cube of the city's color on each
+      (none if that disease is eradicated). A 4th cube of a color causes an **outbreak** instead.
+  - id: game-end
+    title: Win or lose
+    text: |
+      **Win** the moment the month's required objectives are met, even mid-turn. **Lose** at once if the
+      outbreaks marker reaches the last space, if cubes run out, or if a player cannot draw 2 Player cards.
+
+      Then: record the result and the new funding level, choose **2 game end upgrades**, and clear the board.
+
+actions:
+  - id: drive-ferry
+    title: Drive / Ferry
+    tag: Move
+    text: Move to a city connected to yours by a white line (lines leaving the board wrap around).
+  - id: direct-flight
+    title: Direct Flight
+    tag: Move
+    text: Discard a City card to move to that city. Not into or out of a rioting, collapsing or fallen city.
+  - id: charter-flight
+    title: Charter Flight
+    tag: Move
+    text: Discard the card of your current city to move anywhere. Not into or out of a rioting, collapsing or fallen city.
+  - id: shuttle-flight
+    title: Shuttle Flight
+    tag: Move
+    text: Move from a research station to any other research station.
+  - id: build
+    title: Build a Structure
+    tag: Action
+    text: >
+      Discard the card of your current city to place a structure there (one of each type per city). None left in
+      the supply: move one from the board. No research station in a rioting, collapsing or fallen city.
+  - id: treat
+    title: Treat Disease
+    tag: Action
+    text: >
+      Remove 1 cube from your city; **all** cubes of that color if the disease is cured. Removing the last cube of a
+      **cured** disease eradicates it.
+  - id: share
+    title: Share Knowledge
+    tag: Action
+    text: >
+      Give or take the City card of the city you are both in (both players must agree). The receiver applies the
+      hand limit at once.
+  - id: cure
+    title: Discover a Cure
+    tag: Action
+    text: >
+      At any research station, discard **5 City cards** of one color (Scientist: 4) to cure that disease. No cube of
+      it on the board: it is eradicated at once.
+  - id: epidemic
+    title: Epidemic
+    tag: Disease
+    text: |
+      1. **Increase**: infection rate marker +1 space.
+      2. **Infect**: bottom card of the Infection Deck, 3 cubes on that city (up to 3, then an outbreak if it had some).
+      3. **Intensify**: shuffle only the Infection discard pile onto the Infection Deck.
+
+      Then discard the Epidemic; no replacement card. Two at once: resolve them one after the other.
+  - id: outbreak
+    title: Outbreak
+    tag: Disease
+    text: >
+      Outbreaks marker +1, raise the city's **panic level**, **scar** every character there, then 1 cube of that color
+      on each connected city. A connected city already at 3 chain-outbreaks; a city outbreaks only once per card.
+  - id: panic
+    title: Panic levels
+    tag: Disease
+    text: |
+      | Level | State | Effect |
+      | --- | --- | --- |
+      | 1 | Unstable | None |
+      | 2–3 | Rioting | No Direct or Charter Flight in or out; its research station is destroyed and none can be built |
+      | 4 | Collapsing | Discard 1 card of its color to Drive/Ferry in |
+      | 5 | Fallen | Discard 2 cards of its color to Drive/Ferry in; a character there when it falls is lost |
+
+      Effects add up.
+  - id: scars
+    title: Scars and lost characters
+    tag: Characters
+    text: >
+      A character in an outbreaking city gains a scar of your choice. No free scar slot, or in a city as it falls:
+      the character is **lost** (destroy its card). Its player discards their hand, takes the matching Civilian and
+      goes on from a research station, keeping any actions left.
+  - id: events
+    title: Event cards
+    tag: Cards
+    text: >
+      Any player, at any time, except between drawing a card and resolving it. Not an action. Discard after use.
+      City cards with an event sticker are played as one or the other, never both.
+  - id: hand-limit
+    title: Hand limit
+    tag: Cards
+    text: >
+      7 Player cards, checked at all times (after resolving Epidemics). Discard or play Events to get back to 7.
+      Discard piles may always be looked through.
+  - id: funding
+    title: Funding after the game
+    tag: Campaign
+    text: |
+      - **Win**: funding −2 (min 0), go to the next month.
+      - **Lose** the first game of a month: funding +2 (max 10), replay the month.
+      - **Lose** the second game: funding +2, go to the next month anyway.
+  - id: upgrades
+    title: Game end upgrades
+    tag: Campaign
+    text: |
+      Win or lose, the group picks **2** (the same one twice is allowed):
+
+      - **Unfunded event** sticker on a City card without a sticker.
+      - **Starting research station** on a city that has a research station.
+      - **Character upgrade** for a character who played this game.
+      - **Positive mutation** for a disease eradicated this game (in order, levels 1 to 4).

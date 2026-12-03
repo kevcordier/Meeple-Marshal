@@ -297,3 +297,327 @@
   Book of Adventures scenarios not available (only its general shape); Mystery Tales and Book of Adventures names kept
   or translated without checking the localized editions; a few base-appendix details whose PDF text was garbled
   (Cannibal Island / Family Robinson extra rules) left out.
+
+## 2026-11-30 — Merged library list
+
+- Done: home page merges "supported games" and "other games of my BGG collection" into one sorted list with a filter.
+- Picker page errors (4 svelte-check) were fixed in parallel by a concurrent edit (pick page, `pick-criteria.ts`);
+  re-checked afterwards: build ✅, test ✅ (176), check ✅ (0/0), api e2e ✅ (11).
+
+### 2026-11-30 — Picker search criteria
+- Done: `/pick` criteria form (BGG username, players, min/max time, your min BGG rating, min/max weight, advanced
+  family/mechanic filters, "save criteria in cookie"); BGG sync imports user rating, play times, weight, families and
+  mechanics (`thing` endpoint, batches of 20); `GET /api/picker/options/:username`; en/fr/de/es keys.
+- Verified: EVALS 2026-11-30 — picker search criteria.
+- Decisions: ADR-014.
+- Open / to pick up: BLK-015 (HTML entities in BGG names); a global thing cache if syncs of big collections get slow.
+
+### 2026-11-30 — Library search and picker accordion
+- Done: picker form extracted to `PickerPanel.svelte` (used by `/pick` and, `embedded`, in a `<details>` accordion on
+  the library page); text search on the library list (case/accent-insensitive, combined with the filter buttons);
+  `library.search*` keys in en/fr/de/es.
+- Verified: EVALS 2026-11-30 — library list search + picker accordion.
+- Open / to pick up: BLK-015 still open.
+
+### 2026-11-30 — BGG name entities (BLK-015)
+- Done: `decodeEntities` in the BGG client for names and families/mechanics; BLK-015 resolved (LRN-016).
+- Verified: EVALS 2026-11-30 — BLK-015.
+- Open / to pick up: libraries synced before the fix keep raw entities until synced again.
+
+### 2026-11-30 — library advanced search + "Pick for me"
+- Done: picker criteria filter the library list (`PickCriteriaFields.svelte`, rules in `@ubc/shared` pick.ts);
+  "Pick for me" button draws a game among the visible ones; `library.pickForMe|picked|clearPick`, `pick.reset` keys.
+- Verified: EVALS 2026-11-30 — library advanced search.
+
+### 2026-11-30 — `bgg_items` as listing source
+- Done: shared `bgg_items` table (game.yml data + translations, complexity enum, tags and mechanics relations,
+  `library_items` ownership), catalogue copy on every games reload, library/picker read the DB only, user rating
+  removed, picker criteria `minWeight/maxWeight` as levels and `tag` instead of family; BGG → tag mapping; web filters
+  and en/fr/de/es keys. ADR-016.
+- Verified: EVALS 2026-11-30 — `bgg_items` as listing source.
+- Open / to pick up: BGG → tag mapping is partial (extend `bgg-tags.ts` as needed); expansions owned without their base
+  game are not reported in `ownedExpansions`.
+
+### 2026-11-30 — criteria panel in the search bar
+- Done: the "What do we play?" accordion became a toggle button on the search row opening the criteria panel;
+  form flattened to players, min/max time, single complexity level (sets both bounds), tag, mechanic (no "advanced"
+  toggle); saved cookie criteria are read by the library page itself; catalogue-only games use their `complexity`
+  and `tags`. i18n: `pick.complexity` added, `pick.minWeight|maxWeight|showAdvanced|hideAdvanced` removed.
+- Open / to pick up: `PickerPanel.svelte` is no longer used since `/pick` was removed.
+
+### 2026-11-30 — criteria cookie removed
+- Done: "save criteria in cookie" checkbox and the whole cookie persistence removed (form, library page,
+  `PickerPanel`); `pick.saveCookie` key removed from en/fr/de/es. Criteria now reset on each visit.
+- Then: unused `pick-criteria.ts` and `PickerPanel.svelte` deleted (user's go-ahead); ARCHITECTURE.md updated.
+  Build ✅ · tests ✅ (187) · check ✅.
+
+### 2026-11-30 — game search page and My library page
+- Done: home page logic moved to `GameBrowser.svelte` (`scope: 'all' | 'collection'`); `/` = game search (full list,
+  hint to set a username), `/library` = My library (owned games only, username + BGG sync form). Nav: "Find a game" +
+  "My library"; history "set your username" links now point to `/library`. New i18n keys `nav.search`,
+  `search.title|needUser`, `library.needUser|emptyCollection` in en/fr/de/es. Build ✅ · tests ✅ · check ✅.
+
+### 2026-11-30 — sort options on the game lists
+- Done: `GameBrowser.svelte` gets a sort select (name, year, players, duration, complexity) and an asc/desc toggle,
+  shared by `/` and `/library`; unknown values always last, ties by name; choice remembered in `localStorage`.
+  New i18n keys `library.sortBy|sort.*|sortAsc|sortDesc` in en/fr/de/es. Build ✅ · tests ✅ · check ✅.
+
+### 2026-11-30 — a page for every game
+- Done: `GET /api/bgg/items/:bggId` (`LibraryService.item`, `BggItemController`, error `bggItemNotFound`) + web page
+  `/bgg/[id]` for games the app does not support (BGG data: cover, facts, tags, mechanics, BGG link); supported games
+  redirect to `/games/<slug>`. `GameBrowser` links unsupported games there instead of BGG. New i18n keys `bggGame.*`
+  in en/fr/de/es. Build ✅ · tests ✅ (189) · check ✅ · e2e ✅.
+
+### 2026-11-30 — `bgg_items` → `games`
+- Done: Drizzle table `bgg_items` renamed `games` (schema, store, docs). Build ✅ · tests ✅ · check ✅ · e2e ✅.
+- Local DB renamed too (table, constraints, sequence); `db:push` reports no changes.
+
+### 2026-11-30 — BGG rank
+- Done: `games.bgg_rank` column, `LibraryItem.rank` (shared), parsed from the collection `stats/rating/ranks`
+  (overall rank), kept across catalogue copies. API listing and `GameBrowser` sort by rank by default (unranked last);
+  rank shown on cards and on `/bgg/[id]`. i18n `library.sort.rank` / `library.bggRank` in en/fr/de/es.
+- Local DB pushed (`bgg_rank` added). Pending: a BGG re-sync to fill the ranks.
+
+### 2026-11-30 — import a game from BGG
+- Done: web page `/import` (nav "Import from BGG"): help text with a BGG link, id or BGG URL field (`parseBggId`),
+  submit → `POST /api/bgg/imports`, progress bar + step list polled from `GET /api/bgg/imports/:id`, link to the game
+  page when done. API: `BggClient.fetchItemXml`/`parseItem` (`thing` endpoint), `LibraryService.saveBggItem`,
+  `BggImportService` (ADR-017). i18n `nav.import`, `import.*` in en/fr/de/es; API message `bggImportNotFound`.
+- Build ✅ · tests ✅ (203) · check ✅ · e2e ✅ · manual import of Cascadia ✅.
+- Follow-up done the same day: imported games are listed in the game search (see next entry).
+
+### 2026-11-30 — BGG games in the game search
+- Done: `LibraryStore.listBggGames` (memory + Drizzle: kind `game`, BGG id, no slug), `LibraryService.bggGames`,
+  `GET /api/bgg/items`; `/` loads them and `GameBrowser` lists those not owned (`Entry.known`), used by the search,
+  sort and advanced criteria. Build ✅ · tests ✅ (204) · check ✅ · e2e ✅ · manual ✅.
+
+### 2026-11-30 — Game id for BGG imports
+- Done: `bggSlug` + `LibraryService.withSlugs` (import, collection sync, slug clash with `games/` folders),
+  `GameRecord.slug`, `LibraryItem.id`, Drizzle catalogue detection via `lang`. Build ✅ · tests ✅ (223) · check ✅ · e2e ✅.
+
+### 2026-11-30 — User accounts
+- Done: `auth` module (magic link, sessions, `@me` owner), `account` module (`/api/me`), owner-aware library/plays/
+  picker routes, web `/login`, `/auth/verify`, `/account`, saved locale and pick criteria, en/fr/de/es. Build ✅ ·
+  tests ✅ (223) · check ✅ · e2e ✅ (15) · db:push ✅ · manual browser check ✅.
+
+### 2026-11-30 — Game listings from the database, seed script
+- Done: `GET /api/games` served from `games` (`CatalogController`, `toGameSummary`), manual selection checked against
+  the DB, start-up copy of `games/` limited to the in-memory store, `apps/api/src/seed.ts` + `pnpm db:seed`.
+  Build ✅ · tests ✅ (226) · check ✅ · e2e ✅ (15) · seed on local Postgres ✅.
+
+### 2026-11-30 — Footer with usage rights and "Powered by BGG"
+- Done: `<footer>` in `apps/web/src/routes/+layout.svelte`, `footer.*` keys in en/fr/de/es. Text badge used until
+  the official BGG logo is added to `apps/web/static/`. Build ✅ · tests ✅ (226) · check ✅ · browser check ✅.
+- Follow-up: play history/stats name their games from the database (`PlaysService` → `LibraryService.catalogGames`). Tests ✅ (227) · e2e ✅.
+- Follow-up: lists link to `/games/<id>`; `reroute` hook + `/bgg-games/[id]` page; `/api/bgg/items/:id` by id or BGG id.
+- Follow-up: one detail page for supported and BGG-only games (ADR-021); `reroute` hook emptied, `/bgg-games` gone.
+
+### 2026-11-30 — Full BGG data on sync
+- Done: `BggDetails` in `@ubc/shared`, `thing` data of games and expansions parsed in full (`bgg.client.ts`), jsonb
+  `games.bgg_details`, `LibraryItem.bgg` on `GET /api/bgg/items/:id`, BGG page shows description + credits (ADR-022).
+  Build ✅ · tests ✅ (231) · check ✅ · e2e ✅ (15) · lint ✅.
+- To do: `pnpm --filter api db:push` on existing databases, then sync again.
+
+### 2026-11-30 — `bgg_item_*` → `games_*`
+- Done: `bgg_item_translations` / `bgg_item_tags` / `bgg_item_mechanics` renamed `games_translations` / `games_tags` /
+  `games_mechanics` (schema, store, docs, ADR-016 addendum). Build ✅ · tests ✅ (231) · check ✅ · e2e ✅ (15) · lint ✅.
+- To do: on other existing databases, rename the tables and constraints by hand (see EVALS) before `db:push`.
+
+### 2026-11-30 — game.yml data from the database only
+- Done: ADR-023. Game page, setup/score/plays/automa checks read `games`; seed stores locales and per-locale
+  website/Melodice/expansion names; `GamesService` serves the companion content only. Build ✅ · tests ✅ (236) ·
+  check ✅ · e2e ✅ (15) · lint ✅.
+- Local database migrated (`db:push`) and seeded.
+
+### 2026-11-30 — Basic game for games without `games/` folder
+- Done: BGG-only games get "New game" (players → timer/turn order, no setup), an Overview + History tab, and their
+  plays are saved (`PlaysService` falls back to the `games` row: no expansion, no score sheet). The ended game
+  prefills the history form (players, expansions, timer duration). `/games/<bggId>` redirects to `/games/<game id>`.
+  Build ✅ · tests ✅ (237) · check ✅ · e2e ✅ (15) · lint ✅.
+
+### 2026-11-30 — bulk BGG import (top 100)
+- Done: `apps/api/src/import-bgg.ts` + `pnpm --filter api db:import-bgg` (BGG ids, or `--ranks <boardgames_ranks.csv>
+  --top N` from the BGG ranks dump), `library/bgg-ranks.ts` (`topRankedIds`, spec). Same save path as `/import`.
+  Build ✅ · tests ✅ (240) · check ✅ · lint ✅ · e2e ✅ (15).
+- Pending: the import itself — BGG has no ranking API and `/browse/boardgame` answers 403 to scripts, so the ranks
+  dump must be downloaded by hand (BGG login required).
+
+### 2026-11-30 — Expansions as a relation
+- Done: `games.expansions` (jsonb) → `games_expansions` relation to `games` rows of kind `expansion` (ADR-024);
+  "Expansions" section on the game page (`GameExpansions.svelte`, en/fr/de/es). Build ✅ · tests ✅ (245) ·
+  check ✅ · e2e ✅ (15) · lint ✅.
+- Local database migrated (`db:push`) and seeded.
+
+### 2026-11-30 — Expansion pages: no game, link to the base game
+- Done: `LibraryItem.baseGames` (reverse `games_expansions` lookup, `GameQuery.expansionIds`) on
+  `GET /api/bgg/items/:id`; plays of an expansion refused (`gameNotFound`); the expansion page has no "New game" nor
+  History tab, its `/play` and `/history` are 404, and it shows "Base game: <link>" + a notice (en/fr/de/es).
+  Build ✅ · tests ✅ (245) · check ✅ · e2e ✅ (15) · lint ✅. Checked on the dev servers (Postgres): Arnak
+  "Expedition Leaders" lists its base game, play POST → 404, page without play/history links.
+
+### 2026-11-30 — BGG rank on supported game cards
+- Done: the game list shows (and sorts by) the BGG rank of supported games outside the collection
+  (`GameBrowser.svelte`, BLK-019 / LRN-020). Build ✅ · tests ✅ (245) · check ✅.
+
+### 2026-11-30 — BGG data in columns
+- Done: `games.bgg_details` (jsonb) replaced by columns (shared description/age/credits columns, new image, alternate
+  names, ratings, weight) and the `categories`/`families` relations (ADR-025); API contract unchanged.
+  Build ✅ · tests ✅ (245) · check ✅ · e2e ✅ (15) · lint ✅ · store round trip on a throwaway database ✅.
+  Dev database migrated (`bgg_details` dropped, `db:push`) and the 214 BGG ids re-imported (214/214).
+
+### 2026-12-01 — Melodice link
+- Done: `melodice_url` removed from `games_translations` and from the translation files format; the web builds
+  `https://melodice.org/playlist/<slug>/` when the game has no `melodiceUrl`; the button moved from the game sheet to
+  the play page header (ADR-026). Build ✅ · tests ✅ (245) · check ✅ · e2e ✅ (15) · lint ✅. Dev database not
+  migrated yet.
+
+### 2026-12-01 — Global game search
+- Done: `GlobalSearch.svelte` in the header — Ctrl+K / Cmd+K (or the button) opens a modal autocomplete over the
+  catalogue (`GET /api/games`, loaded on first open), accent-insensitive, prefix > word start > substring ranking,
+  ↑/↓/Enter/Esc, opens `/games/<slug>`. New `search.*` keys in en/fr/de/es. Build ✅ · tests ✅ (245) · check ✅.
+- Follow-up: the global search also lists every BGG-known game and expansion (page `/games/<id>`), supported games
+  first. Build ✅ · tests ✅ (245) · check ✅.
+- Follow-up: the search box of the game listings (Find a game, My library) gets the same autocomplete (best matches
+  among the visible games, ↑/↓/Enter opens the page, Esc closes); typing still filters the grid. Build ✅ · tests ✅
+  (245) · check ✅.
+
+### 2026-12-01 — Popularity score
+- Done: domain "Popularity" (ADR-027): shared types and weights (`packages/shared/src/popularity.ts`), anonymous
+  event log + totals (memory and Drizzle stores), `GET /api/popularity?period=`, `POST /api/popularity/:id/view`,
+  recording hooks in `LibraryService.setManual` / `syncBgg` and `PlaysService.add`, compaction command
+  `pnpm db:compact-popularity`; web: "Popularity" sort with a week / month / all-time selector in `GameBrowser`
+  (BGG rank as tiebreaker), page view tracked once per session on `/games/<id>`; i18n en/fr/de/es; docs.
+  Build ✅ · tests ✅ (257) · check ✅ · e2e ✅ (16) · lint ✅.
+- Next: `pnpm --filter api db:push` on the dev database (two new tables, additive), schedule the compaction (cron).
+
+### 2026-12-01 — Game images from the database
+- Done: the `cover.jpg` files, `coverCredit`, the `/api/games/:slug/cover` route and `hasCover` are removed; the game
+  page, cards and suggestions use `GameSummary.thumbnail` (`games.thumbnail`, ADR-028). Docs updated.
+  Build ✅ · tests ✅ (246) · check ✅ · e2e ✅ (16) · lint ✅.
+- Next: `pnpm --filter api db:push` on the dev database (drops `games.cover_credit`).
+
+### 2026-12-01 — Game added: Pandemic Legacy: Season 1
+- Done: `games/pandemic-legacy-season-1-2015/` (BGG 161936): game.yml, setup (5 starting characters pool, hand size
+  per player count), play aids, theme, 6 rule chapters, fr/de/es translations. Spoiler-free on purpose (campaign-start
+  rules only); no score.yml (win/loss game), no automa (none official), no expansions (none exist).
+  Source: official Z-Man rulebook PDF linked from RulesPal + spoiler-free RulesPal FAQ answers.
+  Build ✅ · tests ✅ (246) · check ✅.
+- Next: `pnpm db:seed` on the dev database; have native speakers check the fr/de/es in-game terms.
+
+### 2026-12-01 — Game sheet: long descriptions clamped
+- Done: new `GameDescription.svelte` (3-line clamp, button shown only when the text overflows, full text in a native
+  `<dialog>`, closes on ✕ / Escape / backdrop click); used in `routes/games/[slug]/+layout.svelte`; i18n keys
+  `game.description.more` / `game.description.close` in en/fr/de/es. Build ✅ · tests ✅ · check ✅ · browser ✅.
+- Also fixed (BLK-020 / LRN-021): `pnpm db:seed` failed on a duplicate expansion slug (Dune Uprising's Bloodlines);
+  `saveCatalogExpansions` now reuses the row holding the fallback slug. Tests ✅ (247) · e2e ✅ · lint ✅.
+
+### 2026-12-01 — Infinite scroll in the game listings
+- Done: `GameBrowser.svelte` renders 24 games per page with an `IntersectionObserver` sentinel + "Show more" fallback
+  (ADR-029); i18n keys `library.showing` / `library.showMore` in en/fr/de/es. Build ✅ · tests ✅ · check ✅ · browser ✅.
+
+### 2026-12-01 — `games/` inserted into the database at start-up (ADR-030)
+- Done: `LibraryService.onModuleInit` now also listens to `games/` reloads with a persistent store and inserts only the
+  missing games (`insertMissingCatalog`, insert-only `syncCatalog`); existing rows are never updated. `db:seed` kept to
+  overwrite. Test added in `library.service.spec.ts`; README, games/README, ARCHITECTURE, seed.ts doc updated.
+- Build ✅ · tests ✅ (248) · check ✅ · e2e ✅ (16) · lint ✅. Not checked: start-up against a real PostgreSQL.
+
+### 2026-12-01 — Expansions identified by their slug (ADR-031)
+- Done: `games_expansions.key` dropped; game.yml `expansions: [{ slug, name, bggId }]` and every reference in the game
+  files / i18n use the slug (`<bgg-name>-<year>`); seed matches expansion rows by BGG id then slug and writes the yml
+  slug on them. Dune Uprising content aligned with its game.yml slugs (it did not load before). Fixture expansion
+  renamed `mist-lighthouses-2021`; specs, games/README, template and add-game skill updated.
+- Build ✅ · tests ✅ (249) · check ✅ · e2e ✅ (16) · lint ✅. Pending: `db:push` + `db:seed` on the local database.
+
+### 2026-12-01 — FlipToons added
+- Done: `games/fliptoons-2025/` (game, setup, score, play, theme, 8 rules chapters, fr/de/es i18n and rules) with
+  Big Button, Big Button 2 and Season 2 (combined game); no automa (the official solo mode is setup + rules).
+  Sources: Thunderworks rulebooks via RulesPal, BGG XML API for credits and ids.
+- Build ✅ · tests ✅ (249) · check ✅. Format gap logged as BLK-021. Pending: `pnpm db:seed` for a PostgreSQL database.
+
+### 2026-12-01 — Expansions on BGG-only game pages
+- Done: BGG `boardgameexpansion` links parsed and stored (`games_bgg_expansions`, ADR-032), returned by
+  `GET /api/bgg/items/:id`, shown by `GameExpansions` (BGG link when the expansion has no page).
+- Pending: `pnpm --filter api db:push`, then a BGG sync to fill the links of existing rows.
+
+### 2026-12-01 — Base games of BGG expansions
+- Done: inbound BGG expansion links parsed and stored (`games_bgg_base_games`, ADR-033); an expansion's base games
+  are resolved both ways on BGG ids; base games without page link to BGG on the expansion page.
+- Pending: `pnpm --filter api db:push`, then a BGG sync/import to fill the links of existing expansion rows.
+
+### 2026-12-01 — BGG link tables removed
+- Done: `games_bgg_expansions` / `games_bgg_base_games` dropped (code + database); expansions and base games read from
+  `games_expansions` for every game (ADR-034).
+
+### 2026-12-01 — Expansion links made at the BGG sync of the expansion
+- Done: an expansion synced or imported from BGG is linked (`games_expansions`) to its BGG base games already saved
+  (ADR-035); no schema change.
+- Pending: check `linkExpansions` against PostgreSQL; resync existing expansions to create their links.
+
+### 2026-12-01 — Relations between games
+- Done: `games_relations` table (sequel / reimplementation / standalone, ADR-036), filled from game.yml `relations`
+  and BGG re-edition links; returned on game pages and shown in a "Related games" card (en/fr/de/es).
+- Pending: `pnpm --filter api db:push`, then `pnpm db:seed` / a BGG sync; check the Drizzle store and the page in a
+  browser.
+
+### 2026-12-01 — Expansions moved to `games_relations`
+- Done: `games_expansions` dropped from the schema, expansion links stored as `games_relations` rows of type
+  `expansion` with a position (ADR-037); migration SQL written and tested on a copy of the dev database.
+- Done after: migration run on the dev database (34 links moved, schema in sync).
+
+### 2026-12-01 — Admin role, relations added from the game page
+- Done: `users.role` + `ADMIN_EMAILS`, `POST /api/games/:id/relations` (admins only, source `admin`), "+" form in the
+  "Related games" card (autocomplete + relation type), en/fr/de/es (ADR-038).
+- Pending: `pnpm --filter api db:push` on the dev database; no route to delete a relation yet.
+
+
+### 2026-12-01 — BGG import admins only
+- Done: `/api/bgg/imports` routes behind `requireAdmin`, `/import` page and nav link admin-only, en/fr/de/es (ADR-039).
+
+### 2026-12-01 — Slay the Spire: The Board Game added
+- Done: `games/slay-the-spire-the-board-game-2024/` (game.yml, setup with hero pool, play aids for rooms and the
+  combat round, 9 rules chapters, theme) with fr/de/es texts and rules. Base game only; no automa (official solo is
+  one hero + Loaded Die); no score.yml (co-op win/lose, no score pad). Source: RulesPal rulebook page.
+- Verified: see EVALS 2026-12-01 "Game added: Slay the Spire".
+- Open / to pick up: Downfall expansion (BGG 454971) left out until an official rulebook is available; hero names
+  kept in English in fr/de/es (official localized names not verified); run `pnpm db:seed` to add the game to the dev
+  database.
+
+### 2026-12-01 — The Crew: Mission Deep Sea added
+- Done: `games/the-crew-mission-deep-sea-2021/` (game.yml, generic mission setup incl. 2-player Tonoja steps, score =
+  attempts per mission, play aids for the trick and the logbook symbols, 8 rules chapters, theme) with fr/de/es texts
+  and rules. Base game only; no automa (none exists). Missions left to the logbook (not reproduced). Sources: Thames &
+  Kosmos rulebook via RulesPal (page + PDF) and RulesPal FAQ; facts from the BGG XML API.
+- Verified: see EVALS 2026-12-01 "Game added: The Crew: Mission Deep Sea".
+- Open / to pick up: "Captain for the Day" promo (BGG 350373) left out by choice; logbook symbol names in fr/de/es are
+  descriptive, not checked against the localized rulebooks; relation to The Crew: The Quest for Planet Nine comes from
+  BGG sync only; run `pnpm db:seed` to add the game to the dev database.
+
+### 2026-12-01 — Lost Ruins of Arnak solo rival
+- Done: `games/lost-ruins-of-arnak-2020/automa.yml` (5 dig tiles + 5 green/red pairs, round-by-round details read
+  from the official rulebook pp. 20–21, rephrased) with fr texts; generic format extension `hard` / `difficulty` /
+  `tiebreaker` (ADR-040) across shared, API (`dealAutoma`, `level` / `hard` query) and web (`AutomaPanel`), docs in
+  games/README.md; bug BLK-023 fixed.
+- Verified: see EVALS 2026-12-01 "Lost Ruins of Arnak solo rival".
+- Open / to pick up: Twisted Paths purple rival tiles (a third, harder version) not modelled; de/es game texts.
+
+### 2026-12-01 — `withoutExpansion` conditions, conditional and reshuffle automa cards
+- Done: `when: { withoutExpansion }` everywhere `when` works (validated against game.yml), automa cards with `when`
+  and `reshuffle: true`, deck route `players` (default 1), Play page / Solo tab pass the player count, reshuffle note
+  in en/fr/de/es; docs in games/README.md, README.md, add-game skill (ADR-041).
+- Verified: see EVALS 2026-12-01 "`withoutExpansion` conditions, conditional and reshuffle automa cards".
+- Open / to pick up: use the new fields in games/dune-imperium-2020/automa.yml (House Hagal); browser check.
+
+### 2026-12-01 — Arnak rival: Twisted Paths solo rules
+- Done: from the official Twisted Paths rulebook (pp. 8, 10, rephrased): purple versions of the 5 rival actions
+  (+2 difficulty, only with Twisted Paths) and the Spider / Owl Temple tiles as module automas extending the game's
+  rival (`modules/{spider,owl}/automa.yml`, fr texts). Format: `hard` replaced by multi-variant `variants` /
+  `difficulty.variants`, plus `extendsGame` (ADR-040 updated); BLK-024 fixed.
+- Verified: see EVALS 2026-12-01 "Arnak rival: Twisted Paths purple tiles…".
+- Open / to pick up: Rival Objectives mini-expansion (5 objective tiles, 3 drawn each round) not modelled; de/es texts.
+
+### 2026-12-01 — Arnak rival objectives
+- Done: generic automa `roundDraw` (ADR-041: shared helpers, schema, translation, deal, `RoundDrawPanel`, UI keys in
+  en/fr/de/es, docs in games/README.md) and Arnak's 5 rival objectives (Twisted Paths p. 9, rephrased) with fr texts;
+  BLK-025 (options not following the expansions) fixed.
+- Verified: see EVALS 2026-12-01 "Arnak rival objectives".
+- Open / to pick up: "first objective worth 4" tweak not modelled; de/es game texts.

@@ -1,0 +1,19 @@
+steps:
+  conflict-deck:
+    title: Mazo de Conflicto épico
+    text: >
+      Forma el mazo de Conflicto **sin ninguna carta de Conflicto I**: 5 cartas de Conflicto II al azar sobre las 5 cartas de
+      Conflicto III (las 4 del juego base y la de Rise of Ix).
+  starting-deck:
+    title: Controlar la especia
+    text: "Cada jugador sustituye una *Dune, el planeta desierto* de su mazo inicial por una *Controlar la especia* (icono Solo partida épica)."
+  immortality:
+    title: Partida épica con Immortality
+    text: >
+      Con Immortality, conserva las 10 cartas iniciales tal cual (con las 2 *Experimentación*): cada jugador pone su
+      *Controlar la especia* en su pila de descarte en su lugar.
+  head-start:
+    title: Inicio épico
+    text: >
+      Cada jugador empieza con **5 tropas** en su guarnición en lugar de 3 y roba **1 carta de Intriga** (el Vizconde Hundro
+      Moritani espera a que todos hayan robado). La partida termina con **12 PV** en lugar de 10.

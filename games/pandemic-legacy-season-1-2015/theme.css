@@ -1,0 +1,6 @@
+[data-game='pandemic-legacy-season-1-2015'] {
+  --game-accent: #1d4f8f;           /* deep blue of the blue box and the world map */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef3f9;          /* pale map blue */
+  --game-font-title: 'Oswald', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+}

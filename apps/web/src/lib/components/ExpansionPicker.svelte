@@ -25,9 +25,9 @@
 
 	// Pré-coche les extensions possédées d'après la bibliothèque
 	$effect(() => {
-		if (!user.name || !expansions.length) return;
+		if (!user.owner || !expansions.length) return;
 		api()
-			.library(user.name)
+			.library(user.owner)
 			.then((lib) => {
 				owned = lib.ownedExpansions[slug] ?? [];
 				if (!keepSelection) selected = owned;

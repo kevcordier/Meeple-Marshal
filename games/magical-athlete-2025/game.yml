@@ -8,7 +8,6 @@ solo: false
 complexity: light   # light | medium | hard (rule of thumb in games/README.md)
 melodiceUrl: null
 website: https://www.cmyk.games/products/magical-athlete
-coverCredit: Box art © CMYK
 description: >
   A roll-and-move race of pure chaos. Draft a team of four racers, each with
   a wacky, rule-breaking power, then send one into each of four races: roll,

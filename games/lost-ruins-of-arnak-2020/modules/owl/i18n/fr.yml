@@ -17,3 +17,20 @@ steps:
   rival:
     title: Rival sur le Temple du Hibou
     text: "Mélangez la **tuile Action du Temple du Hibou** dans la pile du rival (11 tuiles)."
+automa:
+  name: Expédition rivale (Temple du Hibou)
+  intro: >
+    La pile du rival contient ses 10 tuiles habituelles plus la tuile du Temple du Hibou (11 tuiles). Choisissez
+    combien de tuiles rouges ou violettes vous affrontez, puis montrez une nouvelle tuile à chaque tour du rival ; la
+    tuile suivant la dernière lance une nouvelle manche. Passages secrets : quand la loupe du rival doit monter depuis
+    une case reliée à un passage inutilisé et que la flèche pointe vers lui, il l'emprunte (avec ses idoles et tuiles
+    Temple) et pose une lanterne de sa couleur en bas de la piste ; ensuite, c'est sa lanterne qui monte à la place
+    de sa loupe.
+  cards:
+    owl-temple:
+      title: Temple du Hibou
+      text: |
+        Le rival prend la tuile Temple la plus basse de la piste de recherche (flèche en cas d'égalité), où que soient ses jetons.
+        1 point : il la prend et sa loupe monte une fois. 5 points : il la prend. 10 points : si elle n'est pas marquée,
+        marquez-la d'une boussole et sa loupe monte deux fois ; déjà marquée, il la prend (si vous prenez une tuile
+        marquée avant lui, vous ne gagnez pas cette boussole).

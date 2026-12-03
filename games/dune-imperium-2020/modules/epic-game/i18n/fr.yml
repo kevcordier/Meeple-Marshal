@@ -1,0 +1,19 @@
+steps:
+  conflict-deck:
+    title: Pioche Conflit épique
+    text: >
+      Formez la pioche Conflit **sans aucune carte Conflit I** : 5 cartes Conflit II au hasard sur les 5 cartes Conflit
+      III (les 4 du jeu de base et celle de L'Avènement d'Ix).
+  starting-deck:
+    title: "Contrôler l'épice"
+    text: "Chaque joueur remplace une *Dune, la planète désertique* de son deck de départ par une *Contrôler l'épice* (icône Partie épique uniquement)."
+  immortality:
+    title: Partie épique avec Immortalité
+    text: >
+      Avec Immortalité, gardez les 10 cartes de départ telles quelles (avec les 2 *Expérimentation*) : chaque joueur
+      place sa *Contrôler l'épice* dans sa défausse à la place.
+  head-start:
+    title: Départ épique
+    text: >
+      Chaque joueur commence avec **5 troupes** en garnison au lieu de 3 et pioche **1 carte Intrigue** (le Vicomte
+      Hundro Moritani attend que tout le monde ait pioché). La partie se termine à **12 PV** au lieu de 10.

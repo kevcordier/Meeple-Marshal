@@ -2,7 +2,7 @@ import type { Handle, HandleFetch } from '@sveltejs/kit/hooks';
 import { isLocale, negotiateLocale } from '@ubc/shared';
 import { LOCALE_COOKIE } from '#lib/i18n/cookie.ts';
 
-const apiUrl = process.env.API_URL ?? 'http://localhost:3000';
+const apiUrl = process.env.API_URL ?? 'http://localhost:3310';
 
 /** Langue : choix mémorisé (cookie), sinon celle du navigateur (Accept-Language), sinon anglais. */
 export const handle: Handle = async ({ event, resolve }) => {

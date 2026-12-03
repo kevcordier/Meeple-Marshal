@@ -1,0 +1,802 @@
+<script lang="ts">
+  import { api } from "#lib/api.ts";
+  import ComplexityLevel from "#lib/components/ComplexityLevel.svelte";
+  import GameFeatures from "#lib/components/GameFeatures.svelte";
+  import GameSuggestions, {
+    optionId,
+  } from "#lib/components/GameSuggestions.svelte";
+  import {
+    bggSuggestion,
+    catalogSuggestion,
+    fold,
+    suggest,
+    type GameSuggestion,
+  } from "#lib/game-search.ts";
+  import PickCriteriaFields from "#lib/components/PickCriteriaFields.svelte";
+  import { i18n, t } from "#lib/i18n/index.svelte.ts";
+  import { user } from "#lib/user.svelte.ts";
+  import {
+    complexityRank,
+    eligible,
+    hasCriteria,
+    pickOptions,
+    type GameSummary,
+    type Library,
+    type LibraryItem,
+    type PickCriteria,
+    POPULARITY_PERIODS,
+    type PopularityPeriod,
+  } from "@ubc/shared";
+  import { browser } from "$app/env";
+  import { goto } from "$app/navigation";
+  import { tick } from "svelte";
+
+  /**
+   * `all`: every game supported by the app, the games of the collection and `bggGames` (game search).
+   * `collection`: only the games the user owns (My library).
+   * `bggGames`: the other games known from BGG (imported or synced by any user), listed with the `all` scope.
+   */
+  let {
+    catalog,
+    scope,
+    bggGames = [],
+  }: {
+    catalog: GameSummary[];
+    scope: "all" | "collection";
+    bggGames?: LibraryItem[];
+  } = $props();
+
+  let username = $state(user.name);
+  let library = $state<Library>();
+  let loading = $state(false);
+  let error = $state("");
+
+  async function run(task: () => Promise<Library>) {
+    loading = true;
+    error = "";
+    try {
+      library = await task();
+    } catch (e) {
+      error = (e as Error).message;
+    } finally {
+      loading = false;
+    }
+  }
+
+  $effect(() => {
+    if (user.owner) run(() => api().library(user.owner));
+  });
+
+  function save(e: SubmitEvent) {
+    e.preventDefault();
+    user.set(username);
+  }
+
+  const owned = (slug: string) => !!library?.items.some((i) => i.slug === slug);
+  const ownedExp = (slug: string) => library?.ownedExpansions[slug] ?? [];
+
+  function toggleGame(slug: string) {
+    run(() => api().setOwned(user.owner, slug, !owned(slug)));
+  }
+
+  function toggleExpansion(slug: string, id: string) {
+    const current = new Set(ownedExp(slug));
+    current.has(id) ? current.delete(id) : current.add(id);
+    run(() => api().setOwned(user.owner, slug, true, [...current]));
+  }
+
+  /**
+   * One entry of the merged list: a game supported by the app, a game of the collection (`item`), both, or another
+   * game known from BGG (`known`, not owned).
+   */
+  interface Entry {
+    key: string;
+    name: string;
+    game?: GameSummary;
+    item?: LibraryItem;
+    known?: LibraryItem;
+  }
+
+  type Filter = "all" | "collection" | "supported";
+  const FILTERS: Filter[] = $derived(
+    scope === "all" ? ["all", "collection", "supported"] : ["all", "supported"],
+  );
+  let filter = $state<Filter>("all");
+
+  const entries = $derived.by(() => {
+    const games = library?.items.filter((i) => i.kind === "game") ?? [];
+    const bySlug = new Map(
+      games.filter((i) => i.slug).map((i) => [i.slug!, i]),
+    );
+    const supported: Entry[] = catalog.map((game) => ({
+      key: `game:${game.slug}`,
+      name: game.name,
+      game,
+      item: bySlug.get(game.slug),
+    }));
+    const others: Entry[] = games
+      .filter((i) => !i.slug)
+      .map((item) => ({
+        key: `bgg:${item.bggId ?? item.name}`,
+        name: item.name,
+        item,
+      }));
+    const ownedIds = new Set(games.map((i) => i.bggId));
+    const known: Entry[] = bggGames
+      .filter((g) => g.bggId && !ownedIds.has(g.bggId))
+      .map((g) => ({ key: `bgg:${g.bggId}`, name: g.name, known: g }));
+    const all = [...supported, ...others, ...known].sort((a, b) =>
+      a.name.localeCompare(b.name, i18n.locale),
+    );
+    return scope === "collection" ? all.filter((e) => !!e.item) : all;
+  });
+
+  let search = $state("");
+
+  /** Advanced search: the "What do we play?" criteria applied to the list */
+  let criteria = $state<PickCriteria>({});
+  /** A signed-in user gets the criteria of their last visit back, and every change is saved to the account */
+  let criteriaRestored = false;
+  $effect(() => {
+    if (!user.account || criteriaRestored) return;
+    criteriaRestored = true;
+    if (user.account.pickCriteria) criteria = { ...user.account.pickCriteria };
+  });
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => {
+    const current = $state.snapshot(criteria);
+    if (!user.account || !criteriaRestored) return;
+    if (
+      JSON.stringify(current) ===
+      JSON.stringify(user.account.pickCriteria ?? {})
+    )
+      return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(
+      () => user.update({ pickCriteria: current }).catch(() => {}),
+      800,
+    );
+    return () => clearTimeout(saveTimer);
+  });
+  const options = $derived(
+    pickOptions(
+      [...(library?.items ?? []), ...(scope === "all" ? bggGames : [])],
+      i18n.locale,
+    ),
+  );
+  const filtering = $derived(hasCriteria(criteria));
+  /** The criteria panel, opened from the search bar */
+  let criteriaOpen = $state(false);
+
+  /** A supported game outside the collection, described with the catalogue data for the criteria */
+  const asItem = (game: GameSummary): LibraryItem => ({
+    kind: "game",
+    source: "manual",
+    name: game.name,
+    minPlayers: game.players.min,
+    maxPlayers: game.players.max,
+    playingTime: game.duration.max,
+    weight: game.complexity,
+    rank: game.bggRank,
+    tags: game.tags,
+    year: game.released ? Number(game.released.slice(0, 4)) : undefined,
+  });
+  /** The data of an entry used by the criteria and the sort */
+  const data = (e: Entry): LibraryItem => e.item ?? e.known ?? asItem(e.game!);
+  const matches = (e: Entry) => !filtering || eligible(data(e), criteria);
+
+  /**
+   * Sort of the list; unknown values always go last, ties are broken by name. Popularity: the score of the chosen
+   * rolling window (0 without activity), ties broken by BGG rank (unranked last) then by name.
+   */
+  type SortKey =
+    | "rank"
+    | "popularity"
+    | "name"
+    | "year"
+    | "players"
+    | "duration"
+    | "complexity";
+  const SORT_KEYS: SortKey[] = [
+    "rank",
+    "popularity",
+    "name",
+    "year",
+    "players",
+    "duration",
+    "complexity",
+  ];
+  const SORT_STORAGE = "ubc:gameSort";
+  type Sort = { key: SortKey; desc: boolean; period: PopularityPeriod };
+  function loadSort(): Sort {
+    try {
+      const saved = browser
+        ? JSON.parse(localStorage.getItem(SORT_STORAGE) ?? "null")
+        : null;
+      if (saved && SORT_KEYS.includes(saved.key))
+        return {
+          key: saved.key,
+          desc: !!saved.desc,
+          period: POPULARITY_PERIODS.includes(saved.period)
+            ? saved.period
+            : "week",
+        };
+    } catch {
+      // Unreadable storage: fall back to the default sort
+    }
+    return { key: "rank", desc: false, period: "week" };
+  }
+  let sort = $state(loadSort());
+  /** Most popular first when the popularity sort is chosen */
+  function changeSortKey() {
+    if (sort.key === "popularity") sort.desc = true;
+  }
+
+  /** Popularity scores of the chosen window, by game id; loaded with the popularity sort only */
+  let popularity = $state(new Map<string, number>());
+  $effect(() => {
+    if (sort.key !== "popularity") return;
+    const period = sort.period;
+    let stale = false;
+    api()
+      .popularity(period)
+      .then((res) => {
+        if (!stale) popularity = new Map(res.entries.map((e) => [e.id, e.score]));
+      })
+      .catch(() => {
+        // No scores: every game counts 0, the BGG rank orders them
+      });
+    return () => {
+      stale = true;
+    };
+  });
+  const gameId = (e: Entry) => e.game?.slug ?? e.item?.id ?? e.known?.id;
+  $effect(() => {
+    try {
+      localStorage.setItem(SORT_STORAGE, JSON.stringify(sort));
+    } catch {
+      // Storage unavailable (private mode…): the sort just isn't remembered
+    }
+  });
+
+  const sortValue = (e: Entry): number | undefined => {
+    const i = data(e);
+    switch (sort.key) {
+      case "rank":
+        return i.rank;
+      case "popularity": {
+        const id = gameId(e);
+        return (id && popularity.get(id)) || 0;
+      }
+      case "year":
+        return i.year || undefined;
+      case "players":
+        return i.maxPlayers ?? i.minPlayers;
+      case "duration":
+        return i.playingTime ?? i.maxPlayTime ?? i.minPlayTime;
+      case "complexity":
+        return i.weight ? complexityRank(i.weight) : undefined;
+      default:
+        return undefined;
+    }
+  };
+  const byName = (a: Entry, b: Entry) =>
+    a.name.localeCompare(b.name, i18n.locale);
+  function compare(a: Entry, b: Entry): number {
+    const dir = sort.desc ? -1 : 1;
+    if (sort.key === "name") return dir * byName(a, b);
+    const va = sortValue(a);
+    const vb = sortValue(b);
+    if (sort.key === "popularity")
+      return (
+        dir * (va! - vb!) ||
+        (data(a).rank ?? Infinity) - (data(b).rank ?? Infinity) ||
+        byName(a, b)
+      );
+    if (va === undefined || vb === undefined)
+      return va === vb ? byName(a, b) : va === undefined ? 1 : -1;
+    return dir * (va - vb) || byName(a, b);
+  }
+
+  const visible = $derived.by(() => {
+    const q = fold(search.trim());
+    return entries
+      .filter(
+        (e) =>
+          (filter === "collection"
+            ? !!e.item
+            : filter === "supported"
+              ? !!e.game
+              : true) &&
+          (!q || fold(e.name).includes(q)) &&
+          matches(e),
+      )
+      .sort(compare);
+  });
+
+  /**
+   * Infinite scroll: only the first `limit` visible games are rendered; a sentinel under the grid renders the next
+   * page when it comes near the viewport. Search, filters, criteria and sort always apply to the whole list.
+   */
+  const PAGE_SIZE = 24;
+  let limit = $state(PAGE_SIZE);
+  const shown = $derived(visible.slice(0, limit));
+  let sentinel = $state<HTMLElement>();
+
+  // Back to the first page whenever the list changes shape
+  $effect(() => {
+    void [search, filter, JSON.stringify(criteria), sort.key, sort.desc, sort.period];
+    limit = PAGE_SIZE;
+  });
+
+  function showMore() {
+    limit = Math.min(limit + PAGE_SIZE, visible.length);
+  }
+
+  // A new observer per page: its first callback reports the current state, so pages keep loading while the
+  // sentinel stays in view (tall screens) instead of waiting for a scroll
+  $effect(() => {
+    if (!sentinel || limit >= visible.length) return;
+    const observer = new IntersectionObserver(
+      (records) => {
+        if (records.some((r) => r.isIntersecting)) showMore();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  });
+
+  /**
+   * Autocomplete of the search box: the best matches among the visible games (same filters and criteria as the
+   * grid); picking one opens its page, typing keeps filtering the grid.
+   */
+  const SUGGESTIONS_ID = "game-browser-suggestions";
+  let suggestOpen = $state(false);
+  let activeSuggestion = $state(-1);
+  const toSuggestion = (e: Entry): GameSuggestion | undefined => {
+    const s = e.game
+      ? catalogSuggestion(e.game)
+      : bggSuggestion((e.item ?? e.known)!);
+    return s && { ...s, key: e.key };
+  };
+  const suggestions = $derived(
+    search.trim()
+      ? suggest(
+          visible.map(toSuggestion).filter((s): s is GameSuggestion => !!s),
+          search,
+          i18n.locale,
+        )
+      : [],
+  );
+  const showSuggestions = $derived(suggestOpen && suggestions.length > 0);
+
+  $effect(() => {
+    if (activeSuggestion >= suggestions.length) activeSuggestion = -1;
+  });
+
+  function openSuggestion(s: GameSuggestion | undefined) {
+    if (!s) return;
+    suggestOpen = false;
+    goto(s.href);
+  }
+
+  function onSearchKeydown(e: KeyboardEvent) {
+    const n = suggestions.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!n) return;
+      e.preventDefault();
+      suggestOpen = true;
+      activeSuggestion =
+        e.key === "ArrowDown"
+          ? (activeSuggestion + 1) % n
+          : (activeSuggestion - 1 + n) % n;
+    } else if (e.key === "Enter" && showSuggestions && activeSuggestion >= 0) {
+      e.preventDefault();
+      openSuggestion(suggestions[activeSuggestion]);
+    } else if (e.key === "Escape" && showSuggestions) {
+      // Close the list first; a second Escape clears the search (native behaviour)
+      e.preventDefault();
+      suggestOpen = false;
+      activeSuggestion = -1;
+    }
+  }
+
+  /** "Pick for me": a random game among the visible ones, dropped when filters hide it */
+  let pickedKey = $state<string>();
+  const picked = $derived(visible.find((e) => e.key === pickedKey));
+
+  async function pickForMe() {
+    const others =
+      visible.length > 1 ? visible.filter((e) => e.key !== pickedKey) : visible;
+    pickedKey = others[Math.floor(Math.random() * others.length)]?.key;
+    // Render the pages up to the picked game so it can be scrolled to
+    const index = visible.findIndex((e) => e.key === pickedKey);
+    if (index >= limit)
+      limit = Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE;
+    await tick();
+    document
+      .getElementById("picked")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+</script>
+
+<h1>{t(scope === "all" ? "search.title" : "library.title")}</h1>
+
+{#if scope === "all"}
+  {#if user.ready && !user.owner}
+    <p class="card muted">{@html t("search.needUser")}</p>
+  {/if}
+{:else if user.account}
+  <div class="row card">
+    {#if user.account.bggUsername}
+      <span
+        >{t("library.linkedBgg", { username: user.account.bggUsername })}</span
+      >
+      <button
+        type="button"
+        class="ghost"
+        disabled={loading}
+        onclick={() => run(() => api().syncBgg(user.owner))}
+      >
+        {loading ? t("library.syncing") : t("library.sync")}
+      </button>
+    {:else}
+      <span class="muted">{@html t("library.linkBggHint")}</span>
+    {/if}
+    {#if library?.syncedAt}
+      <span class="muted"
+        >{t("library.lastSync", {
+          date: new Date(library.syncedAt).toLocaleString(i18n.locale),
+        })}</span
+      >
+    {/if}
+  </div>
+{:else if user.ready}
+  <form class="row card" onsubmit={save}>
+    <label>
+      {t("library.username")}
+      <input
+        bind:value={username}
+        placeholder={t("library.usernamePlaceholder")}
+        required
+      />
+    </label>
+    <button type="submit">{t("library.use")}</button>
+    {#if user.owner}
+      <button
+        type="button"
+        class="ghost"
+        disabled={loading}
+        onclick={() => run(() => api().syncBgg(user.owner))}
+      >
+        {loading ? t("library.syncing") : t("library.sync")}
+      </button>
+    {/if}
+    {#if library?.syncedAt}
+      <span class="muted"
+        >{t("library.lastSync", {
+          date: new Date(library.syncedAt).toLocaleString(i18n.locale),
+        })}</span
+      >
+    {/if}
+  </form>
+{/if}
+{#if error}<p class="error">{error}</p>{/if}
+
+<div class="row heading">
+  <h2>{t("library.games")} <span class="muted">({visible.length})</span></h2>
+  {#if library}
+    <div class="row" role="group" aria-label={t("library.games")}>
+      {#each FILTERS as f (f)}
+        <button
+          type="button"
+          class:ghost={filter !== f}
+          aria-pressed={filter === f}
+          onclick={() => (filter = f)}
+        >
+          {t(`library.filter.${f}`)}
+        </button>
+      {/each}
+    </div>
+  {/if}
+</div>
+
+<div class="row toolbar">
+  <div class="combobox">
+    <input
+      class="search"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      spellcheck="false"
+      bind:value={search}
+      oninput={() => {
+        suggestOpen = true;
+        activeSuggestion = -1;
+      }}
+      onfocus={() => (suggestOpen = true)}
+      onblur={() => (suggestOpen = false)}
+      onkeydown={onSearchKeydown}
+      placeholder={t("library.searchPlaceholder")}
+      aria-label={t("library.search")}
+      aria-expanded={showSuggestions}
+      aria-controls={SUGGESTIONS_ID}
+      aria-autocomplete="list"
+      aria-activedescendant={showSuggestions && activeSuggestion >= 0
+        ? optionId(SUGGESTIONS_ID, activeSuggestion)
+        : undefined}
+    />
+    <div class="suggestions" hidden={!showSuggestions}>
+      <GameSuggestions
+        id={SUGGESTIONS_ID}
+        label={t("library.search")}
+        {suggestions}
+        bind:active={activeSuggestion}
+        onselect={openSuggestion}
+      />
+    </div>
+  </div>
+  <button
+    type="button"
+    class="ghost"
+    class:active={filtering}
+    aria-expanded={criteriaOpen}
+    aria-controls="pick-criteria"
+    onclick={() => (criteriaOpen = !criteriaOpen)}
+  >
+    {criteriaOpen ? "▾" : "▸"}
+    {t("pick.title")}
+  </button>
+  <button type="button" disabled={!visible.length} onclick={pickForMe}
+    >{t("library.pickForMe")}</button
+  >
+  <div class="row sort-bar">
+    <label class="row sort">
+      {t("library.sortBy")}
+      <select bind:value={sort.key} onchange={changeSortKey}>
+        {#each SORT_KEYS as key (key)}
+          <option value={key}>{t(`library.sort.${key}`)}</option>
+        {/each}
+      </select>
+    </label>
+    {#if sort.key === "popularity"}
+      <label class="row sort">
+        {t("library.popularityPeriod")}
+        <select bind:value={sort.period}>
+          {#each POPULARITY_PERIODS as period (period)}
+            <option value={period}>{t(`library.period.${period}`)}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
+    <button
+      type="button"
+      class="ghost"
+      aria-label={t(sort.desc ? "library.sortDesc" : "library.sortAsc")}
+      title={t(sort.desc ? "library.sortDesc" : "library.sortAsc")}
+      onclick={() => (sort.desc = !sort.desc)}
+    >
+      {sort.desc ? "↓" : "↑"}
+    </button>
+  </div>
+</div>
+
+{#if criteriaOpen}
+  <div id="pick-criteria" class="card stack picker">
+    <PickCriteriaFields bind:criteria {options} heading={false} />
+  </div>
+{/if}
+
+{#if picked}
+  {@const game = picked.game}
+  <p class="card picked-banner row" role="status">
+    <span>{t("library.picked")} <strong>{picked.name}</strong></span>
+    {#if game}
+      <a
+        class="button"
+        href="/games/{game.slug}/play{criteria.players
+          ? `?players=${criteria.players}`
+          : ''}">{t("pick.setUp")}</a
+      >
+    {/if}
+    <button type="button" class="ghost" onclick={() => (pickedKey = undefined)}
+      >{t("library.clearPick")}</button
+    >
+  </p>
+{/if}
+
+{#if !visible.length}
+  {#if scope === "collection" && !entries.length && !loading}
+    <p class="muted">
+      {@html t(user.owner ? "library.emptyCollection" : "library.needUser")}
+    </p>
+  {:else}
+    <p class="muted">
+      {search.trim()
+        ? t("library.noSearchMatch", { q: search.trim() })
+        : filtering
+          ? t("pick.noMatch")
+          : t("library.empty")}
+    </p>
+  {/if}
+{/if}
+
+<div class="grid">
+  {#each shown as entry (entry.key)}
+    {@const game = entry.game}
+    {@const item = entry.item ?? entry.known}
+    {@const weight = item?.weight ?? game?.complexity}
+    {@const rank = item?.rank ?? game?.bggRank}
+    {@const href = game
+      ? `/games/${game.slug}`
+      : (item?.id ?? item?.bggId)
+        ? `/games/${item?.id ?? item?.bggId}`
+        : undefined}
+    <article
+      class="card stack"
+      class:unsupported={!game}
+      class:picked={entry.key === pickedKey}
+      id={entry.key === pickedKey ? "picked" : undefined}
+    >
+      {#if game?.thumbnail || item?.thumbnail}
+        {@const src = game?.thumbnail ?? item?.thumbnail}
+        {@const alt = game?.name ?? entry.name}
+        {#if href}
+          <a class="cover-link" {href} tabindex="-1" aria-hidden="true">
+            <img class="cover" {src} {alt} loading="lazy" width="220" height="165" />
+          </a>
+        {:else}
+          <img class="cover" {src} {alt} loading="lazy" width="220" height="165" />
+        {/if}
+      {/if}
+      <div>
+        {#if game}
+          <a {href}><strong>{game.name}</strong></a>
+          <div class="muted">
+            {t("common.playersRange", { ...game.players })} · {t(
+              "common.durationRange",
+              { ...game.duration },
+            )}
+          </div>
+        {:else if item}
+          {#if href}
+            <!-- Game id from the database; BGG id for rows saved before ids existed -->
+            <a {href}><strong>{item.name}</strong></a>
+          {:else}
+            <strong>{item.name}</strong>
+          {/if}
+          <div class="muted">
+            {#if item.minPlayers}{t("common.playersShort", {
+                min: item.minPlayers,
+                max: item.maxPlayers ?? item.minPlayers,
+              })}{/if}
+            {#if item.playingTime}
+              · {t("common.duration", { n: item.playingTime })}{/if}
+          </div>
+        {/if}
+        {#if rank}
+          <div class="muted">{t("library.bggRank", { n: rank })}</div>
+        {/if}
+        {#if weight}
+          <div class="complexity"><ComplexityLevel level={weight} /></div>
+        {/if}
+      </div>
+      <GameFeatures features={game?.features || []} />
+      {#if entry.item}
+        <span class="muted">✓ {t("library.inCollection")}</span>
+      {/if}
+    </article>
+  {/each}
+</div>
+
+{#if shown.length < visible.length}
+  <!-- Watched by the infinite scroll; the button is the keyboard / no-observer fallback -->
+  <div class="more" bind:this={sentinel}>
+    <span class="muted" role="status"
+      >{t("library.showing", { n: shown.length, total: visible.length })}</span
+    >
+    <button type="button" class="ghost" onclick={showMore}
+      >{t("library.showMore")}</button
+    >
+  </div>
+{/if}
+
+<style>
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .heading {
+    justify-content: space-between;
+  }
+  .picker {
+    margin: 0 0 0.75rem;
+  }
+  /* Inset ring instead of a thicker border, so the active button keeps the same height */
+  button.active {
+    box-shadow: inset 0 0 0 1px var(--accent);
+    font-weight: 600;
+  }
+  .toolbar {
+    margin-bottom: 0.75rem;
+  }
+  .sort {
+    gap: 0.4rem;
+  }
+  /* Labels shrink their text; the select keeps the regular size to match the buttons beside it */
+  .sort select {
+    font-size: 1rem;
+  }
+  /* The sort controls always start a new line under the search */
+  .sort-bar {
+    flex-basis: 100%;
+  }
+  .combobox {
+    position: relative;
+    flex: 1;
+    min-width: 12rem;
+    max-width: 24rem;
+  }
+  .search {
+    width: 100%;
+  }
+  .suggestions {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    width: max(100%, min(28rem, calc(100vw - 2rem)));
+    padding: 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  }
+  .suggestions[hidden] {
+    display: none;
+  }
+  .picked-banner {
+    justify-content: space-between;
+    margin: 0 0 0.75rem;
+  }
+  article.picked {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .hint {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .complexity {
+    font-size: 0.85rem;
+  }
+  img {
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .cover-link {
+    display: block;
+    border-radius: 6px;
+    transition: opacity 0.15s;
+  }
+  .cover-link:hover {
+    opacity: 0.85;
+  }
+  img.cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: var(--bg);
+  }
+</style>

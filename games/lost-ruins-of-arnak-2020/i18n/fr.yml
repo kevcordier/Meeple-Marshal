@@ -7,9 +7,9 @@ description: >
   progressez sur la piste de recherche jusqu'au Temple Perdu.
   De Mín & Elwen (Czech Games Edition, 2020).
 expansions:
-  expedition-leaders: Chefs d'expédition
-  missing-expedition: L'Expédition disparue
-  twisted-paths: Sentiers Sinueux
+  lost-ruins-of-arnak-expedition-leaders-2021: Chefs d'expédition
+  lost-ruins-of-arnak-the-missing-expedition-2023: L'Expédition disparue
+  lost-ruins-of-arnak-twisted-paths-2025: Sentiers Sinueux
 
 setup:
   pools:
@@ -92,3 +92,126 @@ play:
     idol: { title: Placer une idole, tag: Gratuite, text: "Sur l'emplacement d'idole libre le plus à gauche de votre plateau, pour l'un des effets indiqués (chaque emplacement une fois par partie)." }
     assistant: { title: Utiliser un assistant, tag: Gratuite, text: "Épuisez-le (tournez-le) pour son effet ; il se rafraîchit en fin de manche." }
     boon: { title: Faveur d'un gardien, tag: Gratuite, text: "Retournez un gardien vaincu pour utiliser sa faveur, une fois par partie." }
+automa:
+  name: Expédition rivale
+  intro: >
+    L'application remplace la pile d'actions du rival. Choisissez combien de tuiles rouges (et, avec Sentiers
+    Sinueux, violettes) vous affrontez ; les actions sont tirées au hasard. Montrez une nouvelle tuile à chaque tour du
+    rival : il commence chaque manche et ne passe qu'une fois sa pile épuisée. La tuile suivante lance une nouvelle
+    manche (la pile est remélangée). Le rival ne gagne ni ressources ni cartes Peur ; quand il doit choisir, il prend
+    l'option la plus à gauche ou la plus à droite, selon la flèche de décision. Avec des tuiles violettes, le rival a
+    aussi un jeton carnet.
+  difficulty:
+    label: Difficulté
+    variants:
+      red: { label: Tuiles rouges, tag: Rouge }
+      purple: { label: Tuiles violettes, tag: Violette }
+  roundDraw:
+    label: Objectifs du rival
+    intro: >
+      Tirés avant votre premier tour de la manche. Si la première tuile du rival en a déjà accompli un, remplacez-le.
+      Un objectif compte même accompli par une action ou un effet gratuit (un objet gagné gratuitement compte comme un
+      achat). Les points du rival s'ajoutent à son score final (tuiles Temple de 2 points ; quand il n'y en a plus, il
+      en échange trois contre une tuile de 6 points).
+    cards:
+      buy-item: { title: Acheter un objet, text: Être le premier à acheter un objet cette manche. }
+      discover: { title: Découvrir un site, text: Être le premier à découvrir un nouveau site cette manche. }
+      archaeologists:
+        title: Archéologues sur le terrain
+        text: >
+          Être le premier à avoir beaucoup d'archéologues sur le plateau principal : 3 pour le rival, 2 pour vous (les
+          en-cas de l'Explorateur comptent comme des archéologues).
+      buy-artifact: { title: Acheter un artefact, text: Être le premier à acheter un artefact cette manche. }
+      research:
+        title: Rechercher
+        text: Être le premier à faire une recherche avec une loupe ou une lanterne cette manche (le carnet du rival ne compte pas).
+  tiebreaker:
+    label: Flèche de décision
+    options: { left: "← Gauche", right: "Droite →" }
+  cards:
+    dig-coin:
+      title: "Fouiller un site : pièces"
+      text: &dig >
+        Placez un archéologue rival sur un emplacement libre d'un site qui donne cette ressource, pour vous en priver.
+        Préférez la rangée la plus haute, puis le site du côté de la flèche. Si tous ces emplacements sont pris, le
+        rival ne fait rien.
+    dig-compass: { title: "Fouiller un site : boussoles", text: *dig }
+    dig-tablet: { title: "Fouiller un site : tablettes", text: *dig }
+    dig-arrowhead: { title: "Fouiller un site : pointes de flèche", text: *dig }
+    dig-jewel: { title: "Fouiller un site : joyaux", text: *dig }
+    discover:
+      title: Découvrir un nouveau site
+      text: |
+        Manche I : site de niveau I, avec un gardien · II : site de niveau I · III : site de niveau I, avec un gardien · IV : site de niveau II · V : rien.
+        Parmi les sites de niveau I, préférez la rangée du bas, puis le côté de la flèche. Placez-y un archéologue
+        rival et donnez son idole au rival (nouveau type face visible, doublon face cachée sur −1). Posez la tuile de
+        site, et un gardien seulement s'il est indiqué.
+      variants:
+        red:
+          text: |
+            Manche I : site de niveau I · II : site de niveau I, avec un gardien · III : site de niveau I · IV : site de niveau II, avec un gardien · V : site de niveau II.
+            Parmi les sites de niveau I, préférez la rangée du bas, puis le côté de la flèche. Placez-y un archéologue
+            rival et donnez son idole au rival (nouveau type face visible, doublon face cachée sur −1). Posez la tuile
+            de site, et un gardien seulement s'il est indiqué.
+        purple:
+          text: |
+            Manche I : site de niveau I, avec un gardien · II : site de niveau I · III : site de niveau I, avec un gardien · IV : site de niveau II · V : site de niveau II, avec un gardien.
+            Choix et idoles comme d'habitude. En fin de partie, chaque idole du rival rapporte 1 point de plus (4 face
+            visible, 3 sur −1) tant que cette tuile violette est en jeu.
+    research:
+      title: Rechercher
+      text: |
+        Manche V : rien.
+        La loupe du rival monte d'une rangée (la flèche choisit la case) ; retirez la tuile bonus qui s'y trouve (au
+        Temple perdu, celle du dessus de la pile ; déjà au Temple : il prend une tuile de 6 points). Il retire ensuite
+        du jeu l'assistant du dessus de la pile la plus haute de la réserve (flèche en cas d'égalité).
+      variants:
+        red:
+          text: |
+            Toutes les manches, manche V comprise.
+            La loupe du rival monte d'une rangée (la flèche choisit la case) ; retirez la tuile bonus qui s'y trouve (au
+            Temple perdu, celle du dessus de la pile ; déjà au Temple : il prend une tuile de 6 points). Il retire
+            ensuite du jeu l'assistant du dessus de la pile la plus haute de la réserve (flèche en cas d'égalité).
+        purple:
+          text: |
+            Toutes les manches. En manche V, la loupe monte deux fois (il peut prendre 2 tuiles Temple).
+            À chaque fois : une rangée plus haut (la flèche choisit la case), en retirant la tuile bonus qui s'y trouve
+            (au Temple perdu, celle du dessus de la pile ; déjà au Temple : une tuile de 6 points). Il retire ensuite du
+            jeu l'assistant du dessus de la pile la plus haute de la réserve (flèche en cas d'égalité).
+    guardian:
+      title: Vaincre un gardien
+      text: |
+        Manche V : rien.
+        Le rival prend un gardien d'un site où il a un archéologue (rangée la plus haute d'abord, puis côté de la
+        flèche). Aucun : il fait une recherche à la place, sans prendre d'assistant.
+      variants:
+        red:
+          text: |
+            Toutes les manches, manche V comprise.
+            Le rival prend un gardien d'un site où il a un archéologue (rangée la plus haute d'abord, puis côté de la
+            flèche). Aucun : il fait une recherche à la place, sans prendre d'assistant.
+        purple:
+          text: |
+            Toutes les manches. Comme la tuile rouge (gardien, sinon recherche sans assistant), puis le carnet du rival
+            monte d'une rangée, sans dépasser sa loupe ou sa lanterne. Le carnet retire les tuiles bonus et marque ses
+            points en fin de partie.
+    item:
+      title: Acheter un objet
+      text: Le rival prend l'objet qui vaut le moins de points (flèche en cas d'égalité) sur son plateau, puis complétez la rangée de cartes.
+      variants:
+        red:
+          text: Le rival prend l'objet qui vaut le plus de points (flèche en cas d'égalité) sur son plateau, puis complétez la rangée de cartes.
+        purple:
+          text: >
+            Le rival prend à la fois l'objet qui vaut le plus de points et l'artefact qui en vaut le moins (flèche en
+            cas d'égalité) sur son plateau, puis complétez la rangée de cartes.
+    artifact:
+      title: Acheter un artefact
+      text: Le rival prend l'artefact qui vaut le moins de points (flèche en cas d'égalité) sur son plateau, puis complétez la rangée de cartes.
+      variants:
+        red:
+          text: Le rival prend l'artefact qui vaut le plus de points (flèche en cas d'égalité) sur son plateau, puis complétez la rangée de cartes.
+        purple:
+          text: >
+            Le rival prend à la fois l'artefact qui vaut le plus de points et l'objet qui en vaut le moins (flèche en
+            cas d'égalité) sur son plateau, puis complétez la rangée de cartes.

@@ -1,0 +1,23 @@
+name: "Slay the Spire: The Board Game"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 338960
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 150 }   # BGG; each Act takes about 60-90 minutes
+age: 12
+solo: true           # solo is the normal game with one character and the Loaded Die relic (no automa)
+complexity: medium   # BGG weight 2.90
+melodiceUrl: null
+description: >
+  A cooperative deck-building climb adapted from the video game. Each player picks a
+  hero, travels up a branching map of encounters, events, merchants and campfires,
+  and builds a stronger deck to defeat the Boss at the top of each Act. By Gary
+  Dworetsky, Anthony Giovannetti and Casey Yano (Contention Games, 2024).
+# Facts from the BGG data of boardgamegeek.com/boardgame/338960 (original publisher only).
+released: 2024
+designers: [Gary Dworetsky, Anthony Giovannetti, Casey Yano]
+artists: [Bruce Brenneise, Jose David Lanza Cebrian, Anailis Dorta]
+publishers: [Contention Games]
+tags: [cooperative, deck-building, card-game, adventure, fantasy, dice, hand-management, campaign, solo]
+relations: []
+# Downfall (BGG 454971) is left out until an official rulebook is available.
+expansions: []

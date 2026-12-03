@@ -1,0 +1,20 @@
+steps:
+  embassy:
+    title: Ambassade ixienne
+    text: >
+      Placez le plateau **Ambassade ixienne** à côté du plateau. Retirez *CHOAM Transports* et les cinq tuiles propres à
+      Uprising (*Advanced Data Analysis, Forbidden Weapons, Ornithopter Fleet, Panopticon, Spy Drones*), mélangez les
+      autres tuiles Technologie face cachée et répartissez-les aussi équitablement que possible en 3 piles sur ses
+      emplacements ; retournez la tuile du dessus de chacune. Mélangez les 2 cartes Intrigue et les 2 cartes Imperium du
+      Module Tech dans leurs pioches.
+  with-rise-of-ix:
+    title: "Module Tech avec L'Avènement d'Ix"
+    text: >
+      Avec L'Avènement d'Ix, n'utilisez pas l'Ambassade ixienne : mélangez les tuiles du Module Tech (sans *CHOAM
+      Transports* ni les cinq tuiles propres à Uprising) avec celles de L'Avènement d'Ix et répartissez-les aussi
+      équitablement que possible en 3 piles sur le plateau d'Ix. La Négociation tech. fonctionne normalement, mais il n'y
+      a pas de réduction du Haut Conseil. Mélangez les 2 cartes Intrigue et les 2 cartes Imperium du Module Tech dans
+      leurs pioches.
+  kota-odax:
+    title: "Kota Odax d'Ix"
+    text: "Avec le Module Tech, n'importe quel joueur peut prendre Kota Odax d'Ix comme Leader (facultatif)."

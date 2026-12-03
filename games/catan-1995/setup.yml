@@ -5,38 +5,38 @@ pools:
   board:
     - { id: beginner, name: Starting map for beginners, description: "Fixed, balanced layout with the starting settlements and roads already placed. Recommended for a first game (3–4 players)." }
     - { id: variable, name: Variable island, description: "Random terrain, harbours and number tokens, then everyone places their starting pieces in turn." }
-    - { id: sf-new-shores, name: "Seafarers 1: Heading for New Shores", expansion: seafarers, description: "Main island plus small islands with gold fields. 1 bonus point for your first settlement on a small island. 13 points." }
-    - { id: sf-four-islands, name: "Seafarers 2: The Four Islands", expansion: seafarers, description: "Start on 1 or 2 islands of your choice, then score bonus points for each foreign island you settle. 12 points (Six Islands with 5–6 players)." }
-    - { id: sf-fog-island, name: "Seafarers 3: The Fog Island", expansion: seafarers, description: "Explore the fog: the hexes are revealed when a ship or road reaches them. 12 points." }
-    - { id: sf-through-the-desert, name: "Seafarers 4: Through the Desert", expansion: seafarers, description: "A desert belt splits the island: 1 bonus point for your first settlement beyond it or on a small island. 12 points." }
-    - { id: sf-forgotten-tribe, name: "Seafarers 5: The Forgotten Tribe", expansion: seafarers, description: "Reach the islands of the Forgotten Tribe with ships to collect their gifts: victory points, development cards and harbours. 13 points." }
-    - { id: sf-cloth-for-catan, name: "Seafarers 6: Cloth for Catan", expansion: seafarers, description: "Link your ships to the villages of the Forgotten Tribe to receive cloth: 2 cloth = 1 point. 14 points." }
-    - { id: sf-pirate-islands, name: "Seafarers 7: The Pirate Islands", expansion: seafarers, description: "Build warships, survive the pirate fleet and conquer the pirate fortress of your colour. 10 points + your fortress." }
-    - { id: sf-wonders-of-catan, name: "Seafarers 8: The Wonders of Catan", expansion: seafarers, description: "Race to build one of the Wonders of Catan, level by level. Finish it, or lead the wonder race with 10 points." }
-    - { id: sf-new-world, name: "Seafarers 9: New World", expansion: seafarers, description: "Random archipelago built from scratch. 1 bonus point for your first settlement on a foreign island. 12 points." }
-    - { id: tb-fishing, name: "Traders & Barbarians: Fishing on Catan", expansion: traders-and-barbarians, description: "A lake and fishing grounds produce fish tokens to spend on special actions. Beware the old boot. 10 points." }
-    - { id: tb-rivers, name: "Traders & Barbarians: Rivers of Catan", expansion: traders-and-barbarians, description: "Two rivers to bridge, gold for building along them, and a bonus (or penalty) for the richest and poorest. 10 points." }
-    - { id: tb-merchant-trains, name: "Traders & Barbarians: Merchant Trains", expansion: traders-and-barbarians, description: "Wagon trains leave the watering hole; vote with wool and grain on where they go. Buildings between wagons score more. 12 points." }
-    - { id: tb-barbarian-attack, name: "Traders & Barbarians: Barbarian Attack", expansion: traders-and-barbarians, description: "Every building lures barbarians onto the coast; send knights to capture them. 12 points." }
-    - { id: tb-traders-and-barbarians, name: "Traders & Barbarians: Traders & Barbarians", expansion: traders-and-barbarians, description: "Drive your wagon between the castle, quarry and glassworks to deliver commodities, despite the barbarians. 13 points." }
-    - { id: ep-land-ho, name: "Explorers & Pirates 1: Land Ho!", expansion: explorers-and-pirates, description: "Introductory scenario: harbour settlements, ships and settlers to discover two unexplored areas. 8 points." }
-    - { id: ep-pirate-lairs, name: "Explorers & Pirates 2: Pirate Lairs", expansion: explorers-and-pirates, description: "Mission: send crews to capture the pirate lairs hidden on the gold fields. 12 points." }
-    - { id: ep-fish-for-catan, name: "Explorers & Pirates 3: Fish for Catan", expansion: explorers-and-pirates, description: "Missions: pirate lairs, and fish hauls to deliver to the Council of Catan. 15 points." }
-    - { id: ep-spices-for-catan, name: "Explorers & Pirates 4: Spices for Catan", expansion: explorers-and-pirates, description: "Missions: fish hauls, and spices traded in villages that grant lasting advantages. 15 points." }
-    - { id: ep-explorers-and-pirates, name: "Explorers & Pirates 5: Explorers & Pirates", expansion: explorers-and-pirates, description: "The full game with all three missions. 17 points." }
+    - { id: sf-new-shores, name: "Seafarers 1: Heading for New Shores", expansion: catan-seafarers-1997, description: "Main island plus small islands with gold fields. 1 bonus point for your first settlement on a small island. 13 points." }
+    - { id: sf-four-islands, name: "Seafarers 2: The Four Islands", expansion: catan-seafarers-1997, description: "Start on 1 or 2 islands of your choice, then score bonus points for each foreign island you settle. 12 points (Six Islands with 5–6 players)." }
+    - { id: sf-fog-island, name: "Seafarers 3: The Fog Island", expansion: catan-seafarers-1997, description: "Explore the fog: the hexes are revealed when a ship or road reaches them. 12 points." }
+    - { id: sf-through-the-desert, name: "Seafarers 4: Through the Desert", expansion: catan-seafarers-1997, description: "A desert belt splits the island: 1 bonus point for your first settlement beyond it or on a small island. 12 points." }
+    - { id: sf-forgotten-tribe, name: "Seafarers 5: The Forgotten Tribe", expansion: catan-seafarers-1997, description: "Reach the islands of the Forgotten Tribe with ships to collect their gifts: victory points, development cards and harbours. 13 points." }
+    - { id: sf-cloth-for-catan, name: "Seafarers 6: Cloth for Catan", expansion: catan-seafarers-1997, description: "Link your ships to the villages of the Forgotten Tribe to receive cloth: 2 cloth = 1 point. 14 points." }
+    - { id: sf-pirate-islands, name: "Seafarers 7: The Pirate Islands", expansion: catan-seafarers-1997, description: "Build warships, survive the pirate fleet and conquer the pirate fortress of your colour. 10 points + your fortress." }
+    - { id: sf-wonders-of-catan, name: "Seafarers 8: The Wonders of Catan", expansion: catan-seafarers-1997, description: "Race to build one of the Wonders of Catan, level by level. Finish it, or lead the wonder race with 10 points." }
+    - { id: sf-new-world, name: "Seafarers 9: New World", expansion: catan-seafarers-1997, description: "Random archipelago built from scratch. 1 bonus point for your first settlement on a foreign island. 12 points." }
+    - { id: tb-fishing, name: "Traders & Barbarians: Fishing on Catan", expansion: catan-traders-barbarians-2007, description: "A lake and fishing grounds produce fish tokens to spend on special actions. Beware the old boot. 10 points." }
+    - { id: tb-rivers, name: "Traders & Barbarians: Rivers of Catan", expansion: catan-traders-barbarians-2007, description: "Two rivers to bridge, gold for building along them, and a bonus (or penalty) for the richest and poorest. 10 points." }
+    - { id: tb-merchant-trains, name: "Traders & Barbarians: Merchant Trains", expansion: catan-traders-barbarians-2007, description: "Wagon trains leave the watering hole; vote with wool and grain on where they go. Buildings between wagons score more. 12 points." }
+    - { id: tb-barbarian-attack, name: "Traders & Barbarians: Barbarian Attack", expansion: catan-traders-barbarians-2007, description: "Every building lures barbarians onto the coast; send knights to capture them. 12 points." }
+    - { id: tb-traders-and-barbarians, name: "Traders & Barbarians: Traders & Barbarians", expansion: catan-traders-barbarians-2007, description: "Drive your wagon between the castle, quarry and glassworks to deliver commodities, despite the barbarians. 13 points." }
+    - { id: ep-land-ho, name: "Explorers & Pirates 1: Land Ho!", expansion: catan-explorers-pirates-2013, description: "Introductory scenario: harbour settlements, ships and settlers to discover two unexplored areas. 8 points." }
+    - { id: ep-pirate-lairs, name: "Explorers & Pirates 2: Pirate Lairs", expansion: catan-explorers-pirates-2013, description: "Mission: send crews to capture the pirate lairs hidden on the gold fields. 12 points." }
+    - { id: ep-fish-for-catan, name: "Explorers & Pirates 3: Fish for Catan", expansion: catan-explorers-pirates-2013, description: "Missions: pirate lairs, and fish hauls to deliver to the Council of Catan. 15 points." }
+    - { id: ep-spices-for-catan, name: "Explorers & Pirates 4: Spices for Catan", expansion: catan-explorers-pirates-2013, description: "Missions: fish hauls, and spices traded in villages that grant lasting advantages. 15 points." }
+    - { id: ep-explorers-and-pirates, name: "Explorers & Pirates 5: Explorers & Pirates", expansion: catan-explorers-pirates-2013, description: "The full game with all three missions. 17 points." }
   # Optional modules (yes/no): the item with a modules/<id>/ folder brings its steps.
   cities-knights-choice:
-    - { id: no-cities-knights, name: Without Cities & Knights, expansion: cities-and-knights }
-    - { id: cities-knights, name: Cities & Knights, expansion: cities-and-knights, description: "Commodities, city improvements, knights and the barbarian ship; progress cards replace development cards. 13 points." }
+    - { id: no-cities-knights, name: Without Cities & Knights, expansion: catan-cities-knights-1998 }
+    - { id: cities-knights, name: Cities & Knights, expansion: catan-cities-knights-1998, description: "Commodities, city improvements, knights and the barbarian ship; progress cards replace development cards. 13 points." }
   event-cards-choice:
-    - { id: no-event-cards, name: Dice, expansion: traders-and-barbarians }
-    - { id: event-cards, name: Catan Event Cards, expansion: traders-and-barbarians, description: "A deck of event cards replaces the production dice, for a steadier spread of numbers." }
+    - { id: no-event-cards, name: Dice, expansion: catan-traders-barbarians-2007 }
+    - { id: event-cards, name: Catan Event Cards, expansion: catan-traders-barbarians-2007, description: "A deck of event cards replaces the production dice, for a steadier spread of numbers." }
   friendly-robber-choice:
-    - { id: no-friendly-robber, name: Usual robber, expansion: traders-and-barbarians }
-    - { id: friendly-robber, name: The Friendly Robber, expansion: traders-and-barbarians, description: "The robber spares players who have only 2 points." }
+    - { id: no-friendly-robber, name: Usual robber, expansion: catan-traders-barbarians-2007 }
+    - { id: friendly-robber, name: The Friendly Robber, expansion: catan-traders-barbarians-2007, description: "The robber spares players who have only 2 points." }
   harbors-choice:
-    - { id: no-harbors, name: Without Harbors of Catan, expansion: traders-and-barbarians }
-    - { id: harbors-of-catan, name: Harbors of Catan, expansion: traders-and-barbarians, description: "A Strongest Ports tile worth 2 points; one more point needed to win." }
+    - { id: no-harbors, name: Without Harbors of Catan, expansion: catan-traders-barbarians-2007 }
+    - { id: harbors-of-catan, name: Harbors of Catan, expansion: catan-traders-barbarians-2007, description: "A Strongest Ports tile worth 2 points; one more point needed to win." }
 
 steps:
   - id: board
@@ -371,25 +371,25 @@ steps:
     title: Cities & Knights
     text: Play with Cities & Knights? It works best with the base island or a Seafarers scenario without fog or many small islands.
     choose: { pool: cities-knights-choice, count: 1 }
-    when: { expansion: cities-and-knights }
+    when: { expansion: catan-cities-knights-1998 }
 
   - id: event-cards-choice
     title: Catan Event Cards
     text: Replace the production dice with the event deck?
     choose: { pool: event-cards-choice, count: 1 }
-    when: { expansion: traders-and-barbarians }
+    when: { expansion: catan-traders-barbarians-2007 }
 
   - id: friendly-robber-choice
     title: The Friendly Robber
     text: Play with the friendly robber variant?
     choose: { pool: friendly-robber-choice, count: 1 }
-    when: { expansion: traders-and-barbarians }
+    when: { expansion: catan-traders-barbarians-2007 }
 
   - id: harbors-choice
     title: Harbors of Catan
     text: Play with the Strongest Ports bonus?
     choose: { pool: harbors-choice, count: 1 }
-    when: { expansion: traders-and-barbarians }
+    when: { expansion: catan-traders-barbarians-2007 }
 
   - id: catan-for-two
     title: Catan for Two
@@ -398,7 +398,7 @@ steps:
       2 unused colours become **neutral players**: place 1 neutral settlement (without road) for each on the spots
       shown in the Traders & Barbarians rulebook, then place your own pieces as usual. Take 2 trade tokens for each of
       your settlements on the desert and 1 for each on the coast.
-    when: { players: { max: 2 }, expansion: traders-and-barbarians, picked: { board: [variable, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
+    when: { players: { max: 2 }, expansion: catan-traders-barbarians-2007, picked: { board: [variable, tb-fishing, tb-rivers, tb-merchant-trains, tb-barbarian-attack, tb-traders-and-barbarians] } }
 
   - id: beginner-start
     title: Starting resources and first player
