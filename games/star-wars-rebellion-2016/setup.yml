@@ -1,0 +1,202 @@
+# Follows the "Complete Setup" appendix of the Rules Reference (p. 15), the "First Game Setup" of the Learn to Play
+# booklet (p. 16) and the setup changes of the Rise of the Empire rulesheet.
+pools:
+  # How the galaxy starts: loyalty markers and starting units.
+  start:
+    - { id: first-game, name: First game, description: "Fixed map from the Learn to Play booklet, no starting action cards. Recommended for your first game." }
+    - { id: full-setup, name: Full setup, description: "Random starting loyalty from the probe deck, free placement of the base game starting units, 2 starting action cards each." }
+    - { id: rise-of-the-empire, name: Rise of the Empire starting units, expansion: star-wars-rebellion-rise-of-the-empire-2017, description: "Random starting loyalty, the expansion's unit lists and a Death Star under construction in a remote system." }
+
+steps:
+  - id: factions
+    title: Factions
+    text: >
+      Decide who plays the **Galactic Empire** and who plays the **Rebel Alliance** (pick at random if you
+      cannot agree). Each side takes its miniatures, leaders, loyalty markers, faction sheet, mission cards and
+      action cards.
+
+  - id: team-roles
+    title: Team roles
+    text: >
+      Each team splits into an **Admiral** (ships, space battles, building and deploying units, recruiting) and a
+      **General** (ground battles, the hand of mission cards; probe cards for the Empire, objective cards for the
+      Rebels). Turn the faction sheets to their **Team Game** side: each role has its own leader pool.
+    when: { players: { min: 3 } }
+
+  - id: three-players
+    title: Three players
+    text: >
+      Two players share the Empire (Admiral and General). The single Rebel player also uses the Team Game side of
+      the faction sheet and plays **both** roles, with two turns per round (blue and orange leaders used separately).
+    when: { players: { min: 3, max: 3 } }
+
+  - id: rote-components
+    title: Rise of the Empire cards and units
+    text: |
+      Each player puts their **unit reference sheet** under their faction sheet: these units can be built normally.
+
+      Take out the base game cards replaced by the expansion (same names, with the expansion icon): the Rebel
+      **Sabotage** mission, the Rebel **Son of Skywalker** action card, the Imperial **Good Intel** action card and
+      both copies of the Imperial **Construct Super Star Destroyer** mission. Shuffle the new action and mission
+      cards into their decks; add the new leaders, dice, markers and figures to the supply.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: leaders
+    title: Starting leaders
+    text: >
+      Each side puts its **4 leaders without a recruit icon** in its leader pool (team game: 2 in each role's pool).
+      Leaders with a recruit icon wait next to the board until they are recruited.
+
+  - id: board
+    title: Board and time track
+    text: >
+      Put the two halves of the board together in the middle of the table. Place the **time marker** on space
+      **1** of the time track and the **reputation marker** on space **14**.
+
+  - id: start
+    title: Starting position
+    text: >
+      Choose how the galaxy starts. Your choice decides how loyalty and the starting units are placed below.
+    choose: { pool: start, count: 1 }
+
+  - id: objectives
+    title: Objective deck
+    text: >
+      Sort the objectives by the numeral on their back (I, II, III) and shuffle each pile. Stack them on the
+      Objectives space: **III at the bottom, then II, then I on top**. The Rebel player (team game: the Rebel
+      General) draws **1 objective** and keeps it secret.
+    when: { withoutExpansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: objectives-rote
+    title: Objective deck (Rise of the Empire)
+    text: |
+      Sort the objectives by the numeral on their back, then build the deck in three layers:
+
+      - **Stage III** (bottom): 1 *Death Star Plans* + 4 random stage III cards, shuffled.
+      - **Stage II** (middle): 1 *Death Star Plans* + 4 random stage II cards, shuffled.
+      - **Stage I** (top): 5 random stage I cards.
+
+      Put the unused objectives back in the box unseen. The Rebel player (team game: the Rebel General) draws
+      **1 objective** and keeps it secret.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: action-decks
+    title: Action decks
+    text: >
+      Each side shuffles its action cards **with a recruit icon** into its action deck, face down next to the
+      faction sheet. Keep the starting action cards (no recruit icon) aside for now.
+
+  - id: tactics
+    title: Tactic cards, markers and dice
+    text: >
+      Shuffle the **space** and **ground** tactic decks separately and put them within reach, with all the
+      markers and dice.
+    when: { withoutExpansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: tactics-rote
+    title: Advanced tactic cards, markers and dice
+    text: >
+      Put the base game tactic cards back in the box. Each side takes **its own** advanced space and ground tactic
+      decks (cinematic combat, see the rules). Put the markers, the dice (green dice included) and the target
+      markers within reach.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: missions
+    title: Mission cards
+    text: |
+      - **Starting missions** (curved arrow at the bottom): each side sets its 4 aside.
+      - **Projects** (white star in the bottom-right corner): the Imperial player shuffles them into the project
+        deck, on the Projects space of the board.
+      - **Other missions**: each side shuffles them into its mission deck, face down next to the faction sheet.
+
+  - id: mission-sets
+    title: Mission sets (Rise of the Empire)
+    text: |
+      The expansion brings a second set of missions, marked with a **Darth Vader icon**. Starting missions,
+      projects and cards with a **leader icon** are always used.
+
+      - **First game with the expansion**: both sides keep only the cards with a Darth Vader or leader icon.
+      - **Later games**: each side secretly picks one card from its mission deck, then both reveal at once. A
+        Darth Vader icon means that side plays the Rise of the Empire set (keep Vader and leader icons); a leader
+        icon or no icon means the base set (remove the Vader cards). In a team game the General decides.
+
+      Removed cards go back to the box, then each side reshuffles its mission deck.
+    when: { expansion: star-wars-rebellion-rise-of-the-empire-2017 }
+
+  - id: first-game-layout
+    title: First game map
+    text: |
+      Remove the **Corellia, Mandalore, Saleucami, Sullust** and **Mustafar** cards from the probe deck, shuffle it
+      and put it back on its space. Then place:
+
+      - **Rebel Base space**: 1 X-wing, 1 Y-wing, 3 Rebel Troopers, 1 Airspeeder.
+      - **Bothawui**: 1 Corellian Corvette, 1 Rebel Transport, 1 X-wing, 1 Y-wing, 3 Rebel Troopers,
+        1 Airspeeder, Rebel loyalty.
+      - **Kashyyyk** and **Naboo**: Rebel loyalty.
+      - **Coruscant**: 1 Star Destroyer, 1 Assault Carrier, 2 TIE Fighters, 3 Stormtroopers, 1 AT-AT, 1 AT-ST.
+      - **Corellia**: 1 Assault Carrier, 1 Stormtrooper, Imperial loyalty.
+      - **Mandalore**: 1 Death Star, 4 TIE Fighters, 2 Stormtroopers, 1 AT-ST, Imperial loyalty.
+      - **Saleucami**: 1 Star Destroyer, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, Imperial loyalty.
+      - **Sullust**: 1 Star Destroyer, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, subjugation marker.
+      - **Mustafar**: 1 Assault Carrier, 2 TIE Fighters, 2 Stormtroopers, 1 AT-ST, subjugation marker.
+
+      Starting action cards are not used: put them back in the box. When recruiting this game, ignore the action
+      cards' abilities.
+    when: { picked: { start: [first-game] } }
+
+  - id: loyalty
+    title: Starting loyalty
+    text: >
+      Shuffle the probe deck and reveal cards until **3 Rebel** and **5 Imperial** systems have come up (systems
+      are marked on their probe card). Put a **Rebel loyalty** marker on each Rebel system, a **subjugation**
+      marker on the first **2** Imperial systems and an **Imperial loyalty** marker on the other **3**. Put the 5
+      Imperial probe cards back in the box and shuffle the others back into the probe deck.
+    when: { picked: { start: [full-setup, rise-of-the-empire] } }
+
+  - id: units
+    title: Starting units
+    text: |
+      - **Empire**: 3 Star Destroyers, 3 Assault Carriers, 12 TIE Fighters, 12 Stormtroopers, 5 AT-STs, 1 AT-AT
+        and 1 Death Star, in any systems with Imperial loyalty or subjugation, with **at least 1 ground unit in
+        each Imperial system**.
+      - **Rebels**: 1 Corellian Corvette, 1 Rebel Transport, 2 X-wings, 2 Y-wings, 6 Rebel Troopers and
+        2 Airspeeders, on the Rebel Base space and/or in **one** Rebel or neutral system.
+
+      In a team game the Admirals place the units.
+    when: { picked: { start: [full-setup] } }
+
+  - id: units-rote
+    title: Starting units (Rise of the Empire)
+    text: |
+      - **Empire**: put 1 Death Star on space **3** of the build queue. Choose a **remote** system and place
+        4 TIE Fighters, 1 Stormtrooper and 1 Death Star Under Construction there, then put that system's probe card
+        back in the box. Then place 8 TIE Fighters, 3 Assault Carriers, 3 Star Destroyers, 2 TIE Strikers,
+        12 Stormtroopers, 4 AT-STs, 2 Assault Tanks and 1 AT-AT in systems with Imperial loyalty, subjugation or the
+        Death Star Under Construction, with **at least 1 ground unit in each Imperial system**.
+      - **Rebels**: 1 X-wing, 1 Y-wing, 1 U-wing, 1 Rebel Transport, 1 Corellian Corvette, 5 Rebel Troopers,
+        2 Airspeeders and 1 Rebel Vanguard, on the Rebel Base space and/or in **one** Rebel or neutral system.
+
+      In a team game the Admirals place the units.
+    when: { picked: { start: [rise-of-the-empire] } }
+
+  - id: starting-actions
+    title: Starting action cards
+    text: >
+      Each side draws **2 random starting action cards** (no recruit icon) and keeps them face down; the others go
+      back in the box unseen. Resolve any **Immediate** card at once. Team game: give each card to the player who
+      controls the leader shown on it (either player if none).
+    when: { picked: { start: [full-setup, rise-of-the-empire] } }
+
+  - id: base
+    title: Rebel base
+    text: >
+      The Rebel player secretly picks one card from the probe deck and slides it face down under the **Location**
+      space of the Rebel base: that is where the base hides. Shuffle the probe deck and put it on its space.
+      First game: pick a system with no Imperial units next to it. Team game: the Rebel General decides if the
+      team disagrees.
+
+  - id: starting-hand
+    title: Starting hand
+    text: >
+      Each side takes its 4 starting missions and draws **2 cards** from its mission deck (team game: the General
+      draws and holds the hand). Keep your hand hidden. The first round can begin with the Assignment Phase!

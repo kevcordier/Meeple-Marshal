@@ -1,0 +1,341 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Game and expansion names from the Spanish edition (Edge). In-game terms (líderes, sondas, cola de construcción…)
+# and card names were not checked against the Spanish rulebook: card names stay in English, in italics.
+name: "Star Wars: Rebelión"
+description: >
+  El Imperio Galáctico y la Alianza Rebelde se enfrentan por toda la galaxia. El Imperio construye flotas y la
+  Estrella de la Muerte para dar caza a la base rebelde oculta; los Rebeldes envían a sus héroes a misiones
+  secretas, sabotean y se ganan sistemas para lograr suficiente reputación antes de que se acabe el tiempo.
+  De Corey Konieczka (Fantasy Flight Games, 2016).
+expansions:
+  star-wars-rebellion-rise-of-the-empire-2017: El Auge del Imperio
+
+setup:
+  pools:
+    start:
+      first-game: { name: Primera partida, description: "Mapa fijo del cuaderno Aprende a jugar, sin cartas de Acción iniciales. Recomendado para la primera partida." }
+      full-setup: { name: Preparación completa, description: "Lealtad inicial al azar desde el mazo de Sondas, colocación libre de las unidades iniciales del juego básico, 2 cartas de Acción iniciales cada uno." }
+      rise-of-the-empire: { name: Unidades iniciales de El Auge del Imperio, description: "Lealtad inicial al azar, las listas de unidades de la expansión y una Estrella de la Muerte en construcción en un sistema remoto." }
+  steps:
+    factions:
+      title: Facciones
+      text: >
+        Decidid quién juega el **Imperio Galáctico** y quién la **Alianza Rebelde** (al azar si no os ponéis de
+        acuerdo). Cada bando toma sus miniaturas, líderes, marcadores de lealtad, hoja de facción, cartas de Misión y
+        cartas de Acción.
+    team-roles:
+      title: Roles en equipo
+      text: >
+        Cada equipo se reparte entre un **Almirante** (naves, batallas espaciales, construir y desplegar unidades,
+        reclutar) y un **General** (batallas terrestres, mano de cartas de Misión; cartas de Sonda para el Imperio,
+        cartas de Objetivo para los Rebeldes). Girad las hojas de facción por su cara de **Partida por equipos**: cada
+        rol tiene su propia reserva de líderes.
+    three-players:
+      title: Tres jugadores
+      text: >
+        Dos jugadores comparten el Imperio (Almirante y General). El único jugador rebelde también usa la cara de
+        Partida por equipos y juega **ambos** roles, con dos turnos por ronda (líderes azules y naranjas por separado).
+    rote-components:
+      title: Cartas y unidades de El Auge del Imperio
+      text: |
+        Cada jugador coloca su **hoja de referencia de unidades** bajo su hoja de facción: esas unidades se
+        construyen con normalidad.
+
+        Retirad las cartas del juego básico que sustituye la expansión (mismo nombre, con el icono de la expansión):
+        la misión rebelde *Sabotage*, la carta de Acción rebelde *Son of Skywalker*, la carta de Acción imperial *Good
+        Intel* y las dos copias de la misión imperial *Construct Super Star Destroyer*. Barajad las nuevas cartas de
+        Acción y de Misión en sus mazos; añadid los nuevos líderes, dados, marcadores y figuras a la reserva.
+    leaders:
+      title: Líderes iniciales
+      text: >
+        Cada bando pone sus **4 líderes sin icono de reclutamiento** en su reserva de líderes (por equipos: 2 en la
+        reserva de cada rol). Los líderes con icono de reclutamiento esperan junto al tablero.
+    board:
+      title: Tablero y track de tiempo
+      text: >
+        Juntad las dos mitades del tablero en el centro de la mesa. Colocad el **marcador de tiempo** en la casilla
+        **1** del track de tiempo y el **marcador de reputación** en la casilla **14**.
+    start:
+      title: Situación inicial
+      text: >
+        Elegid cómo empieza la galaxia: decide cómo se colocan abajo la lealtad y las unidades iniciales.
+    objectives:
+      title: Mazo de Objetivos
+      text: >
+        Separad los objetivos según el número romano del dorso (I, II, III) y barajad cada montón. Apiladlos en la
+        casilla de Objetivos: **III abajo, luego II, luego I arriba**. El jugador rebelde (por equipos: el General
+        rebelde) roba **1 objetivo** y lo mantiene en secreto.
+    objectives-rote:
+      title: Mazo de Objetivos (El Auge del Imperio)
+      text: |
+        Separad los objetivos según el número del dorso y montad el mazo en tres capas:
+
+        - **Fase III** (abajo): 1 *Death Star Plans* + 4 cartas de fase III al azar, barajadas.
+        - **Fase II** (en medio): 1 *Death Star Plans* + 4 cartas de fase II al azar, barajadas.
+        - **Fase I** (arriba): 5 cartas de fase I al azar.
+
+        Devolved a la caja los objetivos sin usar sin mirarlos. El jugador rebelde (por equipos: el General rebelde)
+        roba **1 objetivo** y lo mantiene en secreto.
+    action-decks:
+      title: Mazos de Acción
+      text: >
+        Cada bando baraja sus cartas de Acción **con icono de reclutamiento** para formar su mazo de Acción, boca abajo
+        junto a su hoja de facción. Dejad aparte por ahora las cartas de Acción iniciales (sin icono de
+        reclutamiento).
+    tactics:
+      title: Cartas de Táctica, marcadores y dados
+      text: >
+        Barajad por separado los mazos de Táctica **espacial** y **terrestre** y dejadlos al alcance, con todos los
+        marcadores y dados.
+    tactics-rote:
+      title: Cartas de Táctica avanzadas, marcadores y dados
+      text: >
+        Devolved a la caja las cartas de Táctica del juego básico. Cada bando toma **sus propios** mazos de Táctica
+        avanzados espacial y terrestre (combate cinemático, ver reglas). Dejad al alcance los marcadores, los dados
+        (también los verdes) y los marcadores de Objetivo.
+    missions:
+      title: Cartas de Misión
+      text: |
+        - **Misiones iniciales** (flecha curva abajo): cada bando aparta sus 4.
+        - **Proyectos** (estrella blanca abajo a la derecha): el jugador imperial los baraja para formar el mazo de
+          Proyectos, en su casilla del tablero.
+        - **Resto de misiones**: cada bando las baraja para formar su mazo de Misión, boca abajo junto a su hoja de
+          facción.
+    mission-sets:
+      title: Juegos de misiones (El Auge del Imperio)
+      text: |
+        La expansión trae un segundo juego de misiones, marcadas con un **icono de Darth Vader**. Las misiones
+        iniciales, los proyectos y las cartas con **icono de líder** se usan siempre.
+
+        - **Primera partida con la expansión**: ambos bandos conservan solo las cartas con icono de Darth Vader o de
+          líder.
+        - **Partidas siguientes**: cada bando elige en secreto una carta de su mazo de Misión y ambos la revelan a la
+          vez. Un icono de Darth Vader: ese bando juega con el juego de El Auge del Imperio (conserva los iconos de
+          Vader y de líder); un icono de líder o ninguno: el juego básico (retira las cartas de Vader). Por equipos,
+          decide el General.
+
+        Las cartas retiradas vuelven a la caja y cada bando vuelve a barajar su mazo de Misión.
+    first-game-layout:
+      title: Mapa de la primera partida
+      text: |
+        Retirad las cartas **Corellia, Mandalore, Saleucami, Sullust** y **Mustafar** del mazo de Sondas, barajadlo
+        y devolvedlo a su casilla. Después colocad:
+
+        - **Casilla de la Base rebelde**: 1 Ala-X, 1 Ala-Y, 3 Soldados rebeldes, 1 Deslizador.
+        - **Bothawui**: 1 Corbeta corelliana, 1 Transporte rebelde, 1 Ala-X, 1 Ala-Y, 3 Soldados rebeldes,
+          1 Deslizador, lealtad rebelde.
+        - **Kashyyyk** y **Naboo**: lealtad rebelde.
+        - **Coruscant**: 1 Destructor Estelar, 1 Transporte de asalto, 2 Cazas TIE, 3 Soldados de asalto, 1 AT-AT,
+          1 AT-ST.
+        - **Corellia**: 1 Transporte de asalto, 1 Soldado de asalto, lealtad imperial.
+        - **Mandalore**: 1 Estrella de la Muerte, 4 Cazas TIE, 2 Soldados de asalto, 1 AT-ST, lealtad imperial.
+        - **Saleucami**: 1 Destructor Estelar, 2 Cazas TIE, 2 Soldados de asalto, 1 AT-ST, lealtad imperial.
+        - **Sullust**: 1 Destructor Estelar, 2 Cazas TIE, 2 Soldados de asalto, 1 AT-ST, marcador de sometimiento.
+        - **Mustafar**: 1 Transporte de asalto, 2 Cazas TIE, 2 Soldados de asalto, 1 AT-ST, marcador de sometimiento.
+
+        Las cartas de Acción iniciales no se usan: devolvedlas a la caja. Al reclutar en esta partida, ignorad las
+        habilidades de las cartas de Acción.
+    loyalty:
+      title: Lealtad inicial
+      text: >
+        Barajad el mazo de Sondas y revelad cartas hasta que salgan **3 sistemas rebeldes** y **5 sistemas
+        imperiales** (indicado en la carta de Sonda). Poned un marcador de **lealtad rebelde** en cada sistema
+        rebelde, un marcador de **sometimiento** en los **2** primeros sistemas imperiales y un marcador de **lealtad
+        imperial** en los otros **3**. Devolved las 5 cartas de Sonda imperiales a la caja y barajad las demás de
+        nuevo en el mazo de Sondas.
+    units:
+      title: Unidades iniciales
+      text: |
+        - **Imperio**: 3 Destructores Estelares, 3 Transportes de asalto, 12 Cazas TIE, 12 Soldados de asalto,
+          5 AT-ST, 1 AT-AT y 1 Estrella de la Muerte, en cualquier sistema con lealtad imperial o sometido, con **al
+          menos 1 unidad terrestre en cada sistema imperial**.
+        - **Rebeldes**: 1 Corbeta corelliana, 1 Transporte rebelde, 2 Alas-X, 2 Alas-Y, 6 Soldados rebeldes y
+          2 Deslizadores, en la casilla de la Base rebelde y/o en **un único** sistema rebelde o neutral.
+
+        Por equipos, los Almirantes colocan las unidades.
+    units-rote:
+      title: Unidades iniciales (El Auge del Imperio)
+      text: |
+        - **Imperio**: pon 1 Estrella de la Muerte en la casilla **3** de la cola de construcción. Elige un sistema
+          **remoto** y coloca en él 4 Cazas TIE, 1 Soldado de asalto y 1 Estrella de la Muerte en construcción, y
+          devuelve la carta de Sonda de ese sistema a la caja. Después coloca 8 Cazas TIE, 3 Transportes de asalto,
+          3 Destructores Estelares, 2 TIE Strikers, 12 Soldados de asalto, 4 AT-ST, 2 Tanques de asalto y 1 AT-AT en
+          sistemas con lealtad imperial, sometidos o con la Estrella de la Muerte en construcción, con **al menos
+          1 unidad terrestre en cada sistema imperial**.
+        - **Rebeldes**: 1 Ala-X, 1 Ala-Y, 1 Ala-U, 1 Transporte rebelde, 1 Corbeta corelliana, 5 Soldados rebeldes,
+          2 Deslizadores y 1 Rebel Vanguard, en la casilla de la Base rebelde y/o en **un único** sistema rebelde o
+          neutral.
+
+        Por equipos, los Almirantes colocan las unidades.
+    starting-actions:
+      title: Cartas de Acción iniciales
+      text: >
+        Cada bando roba **2 cartas de Acción iniciales** al azar (sin icono de reclutamiento) y las guarda boca abajo;
+        las demás vuelven a la caja sin mirarlas. Resolved de inmediato cualquier carta **Immediate**. Por equipos:
+        dad cada carta al jugador que controla el líder que aparece en ella (cualquiera si no aparece ninguno).
+    base:
+      title: Base rebelde
+      text: >
+        El jugador rebelde elige en secreto una carta del mazo de Sondas y la desliza boca abajo bajo la casilla
+        **Ubicación** de la base rebelde: ahí se esconde la base. Barajad el mazo de Sondas y ponedlo en su casilla.
+        Primera partida: elegid un sistema sin unidades imperiales adyacentes. Por equipos: si no hay acuerdo, decide
+        el General rebelde.
+    starting-hand:
+      title: Mano inicial
+      text: >
+        Cada bando toma sus 4 misiones iniciales y roba **2 cartas** de su mazo de Misión (por equipos: el General
+        roba y sostiene la mano). Mantened la mano en secreto. ¡La primera ronda empieza con la fase de Asignación!
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si tu facción ganó, 0 si no" }
+    objectives: { label: Objetivos cumplidos, hint: "Rebeldes: número de cartas de Objetivo puntuadas. Imperio: 0" }
+    time: { label: Track de tiempo, hint: "Casilla del marcador de tiempo al acabar la partida (mismo valor para todos)" }
+  tiebreakRule: >
+    En Star Wars: Rebelión no hay empates: la partida termina en cuanto una facción cumple su condición de victoria,
+    y esa facción gana. Por equipos, los dos jugadores del equipo ganador ganan juntos.
+
+play:
+  turn:
+    assignment:
+      title: 1. Fase de Asignación
+      text: >
+        **Primero los Rebeldes, luego el Imperio**: poned cartas de Misión boca abajo y colocad **1 o 2 líderes** de
+        vuestra reserva en cada una. Los líderes que quedan en la reserva moverán unidades, se opondrán a misiones o
+        se unirán a combates. Podéis girar una carta de Acción *Assignment* en lugar de asignar un líder.
+    command:
+      title: 2. Fase de Mando
+      text: >
+        **Empezando por los Rebeldes**, por turnos: **activar un sistema**, **revelar una misión** o **pasar**. Quien
+        pasa se salta el resto de la fase, que termina cuando todos han pasado.
+    team-order:
+      title: Orden de turno por equipos
+      text: >
+        En la fase de Mando, los jugadores actúan según los **números de iniciativa** junto a su rol en las hojas de
+        facción (n.º 1, n.º 2…). En tu turno, usa uno de **tus** líderes. Con 3 jugadores el Rebelde juega dos turnos,
+        uno por rol.
+    retrieve:
+      title: 3.1 Recuperar líderes
+      text: Todos los líderes vuelven a su reserva; las misiones que aún tienen líderes vuelven a la mano.
+    draw-missions:
+      title: 3.2 Robar misiones
+      text: Cada bando roba **2 cartas de Misión** y descarta hasta quedarse con **10**.
+    probes:
+      title: 3.3 Lanzar droides sonda
+      text: "El Imperio roba **2 cartas de Sonda** y las mantiene ocultas: la base no está en esos sistemas."
+    draw-objective:
+      title: 3.4 Robar objetivo
+      text: >
+        Los Rebeldes roban **1 objetivo** (sin límite de mano). Los objetivos *Start of Refresh Phase* debían jugarse
+        antes del paso 3.1.
+    time:
+      title: 3.5 Avanzar el tiempo
+      text: |
+        Avanzad el marcador de tiempo 1 casilla. Si el marcador de reputación está en esa casilla, **ganan los
+        Rebeldes**. Después:
+
+        - **Icono de reclutamiento**: cada bando roba 2 cartas de Acción, se queda 1 y recluta a un líder que aparezca
+          en ella; la otra va al fondo del mazo de Acción.
+        - **Icono de construcción**: cada bando pone una unidad por icono de recurso de sus sistemas leales
+          (sometidos: solo el icono de la izquierda) en la casilla de la cola de construcción que indica el número.
+          No se construye en sistemas con marcador de sabotaje o unidades enemigas.
+    deploy:
+      title: 3.6 Desplegar unidades
+      text: >
+        **Primero los Rebeldes**: la cola de construcción avanza 1 casilla (cada ronda). Las unidades que salen de la
+        casilla 1 se despliegan en vuestros sistemas leales o sometidos (Rebeldes: también la casilla de la Base
+        rebelde), **máximo 2 por sistema**, nunca con unidades enemigas o un marcador de sabotaje. Las unidades no
+        desplegadas se quedan en la casilla 1.
+    win:
+      title: Victoria
+      text: >
+        **Imperio**: unidades imperiales en el sistema de la base rebelde revelada sin unidades rebeldes, o el sistema
+        de la base destruido por la Estrella de la Muerte. **Rebeldes**: el marcador de reputación alcanza al de
+        tiempo. Se comprueba en todo momento.
+  actions:
+    activate:
+      title: Activar un sistema
+      tag: Mando
+      text: >
+        Coloca un líder **de tu reserva** (con al menos un valor táctico) en cualquier sistema. Mueve naves desde
+        sistemas **adyacentes**; cada nave transporta unidades terrestres y Cazas TIE hasta su capacidad de
+        transporte. Nada sale de un sistema donde haya uno de tus líderes. Si ambos bandos comparten un teatro, hay
+        combate.
+    reveal-mission:
+      title: Revelar una misión
+      tag: Mando
+      text: >
+        Gira una misión cuyos líderes cumplan el **requisito de habilidad**, declara el sistema y mueve allí a los
+        líderes. *Resolve*: el efecto ocurre automáticamente. *Attempt*: éxito salvo oposición. Las misiones iniciales
+        vuelven a la mano, las demás se descartan.
+    oppose:
+      title: Oponerse a una misión
+      tag: Reacción
+      text: >
+        Cuando el rival **intenta** una misión, envía **un** líder de tu reserva a ese sistema. Cada bando tira un dado
+        por icono de habilidad coincidente: impacto e impacto directo = 1 éxito, especial = 2. El atacante necesita
+        **más** éxitos; el empate fracasa. Un líder que aparece en la carta suma 2 éxitos.
+    pass:
+      title: Pasar
+      tag: Mando
+      text: No juegas más turnos en esta fase, pero aún puedes oponerte a misiones y añadir líderes a los combates.
+    play-objective:
+      title: Jugar un objetivo
+      tag: Rebeldes
+      text: >
+        Cuando cumples su requisito en el momento indicado, revélalo y acerca el marcador de reputación al de tiempo
+        tantas casillas como su valor. **Un objetivo por combate** y **uno por fase de Reabastecimiento**.
+    combat-start:
+      title: "Combate: añadir líder y robar tácticas"
+      tag: Combate
+      text: >
+        Un bando sin líder en el sistema puede añadir uno de su reserva (jugador activo primero); luego las cartas de
+        Acción *Start of Combat*. Cada bando roba cartas de Táctica espaciales y terrestres iguales a los valores
+        tácticos de su mejor líder.
+    combat-start-rote:
+      title: "Combate: añadir líder"
+      tag: Combate
+      text: >
+        Un bando sin líder en el sistema puede añadir uno de su reserva (jugador activo primero); luego las cartas de
+        Acción *Start of Combat*. No se roban cartas: los valores tácticos permiten **volver a tirar** dados.
+    battle:
+      title: Batalla espacial, luego terrestre
+      tag: Combate
+      text: >
+        El jugador activo ataca con todas sus unidades del teatro, luego el rival. Tirad los dados de ataque (máx.
+        **5 rojos + 5 negros**), usad acciones de combate, asignad daño (impacto → color de vida coincidente,
+        impacto directo → cualquiera), el defensor puede bloquear y se destruyen las unidades con daño ≥ vida.
+    tactic-cards:
+      title: Acciones de combate
+      tag: Combate
+      text: >
+        Gasta un dado **especial** para robar una carta de Táctica de este teatro, o juega cartas de Táctica (una carta
+        con icono especial cuesta un dado especial). Las cartas sin usar pueden servir más tarde en este combate.
+    cinematic-tactics:
+      title: Cartas de Táctica cinemáticas
+      tag: Combate
+      text: >
+        Antes de cada ronda de batalla espacial y terrestre, cada bando elige en secreto **1 carta de Táctica
+        avanzada** de ese teatro; se revelan a la vez y (jugador activo primero) se resuelve su habilidad superior
+        **o** inferior. Las descartadas solo vuelven cuando tu mazo se agota.
+    cinematic-actions:
+      title: Repetir tiradas y reparar
+      tag: Combate
+      text: >
+        Una vez por ataque, **vuelve a tirar** tantos dados como el valor táctico de tu líder. Gasta un dado
+        **especial** para quitar 1 daño de una de tus unidades del color del dado. Las unidades se destruyen al
+        **final** de la ronda de batalla.
+    retreat:
+      title: Retirada
+      tag: Combate
+      text: >
+        Tras cada ronda de combate (jugador activo primero), un bando **con un líder** allí puede moverlo con todas sus
+        unidades a un sistema adyacente que controle o donde tenga unidades, nunca hacia unidades enemigas ni de donde
+        vino el atacante. El Imperio no puede retirarse con una Estrella de la Muerte en el combate.
+    death-star-plans:
+      title: Planos de la Estrella de la Muerte
+      tag: Rebeldes
+      text: >
+        Tras los dos ataques espaciales de una ronda, con **al menos un caza** en el sistema, revela *Death Star
+        Plans* y tira **3 dados**: un **impacto directo** destruye la Estrella de la Muerte y puntúa la carta; si no,
+        la conservas.

@@ -995,3 +995,15 @@
   3 → none; Arnak 1 → one robot, 2 → none. Dune: adding a 2nd human drops to 1 robot, unticking the automa removes
   it, ticking adds a new one; robot moved first/last, Joueur 2's leader follows; setup shows 2 human leader picks;
   game turn order "Joueur 1, Joueur 2, 🤖 Robby" with the Automa panel.
+
+### 2026-12-03 — Add Star Wars: Rebellion (+ Rise of the Empire)
+- API load check (port 3999, in-memory, no watch): `star-wars-rebellion-2016` listed; `?lang=en|fr|de|es` all 200 with
+  translated name, setup, play aids and rules (58 sections each, `rulesLocale` = requested language); rule search hits
+  in all four languages; no WARN/ERROR for the game in the log (a first run caught a YAML error, see LRN-027).
+- `POST /setup`: 2 players `start=first-game` → fixed map, no loyalty/units/starting-actions steps; `full-setup` →
+  loyalty, base units, starting actions; 3 players + Rise of the Empire `start=rise-of-the-empire` → team roles,
+  3-player step, expansion cards, objectives-rote, tactics-rote, mission sets, units-rote. Without the expansion the
+  `rise-of-the-empire` item is never drawn (12 seeds).
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 299 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in
+  `GameBrowser.svelte`). No code touched, so no e2e run.
+- Not done: no look at the web pages in a browser (`pnpm dev`).

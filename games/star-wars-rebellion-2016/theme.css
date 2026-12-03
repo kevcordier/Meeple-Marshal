@@ -1,0 +1,6 @@
+[data-game='star-wars-rebellion-2016'] {
+  --game-accent: #1b2a41;           /* deep space navy */
+  --game-accent-contrast: #f6c445;  /* title gold, ~9:1 on the accent */
+  --game-surface: #eef1f6;          /* cold starlight grey */
+  --game-font-title: 'Futura', 'Trebuchet MS', 'Helvetica Neue', sans-serif;
+}

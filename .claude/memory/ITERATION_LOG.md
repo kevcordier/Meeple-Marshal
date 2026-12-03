@@ -634,3 +634,12 @@
   turn order (`GameSession.bots`, `humanCount`), docs and tests (ADR-042 update).
 - Verified: see EVALS 2026-12-01 "Automa seats in the player list".
 - Open / to pick up: robots are seated last (Arnak's rival should start every round: move it first by hand).
+
+### 2026-12-03 — Add Star Wars: Rebellion
+- Done: `games/star-wars-rebellion-2016/` (game.yml with BGG facts, setup with a start choice first game / full setup /
+  Rise of the Empire units and team-game steps, record-only score sheet, play aids, 9 rules chapters, theme) with
+  fr/de/es translations; Rise of the Empire (BGG 226840) supported: setup swaps, mission sets, cinematic combat aids,
+  rules chapter. No automa (no official solo mode).
+- Verified: see EVALS 2026-12-03 "Add Star Wars: Rebellion".
+- Open / to pick up: localized in-game terms and card names not checked against the fr/de/es rulebooks (card names
+  left in English); not looked at in the browser; `pnpm db:seed` needed on a database-backed install.

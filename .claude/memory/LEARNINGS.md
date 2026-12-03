@@ -221,3 +221,17 @@
   Checked in the browser (pickers appear / disappear with the Twisted Paths box).
 - Lesson: when the server filters a definition by an input (expansions), a "load once" effect is a bug as soon as
   that input can change on the same page; track the input, not just "is it loaded".
+
+### LRN-026 — Check the worktree's base branch before starting ([BLK-026](BLOCKERS.md))
+- Fix: the branch had no commit of its own and a clean tree, so it was reset onto `main` (`git reset --hard main`).
+- Lesson: `origin/HEAD` points to `master`, which is not the project branch; a new worktree must start from `main`.
+  When a worktree looks empty, compare `git merge-base` with `main` before doing anything.
+
+### LRN-027 — RulesPal may only summarise a rulebook; YAML plain scalars with ": " break a game
+- Date: 2026-12-03
+- Origin: discovery (Star Wars: Rebellion)
+- RulesPal: `star-wars-rebellion/rulebook` is a short summary without setup; the full text was in the two linked
+  PDFs (Learn to Play + Rules Reference), extracted with the PDFKit script. Check the page length before relying on it.
+  The PDF's answer also beat the summary on a fact (*Death Star Plans* needs a direct hit, not a special).
+- YAML: `text: The Empire … hidden: the base …` (unquoted, with `: ` inside) made the whole game silently skipped
+  ("Nested mappings are not allowed in compact mappings"). Quote one-line texts that contain `: `, or use `>`.

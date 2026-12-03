@@ -269,3 +269,10 @@
 - Status: resolved → [LRN-025](LEARNINGS.md)
 - Symptom: found in the browser while adding the rival objectives (ADR-041): ticking Twisted Paths did not show the
   purple-tile picker nor the objectives until the opponent was changed — the deck definition was loaded only once.
+
+### BLK-026 — Session worktree created from an empty `master`
+- Date: 2026-12-03
+- Domain: Cross-cutting
+- Status: resolved → [LRN-026](LEARNINGS.md)
+- Symptom: the `add-game` session worktree only held `LICENSE`: its branch came from `master` (unrelated "Initial
+  commit"), while the project lives on `main`. `games/` did not exist.
