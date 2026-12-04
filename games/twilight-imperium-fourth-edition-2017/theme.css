@@ -1,0 +1,6 @@
+[data-game='twilight-imperium-fourth-edition-2017'] {
+  --game-accent: #12233f;           /* deep space blue of the box */
+  --game-accent-contrast: #e8c36a;  /* imperial gold, ~9:1 on the accent */
+  --game-surface: #eef0f4;          /* pale starlight grey */
+  --game-font-title: 'Optima', 'Palatino Linotype', 'Book Antiqua', serif;
+}

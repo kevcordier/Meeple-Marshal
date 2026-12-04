@@ -1,0 +1,199 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of rounds: the game ends as soon as a player reaches 10 (or 14) victory points.
+# Turn order comes from the strategy cards (initiative); the speaker only changes through the Politics card.
+rotateFirstPlayer: false
+
+turn:
+  - id: strategy
+    title: 1. Strategy phase
+    text: >
+      **Starting with the speaker, clockwise**, each player chooses one strategy card (and takes any trade goods on
+      it). The speaker then puts **1 trade good** on each card nobody chose.
+  - id: strategy-two-cards
+    title: Two strategy cards
+    text: >
+      With 3 or 4 players, after everyone has a first card, pick a **second card** in the same order. Your
+      **lowest** number sets your initiative, and you can only pass once **both** cards are exhausted.
+    when: { players: { max: 4 } }
+  - id: action
+    title: 2. Action phase
+    text: >
+      In **initiative order** (strategy card numbers, lowest first), each player takes **one action**: tactical,
+      strategic or component, or passes. Repeat until everyone has passed. You cannot pass before using your
+      strategy card's primary ability.
+  - id: status-score
+    title: 3.1 Score objectives
+    text: >
+      In initiative order, each player may score **1 public** and **1 secret** objective whose requirements they
+      meet now. No public objective unless you control every planet of your home system.
+  - id: status-reveal
+    title: 3.2 Reveal a public objective
+    text: >
+      The speaker reveals the next public objective (stage II only once all stage I are revealed). If none is left,
+      the game ends.
+  - id: status-cleanup
+    title: 3.3–3.8 Clean up
+    text: |
+      - Each player draws **1 action card** (hand limit 7).
+      - Remove all your command tokens from the board.
+      - Gain **2 command tokens**, then redistribute your tactic, fleet and strategy pools.
+      - Ready all exhausted cards (planets, technologies, strategy cards, agents).
+      - Repair damaged units.
+      - Return strategy cards to the common area.
+  - id: agenda
+    title: 4. Agenda phase
+    text: >
+      Only once the **custodians token** has left Mecatol Rex. Resolve **two agendas**: the speaker reveals one,
+      players vote starting **left of the speaker** by exhausting planets (1 vote per influence), the most votes
+      wins (the speaker breaks ties). Then ready all planets.
+  - id: win
+    title: Victory
+    text: >
+      The game ends **immediately** when a player reaches **10 victory points** (14 on the long track).
+
+actions:
+  - id: tactical
+    title: Tactical action
+    tag: Action
+    text: |
+      Place a command token **from your tactic pool** in a system without one of yours, then:
+
+      1. **Move** ships in (each within its move value; no passing through enemy ships or out of systems with
+         your token), carrying fighters and ground forces up to capacity. Then **space cannon offense**.
+      2. **Space combat** if another player has ships there.
+      3. **Invasion**: bombardment, commit ground forces, space cannon defense, ground combat, take control.
+      4. **Production** with your space docks in that system.
+  - id: strategic
+    title: Strategic action
+    tag: Action
+    text: >
+      Resolve the **primary** ability of your strategy card; each other player may then resolve its **secondary**
+      ability (usually by spending a strategy-pool token). Then exhaust the card.
+  - id: component
+    title: Component action
+    tag: Action
+    text: >
+      Resolve an ability marked **"Action:"** on an action card, technology, faction sheet, promissory note, relic,
+      leader or other component.
+  - id: pass
+    title: Pass
+    tag: Action
+    text: >
+      Only once your strategy card(s) are exhausted. You take no more turns this round but may still use other
+      players' secondary abilities and abilities that are not actions.
+  - id: transaction
+    title: Transaction
+    tag: Diplomacy
+    text: >
+      On your turn, once with each **neighbor**: exchange trade goods, commodities (they become trade goods),
+      **one** promissory note and, with Prophecy of Kings, relic fragments. Deals settled at once are binding; promises
+      about the future are not.
+  - id: leadership
+    title: "1. Leadership"
+    tag: Strategy card
+    text: >
+      **Primary**: gain **3 command tokens**, then spend influence for 1 more per 3 influence.
+      **Secondary**: spend influence for 1 command token per 3 influence (no strategy token needed).
+  - id: diplomacy
+    title: "2. Diplomacy"
+    tag: Strategy card
+    text: >
+      **Primary**: choose a system with a planet you control (not Mecatol Rex); each other player puts a command
+      token there from reinforcements. Then ready up to 2 of your exhausted planets.
+      **Secondary**: ready up to 2 of your exhausted planets.
+  - id: politics
+    title: "3. Politics"
+    tag: Strategy card
+    text: >
+      **Primary**: give the speaker token to another player, draw **2 action cards**, then look at the top 2 agendas
+      and put each on top or bottom. **Secondary**: draw 2 action cards.
+  - id: construction
+    title: "4. Construction"
+    tag: Strategy card
+    text: >
+      **Primary**: place 1 PDS or 1 space dock on a planet you control, then 1 more PDS.
+      **Secondary**: place a strategy token in a system and place 1 PDS or 1 space dock on a planet you control
+      there.
+    when: { withoutExpansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+  - id: construction-te
+    title: "4. Construction (revised)"
+    tag: Strategy card
+    text: >
+      Thunder's Edge card: **primary** places structures as printed, resolved top to bottom. **Secondary**: spend a
+      strategy token to place a structure on a planet you control; the token is **not** placed in that system.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+  - id: trade
+    title: "5. Trade"
+    tag: Strategy card
+    text: >
+      **Primary**: gain **3 trade goods**, replenish your commodities, and choose any players who replenish theirs for
+      free. **Secondary**: replenish your commodities.
+  - id: warfare
+    title: "6. Warfare"
+    tag: Strategy card
+    text: >
+      **Primary**: remove one of your command tokens from the board and gain it back, then redistribute your command
+      tokens. **Secondary**: use the production of 1 space dock in your home system.
+    when: { withoutExpansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+  - id: warfare-te
+    title: "6. Warfare (revised)"
+    tag: Strategy card
+    text: >
+      Thunder's Edge card: **primary** lets you redistribute your tokens and take a tactical action **without placing
+      a command token**, even in a system that already holds yours. **Secondary**: produce with all your units in your
+      home system.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+  - id: technology
+    title: "7. Technology"
+    tag: Strategy card
+    text: >
+      **Primary**: research 1 technology, then you may spend **6 resources** for a second one.
+      **Secondary**: spend **4 resources** to research 1 technology.
+  - id: imperial
+    title: "8. Imperial"
+    tag: Strategy card
+    text: >
+      **Primary**: score 1 public objective you meet now, then gain **1 victory point** if you control Mecatol Rex,
+      or draw 1 secret objective otherwise. **Secondary**: draw 1 secret objective.
+  - id: custodians
+    title: Take Mecatol Rex
+    tag: Mecatol Rex
+    text: >
+      While the custodians token is there, spend **6 influence** just before committing ground forces to Mecatol
+      Rex: take the token and gain **1 victory point**. The agenda phase starts from this round on.
+  - id: explore
+    title: Explore
+    tag: Prophecy of Kings
+    text: >
+      When you gain control of a planet nobody controlled, draw from the exploration deck of its **trait** and
+      resolve it (attachments and relic fragments stay). Frontier tokens can be explored with Dark Energy Tap.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+  - id: relic
+    title: Gain a relic
+    tag: Prophecy of Kings
+    text: >
+      As a component action, purge **3 relic fragments** of the same type (unknown fragments count as any type) to
+      draw a **relic**.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+  - id: leaders
+    title: Leaders
+    tag: Prophecy of Kings
+    text: >
+      **Agent**: exhaust to use, readied in the status phase. **Commander**: always-on ability once unlocked.
+      **Hero**: once unlocked, a single powerful use, then purged.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+  - id: expedition
+    title: Thunder's Edge expedition
+    tag: "Thunder's Edge"
+    text: >
+      At the **end of your turn**, claim a free slice by paying its cost: 5 resources, 5 influence, 3 trade goods,
+      2 action cards, 1 unscored secret objective or exhausting 1 technology specialty planet. Your first slice gives
+      your **breakthrough**.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+  - id: breakthrough
+    title: Breakthrough and The Fracture
+    tag: "Thunder's Edge"
+    text: >
+      When you gain your breakthrough and The Fracture is not in play, **roll a die**: on **1 or 10**, The Fracture
+      comes into play and you place ingress tokens.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }

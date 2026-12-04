@@ -1,0 +1,447 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Game and Prophecy of Kings names from the French edition (Edge). Thunder's Edge keeps its English name (French
+# name not verified). Card names stay in English, in italics.
+name: "Twilight Imperium : Quatrième Édition"
+description: >
+  Le trône galactique est vide depuis des millénaires. Chaque joueur dirige l'une des grandes races et bâtit un
+  empire par la guerre, le commerce, la technologie et la politique au sein du Conseil galactique, en remplissant
+  des objectifs pour atteindre le premier 10 points de victoire et monter sur le trône de Mecatol Rex.
+  Par Dane Beltrami, Corey Konieczka et Christian T. Petersen (Fantasy Flight Games, 2017).
+expansions:
+  twilight-imperium-fourth-edition-prophecy-of-kings-2020: La Prophétie des Rois
+  twilight-imperium-fourth-edition-thunders-edge-2025: "Thunder's Edge"
+
+setup:
+  pools:
+    start:
+      first-game: { name: Mise en place de première partie, description: "Six factions débutantes distribuées au hasard, galaxie prédéfinie, piste de 10 points. Conseillé pour une première partie." }
+      complete-setup: { name: Mise en place complète, description: "Factions choisies librement, galaxie construite par les joueurs avec des tuiles distribuées, billets à ordre, piste de 10 ou 14 points." }
+    first-game-factions:
+      xxcha: { name: Le Royaume Xxcha }
+      sol: { name: La Fédération de Sol }
+      hacan: { name: Les Émirats Hacan }
+      letnev: { name: La Baronnie de Letnev }
+      sardakk: { name: "Les Sardakk N'orr" }
+      jol-nar: { name: Les Universités de Jol-Nar }
+    vp-track:
+      ten: { name: 10 points de victoire, description: "Partie standard." }
+      fourteen: { name: 14 points de victoire, description: "Partie plus longue ; conseillée avec la grande galaxie à six joueurs." }
+  steps:
+    speaker:
+      title: Président
+      text: >
+        Désignez un joueur au hasard qui prend le **jeton Président**. Il choisit sa carte Stratégie en premier lors
+        du premier tour et départage les égalités pendant la phase politique.
+    galactic-event:
+      title: Événement galactique (facultatif)
+      text: >
+        D'un commun accord, vous pouvez mettre en jeu une carte **événement galactique**, choisie ou tirée au hasard ;
+        elle modifie les paramètres de la partie et parfois la mise en place. Les groupes expérimentés peuvent en
+        utiliser plusieurs. Sans La Prophétie des Rois, retirez l'événement *Cultural Exchange Program*.
+    start:
+      title: Type de mise en place
+      text: >
+        Choisissez votre mise en place. Celle de première partie est plus douce (3 à 6 joueurs) ; la mise en place
+        complète correspond au jeu standard.
+    first-game-factions:
+      title: Factions (première partie)
+      text: >
+        Le Président distribue **une fiche de faction au hasard** à chaque joueur parmi les six factions débutantes
+        ci-dessous.
+    factions:
+      title: Factions
+      text: >
+        Chaque joueur **choisit** une fiche de faction et la pose devant lui. Tirez-les au hasard en cas de désaccord.
+    faction-components:
+      title: Éléments de faction
+      text: |
+        Chaque joueur prend les éléments portant le symbole de sa faction : **1 tuile système natal**, **17 jetons
+        Contrôle**, **16 jetons Commandement** et **2 cartes Technologie de faction**, plus **1 billet à ordre de
+        faction** (mise en place complète uniquement). Les Naalu, le Virus Nekro, les Fantômes de Creuss et les
+        Braises de Muaat ont aussi des jetons spéciaux. Rangez les éléments de faction inutilisés.
+    pok-components:
+      title: Meneurs, mechas et pièces spéciales (La Prophétie des Rois)
+      text: >
+        Chaque joueur prend aussi les **3 cartes Meneur** de sa faction (agent, commandant, héros) et sa **carte
+        d'unité Mecha**. La Cabale Vuil'raith, le Nomade, l'Empyréen et les Titans d'Ul ont aussi des éléments
+        supplémentaires.
+    te-components:
+      title: Percées (Thunder's Edge)
+      text: >
+        Chaque joueur prend aussi la **carte Percée** de sa faction. Certaines factions prennent des pièces
+        supplémentaires listées dans la règle de Thunder's Edge (Braises de Muaat, Virus Nekro, Empyréen, Crimson
+        Rebellion, Deepwrought Scholarate, Firmament, Last Bastion).
+    color:
+      title: Couleur
+      text: >
+        Chaque joueur choisit une couleur et prend ses **unités en plastique**, sa **fiche de commandement** et ses
+        **cartes Technologie** (mise en place complète : aussi les **5 billets à ordre** de cette couleur). Réunissez
+        vos cartes Technologie de couleur et de faction en une pioche Technologie, et vos billets à ordre en une
+        pioche. Glissez la fiche de commandement sous la fiche de faction.
+    leader-sheet:
+      title: Fiche des meneurs
+      text: >
+        Chaque joueur prend la **fiche des meneurs** de sa couleur et y place l'agent, le commandant et le héros sur
+        leurs emplacements, face portant la marque de l'emplacement visible, ainsi que la carte Mecha. Seul
+        l'**agent** est disponible au départ ; le commandant et le héros doivent être débloqués.
+    planets:
+      title: Planètes de départ
+      text: >
+        Chaque joueur prend les cartes des planètes de son système natal et les pose **face visible** (prêtes) près de
+        sa fiche de faction.
+    galaxy-first-game:
+      title: Galaxie prédéfinie
+      text: |
+        Placez **Mecatol Rex** au centre, puis construisez la galaxie selon la carte prédéfinie pour votre nombre de
+        joueurs (livret d'apprentissage, p. 22–23) : faites correspondre le numéro dans le coin de chaque tuile au
+        schéma. Chaque joueur place son système natal sur l'emplacement vert le plus proche de sa place.
+    galaxy-first-game-five:
+      title: Bonus de départ à cinq joueurs
+      text: >
+        Sur la carte à cinq joueurs, le joueur le plus proche de deux autres reçoit **4 marchandises**, ses deux
+        voisins **2 marchandises** chacun, et les deux autres rien.
+    galaxy:
+      title: Construire la galaxie
+      text: |
+        Placez **Mecatol Rex** au centre. La galaxie compte 3 anneaux autour (4 dans la grande galaxie) ; les systèmes
+        natals se trouvent dans l'anneau extérieur, face à chaque joueur.
+
+        1. Triez les tuiles système selon la couleur de leur dos : piles **bleue** et **rouge** (dos vert = systèmes
+           natals). Mélangez chaque pile face cachée.
+        2. Distribuez à chaque joueur selon le nombre de joueurs :
+           - **3 joueurs** : 6 bleues + 2 rouges.
+           - **4 joueurs** : 5 bleues + 3 rouges.
+           - **5 joueurs** : 4 bleues + 2 rouges, et le Président place 1 tuile rouge supplémentaire à côté de
+             Mecatol Rex.
+           - **6 joueurs** : 3 bleues + 2 rouges.
+        3. Les joueurs posent leur système natal à peu près là où il rejoindra la galaxie. Puis, **en commençant par
+           le Président et dans le sens horaire**, chacun place une tuile face visible dans l'anneau inachevé le plus
+           intérieur. Le dernier joueur en place deux d'affilée, puis l'ordre s'inverse (en serpentin) jusqu'à ce que
+           toutes les tuiles soient posées. Terminez chaque anneau avant de commencer le suivant.
+        4. Évitez de placer deux **anomalies** côte à côte, ou deux tuiles avec le **même vortex**, sauf s'il n'y a
+           pas d'autre choix. Enfin, raccordez les systèmes natals.
+    galaxy-pok:
+      title: Galaxies plus grandes (La Prophétie des Rois)
+      text: |
+        Avec les tuiles de l'extension (numérotées à partir de 52) mélangées aux piles, d'autres configurations sont
+        possibles :
+
+        - **5 joueurs avec hyperlignes** : 3 bleues + 2 rouges chacun ; placez d'abord les hyperlignes 83A–88A (pas
+          de marchandises de départ).
+        - **6 joueurs, grande galaxie** (4 anneaux) : 6 bleues + 3 rouges chacun ; la piste de 14 points est
+          conseillée.
+        - **7 joueurs** : 4 bleues + 2 rouges chacun ; hyperlignes 83A–88A ; le Président place d'abord 2 rouges +
+          3 bleues supplémentaires autour de Mecatol Rex. Variante : 3 bleues + 2 rouges chacun, hyperlignes 83B,
+          84B, 85B, 86B, 88B, 90B.
+        - **8 joueurs** : 4 bleues + 2 rouges chacun ; hyperlignes 83A–88A ; le Président place d'abord 2 rouges +
+          2 bleues supplémentaires autour de Mecatol Rex. Variante : 3 bleues + 2 rouges chacun, hyperlignes 83B,
+          85B, 87A, 88A, 89B, 90B.
+
+        Les hyperlignes suivent les schémas de la référence des règles (p. 6) ; ce ne sont pas des systèmes et elles
+        n'accueillent aucune unité.
+    galaxy-te:
+      title: Configurations à hyperlignes (Thunder's Edge)
+      text: |
+        Thunder's Edge ajoute sa propre configuration d'hyperlignes (tuiles **119A–124A**) en option :
+
+        - **5 joueurs** : 3 bleues + 2 rouges chacun, hyperlignes placées selon le schéma (pas de marchandises de
+          départ).
+        - **4 joueurs** (seulement avec La Prophétie des Rois aussi) : 3 bleues + 2 rouges chacun, hyperlignes selon
+          le schéma.
+
+        Mélangez les nouvelles tuiles rouges et bleues dans leurs piles. Une fois la galaxie construite, mettez de côté
+        les trois tuiles de **The Fracture** : elles peuvent entrer en jeu plus tard.
+    five-player-bonus:
+      title: Bonus de départ à cinq joueurs
+      text: >
+        Dans une galaxie à cinq joueurs **sans hyperlignes**, trois joueurs démarrent moins bien placés et reçoivent
+        des marchandises selon le schéma de mise en place : **4** pour le joueur le plus proche de deux autres, **2**
+        pour chacun de ses deux voisins.
+    wormhole-nexus:
+      title: Nexus de vortex
+      text: >
+        Placez le **nexus de vortex** à côté de la galaxie, face inactive visible (seul le vortex gamma apparaît), et
+        les 3 **jetons vortex gamma** à côté.
+    custodians:
+      title: Jeton Gardiens
+      text: >
+        Placez le **jeton Gardiens** sur Mecatol Rex. Personne ne peut y faire débarquer de forces terrestres tant
+        qu'un joueur n'a pas payé 6 points d'influence pour le retirer.
+    frontier:
+      title: Jetons Frontière et jetons Attachement
+      text: >
+        Placez un **jeton Frontière** dans chaque système **sans planète** ; rangez les autres. Gardez les jetons
+        Attachement près du plateau.
+    thunders-edge-token:
+      title: Expédition de Thunder's Edge
+      text: >
+        Placez le jeton **Thunder's Edge** à côté du plateau, **face expédition** (six parts) visible.
+    decks:
+      title: Pioches communes
+      text: >
+        Mélangez séparément les pioches **Action**, **Politique**, **objectifs d'étape I**, **objectifs d'étape II**
+        et **objectifs secrets**, et posez-les près du plateau.
+    decks-pok:
+      title: Pioches Exploration et Relique
+      text: >
+        Mélangez séparément la **pioche Relique** et chaque **pioche Exploration** (culturelle, dangereuse,
+        industrielle, frontière). Posez les cartes Planète et les **cartes de capacité de planète légendaire** près
+        du plateau.
+    decks-te:
+      title: Pioche Relique (Thunder's Edge)
+      text: >
+        Mélangez la pioche Relique (avec les nouvelles reliques) et posez-la dans la zone de jeu commune.
+    te-without-pok:
+      title: Sans La Prophétie des Rois
+      text: >
+        Pour jouer Thunder's Edge sans La Prophétie des Rois : retirez tous les **meneurs**, **mechas** et **cartes
+        Exploration** fournis avec Thunder's Edge.
+    supply:
+      title: Réserve
+      text: >
+        Formez des piles séparées de jetons **marchandise / denrée**, de **jetons chasseur** et de **jetons
+        infanterie** près du plateau.
+    strategy-cards:
+      title: Cartes Stratégie
+      text: >
+        Posez les **huit cartes Stratégie** face visible à portée du Président.
+    strategy-cards-te:
+      title: Cartes Stratégie révisées
+      text: >
+        Utilisez les cartes Stratégie **Construction** et **Guerre** révisées de Thunder's Edge à la place des
+        anciennes.
+    starting-units:
+      title: Technologies, unités et jetons Commandement de départ
+      text: |
+        Chaque joueur prend les **technologies** et **unités de départ** indiquées au dos de sa fiche de faction :
+        les technologies face visible près de la fiche, les unités dans le système natal (le dock spatial et
+        l'infanterie généralement sur la planète offrant le plus de ressources).
+
+        Placez **3 jetons Commandement** dans votre **réserve tactique**, **3** dans votre **réserve de flotte** (côté
+        vaisseau visible) et **2** dans votre **réserve stratégique**. Les autres jetons forment vos renforts.
+    objectives-first-game:
+      title: Objectifs et piste de victoire
+      text: |
+        - Chaque joueur pioche **1 objectif secret** et le garde caché.
+        - Placez la piste de points de victoire face **0–10** visible ; chaque joueur pose un jeton Contrôle sur
+          **0**.
+        - Le Président distribue **5 objectifs d'étape I** face cachée en ligne au-dessus de la piste et **5 objectifs
+          d'étape II** face cachée en dessous, puis révèle les **deux premiers objectifs d'étape I**.
+    vp-track:
+      title: Piste de points de victoire
+      text: >
+        Choisissez ensemble la face de la piste : **10** points (standard) ou **14** points (partie plus longue).
+        Chaque joueur pose un jeton Contrôle sur **0**.
+    objectives:
+      title: Objectifs
+      text: |
+        - Chaque joueur pioche **2 objectifs secrets**, en garde **1** et remélange l'autre dans la pioche sans le
+          montrer.
+        - Le Président distribue **5 objectifs d'étape I** face cachée en ligne au-dessus de la piste et **5 objectifs
+          d'étape II** face cachée en dessous, puis révèle les **deux premiers objectifs d'étape I**.
+
+        Tout est prêt : le premier tour commence par la phase de stratégie, le Président choisissant en premier.
+
+score:
+  categories:
+    stage-1: { label: Objectifs d'étape I, hint: "Nombre d'objectifs publics d'étape I remplis : 1 point chacun" }
+    stage-2: { label: Objectifs d'étape II, hint: "Nombre d'objectifs publics d'étape II remplis : 2 points chacun" }
+    secret: { label: Objectifs secrets, hint: "Nombre d'objectifs secrets remplis : 1 point chacun" }
+    custodians: { label: Jeton Gardiens, hint: "1 si vous avez retiré le jeton Gardiens de Mecatol Rex" }
+    imperial: { label: Impériale (Mecatol Rex), hint: "Points gagnés avec la carte Stratégie Impériale en contrôlant Mecatol Rex" }
+    support: { label: Soutien au trône, hint: "Billets *Support for the Throne* d'autres joueurs que vous détenez : 1 point chacun" }
+    other: { label: Autres points, hint: "Lois, cartes Action, reliques, planètes légendaires et toute autre source" }
+  tiebreakRule: >
+    La partie s'arrête **dès qu'un** joueur atteint l'objectif. Si plusieurs joueurs l'atteignent en même temps
+    (souvent en marquant pendant la phase de maintenance), celui qui est **le premier dans l'ordre d'initiative**
+    gagne ; hors d'un tour avec cartes Stratégie, le plus proche du Président dans le sens horaire (Président compris).
+    Si la partie s'arrête parce que le Président ne peut plus révéler d'objectif public, le joueur qui a le plus de
+    points gagne ; en cas d'égalité, le premier des ex aequo dans l'ordre d'initiative.
+
+play:
+  turn:
+    strategy:
+      title: 1. Phase de stratégie
+      text: >
+        **En commençant par le Président, dans le sens horaire**, chaque joueur choisit une carte Stratégie (et prend
+        les marchandises posées dessus). Le Président place ensuite **1 marchandise** sur chaque carte non choisie.
+    strategy-two-cards:
+      title: Deux cartes Stratégie
+      text: >
+        À 3 ou 4 joueurs, une fois que chacun a une première carte, choisissez une **seconde carte** dans le même
+        ordre. Votre numéro le **plus bas** fixe votre initiative, et vous ne pouvez passer qu'une fois vos **deux**
+        cartes épuisées.
+    action:
+      title: 2. Phase d'action
+      text: >
+        Dans l'**ordre d'initiative** (numéros des cartes Stratégie, du plus bas au plus haut), chaque joueur effectue
+        **une action** : tactique, stratégique ou de composant, ou passe. Recommencez jusqu'à ce que tout le monde ait
+        passé. Impossible de passer avant d'avoir utilisé la capacité principale de sa carte Stratégie.
+    status-score:
+      title: 3.1 Marquer des objectifs
+      text: >
+        Dans l'ordre d'initiative, chaque joueur peut marquer **1 objectif public** et **1 objectif secret** dont il
+        remplit les conditions maintenant. Aucun objectif public sans contrôler toutes les planètes de son système
+        natal.
+    status-reveal:
+      title: 3.2 Révéler un objectif public
+      text: >
+        Le Président révèle l'objectif public suivant (étape II seulement une fois toute l'étape I révélée). S'il n'en
+        reste aucun, la partie s'arrête.
+    status-cleanup:
+      title: 3.3–3.8 Entretien
+      text: |
+        - Chaque joueur pioche **1 carte Action** (limite de main : 7).
+        - Retirez tous vos jetons Commandement du plateau.
+        - Gagnez **2 jetons Commandement**, puis répartissez vos réserves tactique, de flotte et stratégique.
+        - Préparez toutes les cartes épuisées (planètes, technologies, cartes Stratégie, agents).
+        - Réparez les unités endommagées.
+        - Remettez les cartes Stratégie dans la zone commune.
+    agenda:
+      title: 4. Phase politique
+      text: >
+        Seulement une fois le **jeton Gardiens** retiré de Mecatol Rex. Résolvez **deux lois** : le Président en
+        révèle une, les joueurs votent en commençant **à gauche du Président** en épuisant des planètes (1 vote par
+        point d'influence), le plus de votes l'emporte (le Président départage). Puis préparez toutes les planètes.
+    win:
+      title: Victoire
+      text: >
+        La partie s'arrête **immédiatement** quand un joueur atteint **10 points de victoire** (14 sur la piste
+        longue).
+  actions:
+    tactical:
+      title: Action tactique
+      tag: Action
+      text: |
+        Placez un jeton Commandement **de votre réserve tactique** dans un système qui n'en contient pas déjà un des
+        vôtres, puis :
+
+        1. **Déplacez** des vaisseaux (chacun dans la limite de son mouvement ; pas de passage par des vaisseaux
+           ennemis ni de sortie d'un système contenant votre jeton), en transportant chasseurs et forces terrestres
+           selon la capacité. Puis **canon spatial offensif**.
+        2. **Combat spatial** si un autre joueur a des vaisseaux sur place.
+        3. **Invasion** : bombardement, engagement des forces terrestres, canon spatial défensif, combat terrestre,
+           prise de contrôle.
+        4. **Production** avec vos docks spatiaux de ce système.
+    strategic:
+      title: Action stratégique
+      text: >
+        Résolvez la capacité **principale** de votre carte Stratégie ; chaque autre joueur peut ensuite résoudre sa
+        capacité **secondaire** (en général en dépensant un jeton de sa réserve stratégique). Puis épuisez la carte.
+    component:
+      title: Action de composant
+      text: >
+        Résolvez une capacité marquée **« Action : »** sur une carte Action, une technologie, une fiche de faction, un
+        billet à ordre, une relique, un meneur ou un autre élément.
+    pass:
+      title: Passer
+      text: >
+        Seulement une fois votre (vos) carte(s) Stratégie épuisée(s). Vous ne jouez plus de tour ce tour-ci mais
+        pouvez encore utiliser les capacités secondaires des autres et les capacités qui ne sont pas des actions.
+    transaction:
+      title: Transaction
+      tag: Diplomatie
+      text: >
+        Pendant votre tour, une fois avec chaque **voisin** : échangez marchandises, denrées (elles deviennent des
+        marchandises), **un** billet à ordre et, avec La Prophétie des Rois, des fragments de relique. Les accords
+        exécutés immédiatement sont contraignants ; les promesses pour plus tard ne le sont pas.
+    leadership:
+      title: "1. Commandement"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : gagnez **3 jetons Commandement**, puis dépensez de l'influence pour 1 de plus par tranche de
+        3. **Secondaire** : dépensez de l'influence pour 1 jeton par tranche de 3 (sans jeton stratégique).
+    diplomacy:
+      title: "2. Diplomatie"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : choisissez un système contenant une planète que vous contrôlez (pas Mecatol Rex) ; chaque
+        autre joueur y place un jeton Commandement de ses renforts. Puis préparez jusqu'à 2 de vos planètes épuisées.
+        **Secondaire** : préparez jusqu'à 2 de vos planètes épuisées.
+    politics:
+      title: "3. Politique"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : donnez le jeton Président à un autre joueur, piochez **2 cartes Action**, puis regardez les
+        2 premières lois et placez chacune au-dessus ou en dessous. **Secondaire** : piochez 2 cartes Action.
+    construction:
+      title: "4. Construction"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : placez 1 SDP ou 1 dock spatial sur une planète que vous contrôlez, puis 1 SDP de plus.
+        **Secondaire** : placez un jeton stratégique dans un système et placez-y 1 SDP ou 1 dock spatial sur une
+        planète que vous contrôlez.
+    construction-te:
+      title: "4. Construction (révisée)"
+      tag: Carte Stratégie
+      text: >
+        Carte de Thunder's Edge : la **principale** place des structures comme imprimé, résolue de haut en bas.
+        **Secondaire** : dépensez un jeton stratégique pour placer une structure sur une planète que vous contrôlez ;
+        le jeton n'est **pas** placé dans ce système.
+    trade:
+      title: "5. Commerce"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : gagnez **3 marchandises**, réapprovisionnez vos denrées et choisissez des joueurs qui
+        réapprovisionnent les leurs gratuitement. **Secondaire** : réapprovisionnez vos denrées.
+    warfare:
+      title: "6. Guerre"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : retirez un de vos jetons Commandement du plateau et récupérez-le, puis répartissez vos jetons.
+        **Secondaire** : utilisez la production d'1 dock spatial de votre système natal.
+    warfare-te:
+      title: "6. Guerre (révisée)"
+      tag: Carte Stratégie
+      text: >
+        Carte de Thunder's Edge : la **principale** vous permet de répartir vos jetons et d'effectuer une action
+        tactique **sans placer de jeton Commandement**, même dans un système qui contient déjà le vôtre.
+        **Secondaire** : produisez avec toutes vos unités de votre système natal.
+    technology:
+      title: "7. Technologie"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : recherchez 1 technologie, puis vous pouvez dépenser **6 ressources** pour une seconde.
+        **Secondaire** : dépensez **4 ressources** pour rechercher 1 technologie.
+    imperial:
+      title: "8. Impériale"
+      tag: Carte Stratégie
+      text: >
+        **Principale** : marquez 1 objectif public que vous remplissez maintenant, puis gagnez **1 point de victoire**
+        si vous contrôlez Mecatol Rex, sinon piochez 1 objectif secret. **Secondaire** : piochez 1 objectif secret.
+    custodians:
+      title: Prendre Mecatol Rex
+      text: >
+        Tant que le jeton Gardiens s'y trouve, dépensez **6 influence** juste avant d'engager des forces terrestres
+        sur Mecatol Rex : prenez le jeton et gagnez **1 point de victoire**. La phase politique commence dès ce tour.
+    explore:
+      title: Explorer
+      tag: La Prophétie des Rois
+      text: >
+        Quand vous prenez le contrôle d'une planète que personne ne contrôlait, piochez dans la pioche Exploration de
+        son **type** et résolvez la carte (les attachements et fragments de relique restent). Les jetons Frontière
+        s'explorent avec *Dark Energy Tap*.
+    relic:
+      title: Gagner une relique
+      tag: La Prophétie des Rois
+      text: >
+        Par une action de composant, purgez **3 fragments de relique** du même type (les fragments inconnus comptent
+        pour n'importe quel type) pour piocher une **relique**.
+    leaders:
+      title: Meneurs
+      tag: La Prophétie des Rois
+      text: >
+        **Agent** : épuisez-le pour l'utiliser, il est préparé en phase de maintenance. **Commandant** : capacité
+        permanente une fois débloqué. **Héros** : une fois débloqué, une seule utilisation puissante, puis il est
+        purgé.
+    expedition:
+      title: Expédition de Thunder's Edge
+      text: >
+        À la **fin de votre tour**, prenez une part libre en payant son coût : 5 ressources, 5 influence,
+        3 marchandises, 2 cartes Action, 1 objectif secret non rempli, ou épuiser 1 planète à spécialité
+        technologique. Votre première part vous donne votre **percée**.
+    breakthrough:
+      title: Percée et The Fracture
+      text: >
+        Quand vous gagnez votre percée et que The Fracture n'est pas en jeu, **lancez un dé** : sur **1 ou 10**, The
+        Fracture entre en jeu et vous placez des jetons Ingress.

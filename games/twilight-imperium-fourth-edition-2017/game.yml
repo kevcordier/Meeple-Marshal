@@ -1,0 +1,30 @@
+name: "Twilight Imperium: Fourth Edition"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 233078
+players: { min: 3, max: 8 }   # base game 3–6; 7–8 players need Prophecy of Kings
+duration: { min: 240, max: 480 }
+age: 14
+solo: false          # no official solo mode nor automa
+complexity: hard     # BGG weight 4.37
+melodiceUrl: null    # no verified playlist
+description: >
+  The galactic throne has stood empty for millennia. Each player leads one of the great races and
+  builds an empire through war, trade, technology and politics in the Galactic Council, completing
+  objectives to be the first to reach 10 victory points and claim the throne of Mecatol Rex.
+  By Dane Beltrami, Corey Konieczka and Christian T. Petersen (Fantasy Flight Games, 2017).
+# Facts from the BGG XML API (things 233078, 315895 and 451388).
+# Publishers: original publisher only (localized editions are listed on BGG). BGG lists no developer.
+# Rules source: Fantasy Flight Games "Learn to Play" booklet and Living Rules Reference 2.0 (09/22/20, which covers
+# Prophecy of Kings), read through the PDFs linked by RulesPal (rulespal.com/twilight-imperium-4/rulebook), the
+# Prophecy of Kings and Thunder's Edge rulebooks on RulesPal, and the RulesPal FAQ.
+released: 2017
+designers: [Dane Beltrami, Corey Konieczka, Christian T. Petersen]
+artists: [Scott Schomburg]
+publishers: [Fantasy Flight Games]
+# Tags: BGG categories (Science Fiction, Wargame, Negotiation, Economic, Space Exploration, Political) and mechanisms
+# (Dice Rolling, Trading, Action Drafting) that exist in the tag vocabulary.
+tags: [sci-fi, strategy, wargame, area-control, negotiation, trading, economic, exploration, dice]
+relations: []
+expansions:
+  - { slug: twilight-imperium-fourth-edition-prophecy-of-kings-2020, name: Prophecy of Kings, bggId: 315895 }
+  - { slug: twilight-imperium-fourth-edition-thunders-edge-2025, name: "Thunder's Edge", bggId: 451388 }
