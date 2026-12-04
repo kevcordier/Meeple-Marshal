@@ -74,11 +74,11 @@ export const automaChoices = (g: LoadedGame): AutomaChoice[] => [
   ...Object.entries(g.moduleAutomas).map(([module, a]) => ({ module, name: a.name, ...automaSeating(a) })),
 ];
 
-/** Les versions d'un jeu, une par langue de l'app. */
+/** The versions of a game, one per app language. */
 export type GameVersions = Record<Locale, LoadedGame>;
 
 export function resolveGamesDir(): string {
-  // src/games ou dist/games → racine du monorepo
+  // src/games or dist/games → monorepo root
   return process.env.GAMES_DIR || resolve(import.meta.dirname, '../../../../games');
 }
 
@@ -103,7 +103,7 @@ const cardExpansions = (c: { expansion?: string; when?: Condition }): string[] =
   ...namedExpansions(c.when),
 ];
 
-/** Callbacks appelés après chaque (re)chargement, ex. réindexation des règles. */
+/** Callbacks called after each (re)load, e.g. rules re-indexing. */
 type ReloadListener = (games: ReadonlyMap<string, GameVersions>) => void;
 
 @Injectable()
@@ -145,22 +145,22 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
     const next = new Map<string, GameVersions>();
     const errors = new Map<string, string>();
     if (!existsSync(this.dir)) {
-      this.logger.warn(`Dossier des jeux introuvable : ${this.dir}`);
+      this.logger.warn(`Games folder not found: ${this.dir}`);
     } else {
       for (const entry of readdirSync(this.dir, { withFileTypes: true })) {
         if (!entry.isDirectory() || entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
         try {
           next.set(entry.name, this.loadGame(entry.name));
         } catch (err) {
-          // Un jeu mal formé ne doit pas empêcher les autres de se charger
+          // A malformed game must not stop the others from loading
           errors.set(entry.name, (err as Error).message);
-          this.logger.error(`games/${entry.name} ignoré : ${(err as Error).message}`);
+          this.logger.error(`games/${entry.name} skipped: ${(err as Error).message}`);
         }
       }
     }
     this.games = next;
     this.loadErrors = errors;
-    this.logger.log(`${next.size} jeu(x) chargé(s) depuis ${this.dir}`);
+    this.logger.log(`${next.size} game(s) loaded from ${this.dir}`);
     for (const l of this.listeners) l(next);
   }
 
@@ -184,12 +184,12 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
       const raw = read(file);
       if (raw === undefined) return undefined;
       const data = parse(raw);
-      if (data == null) return undefined; // fichier vide ou tout en commentaires
+      if (data == null) return undefined; // empty file, or comments only
       const result = schema.safeParse(data);
       if (!result.success) throw new Error(`${file} : ${z.prettifyError(result.error)}`);
       return result.data;
     };
-    /** Règles d'un dossier ; pour un module, chapitres préfixés par son id et sections marquées. */
+    /** Rules of a folder; for a module, chapters prefixed by its id and sections marked. */
     const readRules = (sub: string, module?: string): RuleSection[] | undefined => {
       const rulesDir = join(dir, sub);
       if (!existsSync(rulesDir)) return undefined;
@@ -215,7 +215,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
     const themeCss = read('theme.css');
 
     if (setup) {
-      const previous = new Map<string, string | undefined>(); // id d'étape → réserve tirée
+      const previous = new Map<string, string | undefined>(); // step id → pool drawn
       for (const step of setup.steps) {
         if (step.choose && !setup.pools[step.choose.pool]) {
           throw new Error(`setup.yml : l'étape "${step.id}" tire dans la réserve inconnue "${step.choose.pool}"`);
@@ -235,7 +235,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
       }
     }
 
-    // Modules : modules/<id>/ pour un élément de réserve du même id
+    // Modules: modules/<id>/ for a pool item of the same id
     const modules = this.loadModules(slug, dir, setup, yml, readRules);
     for (const [id, m] of modules) {
       if (!m.automa?.extendsGame) continue;
@@ -267,7 +267,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
     const anyAutoma = !!automa || [...modules.values()].some((m) => m.automa);
     if (undeclared.length) throw new Error(`unknown expansion slug(s), not declared in game.yml: ${undeclared.join('; ')}`);
 
-    // Langues traduites : i18n/<langue>.yml (textes) et/ou rules/<langue>/*.md (règles)
+    // Translated languages: i18n/<lang>.yml (texts) and/or rules/<lang>/*.md (rules)
     const translations = new Map(
       LOCALES.filter((l) => l !== meta.lang).flatMap((l) => {
         const tr = yml(`i18n/${l}.yml`, translationYml);
@@ -337,7 +337,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         for (const w of result.warnings) this.logger.warn(`games/${slug}/${w}`);
         texts = { ...result.texts, summary: { ...result.texts.summary, locale } };
       }
-      // Étapes des modules traduites (modules/<id>/i18n/<langue>.yml)
+      // Translated module steps (modules/<id>/i18n/<lang>.yml)
       if (texts.setup?.modules) {
         const translated = Object.fromEntries(
           Object.entries(texts.setup.modules).map(([id, def]) => {
@@ -351,7 +351,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         texts = { ...texts, setup: { ...texts.setup, modules: translated } };
       }
       const rules = localizedRules.get(locale);
-      // Règles des modules : dans la langue demandée si traduites, sinon d'origine
+      // Module rules: in the requested language when translated, else the original ones
       const moduleRules = [...modules.values()].flatMap((m) => m.rules.get(locale) ?? m.rules.get(meta.lang) ?? m.baseRules);
       const moduleAutomas = Object.fromEntries(
         [...modules].flatMap(([id, m]) => {
@@ -378,8 +378,8 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
-   * Charge `modules/<id>/` : `setup.yml` (étapes greffées), `rules/*.md` (+ `rules/<langue>/`)
-   * et `i18n/<langue>.yml`. L'id du dossier doit être celui d'un élément de réserve de setup.yml.
+   * Loads `modules/<id>/`: `setup.yml` (grafted steps), `rules/*.md` (+ `rules/<lang>/`)
+   * and `i18n/<lang>.yml`. The folder id must be the id of a setup.yml pool item.
    */
   private loadModules(
     slug: string,

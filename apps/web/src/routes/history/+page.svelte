@@ -22,7 +22,7 @@
 		}
 	}
 
-	// Recharge si le pseudo ou la langue (noms des jeux) change
+	// Reloads when the username or the language (game names) changes
 	$effect(() => {
 		void i18n.locale;
 		if (user.owner) load();

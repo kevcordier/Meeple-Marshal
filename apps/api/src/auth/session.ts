@@ -4,11 +4,17 @@ import type { Request, Response } from 'express';
 
 export const SESSION_DAYS = 30;
 
-/** Value of a cookie in a `Cookie` header */
+/** Value of a cookie in a `Cookie` header; undefined when absent or badly encoded */
 export function readCookie(header: string | undefined, name: string): string | undefined {
   for (const part of header?.split(';') ?? []) {
     const eq = part.indexOf('=');
-    if (eq > 0 && part.slice(0, eq).trim() === name) return decodeURIComponent(part.slice(eq + 1).trim());
+    if (eq > 0 && part.slice(0, eq).trim() === name) {
+      try {
+        return decodeURIComponent(part.slice(eq + 1).trim());
+      } catch {
+        return undefined;
+      }
+    }
   }
   return undefined;
 }

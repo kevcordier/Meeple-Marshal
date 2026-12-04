@@ -21,18 +21,18 @@ import { PlaysStore, StoredPlay } from './plays.store.js';
 type GameNames = Pick<GameSummary, 'slug' | 'name' | 'expansions'>;
 type ScoreDef = Parameters<typeof computeScores>[0];
 
-/** Classement « 1, 1, 3 » à partir de scores libres. */
+/** "1, 1, 3" ranking from free scores. */
 function rankByScore(scores: number[], lowestWins = false): number[] {
   const sorted = [...scores].sort((a, b) => (lowestWins ? a - b : b - a));
   return scores.map((s) => sorted.indexOf(s) + 1);
 }
 
 /**
- * Totaux, classement et gagnants d'une partie :
- * - feuille de score (`values`) → calcul de score.yml, départages compris ;
- * - sinon scores libres → classement par score ;
- * - `winner` coché à la main l'emporte toujours (ex. Arnak : premier au Temple). En solo, il n'y a
- *   de victoire que cochée (contre l'automa ou l'objectif du jeu).
+ * Totals, ranking and winners of a play:
+ * - score sheet (`values`) → score.yml computation, tiebreaks included;
+ * - else free scores → ranking by score;
+ * - `winner` ticked by hand always wins (e.g. Arnak: first at the Temple). Solo, there is a
+ *   win only when ticked (against the automa or the game's goal).
  * - A winner picked among tied players (tiebreak rule applied by hand) keeps the shared rank; the other
  *   players of that tie move down by the number of winners picked in it (tie 1, 1 → winner 1, other 2).
  */
@@ -153,13 +153,18 @@ export class PlaysService {
     return this.store.deleteOwner(normalizeUsername(owner));
   }
 
-  /** Statistiques par jeu, du plus récemment joué au plus ancien. */
+  /** Statistics per game, from the most recently played to the oldest. */
   async stats(username: string, slug?: string, locale: Locale = DEFAULT_LOCALE): Promise<GameStats[]> {
     const rows = await this.store.list(normalizeUsername(username), slug);
     const names = await this.names(locale, rows.map((p) => p.slug));
     const bySlug = new Map<string, StoredPlay[]>();
-    for (const p of rows) bySlug.set(p.slug, [...(bySlug.get(p.slug) ?? []), p]);
-    return [...bySlug.entries()].map(([s, list]) => gameStats(s, names.get(s)?.name ?? s, list));
+    for (const p of rows) {
+      const list = bySlug.get(p.slug);
+      if (list) list.push(p);
+      else bySlug.set(p.slug, [p]);
+    }
+    const lowestWins = (s: string) => !!this.games.all().get(s)?.[locale].score?.lowestWins;
+    return [...bySlug.entries()].map(([s, list]) => gameStats(s, names.get(s)?.name ?? s, list, lowestWins(s)));
   }
 
   /**
@@ -186,14 +191,18 @@ export class PlaysService {
   }
 }
 
-/** `plays` : les parties d'un même jeu, les plus récentes d'abord. */
-export function gameStats(slug: string, gameName: string, plays: StoredPlay[]): GameStats {
+/**
+ * `plays`: the plays of one game, most recent first. The best scores are the lowest ones when the
+ * game's lowest score wins (score.yml `lowestWins`).
+ */
+export function gameStats(slug: string, gameName: string, plays: StoredPlay[], lowestWins = false): GameStats {
+  const better = (a: number, b: number) => (lowestWins ? a < b : a > b);
   const players = new Map<string, PlayerStats & { sum: number; scored: number }>();
   let highScore: GameStats['highScore'];
 
   for (const play of plays) {
     for (const p of play.players) {
-      // Même joueur quelle que soit la casse ; on garde l'orthographe la plus récente
+      // Same player whatever the case; the most recent spelling is kept
       const key = p.name.toLocaleLowerCase();
       const s = players.get(key) ?? { name: p.name, plays: 0, wins: 0, sum: 0, scored: 0 };
       s.plays++;
@@ -201,8 +210,8 @@ export function gameStats(slug: string, gameName: string, plays: StoredPlay[]): 
       if (typeof p.score === 'number') {
         s.sum += p.score;
         s.scored++;
-        s.bestScore = Math.max(s.bestScore ?? -Infinity, p.score);
-        if (!highScore || p.score > highScore.score) {
+        if (s.bestScore === undefined || better(p.score, s.bestScore)) s.bestScore = p.score;
+        if (!highScore || better(p.score, highScore.score)) {
           highScore = { name: p.name, score: p.score, playedAt: play.playedAt.toISOString() };
         }
       }

@@ -99,12 +99,18 @@ export interface StoredLibrary {
   /** Rows (`GameRecord.id`) owned on BGG */
   owned: number[];
   manual: ManualSelection;
+  /** Favourite game slugs, owned or not */
+  favorites: string[];
 }
+
+/** The lists of a library a user edits by hand */
+export type LibraryLists = Pick<StoredLibrary, 'manual' | 'favorites'>;
 
 export const emptyLibrary = (username: string): StoredLibrary => ({
   username,
   owned: [],
   manual: { games: [], expansions: {} },
+  favorites: [],
 });
 
 export interface GameQuery {
@@ -137,7 +143,7 @@ export interface RelationRecord {
   other: GameRecord;
 }
 
-/** Token d'injection : implémenté en mémoire ou sur PostgreSQL (Drizzle). */
+/** Injection token: implemented in memory or on PostgreSQL (Drizzle). */
 export abstract class LibraryStore {
   /**
    * False for a storage emptied at every start (in memory): it is filled from `games/` at start-up, since no seed
@@ -147,7 +153,11 @@ export abstract class LibraryStore {
   abstract get(username: string): Promise<StoredLibrary | undefined>;
   /** Replaces the games owned on BGG by a user */
   abstract replaceOwned(username: string, ids: number[], syncedAt: Date): Promise<void>;
-  abstract saveManual(username: string, manual: ManualSelection): Promise<void>;
+  /**
+   * Replaces the manual selection and favourites of a user by `change(current)`, atomically: two concurrent updates
+   * never lose one another (read and write under a row lock)
+   */
+  abstract updateLists(username: string, change: (current: LibraryLists) => LibraryLists): Promise<void>;
   /** Deletes a library (its owned games and manual selection) */
   abstract deleteLibrary(username: string): Promise<void>;
   /** Games matching any of the given ids, BGG ids or slugs */
@@ -207,9 +217,10 @@ export class MemoryLibraryStore extends LibraryStore {
     this.data.set(username, { ...lib, owned: [...ids], syncedAt });
   }
 
-  async saveManual(username: string, manual: ManualSelection) {
+  async updateLists(username: string, change: (current: LibraryLists) => LibraryLists) {
     const lib = this.data.get(username) ?? emptyLibrary(username);
-    this.data.set(username, { ...lib, manual: structuredClone(manual) });
+    const { manual, favorites } = change(structuredClone({ manual: lib.manual, favorites: lib.favorites }));
+    this.data.set(username, { ...lib, manual: structuredClone(manual), favorites: [...favorites] });
   }
 
   async deleteLibrary(username: string) {

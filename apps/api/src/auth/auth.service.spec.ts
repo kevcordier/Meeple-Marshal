@@ -69,6 +69,17 @@ describe('AuthService', () => {
     expect(mailer.sent).toHaveLength(2);
   });
 
+  it('sends at most 10 links per client IP per 10 minutes, whatever the addresses, silently', async () => {
+    const { mailer, auth, advance } = setup();
+    for (let i = 0; i < 11; i++) await auth.requestLink(`p${i}@example.org`, 'en', undefined, '203.0.113.7');
+    expect(mailer.sent).toHaveLength(10);
+    await auth.requestLink('other@example.org', 'en', undefined, '198.51.100.1');
+    expect(mailer.sent).toHaveLength(11);
+    advance(10 * 60_000);
+    await auth.requestLink('p10@example.org', 'en', undefined, '203.0.113.7');
+    expect(mailer.sent).toHaveLength(12);
+  });
+
   it('expires and closes sessions', async () => {
     const { auth, tokenOf, advance } = setup();
     await auth.requestLink('a@example.org');
@@ -122,6 +133,7 @@ describe('AuthService', () => {
 describe('session token', () => {
   it('reads the cookie, else the bearer header', () => {
     expect(readCookie('a=1; ubc_session=abc%3D; b=2', 'ubc_session')).toBe('abc=');
+    expect(readCookie('ubc_session=%E0', 'ubc_session')).toBeUndefined();
     const req = (headers: Record<string, string>) => ({ headers }) as never;
     expect(sessionToken(req({ cookie: 'ubc_session=xyz' }))).toBe('xyz');
     expect(sessionToken(req({ authorization: 'Bearer tok' }))).toBe('tok');

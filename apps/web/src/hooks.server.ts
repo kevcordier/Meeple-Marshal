@@ -4,7 +4,7 @@ import { LOCALE_COOKIE } from '#lib/i18n/cookie.ts';
 
 const apiUrl = process.env.API_URL ?? 'http://localhost:3310';
 
-/** Langue : choix mémorisé (cookie), sinon celle du navigateur (Accept-Language), sinon anglais. */
+/** Language: saved choice (cookie), else the browser's (Accept-Language), else English. */
 export const handle: Handle = async ({ event, resolve }) => {
 	const saved = event.cookies.get(LOCALE_COOKIE);
 	const locale = isLocale(saved) ? saved : negotiateLocale(event.request.headers.get('accept-language'));
@@ -12,7 +12,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	return resolve(event, { transformPageChunk: ({ html }) => html.replace('%lang%', locale) });
 };
 
-/** Côté serveur, les fetch('/api/…') des load partent directement vers l'API NestJS, dans la langue de la page. */
+/** Server side, the fetch('/api/…') of the loads go straight to the NestJS API, in the language of the page. */
 export const handleFetch: HandleFetch = async ({ event, request, fetch }) => {
 	const url = new URL(request.url);
 	if (url.origin === event.url.origin && url.pathname.startsWith('/api/')) {

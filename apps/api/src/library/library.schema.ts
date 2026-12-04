@@ -16,6 +16,7 @@ export const libraries = pgTable('libraries', {
   username: text('username').primaryKey(),
   syncedAt: timestamp('synced_at', { withTimezone: true }),
   manual: jsonb('manual').$type<ManualSelection>().notNull().default({ games: [], expansions: {} }),
+  favorites: text('favorites').array().notNull().default([]),
 });
 
 /** Complexity of a game: game.yml `complexity`, else derived from the BGG average weight */

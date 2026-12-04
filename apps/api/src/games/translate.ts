@@ -1,7 +1,7 @@
 import type { AutomaDef, GameSummary, PlayAidDef, ScoreDef, SetupDef } from '@ubc/shared';
 import type { AutomaTexts, TranslationYml } from './games.schemas.js';
 
-/** Textes d'un jeu dans une langue donnée (sans les règles, gérées à part). */
+/** Texts of a game in a given language (without the rules, handled apart). */
 export interface GameTexts {
   summary: GameSummary;
   description?: string;
@@ -11,7 +11,7 @@ export interface GameTexts {
   automa?: AutomaDef;
 }
 
-/** Pour une table `id → textes`, signale les ids traduits qui n'existent pas dans le jeu. */
+/** For an `id → texts` table, reports the translated ids that do not exist in the game. */
 function checkIds(where: string, known: Iterable<string>, translated: object | undefined, warnings: string[]) {
   if (!translated) return;
   const ids = new Set(known);
@@ -19,9 +19,9 @@ function checkIds(where: string, known: Iterable<string>, translated: object | u
 }
 
 /**
- * Superpose une traduction aux textes d'origine. Les ids, conditions, barèmes, etc.
- * restent ceux des fichiers d'origine ; seuls les textes changent.
- * Renvoie les avertissements (ids traduits qui n'existent pas) pour aider l'auteur.
+ * Overlays a translation on the original texts. Ids, conditions, scales, etc.
+ * stay those of the original files; only the texts change.
+ * Returns the warnings (translated ids that do not exist) to help the author.
  */
 export function applyTranslation(base: GameTexts, tr: TranslationYml, file: string): { texts: GameTexts; warnings: string[] } {
   const warnings: string[] = [];
@@ -43,7 +43,7 @@ export function applyTranslation(base: GameTexts, tr: TranslationYml, file: stri
     checkIds(`${file} setup.pools`, Object.keys(base.setup.pools), pools, warnings);
     checkIds(`${file} setup.steps`, base.setup.steps.map((s) => s.id), tr.setup?.steps, warnings);
     texts.setup = {
-      ...base.setup, // modules : traduits à part (modules/<id>/i18n/)
+      ...base.setup, // modules: translated apart (modules/<id>/i18n/)
       pools: Object.fromEntries(
         Object.entries(base.setup.pools).map(([poolId, items]) => {
           checkIds(`${file} setup.pools.${poolId}`, items.map((i) => i.id), pools[poolId], warnings);

@@ -523,7 +523,13 @@ export class LibraryService implements OnModuleInit {
     }
 
     items.sort((a, b) => byRank(a, b) || a.name.localeCompare(b.name, locale));
-    return { username: lib.username, syncedAt: lib.syncedAt?.toISOString(), items, ownedExpansions };
+    return {
+      username: lib.username,
+      syncedAt: lib.syncedAt?.toISOString(),
+      items,
+      ownedExpansions,
+      favorites: lib.favorites,
+    };
   }
 
   /**
@@ -719,14 +725,16 @@ export class LibraryService implements OnModuleInit {
       const latest = new Date(Math.max(...dates.map((d) => d.getTime())));
       await this.store.replaceOwned(key, [...new Set([...dst.owned, ...src.owned])], latest);
     }
-    const manual: ManualSelection = {
-      games: [...new Set([...dst.manual.games, ...src.manual.games])].sort(),
-      expansions: structuredClone(dst.manual.expansions),
-    };
-    for (const [slug, ids] of Object.entries(src.manual.expansions)) {
-      manual.expansions[slug] = [...new Set([...(manual.expansions[slug] ?? []), ...ids])];
-    }
-    await this.store.saveManual(key, manual);
+    await this.store.updateLists(key, (lists) => {
+      const manual: ManualSelection = {
+        games: [...new Set([...lists.manual.games, ...src.manual.games])].sort(),
+        expansions: lists.manual.expansions,
+      };
+      for (const [slug, ids] of Object.entries(src.manual.expansions)) {
+        manual.expansions[slug] = [...new Set([...(manual.expansions[slug] ?? []), ...ids])];
+      }
+      return { manual, favorites: [...new Set([...lists.favorites, ...src.favorites])].sort() };
+    });
     await this.store.deleteLibrary(src.username);
   }
 
@@ -755,8 +763,8 @@ export class LibraryService implements OnModuleInit {
   }
 
   /**
-   * Adds/removes a supported game (a `games` row with catalogue data) to/from the manual selection, and sets the
-   * owned expansions picked by hand.
+   * Adds/removes a game (a `games` row of kind `game`, supported or only known from BGG) to/from the manual selection,
+   * and sets the owned expansions picked by hand (supported games only).
    */
   async setManual(
     username: string,
@@ -768,21 +776,38 @@ export class LibraryService implements OnModuleInit {
     await this.catalogSync;
     const key = normalizeUsername(username);
     const [row] = await this.store.findGames({ slugs: [slug] });
-    if (!row?.catalog) throw new AppException(HttpStatus.NOT_FOUND, 'gameNotFound', { slug });
-    const known = new Set(row.catalog.expansions.map((e) => e.slug));
+    if (row?.kind !== 'game') throw new AppException(HttpStatus.NOT_FOUND, 'gameNotFound', { slug });
+    const known = new Set(row.catalog?.expansions.map((e) => e.slug));
     const unknown = expansions?.filter((e) => !known.has(e)) ?? [];
     if (unknown.length) throw new AppException(HttpStatus.NOT_FOUND, 'unknownExpansions', { slug, ids: unknown.join(', ') });
-    const lib = (await this.store.get(key)) ?? emptyLibrary(key);
-    const manual: ManualSelection = structuredClone(lib.manual);
-    const set = new Set(manual.games);
-    const added = owned && !set.has(slug);
-    if (owned) set.add(slug);
-    else set.delete(slug);
-    manual.games = [...set].sort();
-    if (expansions) manual.expansions[slug] = expansions;
-    if (!owned) delete manual.expansions[slug];
-    await this.store.saveManual(key, manual);
+    let added = false;
+    await this.store.updateLists(key, ({ manual, favorites }) => {
+      const set = new Set(manual.games);
+      added = owned && !set.has(slug);
+      if (owned) set.add(slug);
+      else set.delete(slug);
+      manual.games = [...set].sort();
+      if (expansions) manual.expansions[slug] = expansions;
+      if (!owned) delete manual.expansions[slug];
+      return { manual, favorites };
+    });
     if (added) await this.popularity.record('library', [slug]);
     return this.get(key, locale);
   }
+
+  /** Marks a game (any `games` row of kind `game` with a game id, owned or not) as a favourite, or unmarks it */
+  async setFavorite(username: string, id: string, favorite: boolean, locale?: Locale): Promise<Library> {
+    await this.catalogSync;
+    const key = normalizeUsername(username);
+    const [row] = await this.store.findGames({ slugs: [id] });
+    if (!row || row.kind !== 'game') throw new AppException(HttpStatus.NOT_FOUND, 'gameNotFound', { slug: id });
+    await this.store.updateLists(key, ({ manual, favorites }) => {
+      const set = new Set(favorites);
+      if (favorite) set.add(id);
+      else set.delete(id);
+      return { manual, favorites: [...set].sort() };
+    });
+    return this.get(key, locale);
+  }
+
 }

@@ -213,7 +213,7 @@ function thingDetails(t: XmlThing): ThingDetails {
 /** Maximum ids per `thing` request accepted by BGG */
 export const THING_BATCH = 20;
 
-/** Client minimal de l'API XML de BoardGameGeek (collection d'un utilisateur). */
+/** Minimal client of the BoardGameGeek XML API (a user's collection). */
 @Injectable()
 export class BggClient {
   private readonly logger = new Logger(BggClient.name);
@@ -225,8 +225,10 @@ export class BggClient {
     parseAttributeValue: false,
     isArray: (name) => name === 'item' || name === 'error' || name === 'link' || name === 'rank',
   });
-  /** Pause between two `thing` requests, to stay under BGG's rate limit */
-  thingPauseMs = 1000;
+  /** Pause between two BGG requests of the whole process (every sync and import), to stay under BGG's rate limit */
+  pauseMs = 1000;
+  /** Tail of the queue of BGG requests: one at a time, `pauseMs` apart */
+  private queue: Promise<unknown> = Promise.resolve();
 
   async fetchCollection(username: string): Promise<BggItem[]> {
     const [games, expansions] = await Promise.all([
@@ -240,11 +242,10 @@ export class BggClient {
     return items.map((i) => ({ ...i, ...details.get(i.bggId!) }));
   }
 
-  /** Details of BGG things, `THING_BATCH` ids per request, one request at a time */
+  /** Details of BGG things, `THING_BATCH` ids per request */
   async fetchThings(ids: number[]): Promise<Map<number, ThingDetails>> {
     const details = new Map<number, ThingDetails>();
     for (let i = 0; i < ids.length; i += THING_BATCH) {
-      if (i > 0) await sleep(this.thingPauseMs);
       const batch = ids.slice(i, i + THING_BATCH);
       const xml = await this.get(`${BASE}/thing?id=${batch.join(',')}&stats=1`, 'things');
       for (const [id, d] of this.parseThings(xml)) details.set(id, d);
@@ -270,7 +271,7 @@ export class BggClient {
     for (let attempt = 1; attempt <= 6; attempt++) {
       let res: Response;
       try {
-        res = await fetch(url, { headers, signal: AbortSignal.timeout(15_000) });
+        res = await this.queued(() => fetch(url, { headers, signal: AbortSignal.timeout(15_000) }));
       } catch (err) {
         throw bad('bggUnreachable', { error: (err as Error).message });
       }
@@ -286,6 +287,14 @@ export class BggClient {
       return res.text();
     }
     throw bad('bggTimeout');
+  }
+
+  /** Runs `request` once the earlier BGG requests are done and `pauseMs` has passed (a failure does not stop the queue) */
+  private queued<T>(request: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(request);
+    const pause = () => sleep(this.pauseMs);
+    this.queue = run.then(pause, pause);
+    return run;
   }
 
   parse(xml: string, kind: LibraryItemKind, username: string): LibraryItem[] {

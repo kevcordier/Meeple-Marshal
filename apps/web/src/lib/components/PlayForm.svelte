@@ -9,7 +9,7 @@
 	import { untrack } from 'svelte';
 
 	/**
-	 * Saisie libre d'une partie (sans feuille de score) : noms, score facultatif, gagnant.
+	 * Free entry of a play (without score sheet): names, optional score, winner.
 	 * `from`: the game just played on the Play page, its players, expansions and timer prefill the form.
 	 */
 	let { game, from, onsaved }: { game: GameDetail; from?: GameSession; onsaved?: (play: Play) => void } = $props();
@@ -19,7 +19,7 @@
 		score: undefined as number | undefined,
 		winner: false
 	});
-	// Valeurs initiales seulement : le parent recrée le formulaire ({#key}) quand on change de jeu
+	// Initial values only: the parent recreates the form ({#key}) when the game changes
 	const played = untrack(() => from);
 	let players = $state(
 		played

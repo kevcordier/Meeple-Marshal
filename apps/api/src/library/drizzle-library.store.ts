@@ -1,5 +1,5 @@
 import { OnModuleDestroy } from '@nestjs/common';
-import type { BggDetails, BggLink, GameRelationType, Locale, ManualSelection } from '@ubc/shared';
+import type { BggDetails, BggLink, GameRelationType, Locale } from '@ubc/shared';
 import { and, asc, eq, inArray, isNotNull, isNull, max, ne, notExists, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
@@ -24,6 +24,7 @@ import {
   expansionRecord,
   type GameQuery,
   type GameRecord,
+  type LibraryLists,
   LibraryStore,
   type RelationLink,
   type RelationRecord,
@@ -158,6 +159,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
       username,
       syncedAt: nullable(lib.syncedAt),
       manual: lib.manual,
+      favorites: lib.favorites,
       owned: owned.map((o) => o.itemId),
     };
   }
@@ -174,11 +176,17 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
     });
   }
 
-  async saveManual(username: string, manual: ManualSelection) {
-    await this.db
-      .insert(libraries)
-      .values({ username, manual })
-      .onConflictDoUpdate({ target: libraries.username, set: { manual } });
+  async updateLists(username: string, change: (current: LibraryLists) => LibraryLists) {
+    await this.db.transaction(async (tx) => {
+      await tx.insert(libraries).values({ username }).onConflictDoNothing();
+      const [current] = await tx
+        .select({ manual: libraries.manual, favorites: libraries.favorites })
+        .from(libraries)
+        .where(eq(libraries.username, username))
+        .for('update');
+      const { manual, favorites } = change(current);
+      await tx.update(libraries).set({ manual, favorites }).where(eq(libraries.username, username));
+    });
   }
 
   async deleteLibrary(username: string) {

@@ -653,3 +653,37 @@
 - Verified: see EVALS 2026-12-03 "Add Star Wars: Rebellion".
 - Open / to pick up: localized in-game terms and card names not checked against the fr/de/es rulebooks (card names
   left in English); not looked at in the browser; `pnpm db:seed` needed on a database-backed install.
+
+### 2026-12-03 — Favourites and ⋮ game menu
+- Done: favourites (`Library.favorites`, `PUT /library/:username/favorites/:id`), manual add/remove for every game,
+  `GameActionsMenu` in the game list and the game page (favourite, My library, end the game in progress), "Favorites"
+  filter, i18n en/fr/de/es, tests (ADR-044).
+- Verified: see EVALS 2026-12-03 "Favourites, My library actions and ⋮ game menu".
+- Open / to pick up: run `pnpm db:push` on database-backed installs; not tested signed in or on PostgreSQL.
+
+### 2026-12-04 — Add Twilight Imperium: Fourth Edition
+- Done: `games/twilight-imperium-fourth-edition-2017/` (game, setup with first-game / complete setup and 10/14-point
+  track, score by VP source, play aids with the 8 strategy cards, 8 rule chapters) with Prophecy of Kings (315895) and
+  Thunder's Edge (451388); en/fr/de/es. No automa (no official solo mode); Twilight Codex only mentioned.
+- Verified: see EVALS 2026-12-04 "Add Twilight Imperium: Fourth Edition".
+- Open / to pick up: localized terms not checked against the fr/de/es rulebooks; Thunder's Edge names (factions,
+  revised Construction/Warfare exact text) kept in English or summarized; no faction pool for complete setup (players
+  choose freely); `pnpm db:seed` needed on a database-backed install; not looked at in the browser.
+
+### 2026-12-04 — Audit fixes 1-4
+- Done: ponytail repo audit, then fixes 1-4 (BLK-030 / LRN-030): admin-only `POST /games/reload`, sign-in links
+  limited per client IP (+ `TRUST_PROXY`), atomic `LibraryStore.updateLists`, `lowestWins` in play stats; tests.
+- Verified: see EVALS 2026-12-04 "Audit fixes 1-4".
+- Open / to pick up: audit findings 5-10 (BGG calls not serialized across syncs, non-atomic BGG username claim, cookie
+  decode 500, O(n²) stats grouping, empty `apps/web/src/hooks.ts`, French comments); set `TRUST_PROXY` on deploy.
+
+### 2026-12-04 — Audit fixes 5-10
+- Done: BGG requests queued process-wide, race-safe and re-runnable BGG username claim, cookie decode guard, stats
+  grouping, `apps/web/src/hooks.ts` deleted, French comments/logs translated (BLK-031 / LRN-031).
+- Verified: see EVALS 2026-12-04 "Audit fixes 5-10".
+- Open / to pick up: a large BGG sync still holds one HTTP request for minutes (background job like the BGG import
+  would fix it); set `TRUST_PROXY` on deploy; nothing committed yet.
+
+## 2026-12-04 — GCP deployment
+- SvelteKit `/api` relay (ADR-046), docs/DEPLOY-GCP.md, first deploy on Cloud Run (`ubc-api`, `ubc-web`) with Neon.
+- Fixed BLK-033 (unreadable game files in the API image). Next: SMTP secret, custom domain, check client IP.

@@ -79,6 +79,12 @@
     run(() => api().setOwned(user.owner, slug, !owned(slug)));
   }
 
+  const favorite = (id: string) => !!library?.favorites.includes(id);
+
+  function toggleFavorite(id: string) {
+    run(() => api().setFavorite(user.owner, id, !favorite(id)));
+  }
+
   function toggleExpansion(slug: string, id: string) {
     const current = new Set(ownedExp(slug));
     current.has(id) ? current.delete(id) : current.add(id);
@@ -97,9 +103,11 @@
     known?: LibraryItem;
   }
 
-  type Filter = "all" | "collection" | "supported";
+  type Filter = "all" | "collection" | "supported" | "favorites";
   const FILTERS: Filter[] = $derived(
-    scope === "all" ? ["all", "collection", "supported"] : ["all", "supported"],
+    scope === "all"
+      ? ["all", "collection", "supported", "favorites"]
+      : ["all", "supported", "favorites"],
   );
   let filter = $state<Filter>("all");
 
@@ -307,7 +315,9 @@
             ? !!e.item
             : filter === "supported"
               ? !!e.game
-              : true) &&
+              : filter === "favorites"
+                ? favorite(gameId(e) ?? "")
+                : true) &&
           (!q || fold(e.name).includes(q)) &&
           matches(e),
       )
@@ -628,6 +638,7 @@
     {@const item = entry.item ?? entry.known}
     {@const weight = item?.weight ?? game?.complexity}
     {@const rank = item?.rank ?? game?.bggRank}
+    {@const id = gameId(entry)}
     {@const href = game
       ? `/games/${game.slug}`
       : (item?.id ?? item?.bggId)
@@ -686,6 +697,17 @@
       {#if entry.item}
         <span class="muted">✓ {t("library.inCollection")}</span>
       {/if}
+      {#if user.owner && library && id}
+        <button
+          type="button"
+          class="ghost favorite"
+          aria-pressed={favorite(id)}
+          aria-label={t("library.favorite")}
+          title={t("library.favorite")}
+          disabled={loading}
+          onclick={() => toggleFavorite(id)}>{favorite(id) ? "★" : "☆"}</button
+        >
+      {/if}
     </article>
   {/each}
 </div>
@@ -703,6 +725,14 @@
 {/if}
 
 <style>
+  .favorite {
+    align-self: flex-start;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .favorite[aria-pressed="true"] {
+    color: var(--accent);
+  }
   .more {
     display: flex;
     flex-direction: column;

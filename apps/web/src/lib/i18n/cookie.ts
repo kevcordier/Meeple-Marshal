@@ -1,2 +1,2 @@
-/** Cookie qui mémorise la langue choisie (lue côté serveur pour le rendu SSR). */
+/** Cookie that saves the chosen language (read server side for the SSR rendering). */
 export const LOCALE_COOKIE = 'ubc-locale';

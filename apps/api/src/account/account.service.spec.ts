@@ -82,6 +82,29 @@ describe('AccountService', () => {
     await expect(account.update(bob, { bggUsername: 'KEVIN' })).rejects.toMatchObject({ key: 'bggUsernameTaken' });
   });
 
+  it('answers 409 when another account links the same username between the check and the save', async () => {
+    const { account, auth, alice, bob } = await setup();
+    const save = auth.saveUser.bind(auth);
+    // Bob's link lands first; the database then refuses Alice's (unique index)
+    vi.spyOn(auth, 'saveUser').mockImplementationOnce(async () => {
+      await save({ ...bob, bggUsername: 'kevin' });
+      throw new Error('duplicate key value violates unique constraint "users_bgg_username_unique"');
+    });
+    await expect(account.update(alice, { bggUsername: 'kevin' })).rejects.toMatchObject({ key: 'bggUsernameTaken' });
+  });
+
+  it('completes a claim whose move failed halfway when the username is linked again', async () => {
+    const { account, library, plays, alice } = await setup();
+    await library.setManual('kevin', slug, true);
+    await plays.add('kevin', { slug, players: [{ name: 'Kevin', score: 10 }] });
+    vi.spyOn(plays, 'moveOwner').mockRejectedValueOnce(new Error('connection lost'));
+    await expect(account.update(alice, { bggUsername: 'kevin' })).rejects.toThrow('connection lost');
+    const linked = await account.update({ ...alice, bggUsername: 'kevin' }, { bggUsername: 'kevin' });
+    expect(linked.bggUsername).toBe('kevin');
+    expect(await plays.list(`user:${alice.id}`)).toHaveLength(1);
+    expect(await plays.list('kevin')).toEqual([]);
+  });
+
   it('deletes the account with its library and plays', async () => {
     const { account, auth, library, plays, alice } = await setup();
     const owner = `user:${alice.id}`;

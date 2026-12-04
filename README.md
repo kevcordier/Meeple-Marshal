@@ -29,17 +29,46 @@ pnpm dev                 # API on :3310, front end on :5310 (proxies /api)
 
 For BGG sync, set `BGG_API_TOKEN` (the BGG XML API now requires an application token).
 
-## Adding a game
+### Production
 
 ```sh
-pnpm new-game azul-2017 "Azul"
+pnpm build
+pnpm --filter api start:prod &
+ORIGIN=https://example.org node apps/web/build &
 ```
 
-Then fill in `games/azul/`: `game.yml` (including `bggId` to link it with the BGG collection), `setup.yml`, `score.yml`,
-`automa.yml` for solo mode, `play.yml` for in-game aids, `rules/*.md`, `theme.css`, and optional translations `i18n/<lang>.yml` +
-`rules/<lang>/` (see `games/README.md`). Game files are written in English with English ids. In dev, the API reloads
-the folder on every change. Games are listed from the database only: a new folder is added to it at start-up or on reload;
-an existing row is never updated by the API, run `pnpm db:seed` to overwrite it with an edited folder.
+In production the browser calls `/api` on the web origin and the SvelteKit server relays it to `API_URL`
+([apps/web/src/routes/api/[...path]/+server.ts](apps/web/src/routes/api/[...path]/+server.ts)): only the web needs to
+be public. Set `WEB_URL=https://example.org` (API) and, behind a reverse proxy, `TRUST_PROXY` (API) plus the
+adapter-node `ADDRESS_HEADER=x-forwarded-for` / `XFF_DEPTH` (web) so the API sees the real client IP.
+Google Cloud (Cloud Run + Neon): [docs/DEPLOY-GCP.md](docs/DEPLOY-GCP.md).
+
+The apps can also run in Docker ([apps/api/Dockerfile](apps/api/Dockerfile), [apps/web/Dockerfile](apps/web/Dockerfile),
+built from the repo root; the API image ships `games/`):
+
+```sh
+pnpm db:up && pnpm db:push               # tables, from the host
+docker compose --profile app up -d --build
+```
+
+## Adding a game
+
+With Claude Code, run the `/add-game <Game name> [bgg id or url] [rulebook path]` skill: it scaffolds the folder, writes
+the content and its fr / de / es translations, then checks that the API loads it. By hand:
+
+```sh
+pnpm new-game azul-2017 "Azul"   # slug = English name in kebab-case + first release year
+```
+
+This copies [games/_template/](games/_template/) to `games/azul-2017/`. Then fill in `game.yml` (`released` must match
+the slug's year; `bggId` links it with the BGG collection and its thumbnail), and the optional `setup.yml`, `score.yml`,
+`play.yml` (in-game aids), `automa.yml` (solo mode), `rules/*.md`, `theme.css`, `modules/<id>/`, and translations
+`i18n/<lang>.yml` + `rules/<lang>/`. The format is described in [games/README.md](games/README.md). Game files are
+written in English with English ids; a game that fails to load is skipped and its error logged by the API.
+
+In dev, the API reloads `games/` on every change (`GAMES_WATCH`, on outside production). Games are listed from the
+database only: a new folder is inserted at start-up or on reload (`POST /api/games/reload`, admins only); an existing
+row is never updated by the API, run `pnpm db:seed` to overwrite it with an edited `game.yml`.
 
 ## Languages
 
@@ -64,6 +93,7 @@ an existing row is never updated by the API, run `pnpm db:seed` to overwrite it 
 | GET | `/api/library/:username` | Library (BGG + manual selection), read from the database only (`games`) |
 | POST | `/api/library/:username/sync` | Import the BGG collection, with the full BGG data of every game and expansion |
 | PUT | `/api/library/:username/games/:slug` | `{ owned, expansions? }` |
+| PUT | `/api/library/:username/favorites/:id` | `{ favorite }`: marks a game (`LibraryItem.id`, owned or not) as a favourite or unmarks it; the library's `favorites` lists their ids |
 | GET | `/api/bgg/items` | Every BGG game of `games` the app does not support (imported or synced), best rank first |
 | GET | `/api/bgg/items/:bggId` | A game or expansion of `games` (supported by the app or not), with its full BGG data (`bgg`: description, credits, categories, families, ratings…) and its related games (`relations`); 404 when unknown |
 | POST | `/api/bgg/imports` | Admins only: start importing a BGG game into `games` (`{ bggId }`, 202 + job; 401 / 403) |
@@ -76,7 +106,7 @@ an existing row is never updated by the API, run `pnpm db:seed` to overwrite it 
 | GET | `/api/plays/:username/stats?game=` | Per-game stats: plays, play time, high score, wins/best/average per player |
 | GET | `/api/popularity?period=week\|month\|all` | Popularity scores (play ×5, library add ×3, page view ×1) over the last 7 days, 30 days or all time; games with at least one event, highest first |
 | POST | `/api/popularity/:id/view` | Counts an opening of the page of game `:id` (204) |
-| POST | `/api/games/reload` | Reload `games/` (companion content); inserts the new games into the database; returns the supported games. Changes to an existing game's `game.yml` need `pnpm db:seed` |
+| POST | `/api/games/reload` | Reload `games/` (companion content); inserts the new games into the database; returns the supported games. Changes to an existing game's `game.yml` need `pnpm db:seed`. Admins only |
 | POST | `/api/auth/link` | `{ email, next? }` → emails a single-use sign-in link (always 204; logged when `SMTP_URL` is unset) |
 | POST | `/api/auth/verify` | `{ token }` → account, sets the httpOnly `ubc_session` cookie (account created on first sign-in) |
 | POST | `/api/auth/logout` | Closes the session |
@@ -97,7 +127,3 @@ pnpm check   # svelte-check
 pnpm db:compact-popularity   # with PostgreSQL: fold popularity events older than 30 days into totals
                              # (scores unchanged; run periodically, e.g. a daily cron; --keep-days N, N >= 30)
 ```
-
-## Next steps
-
-- api/web Dockerfiles for hosting

@@ -64,7 +64,7 @@ describe('SetupService (Lost Ruins of Arnak)', () => {
     });
     const ids = r.steps.map((s) => s.id);
     expect(r.modules).toEqual(['waterfall']);
-    // sans `after` : juste après l'étape qui a tiré le module ; avec `after: sites` : après les sites
+    // without `after`: right after the step that drew the module; with `after: sites`: after the sites
     expect(ids.indexOf('waterfall--cataracts')).toBe(ids.indexOf('temple') + 1);
     expect(ids.indexOf('waterfall--hidden-site')).toBe(ids.indexOf('sites') + 1);
     const hidden = r.steps.find((s) => s.id === 'waterfall--hidden-site')!;

@@ -21,7 +21,7 @@ import { LibraryStore, MemoryLibraryStore } from './library.store.js';
       useFactory: () => {
         const url = process.env.DATABASE_URL;
         if (url) return new DrizzleLibraryStore(url);
-        new Logger('LibraryModule').warn('DATABASE_URL absent : bibliothèques stockées en mémoire');
+        new Logger('LibraryModule').warn('DATABASE_URL not set: libraries kept in memory');
         return new MemoryLibraryStore();
       },
     },

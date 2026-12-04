@@ -717,3 +717,39 @@
   (`apps/web/src/lib/robots.ts`), kept in `GameSession.bots` (aligned with `players`): they play in the turn order and
   are on the score sheet, while the setup, aids and deck count humans only (`humanCount`); per-player choices are for
   humans only; remembered names skip them.
+### ADR-044 — Caddy reverse proxy (superseded by ADR-045)
+- Context: in production the browser calls `/api/…` on the web origin, but only the Vite dev server proxies it;
+  the adapter-node server has no `/api` routes.
+- Decision: a root `Caddyfile` (`/api/*` → API, rest → SvelteKit server, automatic HTTPS, compression) run by a
+  `caddy` service in `docker-compose.yml` under the `proxy` profile (`pnpm proxy:up`); upstreams default to the apps
+  on the host (`host.docker.internal`), overridable with `API_UPSTREAM` / `WEB_UPSTREAM`.
+- Consequences: + one public origin, no CORS, TLS handled. − behind it, `TRUST_PROXY=1`, `WEB_URL` and the web `ORIGIN` must be set.
+- Update (Dockerfiles): `apps/api/Dockerfile` and `apps/web/Dockerfile` (multi-stage, node:22-alpine, built from the
+  repo root, `pnpm deploy --prod --legacy` for the runtime deps; the API image keeps the repo layout so `games/` is at
+  `/app/games`). `api` and `web` compose services under the `app` profile; Caddy reaches them with
+  `API_UPSTREAM=api:3310 WEB_UPSTREAM=web:3000`. Table creation (`db:push`, drizzle-kit is a dev dependency) stays a
+  host step.
+
+### ADR-045 — Remove Caddy from the project
+- Context: the bundled Caddy proxy (ADR-044) is not wanted in the repo.
+- Decision: `Caddyfile`, the `caddy` compose service and volumes, `pnpm proxy:up` and the `SITE_ADDRESS` /
+  `API_UPSTREAM` / `WEB_UPSTREAM` variables are removed.
+- Consequences: − production needs an external reverse proxy routing `/api/*` to the API (port 3310) and the rest to
+  the SvelteKit server (port 3000); the adapter-node server does not forward browser `/api` calls. Dev is unchanged
+  (Vite proxies `/api`).
+
+### ADR-046 — SvelteKit relays /api in production; GCP deployment on Cloud Run
+- Context: deploying to GCP; a same-origin `/api` is needed (ADR-045) and the session cookie `ubc_session` must pass.
+  A GCP HTTPS load balancer costs ~18 €/month; Firebase Hosting strips every cookie except `__session`.
+- Decision: `apps/web/src/routes/api/[...path]/+server.ts` relays browser `/api/*` calls to `API_URL` (sets
+  `X-Forwarded-For` from `getClientAddress()`). Web and API each run as a Cloud Run service (`europe-west1`, images in
+  Artifact Registry), PostgreSQL on Neon (free tier), secrets in Secret Manager.
+- Consequences: + no reverse proxy to run, 0 € at low traffic. − every browser API call makes one extra hop through
+  the web service; the API service URL is public too (clients can reach it directly, bypassing the web).
+- Update (CD): a `deploy` job in `ci.yml` (after `check`, push on `main` only) builds, pushes and deploys both
+  images tagged with the commit SHA. Keyless auth: Workload Identity Federation (pool/provider `github`, restricted to
+  this repo and `refs/heads/main`) impersonating `github-deploy` (run.developer, artifactregistry.writer, actAs on the
+  compute SA). The job only changes images; env vars and secrets stay managed with gcloud.
+- Update (CD trigger): deploy on a published GitHub release instead of every push on `main` (`release: published`
+  trigger, `deploy` job only for that event). The WIF provider condition now requires `event_name == 'release'` and a
+  `refs/tags/` ref, so no other event can get deploy credentials.

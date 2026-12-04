@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, Res } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Ip, Post, Res } from '@nestjs/common';
 import { isSafeNext, type Locale } from '@ubc/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
@@ -21,8 +21,8 @@ export class AuthController {
   /** Always 204: the answer does not tell whether the address has an account */
   @Post('link')
   @HttpCode(HttpStatus.NO_CONTENT)
-  link(@Body(new ZodPipe(linkBody)) body: z.infer<typeof linkBody>, @Lang() locale: Locale) {
-    return this.auth.requestLink(body.email, locale, body.next);
+  link(@Body(new ZodPipe(linkBody)) body: z.infer<typeof linkBody>, @Lang() locale: Locale, @Ip() ip: string) {
+    return this.auth.requestLink(body.email, locale, body.next, ip);
   }
 
   @Post('verify')

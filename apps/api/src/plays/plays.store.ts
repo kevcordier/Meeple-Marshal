@@ -1,6 +1,6 @@
 import type { PlayPlayer } from '@ubc/shared';
 
-/** Partie telle que stockée (le nom du jeu est résolu à la lecture, dans la langue demandée). */
+/** A play as stored (the game name is resolved on read, in the requested language). */
 export interface StoredPlay {
   id: string;
   username: string;
@@ -12,12 +12,12 @@ export interface StoredPlay {
   notes?: string;
 }
 
-/** Token d'injection : implémenté en mémoire ou sur PostgreSQL (Drizzle). */
+/** Injection token: implemented in memory or on PostgreSQL (Drizzle). */
 export abstract class PlaysStore {
-  /** Parties d'un joueur, les plus récentes d'abord. */
+  /** Plays of an owner, most recent first. */
   abstract list(username: string, slug?: string): Promise<StoredPlay[]>;
   abstract add(play: StoredPlay): Promise<void>;
-  /** `false` si la partie n'existe pas pour ce joueur. */
+  /** `false` when the play does not exist for this owner. */
   abstract delete(username: string, id: string): Promise<boolean>;
   /** Re-keys every play of `from` to `to` */
   abstract moveOwner(from: string, to: string): Promise<void>;

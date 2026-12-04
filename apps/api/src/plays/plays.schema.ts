@@ -1,7 +1,7 @@
 import type { PlayPlayer } from '@ubc/shared';
 import { index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
-/** Parties enregistrées (pas de clé étrangère : on peut noter une partie sans bibliothèque). */
+/** Recorded plays (no foreign key: a play can be recorded without a library). */
 export const plays = pgTable(
   'plays',
   {

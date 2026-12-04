@@ -47,7 +47,7 @@ export interface LibraryItem {
    * item was imported (e.g. `brass-birmingham-2018`)
    */
   id?: string;
-  /** Absent pour un jeu du catalogue ajouté à la main sans id BGG */
+  /** Absent for a catalogue game added by hand without BGG id */
   bggId?: number;
   kind: LibraryItemKind;
   source: LibrarySource;
@@ -77,7 +77,7 @@ export interface LibraryItem {
   thumbnail?: string;
   /** Full BGG data; only returned for a single item (`GET /api/bgg/items/:id`), never in a library listing */
   bgg?: BggDetails;
-  /** Slug du dossier games/ correspondant, si le jeu est pris en charge par l'app */
+  /** Slug of the matching games/ folder, when the app supports the game */
   slug?: string;
   /**
    * Base games of an expansion: catalogue games listing it in game.yml (`games_relations` expansion) and games linked to it on
@@ -104,10 +104,10 @@ export interface BaseGame {
   name: string;
 }
 
-/** Sélection faite à la main dans l'app, en plus de BGG */
+/** Selection made by hand in the app, on top of BGG */
 export interface ManualSelection {
   games: string[];
-  /** slug du jeu → ids d'extensions (voir game.yml) */
+  /** Game slug → expansion ids (see game.yml) */
   expansions: Record<string, string[]>;
 }
 
@@ -115,8 +115,10 @@ export interface Library {
   username: string;
   syncedAt?: string;
   items: LibraryItem[];
-  /** slug du jeu → ids d'extensions possédées (BGG + sélection manuelle) */
+  /** Game slug → owned expansion ids (BGG + manual selection) */
   ownedExpansions: Record<string, string[]>;
+  /** Favourite game slugs, owned or not */
+  favorites: string[];
 }
 
 /**

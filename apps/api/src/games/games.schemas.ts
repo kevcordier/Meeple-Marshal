@@ -31,7 +31,7 @@ const webUrl = z.url({ protocol: /^https?$/ });
 
 export const gameYml = z.object({
   name: z.string(),
-  /** Langue dans laquelle sont écrits les fichiers du jeu */
+  /** Language the game files are written in */
   lang: z.enum(LOCALES).default('en'),
   bggId: z.number().int().nullish(),
   players: range,
@@ -79,7 +79,7 @@ const condition = z.object({
   expansion: z.union([id, z.array(id).min(1)]).optional(),
   /** One expansion slug, or a non-empty list: the condition holds only when none of them is in play */
   withoutExpansion: z.union([id, z.array(id).min(1)]).optional(),
-  /** id d'étape précédente → ids d'éléments acceptés */
+  /** Previous step id → accepted item ids */
   picked: z.record(id, z.array(id).min(1)).optional(),
 });
 
@@ -114,7 +114,7 @@ export const setupYml = z.object({
   steps: z.array(step),
 });
 
-/** `modules/<id>/setup.yml` : étapes greffées au setup quand le module est tiré. */
+/** `modules/<id>/setup.yml`: steps grafted onto the setup when the module is drawn. */
 export const moduleSetupYml = z.object({
   steps: z.array(step.extend({ after: id.optional() })).nullish().transform((x) => x ?? []),
 });
@@ -346,7 +346,7 @@ export const automaYml = z
     })),
   }));
 
-/** `play.yml` : aides de jeu affichées pendant la partie. */
+/** `play.yml`: play aids shown during the game. */
 export const playYml = z.object({
   rounds: z.number().int().positive().optional(),
   rotateFirstPlayer: z.boolean().default(false),
@@ -395,8 +395,8 @@ const automaTexts = z
 export type AutomaTexts = z.infer<typeof automaTexts>;
 
 /**
- * `i18n/<langue>.yml` : traductions des textes, rangées par id. Tout est facultatif,
- * un texte absent garde la version d'origine.
+ * `i18n/<lang>.yml`: translations of the texts, by id. Everything is optional,
+ * a missing text keeps the original version.
  */
 export const translationYml = z
   .object({
@@ -408,7 +408,7 @@ export const translationYml = z
     expansions: z.record(z.string(), z.string()),
     setup: z
       .object({
-        /** id de réserve → id d'élément → textes */
+        /** Pool id → item id → texts */
         pools: z.record(z.string(), texts({ name: z.string(), description: z.string() })),
         steps: texts({ title: z.string(), text: z.string() }),
       })
@@ -433,7 +433,7 @@ export const translationYml = z
 
 export type TranslationYml = z.infer<typeof translationYml>;
 
-/** `modules/<id>/i18n/<langue>.yml` : textes des étapes du module, par id, et de son automa (`modules/<id>/automa.yml`). */
+/** `modules/<id>/i18n/<lang>.yml`: texts of the module's steps, by id, and of its automa (`modules/<id>/automa.yml`). */
 export const moduleTranslationYml = z
   .object({ steps: texts({ title: z.string(), text: z.string() }), automa: automaTexts })
   .partial();

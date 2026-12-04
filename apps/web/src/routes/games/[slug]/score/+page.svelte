@@ -14,10 +14,10 @@
 	const game = $derived(data.game);
 	const def = $derived(game.score!);
 
-	// Arrivée depuis la page Partie : joueurs, extensions et durée de la partie terminée
+	// Coming from the Play page: players, expansions and duration of the finished game
 	const fromPlay = page.url.searchParams.get('from') === 'play' ? loadSession(page.data.game.slug) : undefined;
 	let expansions = $state<string[]>(fromPlay?.expansions ?? []);
-	// Valeur initiale seulement : la page est recréée quand on change de jeu
+	// Initial value only: the page is recreated when the game changes
 	const initialPlayers = (n: number) =>
 		Array.from({ length: n }, (_, i) => ({
 			name: t('common.player', { n: i + 1 }),
@@ -39,7 +39,7 @@
 
 	const categories = $derived(def.categories.filter((c) => !c.expansion || expansions.includes(c.expansion)));
 
-	// Recalcul à chaque saisie
+	// Recomputed on every entry
 	$effect(() => {
 		const body = { players: $state.snapshot(players), expansions: [...expansions] };
 		api()
@@ -59,13 +59,13 @@
 	/** Rank shown in the total row: the other tied players move down once a winner is picked (same as the API) */
 	const rankOf = (name: string) => (winner && tied.includes(name) ? (name === winner ? 1 : 2) : scoreOf(name)?.rank);
 
-	// Enregistrement dans l'historique : l'API recalcule les points à partir des mêmes valeurs
+	// Saved to the history: the API computes the points again from the same values
 	let playedAt = $state(nowForInput());
 	let duration = $state<number | undefined>(fromPlay ? durationMinutes(fromPlay, Date.now()) : undefined);
 	let notes = $state('');
 	let saving = $state(false);
 	let saveError = $state('');
-	/** Instantané de la feuille au moment de l'enregistrement : toute modification réactive le bouton */
+	/** Snapshot of the sheet when saved: any change enables the button again */
 	let savedSnapshot = $state('');
 	const snapshot = $derived(JSON.stringify({ players, expansions, playedAt, duration, notes, winner }));
 	const saved = $derived(savedSnapshot === snapshot);
@@ -87,7 +87,7 @@
 				notes: notes || undefined
 			});
 			savedSnapshot = snapshot;
-			if (fromPlay) clearSession(game.slug); // la partie est dans l'historique
+			if (fromPlay) clearSession(game.slug); // the play is in the history
 		} catch (e) {
 			saveError = (e as Error).message;
 		} finally {

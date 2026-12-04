@@ -1,29 +1,29 @@
-/** Un joueur dans une partie enregistrée. */
+/** A player in a recorded play. */
 export interface PlayPlayer {
   name: string;
-  /** Total des points (absent si la partie a été notée sans score) */
+  /** Total points (absent when the play was recorded without score) */
   score?: number;
-  /** Classement « 1, 1, 3 » ; absent sans score ni gagnant désigné */
+  /** "1, 1, 3" ranking; absent without score or picked winner */
   rank?: number;
   winner: boolean;
-  /** Points par catégorie de score.yml, si la partie vient de la feuille de score */
+  /** Points per score.yml category, when the play comes from the score sheet */
   breakdown?: Record<string, number>;
-  /** Valeurs saisies sur la feuille de score (pour la rouvrir telle quelle) */
+  /** Values entered on the score sheet (to open it again as it was) */
   values?: Record<string, number>;
 }
 
-/** Partie enregistrée dans l'historique. */
+/** A play recorded in the history. */
 export interface Play {
   id: string;
   username: string;
   slug: string;
-  /** Nom du jeu dans la langue demandée (le slug si le jeu n'est plus dans games/) */
+  /** Game name in the requested language (the slug when the game is no longer in games/) */
   gameName: string;
   /** ISO 8601 */
   playedAt: string;
   durationMinutes?: number;
   expansions: string[];
-  /** Noms des extensions jouées, dans la langue demandée */
+  /** Names of the expansions played, in the requested language */
   expansionNames: string[];
   players: PlayPlayer[];
   notes?: string;
@@ -31,13 +31,13 @@ export interface Play {
 
 export interface PlayRequest {
   slug: string;
-  /** ISO 8601, maintenant par défaut */
+  /** ISO 8601, now by default */
   playedAt?: string;
   durationMinutes?: number;
   expansions?: string[];
   /**
-   * `values` : saisies de la feuille de score, l'API calcule totaux et classement.
-   * Sinon `score` libre et/ou `winner` coché à la main.
+   * `values`: entries of the score sheet, the API computes totals and ranking.
+   * Else a free `score` and/or `winner` ticked by hand.
    */
   players: { name: string; values?: Record<string, number>; score?: number; winner?: boolean }[];
   notes?: string;
@@ -51,15 +51,15 @@ export interface PlayerStats {
   averageScore?: number;
 }
 
-/** Statistiques d'un jeu pour un joueur de l'app. */
+/** Statistics of a game for an app user. */
 export interface GameStats {
   slug: string;
   gameName: string;
   plays: number;
   lastPlayedAt: string;
-  /** Somme des durées renseignées */
+  /** Sum of the durations entered */
   totalMinutes: number;
   highScore?: { name: string; score: number; playedAt: string };
-  /** Triés par victoires puis nombre de parties */
+  /** Sorted by wins, then number of plays */
   players: PlayerStats[];
 }

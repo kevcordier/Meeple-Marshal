@@ -4,7 +4,7 @@ import type { Locale } from './locales.js';
 import type { RoundsDef } from './rounds.js';
 import type { RoundDrawDef } from './round-draw.js';
 
-/** Contenu d'un dossier `games/<slug>/`, tel que renvoyé par l'API. */
+/** Content of a `games/<slug>/` folder, as returned by the API. */
 
 export interface Range {
   min: number;
@@ -72,7 +72,7 @@ export interface GameSummary {
   name: string;
   bggId?: number;
   players: Range;
-  /** Durée en minutes */
+  /** Duration in minutes */
   duration: Range;
   age?: number;
   solo: boolean;
@@ -89,7 +89,7 @@ export interface GameSummary {
   /** How heavy the game is to learn and play */
   complexity?: Complexity;
   expansions: Expansion[];
-  /** Le jeu a un fichier theme.css */
+  /** The game has a theme.css file */
   hasTheme: boolean;
   /** Small BGG image of the game (cards, suggestions), from the `games` table; absent until imported from BGG */
   thumbnail?: string;
@@ -97,13 +97,13 @@ export interface GameSummary {
   released?: string;
   /** Genre / mechanics / theme tag ids (English kebab-case), labels translated by the web vocabulary */
   tags: string[];
-  /** Langue des textes renvoyés (celle demandée si le jeu est traduit, sinon sa langue d'origine) */
+  /** Language of the texts returned (the requested one when the game is translated, else its original language) */
   locale: Locale;
-  /** Langues disponibles pour ce jeu (langue d'origine + fichiers i18n/<langue>.yml) */
+  /** Languages available for this game (original language + i18n/<lang>.yml files) */
   locales: Locale[];
 }
 
-/** Condition d'application d'une étape ou d'un élément de setup. */
+/** Condition for a setup step or item to apply. */
 export interface Condition {
   players?: Partial<Range>;
   /**
@@ -117,13 +117,13 @@ export interface Condition {
    */
   withoutExpansion?: string | string[];
   /**
-   * Tirages d'étapes précédentes : id d'étape → ids acceptés. L'étape ne s'applique que si
-   * l'étape référencée a tiré au moins un de ces éléments (ex. `{ board: [bird, snake] }`).
+   * Draws of previous steps: step id → accepted ids. The step only applies when
+   * the referenced step drew at least one of these items (e.g. `{ board: [bird, snake] }`).
    */
   picked?: Record<string, string[]>;
 }
 
-/** Élément d'une réserve tirable : personnage, module, plateau… */
+/** Item of a drawable pool: character, module, board… */
 export interface PoolItem {
   id: string;
   name: string;
@@ -132,35 +132,35 @@ export interface PoolItem {
 }
 
 export interface SetupChoice {
-  /** Id de la réserve dans setup.yml (`pools`) */
+  /** Pool id in setup.yml (`pools`) */
   pool: string;
-  /** Nombre à tirer au total */
+  /** Number to draw in all */
   count?: number;
-  /** Nombre à tirer par joueur (prioritaire sur count) */
+  /** Number to draw per player (takes precedence over count) */
   perPlayer?: number;
 }
 
 export interface SetupStepDef {
   id: string;
   title: string;
-  /** Markdown ; `{players}` est remplacé par le nombre de joueurs */
+  /** Markdown; `{players}` is replaced by the number of players */
   text: string;
   when?: Condition;
   choose?: SetupChoice;
 }
 
-/** Étape apportée par un module (`modules/<id>/setup.yml`). */
+/** Step brought by a module (`modules/<id>/setup.yml`). */
 export interface ModuleStepDef extends SetupStepDef {
   /**
-   * Id de l'étape du jeu après laquelle s'insérer. Par défaut : juste après l'étape qui a tiré
-   * le module. Si l'étape visée est déjà passée (ou ignorée), l'étape s'insère aussi tout de suite.
+   * Id of the game step to insert after. By default: right after the step that drew
+   * the module. When the target step is already past (or skipped), the step is inserted at once too.
    */
   after?: string;
 }
 
 /**
- * Module : élément de réserve qui a son propre dossier `modules/<id>/` (même id que l'élément).
- * Quand il est tiré, ses étapes se greffent au setup et ses règles s'ajoutent à la liste.
+ * Module: a pool item that has its own `modules/<id>/` folder (same id as the item).
+ * When it is drawn, its steps are grafted onto the setup and its rules are added to the list.
  */
 export interface ModuleDef {
   id: string;
@@ -170,7 +170,7 @@ export interface ModuleDef {
 export interface SetupDef {
   pools: Record<string, PoolItem[]>;
   steps: SetupStepDef[];
-  /** Modules par id d'élément de réserve */
+  /** Modules by pool item id */
   modules?: Record<string, ModuleDef>;
 }
 
@@ -179,11 +179,11 @@ export interface ResolvedSetupStep {
   title: string;
   text: string;
   picks?: PoolItem[];
-  /** Pour chaque élément de `picks` : true s'il a été choisi par un joueur, false s'il a été tiré */
+  /** For each item of `picks`: true when a player chose it, false when it was drawn */
   chosen?: boolean[];
-  /** Tirage par joueur : picks regroupés par joueur (index 0..n-1) */
+  /** Per-player draw: picks grouped by player (index 0..n-1) */
   picksByPlayer?: PoolItem[][];
-  /** Module qui a apporté cette étape */
+  /** Module that brought this step */
   module?: string;
 }
 
@@ -193,16 +193,16 @@ export interface ResolvedSetup {
   expansions: string[];
   seed: number;
   steps: ResolvedSetupStep[];
-  /** Modules tirés, dans l'ordre (pour n'afficher que leurs règles) */
+  /** Drawn modules, in order (to show only their rules) */
   modules: string[];
 }
 
 export interface ScoreCategory {
   id: string;
   label: string;
-  /** Points = valeur saisie × multiplier (1 par défaut) */
+  /** Points = entered value × multiplier (1 by default) */
   multiplier?: number;
-  /** Ou un barème : valeur saisie → points (ex. séries) */
+  /** Or a scale: entered value → points (e.g. sets) */
   table?: Record<string, number>;
   hint?: string;
   expansion?: string;
@@ -210,7 +210,7 @@ export interface ScoreCategory {
 
 export interface ScoreDef {
   categories: ScoreCategory[];
-  /** Id de catégorie servant à départager, dans l'ordre */
+  /** Category ids used to break ties, in order */
   tiebreakers?: string[];
   /**
    * Markdown text of the official tiebreak rule, shown when players tie for first place so they can apply it
@@ -224,12 +224,12 @@ export interface ScoreDef {
 
 export interface RuleSection {
   id: string;
-  /** Fichier markdown d'origine */
+  /** Original markdown file */
   chapter: string;
   title: string;
   level: number;
   markdown: string;
-  /** Module dont vient la section (absent = règles du jeu) */
+  /** Module the section comes from (absent = rules of the game) */
   module?: string;
 }
 
@@ -328,11 +328,11 @@ export interface AutomaDef {
   extendsGame?: boolean;
   /** Simulated deck of colored cards (Mage Knight's Dummy player), see automa.ts */
   flipDeck?: FlipDeckDef;
-  /** Mélanger à nouveau quand la pioche est vide */
+  /** Shuffle again when the draw pile is empty */
   reshuffle?: boolean;
 }
 
-/** Étape du déroulement d'un tour ou d'une manche (`play.yml` → `turn`). */
+/** Step of the sequence of a turn or a round (`play.yml` → `turn`). */
 export interface PlayAidStep {
   id: string;
   title: string;
@@ -341,22 +341,22 @@ export interface PlayAidStep {
   when?: Condition;
 }
 
-/** Action disponible pendant la partie (`play.yml` → `actions`). */
+/** Action available during the game (`play.yml` → `actions`). */
 export interface PlayAction {
   id: string;
   title: string;
   /** Markdown */
   text: string;
-  /** Petite étiquette affichée à côté du titre, ex. « Action principale », « Action gratuite » */
+  /** Small label shown next to the title, e.g. "Main action", "Free action" */
   tag?: string;
   when?: Condition;
 }
 
-/** Aides de jeu affichées pendant une partie (`play.yml`). */
+/** Play aids shown during a game (`play.yml`). */
 export interface PlayAidDef {
-  /** Nombre de manches (absent = pas de limite) */
+  /** Number of rounds (absent = no limit) */
   rounds?: number;
-  /** Le premier joueur passe au joueur suivant à chaque nouvelle manche */
+  /** The first player moves to the next player at each new round */
   rotateFirstPlayer: boolean;
   turn: PlayAidStep[];
   actions: PlayAction[];
@@ -394,6 +394,6 @@ export interface GameDetail extends GameSummary, GameCredits {
   score?: ScoreDef;
   play?: PlayAidDef;
   rules: RuleSection[];
-  /** Langue des règles renvoyées (rules/<langue>/ si présent, sinon langue d'origine) */
+  /** Language of the rules returned (rules/<lang>/ when present, else the original language) */
   rulesLocale: Locale;
 }

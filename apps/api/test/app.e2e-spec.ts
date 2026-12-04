@@ -60,6 +60,16 @@ describe('API (e2e)', () => {
     expect(res.body.map((g: { slug: string }) => g.slug)).toEqual([slug]);
   });
 
+  it('reloads the games/ folder for admins only', async () => {
+    const server = app.getHttpServer();
+    await request(server).post('/api/games/reload').expect(401);
+    const player = await signIn('reload-player@example.org');
+    await request(server).post('/api/games/reload').set('cookie', player.session).expect(403);
+    const admin = await signIn('admin@example.org');
+    const res = await request(server).post('/api/games/reload').set('cookie', admin.session).expect(201);
+    expect(res.body.map((g: { slug: string }) => g.slug)).toEqual([slug]);
+  });
+
   it('searches the rules ignoring accents', async () => {
     const res = await request(app.getHttpServer())
       .get(`/api/games/${slug}/rules/search?q=egalite&lang=fr`)
@@ -81,6 +91,16 @@ describe('API (e2e)', () => {
     const lib = await request(app.getHttpServer()).get('/api/library/kevin?lang=de').expect(200);
     expect(lib.body.items).toEqual([expect.objectContaining({ slug, name: 'Die Nebelhändler', tags: ['strategy'] })]);
     expect(lib.body.ownedExpansions).toEqual({ [slug]: [exp] });
+  });
+
+  it('marks and unmarks a favourite game, validating the body', async () => {
+    const server = app.getHttpServer();
+    await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: 'yes' }).expect(400);
+    await request(server).put('/api/library/fan/favorites/nope').send({ favorite: true }).expect(404);
+    const on = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: true }).expect(200);
+    expect(on.body.favorites).toEqual([slug]);
+    const off = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: false }).expect(200);
+    expect(off.body.favorites).toEqual([]);
   });
 
   it('returns 404 for a BGG game the app does not know', async () => {

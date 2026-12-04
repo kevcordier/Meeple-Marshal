@@ -10,6 +10,9 @@ import { SESSION_DAYS } from './session.js';
 const LINK_MINUTES = 15;
 /** Minimum delay between two links sent to the same address */
 const THROTTLE_MS = 60_000;
+/** At most `IP_LINKS` links per client IP per `IP_WINDOW_MS`, whatever the addresses (mail abuse) */
+const IP_WINDOW_MS = 10 * 60_000;
+const IP_LINKS = 10;
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 /** Key of an account's library and plays (BGG usernames cannot contain `:`) */
@@ -40,6 +43,8 @@ export const toAccount = (u: UserRecord): Account => ({
 export class AuthService {
   /** Last link sent per email (throttle; one API instance) */
   private readonly lastSent = new Map<string, number>();
+  /** Links sent per client IP in the current window (throttle; one API instance) */
+  private readonly sentByIp = new Map<string, { since: number; count: number }>();
 
   constructor(
     private readonly store: AuthStore,
@@ -56,15 +61,24 @@ export class AuthService {
   private readonly admins: Set<string>;
 
   /**
-   * Emails a single-use sign-in link. Silent when throttled, so that the answer never tells whether an
-   * address has an account.
+   * Emails a single-use sign-in link. Silent when throttled (per address, and per client `ip`), so that the answer
+   * never tells whether an address has an account.
    */
-  async requestLink(email: string, locale: Locale = DEFAULT_LOCALE, next?: string): Promise<void> {
+  async requestLink(email: string, locale: Locale = DEFAULT_LOCALE, next?: string, ip?: string): Promise<void> {
     const address = normalizeEmail(email);
     const now = this.now();
-    const last = this.lastSent.get(address);
-    if (last !== undefined && now.getTime() - last < THROTTLE_MS) return;
-    this.lastSent.set(address, now.getTime());
+    const t = now.getTime();
+    // Forget the ended throttles (maps in insertion order, so the oldest come first)
+    for (const [k, sent] of this.lastSent) if (t - sent >= THROTTLE_MS) this.lastSent.delete(k); else break;
+    for (const [k, w] of this.sentByIp) if (t - w.since >= IP_WINDOW_MS) this.sentByIp.delete(k); else break;
+    if (this.lastSent.has(address)) return;
+    if (ip) {
+      const w = this.sentByIp.get(ip) ?? { since: t, count: 0 };
+      if (w.count >= IP_LINKS) return;
+      w.count++;
+      this.sentByIp.set(ip, w);
+    }
+    this.lastSent.set(address, t);
 
     await this.store.purgeExpired(now);
     const token = newToken();

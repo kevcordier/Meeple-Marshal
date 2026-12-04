@@ -4,7 +4,7 @@ import { AppException } from '../common/i18n.js';
 import { GamesService } from '../games/games.service.js';
 import { assertExpansions, LibraryService } from '../library/library.service.js';
 
-/** Points d'une catégorie : barème (palier atteint le plus haut) ou valeur × multiplicateur. */
+/** Points of a category: scale (highest threshold reached) or value × multiplier. */
 export function categoryPoints(cat: ScoreCategory, value: number): number {
   if (cat.table) {
     const steps = Object.entries(cat.table)
@@ -29,7 +29,7 @@ export function computeScores(def: ScoreDef, req: ScoreRequest): ScoreResult {
     return { name: p.name, breakdown, total, raw: p.values };
   });
 
-  // Ordre : total, puis départages (valeur saisie, la plus haute gagne)
+  // Order: total, then tiebreaks (entered value, the highest wins)
   const keys = (p: (typeof players)[number]) => [
     dir * p.total,
     ...(def.tiebreakers ?? []).map((t) => -(p.raw[t] ?? 0)),
@@ -47,7 +47,7 @@ export function computeScores(def: ScoreDef, req: ScoreRequest): ScoreResult {
     total: p.total,
     rank: 0,
   }));
-  // Classement « 1, 1, 3 » en cas d'égalité parfaite
+  // "1, 1, 3" ranking on a perfect tie
   for (let i = 0; i < sorted.length; i++) {
     ranked[i].rank = i > 0 && cmp(sorted[i - 1], sorted[i]) === 0 ? ranked[i - 1].rank : i + 1;
   }

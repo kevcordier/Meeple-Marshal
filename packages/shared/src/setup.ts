@@ -1,17 +1,17 @@
 import type { AutomaChoice, Condition, SetupChoice } from './game.js';
 
 /**
- * Règles de mise en place partagées entre l'API (tirage) et le front (formulaire de choix),
- * pour que les deux proposent exactement les mêmes étapes et les mêmes réserves.
+ * Setup rules shared by the API (draw) and the front end (choice form),
+ * so that both offer exactly the same steps and the same pools.
  */
 
 /**
- * L'étape (ou l'élément) s'applique-t-elle avec ce nombre de joueurs, ces extensions et ces tirages ?
+ * Does the step (or item) apply with this number of players, these expansions and these draws?
  *
- * `picks` : ids tirés (ou choisis) par étape. Une étape référencée par `picked` dont le tirage
- * est inconnu (absente de `picks`, ou sans aucun id) laisse la condition ouverte : c'est le cas
- * côté front tant que le joueur laisse le hasard décider. L'API, elle, connaît tous les tirages
- * et passe un tableau vide pour une étape ignorée.
+ * `picks`: ids drawn (or chosen) per step. A step referenced by `picked` whose draw is
+ * unknown (missing from `picks`, or without any id) leaves the condition open: that is the case
+ * in the front end while the player lets chance decide. The API knows every draw
+ * and passes an empty array for a skipped step.
  */
 export function matches(
   cond: Condition | undefined,
@@ -29,7 +29,7 @@ export function matches(
     const got = picks?.[step];
     if (got === undefined) continue;
     const known = got.filter((id): id is string => !!id);
-    if (!known.length && got.length) continue; // emplacements laissés au hasard
+    if (!known.length && got.length) continue; // slots left to chance
     if (!known.some((id) => ids.includes(id))) return false;
   }
   return true;
@@ -50,11 +50,11 @@ export const excludedExpansions = (cond: Condition | undefined): string[] =>
       ? cond.withoutExpansion
       : [cond.withoutExpansion];
 
-/** Élément disponible : jeu de base ou extension jouée. */
+/** Available item: base game or expansion played. */
 export const available = (item: { expansion?: string }, expansions: string[]) =>
   !item.expansion || expansions.includes(item.expansion);
 
-/** Nombre d'éléments à tirer pour une étape `choose` (perPlayer est prioritaire sur count). */
+/** Number of items to draw for a `choose` step (perPlayer takes precedence over count). */
 export const choiceSlots = (choose: SetupChoice, players: number) =>
   choose.perPlayer ? choose.perPlayer * players : (choose.count ?? 1);
 

@@ -1,10 +1,10 @@
 import { browser } from '$app/env';
 import { roundScore, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@ubc/shared';
 
-/** Avancement du paquet automa : le même `seed` redonne le même paquet. */
+/** Progress of the automa deck: the same `seed` gives the same deck again. */
 export interface AutomaProgress {
 	seed: number;
-	/** Carte retournée (-1 = aucune) */
+	/** Card turned over (-1 = none) */
 	index: number;
 	turn: number;
 	/** Card id → difficulty variant it is dealt in (automa difficulty), kept on a reshuffle */
@@ -59,13 +59,13 @@ export const trackerTotals = (def: RoundsDef, tracker: RoundTracker, players: nu
 		tracker.rounds.reduce((sum, round) => sum + roundScore(def, round[i] ?? {}), 0)
 	);
 
-/** Partie en cours, gardée dans le navigateur (survit à un rechargement ou une mise en veille). */
+/** Game in progress, kept in the browser (survives a reload or the device going to sleep). */
 export interface GameSession {
 	slug: string;
 	/** Missing on sessions saved before the setup phase existed: treated as 'playing' */
 	phase?: SessionPhase;
 	setup?: SetupProgress;
-	/** Noms dans l'ordre du tour (le premier commence la manche 1) */
+	/** Names in turn order (the first one starts round 1) */
 	players: string[];
 	/**
 	 * Seats played by the automa (`bots[i]` for `players[i]`): in the turn order and on the score sheet, but not
@@ -74,23 +74,23 @@ export interface GameSession {
 	bots?: boolean[];
 	/** Colour id of each player (`colors[i]` belongs to `players[i]`), see lib/colors.ts; shared colour = team */
 	colors?: string[];
-	/** Index (dans `players`) du premier joueur de la manche en cours */
+	/** Index (in `players`) of the first player of the current round */
 	first: number;
-	/** Index du joueur dont c'est le tour */
+	/** Index of the player whose turn it is */
 	current: number;
-	/** Joueurs qui ont passé pendant la manche */
+	/** Players who passed during the round */
 	passed: number[];
 	round: number;
-	/** Horodatages en ms */
+	/** Timestamps in ms */
 	startedAt: number;
-	/** Chrono en pause depuis */
+	/** Timer paused since */
 	pausedAt?: number;
-	/** Temps total passé en pause */
+	/** Total time spent paused */
 	pausedMs: number;
-	/** Partie terminée : le chrono est arrêté, en attente de la feuille de score */
+	/** Game over: the timer is stopped, waiting for the score sheet */
 	endedAt?: number;
 	expansions: string[];
-	/** Modules tirés à la mise en place : la recherche de règles s'y limite */
+	/** Modules drawn at setup: the rule search is limited to them */
 	modules?: string[];
 	automa?: AutomaProgress;
 	/**
@@ -122,7 +122,7 @@ function write(key: string, value: unknown) {
 		if (value === undefined) localStorage.removeItem(key);
 		else localStorage.setItem(key, JSON.stringify(value));
 	} catch {
-		// stockage plein ou désactivé : la partie continue sans être sauvegardée
+		// storage full or disabled: the game goes on without being saved
 	}
 }
 
@@ -134,7 +134,7 @@ export const saveSession = (session: GameSession) => write(sessionKey(session.sl
 export const clearSession = (slug: string) => write(sessionKey(slug), undefined);
 export const sessionPhase = (s: GameSession): SessionPhase => s.phase ?? 'playing';
 
-/** Noms de la dernière partie lancée, pour pré-remplir la suivante */
+/** Names of the last game started, to prefill the next one */
 export const lastPlayers = () => read<string[]>(PLAYERS_KEY) ?? [];
 export const lastColors = () => read<string[]>(COLORS_KEY) ?? [];
 export function rememberPlayers(names: string[], colors: string[]) {
@@ -142,7 +142,7 @@ export function rememberPlayers(names: string[], colors: string[]) {
 	write(COLORS_KEY, colors);
 }
 
-/** Temps de jeu, pauses déduites */
+/** Playing time, pauses deducted */
 export function elapsedMs(s: GameSession, now: number): number {
 	const end = s.endedAt ?? s.pausedAt ?? now;
 	return Math.max(0, end - s.startedAt - s.pausedMs);
@@ -150,7 +150,7 @@ export function elapsedMs(s: GameSession, now: number): number {
 
 export const durationMinutes = (s: GameSession, now: number) => Math.max(1, Math.round(elapsedMs(s, now) / 60_000));
 
-/** 3725000 → « 1:02:05 », 65000 → « 01:05 » */
+/** 3725000 → "1:02:05", 65000 → "01:05" */
 export function formatClock(ms: number): string {
 	const total = Math.floor(ms / 1000);
 	const h = Math.floor(total / 3600);
@@ -159,10 +159,10 @@ export function formatClock(ms: number): string {
 	return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-/** Index des joueurs dans l'ordre de passage de la manche (à partir du premier joueur) */
+/** Player indexes in the round's turn order (from the first player) */
 export const roundOrder = (s: GameSession) => s.players.map((_, i) => (s.first + i) % s.players.length);
 
-/** Prochain joueur (sens du tour) qui n'a pas passé ; undefined si tout le monde a passé */
+/** Next player (in turn order) who has not passed; undefined when everyone has passed */
 export function nextPlayer(s: GameSession): number | undefined {
 	const n = s.players.length;
 	for (let k = 1; k <= n; k++) {

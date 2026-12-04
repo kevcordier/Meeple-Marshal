@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/build
+**/.svelte-kit
+**/*.tsbuildinfo
+**/coverage
+.git
+.env
+.claude
+.vscode
+Claude outputs

@@ -55,7 +55,7 @@
 {#if user.ready && !user.owner}
 	<p>{@html t('history.needUser')}</p>
 {:else}
-	<!-- Sans feuille de score, ce formulaire est le seul moyen de noter une partie : ouvert d'office au début -->
+	<!-- Without a score sheet, this form is the only way to record a play: open from the start -->
 	<details class="card" open={!!fromPlay || (loaded && !plays.length && !game.score)}>
 		<summary><strong>{t('history.add')}</strong></summary>
 		{#if game.score}

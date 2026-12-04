@@ -4,7 +4,7 @@ if (!process.env.DATABASE_URL) {
   try {
     process.loadEnvFile('../../.env');
   } catch {
-    /* pas de .env */
+    /* no .env */
   }
 }
 

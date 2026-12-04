@@ -247,12 +247,29 @@ describe('BggClient.fetchThings', () => {
       return new Response(things(ids), { status: 200 });
     });
     const client = new BggClient();
-    client.thingPauseMs = 0;
+    client.pauseMs = 0;
     const ids = Array.from({ length: 45 }, (_, i) => i + 100);
     const details = await client.fetchThings(ids);
     expect(urls).toHaveLength(3);
     expect(urls.map((u) => new URL(u).searchParams.get('id')!.split(',').length)).toEqual([20, 20, 5]);
     expect([...details.keys()]).toEqual(ids);
+  });
+
+  it('sends the requests of concurrent syncs one at a time, even when one fails', async () => {
+    let running = 0;
+    let most = 0;
+    vi.stubGlobal('fetch', async (url: string) => {
+      most = Math.max(most, ++running);
+      await new Promise((r) => setTimeout(r, 5));
+      running--;
+      const ids = new URL(url).searchParams.get('id')!.split(',').map(Number);
+      return ids[0] === 999 ? new Response('', { status: 500 }) : new Response(things(ids), { status: 200 });
+    });
+    const client = new BggClient();
+    client.pauseMs = 0;
+    const [a, b, c] = await Promise.allSettled([client.fetchThings([1, 2]), client.fetchThings([999]), client.fetchThings([3])]);
+    expect(most).toBe(1);
+    expect([a.status, b.status, c.status]).toEqual(['fulfilled', 'rejected', 'fulfilled']);
   });
 });
 
@@ -274,7 +291,7 @@ describe('BggClient.fetchCollection', () => {
       return new Response(things(ids));
     });
     const client = new BggClient();
-    client.thingPauseMs = 0;
+    client.pauseMs = 0;
     const items = await client.fetchCollection('kevin');
     expect(thingIds).toEqual([[5, 8]]);
     expect(items).toEqual([

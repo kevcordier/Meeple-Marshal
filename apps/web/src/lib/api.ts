@@ -40,7 +40,7 @@ export class ApiError extends Error {
 async function call<T>(f: Fetch, path: string, init?: { method?: string; body?: unknown }): Promise<T> {
 	const headers: Record<string, string> = {};
 	if (init?.body !== undefined) headers['content-type'] = 'application/json';
-	// Côté serveur, c'est handleFetch (hooks.server.ts) qui fixe la langue de la requête
+	// Server side, handleFetch (hooks.server.ts) sets the language of the request
 	if (browser) headers['accept-language'] = i18n.locale;
 	const res = await f(`/api${path}`, {
 		method: init?.method ?? 'GET',
@@ -75,7 +75,7 @@ export const api = (f: Fetch = fetch) => ({
 	/** Relates the game `id` to another game (admins only); returns the game's relations */
 	addRelation: (id: string, body: GameRelationRequest) =>
 		call<RelatedGame[]>(f, `/games/${u(id)}/relations`, { method: 'POST', body }),
-	/** `modules` : limite aux règles du jeu + celles de ces modules (absent = tous) */
+	/** `modules`: limits to the rules of the game + those of these modules (absent = all) */
 	searchRules: (slug: string, q: string, modules?: string[]) =>
 		call<RuleSearchHit[]>(
 			f,
@@ -122,6 +122,9 @@ export const api = (f: Fetch = fetch) => ({
 			method: 'PUT',
 			body: { owned, expansions }
 		}),
+	/** Marks a game (`LibraryItem.id`, owned or not) as a favourite, or unmarks it */
+	setFavorite: (username: string, id: string, favorite: boolean) =>
+		call<Library>(f, `/library/${u(username)}/favorites/${u(id)}`, { method: 'PUT', body: { favorite } }),
 	pick: (body: PickRequest) => call<PickResult>(f, '/picker', { method: 'POST', body }),
 	/** Families and mechanics found in a library's games (advanced picker filters) */
 	pickOptions: (username: string) => call<PickOptions>(f, `/picker/options/${u(username)}`),

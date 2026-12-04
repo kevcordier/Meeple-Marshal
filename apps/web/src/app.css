@@ -71,7 +71,7 @@ table { border-collapse: collapse; width: 100%; }
 th, td { padding: 0.4rem; border-bottom: 1px solid var(--border); text-align: left; }
 td input { width: 5rem; }
 
-/* Pages de jeu : les variables de theme.css prennent le relais */
+/* Game pages: the theme.css variables take over */
 [data-game] {
 	--accent: var(--game-accent, #b5562b);
 	--accent-contrast: var(--game-accent-contrast, #ffffff);

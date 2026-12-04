@@ -18,7 +18,7 @@ import { MemoryPlaysStore, PlaysStore } from './plays.store.js';
       useFactory: () => {
         const url = process.env.DATABASE_URL;
         if (url) return new DrizzlePlaysStore(url);
-        new Logger('PlaysModule').warn('DATABASE_URL absent : historique des parties stocké en mémoire');
+        new Logger('PlaysModule').warn('DATABASE_URL not set: play history kept in memory');
         return new MemoryPlaysStore();
       },
     },

@@ -3,11 +3,11 @@ import { DEFAULT_LOCALE, type Locale, LOCALES, type RuleSearchHit, type RuleSect
 import MiniSearch, { type SearchResult } from 'minisearch';
 import { GamesService } from '../games/games.service.js';
 
-/** Minuscules sans accents : « déplacé » trouve « deplace » et inversement. */
+/** Lowercase without accents: "déplacé" finds "deplace" and the other way round. */
 const normalize = (term: string) =>
   term.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** Mots vides par langue (déjà sans accents, comme les termes indexés). */
+/** Stop words per language (already without accents, like the indexed terms). */
 const STOP_WORD_LISTS: Record<Locale, string> = {
   fr: 'le la les un une des de du d l et ou a au aux en est sont pour par sur dans ne pas que qui se sa son ses ce cette il elle on vous votre vos',
   en: 'the a an and or of to in on at for by is are be it its this that with as from your you not no if then',
@@ -46,7 +46,7 @@ function snippet(text: string, terms: string[], size = 160): string {
 
 @Injectable()
 export class RulesService {
-  /** Un index par jeu et par langue, clé `<slug>:<langue>` */
+  /** One index per game and language, key `<slug>:<lang>` */
   private indexes = new Map<string, { index: MiniSearch<RuleSection & { plain: string }>; sections: Map<string, RuleSection & { plain: string }> }>();
 
   constructor(games: GamesService) {
@@ -78,14 +78,14 @@ export class RulesService {
   }
 
   /**
-   * `modules` : limite aux règles du jeu et à celles de ces modules (absent = tous les modules).
+   * `modules`: limits to the rules of the game and of these modules (absent = every module).
    */
   search(slug: string, query: string, limit = 10, locale: Locale = DEFAULT_LOCALE, modules?: string[]): RuleSearchHit[] {
     const entry = this.indexes.get(`${slug}:${locale}`);
     if (!entry || !query.trim()) return [];
     const filter = modules && ((r: SearchResult) => !r.module || modules.includes(r.module as string));
     let results = entry.index.search(query, { filter });
-    // Si aucun résultat ne contient tous les mots, on élargit à n'importe lequel
+    // When no result contains every word, widen to any of them
     if (!results.length) results = entry.index.search(query, { combineWith: 'OR', filter });
     return results.slice(0, limit).map((r) => {
       const s = entry.sections.get(r.id as string)!;

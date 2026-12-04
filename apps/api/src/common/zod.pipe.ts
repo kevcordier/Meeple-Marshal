@@ -1,7 +1,7 @@
 import { BadRequestException, PipeTransform } from '@nestjs/common';
 import { z } from 'zod';
 
-/** Valide et type un body/query avec un schéma zod. */
+/** Validates and types a body/query with a zod schema. */
 export class ZodPipe<T> implements PipeTransform<unknown, T> {
   constructor(private readonly schema: z.ZodType<T>) {}
 
@@ -12,7 +12,7 @@ export class ZodPipe<T> implements PipeTransform<unknown, T> {
   }
 }
 
-/** "a,b,c" → ['a','b','c'] pour les paramètres de query */
+/** "a,b,c" → ['a','b','c'] for query parameters */
 export const csv = z
   .string()
   .optional()

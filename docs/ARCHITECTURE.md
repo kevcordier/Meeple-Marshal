@@ -39,7 +39,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
   data from the `games` table + companion content from its folder), `POST /api/games/reload`,
   `POST /api/games/:id/relations` (admins only, ADR-038) (all served by `CatalogController`),
   `/api/auth/link|verify|logout`, `/api/me` (GET, PATCH, DELETE); `/api/library/:username`, `/sync`,
-  `/games/:slug`, where `:username` is a BGG username or `@me` (signed-in account, see ADR-018); `/api/bgg/items` (BGG games the app does not support), `/api/bgg/items/:bggId` (one `games` row, for the
+  `/games/:slug`, `/favorites/:id`, where `:username` is a BGG username or `@me` (signed-in account, see ADR-018); `/api/bgg/items` (BGG games the app does not support), `/api/bgg/items/:bggId` (one `games` row, for the
   web page `/games/<bggId>` of games the app does not support; supported games redirect to `/games/<slug>`);
   `POST /api/bgg/imports` + `GET /api/bgg/imports/:id` (admins only; background import of one BGG game into `games`, followed by
   the web page `/import`).

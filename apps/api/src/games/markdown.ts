@@ -9,7 +9,7 @@ export function slugify(s: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** Découpe un fichier markdown en sections, une par titre (#, ##, ###…). */
+/** Splits a markdown file into sections, one per heading (#, ##, ###…). */
 export function splitSections(chapter: string, markdown: string): RuleSection[] {
   const sections: RuleSection[] = [];
   const used = new Set<string>();
@@ -33,7 +33,7 @@ export function splitSections(chapter: string, markdown: string): RuleSection[] 
       used.add(id);
       current = { id, chapter, title, level: heading[1].length, markdown: '' };
     } else {
-      // Texte avant le premier titre : section sans titre propre
+      // Text before the first heading: a section without its own title
       current ??= { id: `${chapter}--intro`, chapter, title: chapter, level: 1, markdown: '' };
       current.markdown += line + '\n';
     }

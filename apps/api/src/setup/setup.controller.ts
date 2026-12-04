@@ -16,7 +16,7 @@ const setupRequest = z.object({
 export class SetupController {
   constructor(private readonly setup: SetupService) {}
 
-  /** Mise en place pas à pas ; renvoyer le même seed redonne le même tirage. */
+  /** Step-by-step setup; sending the same seed back gives the same draw. */
   @Post()
   resolve(@Param('slug') slug: string, @Body(new ZodPipe(setupRequest)) body: SetupRequest, @Lang() locale: Locale) {
     return this.setup.resolve(slug, body, locale);

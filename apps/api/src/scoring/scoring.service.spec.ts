@@ -26,8 +26,8 @@ describe('scoring', () => {
     const r = computeScores(def, {
       players: [
         { name: 'A', values: { livraisons: 2, pieces: 6 } }, // 6 + 1 = 7
-        { name: 'B', values: { livraisons: 2, pieces: 9 } }, // 7, plus de pièces
-        { name: 'C', values: { livraisons: 2, pieces: 6 } }, // 7, égalité parfaite avec A
+        { name: 'B', values: { livraisons: 2, pieces: 9 } }, // 7, more coins
+        { name: 'C', values: { livraisons: 2, pieces: 6 } }, // 7, perfect tie with A
       ],
     });
     expect(r.players.map((p) => [p.name, p.rank])).toEqual([['B', 1], ['A', 2], ['C', 2]]);

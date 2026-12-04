@@ -1029,3 +1029,83 @@
 - pnpm build: ✅ · pnpm test: ✅ (25 files, 299 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in
   `GameBrowser.svelte`). No code touched, so no e2e run.
 - Not done: no look at the web pages in a browser (`pnpm dev`).
+
+### 2026-12-03 — Favourites, My library actions and ⋮ game menu
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 302 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in
+  `GameBrowser.svelte`) · `pnpm --filter api test:e2e`: ✅ (18 tests, new favourites route) · api lint: ✅.
+- Browser (worktree on ports 3410/5410, in-memory storage, anonymous BGG username): list ⋮ → add to favourites and to
+  My library (badges, "Favorites" filter shows the game); game page ⋮ → favourite toggles to "Remove from favorites";
+  Play page ⋮ → "End the game in progress" clears the saved game and returns to the game sheet ("New game" again);
+  list ⋮ on a game in progress → badge and saved game gone.
+- Not checked: Drizzle store against PostgreSQL (column needs `pnpm db:push`), a signed-in account, a BGG-only game
+  in the browser (covered by unit tests).
+
+### 2026-12-04 — Add Twilight Imperium: Fourth Edition
+- Game load (API on :3999, in-memory storage): listed; `GET /api/games/twilight-imperium-fourth-edition-2017` OK in
+  en/fr/de/es (translated names, 51 rule sections each); rule search OK ("custodians" en, "Gardiens" fr); no WARN/ERROR
+  for the game in the logs.
+- Setup (`POST /setup`): 4 players base → first-game steps offered; 7 players with Prophecy of Kings + Thunder's Edge →
+  first-game item excluded (`maxPlayers: 6`), PoK/TE steps shown; 5 players with Thunder's Edge only → `te-without-pok`
+  and `five-player-bonus` shown.
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 302 tests) · pnpm check: ✅ (0 errors, 2 pre-existing warnings in
+  `GameBrowser.svelte`). No code touched, so no e2e run.
+- Not done: no look at the web pages in a browser (`pnpm dev`).
+
+### 2026-12-04 — Audit fixes 1-4 (reload auth, sign-in link IP limit, atomic library lists, lowestWins stats)
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 306 tests; the concurrency test fails on the old code) · pnpm check: ✅
+  (0 errors, 2 pre-existing warnings in `GameBrowser.svelte`) · `pnpm --filter api test:e2e`: ✅ (19 tests, new reload
+  401/403/201 test) · api lint: ✅.
+- Not checked: `updateLists` against PostgreSQL (row lock untested, e2e uses in-memory storage); `TRUST_PROXY` behind
+  a real reverse proxy; nothing looked at in the browser.
+
+### 2026-12-04 — Audit fixes 5-10 (BGG queue, username claim, cookie decode, stats grouping, hooks.ts, English)
+- pnpm build: ✅ · pnpm test: ✅ (25 files, 309 tests; the new BGG queue test fails on the old code) · pnpm check: ✅
+  (0 errors, 2 pre-existing warnings in `GameBrowser.svelte`) · `pnpm --filter api test:e2e`: ✅ (19 tests) ·
+  api lint: ✅.
+- Not checked: real BGG calls (fetch is stubbed in tests); the username-claim race against PostgreSQL's unique index
+  (simulated in the unit test); nothing looked at in the browser.
+
+### 2026-12-04 — GitHub Actions CI (`.github/workflows/ci.yml`)
+- Ran the CI steps locally on a clean worktree of HEAD: frozen install ✅ · pnpm build ✅ · api lint ✅ ·
+  pnpm test ✅ (25 files, 299 tests) · pnpm check ✅ · api e2e ✅ (17 tests).
+- The current working tree fails `pnpm build` (unfinished `favorites` field in the library store): CI will go red
+  if it is committed as is.
+- Not checked: the workflow itself running on GitHub (not pushed).
+
+### 2026-12-04 — Library favourites plumbing + BGG-only manual games (BLK-032)
+- pnpm build ✅ · pnpm test ✅ (25 files, 309 tests) · pnpm check ✅ (0 errors, 2 pre-existing CSS warnings) ·
+  api e2e ✅ (18 tests) · api lint ✅.
+- Docker images (`apps/api/Dockerfile`, `apps/web/Dockerfile`) built from a clean HEAD: API serves `/api/games`
+  (in-memory), web SSR 200. Not checked: images against PostgreSQL, Caddy → containers.
+- Not checked: `pnpm db:push` on an existing database (new `libraries.favorites` column).
+
+### 2026-12-04 — Favourites route + web toggle
+- `PUT /api/library/:username/favorites/:id` (`{ favorite }`), `api().setFavorite`, star toggle on the GameBrowser
+  cards (signed-in owner only), `library.favorite` key in en/fr/de/es.
+- pnpm build ✅ · pnpm test ✅ (25 files, 309 tests) · pnpm check ✅ (0 errors, 2 pre-existing warnings) ·
+  api e2e ✅ (19 tests, new: favourite on/off, 400 bad body, 404 unknown game) · api lint ✅.
+- Not checked: the star in a real browser.
+- Update: "Favourites" list filter (`library.filter.favorites`, en/fr/de/es): build ✅ · test ✅ (309) · check ✅.
+  Not checked in a browser.
+
+## 2026-12-04 — Remove Caddy (ADR-045)
+- `pnpm build` OK, `pnpm test` 309/309, `pnpm check` 0 errors (2 pre-existing CSS warnings in GameBrowser), `docker compose config` OK.
+
+## 2026-12-04 — /api relay in SvelteKit (ADR-046)
+- `pnpm build` OK, `pnpm test` 309/309, `pnpm check` 0 errors (2 pre-existing warnings).
+- Manual, built apps (API in-memory :3399, web :3398): `GET /api/games` 200 JSON, unknown `/api/nope` 404,
+  `POST /api/auth/link` 204, `POST /api/auth/verify` 200 with `Set-Cookie: ubc_session` passed through.
+- Not checked: Cloud Run itself (not deployed yet), client IP seen by the API behind two Google front ends.
+
+## 2026-12-04 — First GCP deployment (Cloud Run + Neon, ADR-046)
+- Project `ultimate-boardgame-companion`, `europe-west1`. Tables pushed to Neon with `pnpm db:push` (OK).
+- `ubc-api`: `/api/health` 200, `/api/games` 200. `ubc-web`: `/` 200, `/library` 200, relay `/api/games` 200 JSON,
+  `POST /api/auth/link` 204. After BLK-033: 21 games via the web relay (was 10).
+- Not checked: a full sign-in in a browser (no SMTP yet: links only in the API logs), client IP seen by the API
+  (`TRUST_PROXY=2`).
+- Update: SMTP via Resend. `MAIL_FROM` on gmail.com rejected (550, domain not verified); with
+  `onboarding@resend.dev` (test sender, delivers only to the Resend account address) `POST /api/auth/link` → 204, no
+  error in the API logs. Next: verify an own domain on Resend and switch `MAIL_FROM`.
+- Update: full sign-in verified by the user in a browser on the Cloud Run URL (mail received, session cookie OK).
+- Update (CD): GCP side created (service account, roles, WIF pool/provider, binding: all commands OK); `ci.yml` parses
+  (jobs check + deploy). Not checked: a real run on GitHub (nothing pushed yet).

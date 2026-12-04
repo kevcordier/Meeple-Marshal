@@ -290,3 +290,37 @@
 - Status: resolved → [LRN-029](LEARNINGS.md)
 - Symptom: after `pnpm build` in the checkout where `pnpm dev` was running, the web on :5310 answered 502: `nest build`
   rewrote `apps/api/dist`, the API run by `nest start --watch` stopped, and touching a source file did not restart it.
+
+### BLK-030 — Audit 2026-12-04: open reload route, unthrottled sign-in mails, lost library updates, wrong best scores
+- Date: 2026-12-04
+- Domain: Library, Auth, Plays
+- Status: resolved → [LRN-030](LEARNINGS.md)
+- Symptom (repo audit): `POST /api/games/reload` had no auth (anyone could make the API re-read every game file
+  synchronously); `POST /api/auth/link` mailed any number of different addresses and its throttle map never shrank;
+  two concurrent favourite / manual updates of a library lost one of them (read whole list, write whole list); play
+  stats kept the highest score as "best" even for `lowestWins` games (The Crew).
+
+### BLK-031 — Audit 2026-12-04 (2): BGG rate limit across syncs, half-done username claims, bad cookie = 500
+- Date: 2026-12-04
+- Domain: Library, Account, Auth
+- Status: resolved → [LRN-031](LEARNINGS.md)
+- Symptom (repo audit): the 1 s pause between BGG requests only held inside one sync, so concurrent syncs hit BGG's
+  rate limit (429, then `bggTimeout`); two accounts linking the same BGG username at once got a raw 500 (unique
+  index) instead of 409, and a claim whose data move failed halfway could not be completed (same username = no move);
+  a session cookie with a bad `%` escape made `decodeURIComponent` throw (500 on every route).
+
+### BLK-032 — Unfinished library `favorites` and BGG-only manual games break the build
+- Date: 2026-12-04
+- Domain: Library
+- Status: resolved → [LRN-032](LEARNINGS.md)
+- Symptom: `pnpm build` failed with 9 TypeScript errors: the service, both stores and the specs used `favorites`, but
+  `StoredLibrary`, the `libraries` table and the shared `Library` had no such field. Once it compiled, 2 specs failed:
+  `setManual` still rejected games only known from BGG (no catalogue data).
+
+### BLK-033 — Cloud Run API loads only 10 of 21 games (EACCES)
+- Date: 2026-12-04
+- Domain: Deployment
+- Status: resolved → [LRN-033](LEARNINGS.md)
+- Symptom: on Cloud Run, `GamesService` logged `skipped: EACCES: permission denied` for 11 games; `/api/games`
+  returned 10 games. 36 files in the local `games/` had mode 600, copied as-is into the image owned by root, and the
+  container runs as `node`.

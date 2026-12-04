@@ -5,7 +5,7 @@ import { GamesService } from '../games/games.service.js';
 import type { BggClient } from '../library/bgg.client.js';
 import { LibraryService } from '../library/library.service.js';
 import { MemoryLibraryStore } from '../library/library.store.js';
-import { PlaysService, resolvePlayers } from './plays.service.js';
+import { gameStats, PlaysService, resolvePlayers } from './plays.service.js';
 import { MemoryPlaysStore } from './plays.store.js';
 import { PopularityService } from '../popularity/popularity.service.js';
 import { MemoryPopularityStore } from '../popularity/popularity.store.js';
@@ -210,5 +210,29 @@ describe('PlaysService', () => {
     expect((await popularity.scores('week')).entries).toEqual([
       { id: 'test-game-2020', score: 5, views: 0, libraryAdds: 0, plays: 1 },
     ]);
+  });
+});
+
+describe('gameStats', () => {
+  const play = (day: number, scores: [string, number][]) => ({
+    id: `p${day}`,
+    username: 'kevin',
+    slug: 'golf-2020',
+    playedAt: new Date(`2026-11-${10 + day}T20:00:00Z`),
+    expansions: [],
+    players: scores.map(([name, score]) => ({ name, score, winner: false })),
+  });
+  const plays = [play(2, [['Léa', 4], ['Kevin', 9]]), play(1, [['Léa', 7], ['Kevin', 2]])];
+
+  it('keeps the highest scores as the best ones by default', () => {
+    const stats = gameStats('golf-2020', 'Golf', plays);
+    expect(stats.highScore).toMatchObject({ name: 'Kevin', score: 9 });
+    expect(stats.players.map((p) => [p.name, p.bestScore])).toEqual([['Kevin', 9], ['Léa', 7]]);
+  });
+
+  it('keeps the lowest scores as the best ones when the lowest score wins', () => {
+    const stats = gameStats('golf-2020', 'Golf', plays, true);
+    expect(stats.highScore).toMatchObject({ name: 'Kevin', score: 2 });
+    expect(stats.players.map((p) => [p.name, p.bestScore])).toEqual([['Kevin', 2], ['Léa', 4]]);
   });
 });

@@ -17,7 +17,8 @@ export class AccountService {
 
   /**
    * Applies an update (absent = unchanged, `null` = cleared). Linking a BGG username moves the anonymous library and
-   * plays of that username into the account; it fails when another account already linked it.
+   * plays of that username into the account; it fails when another account already linked it. Linking the username
+   * already linked moves again what is left (a link whose move failed halfway is completed by linking it again).
    */
   async update(user: UserRecord, update: AccountUpdate): Promise<Account> {
     const next: UserRecord = { ...user };
@@ -25,19 +26,26 @@ export class AccountService {
     if (update.pickCriteria !== undefined) next.pickCriteria = update.pickCriteria ?? undefined;
 
     let claim: string | undefined;
+    /** True when another account holds the username `claim` */
+    const taken = async () => {
+      const holder = claim && (await this.auth.findUserByBggUsername(claim));
+      return !!holder && holder.id !== user.id;
+    };
+    const conflict = () => new AppException(HttpStatus.CONFLICT, 'bggUsernameTaken', { username: claim! });
     if (update.bggUsername !== undefined) {
       const name = update.bggUsername === null ? undefined : normalizeUsername(update.bggUsername) || undefined;
-      if (name && name !== user.bggUsername) {
-        const holder = await this.auth.findUserByBggUsername(name);
-        if (holder && holder.id !== user.id) {
-          throw new AppException(HttpStatus.CONFLICT, 'bggUsernameTaken', { username: name });
-        }
-        claim = name;
-      }
+      claim = name;
+      if (await taken()) throw conflict();
       next.bggUsername = name;
     }
 
-    await this.auth.saveUser(next);
+    try {
+      await this.auth.saveUser(next);
+    } catch (err) {
+      // Another account linked the same username since the check (unique index)
+      if (await taken()) throw conflict();
+      throw err;
+    }
     if (claim) {
       const owner = accountOwner(user.id);
       await this.library.moveOwner(claim, owner);

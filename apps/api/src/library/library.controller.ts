@@ -24,6 +24,8 @@ const manualBody = z.object({
   expansions: z.array(z.string()).optional(),
 });
 
+const favoriteBody = z.object({ favorite: z.boolean() });
+
 /** `:username` is a BGG username (anonymous library) or `@me` (the signed-in account) */
 @Controller('library/:username')
 export class LibraryController {
@@ -56,6 +58,19 @@ export class LibraryController {
     const owner = await this.auth.resolveOwner(username, token);
     return this.library.setManual(owner.key, slug, body.owned, body.expansions, locale);
   }
+
+  /** `:id` is a game id (`LibraryItem.id`): a supported game or one only known from BGG */
+  @Put('favorites/:id')
+  async setFavorite(
+    @Param('username') username: string,
+    @Param('id') id: string,
+    @Body(new ZodPipe(favoriteBody)) body: z.infer<typeof favoriteBody>,
+    @SessionToken() token: string | undefined,
+    @Lang() locale: Locale,
+  ) {
+    const owner = await this.auth.resolveOwner(username, token);
+    return this.library.setFavorite(owner.key, id, body.favorite, locale);
+  }
 }
 
 /**
@@ -77,10 +92,12 @@ export class CatalogController {
 
   /**
    * Reloads the games/ folder without restarting the API and returns the supported games. With a database, the
-   * game.yml data changes only after `pnpm db:seed`; the in-memory storage is filled again at once.
+   * game.yml data changes only after `pnpm db:seed`; the in-memory storage is filled again at once. Admins only: the
+   * reload reads every game file synchronously.
    */
   @Post('reload')
-  reload(@Lang() locale: Locale) {
+  async reload(@SessionToken() token: string | undefined, @Lang() locale: Locale) {
+    await this.auth.requireAdmin(token);
     this.games.reload();
     return this.library.catalogGames(locale);
   }

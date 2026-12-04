@@ -16,7 +16,7 @@ import { createRng, randomSeed, sample } from '../common/random.js';
 import { GamesService } from '../games/games.service.js';
 import { assertExpansions, LibraryService } from '../library/library.service.js';
 
-// Réexportés pour les modules qui les importaient d'ici (automa…)
+// Re-exported for the modules that imported them from here (automa…)
 export { available, matches } from '@ubc/shared';
 
 @Injectable()
@@ -44,9 +44,9 @@ export class SetupService {
     const steps: ResolvedSetupStep[] = [];
     const modules: string[] = [];
     const defs = game.setup.modules ?? {};
-    // Tirages des étapes déjà traitées (vide si l'étape a été ignorée), pour les conditions `picked`
+    // Draws of the steps already handled (empty when the step was skipped), for the `picked` conditions
     const drawnBy: Record<string, string[]> = {};
-    // Étapes de module en attente de l'étape du jeu qu'elles doivent suivre
+    // Module steps waiting for the game step they must follow
     const waiting = new Map<string, { step: ModuleStepDef; module: string }[]>();
     const seen = new Set<string>();
 
@@ -72,7 +72,7 @@ export class SetupService {
           });
         }
 
-        // Emplacements imposés par les joueurs ; les autres sont tirés parmi ce qui reste
+        // Slots set by the players; the others are drawn from what is left
         const byId = new Map(pool.map((i) => [i.id, i]));
         const chosen = (req.choices?.[id] ?? []).slice(0, wanted);
         const taken = new Set<string>();
@@ -106,7 +106,7 @@ export class SetupService {
       }
       steps.push(resolved);
 
-      // Modules tirés : leurs étapes suivent celle-ci, ou attendent l'étape du jeu visée par `after`
+      // Drawn modules: their steps follow this one, or wait for the game step named by `after`
       const now: { step: ModuleStepDef; module: string }[] = [];
       for (const pick of resolved.picks ?? []) {
         const def = defs[pick.id];

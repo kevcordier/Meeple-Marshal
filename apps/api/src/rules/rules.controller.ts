@@ -6,7 +6,7 @@ import { ZodPipe } from '../common/zod.pipe.js';
 import { GamesService } from '../games/games.service.js';
 import { RulesService } from './rules.service.js';
 
-/** `?modules=a,b` : règles du jeu + celles de ces modules seulement (`?modules=` = aucun module) */
+/** `?modules=a,b`: rules of the game + those of these modules only (`?modules=` = no module) */
 const modulesParam = z
   .string()
   .optional()
@@ -44,7 +44,7 @@ export class RulesController {
     @Query(new ZodPipe(searchQuery)) query: z.infer<typeof searchQuery>,
     @Lang() locale: Locale,
   ) {
-    this.games.get(slug); // 404 si jeu inconnu
+    this.games.get(slug); // 404 for an unknown game
     return this.rules.search(slug, query.q, query.limit, locale, query.modules);
   }
 }

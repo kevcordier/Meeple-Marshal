@@ -1,0 +1,84 @@
+# Deploy on Google Cloud (Cloud Run + Neon)
+
+Two Cloud Run services (`ubc-api`, `ubc-web`) built from the repo Dockerfiles, PostgreSQL on [Neon](https://neon.tech)
+(free tier), secrets in Secret Manager. See ADR-046.
+
+## One-time setup
+
+```sh
+gcloud auth login                       # personal Google account
+export PROJECT=ubc-<suffix> REGION=europe-west1
+gcloud projects create $PROJECT
+gcloud billing accounts list
+gcloud billing projects link $PROJECT --billing-account=<ACCOUNT_ID>
+gcloud config set project $PROJECT
+gcloud config set run/region $REGION
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
+gcloud artifacts repositories create ubc --repository-format=docker --location=$REGION
+gcloud auth configure-docker $REGION-docker.pkg.dev
+
+# Secrets (DATABASE_URL = the Neon connection string, with ?sslmode=require)
+printf '%s' 'postgres://…'  | gcloud secrets create DATABASE_URL --data-file=-
+printf '%s' '<bgg token>'   | gcloud secrets create BGG_API_TOKEN --data-file=-
+printf '%s' 'smtps://…'     | gcloud secrets create SMTP_URL --data-file=-
+SA=$(gcloud projects describe $PROJECT --format='value(projectNumber)')-compute@developer.gserviceaccount.com
+for s in DATABASE_URL BGG_API_TOKEN SMTP_URL; do
+  gcloud secrets add-iam-policy-binding $s --member=serviceAccount:$SA --role=roles/secretmanager.secretAccessor
+done
+
+# Tables, from the host, against Neon
+DATABASE_URL='postgres://…' pnpm db:push
+```
+
+## Deploy (first time and every release)
+
+```sh
+export PROJECT=$(gcloud config get project) REGION=europe-west1
+IMG=$REGION-docker.pkg.dev/$PROJECT/ubc
+TAG=$(git rev-parse --short HEAD)
+
+# Cloud Run runs amd64 (needed on Apple Silicon)
+docker buildx build --platform linux/amd64 -f apps/api/Dockerfile -t $IMG/api:$TAG --push .
+docker buildx build --platform linux/amd64 -f apps/web/Dockerfile -t $IMG/web:$TAG --push .
+
+gcloud run deploy ubc-api --image $IMG/api:$TAG --allow-unauthenticated \
+  --set-secrets DATABASE_URL=DATABASE_URL:latest,BGG_API_TOKEN=BGG_API_TOKEN:latest,SMTP_URL=SMTP_URL:latest
+API_URL=$(gcloud run services describe ubc-api --format='value(status.url)')
+
+gcloud run deploy ubc-web --image $IMG/web:$TAG --allow-unauthenticated \
+  --set-env-vars API_URL=$API_URL,ADDRESS_HEADER=x-forwarded-for,XFF_DEPTH=1
+WEB_URL=$(gcloud run services describe ubc-web --format='value(status.url)')
+
+# Once the web URL is known (or a custom domain); the delimiter ^|^ keeps the commas of MAIL_FROM / ADMIN_EMAILS
+gcloud run services update ubc-web --update-env-vars ORIGIN=$WEB_URL
+gcloud run services update ubc-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_PROXY=2|MAIL_FROM=Ultimate Boardgame Companion <no-reply@example.org>|ADMIN_EMAILS=you@example.org"
+```
+
+Both services scale to zero (cold start of a few seconds on the first request). `TRUST_PROXY=2`: the API is behind
+the web relay and a Google front end; check the client IP in the API logs after a sign-in request.
+
+## Continuous deployment (GitHub Actions)
+
+Publishing a GitHub release runs the `deploy` job of [.github/workflows/ci.yml](../.github/workflows/ci.yml) once
+`check` passes on the release tag: it builds both images (tag = commit SHA), deploys them and curls `/api/health` through the web. Env vars and
+secrets are not touched by the job: change them with `gcloud run services update`.
+
+GitHub authenticates without a key (Workload Identity Federation). One-time setup, already done:
+
+```sh
+P=ultimate-boardgame-companion; N=668263222628; REPO=kevcordier/Ultimate-Boardgame-Companion
+SA=github-deploy@$P.iam.gserviceaccount.com
+gcloud services enable iamcredentials.googleapis.com sts.googleapis.com
+gcloud iam service-accounts create github-deploy
+gcloud projects add-iam-policy-binding $P --member=serviceAccount:$SA --role=roles/run.developer
+gcloud projects add-iam-policy-binding $P --member=serviceAccount:$SA --role=roles/artifactregistry.writer
+gcloud iam service-accounts add-iam-policy-binding $N-compute@developer.gserviceaccount.com \
+  --member=serviceAccount:$SA --role=roles/iam.serviceAccountUser
+gcloud iam workload-identity-pools create github --location=global
+gcloud iam workload-identity-pools providers create-oidc github --location=global --workload-identity-pool=github \
+  --issuer-uri=https://token.actions.githubusercontent.com \
+  --attribute-mapping=google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref \
+  --attribute-condition="assertion.repository=='$REPO' && assertion.event_name=='release' && assertion.ref.startsWith('refs/tags/')"
+gcloud iam service-accounts add-iam-policy-binding $SA --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/github/attribute.repository/$REPO"
+```

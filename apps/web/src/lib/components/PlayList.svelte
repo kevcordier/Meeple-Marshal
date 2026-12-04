@@ -24,7 +24,7 @@
 		}
 	}
 
-	// Meilleur classement d'abord ; les joueurs sans rang gardent l'ordre de saisie
+	// Best rank first; players without rank keep the entry order
 	const ordered = (play: Play) =>
 		play.players
 			.map((p, i) => ({ ...p, i }))

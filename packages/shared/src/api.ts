@@ -39,8 +39,8 @@ export interface SetupRequest {
   expansions?: string[];
   seed?: number;
   /**
-   * Choix imposés par les joueurs, par id d'étape : un id d'élément par emplacement à tirer
-   * (dans l'ordre des joueurs pour un tirage `perPlayer`). `null` ou absent = tiré au hasard.
+   * Choices set by the players, by step id: one item id per slot to draw
+   * (in player order for a `perPlayer` draw). `null` or absent = drawn at random.
    */
   choices?: Record<string, (string | null)[]>;
 }
@@ -65,7 +65,7 @@ export interface RuleSearchHit {
   id: string;
   title: string;
   chapter: string;
-  /** Module dont vient la section (absent = règles du jeu) */
+  /** Module the section comes from (absent = rules of the game) */
   module?: string;
   snippet: string;
   score: number;

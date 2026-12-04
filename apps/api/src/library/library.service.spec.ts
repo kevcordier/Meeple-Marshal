@@ -738,6 +738,61 @@ describe('LibraryService', () => {
     expect((await service.setManual('kevin', slug, true)).items).toHaveLength(1);
   });
 
+  it('adds and removes a game only known from BGG by hand, never an expansion', async () => {
+    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', source: 'bgg', name: 'Mist: Lighthouses', year: 2021 };
+    const { service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 }), expansion]);
+    await service.syncBgg('someone');
+    const added = await service.setManual('kevin', 'other-2001', true);
+    expect(added.items).toEqual([expect.objectContaining({ id: 'other-2001', source: 'manual' })]);
+    // Expansions picked by hand only exist for the supported games
+    await expect(service.setManual('kevin', 'other-2001', true, ['x'])).rejects.toMatchObject({ key: 'unknownExpansions' });
+    await expect(service.setManual('kevin', 'mist-lighthouses-2021', true)).rejects.toMatchObject({ key: 'gameNotFound' });
+    expect((await service.setManual('kevin', 'other-2001', false)).items).toEqual([]);
+  });
+
+  it('marks and unmarks favourite games, owned or not', async () => {
+    const { games, service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 })]);
+    await service.syncCatalog(games.all());
+    await service.syncBgg('someone');
+    expect((await service.get('kevin')).favorites).toEqual([]);
+    await service.setFavorite('Kevin', slug, true);
+    const lib = await service.setFavorite('kevin', 'other-2001', true);
+    expect(lib.favorites).toEqual(['mist-merchants-2020', 'other-2001']);
+    // A favourite is not owned
+    expect(lib.items).toEqual([]);
+    // Marking twice keeps one entry
+    expect((await service.setFavorite('kevin', slug, true)).favorites).toHaveLength(2);
+    expect((await service.setFavorite('kevin', slug, false)).favorites).toEqual(['other-2001']);
+    await expect(service.setFavorite('kevin', 'nope', true)).rejects.toMatchObject({ key: 'gameNotFound', status: 404 });
+  });
+
+  it('keeps every change of concurrent favourite and manual updates', async () => {
+    const { games, service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 })]);
+    await service.syncCatalog(games.all());
+    await service.syncBgg('someone');
+    await Promise.all([
+      service.setFavorite('kevin', slug, true),
+      service.setFavorite('kevin', 'other-2001', true),
+      service.setManual('kevin', slug, true),
+      service.setManual('kevin', 'other-2001', true),
+    ]);
+    const lib = await service.get('kevin');
+    expect(lib.favorites).toEqual(['mist-merchants-2020', 'other-2001']);
+    expect(new Set(lib.items.map((i) => i.id))).toEqual(new Set(['mist-merchants-2020', 'other-2001']));
+  });
+
+  it('merges the favourites when an account claims an anonymous library', async () => {
+    const { games, service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 })]);
+    await service.syncCatalog(games.all());
+    await service.syncBgg('someone');
+    await service.setFavorite('anon', slug, true);
+    await service.setFavorite('user:1', 'other-2001', true);
+    await service.setFavorite('user:1', slug, true);
+    await service.moveOwner('anon', 'user:1');
+    expect((await service.get('user:1')).favorites).toEqual(['mist-merchants-2020', 'other-2001']);
+    expect((await service.get('anon')).favorites).toEqual([]);
+  });
+
   it('fills an in-memory store from games/ at start-up', async () => {
     const { store, service } = setup();
     service.onModuleInit();

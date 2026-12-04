@@ -11,7 +11,7 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	// Langue négociée par hooks.server.ts (cookie ou navigateur) ; ensuite c'est le sélecteur qui décide
+	// Language negotiated by hooks.server.ts (cookie or browser); then the selector decides
 	i18n.locale = untrack(() => data.locale);
 
 	const links = $derived([

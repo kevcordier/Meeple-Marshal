@@ -3,7 +3,7 @@
 	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
 	import type { RuleSearchHit } from '@ubc/shared';
 
-	/** Recherche dans les règles d'un jeu ; `modules` limite aux règles du jeu + celles de ces modules. */
+	/** Search in the rules of a game; `modules` limits to the rules of the game + those of these modules. */
 	let {
 		slug,
 		modules,
@@ -33,7 +33,7 @@
 		}, 200);
 	});
 
-	// Les résultats affichés sont dans l'ancienne langue : on repart d'une recherche vide
+	// The results shown are in the old language: start again from an empty search
 	onLocaleChange(() => (query = ''));
 
 	function select(hit: RuleSearchHit) {

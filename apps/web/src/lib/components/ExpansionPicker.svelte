@@ -15,15 +15,15 @@
 		slug: string;
 		expansions: Expansion[];
 		selected: string[];
-		/** Extensions possédées d'après la bibliothèque (undefined si inconnue) */
+		/** Expansions owned according to the library (undefined when unknown) */
 		owned?: string[];
-		/** Ne pas remplacer `selected` par les extensions possédées (sélection reçue d'une autre page) */
+		/** Do not replace `selected` by the owned expansions (selection received from another page) */
 		keepSelection?: boolean;
 		/** Fieldset title (default: "Expansions in play") */
 		legend?: string;
 	} = $props();
 
-	// Pré-coche les extensions possédées d'après la bibliothèque
+	// Pre-ticks the expansions owned according to the library
 	$effect(() => {
 		if (!user.owner || !expansions.length) return;
 		api()

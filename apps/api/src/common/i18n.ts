@@ -10,7 +10,7 @@ import {
 import { DEFAULT_LOCALE, isLocale, type Locale, negotiateLocale } from '@ubc/shared';
 import type { Request, Response } from 'express';
 
-/** Messages d'erreur de l'API. `{x}` est remplacé par le paramètre du même nom. */
+/** API error messages. `{x}` is replaced by the parameter of the same name. */
 const MESSAGES = {
   gameNotFound: {
     fr: 'Jeu inconnu : {slug}',
@@ -186,8 +186,8 @@ export function translate(locale: Locale, key: MessageKey, params: MessageParams
 }
 
 /**
- * Erreur HTTP traduisible : le message par défaut est en anglais (logs, tests),
- * le filtre global le réécrit dans la langue de la requête.
+ * Translatable HTTP error: the default message is in English (logs, tests),
+ * the global filter rewrites it in the language of the request.
  */
 export class AppException extends HttpException {
   constructor(
@@ -199,14 +199,14 @@ export class AppException extends HttpException {
   }
 }
 
-/** Langue de la requête : `?lang=` puis en-tête Accept-Language, sinon anglais. */
+/** Language of the request: `?lang=`, then the Accept-Language header, else English. */
 export function requestLocale(req: Request): Locale {
   const lang = req.query?.lang;
   if (isLocale(lang)) return lang;
   return negotiateLocale(typeof lang === 'string' ? lang : req.headers['accept-language']);
 }
 
-/** `@Lang() locale: Locale` dans un contrôleur. */
+/** `@Lang() locale: Locale` in a controller. */
 export const Lang = createParamDecorator((_: unknown, ctx: ExecutionContext): Locale =>
   requestLocale(ctx.switchToHttp().getRequest<Request>()),
 );

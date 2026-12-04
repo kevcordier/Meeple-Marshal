@@ -10,5 +10,28 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
+  # The apps in Docker: docker compose --profile app up -d --build (tables: pnpm db:push from the host first)
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    profiles: [app]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://ubc:ubc@db:5432/ubc
+    depends_on: [db]
+    ports:
+      - "3310:3310"
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    profiles: [app]
+    environment:
+      API_URL: http://api:3310
+      ORIGIN: ${WEB_URL:-http://localhost:3000}
+    depends_on: [api]
+    ports:
+      - "3000:3000"
+
 volumes:
   db-data:

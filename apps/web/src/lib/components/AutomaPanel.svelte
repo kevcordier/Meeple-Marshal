@@ -9,8 +9,8 @@
 	import { untrack } from 'svelte';
 
 	/**
-	 * Paquet automa carte par carte. `progress` (seed + carte en cours) peut être gardé par le parent :
-	 * le même seed redonne le même paquet, on reprend donc là où on en était.
+	 * Automa deck card by card. `progress` (seed + current card) can be kept by the parent:
+	 * the same seed gives the same deck again, so the deck resumes where it was.
 	 */
 	let {
 		slug,
@@ -48,7 +48,7 @@
 		}
 	}
 
-	// Reprise d'un paquet déjà commencé (page rechargée)
+	// Resuming a deck already started (page reloaded)
 	$effect(() => {
 		if (progress && !deck) untrack(() => load(progress!.seed, progress!.variants));
 	});
@@ -97,7 +97,7 @@
 		progress = { seed, index: index + 1, turn: turn + 1, variants, draw: roundDraw };
 	}
 
-	// Nouvelle langue : même paquet (même seed), on reste sur la carte en cours
+	// New language: same deck (same seed), stay on the current card
 	onLocaleChange(() => {
 		if (progress || deck) load(progress?.seed, progress?.variants);
 	});

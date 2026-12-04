@@ -246,3 +246,34 @@
 - Lesson: run `pnpm build` / `pnpm test` from a worktree, or stop `pnpm dev` first; to preview a worktree next to a
   running dev server, use other ports (`PORT=3311` for the API, `API_URL=http://localhost:3311` + `--port 5311`
   for the web).
+
+### LRN-030 — Audit fixes ([BLK-030](BLOCKERS.md))
+- Fix: reload is admin-only (`requireAdmin`); sign-in links limited to 10 per client IP per 10 minutes, expired
+  throttle entries dropped (`TRUST_PROXY` makes Express read the client IP behind a reverse proxy); the library's
+  manual selection and favourites are written through `LibraryStore.updateLists(username, change)` (Drizzle:
+  transaction + `SELECT … FOR UPDATE`); `gameStats` takes `lowestWins` from score.yml.
+- Lesson: every write route needs an explicit auth decision; per-user lists stored as one value must be changed under
+  a lock, never read in one request step and written in another; a score rule (`lowestWins`) must reach every place
+  that compares scores (ranking and stats).
+
+### LRN-031 — Audit fixes, second batch ([BLK-031](BLOCKERS.md))
+- Fix: `BggClient` queues every BGG request of the process (`queued`, `pauseMs` apart; a failure does not stop the
+  queue); `AccountService.update` checks the holder again when the save fails (409), and linking the username already
+  linked runs the moves again (`moveOwner` is a no-op when nothing is left); `readCookie` returns undefined on a bad
+  escape. Also: stats grouping without copying lists, empty `apps/web/src/hooks.ts` deleted, remaining French
+  comments and log messages translated (code, `.env.example`).
+- Lesson: a rate limit toward a shared third party must be enforced where every caller passes (the client), not
+  inside one caller's loop; a multi-step write that cannot be a transaction must be safe to run again.
+
+### LRN-032 — Finish the plumbing of a new stored field (BLK-032)
+- Fix: `favorites: string[]` in `StoredLibrary` (+ `emptyLibrary`), `favorites text[] not null default '{}'` in the
+  `libraries` table, read by `DrizzleLibraryStore.get`, `Library.favorites` in `@ubc/shared`, returned by
+  `LibraryService.get`. `setManual` accepts any `games` row of kind `game`; picked expansions stay limited to the
+  catalogue game's expansions. Existing databases need `pnpm db:push`.
+- Lesson: a new stored field goes through type → schema → both stores → shared contract in the same step; build
+  before writing the service code that uses it.
+
+### LRN-033 — Image files must not depend on the build machine's modes (BLK-033)
+- Fix: `COPY --chown=node games /app/games` in `apps/api/Dockerfile`.
+- Lesson: git does not keep read permissions, but `docker build` copies the local working tree with its modes; for a
+  non-root container, own (or chmod) what it reads. After a deploy, check the API log line "N game(s) loaded".

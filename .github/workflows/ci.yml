@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version read from packageManager in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter api lint
+      - run: pnpm test
+      - run: pnpm check
+      - run: pnpm --filter api test:e2e
+
+  # Cloud Run deploy on a published GitHub release (docs/DEPLOY-GCP.md); keyless auth (Workload Identity Federation)
+  deploy:
+    needs: check
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    concurrency: deploy # never two deploys at once, nor cancelled by a newer release
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REGION: europe-west1
+      IMG: europe-west1-docker.pkg.dev/ultimate-boardgame-companion/ubc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/668263222628/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deploy@ultimate-boardgame-companion.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: gcloud auth configure-docker $REGION-docker.pkg.dev --quiet
+      - run: |
+          docker build -f apps/api/Dockerfile -t $IMG/api:$GITHUB_SHA .
+          docker build -f apps/web/Dockerfile -t $IMG/web:$GITHUB_SHA .
+          docker push $IMG/api:$GITHUB_SHA
+          docker push $IMG/web:$GITHUB_SHA
+      # Env vars and secrets stay as set on the services
+      - run: |
+          gcloud run deploy ubc-api --image $IMG/api:$GITHUB_SHA --region $REGION --quiet
+          gcloud run deploy ubc-web --image $IMG/web:$GITHUB_SHA --region $REGION --quiet
+      - name: Smoke test (web relay → API)
+        run: curl -fsS "$(gcloud run services describe ubc-web --region $REGION --format='value(status.url)')/api/health"

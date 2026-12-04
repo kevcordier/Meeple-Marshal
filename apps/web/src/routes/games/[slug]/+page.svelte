@@ -12,7 +12,7 @@
 	let { data }: PageProps = $props();
 	const game = $derived(data.game);
 
-	/** `?modules=a,b` (lien depuis la mise en place) : règles du jeu + celles de ces modules */
+	/** `?modules=a,b` (link from the setup): rules of the game + those of these modules */
 	const modules = $derived.by(() => {
 		const m = page.url.searchParams.get('modules');
 		return m === null ? undefined : m.split(',').filter(Boolean);
@@ -20,7 +20,7 @@
 	const rules = $derived(
 		modules ? game.rules.filter((r) => !r.module || modules.includes(r.module)) : game.rules
 	);
-	/** Nom d'un module = nom de l'élément de réserve du même id */
+	/** Name of a module = name of the pool item of the same id */
 	const moduleName = (id: string) =>
 		Object.values(game.setup?.pools ?? {})
 			.flat()
