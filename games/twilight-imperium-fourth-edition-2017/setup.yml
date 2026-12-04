@@ -1,0 +1,277 @@
+# Follows the "First-Game Setup" of the Learn to Play booklet (pp. 6–7, 22–23), the "Complete Setup" of the Living
+# Rules Reference 2.0 (pp. 4–6, Prophecy of Kings included) and the setup additions of the Thunder's Edge rulebook.
+pools:
+  # How the game is set up: the first-game setup is a simplified version with preset maps (3–6 players only).
+  start:
+    - { id: first-game, name: First-game setup, maxPlayers: 6, description: "Six beginner factions dealt at random, preset galaxy map, 10-point victory track. Recommended for your first game." }
+    - { id: complete-setup, name: Complete setup, description: "Factions chosen freely, galaxy built by the players from dealt system tiles, promissory notes, 10- or 14-point track." }
+  # The six factions suggested for a first game.
+  first-game-factions:
+    - { id: xxcha, name: The Xxcha Kingdom }
+    - { id: sol, name: The Federation of Sol }
+    - { id: hacan, name: The Emirates of Hacan }
+    - { id: letnev, name: The Barony of Letnev }
+    - { id: sardakk, name: "The Sardakk N'orr" }
+    - { id: jol-nar, name: The Universities of Jol-Nar }
+  # Length of the game (complete setup only).
+  vp-track:
+    - { id: ten, name: 10 victory points, description: "Standard game." }
+    - { id: fourteen, name: 14 victory points, description: "Longer game; recommended with the six-player large galaxy." }
+
+steps:
+  - id: speaker
+    title: Speaker
+    text: >
+      Pick one player at random to take the **speaker token**. The speaker chooses a strategy card first in the first
+      round and breaks ties in the agenda phase.
+
+  - id: galactic-event
+    title: Galactic event (optional)
+    text: >
+      As a group, you may put a **galactic event** card into play, chosen or drawn at random; it changes the game's
+      parameters and may modify setup. Experienced groups may use more than one. If you play without Prophecy of
+      Kings, remove the *Cultural Exchange Program* event.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: start
+    title: Setup type
+    text: >
+      Choose how you set up the game. The first-game setup is a gentler start (3 to 6 players); the complete setup
+      is the standard game.
+    choose: { pool: start, count: 1 }
+
+  - id: first-game-factions
+    title: Factions (first game)
+    text: >
+      The speaker deals **one faction sheet at random** to each player from the six beginner factions below.
+    choose: { pool: first-game-factions, perPlayer: 1 }
+    when: { picked: { start: [first-game] } }
+
+  - id: factions
+    title: Factions
+    text: >
+      Each player **chooses** a faction sheet and puts it in their play area. Draw them at random if you cannot
+      agree.
+    when: { picked: { start: [complete-setup] } }
+
+  - id: faction-components
+    title: Faction components
+    text: |
+      Each player takes the components bearing their faction's symbol: **1 home system tile**, **17 control
+      tokens**, **16 command tokens** and **2 faction technology cards**, plus **1 faction promissory note**
+      (complete setup only). The Naalu, Nekro Virus, Ghosts of Creuss and Embers of Muaat also have special tokens.
+      Return all unused faction components to the box.
+
+  - id: pok-components
+    title: Leaders, mechs and special pieces (Prophecy of Kings)
+    text: >
+      Each player also takes their faction's **3 leader cards** (agent, commander, hero) and **mech unit card**.
+      The Vuil'raith Cabal, the Nomad, the Empyrean and the Titans of Ul have extra faction components too.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: te-components
+    title: Breakthroughs (Thunder's Edge)
+    text: >
+      Each player also takes their faction's **breakthrough card**. Some factions take extra pieces listed in the
+      Thunder's Edge rulebook (Embers of Muaat, Nekro Virus, Empyrean, Crimson Rebellion, Deepwrought Scholarate,
+      Firmament, Last Bastion).
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: color
+    title: Player color
+    text: >
+      Each player chooses a color and takes its **plastic units**, **command sheet** and **technology cards**
+      (complete setup: also the **5 promissory notes** of that color). Combine your color and faction technology
+      cards into your technology deck, and your promissory notes into your promissory note deck. Slide the command
+      sheet under the faction sheet.
+
+  - id: leader-sheet
+    title: Leader sheet
+    text: >
+      Each player takes the **leader sheet** of their color and places the agent, commander and hero on their slots,
+      with the side showing the slot's mark faceup, and the mech card on its slot. Only the **agent** is available at
+      the start; the commander and hero must be unlocked.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: planets
+    title: Starting planets
+    text: >
+      Each player takes the planet cards of the planets in their home system and places them **faceup** (ready) near
+      their faction sheet.
+
+  - id: galaxy-first-game
+    title: Preset galaxy
+    text: |
+      Place **Mecatol Rex** in the middle, then build the galaxy from the preset map for your player count (Learn to
+      Play, pp. 22–23): match the number in the corner of each system tile to the diagram. Each player places their
+      home system in the green space nearest to their seat.
+    when: { picked: { start: [first-game] } }
+
+  - id: galaxy-first-game-five
+    title: Five-player starting bonus
+    text: >
+      On the five-player map, the player closest to two other players gets **4 trade goods**, the two players on
+      either side of them get **2 trade goods** each, and the two others get none.
+    when: { picked: { start: [first-game] }, players: { min: 5, max: 5 } }
+
+  - id: galaxy
+    title: Build the galaxy
+    text: |
+      Place **Mecatol Rex** in the middle. The galaxy has 3 rings around it (4 in the large galaxy); home systems sit
+      in the outer ring, in front of each player.
+
+      1. Sort the system tiles by the color of their back: **blue** and **red** piles (green-backed tiles are home
+         systems). Shuffle each pile face down.
+      2. Deal tiles to each player for your player count:
+         - **3 players**: 6 blue + 2 red.
+         - **4 players**: 5 blue + 3 red.
+         - **5 players**: 4 blue + 2 red, and the speaker places 1 extra red tile next to Mecatol Rex.
+         - **6 players**: 3 blue + 2 red.
+      3. Players place their home systems roughly where they will join the galaxy. Then, **starting with the
+         speaker and going clockwise**, each player places one tile faceup in the innermost unfinished ring. The last
+         player places two tiles in a row, then the order reverses (snake order) until all tiles are placed. Finish
+         each ring before starting the next.
+      4. Avoid placing two **anomalies** next to each other, or two tiles with the **same wormhole**, unless there is
+         no other option. Finally, attach the home systems.
+    when: { picked: { start: [complete-setup] } }
+
+  - id: galaxy-pok
+    title: Larger galaxies (Prophecy of Kings)
+    text: |
+      With the expansion's tiles (numbered 52 and up) shuffled into the piles, other layouts are possible:
+
+      - **5 players with hyperlanes**: 3 blue + 2 red each; place hyperlanes 83A–88A first (no starting trade goods).
+      - **6 players, large galaxy** (4 rings): 6 blue + 3 red each; the 14-point track is recommended.
+      - **7 players**: 4 blue + 2 red each; hyperlanes 83A–88A; the speaker first places 2 red + 3 blue extra tiles
+        around Mecatol Rex. Alternate layout: 3 blue + 2 red each, hyperlanes 83B, 84B, 85B, 86B, 88B, 90B.
+      - **8 players**: 4 blue + 2 red each; hyperlanes 83A–88A; the speaker first places 2 red + 2 blue extra tiles
+        around Mecatol Rex. Alternate layout: 3 blue + 2 red each, hyperlanes 83B, 85B, 87A, 88A, 89B, 90B.
+
+      Hyperlanes follow the diagrams of the rules reference (p. 6); they are not systems and hold no units.
+    when: { picked: { start: [complete-setup] }, expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: galaxy-te
+    title: Hyperlane setups (Thunder's Edge)
+    text: |
+      Thunder's Edge adds its own hyperlane layout (tiles **119A–124A**) as an option:
+
+      - **5 players**: 3 blue + 2 red each, hyperlanes placed as in the diagram (no starting trade goods).
+      - **4 players** (only with Prophecy of Kings too): 3 blue + 2 red each, hyperlanes as in the diagram.
+
+      Shuffle the new red and blue system tiles into their piles. After building the galaxy, set the three tiles of
+      **The Fracture** aside: they may come into play later.
+    when: { picked: { start: [complete-setup] }, expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: five-player-bonus
+    title: Five-player starting bonus
+    text: >
+      In a five-player galaxy **without hyperlanes**, three players start in weaker positions and receive trade
+      goods as shown in the setup diagram: **4** for the player closest to two others, **2** for each of their two
+      neighbors.
+    when: { picked: { start: [complete-setup] }, players: { min: 5, max: 5 } }
+
+  - id: wormhole-nexus
+    title: Wormhole nexus
+    text: >
+      Place the **wormhole nexus** next to the galaxy with its inactive side up (only the gamma wormhole showing),
+      and the 3 **gamma wormhole tokens** next to it.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: custodians
+    title: Custodians token
+    text: >
+      Place the **custodians token** on Mecatol Rex. Nobody can land ground forces there until a player pays
+      6 influence to remove it.
+
+  - id: frontier
+    title: Frontier and attachment tokens
+    text: >
+      Place a **frontier token** in each system that has **no planets**; return the others to the box. Keep the
+      attachment tokens near the board.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: thunders-edge-token
+    title: Thunder's Edge expedition
+    text: >
+      Place the **Thunder's Edge** token next to the board, **expedition side** (six slices) faceup.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: decks
+    title: Common decks
+    text: >
+      Shuffle separately the **action**, **agenda**, **stage I objective**, **stage II objective** and **secret
+      objective** decks and place them near the board.
+
+  - id: decks-pok
+    title: Exploration and relic decks
+    text: >
+      Shuffle the **relic deck** and each **exploration deck** (cultural, hazardous, industrial, frontier)
+      separately. Put the planet cards and the **legendary planet ability cards** near the board.
+    when: { expansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: decks-te
+    title: Relic deck (Thunder's Edge)
+    text: >
+      Shuffle the relic deck (with the new relics) and place it in the common play area.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: te-without-pok
+    title: Without Prophecy of Kings
+    text: >
+      Playing Thunder's Edge without Prophecy of Kings: remove all **leaders**, **mechs** and **exploration cards**
+      that came with Thunder's Edge.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025, withoutExpansion: twilight-imperium-fourth-edition-prophecy-of-kings-2020 }
+
+  - id: supply
+    title: Supply
+    text: >
+      Make separate piles of **trade good / commodity tokens**, **fighter tokens** and **infantry tokens** near the
+      board.
+
+  - id: strategy-cards
+    title: Strategy cards
+    text: >
+      Place the **eight strategy cards** faceup within reach of the speaker.
+
+  - id: strategy-cards-te
+    title: Revised strategy cards
+    text: >
+      Use the revised **Construction** and **Warfare** strategy cards from Thunder's Edge instead of the old ones.
+    when: { expansion: twilight-imperium-fourth-edition-thunders-edge-2025 }
+
+  - id: starting-units
+    title: Starting technology, units and command tokens
+    text: |
+      Each player takes the **starting technologies** and **starting units** listed on the back of their faction
+      sheet: technologies faceup near the sheet, units in the home system (the space dock and infantry usually on
+      the planet with the most resources).
+
+      Put **3 command tokens** in your **tactic pool**, **3** in your **fleet pool** (ship side up) and **2** in
+      your **strategy pool**. The rest of your command tokens form your reinforcements.
+
+  - id: objectives-first-game
+    title: Objectives and victory track
+    text: |
+      - Each player draws **1 secret objective** and keeps it hidden.
+      - Place the victory point track with its **0–10** side up; each player puts a control token on **0**.
+      - The speaker deals **5 stage I** objectives facedown in a row above the track and **5 stage II** objectives
+        facedown below it, then reveals the **first two stage I** objectives.
+    when: { picked: { start: [first-game] } }
+
+  - id: vp-track
+    title: Victory point track
+    text: >
+      As a group, choose the side of the victory point track: **10** points (standard) or **14** points (longer
+      game). Each player puts a control token on **0**.
+    choose: { pool: vp-track, count: 1 }
+    when: { picked: { start: [complete-setup] } }
+
+  - id: objectives
+    title: Objectives
+    text: |
+      - Each player draws **2 secret objectives**, keeps **1** and shuffles the other back into the deck unseen.
+      - The speaker deals **5 stage I** objectives facedown in a row above the track and **5 stage II** objectives
+        facedown below it, then reveals the **first two stage I** objectives.
+
+      You are ready: the first round begins with the strategy phase, the speaker choosing first.
+    when: { picked: { start: [complete-setup] } }

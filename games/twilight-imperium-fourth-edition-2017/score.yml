@@ -1,0 +1,18 @@
+# Twilight Imperium has no score pad: victory points are tracked on the victory point track and the game ends at once
+# when a player reaches 10 (or 14) points. These categories split a player's final total by source.
+categories:
+  - { id: stage-1, label: Stage I objectives, multiplier: 1, hint: "Number of stage I public objectives scored: 1 point each" }
+  - { id: stage-2, label: Stage II objectives, multiplier: 2, hint: "Number of stage II public objectives scored: 2 points each" }
+  - { id: secret, label: Secret objectives, multiplier: 1, hint: "Number of secret objectives scored: 1 point each" }
+  - { id: custodians, label: Custodians token, hint: "1 if you removed the custodians token from Mecatol Rex" }
+  - { id: imperial, label: Imperial (Mecatol Rex), hint: "Points gained with the Imperial strategy card while controlling Mecatol Rex" }
+  - { id: support, label: Support for the Throne, hint: "Other players' Support for the Throne promissory notes you hold: 1 point each" }
+  - { id: other, label: Other points, hint: "Agendas, action cards, relics, legendary planets and any other source" }
+tiebreakers: []
+tiebreakRule: >
+  The game ends **as soon as** one player reaches the target. If several players would reach it at the same time
+  (usually while scoring in the status phase), the one **earliest in initiative order** wins; outside of a round
+  with strategy cards, the one nearest the speaker in clockwise order (speaker included). If the game ends because
+  the speaker cannot reveal a public objective, the player with the most points wins, ties going to the tied player
+  earliest in initiative order.
+lowestWins: false

@@ -1,0 +1,441 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Game and Prophecy of Kings names from the Spanish edition (Fantasy Flight Games / Asmodee). Thunder's Edge keeps
+# its English name (Spanish name not verified). Card names stay in English, in italics.
+name: "Twilight Imperium: Cuarta Edición"
+description: >
+  El trono galáctico lleva milenios vacío. Cada jugador dirige una de las grandes razas y construye un imperio
+  mediante la guerra, el comercio, la tecnología y la política en el Consejo Galáctico, cumpliendo objetivos para ser
+  el primero en alcanzar 10 puntos de victoria y reclamar el trono de Mecatol Rex.
+  De Dane Beltrami, Corey Konieczka y Christian T. Petersen (Fantasy Flight Games, 2017).
+expansions:
+  twilight-imperium-fourth-edition-prophecy-of-kings-2020: La Profecía de los Reyes
+  twilight-imperium-fourth-edition-thunders-edge-2025: "Thunder's Edge"
+
+setup:
+  pools:
+    start:
+      first-game: { name: Preparación de la primera partida, description: "Seis facciones para principiantes repartidas al azar, galaxia predefinida, marcador de 10 puntos. Recomendada para la primera partida." }
+      complete-setup: { name: Preparación completa, description: "Facciones elegidas libremente, galaxia construida por los jugadores con losetas repartidas, pagarés, marcador de 10 o 14 puntos." }
+    first-game-factions:
+      xxcha: { name: El Reino Xxcha }
+      sol: { name: La Federación de Sol }
+      hacan: { name: Los Emiratos de Hacan }
+      letnev: { name: La Baronía de Letnev }
+      sardakk: { name: "Los Sardakk N'orr" }
+      jol-nar: { name: Las Universidades de Jol-Nar }
+    vp-track:
+      ten: { name: 10 puntos de victoria, description: "Partida estándar." }
+      fourteen: { name: 14 puntos de victoria, description: "Partida más larga; recomendada con la galaxia grande para seis jugadores." }
+  steps:
+    speaker:
+      title: Portavoz
+      text: >
+        Elegid al azar un jugador que toma la **ficha de Portavoz**. Elige carta de estrategia primero en la primera
+        ronda y deshace los empates en la fase de agenda.
+    galactic-event:
+      title: Evento galáctico (opcional)
+      text: >
+        Entre todos podéis poner en juego una carta de **evento galáctico**, elegida o al azar; cambia los parámetros
+        de la partida y a veces la preparación. Los grupos expertos pueden usar varias. Sin La Profecía de los Reyes,
+        retirad el evento *Cultural Exchange Program*.
+    start:
+      title: Tipo de preparación
+      text: >
+        Elegid cómo preparar la partida. La de primera partida es más sencilla (de 3 a 6 jugadores); la completa es
+        el juego estándar.
+    first-game-factions:
+      title: Facciones (primera partida)
+      text: >
+        El Portavoz reparte **una hoja de facción al azar** a cada jugador entre las seis facciones para principiantes
+        de abajo.
+    factions:
+      title: Facciones
+      text: >
+        Cada jugador **elige** una hoja de facción y la coloca delante. Si no os ponéis de acuerdo, sorteadlas.
+    faction-components:
+      title: Componentes de facción
+      text: |
+        Cada jugador toma los componentes con el símbolo de su facción: **1 loseta de sistema natal**, **17 fichas de
+        control**, **16 fichas de mando** y **2 cartas de tecnología de facción**, más **1 pagaré de facción** (solo en
+        la preparación completa). Los Naalu, el Virus Nekro, los Fantasmas de Creuss y las Ascuas de Muaat tienen
+        además fichas especiales. Devolved a la caja los componentes de facción no usados.
+    pok-components:
+      title: Líderes, mechs y piezas especiales (La Profecía de los Reyes)
+      text: >
+        Cada jugador toma además las **3 cartas de líder** de su facción (agente, comandante, héroe) y su **carta de
+        unidad mech**. La Cábala Vuil'raith, el Nómada, los Empíreos y los Titanes de Ul tienen también componentes
+        adicionales.
+    te-components:
+      title: Avances (Thunder's Edge)
+      text: >
+        Cada jugador toma además la **carta de avance** de su facción. Algunas facciones toman piezas adicionales
+        indicadas en el reglamento de Thunder's Edge (Ascuas de Muaat, Virus Nekro, Empíreos, Crimson Rebellion,
+        Deepwrought Scholarate, Firmament, Last Bastion).
+    color:
+      title: Color
+      text: >
+        Cada jugador elige un color y toma sus **unidades de plástico**, su **hoja de mando** y sus **cartas de
+        tecnología** (preparación completa: también los **5 pagarés** de ese color). Juntad las tecnologías de color y
+        de facción en vuestro mazo de tecnología, y los pagarés en vuestro mazo de pagarés. Deslizad la hoja de mando
+        bajo la hoja de facción.
+    leader-sheet:
+      title: Hoja de líderes
+      text: >
+        Cada jugador toma la **hoja de líderes** de su color y coloca agente, comandante y héroe en sus casillas, con
+        la cara que muestra la marca de la casilla boca arriba, y la carta de mech en la suya. Al principio solo el
+        **agente** está disponible; comandante y héroe deben desbloquearse.
+    planets:
+      title: Planetas iniciales
+      text: >
+        Cada jugador toma las cartas de los planetas de su sistema natal y las coloca **boca arriba** (preparadas)
+        junto a su hoja de facción.
+    galaxy-first-game:
+      title: Galaxia predefinida
+      text: |
+        Colocad **Mecatol Rex** en el centro y construid la galaxia según el mapa predefinido para vuestro número de
+        jugadores (libro de aprendizaje, pp. 22–23): haced coincidir el número de la esquina de cada loseta con el
+        esquema. Cada jugador coloca su sistema natal en el espacio verde más cercano a su sitio.
+    galaxy-first-game-five:
+      title: Bonificación inicial con cinco jugadores
+      text: >
+        En el mapa de cinco jugadores, el jugador más cercano a otros dos recibe **4 bienes comerciales**, sus dos
+        vecinos **2** cada uno y los otros dos ninguno.
+    galaxy:
+      title: Construir la galaxia
+      text: |
+        Colocad **Mecatol Rex** en el centro. La galaxia tiene 3 anillos a su alrededor (4 en la galaxia grande); los
+        sistemas natales están en el anillo exterior, delante de cada jugador.
+
+        1. Separad las losetas de sistema por el color del reverso: montones **azul** y **rojo** (reverso verde =
+           sistemas natales). Barajad cada montón boca abajo.
+        2. Repartid a cada jugador según el número de jugadores:
+           - **3 jugadores**: 6 azules + 2 rojas.
+           - **4 jugadores**: 5 azules + 3 rojas.
+           - **5 jugadores**: 4 azules + 2 rojas, y el Portavoz coloca 1 loseta roja extra junto a Mecatol Rex.
+           - **6 jugadores**: 3 azules + 2 rojas.
+        3. Los jugadores colocan su sistema natal más o menos donde se unirá a la galaxia. Luego, **empezando por el
+           Portavoz y en sentido horario**, cada uno coloca una loseta boca arriba en el anillo incompleto más
+           interior. El último jugador coloca dos seguidas y el orden se invierte (en serpiente) hasta colocar todas.
+           Completad cada anillo antes de empezar el siguiente.
+        4. No coloquéis dos **anomalías** juntas, ni dos losetas con el **mismo agujero de gusano**, salvo que no haya
+           otra opción. Por último, conectad los sistemas natales.
+    galaxy-pok:
+      title: Galaxias más grandes (La Profecía de los Reyes)
+      text: |
+        Con las losetas de la expansión (numeradas desde 52) mezcladas en los montones, hay otras disposiciones:
+
+        - **5 jugadores con hipercarriles**: 3 azules + 2 rojas cada uno; colocad antes los hipercarriles 83A–88A
+          (sin bienes comerciales iniciales).
+        - **6 jugadores, galaxia grande** (4 anillos): 6 azules + 3 rojas cada uno; se recomienda el marcador de 14.
+        - **7 jugadores**: 4 azules + 2 rojas cada uno; hipercarriles 83A–88A; el Portavoz coloca antes 2 rojas +
+          3 azules extra alrededor de Mecatol Rex. Alternativa: 3 azules + 2 rojas cada uno, hipercarriles 83B, 84B,
+          85B, 86B, 88B, 90B.
+        - **8 jugadores**: 4 azules + 2 rojas cada uno; hipercarriles 83A–88A; el Portavoz coloca antes 2 rojas +
+          2 azules extra alrededor de Mecatol Rex. Alternativa: 3 azules + 2 rojas cada uno, hipercarriles 83B, 85B,
+          87A, 88A, 89B, 90B.
+
+        Los hipercarriles siguen los esquemas de la referencia de reglas (p. 6); no son sistemas y no admiten
+        unidades.
+    galaxy-te:
+      title: Disposiciones con hipercarriles (Thunder's Edge)
+      text: |
+        Thunder's Edge añade su propia disposición opcional de hipercarriles (losetas **119A–124A**):
+
+        - **5 jugadores**: 3 azules + 2 rojas cada uno, hipercarriles según el esquema (sin bienes comerciales
+          iniciales).
+        - **4 jugadores** (solo junto con La Profecía de los Reyes): 3 azules + 2 rojas cada uno, hipercarriles según
+          el esquema.
+
+        Mezclad las nuevas losetas rojas y azules en sus montones. Una vez construida la galaxia, apartad las tres
+        losetas de **The Fracture**: pueden entrar en juego más tarde.
+    five-player-bonus:
+      title: Bonificación inicial con cinco jugadores
+      text: >
+        En una galaxia de cinco jugadores **sin hipercarriles**, tres jugadores empiezan peor situados y reciben bienes
+        comerciales según el esquema: **4** para el jugador más cercano a otros dos y **2** para cada uno de sus dos
+        vecinos.
+    wormhole-nexus:
+      title: Nexo de agujeros de gusano
+      text: >
+        Colocad el **nexo de agujeros de gusano** junto a la galaxia por su cara inactiva (solo se ve el agujero
+        gamma), con las 3 **fichas de agujero gamma** al lado.
+    custodians:
+      title: Ficha de Custodios
+      text: >
+        Colocad la **ficha de Custodios** sobre Mecatol Rex. Nadie puede desembarcar fuerzas terrestres allí hasta que
+        un jugador pague 6 de influencia para retirarla.
+    frontier:
+      title: Fichas de frontera y de anexo
+      text: >
+        Colocad una **ficha de frontera** en cada sistema **sin planetas**; devolved el resto a la caja. Dejad las
+        fichas de anexo junto al tablero.
+    thunders-edge-token:
+      title: Expedición de Thunder's Edge
+      text: >
+        Colocad la ficha **Thunder's Edge** junto al tablero, por su **cara de expedición** (seis porciones).
+    decks:
+      title: Mazos comunes
+      text: >
+        Barajad por separado los mazos de **acción**, **agenda**, **objetivos de fase I**, **objetivos de fase II** y
+        **objetivos secretos**, y colocadlos junto al tablero.
+    decks-pok:
+      title: Mazos de exploración y de reliquias
+      text: >
+        Barajad por separado el **mazo de reliquias** y cada **mazo de exploración** (cultural, peligroso, industrial,
+        frontera). Colocad las cartas de planeta y las **cartas de habilidad de planeta legendario** junto al tablero.
+    decks-te:
+      title: Mazo de reliquias (Thunder's Edge)
+      text: >
+        Barajad el mazo de reliquias (con las nuevas reliquias) y colocadlo en la zona de juego común.
+    te-without-pok:
+      title: Sin La Profecía de los Reyes
+      text: >
+        Si jugáis Thunder's Edge sin La Profecía de los Reyes, retirad todos los **líderes**, **mechs** y **cartas de
+        exploración** que trae Thunder's Edge.
+    supply:
+      title: Reserva
+      text: >
+        Formad montones separados de fichas de **bien comercial / mercancía**, **fichas de caza** y **fichas de
+        infantería** junto al tablero.
+    strategy-cards:
+      title: Cartas de estrategia
+      text: >
+        Colocad las **ocho cartas de estrategia** boca arriba al alcance del Portavoz.
+    strategy-cards-te:
+      title: Cartas de estrategia revisadas
+      text: >
+        Usad las cartas de estrategia **Construcción** y **Guerra** revisadas de Thunder's Edge en lugar de las
+        antiguas.
+    starting-units:
+      title: Tecnologías, unidades y fichas de mando iniciales
+      text: |
+        Cada jugador toma las **tecnologías** y **unidades iniciales** indicadas en el reverso de su hoja de facción:
+        las tecnologías boca arriba junto a la hoja, las unidades en el sistema natal (el muelle espacial y la
+        infantería normalmente en el planeta con más recursos).
+
+        Poned **3 fichas de mando** en vuestra **reserva táctica**, **3** en la **reserva de flota** (cara de nave
+        arriba) y **2** en la **reserva estratégica**. El resto forma vuestros refuerzos.
+    objectives-first-game:
+      title: Objetivos y marcador de victoria
+      text: |
+        - Cada jugador roba **1 objetivo secreto** y lo mantiene oculto.
+        - Colocad el marcador de puntos de victoria por la cara **0–10**; cada jugador pone una ficha de control en
+          **0**.
+        - El Portavoz coloca **5 objetivos de fase I** boca abajo en fila sobre el marcador y **5 de fase II** boca
+          abajo debajo, y revela los **dos primeros objetivos de fase I**.
+    vp-track:
+      title: Marcador de puntos de victoria
+      text: >
+        Elegid entre todos la cara del marcador: **10** puntos (estándar) o **14** puntos (partida más larga). Cada
+        jugador pone una ficha de control en **0**.
+    objectives:
+      title: Objetivos
+      text: |
+        - Cada jugador roba **2 objetivos secretos**, se queda **1** y baraja el otro en el mazo sin enseñarlo.
+        - El Portavoz coloca **5 objetivos de fase I** boca abajo en fila sobre el marcador y **5 de fase II** boca
+          abajo debajo, y revela los **dos primeros objetivos de fase I**.
+
+        Todo listo: la primera ronda empieza con la fase de estrategia, eligiendo primero el Portavoz.
+
+score:
+  categories:
+    stage-1: { label: Objetivos de fase I, hint: "Número de objetivos públicos de fase I cumplidos: 1 punto cada uno" }
+    stage-2: { label: Objetivos de fase II, hint: "Número de objetivos públicos de fase II cumplidos: 2 puntos cada uno" }
+    secret: { label: Objetivos secretos, hint: "Número de objetivos secretos cumplidos: 1 punto cada uno" }
+    custodians: { label: Ficha de Custodios, hint: "1 si retiraste la ficha de Custodios de Mecatol Rex" }
+    imperial: { label: Imperial (Mecatol Rex), hint: "Puntos ganados con la carta de estrategia Imperial controlando Mecatol Rex" }
+    support: { label: Apoyo al trono, hint: "Pagarés *Support for the Throne* de otros jugadores en tu poder: 1 punto cada uno" }
+    other: { label: Otros puntos, hint: "Agendas, cartas de acción, reliquias, planetas legendarios y cualquier otra fuente" }
+  tiebreakRule: >
+    La partida termina **en cuanto** un jugador alcanza la meta. Si varios la alcanzan a la vez (normalmente al puntuar
+    en la fase de estado), gana el que va **antes en el orden de iniciativa**; fuera de una ronda con cartas de
+    estrategia, el más cercano al Portavoz en sentido horario (Portavoz incluido). Si la partida termina porque el
+    Portavoz no puede revelar más objetivos públicos, gana quien tenga más puntos; en caso de empate, el primero de los
+    empatados en el orden de iniciativa.
+
+play:
+  turn:
+    strategy:
+      title: 1. Fase de estrategia
+      text: >
+        **Empezando por el Portavoz y en sentido horario**, cada jugador elige una carta de estrategia (y toma los
+        bienes comerciales que tenga). Luego el Portavoz pone **1 bien comercial** en cada carta no elegida.
+    strategy-two-cards:
+      title: Dos cartas de estrategia
+      text: >
+        Con 3 o 4 jugadores, cuando todos tienen una primera carta, elegid una **segunda** en el mismo orden. Tu número
+        **más bajo** fija tu iniciativa y solo puedes pasar cuando **ambas** cartas estén agotadas.
+    action:
+      title: 2. Fase de acción
+      text: >
+        En **orden de iniciativa** (números de las cartas de estrategia, de menor a mayor), cada jugador realiza
+        **una acción**: táctica, estratégica o de componente, o pasa. Se repite hasta que todos hayan pasado. No
+        puedes pasar sin haber usado la habilidad principal de tu carta de estrategia.
+    status-score:
+      title: 3.1 Puntuar objetivos
+      text: >
+        En orden de iniciativa, cada jugador puede puntuar **1 objetivo público** y **1 secreto** cuyos requisitos
+        cumpla ahora. Ningún objetivo público sin controlar todos los planetas de tu sistema natal.
+    status-reveal:
+      title: 3.2 Revelar un objetivo público
+      text: >
+        El Portavoz revela el siguiente objetivo público (los de fase II solo cuando estén revelados todos los de fase
+        I). Si no queda ninguno, la partida termina.
+    status-cleanup:
+      title: 3.3–3.8 Mantenimiento
+      text: |
+        - Cada jugador roba **1 carta de acción** (límite de mano: 7).
+        - Retira todas tus fichas de mando del tablero.
+        - Gana **2 fichas de mando** y redistribuye tus reservas táctica, de flota y estratégica.
+        - Prepara todas las cartas agotadas (planetas, tecnologías, cartas de estrategia, agentes).
+        - Repara las unidades dañadas.
+        - Devuelve las cartas de estrategia a la zona común.
+    agenda:
+      title: 4. Fase de agenda
+      text: >
+        Solo cuando la **ficha de Custodios** haya salido de Mecatol Rex. Resolved **dos agendas**: el Portavoz revela
+        una, se vota empezando **a la izquierda del Portavoz** agotando planetas (1 voto por punto de influencia) y gana
+        la opción con más votos (el Portavoz deshace empates). Después se preparan todos los planetas.
+    win:
+      title: Victoria
+      text: >
+        La partida termina **inmediatamente** cuando un jugador alcanza **10 puntos de victoria** (14 en el marcador
+        largo).
+  actions:
+    tactical:
+      title: Acción táctica
+      tag: Acción
+      text: |
+        Coloca una ficha de mando **de tu reserva táctica** en un sistema que no tenga ya una tuya y luego:
+
+        1. **Mueve** naves hasta allí (cada una según su movimiento; sin atravesar naves enemigas ni salir de sistemas
+           con tu ficha), transportando cazas y fuerzas terrestres según la capacidad. Después, **cañón espacial
+           ofensivo**.
+        2. **Combate espacial** si otro jugador tiene naves allí.
+        3. **Invasión**: bombardeo, desembarco de fuerzas terrestres, cañón espacial defensivo, combate terrestre,
+           toma de control.
+        4. **Producción** con tus muelles espaciales de ese sistema.
+    strategic:
+      title: Acción estratégica
+      tag: Acción
+      text: >
+        Resuelve la habilidad **principal** de tu carta de estrategia; luego cada otro jugador puede resolver su
+        habilidad **secundaria** (normalmente gastando una ficha de la reserva estratégica). Después agota la carta.
+    component:
+      title: Acción de componente
+      tag: Acción
+      text: >
+        Resuelve una habilidad marcada **«Acción:»** en una carta de acción, tecnología, hoja de facción, pagaré,
+        reliquia, líder u otro componente.
+    pass:
+      title: Pasar
+      tag: Acción
+      text: >
+        Solo cuando tu(s) carta(s) de estrategia esté(n) agotada(s). No juegas más turnos esta ronda, pero puedes
+        seguir usando habilidades secundarias de otros y habilidades que no son acciones.
+    transaction:
+      title: Transacción
+      tag: Diplomacia
+      text: >
+        En tu turno, una vez con cada **vecino**: intercambiad bienes comerciales, mercancías (se convierten en bienes
+        comerciales), **un** pagaré y, con La Profecía de los Reyes, fragmentos de reliquia. Los tratos que se cumplen
+        al momento son vinculantes; las promesas para más adelante, no.
+    leadership:
+      title: "1. Liderazgo"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: gana **3 fichas de mando** y luego gasta influencia para 1 más por cada 3. **Secundaria**:
+        gasta influencia para 1 ficha de mando por cada 3 (sin ficha estratégica).
+    diplomacy:
+      title: "2. Diplomacia"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: elige un sistema con un planeta que controles (no Mecatol Rex); cada otro jugador pone allí una
+        ficha de mando de sus refuerzos. Luego prepara hasta 2 de tus planetas agotados. **Secundaria**: prepara hasta
+        2 de tus planetas agotados.
+    politics:
+      title: "3. Política"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: da la ficha de Portavoz a otro jugador, roba **2 cartas de acción** y mira las 2 primeras
+        agendas, poniendo cada una arriba o abajo. **Secundaria**: roba 2 cartas de acción.
+    construction:
+      title: "4. Construcción"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: coloca 1 SDP o 1 muelle espacial en un planeta que controles y luego 1 SDP más.
+        **Secundaria**: coloca una ficha estratégica en un sistema y coloca allí 1 SDP o 1 muelle espacial en un
+        planeta que controles.
+    construction-te:
+      title: "4. Construcción (revisada)"
+      tag: Carta de estrategia
+      text: >
+        Carta de Thunder's Edge: la **principal** coloca estructuras según lo impreso, de arriba abajo.
+        **Secundaria**: gasta una ficha estratégica para colocar una estructura en un planeta que controles; la ficha
+        **no** se coloca en ese sistema.
+    trade:
+      title: "5. Comercio"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: gana **3 bienes comerciales**, repón tus mercancías y elige jugadores que repongan las suyas
+        gratis. **Secundaria**: repón tus mercancías.
+    warfare:
+      title: "6. Guerra"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: retira una de tus fichas de mando del tablero y recupérala; luego redistribuye tus fichas.
+        **Secundaria**: usa la producción de 1 muelle espacial de tu sistema natal.
+    warfare-te:
+      title: "6. Guerra (revisada)"
+      tag: Carta de estrategia
+      text: >
+        Carta de Thunder's Edge: la **principal** te deja redistribuir tus fichas y realizar una acción táctica **sin
+        colocar ficha de mando**, incluso en un sistema que ya tenga la tuya. **Secundaria**: produce con todas tus
+        unidades de tu sistema natal.
+    technology:
+      title: "7. Tecnología"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: investiga 1 tecnología y luego puedes gastar **6 recursos** para una segunda.
+        **Secundaria**: gasta **4 recursos** para investigar 1 tecnología.
+    imperial:
+      title: "8. Imperial"
+      tag: Carta de estrategia
+      text: >
+        **Principal**: puntúa 1 objetivo público que cumplas ahora y luego gana **1 punto de victoria** si controlas
+        Mecatol Rex; si no, roba 1 objetivo secreto. **Secundaria**: roba 1 objetivo secreto.
+    custodians:
+      title: Tomar Mecatol Rex
+      text: >
+        Mientras esté la ficha de Custodios, gasta **6 de influencia** justo antes de desembarcar fuerzas terrestres en
+        Mecatol Rex: toma la ficha y gana **1 punto de victoria**. Desde esa ronda hay fase de agenda.
+    explore:
+      title: Explorar
+      tag: La Profecía de los Reyes
+      text: >
+        Al tomar el control de un planeta que nadie controlaba, roba del mazo de exploración de su **tipo** y resuelve
+        la carta (los anexos y fragmentos de reliquia se quedan). Las fichas de frontera se exploran con *Dark Energy
+        Tap*.
+    relic:
+      title: Ganar una reliquia
+      tag: La Profecía de los Reyes
+      text: >
+        Como acción de componente, purga **3 fragmentos de reliquia** del mismo tipo (los desconocidos cuentan como
+        cualquier tipo) para robar una **reliquia**.
+    leaders:
+      title: Líderes
+      tag: La Profecía de los Reyes
+      text: >
+        **Agente**: agótalo para usarlo; se prepara en la fase de estado. **Comandante**: habilidad permanente una vez
+        desbloqueado. **Héroe**: una vez desbloqueado, un único uso poderoso y luego se purga.
+    expedition:
+      title: Expedición de Thunder's Edge
+      text: >
+        Al **final de tu turno**, reclama una porción libre pagando su coste: 5 recursos, 5 de influencia, 3 bienes
+        comerciales, 2 cartas de acción, 1 objetivo secreto sin cumplir o agotar 1 planeta con especialidad
+        tecnológica. Tu primera porción te da tu **avance**.
+    breakthrough:
+      title: Avance y The Fracture
+      text: >
+        Cuando ganas tu avance y The Fracture no está en juego, **tira un dado**: con **1 o 10**, The Fracture entra en
+        juego y colocas fichas de Ingress.

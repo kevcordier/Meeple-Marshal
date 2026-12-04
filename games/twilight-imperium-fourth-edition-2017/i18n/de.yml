@@ -1,0 +1,438 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Game and Prophecy of Kings names from the German edition (Asmodee). Thunder's Edge keeps its English name (German
+# name not verified). Card names stay in English, in italics.
+name: "Twilight Imperium: Vierte Edition"
+description: >
+  Der galaktische Thron steht seit Jahrtausenden leer. Jeder Spieler führt eines der großen Völker und baut durch
+  Krieg, Handel, Technologie und Politik im Galaktischen Rat ein Imperium auf. Wer durch erfüllte Ziele als Erster
+  10 Siegpunkte erreicht, besteigt den Thron von Mecatol Rex.
+  Von Dane Beltrami, Corey Konieczka und Christian T. Petersen (Fantasy Flight Games, 2017).
+expansions:
+  twilight-imperium-fourth-edition-prophecy-of-kings-2020: Prophezeiung der Könige
+  twilight-imperium-fourth-edition-thunders-edge-2025: "Thunder's Edge"
+
+setup:
+  pools:
+    start:
+      first-game: { name: Aufbau für die erste Partie, description: "Sechs Einsteigervölker zufällig verteilt, vorgegebene Galaxie, Siegpunktleiste bis 10. Für die erste Partie empfohlen." }
+      complete-setup: { name: Vollständiger Aufbau, description: "Völker frei gewählt, Galaxie von den Spielern aus verteilten Systemplättchen gebaut, Schuldscheine, Leiste bis 10 oder 14." }
+    first-game-factions:
+      xxcha: { name: Das Königreich der Xxcha }
+      sol: { name: Die Föderation von Sol }
+      hacan: { name: Die Emirate der Hacan }
+      letnev: { name: Die Baronie von Letnev }
+      sardakk: { name: "Die Sardakk N'orr" }
+      jol-nar: { name: Die Universitäten von Jol-Nar }
+    vp-track:
+      ten: { name: 10 Siegpunkte, description: "Standardpartie." }
+      fourteen: { name: 14 Siegpunkte, description: "Längere Partie; empfohlen mit der großen Galaxie für sechs Spieler." }
+  steps:
+    speaker:
+      title: Sprecher
+      text: >
+        Bestimmt zufällig einen Spieler, der den **Sprechermarker** nimmt. Er wählt in der ersten Runde als Erster eine
+        Strategiekarte und entscheidet Gleichstände in der Agendaphase.
+    galactic-event:
+      title: Galaktisches Ereignis (optional)
+      text: >
+        Gemeinsam könnt ihr eine **galaktische Ereigniskarte** ins Spiel bringen, gewählt oder zufällig gezogen; sie
+        ändert die Spielparameter und manchmal den Aufbau. Erfahrene Gruppen können mehrere verwenden. Ohne
+        Prophezeiung der Könige entfernt ihr das Ereignis *Cultural Exchange Program*.
+    start:
+      title: Art des Aufbaus
+      text: >
+        Wählt euren Aufbau. Der Aufbau für die erste Partie ist einsteigerfreundlicher (3 bis 6 Spieler); der
+        vollständige Aufbau ist das Standardspiel.
+    first-game-factions:
+      title: Völker (erste Partie)
+      text: >
+        Der Sprecher teilt jedem Spieler **zufällig ein Volksblatt** aus den sechs Einsteigervölkern unten aus.
+    factions:
+      title: Völker
+      text: >
+        Jeder Spieler **wählt** ein Volksblatt und legt es vor sich. Bei Uneinigkeit wird gelost.
+    faction-components:
+      title: Volksmaterial
+      text: |
+        Jeder Spieler nimmt das Material mit dem Symbol seines Volkes: **1 Heimatsystem**, **17 Kontrollmarker**,
+        **16 Kommandomarker** und **2 Volkstechnologien**, dazu **1 Volksschuldschein** (nur beim vollständigen
+        Aufbau). Die Naalu, das Nekro-Virus, die Geister von Creuss und die Glut von Muaat haben zusätzlich
+        Sondermarker. Unbenutztes Volksmaterial kommt in die Schachtel.
+    pok-components:
+      title: Anführer, Mechs und Sondermaterial (Prophezeiung der Könige)
+      text: >
+        Jeder Spieler nimmt außerdem die **3 Anführerkarten** seines Volkes (Agent, Kommandant, Held) und seine
+        **Mech-Einheitenkarte**. Die Vuil'raith-Kabale, der Nomade, die Empyreer und die Titanen von Ul haben weiteres
+        Sondermaterial.
+    te-components:
+      title: Durchbrüche (Thunder's Edge)
+      text: >
+        Jeder Spieler nimmt außerdem die **Durchbruchkarte** seines Volkes. Einige Völker erhalten zusätzliches
+        Material laut der Thunder's-Edge-Regel (Glut von Muaat, Nekro-Virus, Empyreer, Crimson Rebellion, Deepwrought
+        Scholarate, Firmament, Last Bastion).
+    color:
+      title: Spielerfarbe
+      text: >
+        Jeder Spieler wählt eine Farbe und nimmt deren **Plastikeinheiten**, **Kommandotableau** und
+        **Technologiekarten** (vollständiger Aufbau: auch die **5 Schuldscheine** dieser Farbe). Farb- und
+        Volkstechnologien bilden euren Technologiestapel, die Schuldscheine euren Schuldscheinstapel. Schiebt das
+        Kommandotableau unter das Volksblatt.
+    leader-sheet:
+      title: Anführertableau
+      text: >
+        Jeder Spieler nimmt das **Anführertableau** seiner Farbe und legt Agent, Kommandant und Held auf ihre Felder,
+        mit der Seite nach oben, die die Markierung des Feldes zeigt, sowie die Mech-Karte. Zu Beginn ist nur der
+        **Agent** verfügbar; Kommandant und Held müssen freigeschaltet werden.
+    planets:
+      title: Startplaneten
+      text: >
+        Jeder Spieler nimmt die Planetenkarten seines Heimatsystems und legt sie **offen** (spielbereit) neben sein
+        Volksblatt.
+    galaxy-first-game:
+      title: Vorgegebene Galaxie
+      text: |
+        Legt **Mecatol Rex** in die Mitte und baut die Galaxie nach der vorgegebenen Karte für eure Spielerzahl
+        (Einstiegsheft, S. 22–23): Die Nummer in der Ecke jedes Systemplättchens entspricht dem Plan. Jeder Spieler
+        legt sein Heimatsystem auf das grüne Feld, das seinem Platz am nächsten ist.
+    galaxy-first-game-five:
+      title: Startbonus bei fünf Spielern
+      text: >
+        Auf der Karte für fünf Spieler erhält der Spieler, der zwei anderen am nächsten ist, **4 Handelswaren**, seine
+        beiden Nachbarn je **2 Handelswaren**, die anderen beiden nichts.
+    galaxy:
+      title: Galaxie bauen
+      text: |
+        Legt **Mecatol Rex** in die Mitte. Die Galaxie hat 3 Ringe darum (4 in der großen Galaxie); die
+        Heimatsysteme liegen im äußeren Ring vor jedem Spieler.
+
+        1. Sortiert die Systemplättchen nach ihrer Rückseite: Stapel **blau** und **rot** (grüne Rückseite =
+           Heimatsysteme). Mischt jeden Stapel verdeckt.
+        2. Teilt jedem Spieler je nach Spielerzahl aus:
+           - **3 Spieler**: 6 blaue + 2 rote.
+           - **4 Spieler**: 5 blaue + 3 rote.
+           - **5 Spieler**: 4 blaue + 2 rote, und der Sprecher legt 1 zusätzliches rotes Plättchen an Mecatol Rex.
+           - **6 Spieler**: 3 blaue + 2 rote.
+        3. Die Spieler legen ihre Heimatsysteme ungefähr dorthin, wo sie an die Galaxie anschließen. Dann legt,
+           **beginnend beim Sprecher im Uhrzeigersinn**, jeder ein Plättchen offen in den innersten unfertigen Ring.
+           Der letzte Spieler legt zwei hintereinander, dann kehrt sich die Reihenfolge um (Schlangenreihenfolge), bis
+           alle Plättchen liegen. Jeder Ring wird fertiggestellt, bevor der nächste beginnt.
+        4. Legt keine zwei **Anomalien** nebeneinander und keine zwei Plättchen mit **demselben Wurmloch**, außer es
+           geht nicht anders. Schließt zuletzt die Heimatsysteme an.
+    galaxy-pok:
+      title: Größere Galaxien (Prophezeiung der Könige)
+      text: |
+        Mit den Plättchen der Erweiterung (ab Nummer 52) in den Stapeln sind weitere Aufbauten möglich:
+
+        - **5 Spieler mit Hyperraumrouten**: je 3 blaue + 2 rote; legt zuerst die Routen 83A–88A (keine
+          Start-Handelswaren).
+        - **6 Spieler, große Galaxie** (4 Ringe): je 6 blaue + 3 rote; die 14-Punkte-Leiste wird empfohlen.
+        - **7 Spieler**: je 4 blaue + 2 rote; Routen 83A–88A; der Sprecher legt zuerst 2 rote + 3 blaue
+          zusätzliche Plättchen um Mecatol Rex. Alternative: je 3 blaue + 2 rote, Routen 83B, 84B, 85B, 86B, 88B,
+          90B.
+        - **8 Spieler**: je 4 blaue + 2 rote; Routen 83A–88A; der Sprecher legt zuerst 2 rote + 2 blaue
+          zusätzliche Plättchen um Mecatol Rex. Alternative: je 3 blaue + 2 rote, Routen 83B, 85B, 87A, 88A, 89B,
+          90B.
+
+        Die Hyperraumrouten folgen den Plänen der Regelreferenz (S. 6); sie sind keine Systeme und nehmen keine
+        Einheiten auf.
+    galaxy-te:
+      title: Aufbauten mit Hyperraumrouten (Thunder's Edge)
+      text: |
+        Thunder's Edge bringt einen eigenen optionalen Routenaufbau (Plättchen **119A–124A**):
+
+        - **5 Spieler**: je 3 blaue + 2 rote, Routen laut Plan (keine Start-Handelswaren).
+        - **4 Spieler** (nur zusammen mit Prophezeiung der Könige): je 3 blaue + 2 rote, Routen laut Plan.
+
+        Mischt die neuen roten und blauen Systemplättchen in ihre Stapel. Ist die Galaxie gebaut, legt die drei
+        Plättchen von **The Fracture** beiseite: Sie können später ins Spiel kommen.
+    five-player-bonus:
+      title: Startbonus bei fünf Spielern
+      text: >
+        In einer Galaxie für fünf Spieler **ohne Hyperraumrouten** starten drei Spieler ungünstiger und erhalten
+        Handelswaren laut Aufbauplan: **4** für den Spieler, der zwei anderen am nächsten ist, **2** für jeden seiner
+        beiden Nachbarn.
+    wormhole-nexus:
+      title: Wurmlochnexus
+      text: >
+        Legt den **Wurmlochnexus** neben die Galaxie, inaktive Seite oben (nur das Gamma-Wurmloch sichtbar), und die
+        3 **Gamma-Wurmlochmarker** daneben.
+    custodians:
+      title: Verwaltermarker
+      text: >
+        Legt den **Verwaltermarker** auf Mecatol Rex. Niemand kann dort Bodentruppen landen, bis ein Spieler
+        6 Einfluss zahlt, um ihn zu entfernen.
+    frontier:
+      title: Grenz- und Zusatzmarker
+      text: >
+        Legt einen **Grenzmarker** in jedes System **ohne Planeten**; die übrigen kommen in die Schachtel. Legt die
+        Zusatzmarker neben den Spielplan.
+    thunders-edge-token:
+      title: Thunder's-Edge-Expedition
+      text: >
+        Legt den Marker **Thunder's Edge** mit der **Expeditionsseite** (sechs Felder) nach oben neben den Spielplan.
+    decks:
+      title: Gemeinsame Stapel
+      text: >
+        Mischt getrennt die Stapel **Aktionskarten**, **Agenden**, **Ziele Stufe I**, **Ziele Stufe II** und
+        **geheime Ziele** und legt sie neben den Spielplan.
+    decks-pok:
+      title: Erkundungs- und Reliktstapel
+      text: >
+        Mischt getrennt den **Reliktstapel** und jeden **Erkundungsstapel** (kulturell, gefährlich, industriell,
+        Grenze). Legt die Planetenkarten und die **Fähigkeitskarten legendärer Planeten** neben den Spielplan.
+    decks-te:
+      title: Reliktstapel (Thunder's Edge)
+      text: >
+        Mischt den Reliktstapel (mit den neuen Relikten) und legt ihn in den gemeinsamen Spielbereich.
+    te-without-pok:
+      title: Ohne Prophezeiung der Könige
+      text: >
+        Thunder's Edge ohne Prophezeiung der Könige: Entfernt alle mit Thunder's Edge gelieferten **Anführer**,
+        **Mechs** und **Erkundungskarten**.
+    supply:
+      title: Vorrat
+      text: >
+        Bildet getrennte Haufen aus **Handelswaren-/Rohstoffmarkern**, **Jägermarkern** und **Infanteriemarkern**
+        neben dem Spielplan.
+    strategy-cards:
+      title: Strategiekarten
+      text: >
+        Legt die **acht Strategiekarten** offen in Reichweite des Sprechers.
+    strategy-cards-te:
+      title: Überarbeitete Strategiekarten
+      text: >
+        Verwendet die überarbeiteten Strategiekarten **Konstruktion** und **Kriegsführung** aus Thunder's Edge statt
+        der alten.
+    starting-units:
+      title: Starttechnologien, -einheiten und Kommandomarker
+      text: |
+        Jeder Spieler nimmt die **Starttechnologien** und **Starteinheiten** von der Rückseite seines Volksblatts:
+        Technologien offen neben das Blatt, Einheiten ins Heimatsystem (Raumwerft und Infanterie meist auf den
+        Planeten mit den meisten Ressourcen).
+
+        Legt **3 Kommandomarker** in euren **Taktikpool**, **3** in euren **Flottenpool** (Schiffseite oben) und
+        **2** in euren **Strategiepool**. Die übrigen Marker bilden eure Verstärkung.
+    objectives-first-game:
+      title: Ziele und Siegpunktleiste
+      text: |
+        - Jeder Spieler zieht **1 geheimes Ziel** und hält es verdeckt.
+        - Legt die Siegpunktleiste mit der Seite **0–10** nach oben; jeder Spieler legt einen Kontrollmarker auf
+          **0**.
+        - Der Sprecher legt **5 Ziele der Stufe I** verdeckt in einer Reihe über die Leiste und **5 Ziele der Stufe
+          II** verdeckt darunter und deckt dann die **ersten beiden Ziele der Stufe I** auf.
+    vp-track:
+      title: Siegpunktleiste
+      text: >
+        Wählt gemeinsam die Seite der Leiste: **10** Punkte (Standard) oder **14** Punkte (längere Partie). Jeder
+        Spieler legt einen Kontrollmarker auf **0**.
+    objectives:
+      title: Ziele
+      text: |
+        - Jeder Spieler zieht **2 geheime Ziele**, behält **1** und mischt das andere ungesehen zurück.
+        - Der Sprecher legt **5 Ziele der Stufe I** verdeckt in einer Reihe über die Leiste und **5 Ziele der Stufe
+          II** verdeckt darunter und deckt dann die **ersten beiden Ziele der Stufe I** auf.
+
+        Alles bereit: Die erste Runde beginnt mit der Strategiephase, der Sprecher wählt zuerst.
+
+score:
+  categories:
+    stage-1: { label: Ziele Stufe I, hint: "Anzahl erfüllter öffentlicher Ziele der Stufe I: je 1 Punkt" }
+    stage-2: { label: Ziele Stufe II, hint: "Anzahl erfüllter öffentlicher Ziele der Stufe II: je 2 Punkte" }
+    secret: { label: Geheime Ziele, hint: "Anzahl erfüllter geheimer Ziele: je 1 Punkt" }
+    custodians: { label: Verwaltermarker, hint: "1, wenn du den Verwaltermarker von Mecatol Rex entfernt hast" }
+    imperial: { label: Imperium (Mecatol Rex), hint: "Punkte durch die Strategiekarte Imperium, während du Mecatol Rex kontrollierst" }
+    support: { label: Unterstützung für den Thron, hint: "Schuldscheine *Support for the Throne* anderer Spieler in deinem Besitz: je 1 Punkt" }
+    other: { label: Sonstige Punkte, hint: "Agenden, Aktionskarten, Relikte, legendäre Planeten und alle anderen Quellen" }
+  tiebreakRule: >
+    Die Partie endet, **sobald** ein Spieler das Ziel erreicht. Erreichen es mehrere gleichzeitig (meist beim Werten
+    in der Statusphase), gewinnt, wer in der **Initiativreihenfolge zuerst** kommt; außerhalb einer Runde mit
+    Strategiekarten, wer dem Sprecher im Uhrzeigersinn am nächsten ist (Sprecher eingeschlossen). Endet die Partie,
+    weil der Sprecher kein öffentliches Ziel mehr aufdecken kann, gewinnt der Spieler mit den meisten Punkten; bei
+    Gleichstand der Erste der Beteiligten in Initiativreihenfolge.
+
+play:
+  turn:
+    strategy:
+      title: 1. Strategiephase
+      text: >
+        **Beginnend beim Sprecher im Uhrzeigersinn** wählt jeder Spieler eine Strategiekarte (und nimmt die
+        Handelswaren darauf). Danach legt der Sprecher **1 Handelsware** auf jede nicht gewählte Karte.
+    strategy-two-cards:
+      title: Zwei Strategiekarten
+      text: >
+        Bei 3 oder 4 Spielern wählt jeder, nachdem alle eine erste Karte haben, in gleicher Reihenfolge eine **zweite
+        Karte**. Die **niedrigere** Zahl bestimmt deine Initiative, und du kannst erst passen, wenn **beide** Karten
+        erschöpft sind.
+    action:
+      title: 2. Aktionsphase
+      text: >
+        In **Initiativreihenfolge** (Zahlen der Strategiekarten, niedrigste zuerst) führt jeder Spieler **eine
+        Aktion** aus: taktisch, strategisch oder Komponentenaktion, oder passt. Wiederholt, bis alle gepasst haben.
+        Passen ist erst möglich, nachdem die Primärfähigkeit der eigenen Strategiekarte genutzt wurde.
+    status-score:
+      title: 3.1 Ziele werten
+      text: >
+        In Initiativreihenfolge darf jeder Spieler **1 öffentliches** und **1 geheimes** Ziel werten, dessen
+        Bedingungen er jetzt erfüllt. Kein öffentliches Ziel ohne Kontrolle aller Planeten des Heimatsystems.
+    status-reveal:
+      title: 3.2 Öffentliches Ziel aufdecken
+      text: >
+        Der Sprecher deckt das nächste öffentliche Ziel auf (Stufe II erst, wenn alle der Stufe I offen liegen). Ist
+        keines mehr übrig, endet die Partie.
+    status-cleanup:
+      title: 3.3–3.8 Aufräumen
+      text: |
+        - Jeder Spieler zieht **1 Aktionskarte** (Handlimit 7).
+        - Entferne alle deine Kommandomarker vom Spielplan.
+        - Erhalte **2 Kommandomarker** und verteile dann deine Taktik-, Flotten- und Strategiepools neu.
+        - Mache alle erschöpften Karten bereit (Planeten, Technologien, Strategiekarten, Agenten).
+        - Repariere beschädigte Einheiten.
+        - Lege die Strategiekarten in den gemeinsamen Bereich zurück.
+    agenda:
+      title: 4. Agendaphase
+      text: >
+        Erst, wenn der **Verwaltermarker** Mecatol Rex verlassen hat. Handelt **zwei Agenden** ab: Der Sprecher deckt
+        eine auf, abgestimmt wird **links vom Sprecher** beginnend durch Erschöpfen von Planeten (1 Stimme pro
+        Einfluss); die meisten Stimmen gewinnen (der Sprecher entscheidet Gleichstände). Danach werden alle Planeten
+        bereit gemacht.
+    win:
+      title: Sieg
+      text: >
+        Die Partie endet **sofort**, wenn ein Spieler **10 Siegpunkte** erreicht (14 auf der langen Leiste).
+  actions:
+    tactical:
+      title: Taktische Aktion
+      tag: Aktion
+      text: |
+        Lege einen Kommandomarker **aus deinem Taktikpool** in ein System ohne eigenen Marker, dann:
+
+        1. **Bewege** Schiffe hinein (je bis zu ihrer Bewegung; nicht durch feindliche Schiffe, nicht aus Systemen mit
+           deinem Marker) und transportiere Jäger und Bodentruppen bis zur Kapazität. Danach **Weltraumkanonen-Angriff**.
+        2. **Raumkampf**, falls ein anderer Spieler dort Schiffe hat.
+        3. **Invasion**: Bombardement, Bodentruppen landen, Weltraumkanonen-Verteidigung, Bodenkampf, Kontrolle.
+        4. **Produktion** mit deinen Raumwerften in diesem System.
+    strategic:
+      title: Strategische Aktion
+      tag: Aktion
+      text: >
+        Handle die **Primärfähigkeit** deiner Strategiekarte ab; danach darf jeder andere Spieler ihre
+        **Sekundärfähigkeit** nutzen (meist gegen einen Marker aus dem Strategiepool). Dann wird die Karte erschöpft.
+    component:
+      title: Komponentenaktion
+      tag: Aktion
+      text: >
+        Handle eine mit **„Aktion:“** markierte Fähigkeit auf einer Aktionskarte, Technologie, einem Volksblatt,
+        Schuldschein, Relikt, Anführer oder anderem Material ab.
+    pass:
+      title: Passen
+      tag: Aktion
+      text: >
+        Erst, wenn deine Strategiekarte(n) erschöpft ist/sind. Du hast in dieser Runde keine Züge mehr, kannst aber
+        weiterhin Sekundärfähigkeiten anderer und Fähigkeiten nutzen, die keine Aktionen sind.
+    transaction:
+      title: Transaktion
+      tag: Diplomatie
+      text: >
+        In deinem Zug einmal mit jedem **Nachbarn**: tauscht Handelswaren, Rohstoffe (sie werden zu Handelswaren),
+        **einen** Schuldschein und mit Prophezeiung der Könige Reliktfragmente. Sofort erfüllte Abmachungen sind
+        bindend, Versprechen für später nicht.
+    leadership:
+      title: "1. Führung"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Erhalte **3 Kommandomarker**, dann gib Einfluss für je 1 weiteren pro 3 Einfluss aus.
+        **Sekundär**: Gib Einfluss für 1 Kommandomarker pro 3 Einfluss aus (kein Strategiemarker nötig).
+    diplomacy:
+      title: "2. Diplomatie"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Wähle ein System mit einem deiner Planeten (nicht Mecatol Rex); jeder andere Spieler legt einen
+        Kommandomarker aus seiner Verstärkung hinein. Dann mache bis zu 2 deiner erschöpften Planeten bereit.
+        **Sekundär**: Mache bis zu 2 deiner erschöpften Planeten bereit.
+    politics:
+      title: "3. Politik"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Gib den Sprechermarker einem anderen Spieler, ziehe **2 Aktionskarten**, sieh dir die obersten
+        2 Agenden an und lege jede oben oder unten ab. **Sekundär**: Ziehe 2 Aktionskarten.
+    construction:
+      title: "4. Konstruktion"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Platziere 1 PVS oder 1 Raumwerft auf einem deiner Planeten, dann 1 weiteres PVS.
+        **Sekundär**: Lege einen Strategiemarker in ein System und platziere dort 1 PVS oder 1 Raumwerft auf einem
+        deiner Planeten.
+    construction-te:
+      title: "4. Konstruktion (überarbeitet)"
+      tag: Strategiekarte
+      text: >
+        Karte aus Thunder's Edge: Die **Primärfähigkeit** platziert Strukturen wie aufgedruckt, von oben nach unten.
+        **Sekundär**: Gib einen Strategiemarker aus, um eine Struktur auf einem deiner Planeten zu platzieren; der
+        Marker wird **nicht** in das System gelegt.
+    trade:
+      title: "5. Handel"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Erhalte **3 Handelswaren**, fülle deine Rohstoffe auf und wähle beliebige Spieler, die ihre
+        kostenlos auffüllen. **Sekundär**: Fülle deine Rohstoffe auf.
+    warfare:
+      title: "6. Kriegsführung"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Nimm einen deiner Kommandomarker vom Spielplan zurück und verteile dann deine Kommandomarker neu.
+        **Sekundär**: Nutze die Produktion 1 Raumwerft in deinem Heimatsystem.
+    warfare-te:
+      title: "6. Kriegsführung (überarbeitet)"
+      tag: Strategiekarte
+      text: >
+        Karte aus Thunder's Edge: Die **Primärfähigkeit** lässt dich deine Marker neu verteilen und eine taktische
+        Aktion **ohne Kommandomarker** ausführen, auch in einem System, das schon deinen Marker enthält.
+        **Sekundär**: Produziere mit all deinen Einheiten in deinem Heimatsystem.
+    technology:
+      title: "7. Technologie"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Erforsche 1 Technologie, dann darfst du **6 Ressourcen** für eine zweite ausgeben.
+        **Sekundär**: Gib **4 Ressourcen** aus, um 1 Technologie zu erforschen.
+    imperial:
+      title: "8. Imperium"
+      tag: Strategiekarte
+      text: >
+        **Primär**: Werte 1 öffentliches Ziel, das du jetzt erfüllst, dann erhalte **1 Siegpunkt**, wenn du Mecatol
+        Rex kontrollierst, sonst ziehe 1 geheimes Ziel. **Sekundär**: Ziehe 1 geheimes Ziel.
+    custodians:
+      title: Mecatol Rex einnehmen
+      text: >
+        Solange der Verwaltermarker dort liegt, gib direkt vor dem Landen von Bodentruppen auf Mecatol Rex
+        **6 Einfluss** aus: Nimm den Marker und erhalte **1 Siegpunkt**. Ab dieser Runde gibt es die Agendaphase.
+    explore:
+      title: Erkunden
+      tag: Prophezeiung der Könige
+      text: >
+        Erhältst du die Kontrolle über einen Planeten, den niemand kontrolliert hat, ziehe vom Erkundungsstapel seines
+        **Typs** und handle die Karte ab (Zusätze und Reliktfragmente bleiben liegen). Grenzmarker werden mit *Dark
+        Energy Tap* erkundet.
+    relic:
+      title: Relikt erhalten
+      tag: Prophezeiung der Könige
+      text: >
+        Als Komponentenaktion entferne **3 Reliktfragmente** desselben Typs dauerhaft (unbekannte Fragmente zählen als
+        beliebiger Typ), um ein **Relikt** zu ziehen.
+    leaders:
+      title: Anführer
+      tag: Prophezeiung der Könige
+      text: >
+        **Agent**: Zum Nutzen erschöpfen, wird in der Statusphase bereit gemacht. **Kommandant**: dauerhafte
+        Fähigkeit nach dem Freischalten. **Held**: nach dem Freischalten ein einziger mächtiger Einsatz, danach wird er
+        entfernt.
+    expedition:
+      title: Thunder's-Edge-Expedition
+      text: >
+        Am **Ende deines Zuges** beanspruchst du ein freies Feld gegen seine Kosten: 5 Ressourcen, 5 Einfluss,
+        3 Handelswaren, 2 Aktionskarten, 1 unerfülltes geheimes Ziel oder 1 Planeten mit Technologiespezialisierung
+        erschöpfen. Dein erstes Feld gibt dir deinen **Durchbruch**.
+    breakthrough:
+      title: Durchbruch und The Fracture
+      text: >
+        Erhältst du deinen Durchbruch und ist The Fracture nicht im Spiel, **wirf einen Würfel**: Bei **1 oder 10**
+        kommt The Fracture ins Spiel und du legst Ingress-Marker.
