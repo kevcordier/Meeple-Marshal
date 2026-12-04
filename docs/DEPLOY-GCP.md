@@ -57,10 +57,31 @@ gcloud run services update ubc-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_
 Both services scale to zero (cold start of a few seconds on the first request). `TRUST_PROXY=2`: the API is behind
 the web relay and a Google front end; check the client IP in the API logs after a sign-in request.
 
+## Popularity compaction (daily job)
+
+A Cloud Run job runs `node dist/compact-popularity.js` (the `pnpm db:compact-popularity` script, already built in the
+API image) and Cloud Scheduler starts it every night. The `deploy` job keeps its image on the released API image.
+
+```sh
+export PROJECT=$(gcloud config get project) REGION=europe-west1
+SA=$(gcloud projects describe $PROJECT --format='value(projectNumber)')-compute@developer.gserviceaccount.com
+IMG=$(gcloud run services describe ubc-api --format='value(spec.template.spec.containers[0].image)')
+gcloud services enable cloudscheduler.googleapis.com
+
+gcloud run jobs create ubc-compact-popularity --image $IMG --command node --args dist/compact-popularity.js \
+  --set-secrets DATABASE_URL=DATABASE_URL:latest --max-retries 1 --task-timeout 5m
+gcloud run jobs execute ubc-compact-popularity --wait   # first run, check the logs
+
+gcloud run jobs add-iam-policy-binding ubc-compact-popularity --member=serviceAccount:$SA --role=roles/run.invoker
+gcloud scheduler jobs create http ubc-compact-popularity --location $REGION --schedule '0 4 * * *' --time-zone Etc/UTC \
+  --uri "https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/ubc-compact-popularity:run" \
+  --http-method POST --oauth-service-account-email $SA
+```
+
 ## Continuous deployment (GitHub Actions)
 
 Publishing a GitHub release runs the `deploy` job of [.github/workflows/ci.yml](../.github/workflows/ci.yml) once
-`check` passes on the release tag: it builds both images (tag = commit SHA), deploys them and curls `/api/health` through the web. Env vars and
+`check` passes on the release tag: it builds both images (tag = commit SHA), deploys them, points the compaction job at the new API image and curls `/api/health` through the web. Env vars and
 secrets are not touched by the job: change them with `gcloud run services update`.
 
 GitHub authenticates without a key (Workload Identity Federation). One-time setup, already done:
