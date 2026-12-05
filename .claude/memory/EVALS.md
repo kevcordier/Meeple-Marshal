@@ -1140,3 +1140,6 @@
 ### 2026-12-05 — Release v0.0.1
 - `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
 - `pnpm --filter api test:e2e`: 19 passed. No version bump (packages already at 0.0.1); CHANGELOG.md created.
+
+### 2026-12-05 — Release v0.0.2
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.

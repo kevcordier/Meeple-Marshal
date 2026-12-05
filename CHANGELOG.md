@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.2 - 2026-12-05
+
+### Other
+- Support the project on Ko-fi: link in the app footer, README badge and GitHub Sponsor button.
+
 ## v0.0.1 - 2026-12-05
 
 ### Features
