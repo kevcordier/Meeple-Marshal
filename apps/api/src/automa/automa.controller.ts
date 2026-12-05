@@ -1,5 +1,5 @@
 import { Controller, Get, HttpStatus, Param, Query } from '@nestjs/common';
-import type { Locale } from '@ubc/shared';
+import type { Locale } from '@meeple-marshal/shared';
 import { z } from 'zod';
 import { AppException, Lang } from '../common/i18n.js';
 import { randomSeed } from '../common/random.js';

@@ -4,7 +4,7 @@
 	import { allGameSuggestions, suggest, type GameSuggestion } from '#lib/game-search.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { GAME_RELATION_TYPES, type LibraryItem, type Locale, type RelatedGame } from '@ubc/shared';
+	import { GAME_RELATION_TYPES, type LibraryItem, type Locale, type RelatedGame } from '@meeple-marshal/shared';
 	import { tick } from 'svelte';
 
 	/**

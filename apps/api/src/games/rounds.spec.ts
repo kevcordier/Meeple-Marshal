@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type RoundInput, type RoundsDef, rankTotals, roundScore, targetReached } from '@ubc/shared';
+import { type RoundInput, type RoundsDef, rankTotals, roundScore, targetReached } from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { scoreYml } from './games.schemas.js';
@@ -137,7 +137,7 @@ describe('GamesService with score rounds', () => {
   const slug = 'race-game-2024';
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ubc-rounds-'));
+    dir = mkdtempSync(join(tmpdir(), 'mm-rounds-'));
     const files: Record<string, string> = {
       'game.yml': 'name: Race Game\nreleased: 2024\nplayers: { min: 2, max: 6 }\nduration: { min: 20, max: 20 }\n',
       'score.yml': FLIP7_SCORE,

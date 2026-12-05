@@ -1,20 +1,20 @@
 # Deploy on Google Cloud (Cloud Run + Neon)
 
-Two Cloud Run services (`ubc-api`, `ubc-web`) built from the repo Dockerfiles, PostgreSQL on [Neon](https://neon.tech)
+Two Cloud Run services (`meeple-marshal-api`, `meeple-marshal-web`) built from the repo Dockerfiles, PostgreSQL on [Neon](https://neon.tech)
 (free tier), secrets in Secret Manager. See ADR-046.
 
 ## One-time setup
 
 ```sh
 gcloud auth login                       # personal Google account
-export PROJECT=ubc-<suffix> REGION=europe-west1
+export PROJECT=meeple-marshal-<suffix> REGION=europe-west1
 gcloud projects create $PROJECT
 gcloud billing accounts list
 gcloud billing projects link $PROJECT --billing-account=<ACCOUNT_ID>
 gcloud config set project $PROJECT
 gcloud config set run/region $REGION
 gcloud services enable run.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com
-gcloud artifacts repositories create ubc --repository-format=docker --location=$REGION
+gcloud artifacts repositories create meeple-marshal --repository-format=docker --location=$REGION
 gcloud auth configure-docker $REGION-docker.pkg.dev
 
 # Secrets (DATABASE_URL = the Neon connection string, with ?sslmode=require)
@@ -34,24 +34,24 @@ DATABASE_URL='postgres://…' pnpm db:push
 
 ```sh
 export PROJECT=$(gcloud config get project) REGION=europe-west1
-IMG=$REGION-docker.pkg.dev/$PROJECT/ubc
+IMG=$REGION-docker.pkg.dev/$PROJECT/meeple-marshal
 TAG=$(git rev-parse --short HEAD)
 
 # Cloud Run runs amd64 (needed on Apple Silicon)
 docker buildx build --platform linux/amd64 -f apps/api/Dockerfile -t $IMG/api:$TAG --push .
 docker buildx build --platform linux/amd64 -f apps/web/Dockerfile -t $IMG/web:$TAG --push .
 
-gcloud run deploy ubc-api --image $IMG/api:$TAG --allow-unauthenticated \
+gcloud run deploy meeple-marshal-api --image $IMG/api:$TAG --allow-unauthenticated \
   --set-secrets DATABASE_URL=DATABASE_URL:latest,BGG_API_TOKEN=BGG_API_TOKEN:latest,SMTP_URL=SMTP_URL:latest
-API_URL=$(gcloud run services describe ubc-api --format='value(status.url)')
+API_URL=$(gcloud run services describe meeple-marshal-api --format='value(status.url)')
 
-gcloud run deploy ubc-web --image $IMG/web:$TAG --allow-unauthenticated \
+gcloud run deploy meeple-marshal-web --image $IMG/web:$TAG --allow-unauthenticated \
   --set-env-vars API_URL=$API_URL,ADDRESS_HEADER=x-forwarded-for,XFF_DEPTH=1
-WEB_URL=$(gcloud run services describe ubc-web --format='value(status.url)')
+WEB_URL=$(gcloud run services describe meeple-marshal-web --format='value(status.url)')
 
 # Once the web URL is known (or a custom domain); the delimiter ^|^ keeps the commas of MAIL_FROM / ADMIN_EMAILS
-gcloud run services update ubc-web --update-env-vars ORIGIN=$WEB_URL
-gcloud run services update ubc-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_PROXY=2|MAIL_FROM=MeepleMarshal <no-reply@example.org>|ADMIN_EMAILS=you@example.org"
+gcloud run services update meeple-marshal-web --update-env-vars ORIGIN=$WEB_URL
+gcloud run services update meeple-marshal-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_PROXY=2|MAIL_FROM=MeepleMarshal <no-reply@example.org>|ADMIN_EMAILS=you@example.org"
 ```
 
 Both services scale to zero (cold start of a few seconds on the first request). `TRUST_PROXY=2`: the API is behind
@@ -65,16 +65,16 @@ API image) and Cloud Scheduler starts it every night. The `deploy` job keeps its
 ```sh
 export PROJECT=$(gcloud config get project) REGION=europe-west1
 SA=$(gcloud projects describe $PROJECT --format='value(projectNumber)')-compute@developer.gserviceaccount.com
-IMG=$(gcloud run services describe ubc-api --format='value(spec.template.spec.containers[0].image)')
+IMG=$(gcloud run services describe meeple-marshal-api --format='value(spec.template.spec.containers[0].image)')
 gcloud services enable cloudscheduler.googleapis.com
 
-gcloud run jobs create ubc-compact-popularity --image $IMG --command node --args dist/compact-popularity.js \
+gcloud run jobs create meeple-marshal-compact-popularity --image $IMG --command node --args dist/compact-popularity.js \
   --set-secrets DATABASE_URL=DATABASE_URL:latest --max-retries 1 --task-timeout 5m
-gcloud run jobs execute ubc-compact-popularity --wait   # first run, check the logs
+gcloud run jobs execute meeple-marshal-compact-popularity --wait   # first run, check the logs
 
-gcloud run jobs add-iam-policy-binding ubc-compact-popularity --member=serviceAccount:$SA --role=roles/run.invoker
-gcloud scheduler jobs create http ubc-compact-popularity --location $REGION --schedule '0 4 * * *' --time-zone Etc/UTC \
-  --uri "https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/ubc-compact-popularity:run" \
+gcloud run jobs add-iam-policy-binding meeple-marshal-compact-popularity --member=serviceAccount:$SA --role=roles/run.invoker
+gcloud scheduler jobs create http meeple-marshal-compact-popularity --location $REGION --schedule '0 4 * * *' --time-zone Etc/UTC \
+  --uri "https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/meeple-marshal-compact-popularity:run" \
   --http-method POST --oauth-service-account-email $SA
 ```
 
@@ -87,7 +87,7 @@ secrets are not touched by the job: change them with `gcloud run services update
 GitHub authenticates without a key (Workload Identity Federation). One-time setup, already done:
 
 ```sh
-P=ultimate-boardgame-companion; N=668263222628; REPO=kevcordier/Ultimate-Boardgame-Companion
+P=ultimate-boardgame-companion; N=668263222628; REPO=kevcordier/Meeple-Marshal
 SA=github-deploy@$P.iam.gserviceaccount.com
 gcloud services enable iamcredentials.googleapis.com sts.googleapis.com
 gcloud iam service-accounts create github-deploy

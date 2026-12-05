@@ -3,7 +3,7 @@
 	import GameSuggestions, { optionId } from '#lib/components/GameSuggestions.svelte';
 	import { allGameSuggestions, suggest, type GameSuggestion } from '#lib/game-search.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
-	import type { LibraryItem, Locale } from '@ubc/shared';
+	import type { LibraryItem, Locale } from '@meeple-marshal/shared';
 	import { goto } from '$app/navigation';
 	import { tick } from 'svelte';
 

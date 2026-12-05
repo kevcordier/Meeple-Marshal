@@ -3,7 +3,7 @@
 	import { formatDateTime, formatMinutes, medal } from '#lib/format.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { Play } from '@ubc/shared';
+	import type { Play } from '@meeple-marshal/shared';
 
 	let {
 		plays,

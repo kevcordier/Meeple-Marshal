@@ -1,4 +1,4 @@
-import type { Library, LibraryItem } from '@ubc/shared';
+import type { Library, LibraryItem } from '@meeple-marshal/shared';
 import type { LibraryService } from '../library/library.service.js';
 import { eligible, PickerService, pickOptions } from './picker.service.js';
 

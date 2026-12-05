@@ -694,3 +694,15 @@
 - Kept on purpose: `ubc*` cookies / localStorage keys (renaming logs users out and drops local data), `@ubc/shared`,
   GCP project and Cloud Run names, repo URL, local DB credentials.
 - Verified: build, 309 unit tests, 19 e2e, svelte-check 0 errors (2 pre-existing warnings in GameBrowser).
+
+## 2026-12-05 — War of the Ring: Second Edition
+- New `games/war-of-the-ring-second-edition-2011/` (base + Lords, Warriors, Kings of Middle-earth; no automa) from the
+  French rulebook v2.2 and RulesPal for the expansions, with en/fr/de/es i18n and rules. Two rulebook errors fixed in
+  the setup (Iron Hills, Elves reinforcements). Verified: see EVALS. Nothing committed.
+
+## 2026-12-05 — Remove the remaining `ubc` names
+- `@ubc/shared` → `@meeple-marshal/shared`; cookies `mm_session` / `mm-locale`, localStorage `mm:*` (users are logged
+  out and lose local preferences once); Cloud Run `meeple-marshal-api` / `-web` / `-compact-popularity` and Artifact
+  Registry repo `meeple-marshal` (ci.yml, DEPLOY-GCP.md); local Postgres `mm:mm@…/mm`; test temp dirs.
+- Kept: GCP project id `ultimate-boardgame-companion` (immutable), historical entries in EVALS / ITERATION_LOG.
+- Verified: build, 309 unit tests, 19 e2e, svelte-check, oxlint all pass.

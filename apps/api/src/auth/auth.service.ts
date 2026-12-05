@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { type Account, DEFAULT_LOCALE, isSafeNext, type Locale, ME_OWNER } from '@ubc/shared';
+import { type Account, DEFAULT_LOCALE, isSafeNext, type Locale, ME_OWNER } from '@meeple-marshal/shared';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { AppException } from '../common/i18n.js';
 import { normalizeUsername } from '../library/library.service.js';

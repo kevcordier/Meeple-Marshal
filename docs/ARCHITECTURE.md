@@ -93,7 +93,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
 ### 6. Popularity
 
 - **Role**: in-app popularity score of the games, from anonymous activity events over rolling windows (last 7 days,
-  last 30 days, all time). Weights in `@ubc/shared` (`POPULARITY_WEIGHTS`): play ×5, library add ×3, page view ×1.
+  last 30 days, all time). Weights in `@meeple-marshal/shared` (`POPULARITY_WEIGHTS`): play ×5, library add ×3, page view ×1.
   The BGG rank is not part of the score; the web uses it only to break ties of the popularity sort (ADR-027).
 - **Files**: `apps/api/src/popularity`, `apps/api/src/compact-popularity.ts`, `packages/shared/src/popularity.ts`;
   web: the "Popularity" sort of `GameBrowser.svelte`, the page view sent by `routes/games/[slug]/+page.svelte`.

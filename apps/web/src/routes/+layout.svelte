@@ -5,7 +5,7 @@
 	import GlobalSearch from '#lib/components/GlobalSearch.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { isLocale, LOCALE_NAMES, LOCALES } from '@ubc/shared';
+	import { isLocale, LOCALE_NAMES, LOCALES } from '@meeple-marshal/shared';
 	import '../app.css';
 	import type { LayoutProps } from './$types';
 

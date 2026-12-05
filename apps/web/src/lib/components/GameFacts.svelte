@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { i18n, t, tn, type PluralKey } from '#lib/i18n/index.svelte.ts';
 	import { tagLabel } from '#lib/tags.ts';
-	import { formatReleased, type GameDetail } from '@ubc/shared';
+	import { formatReleased, type GameDetail } from '@meeple-marshal/shared';
 
 	let { game }: { game: GameDetail } = $props();
 

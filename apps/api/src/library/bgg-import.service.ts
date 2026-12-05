@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { type BggImport, type BggImportStep, DEFAULT_LOCALE, type LibraryItem, type Locale } from '@ubc/shared';
+import { type BggImport, type BggImportStep, DEFAULT_LOCALE, type LibraryItem, type Locale } from '@meeple-marshal/shared';
 import { AppException, type MessageKey, type MessageParams, translate } from '../common/i18n.js';
 import { BggClient } from './bgg.client.js';
 import { LibraryService } from './library.service.js';

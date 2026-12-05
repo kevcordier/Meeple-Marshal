@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { eligible, pickOptions, type Locale, type PickOptions, type PickRequest, type PickResult } from '@ubc/shared';
+import { eligible, pickOptions, type Locale, type PickOptions, type PickRequest, type PickResult } from '@meeple-marshal/shared';
 import { createRng, randomSeed, sample } from '../common/random.js';
 import { LibraryService } from '../library/library.service.js';
 

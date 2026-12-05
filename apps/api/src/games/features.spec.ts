@@ -21,7 +21,7 @@ describe('GamesService features', () => {
   const features = (slug: string, locale?: 'en' | 'fr') => servedList(games, locale).find((g) => g.slug === slug)?.features;
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ubc-features-'));
+    dir = mkdtempSync(join(tmpdir(), 'mm-features-'));
     addGame('bare-2020');
     addGame('full-2020', {
       'rules/01-rules.md': '# Rules\n\nPlay well.\n',

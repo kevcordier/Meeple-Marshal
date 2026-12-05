@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
-import { POPULARITY_PERIODS } from '@ubc/shared';
+import { POPULARITY_PERIODS } from '@meeple-marshal/shared';
 import { z } from 'zod';
 import { ZodPipe } from '../common/zod.pipe.js';
 import { PopularityService } from './popularity.service.js';

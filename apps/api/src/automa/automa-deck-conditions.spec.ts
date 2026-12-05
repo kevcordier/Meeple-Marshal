@@ -1,4 +1,4 @@
-import type { AutomaDef } from '@ubc/shared';
+import type { AutomaDef } from '@meeple-marshal/shared';
 import { dealAutoma } from './automa-deck.js';
 
 /** Card-level `when` (players, expansion, withoutExpansion) and `reshuffle` of a card-deck automa */

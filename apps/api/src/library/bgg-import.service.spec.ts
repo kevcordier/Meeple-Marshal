@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { HttpStatus } from '@nestjs/common';
-import type { BggImport } from '@ubc/shared';
+import type { BggImport } from '@meeple-marshal/shared';
 import { GamesService } from '../games/games.service.js';
 import { AppException } from '../common/i18n.js';
 import { BggImportService, IMPORT_TTL_MS } from './bgg-import.service.js';

@@ -5,7 +5,7 @@
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { durationMinutes, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { GameDetail, Play } from '@ubc/shared';
+	import type { GameDetail, Play } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**

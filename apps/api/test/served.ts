@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, type GameDetail, type GameSummary, type Locale } from '@ubc/shared';
+import { DEFAULT_LOCALE, type GameDetail, type GameSummary, type Locale } from '@meeple-marshal/shared';
 import type { GamesService, GameVersions } from '../src/games/games.service.js';
 import type { BggClient } from '../src/library/bgg.client.js';
 import {

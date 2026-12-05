@@ -1,4 +1,4 @@
-import type { ScoreDef } from '@ubc/shared';
+import type { ScoreDef } from '@meeple-marshal/shared';
 import { categoryPoints, computeScores } from './scoring.service.js';
 
 const def: ScoreDef = {

@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { bggUrl, formatReleased, humanizeTag, parseBggId, parseReleased } from '@ubc/shared';
+import { bggUrl, formatReleased, humanizeTag, parseBggId, parseReleased } from '@meeple-marshal/shared';
 import { gameSlugError, gameYml } from './games.schemas.js';
 import { GamesService } from './games.service.js';
 import { servedDetail, servedList } from '../../test/served.js';
@@ -9,7 +9,7 @@ import { servedDetail, servedList } from '../../test/served.js';
 const BASE = { name: 'Test Game', players: { min: 1, max: 4 }, duration: { min: 30, max: 60 } };
 const GAME_YML = 'name: Test Game\nplayers: { min: 1, max: 4 }\nduration: { min: 30, max: 60 }\n';
 
-// The helpers live in @ubc/shared (used by the web too); they are tested here, where the test runner is.
+// The helpers live in @meeple-marshal/shared (used by the web too); they are tested here, where the test runner is.
 describe('parseReleased', () => {
   it('accepts year, year-month and full dates', () => {
     expect(parseReleased('2020')).toEqual({ year: 2020, month: undefined, day: undefined });
@@ -169,7 +169,7 @@ describe('GamesService game facts', () => {
   };
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ubc-facts-'));
+    dir = mkdtempSync(join(tmpdir(), 'mm-facts-'));
     addGame(
       'with-facts-2020',
       [

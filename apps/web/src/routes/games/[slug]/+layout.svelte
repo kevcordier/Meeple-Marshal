@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import type { Library } from '@ubc/shared';
+	import type { Library } from '@meeple-marshal/shared';
 	import { api } from '#lib/api.ts';
 	import GameActionsMenu from '#lib/components/GameActionsMenu.svelte';
 	import ComplexityLevel from '#lib/components/ComplexityLevel.svelte';

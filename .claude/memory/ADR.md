@@ -116,7 +116,7 @@
 - Decision: a generic palette of 12 pawn colours in `apps/web/src/lib/colors.ts` (ids + CSS values + text
   contrast, labels in `color.<id>` i18n keys). `PlayerOrder` binds `colors` aligned with `players` and moves them
   together; duplicates are allowed. `GameSession.colors` keeps them (web-only, `localStorage`), the last colours are
-  remembered like the last names (`ubc:playerColors`). Shown on the turn-order badges and the setup draws. Per-player
+  remembered like the last names (`mm:playerColors`). Shown on the turn-order badges and the setup draws. Per-player
   setup choices follow their player when the order changes (`PlayerOrder.onreorder`).
 - Consequences: + no API / shared change; ready for teams (same colour id). − colours are not game-specific
   (Arnak's real pawn colours are not offered as such) and not stored with recorded plays yet.
@@ -152,7 +152,7 @@
 - Context: players want a link to the game's official page (publisher product page) from the game page.
 - Decision: optional `website` in `game.yml`, modelled on `melodiceUrl`: validated as an absolute **http(s)** URL
   (`z.url({ protocol: /^https?$/ })`, so `javascript:` and other schemes are rejected, the value ends up in an
-  href); an invalid value makes the game fail to load. Exposed as `GameSummary.website` (`@ubc/shared`), overridable
+  href); an invalid value makes the game fail to load. Exposed as `GameSummary.website` (`@meeple-marshal/shared`), overridable
   per language by `website:` in `i18n/<lang>.yml` (localized publisher page), like `melodiceUrl`. The web shows it in
   the "about the game" block (`GameFacts.svelte`, label `game.facts.website`, host name as link text, new tab,
   `rel="noopener noreferrer"`). First use: `flip-7-2024` → The Op Games product page.
@@ -270,7 +270,7 @@
     "must have", so a missing value excludes it. Time compares BGG's nominal `playingTime` to both bounds. The API
     rejects min > max (400). `GET /api/picker/options/:username` lists the distinct families/mechanics of the games.
   - Web: `/pick` has the criteria form (selects with "Choose…" = no filter, advanced filters toggle). The "save
-    criteria" box writes cookie `ubc-pick` (versioned JSON `{ v: 1, username, criteria }`, 1 year, `SameSite=Lax`,
+    criteria" box writes cookie `mm-pick` (versioned JSON `{ v: 1, username, criteria }`, 1 year, `SameSite=Lax`,
     read and written in the browser only since `/pick` has `ssr = false`); unticking deletes it.
 - Consequences: + every filter uses real BGG data; + no new table. − a sync now makes `ceil(games / 20)` more BGG
   calls (66 games ≈ 4 calls, a few seconds); a very large collection makes the sync request long. Libraries synced
@@ -302,7 +302,7 @@
     (username, item_id). `weight` is the pgEnum `complexity`. Catalogue columns: slug, lang, age, solo, released,
     description, website, melodice_url, cover_credit, designers/developers/artists/publishers (text[]), expansions (jsonb);
     names/descriptions per locale in `bgg_item_translations`.
-  - Tags: `tags` (vocabulary, `TAGS` in `@ubc/shared`) + `bgg_item_tags`. Catalogue games take `game.yml` `tags`; BGG
+  - Tags: `tags` (vocabulary, `TAGS` in `@meeple-marshal/shared`) + `bgg_item_tags`. Catalogue games take `game.yml` `tags`; BGG
     games get tags mapped from their BGG categories, mechanics and families (`apps/api/src/library/bgg-tags.ts`),
     unmapped names are dropped. Mechanics: `mechanics` (BGG id, name) + `bgg_item_mechanics`.
   - Merge rule: game.yml wins (name, players, times, complexity, tags); BGG keeps thumbnail and mechanics, and fills
@@ -350,7 +350,7 @@
     `locale`, `pick_criteria` jsonb), `login_tokens` and `sessions` (only the SHA-256 of a token is stored).
     `POST /api/auth/link { email, next? }` always answers 204 (no account enumeration, one link per email per minute),
     the link is single-use and valid 15 minutes; `POST /api/auth/verify { token }` creates the account on first use and
-    sets the httpOnly cookie `ubc_session` (30 days, SameSite=Lax, Secure in production); `POST /api/auth/logout`.
+    sets the httpOnly cookie `mm_session` (30 days, SameSite=Lax, Secure in production); `POST /api/auth/logout`.
     Mail goes through nodemailer when `SMTP_URL` is set, otherwise the link is logged (dev). Links point to
     `WEB_URL/auth/verify`. The web page asks for a click before consuming the token (mail scanners prefetch links).
   - Owner key: library and plays rows keep their `username` column, which now holds an owner key — the normalized
@@ -420,7 +420,7 @@
 
 ### ADR-022 — Full BGG data saved by the sync (`games.bgg_details`)
 - Decision: the BGG sync fetches the `thing` data (`stats=1`) of every owned game **and expansion** and keeps all of
-  it as `BggDetails` (`@ubc/shared`): description (plain text), full image, minimum age, alternate names, designers,
+  it as `BggDetails` (`@meeple-marshal/shared`): description (plain text), full image, minimum age, alternate names, designers,
   artists, publishers, categories, families, average rating, geek rating, ratings count, average weight. Stored in one
   nullable jsonb column `games.bgg_details`, apart from the game.yml columns (`description`, `designers`…) so that the
   catalogue data keeps winning and `detachCatalog` never erases BGG data. Returned as `LibraryItem.bgg` by
@@ -453,7 +453,7 @@
   expansion row (name only). The new table `games_expansions (game_id, expansion_id, key, position)` links a game to
   its expansion rows; `key` is the game.yml expansion id still used by the setup/score conditions and the plays.
   Expansion rows without BGG id that no game links to are deleted after each seed (`deleteOrphanExpansions`).
-  Owned expansions are now the linked rows owned on BGG (by row id, not BGG id). `Expansion` (@ubc/shared) gains
+  Owned expansions are now the linked rows owned on BGG (by row id, not BGG id). `Expansion` (@meeple-marshal/shared) gains
   `gameId`, `year` and `thumbnail`; the game page lists the expansions in an "Expansions" section, linked to their
   own page when they have BGG data.
 - Consequences: + one row per expansion, shared by the BGG sync and the catalogue, BGG data (thumbnail, year) shown
@@ -499,7 +499,7 @@
   identical syncs record nothing), `play` = a recorded play. Removing a game or deleting a play keeps its event
   (popularity = activity, not current ownership). Scores are aggregated on read (`count(*) group by`) over rolling
   windows (7 days, 30 days, all time) with weights play ×5, library add ×3, view ×1 (`POPULARITY_WEIGHTS` in
-  `@ubc/shared`). The BGG rank is not part of the score: the web uses it only to break ties of the popularity sort
+  `@meeple-marshal/shared`). The BGG rank is not part of the score: the web uses it only to break ties of the popularity sort
   (then the name). `pnpm db:compact-popularity` folds events older than 30 days (the longest window, minimum
   `--keep-days`) into `game_event_totals (game_id, kind, count)` and deletes them in one transaction; the all-time
   count is totals + raw events, week/month read raw events only, so every score is unchanged by a compaction.
@@ -596,7 +596,7 @@
 - Context: since ADR-034 a BGG-only game shows expansions only through `games_expansions`, and nothing created those
   links from BGG data.
 - Decision: the BGG client reads the inbound `boardgameexpansion` links of an expansion (`BggItem.baseGameIds`, an
-  API-internal field, not in `@ubc/shared` and never stored). When an expansion is synced (collection) or imported,
+  API-internal field, not in `@meeple-marshal/shared` and never stored). When an expansion is synced (collection) or imported,
   `LibraryService.linkBaseGames` adds a `games_expansions` link from each of its BGG base games already saved
   (`LibraryStore.linkExpansions`, appended after the existing links, existing ones kept). Never from the data of a
   base game; never to a catalogue game (its expansions stay the game.yml ones); a base game not saved yet is skipped.
@@ -609,7 +609,7 @@
   version of it.
 - Decision: new `games_relations (game_id, related_id, type, source)` table, PK `(game_id, related_id)`, both foreign
   keys to `games` (on delete cascade), enums `game_relation_type` (`sequel | reimplementation | standalone`,
-  `GAME_RELATION_TYPES` in `@ubc/shared`) and `game_relation_source` (`catalog | bgg`). A row reads "`game_id` is a
+  `GAME_RELATION_TYPES` in `@meeple-marshal/shared`) and `game_relation_source` (`catalog | bgg`). A row reads "`game_id` is a
   `type` of `related_id`". Two sources: game.yml `relations: [{ type, slug | bggId }]` written by the catalogue copy
   (a full seed replaces every `catalog` link, the start-up insert only those of the games it adds; a target without
   row is skipped and logged), and the BGG `boardgameimplementation` links (`inbound="true"` = the games it
@@ -639,7 +639,7 @@
 ### ADR-038 — Admin role and relations added from the game page
 - Context: relations between games only came from game.yml `relations` and BGG re-edition links; an admin should be
   able to add one from a game page without editing files or reseeding.
-- Decision: `users.role` (`text`, not null, default `user`; `USER_ROLES = ['user', 'admin']` in `@ubc/shared`,
+- Decision: `users.role` (`text`, not null, default `user`; `USER_ROLES = ['user', 'admin']` in `@meeple-marshal/shared`,
   `Account.role`). An account becomes `admin` when its email is in `ADMIN_EMAILS` (comma-separated, applied at
   sign-in) or by setting `users.role` in the database. `AuthService.requireAdmin` → 401 signed out, 403 `adminOnly`.
   `POST /api/games/:id/relations` `{ relatedId, type, reverse }` (`GameRelationRequest`, `:id` = game id of any
@@ -670,7 +670,7 @@
   `apps/api/src/automa/automa-deck.ts` (`dealAutoma`): `counts=red:2,purple:1` picks random cards per variant (fewest
   eligible cards first), `variants=<card>:<variant>,…` replays them (kept by the web in `AutomaProgress.variants`
   across reshuffles and reloads); tiebreaker options are spread evenly over the deck. Contract: `AutomaDeck` in
-  `@ubc/shared`. Web: one picker per offered variant (bounded by the cards left), total level, dealt cards per
+  `@meeple-marshal/shared`. Web: one picker per offered variant (bounded by the cards left), total level, dealt cards per
   variant, colored badge, tiebreaker under the card.
 - Consequences: + any automa with harder variants, a random tiebreaker or scenario cards is pure data, without
   duplicating the base deck. − the tiebreaker is one value per drawn card (Arnak reads it on the next tile's back:
@@ -683,7 +683,7 @@
   replaced. Nothing in the automa format dealt cards per round nor kept a running score.
 - Decision: generic `roundDraw` block in `automa.yml` (`label`, `intro`, `count`, `counts`, `points`, `optional`,
   `expansion`, `cards`), served by `GET …/automa/deck` only with its expansion in play, inherited by `extendsGame`
-  module automas. Pure helpers in `@ubc/shared/round-draw.ts` (`roundDrawDeal` / `Replace` / `Resolve`), state kept
+  module automas. Pure helpers in `@meeple-marshal/shared/round-draw.ts` (`roundDrawDeal` / `Replace` / `Resolve`), state kept
   by the web in `AutomaProgress.draw` (dealt again when the deck runs out = new round; not on a `reshuffle` card).
   Web: `RoundDrawPanel.svelte` (who completed each card first, undo, replace, automa points).
 - Consequences: + any "per-round goals" automa is data. − the "first objective worth 4" tweak is not modelled; a new
@@ -706,7 +706,7 @@
   1–2 players), yet the *Play* page showed it at any count, and its options (difficulty, round draw) were only picked
   in game.
 - Decision: optional `players: { min, max }` in `automa.yml` (absent = any count), served in `AutomaChoice.players`,
-  inherited by `extendsGame` module automas; `automaPlays` helper in `@ubc/shared`. The game mode step
+  inherited by `extendsGame` module automas; `automaPlays` helper in `@meeple-marshal/shared`. The game mode step
   (`GameConfigForm`) shows an Automa block (on by default + `AutomaOptions` pickers) when the game's own automa plays
   with the current player count; the choice goes to `GameSession.automaSetup`, the in-game `AutomaPanel` starts the
   deck at once with those options (`preset`), and no automa is shown when turned off or out of range.
@@ -739,7 +739,7 @@
   (Vite proxies `/api`).
 
 ### ADR-046 — SvelteKit relays /api in production; GCP deployment on Cloud Run
-- Context: deploying to GCP; a same-origin `/api` is needed (ADR-045) and the session cookie `ubc_session` must pass.
+- Context: deploying to GCP; a same-origin `/api` is needed (ADR-045) and the session cookie `mm_session` must pass.
   A GCP HTTPS load balancer costs ~18 €/month; Firebase Hosting strips every cookie except `__session`.
 - Decision: `apps/web/src/routes/api/[...path]/+server.ts` relays browser `/api/*` calls to `API_URL` (sets
   `X-Forwarded-For` from `getClientAddress()`). Web and API each run as a Cloud Run service (`europe-west1`, images in

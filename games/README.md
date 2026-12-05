@@ -149,13 +149,13 @@ automa is played with, e.g. `players: { max: 1 }` for a solo-only rival (Arnak),
 Imperium's House Hagal. Within that range, the *Play* page's game mode step offers to play with the automa (on by
 default) and to pick its options (difficulty, round draw), which start its deck as soon as the game starts; outside
 it, the automa is not offered in game. A module automa with `extendsGame` keeps the game's range unless it sets its
-own. Helper: `automaPlays` in `@ubc/shared`.
+own. Helper: `automaPlays` in `@meeple-marshal/shared`.
 
 **Seats** (`seats`, default 1): how many seats the automa takes in the turn order, as one number or per human player
 count (`seats: { 1: 2, 2: 1 }`: Dune's 2 Rivals solo, House Hagal at 2 players; a missing count means 1). When the
 automa is on, the game mode step adds these seats to the player list, named after famous robots and AIs
 (`apps/web/src/lib/robots.ts`), with a robot badge; they play in the turn order and are on the score sheet, but the
-setup, the game aids and the automa deck only count the human players. Helper: `automaSeats` in `@ubc/shared`.
+setup, the game aids and the automa deck only count the human players. Helper: `automaSeats` in `@meeple-marshal/shared`.
 
 **Card conditions and reshuffle cards**: a card may carry a `when:` (see *Conditions*: `players`, `expansion`,
 `withoutExpansion`; not `picked`) to be in the deck only for some player counts or expansion sets, and
@@ -210,7 +210,7 @@ card as completed first by the automa (it scores `points`, totalled over the gam
 replace an open card by one left in the pool (the replaced card is out for the round). With `optional: true` the
 player opts in before starting; `counts` are the other numbers of cards per round they may pick; `expansion` offers
 it only with that expansion in play. Helpers: `roundDrawDeal`, `roundDrawReplace`, `roundDrawResolve` in
-`@ubc/shared`. Translations: `roundDraw.label`, `roundDraw.intro`, `roundDraw.cards.<id>.title/text`.
+`@meeple-marshal/shared`. Translations: `roundDraw.label`, `roundDraw.intro`, `roundDraw.cards.<id>.title/text`.
 
 ```yaml
 roundDraw:
@@ -263,7 +263,7 @@ instead of the game's own; the *Solo* tab lets the player pick among all of them
 
 `cards` and `flipDeck` can't both be missing (the game fails to load). Translations go under `automa:` in
 `i18n/<lang>.yml` (`name`, `intro`, `cards.<id>.title/text`, `flipDeck.colors.<id>`, `flipDeck.counters`,
-`flipDeck.addCard`, `flipDeck.addCounter`, `flipDeck.emptyDeck`). The simulation lives in `@ubc/shared`
+`flipDeck.addCard`, `flipDeck.addCounter`, `flipDeck.emptyDeck`). The simulation lives in `@meeple-marshal/shared`
 (`flipDeckStart`, `flipDeckTurn`, `flipDeckNewRound`), tested from the API.
 
 ## Game aids (`play.yml`)
@@ -320,7 +320,7 @@ Round score = `zero` ticked → 0; otherwise the sum of every `pick` / `number` 
 bonuses ticked. A multiplier never touches other fields nor bonuses (Flip 7: (numbers × 2) + modifiers + 15). Every
 field also takes an optional `hint`. Labels and hints are translated in `i18n/<lang>.yml` under
 `score.rounds.calculator.<id>.label/hint`. An unknown or wrong `appliesTo` / `autoWhen.field` id, a duplicate field
-id or an unknown `category` makes the game fail to load. The computation lives in `@ubc/shared` (`roundScore`), used
+id or an unknown `category` makes the game fail to load. The computation lives in `@meeple-marshal/shared` (`roundScore`), used
 by the web tracker and tested from the API. With `lowestWins: true`, the lowest total ranks first.
 
 ## Conventions

@@ -1,4 +1,4 @@
-import type { AutomaDef } from '@ubc/shared';
+import type { AutomaDef } from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { automaYml } from '../games/games.schemas.js';
 import { extendGameAutoma, GamesService } from '../games/games.service.js';

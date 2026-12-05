@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { type BggDetails, LOCALES, type LibraryItem } from '@ubc/shared';
+import { type BggDetails, LOCALES, type LibraryItem } from '@meeple-marshal/shared';
 import { type GameVersions, GamesService } from '../games/games.service.js';
 import type { BggClient, BggItem } from './bgg.client.js';
 import {

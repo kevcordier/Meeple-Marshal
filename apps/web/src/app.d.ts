@@ -1,4 +1,4 @@
-import type { Locale } from '@ubc/shared';
+import type { Locale } from '@meeple-marshal/shared';
 
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces

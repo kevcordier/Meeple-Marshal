@@ -1,6 +1,6 @@
 /**
  * BGG classification names (categories, mechanics, families) that match a tag of the app vocabulary (`TAGS` in
- * `@ubc/shared`). Names are compared lowercased; a BGG name missing from this table brings no tag.
+ * `@meeple-marshal/shared`). Names are compared lowercased; a BGG name missing from this table brings no tag.
  */
 export const BGG_TAGS: Record<string, string> = {
   // Categories

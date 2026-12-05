@@ -1,8 +1,8 @@
 import { browser } from '$app/env';
-import { ME_OWNER, type Account, type AccountUpdate } from '@ubc/shared';
+import { ME_OWNER, type Account, type AccountUpdate } from '@meeple-marshal/shared';
 import { api, ApiError } from './api.ts';
 
-const KEY = 'ubc:username';
+const KEY = 'mm:username';
 
 /**
  * The current player: the signed-in account when there is one, else the BGG username kept in the browser

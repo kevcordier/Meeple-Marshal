@@ -1,4 +1,4 @@
-import type { PlayPlayer } from '@ubc/shared';
+import type { PlayPlayer } from '@meeple-marshal/shared';
 
 /** A play as stored (the game name is resolved on read, in the requested language). */
 export interface StoredPlay {

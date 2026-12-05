@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Res } from '@nestjs/common';
-import { COMPLEXITIES, LOCALES } from '@ubc/shared';
+import { COMPLEXITIES, LOCALES } from '@meeple-marshal/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
 import { AuthService, toAccount } from '../auth/auth.service.js';

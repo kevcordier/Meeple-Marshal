@@ -4,7 +4,7 @@
 	import PlayList from '#lib/components/PlayList.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { GameStats, Play } from '@ubc/shared';
+	import type { GameStats, Play } from '@meeple-marshal/shared';
 
 	let plays = $state<Play[]>([]);
 	let stats = $state<GameStats[]>([]);

@@ -1,4 +1,4 @@
-import { COMPLEXITIES, GAME_RELATION_TYPES, type LibraryItemKind, type Locale, type ManualSelection } from '@ubc/shared';
+import { COMPLEXITIES, GAME_RELATION_TYPES, type LibraryItemKind, type Locale, type ManualSelection } from '@meeple-marshal/shared';
 import {
   boolean,
   index,
@@ -137,7 +137,7 @@ export const gamesRelations = pgTable(
   (t) => [primaryKey({ columns: [t.gameId, t.relatedId] }), index('games_relations_related_id').on(t.relatedId)],
 );
 
-/** Tag vocabulary ids (`TAGS` in @ubc/shared, plus any id used by a game.yml) */
+/** Tag vocabulary ids (`TAGS` in @meeple-marshal/shared, plus any id used by a game.yml) */
 export const tags = pgTable('tags', {
   id: text('id').primaryKey(),
 });

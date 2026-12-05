@@ -1,6 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { z } from 'zod';
-import type { Locale } from '@ubc/shared';
+import type { Locale } from '@meeple-marshal/shared';
 import { Lang } from '../common/i18n.js';
 import { ZodPipe } from '../common/zod.pipe.js';
 import { GamesService } from '../games/games.service.js';

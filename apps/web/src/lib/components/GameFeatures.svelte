@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "#lib/i18n/index.svelte.ts";
-  import type { GameFeature } from "@ubc/shared";
+  import type { GameFeature } from "@meeple-marshal/shared";
 
   let { features }: { features: GameFeature[] } = $props();
 

@@ -1115,3 +1115,11 @@
   i18n keys and shared `OwnedRequest` / `FavoriteRequest`; branch ADR renumbered ADR-047.
 - pnpm build ✅ · pnpm test ✅ (309) · pnpm check ✅ (0 errors, 2 pre-existing warnings) · api e2e ✅ (19) · api lint ✅.
 - Not checked: the menu in a real browser.
+
+### 2026-12-05 — New game: War of the Ring: Second Edition (+ Lords, Warriors, Kings)
+- API (in-memory, :3999): slug listed; `?lang=en|fr|de|es` all 200 with the localized name; rule search hits in each
+  language (`hunt` / `traque` / `Jagd` / `Caza`); no WARN/ERROR for the slug in the log.
+- Setup: 2 players without expansions → 14 base steps only; 3 players with all 3 expansions → 24 steps
+  (`three-players`, Lords/Warriors/Kings steps, base `guide` / `elven-rings` replaced by their Lords versions).
+- pnpm build ✅ · pnpm test ✅ (309) · pnpm check ✅ (0 errors, 2 pre-existing warnings). No API code touched (no e2e).
+- Not checked: the game pages in a browser; de/es terminology against the official German/Spanish rulebooks.

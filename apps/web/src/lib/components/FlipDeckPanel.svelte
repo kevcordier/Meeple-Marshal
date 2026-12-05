@@ -9,7 +9,7 @@
 		type ColorCounts,
 		type FlipDeckDef,
 		type FlipDeckState
-	} from '@ubc/shared';
+	} from '@meeple-marshal/shared';
 
 	/**
 	 * Flip-deck automa (automa.yml → flipDeck, e.g. Mage Knight's Dummy player): the app simulates its deck.

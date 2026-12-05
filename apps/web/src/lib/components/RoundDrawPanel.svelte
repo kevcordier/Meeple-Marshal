@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t, tn } from '#lib/i18n/index.svelte.ts';
-	import { roundDrawReplace, roundDrawResolve, type RoundDrawDef, type RoundDrawState } from '@ubc/shared';
+	import { roundDrawReplace, roundDrawResolve, type RoundDrawDef, type RoundDrawState } from '@meeple-marshal/shared';
 
 	/**
 	 * Cards dealt at each round of a card-deck automa (`automa.yml` → `roundDraw`, Arnak's rival objectives): mark who

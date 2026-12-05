@@ -22,7 +22,7 @@ import type {
 	ScoreRequest,
 	ScoreResult,
 	SetupRequest
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { browser } from '$app/env';
 import { i18n } from './i18n/index.svelte.ts';
 

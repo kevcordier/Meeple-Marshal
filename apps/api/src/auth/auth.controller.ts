@@ -1,5 +1,5 @@
 import { Body, Controller, HttpCode, HttpStatus, Ip, Post, Res } from '@nestjs/common';
-import { isSafeNext, type Locale } from '@ubc/shared';
+import { isSafeNext, type Locale } from '@meeple-marshal/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
 import { Lang } from '../common/i18n.js';

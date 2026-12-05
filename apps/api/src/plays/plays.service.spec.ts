@@ -84,7 +84,7 @@ describe('PlaysService', () => {
   let library: LibraryService;
 
   beforeAll(async () => {
-    dir = mkdtempSync(join(tmpdir(), 'ubc-plays-'));
+    dir = mkdtempSync(join(tmpdir(), 'mm-plays-'));
     mkdirSync(join(dir, 'test-game-2020'));
     writeFileSync(
       join(dir, 'test-game-2020', 'game.yml'),

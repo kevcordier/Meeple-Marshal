@@ -27,7 +27,7 @@
 	},
 	"description": "Front SvelteKit — MeepleMarshal",
 	"dependencies": {
-		"@ubc/shared": "workspace:*",
+		"@meeple-marshal/shared": "workspace:*",
 		"marked": "^18.3.0"
 	}
 }

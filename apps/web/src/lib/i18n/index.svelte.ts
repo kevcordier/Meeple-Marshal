@@ -1,6 +1,6 @@
 import { browser } from '$app/env';
 import { invalidateAll } from '$app/navigation';
-import { DEFAULT_LOCALE, isLocale, type Locale } from '@ubc/shared';
+import { DEFAULT_LOCALE, isLocale, type Locale } from '@meeple-marshal/shared';
 import { untrack } from 'svelte';
 import { LOCALE_COOKIE } from './cookie.ts';
 import de from './de.ts';

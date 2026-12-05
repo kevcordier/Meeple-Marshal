@@ -1,4 +1,4 @@
-import type { RuleSection } from '@ubc/shared';
+import type { RuleSection } from '@meeple-marshal/shared';
 
 export function slugify(s: string): string {
   return s

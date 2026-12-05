@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ubc
-      POSTGRES_PASSWORD: ubc
-      POSTGRES_DB: ubc
+      POSTGRES_USER: mm
+      POSTGRES_PASSWORD: mm
+      POSTGRES_DB: mm
     ports:
       - "5442:5432"
     volumes:
@@ -18,7 +18,7 @@ services:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgres://ubc:ubc@db:5432/ubc
+      DATABASE_URL: postgres://mm:mm@db:5432/mm
     depends_on: [db]
     ports:
       - "3310:3310"

@@ -17,7 +17,7 @@
 		type GameSession
 	} from '#lib/session.ts';
 	import { defaultColor } from '#lib/colors.ts';
-	import { automaPlays } from '@ubc/shared';
+	import { automaPlays } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 	import type { PageProps } from './$types';
 

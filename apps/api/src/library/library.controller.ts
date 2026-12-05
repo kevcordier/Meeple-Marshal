@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Put } from '@nestjs/common';
 import { GamesService } from '../games/games.service.js';
 import { z } from 'zod';
-import { type FavoriteRequest, GAME_RELATION_TYPES, type Locale, type OwnedRequest } from '@ubc/shared';
+import { type FavoriteRequest, GAME_RELATION_TYPES, type Locale, type OwnedRequest } from '@meeple-marshal/shared';
 import { AuthService } from '../auth/auth.service.js';
 import { SessionToken } from '../auth/session.js';
 import { AppException, Lang } from '../common/i18n.js';

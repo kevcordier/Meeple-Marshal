@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
-import type { Locale } from '@ubc/shared';
+import type { Locale } from '@meeple-marshal/shared';
 import { z } from 'zod';
 import { AuthService } from '../auth/auth.service.js';
 import { SessionToken } from '../auth/session.js';

@@ -1,4 +1,4 @@
-import type { AutomaDef, GameSummary, PlayAidDef, ScoreDef, SetupDef } from '@ubc/shared';
+import type { AutomaDef, GameSummary, PlayAidDef, ScoreDef, SetupDef } from '@meeple-marshal/shared';
 import type { AutomaTexts, TranslationYml } from './games.schemas.js';
 
 /** Texts of a game in a given language (without the rules, handled apart). */

@@ -1,4 +1,4 @@
-import type { BggDetails, BggLink, Complexity, GameRelationType, LibraryItemKind, Locale, ManualSelection } from '@ubc/shared';
+import type { BggDetails, BggLink, Complexity, GameRelationType, LibraryItemKind, Locale, ManualSelection } from '@meeple-marshal/shared';
 import type { RelationSource } from './library.schema.js';
 
 /** Data of `games/<slug>/game.yml` (and its translations) kept on a game row */

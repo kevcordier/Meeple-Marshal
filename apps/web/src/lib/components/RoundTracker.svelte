@@ -13,7 +13,7 @@
 		type RoundField,
 		type RoundInput,
 		type RoundPickField
-	} from '@ubc/shared';
+	} from '@meeple-marshal/shared';
 
 	/**
 	 * Live round scores (`score.yml` → `rounds`): one column per player, one row per round. Each player's round is

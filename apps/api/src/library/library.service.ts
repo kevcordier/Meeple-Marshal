@@ -16,7 +16,7 @@ import {
   type ManualSelection,
   parseReleased,
   type RelatedGame,
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { AppException } from '../common/i18n.js';
 import { automaChoices, type GameVersions, GamesService, type LoadedGame } from '../games/games.service.js';
 import { slugify } from '../games/markdown.js';

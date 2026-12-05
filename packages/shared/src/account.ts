@@ -8,7 +8,7 @@ import type { Locale } from './locales.js';
 export const ME_OWNER = '@me';
 
 /** Name of the httpOnly cookie holding the session token (set by `POST /api/auth/verify`) */
-export const SESSION_COOKIE = 'ubc_session';
+export const SESSION_COOKIE = 'mm_session';
 
 /**
  * Role of an account: `admin` may edit the shared game data (e.g. add relations between games). Granted by the

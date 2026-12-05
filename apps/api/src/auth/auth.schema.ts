@@ -1,4 +1,4 @@
-import type { Locale, PickCriteria, UserRole } from '@ubc/shared';
+import type { Locale, PickCriteria, UserRole } from '@meeple-marshal/shared';
 import { index, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /** User accounts (sign-in by email magic link) */

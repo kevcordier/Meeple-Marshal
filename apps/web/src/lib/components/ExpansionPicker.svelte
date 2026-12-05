@@ -2,7 +2,7 @@
 	import { api } from '#lib/api.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { Expansion } from '@ubc/shared';
+	import type { Expansion } from '@meeple-marshal/shared';
 
 	let {
 		slug,

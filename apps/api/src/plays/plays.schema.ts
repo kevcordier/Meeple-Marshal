@@ -1,4 +1,4 @@
-import type { PlayPlayer } from '@ubc/shared';
+import type { PlayPlayer } from '@meeple-marshal/shared';
 import { index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /** Recorded plays (no foreign key: a play can be recorded without a library). */

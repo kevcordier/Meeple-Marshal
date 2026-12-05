@@ -7,7 +7,7 @@ import {
   HttpException,
   HttpStatus,
 } from '@nestjs/common';
-import { DEFAULT_LOCALE, isLocale, type Locale, negotiateLocale } from '@ubc/shared';
+import { DEFAULT_LOCALE, isLocale, type Locale, negotiateLocale } from '@meeple-marshal/shared';
 import type { Request, Response } from 'express';
 
 /** API error messages. `{x}` is replaced by the parameter of the same name. */

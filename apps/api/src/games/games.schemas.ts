@@ -1,4 +1,4 @@
-import { COMPLEXITIES, GAME_RELATION_TYPES, LOCALES, parseReleased } from '@ubc/shared';
+import { COMPLEXITIES, GAME_RELATION_TYPES, LOCALES, parseReleased } from '@meeple-marshal/shared';
 import { z } from 'zod';
 
 const range = z.object({ min: z.number().int().nonnegative(), max: z.number().int().positive() });
@@ -119,7 +119,7 @@ export const moduleSetupYml = z.object({
   steps: z.array(step.extend({ after: id.optional() })).nullish().transform((x) => x ?? []),
 });
 
-/** One field of the round calculator (`score.yml` → `rounds.calculator`), see `RoundField` in @ubc/shared. */
+/** One field of the round calculator (`score.yml` → `rounds.calculator`), see `RoundField` in @meeple-marshal/shared. */
 const roundFieldBase = z.object({ id, label: z.string(), hint: z.string().optional() });
 const roundField = z.discriminatedUnion('type', [
   roundFieldBase.extend({
@@ -211,7 +211,7 @@ export const scoreYml = z
     rounds: s.rounds && { ...s.rounds, category: s.rounds.category ?? s.categories[0].id },
   }));
 
-/** `automa.yml` → `flipDeck`: simulated deck of colored cards (see `FlipDeckDef` in @ubc/shared). */
+/** `automa.yml` → `flipDeck`: simulated deck of colored cards (see `FlipDeckDef` in @meeple-marshal/shared). */
 const flipDeck = z
   .object({
     colors: z.array(z.object({ id, label: z.string(), text: z.string().optional() })).min(1),

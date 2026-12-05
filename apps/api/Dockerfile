@@ -4,7 +4,7 @@ RUN corepack enable
 WORKDIR /repo
 COPY . .
 RUN pnpm install --frozen-lockfile \
- && pnpm --filter @ubc/shared build \
+ && pnpm --filter @meeple-marshal/shared build \
  && pnpm --filter api build \
  && pnpm --filter api deploy --prod --legacy /out
 

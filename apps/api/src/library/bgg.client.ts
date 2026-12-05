@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { type BggDetails, type BggLink, type Complexity, complexityFromWeight, type LibraryItem, type LibraryItemKind } from '@ubc/shared';
+import { type BggDetails, type BggLink, type Complexity, complexityFromWeight, type LibraryItem, type LibraryItemKind } from '@meeple-marshal/shared';
 import { XMLParser } from 'fast-xml-parser';
 import { AppException } from '../common/i18n.js';
 import { tagsFromBgg } from './bgg-tags.js';

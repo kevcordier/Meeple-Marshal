@@ -4,7 +4,7 @@
 	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
 	import { md } from '#lib/markdown.ts';
 	import type { SetupProgress } from '#lib/session.ts';
-	import type { GameDetail, ResolvedSetup } from '@ubc/shared';
+	import type { GameDetail, ResolvedSetup } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**

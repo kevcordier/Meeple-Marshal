@@ -17,7 +17,7 @@
 		type GameSession
 	} from '#lib/session.ts';
 	import { untrack } from 'svelte';
-	import { automaPlays, matches, type GameDetail, type PlayAction, type RuleSearchHit, type RuleSection } from '@ubc/shared';
+	import { automaPlays, matches, type GameDetail, type PlayAction, type RuleSearchHit, type RuleSection } from '@meeple-marshal/shared';
 
 	/**
 	 * Last step of a game: timer, turn order, rule search, automa, and either the live round scores

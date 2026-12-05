@@ -10,14 +10,14 @@ import {
   type ResolvedSetupStep,
   type SetupRequest,
   type SetupStepDef,
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { AppException } from '../common/i18n.js';
 import { createRng, randomSeed, sample } from '../common/random.js';
 import { GamesService } from '../games/games.service.js';
 import { assertExpansions, LibraryService } from '../library/library.service.js';
 
 // Re-exported for the modules that imported them from here (automa…)
-export { available, matches } from '@ubc/shared';
+export { available, matches } from '@meeple-marshal/shared';
 
 @Injectable()
 export class SetupService {

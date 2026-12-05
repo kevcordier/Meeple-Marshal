@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { conditionExpansions, excludedExpansions, matches } from '@ubc/shared';
+import { conditionExpansions, excludedExpansions, matches } from '@meeple-marshal/shared';
 import { SetupService } from '../setup/setup.service.js';
 import { GamesService, undeclaredExpansions } from './games.service.js';
 import { seededLibrary, servedList } from '../../test/served.js';
@@ -88,7 +88,7 @@ describe('GamesService — expansion ids used by the content are declared in gam
   const loaded = (slug: string) => servedList(games).some((g) => g.slug === slug);
 
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ubc-conditions-'));
+    dir = mkdtempSync(join(tmpdir(), 'mm-conditions-'));
     addGame('any-of-2020', {
       'setup.yml':
         'steps:\n' +

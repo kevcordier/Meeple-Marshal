@@ -146,14 +146,14 @@ Never add ids, conditions or numbers in translation files — only texts.
 A malformed game is **silently skipped** by the API (only logged), so check explicitly:
 
 ```sh
-pnpm --filter @ubc/shared build && pnpm --filter api build
-PORT=3999 DATABASE_URL= GAMES_WATCH=false node apps/api/dist/main > /tmp/ubc-api.log 2>&1 &
+pnpm --filter @meeple-marshal/shared build && pnpm --filter api build
+PORT=3999 DATABASE_URL= GAMES_WATCH=false node apps/api/dist/main > /tmp/meeple-marshal-api.log 2>&1 &
 # wait until it listens, then:
 curl -sf localhost:3999/api/games | grep -o '"slug":"<slug>"'
 for l in en fr de es; do curl -sf "localhost:3999/api/games/<slug>?lang=$l" > /dev/null && echo "$l ok"; done
 curl -sf "localhost:3999/api/games/<slug>/rules/search?q=<a rule keyword>&lang=en"
 curl -sfI localhost:3999/api/games/<slug>/cover   # only if the game has a cover: 200 + image Content-Type
-grep -E "WARN|ERROR" /tmp/ubc-api.log | grep "<slug>"   # must print nothing: load errors, unknown translation ids
+grep -E "WARN|ERROR" /tmp/meeple-marshal-api.log | grep "<slug>"   # must print nothing: load errors, unknown translation ids
 pkill -f "node apps/api/dist/main"
 ```
 

@@ -1,5 +1,5 @@
 import { browser } from '$app/env';
-import { roundScore, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@ubc/shared';
+import { roundScore, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@meeple-marshal/shared';
 
 /** Progress of the automa deck: the same `seed` gives the same deck again. */
 export interface AutomaProgress {
@@ -102,9 +102,9 @@ export interface GameSession {
 	tracker?: RoundTracker;
 }
 
-const sessionKey = (slug: string) => `ubc:session:${slug}`;
-const PLAYERS_KEY = 'ubc:players';
-const COLORS_KEY = 'ubc:playerColors';
+const sessionKey = (slug: string) => `mm:session:${slug}`;
+const PLAYERS_KEY = 'mm:players';
+const COLORS_KEY = 'mm:playerColors';
 
 function read<T>(key: string): T | undefined {
 	if (!browser) return undefined;

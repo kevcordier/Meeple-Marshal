@@ -8,7 +8,7 @@ import {
   type PlayerStats,
   type PlayPlayer,
   type PlayRequest,
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { randomUUID } from 'node:crypto';
 import { AppException } from '../common/i18n.js';
 import { GamesService } from '../games/games.service.js';

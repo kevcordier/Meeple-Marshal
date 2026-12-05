@@ -1,4 +1,4 @@
-import { bggUrl, type GameDetail, type LibraryItem, type Locale } from '@ubc/shared';
+import { bggUrl, type GameDetail, type LibraryItem, type Locale } from '@meeple-marshal/shared';
 
 /**
  * Detail page data of a game known from BGG but without a `games/<slug>/` folder: its BGG data shaped as a

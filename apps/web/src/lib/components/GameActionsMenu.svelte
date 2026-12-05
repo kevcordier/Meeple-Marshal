@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Library } from '@ubc/shared';
+	import type { Library } from '@meeple-marshal/shared';
 	import { api } from '#lib/api.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { clearSession, loadSession } from '#lib/session.ts';

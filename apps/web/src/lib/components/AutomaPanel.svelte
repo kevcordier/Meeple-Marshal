@@ -5,7 +5,7 @@
 	import RoundDrawPanel from '#lib/components/RoundDrawPanel.svelte';
 	import { onLocaleChange, t, tn } from '#lib/i18n/index.svelte.ts';
 	import type { AutomaOptions, AutomaProgress } from '#lib/session.ts';
-	import { roundDrawDeal } from '@ubc/shared';
+	import { roundDrawDeal } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**

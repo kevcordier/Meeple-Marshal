@@ -7,7 +7,7 @@ import {
   type PopularityScores,
   POPULARITY_WINDOW_DAYS,
   popularityScore,
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { PopularityStore } from './popularity.store.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

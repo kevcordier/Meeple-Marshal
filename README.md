@@ -4,14 +4,14 @@ A companion app for board games: library synced with BoardGameGeek, random game 
 setup, in-game companion (timer, turn order, game aids, rule search, automa), score sheet, play history with stats, solo automa and Melodice mood playlist link.
 Interface and content in English (default), French, German and Spanish.
 
-Source code: <https://github.com/kevcordier/Ultimate-Boardgame-Companion>
+Source code: <https://github.com/kevcordier/Meeple-Marshal>
 
 pnpm monorepo:
 
 ```
 apps/api        NestJS 12 API (ESM, Vitest)
 apps/web        SvelteKit 3 / Svelte 5 front end (adapter-node)
-packages/shared Shared TypeScript types (@ubc/shared)
+packages/shared Shared TypeScript types (@meeple-marshal/shared)
 games/          One folder per game: yml + markdown + css (see games/README.md)
 scripts/        Tooling (game scaffolding)
 ```
@@ -73,7 +73,7 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 ## Languages
 
 - **Interface**: dictionaries in `apps/web/src/lib/i18n/` (`en.ts` is the reference; TypeScript checks that
-  `fr.ts`, `de.ts`, `es.ts` have the same keys). Language picked with the selector (`ubc-locale` cookie), otherwise
+  `fr.ts`, `de.ts`, `es.ts` have the same keys). Language picked with the selector (`mm-locale` cookie), otherwise
   the browser's, otherwise English.
 - **API**: every route accepts `?lang=en|fr|de|es` or the `Accept-Language` header; game texts, rule search and error
   messages follow that language. Languages are defined in `packages/shared/src/locales.ts`.
@@ -108,7 +108,7 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 | POST | `/api/popularity/:id/view` | Counts an opening of the page of game `:id` (204) |
 | POST | `/api/games/reload` | Reload `games/` (companion content); inserts the new games into the database; returns the supported games. Changes to an existing game's `game.yml` need `pnpm db:seed`. Admins only |
 | POST | `/api/auth/link` | `{ email, next? }` → emails a single-use sign-in link (always 204; logged when `SMTP_URL` is unset) |
-| POST | `/api/auth/verify` | `{ token }` → account, sets the httpOnly `ubc_session` cookie (account created on first sign-in) |
+| POST | `/api/auth/verify` | `{ token }` → account, sets the httpOnly `mm_session` cookie (account created on first sign-in) |
 | POST | `/api/auth/logout` | Closes the session |
 | GET | `/api/me` | Signed-in account (401 otherwise), with its `role` (`user` / `admin`) |
 | PATCH | `/api/me` | `{ bggUsername?, locale?, pickCriteria? }` (`null` clears); linking a BGG username moves its anonymous library and plays into the account |

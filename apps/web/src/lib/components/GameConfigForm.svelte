@@ -18,7 +18,7 @@
 		type GameDetail,
 		type PoolItem,
 		type SetupStepDef
-	} from '@ubc/shared';
+	} from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**

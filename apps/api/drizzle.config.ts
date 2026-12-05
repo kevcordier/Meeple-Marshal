@@ -17,5 +17,5 @@ export default defineConfig({
     './src/popularity/popularity.schema.ts',
   ],
   out: './drizzle',
-  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://ubc:ubc@localhost:5442/ubc' },
+  dbCredentials: { url: process.env.DATABASE_URL ?? 'postgres://mm:mm@localhost:5442/mm' },
 });

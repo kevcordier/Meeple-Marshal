@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { tagLabel } from '#lib/tags.ts';
-	import { COMPLEXITIES, hasCriteria, type Complexity, type PickCriteria, type PickOptions } from '@ubc/shared';
+	import { COMPLEXITIES, hasCriteria, type Complexity, type PickCriteria, type PickOptions } from '@meeple-marshal/shared';
 	import type { Snippet } from 'svelte';
 
 	/**

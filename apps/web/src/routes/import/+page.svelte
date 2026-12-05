@@ -2,7 +2,7 @@
 	import { api } from '#lib/api.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { BGG_IMPORT_STEPS, parseBggId, type BggImport } from '@ubc/shared';
+	import { BGG_IMPORT_STEPS, parseBggId, type BggImport } from '@meeple-marshal/shared';
 	import { onDestroy } from 'svelte';
 
 	/** Importing is for admins only: the API refuses the other accounts */

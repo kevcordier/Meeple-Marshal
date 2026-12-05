@@ -28,7 +28,7 @@
     type PickCriteria,
     POPULARITY_PERIODS,
     type PopularityPeriod,
-  } from "@ubc/shared";
+  } from "@meeple-marshal/shared";
   import { browser } from "$app/env";
   import { goto } from "$app/navigation";
   import { tick } from "svelte";
@@ -223,7 +223,7 @@
     "duration",
     "complexity",
   ];
-  const SORT_STORAGE = "ubc:gameSort";
+  const SORT_STORAGE = "mm:gameSort";
   type Sort = { key: SortKey; desc: boolean; period: PopularityPeriod };
   function loadSort(): Sort {
     try {

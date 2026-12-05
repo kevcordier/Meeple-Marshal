@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formatDate, formatMinutes } from '#lib/format.ts';
 	import { t, tn } from '#lib/i18n/index.svelte.ts';
-	import type { GameStats } from '@ubc/shared';
+	import type { GameStats } from '@meeple-marshal/shared';
 
 	let { stats, showGame = false }: { stats: GameStats; showGame?: boolean } = $props();
 	const hasScores = $derived(stats.players.some((p) => p.bestScore !== undefined));

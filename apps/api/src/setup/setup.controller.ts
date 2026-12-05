@@ -1,5 +1,5 @@
 import { Body, Controller, Param, Post } from '@nestjs/common';
-import type { Locale, SetupRequest } from '@ubc/shared';
+import type { Locale, SetupRequest } from '@meeple-marshal/shared';
 import { Lang } from '../common/i18n.js';
 import { z } from 'zod';
 import { ZodPipe } from '../common/zod.pipe.js';

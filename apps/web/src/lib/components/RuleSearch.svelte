@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
 	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
-	import type { RuleSearchHit } from '@ubc/shared';
+	import type { RuleSearchHit } from '@meeple-marshal/shared';
 
 	/** Search in the rules of a game; `modules` limits to the rules of the game + those of these modules. */
 	let {

@@ -1,4 +1,4 @@
-import { type RoundDrawDef, roundDrawDeal, roundDrawReplace, roundDrawResolve } from '@ubc/shared';
+import { type RoundDrawDef, roundDrawDeal, roundDrawReplace, roundDrawResolve } from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { createRng } from '../common/random.js';
 import { automaYml } from '../games/games.schemas.js';

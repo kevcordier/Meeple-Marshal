@@ -18,7 +18,7 @@ import {
   type Condition,
   conditionExpansions,
   excludedExpansions,
-} from '@ubc/shared';
+} from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { AppException } from '../common/i18n.js';

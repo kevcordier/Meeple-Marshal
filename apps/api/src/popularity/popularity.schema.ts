@@ -1,4 +1,4 @@
-import type { PopularityEvent } from '@ubc/shared';
+import type { PopularityEvent } from '@meeple-marshal/shared';
 import { bigint, index, integer, pgTable, primaryKey, text, timestamp } from 'drizzle-orm/pg-core';
 
 /**

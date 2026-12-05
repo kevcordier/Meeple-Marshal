@@ -1,23 +1,23 @@
 import { Logger } from '@nestjs/common';
-import type { Locale } from '@ubc/shared';
+import type { Locale } from '@meeple-marshal/shared';
 import { createTransport, type Transporter } from 'nodemailer';
 
 /** Texts of the sign-in email; `{link}` is replaced by the sign-in URL */
 const LOGIN_MAIL: Record<Locale, { subject: string; text: string }> = {
   en: {
-    subject: 'Your sign-in link — MeepleMarshal',
+    subject: 'Your sign-in link — Meeple Marshal',
     text: 'Hello,\n\nOpen this link to sign in (valid 15 minutes, single use):\n{link}\n\nIf you did not ask for it, ignore this email.',
   },
   fr: {
-    subject: 'Votre lien de connexion — MeepleMarshal',
+    subject: 'Votre lien de connexion — Meeple Marshal',
     text: 'Bonjour,\n\nOuvrez ce lien pour vous connecter (valable 15 minutes, une seule fois) :\n{link}\n\nSi vous n’avez rien demandé, ignorez cet e-mail.',
   },
   de: {
-    subject: 'Dein Anmeldelink — MeepleMarshal',
+    subject: 'Dein Anmeldelink — Meeple Marshal',
     text: 'Hallo,\n\nÖffne diesen Link, um dich anzumelden (15 Minuten gültig, nur einmal nutzbar):\n{link}\n\nFalls du ihn nicht angefordert hast, ignoriere diese E-Mail.',
   },
   es: {
-    subject: 'Tu enlace de inicio de sesión — MeepleMarshal',
+    subject: 'Tu enlace de inicio de sesión — Meeple Marshal',
     text: 'Hola:\n\nAbre este enlace para iniciar sesión (válido 15 minutos, un solo uso):\n{link}\n\nSi no lo has pedido, ignora este correo.',
   },
 };

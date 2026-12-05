@@ -1,4 +1,4 @@
-import type { AutomaDeck, AutomaDef } from '@ubc/shared';
+import type { AutomaDeck, AutomaDef } from '@meeple-marshal/shared';
 import { createRng, sample, shuffle } from '../common/random.js';
 import { available, matches } from '../setup/setup.service.js';
 

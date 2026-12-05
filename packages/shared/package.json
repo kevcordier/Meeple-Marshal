@@ -1,5 +1,5 @@
 {
-  "name": "@ubc/shared",
+  "name": "@meeple-marshal/shared",
   "version": "0.0.1",
   "private": true,
   "type": "module",

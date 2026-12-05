@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import type { BaseGame } from '@ubc/shared';
+import type { BaseGame } from '@meeple-marshal/shared';
 import { api, ApiError } from '#lib/api.ts';
 import { bggGameDetail } from '#lib/bgg-game.ts';
 import type { LayoutLoad } from './$types';

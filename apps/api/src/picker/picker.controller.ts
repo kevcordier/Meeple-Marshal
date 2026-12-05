@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { z } from 'zod';
-import { COMPLEXITIES, complexityRank, type Locale } from '@ubc/shared';
+import { COMPLEXITIES, complexityRank, type Locale } from '@meeple-marshal/shared';
 import { AuthService } from '../auth/auth.service.js';
 import { SessionToken } from '../auth/session.js';
 import { Lang } from '../common/i18n.js';

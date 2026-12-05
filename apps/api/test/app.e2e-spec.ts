@@ -277,7 +277,7 @@ describe('API (e2e)', () => {
     const verified = await request(server).post('/api/auth/verify').send({ token }).expect(200);
     expect(verified.body.email).toBe('player@example.org');
     const cookie = verified.headers['set-cookie'][0] as string;
-    expect(cookie).toMatch(/^ubc_session=.+HttpOnly/);
+    expect(cookie).toMatch(/^mm_session=.+HttpOnly/);
     const session = cookie.split(';')[0];
     // Single use
     await request(server).post('/api/auth/verify').send({ token }).expect(400);

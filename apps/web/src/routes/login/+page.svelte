@@ -3,7 +3,7 @@
 	import { api } from '#lib/api.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { isSafeNext } from '@ubc/shared';
+	import { isSafeNext } from '@meeple-marshal/shared';
 
 	const next = $derived.by(() => {
 		const value = page.url.searchParams.get('next');

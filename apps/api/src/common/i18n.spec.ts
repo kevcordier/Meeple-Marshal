@@ -1,4 +1,4 @@
-import { negotiateLocale } from '@ubc/shared';
+import { negotiateLocale } from '@meeple-marshal/shared';
 import { translate } from './i18n.js';
 
 describe('negotiateLocale', () => {

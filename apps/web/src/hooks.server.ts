@@ -1,5 +1,5 @@
 import type { Handle, HandleFetch } from '@sveltejs/kit/hooks';
-import { isLocale, negotiateLocale } from '@ubc/shared';
+import { isLocale, negotiateLocale } from '@meeple-marshal/shared';
 import { LOCALE_COOKIE } from '#lib/i18n/cookie.ts';
 
 const apiUrl = process.env.API_URL ?? 'http://localhost:3310';

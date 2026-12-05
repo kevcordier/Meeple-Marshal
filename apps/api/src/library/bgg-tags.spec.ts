@@ -1,4 +1,4 @@
-import { TAGS } from '@ubc/shared';
+import { TAGS } from '@meeple-marshal/shared';
 import { BGG_TAGS, tagsFromBgg } from './bgg-tags.js';
 
 describe('tagsFromBgg', () => {

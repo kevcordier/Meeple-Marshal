@@ -3,22 +3,22 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kevcordier/Ultimate-Boardgame-Companion.git"
+    "url": "git+https://github.com/kevcordier/Meeple-Marshal.git"
   },
-  "homepage": "https://github.com/kevcordier/Ultimate-Boardgame-Companion#readme",
-  "bugs": "https://github.com/kevcordier/Ultimate-Boardgame-Companion/issues",
+  "homepage": "https://github.com/kevcordier/Meeple-Marshal#readme",
+  "bugs": "https://github.com/kevcordier/Meeple-Marshal/issues",
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "pnpm --filter @ubc/shared build && pnpm --parallel --filter api --filter web dev",
+    "dev": "pnpm --filter @meeple-marshal/shared build && pnpm --parallel --filter api --filter web dev",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "check": "pnpm --filter web check",
     "db:up": "docker compose up -d db",
     "db:push": "pnpm --filter api db:push",
-    "db:seed": "pnpm --filter @ubc/shared build && pnpm --filter api db:seed",
-    "db:compact-popularity": "pnpm --filter @ubc/shared build && pnpm --filter api db:compact-popularity",
+    "db:seed": "pnpm --filter @meeple-marshal/shared build && pnpm --filter api db:seed",
+    "db:compact-popularity": "pnpm --filter @meeple-marshal/shared build && pnpm --filter api db:compact-popularity",
     "new-game": "node scripts/new-game.mjs"
   }
 }

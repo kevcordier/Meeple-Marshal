@@ -1,5 +1,5 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
-import { SESSION_COOKIE } from '@ubc/shared';
+import { SESSION_COOKIE } from '@meeple-marshal/shared';
 import type { Request, Response } from 'express';
 
 export const SESSION_DAYS = 30;
@@ -19,7 +19,7 @@ export function readCookie(header: string | undefined, name: string): string | u
   return undefined;
 }
 
-/** Session token of a request: `ubc_session` cookie, else `Authorization: Bearer <token>` */
+/** Session token of a request: `mm_session` cookie, else `Authorization: Bearer <token>` */
 export function sessionToken(req: Request): string | undefined {
   const cookie = readCookie(req.headers.cookie, SESSION_COOKIE);
   if (cookie) return cookie;

@@ -8,7 +8,7 @@
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { clearSession, loadSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { GameStats, Play } from '@ubc/shared';
+	import type { GameStats, Play } from '@meeple-marshal/shared';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

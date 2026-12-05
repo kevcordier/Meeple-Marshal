@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { DEFAULT_LOCALE, type Locale, LOCALES, type RuleSearchHit, type RuleSection } from '@ubc/shared';
+import { DEFAULT_LOCALE, type Locale, LOCALES, type RuleSearchHit, type RuleSection } from '@meeple-marshal/shared';
 import MiniSearch, { type SearchResult } from 'minisearch';
 import { GamesService } from '../games/games.service.js';
 

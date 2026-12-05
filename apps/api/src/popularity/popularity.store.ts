@@ -1,4 +1,4 @@
-import type { PopularityEvent } from '@ubc/shared';
+import type { PopularityEvent } from '@meeple-marshal/shared';
 
 /** One activity event */
 export interface GameEvent {

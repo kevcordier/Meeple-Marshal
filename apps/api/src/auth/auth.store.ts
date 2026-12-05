@@ -1,4 +1,4 @@
-import type { Locale, PickCriteria, UserRole } from '@ubc/shared';
+import type { Locale, PickCriteria, UserRole } from '@meeple-marshal/shared';
 
 export interface UserRecord {
   id: string;

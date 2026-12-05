@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import type { Account, AccountUpdate } from '@ubc/shared';
+import type { Account, AccountUpdate } from '@meeple-marshal/shared';
 import { accountOwner, AuthService, toAccount } from '../auth/auth.service.js';
 import type { UserRecord } from '../auth/auth.store.js';
 import { AppException } from '../common/i18n.js';

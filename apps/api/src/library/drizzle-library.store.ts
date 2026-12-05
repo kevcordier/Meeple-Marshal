@@ -1,5 +1,5 @@
 import { OnModuleDestroy } from '@nestjs/common';
-import type { BggDetails, BggLink, GameRelationType, Locale } from '@ubc/shared';
+import type { BggDetails, BggLink, GameRelationType, Locale } from '@meeple-marshal/shared';
 import { and, asc, eq, inArray, isNotNull, isNull, max, ne, notExists, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';

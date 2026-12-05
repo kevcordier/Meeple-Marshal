@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import type { Locale, PlayerScore, ScoreCategory, ScoreDef, ScoreRequest, ScoreResult } from '@ubc/shared';
+import type { Locale, PlayerScore, ScoreCategory, ScoreDef, ScoreRequest, ScoreResult } from '@meeple-marshal/shared';
 import { AppException } from '../common/i18n.js';
 import { GamesService } from '../games/games.service.js';
 import { assertExpansions, LibraryService } from '../library/library.service.js';

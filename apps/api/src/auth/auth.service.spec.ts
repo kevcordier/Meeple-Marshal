@@ -1,4 +1,4 @@
-import { ME_OWNER } from '@ubc/shared';
+import { ME_OWNER } from '@meeple-marshal/shared';
 import { AuthService } from './auth.service.js';
 import { MemoryAuthStore } from './auth.store.js';
 import { Mailer } from './mailer.js';
@@ -15,7 +15,7 @@ function setup(adminEmails = '') {
   let now = new Date('2026-11-30T10:00:00Z');
   const store = new MemoryAuthStore();
   const mailer = new CaptureMailer();
-  const auth = new AuthService(store, mailer, 'https://ubc.example', () => now, adminEmails);
+  const auth = new AuthService(store, mailer, 'https://meeple-marshal.example', () => now, adminEmails);
   const tokenOf = (i = -1) => new URL(mailer.sent.at(i)!.link).searchParams.get('token')!;
   const advance = (ms: number) => (now = new Date(now.getTime() + ms));
   return { store, mailer, auth, tokenOf, advance };
@@ -28,7 +28,7 @@ describe('AuthService', () => {
     expect(mailer.sent).toHaveLength(1);
     expect(mailer.sent[0]).toMatchObject({ to: 'kevin@example.org', locale: 'fr' });
     const link = new URL(mailer.sent[0].link);
-    expect(link.origin + link.pathname).toBe('https://ubc.example/auth/verify');
+    expect(link.origin + link.pathname).toBe('https://meeple-marshal.example/auth/verify');
     expect(link.searchParams.get('next')).toBe('/history');
 
     const { token, user } = await auth.verify(tokenOf());
@@ -132,10 +132,10 @@ describe('AuthService', () => {
 
 describe('session token', () => {
   it('reads the cookie, else the bearer header', () => {
-    expect(readCookie('a=1; ubc_session=abc%3D; b=2', 'ubc_session')).toBe('abc=');
-    expect(readCookie('ubc_session=%E0', 'ubc_session')).toBeUndefined();
+    expect(readCookie('a=1; mm_session=abc%3D; b=2', 'mm_session')).toBe('abc=');
+    expect(readCookie('mm_session=%E0', 'mm_session')).toBeUndefined();
     const req = (headers: Record<string, string>) => ({ headers }) as never;
-    expect(sessionToken(req({ cookie: 'ubc_session=xyz' }))).toBe('xyz');
+    expect(sessionToken(req({ cookie: 'mm_session=xyz' }))).toBe('xyz');
     expect(sessionToken(req({ authorization: 'Bearer tok' }))).toBe('tok');
     expect(sessionToken(req({}))).toBeUndefined();
   });

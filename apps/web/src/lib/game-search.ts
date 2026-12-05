@@ -1,4 +1,4 @@
-import type { GameSummary, LibraryItem } from '@ubc/shared';
+import type { GameSummary, LibraryItem } from '@meeple-marshal/shared';
 
 /** One game suggested by an autocomplete (global search, game listings) */
 export interface GameSuggestion {

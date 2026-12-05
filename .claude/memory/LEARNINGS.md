@@ -267,7 +267,7 @@
 
 ### LRN-032 — Finish the plumbing of a new stored field (BLK-032)
 - Fix: `favorites: string[]` in `StoredLibrary` (+ `emptyLibrary`), `favorites text[] not null default '{}'` in the
-  `libraries` table, read by `DrizzleLibraryStore.get`, `Library.favorites` in `@ubc/shared`, returned by
+  `libraries` table, read by `DrizzleLibraryStore.get`, `Library.favorites` in `@meeple-marshal/shared`, returned by
   `LibraryService.get`. `setManual` accepts any `games` row of kind `game`; picked expansions stay limited to the
   catalogue game's expansions. Existing databases need `pnpm db:push`.
 - Lesson: a new stored field goes through type → schema → both stores → shared contract in the same step; build

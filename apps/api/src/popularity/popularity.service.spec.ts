@@ -1,4 +1,4 @@
-import { popularityScore } from '@ubc/shared';
+import { popularityScore } from '@meeple-marshal/shared';
 import { MIN_KEEP_DAYS, PopularityService, windowStart } from './popularity.service.js';
 import { MemoryPopularityStore, PopularityStore } from './popularity.store.js';
 

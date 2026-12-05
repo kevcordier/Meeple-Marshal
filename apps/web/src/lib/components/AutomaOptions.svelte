@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import type { AutomaOptions } from '#lib/session.ts';
-	import type { AutomaDeck } from '@ubc/shared';
+	import type { AutomaDeck } from '@meeple-marshal/shared';
 
 	/**
 	 * Options of a card-deck automa picked before it starts: how many cards are dealt in each harder variant

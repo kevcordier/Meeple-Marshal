@@ -1,4 +1,4 @@
-import { humanizeTag } from '@ubc/shared';
+import { humanizeTag } from '@meeple-marshal/shared';
 import en from './i18n/en.ts';
 import { type MessageKey, t } from './i18n/index.svelte.ts';
 

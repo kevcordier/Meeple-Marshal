@@ -1,4 +1,4 @@
-# MeepleMarshal — Constitution
+# Meeple Marshal — Constitution
 
 ## What
 
@@ -17,7 +17,7 @@ pnpm monorepo (Node >= 22):
 
 - `apps/api` — NestJS API (ESM, Vitest, Drizzle/PostgreSQL or in-memory storage)
 - `apps/web` — SvelteKit / Svelte 5 front end (adapter-node)
-- `packages/shared` — shared TypeScript types (`@ubc/shared`)
+- `packages/shared` — shared TypeScript types (`@meeple-marshal/shared`)
 - `games/<slug>/` — one folder per game (yml + markdown + css), see [games/README.md](games/README.md)
 - `scripts/` — tooling (`pnpm new-game <slug> "<Name>"`)
 

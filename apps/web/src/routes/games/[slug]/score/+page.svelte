@@ -7,7 +7,7 @@
 	import { md } from '#lib/markdown.ts';
 	import { clearSession, durationMinutes, loadSession, trackerTotals } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { ScoreResult } from '@ubc/shared';
+	import type { ScoreResult } from '@meeple-marshal/shared';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

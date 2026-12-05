@@ -4,7 +4,7 @@
 	import { api } from '#lib/api.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { isSafeNext } from '@ubc/shared';
+	import { isSafeNext } from '@meeple-marshal/shared';
 
 	const token = $derived(page.url.searchParams.get('token') ?? '');
 	const next = $derived.by(() => {

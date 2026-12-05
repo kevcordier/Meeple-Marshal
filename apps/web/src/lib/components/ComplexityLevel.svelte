@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.svelte.ts';
-	import { COMPLEXITIES, complexityRank, type Complexity } from '@ubc/shared';
+	import { COMPLEXITIES, complexityRank, type Complexity } from '@meeple-marshal/shared';
 
 	/** Complexity level of a game: colored dots (green / amber / red) followed by its label */
 	let { level }: { level: Complexity } = $props();

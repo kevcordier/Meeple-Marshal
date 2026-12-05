@@ -1,4 +1,4 @@
-import { automaPlays, automaSeats } from '@ubc/shared';
+import { automaPlays, automaSeats } from '@meeple-marshal/shared';
 import { automaYml } from '../games/games.schemas.js';
 import { GamesService } from '../games/games.service.js';
 import { servedDetail } from '../../test/served.js';

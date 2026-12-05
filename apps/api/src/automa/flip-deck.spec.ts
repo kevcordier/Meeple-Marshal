@@ -1,4 +1,4 @@
-import { countCards, drawColor, type FlipDeckDef, flipDeckNewRound, flipDeckStart, flipDeckTurn } from '@ubc/shared';
+import { countCards, drawColor, type FlipDeckDef, flipDeckNewRound, flipDeckStart, flipDeckTurn } from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { createRng } from '../common/random.js';
 import { automaYml } from '../games/games.schemas.js';

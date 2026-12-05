@@ -6,7 +6,7 @@
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { api } from '#lib/api.ts';
 	import { md } from '#lib/markdown.ts';
-	import type { RuleSearchHit } from '@ubc/shared';
+	import type { RuleSearchHit } from '@meeple-marshal/shared';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -33,7 +33,7 @@
 	$effect(() => {
 		if (data.expansion) return;
 		const id = game.slug;
-		const key = `ubc:viewed:${id}`;
+		const key = `mm:viewed:${id}`;
 		try {
 			if (sessionStorage.getItem(key)) return;
 			sessionStorage.setItem(key, '1');

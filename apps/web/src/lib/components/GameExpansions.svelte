@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.svelte.ts';
-	import type { Expansion } from '@ubc/shared';
+	import type { Expansion } from '@meeple-marshal/shared';
 
 	let { expansions, locale }: { expansions: Expansion[]; locale: string } = $props();
 </script>
