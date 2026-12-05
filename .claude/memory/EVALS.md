@@ -1136,3 +1136,7 @@
 - Live: `ubc-web` on Direct VPC egress (revision 00004), `ubc-api` with ingress internal and max 1 instance
   (revisions 00009/00010). Direct API URLs answer 404; `/api/health` and `/api/games` through the web answer 200.
 - Temporary log added; build OK, 310 tests, check 0 errors, 19 e2e, lint clean. `TRUST_PROXY` not checked yet.
+
+### 2026-12-05 — Release v0.0.1
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- `pnpm --filter api test:e2e`: 19 passed. No version bump (packages already at 0.0.1); CHANGELOG.md created.

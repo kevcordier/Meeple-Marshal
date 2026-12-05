@@ -1,0 +1,21 @@
+# Changelog
+
+## v0.0.1 - 2026-12-05
+
+### Features
+- Accounts with BoardGameGeek catalogue import and links between base games and expansions.
+- Library favourites, manual library actions and a per-game menu.
+- Solo automa set up in the game mode step and seated in the turn order.
+- The app is now called Meeple Marshal, with its own logo.
+- Deployment to Google Cloud Run on each GitHub release, with a daily popularity compaction job.
+
+### Games
+- Lost Ruins of Arnak solo rival.
+- Star Wars: Rebellion with Rise of the Empire.
+- Dune: Imperium automa.
+- Twilight Imperium: Fourth Edition.
+- War of the Ring.
+
+### Other
+- The API is now reachable only through the web app.
+- Release tooling: version bump, changelog and git tag.
