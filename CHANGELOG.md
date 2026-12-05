@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.0.3 - 2026-12-05
+
+### Features
+- Loading bar in the header while pages load.
+
+### Games
+- Terraforming Mars.
+
+### Other
+- Better search engine visibility: sitemap, robots.txt, page descriptions and link previews, one indexable URL per language (`?lang=`).
+- Link to request a game import from the global search.
+- Dev server reloads when shared types change.
+
 ## v0.0.2 - 2026-12-05
 
 ### Other

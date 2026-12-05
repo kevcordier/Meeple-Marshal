@@ -1173,3 +1173,6 @@
 ### 2026-12-05 — "Powered by BGG" logo in the footer
 - `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API not touched.
   Not checked in a browser.
+
+### 2026-12-05 — Release v0.0.3
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.
