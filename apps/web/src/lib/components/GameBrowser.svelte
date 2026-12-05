@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from "#lib/api.ts";
   import ComplexityLevel from "#lib/components/ComplexityLevel.svelte";
+  import GameActionsMenu from "#lib/components/GameActionsMenu.svelte";
   import GameFeatures from "#lib/components/GameFeatures.svelte";
   import GameSuggestions, {
     optionId,
@@ -14,6 +15,7 @@
   } from "#lib/game-search.ts";
   import PickCriteriaFields from "#lib/components/PickCriteriaFields.svelte";
   import { i18n, t } from "#lib/i18n/index.svelte.ts";
+  import { sessionSlugs } from "#lib/session.ts";
   import { user } from "#lib/user.svelte.ts";
   import {
     complexityRank,
@@ -72,17 +74,17 @@
     user.set(username);
   }
 
+  /** Game ids with a game in progress saved in this browser (localStorage: read once mounted) */
+  let inProgress = $state<ReadonlySet<string>>(new Set());
+  $effect(() => {
+    inProgress = new Set(sessionSlugs());
+  });
+
   const owned = (slug: string) => !!library?.items.some((i) => i.slug === slug);
   const ownedExp = (slug: string) => library?.ownedExpansions[slug] ?? [];
 
   function toggleGame(slug: string) {
     run(() => api().setOwned(user.owner, slug, !owned(slug)));
-  }
-
-  const favorite = (id: string) => !!library?.favorites.includes(id);
-
-  function toggleFavorite(id: string) {
-    run(() => api().setFavorite(user.owner, id, !favorite(id)));
   }
 
   function toggleExpansion(slug: string, id: string) {
@@ -103,13 +105,20 @@
     known?: LibraryItem;
   }
 
-  type Filter = "all" | "collection" | "supported" | "favorites";
+  type Filter = "all" | "collection" | "favorites" | "supported";
   const FILTERS: Filter[] = $derived(
     scope === "all"
-      ? ["all", "collection", "supported", "favorites"]
-      : ["all", "supported", "favorites"],
+      ? ["all", "collection", "favorites", "supported"]
+      : ["all", "favorites", "supported"],
   );
   let filter = $state<Filter>("all");
+
+  /** Game id of an entry (`LibraryItem.id`, the slug of a supported game); absent on old BGG rows */
+  const entryId = (e: Entry) => e.game?.slug ?? (e.item ?? e.known)?.id;
+  const isFavorite = (e: Entry) => {
+    const id = entryId(e);
+    return !!id && !!library?.favorites.includes(id);
+  };
 
   const entries = $derived.by(() => {
     const games = library?.items.filter((i) => i.kind === "game") ?? [];
@@ -313,10 +322,10 @@
         (e) =>
           (filter === "collection"
             ? !!e.item
-            : filter === "supported"
-              ? !!e.game
-              : filter === "favorites"
-                ? favorite(gameId(e) ?? "")
+            : filter === "favorites"
+              ? isFavorite(e)
+              : filter === "supported"
+                ? !!e.game
                 : true) &&
           (!q || fold(e.name).includes(q)) &&
           matches(e),
@@ -638,18 +647,27 @@
     {@const item = entry.item ?? entry.known}
     {@const weight = item?.weight ?? game?.complexity}
     {@const rank = item?.rank ?? game?.bggRank}
-    {@const id = gameId(entry)}
     {@const href = game
       ? `/games/${game.slug}`
       : (item?.id ?? item?.bggId)
         ? `/games/${item?.id ?? item?.bggId}`
         : undefined}
+    {@const id = entryId(entry)}
     <article
       class="card stack"
       class:unsupported={!game}
       class:picked={entry.key === pickedKey}
       id={entry.key === pickedKey ? "picked" : undefined}
     >
+      <div class="actions">
+        <GameActionsMenu
+          {id}
+          name={entry.name}
+          {library}
+          onlibrary={(lib) => (library = lib)}
+          onend={() => (inProgress = new Set(sessionSlugs()))}
+        />
+      </div>
       {#if game?.thumbnail || item?.thumbnail}
         {@const src = game?.thumbnail ?? item?.thumbnail}
         {@const alt = game?.name ?? entry.name}
@@ -661,7 +679,7 @@
           <img class="cover" {src} {alt} loading="lazy" width="220" height="165" />
         {/if}
       {/if}
-      <div>
+      <div class="info">
         {#if game}
           <a {href}><strong>{game.name}</strong></a>
           <div class="muted">
@@ -694,19 +712,18 @@
         {/if}
       </div>
       <GameFeatures features={game?.features || []} />
-      {#if entry.item}
-        <span class="muted">✓ {t("library.inCollection")}</span>
-      {/if}
-      {#if user.owner && library && id}
-        <button
-          type="button"
-          class="ghost favorite"
-          aria-pressed={favorite(id)}
-          aria-label={t("library.favorite")}
-          title={t("library.favorite")}
-          disabled={loading}
-          onclick={() => toggleFavorite(id)}>{favorite(id) ? "★" : "☆"}</button
-        >
+      {#if entry.item || isFavorite(entry) || (id && inProgress.has(id))}
+        <div class="badges">
+          {#if entry.item}
+            <span class="muted">✓ {t("library.inCollection")}</span>
+          {/if}
+          {#if isFavorite(entry)}
+            <span class="favorite">{t("library.favorite")}</span>
+          {/if}
+          {#if id && inProgress.has(id)}
+            <span class="muted">{t("library.inProgress")}</span>
+          {/if}
+        </div>
       {/if}
     </article>
   {/each}
@@ -725,14 +742,6 @@
 {/if}
 
 <style>
-  .favorite {
-    align-self: flex-start;
-    font-size: 1.25rem;
-    line-height: 1;
-  }
-  .favorite[aria-pressed="true"] {
-    color: var(--accent);
-  }
   .more {
     display: flex;
     flex-direction: column;
@@ -797,6 +806,30 @@
   .picked-banner {
     justify-content: space-between;
     margin: 0 0 0.75rem;
+  }
+  article {
+    position: relative;
+  }
+  /* The ⋮ menu sits over the top-right corner of the card */
+  .actions {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  .actions :global(.toggle) {
+    background: var(--surface);
+  }
+  /* Room for the ⋮ menu when the card has no cover */
+  article:not(:has(.cover)) .info {
+    padding-right: 2rem;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+  .favorite {
+    color: var(--accent);
   }
   article.picked {
     outline: 3px solid var(--accent);

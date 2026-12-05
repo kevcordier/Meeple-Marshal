@@ -713,7 +713,8 @@ export class LibraryService implements OnModuleInit {
 
   /**
    * Moves the library of `from` into the one of `to` (account claiming anonymous data): union of the games owned on
-   * BGG and of the manual selection (expansions merged per game), latest sync date; `from` is then deleted.
+   * BGG, of the manual selection (expansions merged per game) and of the favourites, latest sync date; `from` is then
+   * deleted.
    */
   async moveOwner(from: string, to: string): Promise<void> {
     const src = await this.store.get(normalizeUsername(from));
@@ -763,8 +764,9 @@ export class LibraryService implements OnModuleInit {
   }
 
   /**
-   * Adds/removes a game (a `games` row of kind `game`, supported or only known from BGG) to/from the manual selection,
-   * and sets the owned expansions picked by hand (supported games only).
+   * Adds/removes a game (any `games` row of kind `game` with a game id: supported by the app or only known from BGG)
+   * to/from the manual selection, and sets the owned expansions picked by hand (supported games only). A game owned on
+   * BGG stays in the library until the next sync no longer lists it.
    */
   async setManual(
     username: string,

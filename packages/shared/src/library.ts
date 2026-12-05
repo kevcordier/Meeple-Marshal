@@ -121,6 +121,18 @@ export interface Library {
   favorites: string[];
 }
 
+/** Body of `PUT /api/library/:username/games/:id` */
+export interface OwnedRequest {
+  owned: boolean;
+  /** Owned expansions picked by hand (supported games only) */
+  expansions?: string[];
+}
+
+/** Body of `PUT /api/library/:username/favorites/:id` */
+export interface FavoriteRequest {
+  favorite: boolean;
+}
+
 /**
  * Steps of a BGG game import, in order: waiting to start, downloading the BGG data, writing the `games` row, finished.
  * A failed import stays on the step that failed.

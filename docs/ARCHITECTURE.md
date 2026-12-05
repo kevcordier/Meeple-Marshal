@@ -33,13 +33,14 @@ and does not read another domain's internals. Allowed dependencies are listed fo
 - **Files**: `apps/api/src/library`, `apps/api/src/auth` (magic link, sessions, owner resolution),
   `apps/api/src/account` (`/api/me`), `apps/web/src/lib/user.svelte.ts`, `apps/web/src/routes/{login,auth/verify,account}`, `apps/web/src/lib/session.ts`,
   `apps/web/src/routes/import` (BGG game import form),
+  `GameActionsMenu.svelte` ("⋮" menu of a game: favourite, My library, end the game in progress; ADR-047),
   `GameBrowser.svelte` (shared list of the game search page `/` — every game: supported, owned, and the other BGG
   games of `games` from `GET /api/bgg/items` — and of My library `/library` — owned games only).
 - **Routes**: `GET /api/games` (the supported games), `GET /api/games/:slug` (page of a supported game: `game.yml`
   data from the `games` table + companion content from its folder), `POST /api/games/reload`,
   `POST /api/games/:id/relations` (admins only, ADR-038) (all served by `CatalogController`),
   `/api/auth/link|verify|logout`, `/api/me` (GET, PATCH, DELETE); `/api/library/:username`, `/sync`,
-  `/games/:slug`, `/favorites/:id`, where `:username` is a BGG username or `@me` (signed-in account, see ADR-018); `/api/bgg/items` (BGG games the app does not support), `/api/bgg/items/:bggId` (one `games` row, for the
+  `/games/:slug`, `/favorites/:id` (ADR-047), where `:username` is a BGG username or `@me` (signed-in account, see ADR-018); `/api/bgg/items` (BGG games the app does not support), `/api/bgg/items/:bggId` (one `games` row, for the
   web page `/games/<bggId>` of games the app does not support; supported games redirect to `/games/<slug>`);
   `POST /api/bgg/imports` + `GET /api/bgg/imports/:id` (admins only; background import of one BGG game into `games`, followed by
   the web page `/import`).
@@ -47,7 +48,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
   every user (BGG data + a copy of `game.yml`, which wins), with `games_translations`, `games_tags` → `tags`,
   `games_mechanics` → `mechanics`, `games_relations` (every link between two rows: expansion of a game — game.yml `expansions`, BGG sync of the
   expansion — and sequel / re-edition / standalone — game.yml `relations`, BGG re-edition links; ADR-036, ADR-037); `library_items` holds what a user owns on BGG, `libraries.manual` the hand-picked
-  slugs. `users` (with their `role`: `user` / `admin`, ADR-038), `login_tokens`, `sessions` hold the accounts; library and plays rows are keyed by an owner key
+  slugs, `libraries.favorites` the favourite game ids. `users` (with their `role`: `user` / `admin`, ADR-038), `login_tokens`, `sessions` hold the accounts; library and plays rows are keyed by an owner key
   (BGG username, or `user:<id>` for an account). Every game listing (`GET /api/games`, library, picker, BGG items)
   reads `games` only, and so does every use of the `game.yml` data (game page, player count and expansion checks of
   the setup, score sheet, plays and automa: `LibraryService.catalogGame` + `assertExpansions`, ADR-023); the `games/`
