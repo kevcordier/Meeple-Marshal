@@ -1,0 +1,7 @@
+# German translation of the Inns module steps, keyed by the ids of modules/inns/setup.yml.
+steps:
+  inns:
+    title: Die Gasthäuser
+    text: >
+      Legen Sie die 5 Gasthäuser beiseite. Legen Sie zu Beginn jeder Phase ein Gasthaus neben das schwarze Depot, auf
+      ein eventuell noch dort liegendes Gasthaus (Gasthäuser werden am Ende einer Phase nicht abgeräumt).

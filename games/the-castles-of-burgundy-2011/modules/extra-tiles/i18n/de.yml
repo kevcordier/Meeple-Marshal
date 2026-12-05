@@ -1,0 +1,6 @@
+# German translation of the extra tiles module steps, keyed by the ids of modules/extra-tiles/setup.yml.
+steps:
+  shuffle:
+    title: Zusätzliche Sechseckplättchen
+    text: >
+      Mischen Sie die Klöster Brücke und Arbeiter in den gelben Stapel und Kran und Gänse in den schwarzen Stapel.

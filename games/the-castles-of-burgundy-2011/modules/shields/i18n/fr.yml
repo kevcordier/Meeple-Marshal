@@ -1,0 +1,12 @@
+steps:
+  shields-2p:
+    title: Les boucliers
+    text: Mélangez les 18 boucliers face cachée, placez-en 1 sur la case de marchandises de chaque dépôt, puis retournez-les face visible. Remettez le reste dans la boîte.
+  shields-3p:
+    title: Les boucliers
+    text: >
+      Mélangez les 18 boucliers face cachée, placez-en 1 sur la case de marchandises des dépôts 1, 3 et 5 et 2 sur
+      les dépôts 2, 4 et 6, puis retournez-les face visible. Remettez le reste dans la boîte.
+  shields-4p:
+    title: Les boucliers
+    text: Mélangez les 18 boucliers face cachée, placez-en 2 sur la case de marchandises de chaque dépôt, puis retournez-les face visible. Remettez le reste dans la boîte.

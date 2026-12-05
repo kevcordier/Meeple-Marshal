@@ -1,0 +1,5 @@
+steps:
+  - id: shuffle
+    title: The White Castles
+    text: Mix the 9 White Castle tiles into the piles matching their backs (buildings, monasteries or black).
+    after: supply

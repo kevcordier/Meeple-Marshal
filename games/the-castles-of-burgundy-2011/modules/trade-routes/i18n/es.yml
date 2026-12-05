@@ -1,0 +1,11 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  cards-4p:
+    title: Rutas comerciales
+    text: Baraja las cartas de ruta comercial y reparte 3 a cada jugador, colocadas en orden aleatorio encima de su ducado.
+  cards-3p:
+    title: Rutas comerciales
+    text: Baraja las cartas de ruta comercial y reparte 4 a cada jugador, colocadas en orden aleatorio encima de su ducado.
+  cards-2p:
+    title: Rutas comerciales
+    text: Baraja las cartas de ruta comercial y reparte 5 a cada jugador, colocadas en orden aleatorio encima de su ducado.

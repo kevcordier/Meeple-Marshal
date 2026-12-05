@@ -1,0 +1,17 @@
+# German translation of the Team Game module steps, keyed by the ids of modules/team-game/setup.yml.
+steps:
+  team-boards:
+    title: Team-Tableaus
+    text: >
+      Bilden Sie 2 Teams zu zweit, Teampartner möglichst nebeneinander. Jedes Team nimmt ein Team-Herzogtum aus 2
+      Hälften: **12a1 + 12a2** (oder das fortgeschrittene **12b** auf der Rückseite) und legt eine Burg auf das
+      dunkelgrüne **1**-Feld in der Mitte (bei 12b wählt das Team das Feld 1 oder 6).
+  team-material:
+    title: Team-Material
+    text: >
+      Jedes Team erhält **3 zufällige Warenplättchen** auf seine Lagerfelder und **2 Silberlinge**; Team A erhält
+      **3 Arbeiter**, Team B **5 Arbeiter**, sichtbar neben dem Team-Tableau. Jeder Spieler nimmt weiterhin seine 2
+      Würfel, 2 Spielfiguren (eine auf den Start der Siegpunktleiste) und sein 100/200-Plättchen.
+  team-order:
+    title: Spielreihenfolge
+    text: Stapeln Sie die Figuren für die erste Runde in der Reihenfolge A1, B1, A2, B2 auf der Brücke (A1 oben, nimmt den weißen Würfel).

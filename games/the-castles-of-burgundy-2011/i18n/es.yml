@@ -1,0 +1,234 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Los Castillos de Borgoña
+description: >
+  Los duques de la Borgoña del siglo XV lanzan dos dados cada turno para elegir
+  losetas hexagonales y hacer crecer su ducado: castillos, minas, monasterios,
+  barcos, pastos y ciudades. Comercia, cría ganado, construye e investiga durante
+  cinco fases para conseguir el mayor número de puntos de victoria.
+  De Stefan Feld (alea, 2011).
+setup:
+  pools:
+    game-mode:
+      standard-game: { name: Partida estándar, description: "Cada jugador construye su propio ducado." }
+      team-game: { name: El juego por equipos, description: "Dos equipos de dos comparten un ducado de equipo (tableros 12a / 12b)." }
+    duchies:
+      duchy-1: { name: Ducado 1 para todos, description: "Recomendado para una primera partida." }
+      duchy-2: { name: Ducado 2 para todos }
+      random-duchies: { name: Ducados al azar, description: "Para jugadores experimentados: cada uno recibe un tablero de jugador al azar." }
+      border-posts: { name: Los puestos fronterizos (ducados 11a–11f), description: "Unir los puestos fronterizos de tu ducado da puntos adicionales." }
+    solo-duchy:
+      solo-13a: { name: Ducado 13A, description: "Para principiantes." }
+      solo-13b: { name: Ducado 13B, description: "Para jugadores avanzados." }
+    extra-tiles-choice:
+      no-extra-tiles: { name: Sin las losetas hexagonales adicionales }
+      extra-tiles: { name: 4 losetas hexagonales adicionales, description: "Monasterios Puente y Trabajadores, losetas negras Grúa y Gansos." }
+    white-castles-choice:
+      no-white-castles: { name: Sin los castillos blancos }
+      white-castles: { name: Los castillos blancos, description: "9 losetas que dan una acción con el dado blanco." }
+    inns-choice:
+      no-inns: { name: Sin las posadas }
+      inns: { name: Las posadas, description: "Una posada por fase junto al depósito negro: una loseta comodín que agranda una zona." }
+    trade-routes-choice:
+      no-trade-routes: { name: Sin las rutas comerciales }
+      trade-routes: { name: Las rutas comerciales, description: "Las mercancías vendidas van a tus cartas de ruta comercial a cambio de bonificaciones." }
+    shields-choice:
+      no-shields: { name: Sin los escudos }
+      shields: { name: Los escudos, description: "Saca dobles para conseguir escudos con poderosas habilidades, que se pagan al final de cada fase." }
+  steps:
+    game-mode:
+      title: Modo de juego
+      text: Con 4 jugadores puedes jugar la partida estándar o el juego por equipos (2 contra 2).
+    duchies: &duchies
+      title: Ducados
+      text: Elige los tableros de jugador. En el juego básico todos usan el mismo ducado.
+    duchies-4p: *duchies
+    solo-duchy:
+      title: Ducado en solitario
+      text: El juego en solitario usa su propio ducado de doble cara.
+    extra-tiles-choice:
+      title: Losetas hexagonales adicionales
+      text: Módulo opcional, combinable con los demás.
+    white-castles-choice:
+      title: Los castillos blancos
+      text: Módulo opcional, combinable con los demás.
+    inns-choice:
+      title: Las posadas
+      text: Módulo opcional, combinable con los demás.
+    trade-routes-choice:
+      title: Las rutas comerciales
+      text: Módulo opcional, combinable con los demás.
+    shields-choice:
+      title: Los escudos
+      text: Módulo opcional, combinable con los demás.
+    board:
+      title: Tablero de juego
+      text: >
+        Coloca el tablero en el centro de la mesa, con la **cara frontal** hacia arriba (la cara de 4 jugadores).
+    board-small:
+      title: Tablero de juego
+      text: >
+        Coloca el tablero en el centro de la mesa, con el **reverso** hacia arriba. Con 2 jugadores (y en solitario)
+        solo se usan los 12 espacios interiores de los depósitos y 4 espacios del depósito negro central; con 3
+        jugadores usa también los espacios marcados con "3".
+    supply:
+      title: Reserva
+      text: >
+        Pon las 24 monedas de plata, las 26 fichas de trabajador y el dado blanco junto al tablero. Separa las 164
+        losetas hexagonales según el color de su reverso y apílalas boca abajo en montones junto al tablero.
+    goods:
+      title: Losetas de mercancía
+      text: >
+        Baraja boca abajo las 42 losetas de mercancía cuadradas. Forma 5 pilas boca abajo de 5 y pon una en cada
+        espacio de fase de la A a la E. Deja las otras 17 aparte en un montón boca abajo.
+    bonus-tiles:
+      title: Losetas de bonificación
+      text: Pon las 12 losetas de bonificación en sus espacios del tablero, cada loseta grande encima de la pequeña de su color.
+    players: &players
+      title: Material de los jugadores
+      text: >
+        Cada jugador elige un color y toma: el ducado elegido antes, con **1 castillo** (loseta hexagonal verde
+        oscuro) en el espacio central verde oscuro **6** de los ducados 1 y 2 (con otros ducados, en un espacio verde
+        oscuro a su elección); **3 losetas de mercancía al azar** de las 17 apartadas, boca arriba en los espacios de
+        almacén del tablero (las del mismo color, apiladas); **1 tablero de resumen** debajo del ducado; **2 dados** y
+        **2 marcadores** de su color, uno en la casilla de salida (0/100) del marcador de puntuación; **1 moneda de
+        plata**; y la **loseta 100/200**. Devuelve a la caja las losetas de mercancía no usadas.
+    players-4p: *players
+    turn-order: &turn-order
+      title: Jugador inicial y trabajadores
+      text: >
+        Cada uno lanza un dado: el resultado más alto empieza y toma el dado blanco. En el sentido de las agujas del
+        reloj a partir del jugador inicial, los jugadores toman **1, 2, 3 y 4 trabajadores**. Apila los segundos
+        marcadores en la casilla 1 del puente (marcador de orden de turno): el jugador inicial arriba y el último
+        jugador abajo.
+    turn-order-4p: *turn-order
+    solo-material:
+      title: Material del juego en solitario
+      text: >
+        Toma tu ducado con **1 castillo** en cualquier espacio verde oscuro, **1 moneda de plata**, **2 trabajadores**
+        y **3 losetas de mercancía al azar** junto a tu tablero (en solitario no hay límite de colores de mercancía).
+        Toma tus 2 dados y el dado blanco. Pon un marcador en la casilla de salida (0/100) del marcador de puntuación
+        y el otro en la casilla **50** como marcador de objetivo (45–49 hace la partida más fácil, 51–55 más difícil).
+    first-phase:
+      title: Fase A
+      text: >
+        Llena cada espacio de los seis depósitos numerados con una loseta hexagonal boca arriba del color
+        correspondiente, llena el depósito negro con losetas de reverso negro y luego coloca boca arriba las 5 losetas
+        de mercancía de la fase A en los 5 espacios de ronda. ¡A lanzar los dados!
+score:
+  categories:
+    track: { label: Marcador de puntuación, hint: "Puntos alcanzados en el marcador de puntuación durante la partida (suma 100 o 200 por la loseta 100/200)" }
+    goods: { label: Mercancías sin vender, hint: "Losetas de mercancía que quedan en tu almacén: 1 punto cada una" }
+    silver: { label: Monedas de plata, hint: "1 punto por moneda de plata" }
+    workers: { label: Trabajadores, hint: "Número de fichas de trabajador restantes: 1 punto por cada 2 trabajadores" }
+    monasteries: { label: Losetas de monasterio, hint: "Puntos de final de partida de las losetas de monasterio amarillas colocadas en tu ducado (no las del almacén)" }
+    shields: { label: Escudos, hint: "Módulo Los escudos: puntos impresos en los escudos de tu ducado" }
+  tiebreakRule: >
+    En caso de empate gana el jugador empatado con **menos espacios vacíos** en su ducado (según el reglamento
+    inglés; el original alemán dice el que tenga **más** espacios vacíos, así que poneos de acuerdo antes de jugar).
+    Si persiste el empate, gana el jugador **más atrasado en el puente**. En el juego por equipos gana el equipo con
+    más espacios vacíos.
+play:
+  turn:
+    phase-start:
+      title: Inicio de una fase (rondas 1, 6, 11, 16, 21)
+      text: >
+        Devuelve a la caja las losetas hexagonales que queden en el tablero (no las mercancías). Rellena los seis
+        depósitos y el depósito negro con losetas al azar del reverso correspondiente y luego coloca las 5 losetas de
+        mercancía de la fase en los espacios de ronda.
+        *Módulo Las posadas:* pon una posada junto al depósito negro (las posadas permanecen de una fase a otra).
+    roll:
+      title: Lanzar los dados
+      text: Todos lanzan sus 2 dados a la vez; el jugador inicial lanza también el dado blanco.
+    white-die:
+      title: Mercancía a un depósito
+      text: >
+        El jugador inicial mueve la siguiente loseta de mercancía de los espacios de ronda al depósito que indica el
+        dado blanco. Después, el dado blanco ya no se usa en esa ronda (nunca sirve para acciones ni se modifica con
+        trabajadores).
+    solo-round:
+      title: Ronda en solitario
+      text: >
+        Mueve la siguiente loseta de mercancía al depósito que indica el dado blanco y luego retira una loseta
+        hexagonal de ese depósito (de arriba abajo en los depósitos 2, 3, 5 y 6; de izquierda a derecha en el 1 y el
+        4; si está vacío, usa el siguiente depósito en el sentido de las agujas del reloj).
+        Después realiza tus 2 acciones de dado.
+    turns:
+      title: Turnos de los jugadores
+      text: >
+        En el orden del puente (primero la casilla más adelantada, y en una pila primero el de arriba), cada jugador
+        realiza **una acción por dado**, en cualquier orden, más como máximo una compra en el depósito negro.
+    phase-end:
+      title: Final de una fase (cada 5 rondas)
+      text: >
+        Cada mina de tu ducado da 1 moneda de plata; aplica los efectos de final de fase de los monasterios.
+        *Módulo Los escudos:* antes, paga 1 moneda de plata por escudo o piérdelo.
+    game-end:
+      title: Final de la partida (tras la fase E)
+      text: "Puntuación final: 1 punto por loseta de mercancía sin vender y por moneda de plata, 1 por cada 2 trabajadores, más los monasterios que puntúan."
+    solo-end:
+      title: Final del juego en solitario
+      text: Ganas si los 37 espacios de tu ducado están ocupados al final de la ronda 25.
+  actions:
+    take-tile:
+      title: Tomar una loseta hexagonal
+      tag: Dado
+      text: Toma una loseta del depósito que corresponde al dado y ponla en un espacio de almacén vacío (descarta una si los 3 están ocupados).
+    place-tile:
+      title: Colocar una loseta hexagonal
+      tag: Dado
+      text: >
+        Pon una loseta de tu almacén en un espacio vacío del mismo color con el número del dado, junto a una loseta
+        ya colocada. Resuelve su efecto inmediatamente.
+    sell-goods:
+      title: Vender mercancías
+      tag: Dado
+      text: >
+        Vende toda la pila de mercancías del color que corresponde al dado: 1 moneda de plata, más 2 / 3 / 4 puntos
+        por loseta con 2 / 3 / 4 jugadores. Las losetas vendidas van boca abajo a tu espacio de mercancías vendidas.
+    take-workers:
+      title: Tomar 2 trabajadores
+      tag: Dado
+      text: "Cualquier resultado del dado: toma 2 fichas de trabajador."
+    buy-black:
+      title: Comprar en el depósito negro
+      tag: Una vez por turno
+      text: Paga 2 monedas de plata para pasar una loseta del depósito negro a un espacio de almacén vacío, en cualquier momento de tu turno.
+    use-workers:
+      title: Usar trabajadores
+      tag: Gratis
+      text: Cada trabajador gastado modifica un dado en ±1 (del 6 se pasa al 1 y viceversa).
+    ship:
+      title: Barco (azul)
+      tag: Efecto
+      text: Toma todas las mercancías de cualquier depósito (3 colores como máximo) y luego avanza una casilla en el puente.
+    castle:
+      title: Castillo (verde oscuro)
+      tag: Efecto
+      text: Realiza una acción adicional como si tuvieras un dado con el número que quieras.
+    mine:
+      title: Mina (gris)
+      tag: Efecto
+      text: Sin efecto inmediato; 1 moneda de plata al final de cada fase.
+    livestock:
+      title: Ganado (verde claro)
+      tag: Efecto
+      text: Puntúa los animales de la loseta, más los que ya haya en losetas del mismo animal en el mismo pasto.
+    building:
+      title: Edificio (beis)
+      tag: Efecto
+      text: >
+        Un efecto, una sola vez, al colocarlo; cada tipo solo una vez por ciudad. **Mercado**: toma una loseta de barco
+        o de ganado de un depósito. **Carpintería**: toma un edificio. **Iglesia**: toma una mina, un monasterio o un
+        castillo. **Almacén**: vende mercancías. **Pensión**: 4 trabajadores. **Banco**: 2 monedas de plata.
+        **Ayuntamiento**: coloca otra loseta. **Torre de vigilancia**: 4 puntos.
+    monastery:
+      title: Monasterio (amarillo)
+      tag: Efecto
+      text: Un cambio de reglas permanente o una puntuación de final de partida, según indique la loseta.
+    area:
+      title: Zona completada
+      tag: Puntuación
+      text: >
+        Tamaño 1–8: 1 / 3 / 6 / 10 / 15 / 21 / 28 / 36 puntos, más la bonificación de fase 10 / 8 / 6 / 4 / 2 (A–E).
+        El primero en llenar todo un color: loseta de bonificación grande (5 / 6 / 7 puntos con 2 / 3 / 4 jugadores);
+        el segundo: loseta pequeña (2 / 3 / 4).

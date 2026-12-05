@@ -1,0 +1,6 @@
+steps:
+  - id: shuffle
+    title: Extra hex tiles
+    text: >
+      Shuffle the Bridge and Workers monasteries into the yellow pile, and the Crane and Geese into the black pile.
+    after: supply

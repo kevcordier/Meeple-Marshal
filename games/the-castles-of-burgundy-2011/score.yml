@@ -1,0 +1,18 @@
+# No score pad: most points are scored on the track during the game; the other columns are the final scoring.
+# Team game: score each player separately, the team total is the sum. The solo game is won or lost, not scored.
+categories:
+  - { id: track, label: Score track, hint: "Points reached on the score track during the game (add 100 or 200 for the 100/200 tile)" }
+  - { id: goods, label: Unsold goods, hint: "Goods tiles still in your storage: 1 point each" }
+  - { id: silver, label: Silver coins, hint: "1 point per silver coin" }
+  - id: workers
+    label: Workers
+    hint: "Number of worker chips left: 1 point per 2 workers"
+    table: { "2": 1, "4": 2, "6": 3, "8": 4, "10": 5, "12": 6, "14": 7, "16": 8, "18": 9, "20": 10, "22": 11, "24": 12, "26": 13, "28": 14, "30": 15, "32": 16, "34": 17, "36": 18, "38": 19, "40": 20 }
+  - { id: monasteries, label: Monastery tiles, hint: "End-of-game points of the yellow monastery tiles placed in your duchy (not those in storage)" }
+  - { id: shields, label: Shields, hint: "Shields module: points printed on the shields in your duchy" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the **fewest empty spaces** in their duchy wins (this is the English rulebook; the German
+  original says the one with the **most** empty spaces, so agree before playing). If still tied, the player
+  **furthest back on the bridge** wins. In the team game, the team with more empty spaces wins.
+lowestWins: false

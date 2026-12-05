@@ -1,0 +1,16 @@
+steps:
+  team-boards:
+    title: Plateaux d'équipe
+    text: >
+      Formez 2 équipes de 2, les coéquipiers assis côte à côte si possible. Chaque équipe prend un duché d'équipe
+      composé de 2 moitiés : **12a1 + 12a2** (ou le **12b** avancé au verso) et place un château sur la case vert foncé
+      centrale **1** (sur le 12b, l'équipe choisit la case 1 ou la case 6).
+  team-material:
+    title: Matériel des équipes
+    text: >
+      Chaque équipe reçoit **3 tuiles marchandise au hasard** sur ses cases de stockage et **2 pièces d'argent** ;
+      l'équipe A reçoit **3 ouvriers**, l'équipe B **5 ouvriers**, gardés en vue à côté du plateau d'équipe. Chaque
+      joueur prend toujours ses 2 dés, ses 2 pions (dont un au départ de la piste de score) et sa tuile 100/200.
+  team-order:
+    title: Ordre du tour
+    text: "Empilez les pions sur le pont pour la première manche dans l'ordre A1, B1, A2, B2 (A1 en haut, prend le dé blanc)."

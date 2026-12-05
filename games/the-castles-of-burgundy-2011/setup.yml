@@ -1,0 +1,155 @@
+# Setup of the 2019 Ravensburger edition. The optional contents of the box are modules (modules/<id>/): each one
+# can be combined with the others, so each gets its own yes/no pool and step, placed before the steps their
+# `after:` targets.
+pools:
+  game-mode:
+    - { id: standard-game, name: Standard game, description: "Every player builds their own duchy." }
+    - { id: team-game, name: Team game, description: "Two teams of two share a team duchy (boards 12a / 12b)." }
+  duchies:
+    - { id: duchy-1, name: Duchy 1 for everyone, description: "Recommended for a first game." }
+    - { id: duchy-2, name: Duchy 2 for everyone }
+    - { id: random-duchies, name: Random duchies, description: "For seasoned players: everyone gets a random player board." }
+    - { id: border-posts, name: Border Posts (duchies 11a–11f), description: "Linking the border posts of your duchy scores extra points." }
+  solo-duchy:
+    - { id: solo-13a, name: Duchy 13A, description: "For beginners." }
+    - { id: solo-13b, name: Duchy 13B, description: "For advanced players." }
+  extra-tiles-choice:
+    - { id: no-extra-tiles, name: Without the extra hex tiles }
+    - { id: extra-tiles, name: 4 extra hex tiles, description: "Bridge and Workers monasteries, Crane and Geese black tiles." }
+  white-castles-choice:
+    - { id: no-white-castles, name: Without the White Castles }
+    - { id: white-castles, name: The White Castles, description: "9 tiles that grant an action with the white die." }
+  inns-choice:
+    - { id: no-inns, name: Without the Inns }
+    - { id: inns, name: The Inns, description: "One inn per phase next to the black depot: a wildcard tile that enlarges an area." }
+  trade-routes-choice:
+    - { id: no-trade-routes, name: Without the Trade Routes }
+    - { id: trade-routes, name: The Trade Routes, description: "Sold goods go on your trade route cards for bonuses." }
+  shields-choice:
+    - { id: no-shields, name: Without the Shields }
+    - { id: shields, name: The Shields, description: "Roll doubles to claim shields with powerful abilities, paid for at each phase end." }
+
+steps:
+  - id: game-mode
+    title: Game mode
+    text: With 4 players you can play the standard game or the team game (2 against 2).
+    choose: { pool: game-mode, count: 1 }
+    when: { players: { min: 4 } }
+
+  - id: duchies
+    title: Duchies
+    text: Pick the player boards. In the basic game everyone uses the same duchy.
+    choose: { pool: duchies, count: 1 }
+    when: { players: { min: 2, max: 3 } }
+
+  - id: duchies-4p
+    title: Duchies
+    text: Pick the player boards. In the basic game everyone uses the same duchy.
+    choose: { pool: duchies, count: 1 }
+    when: { players: { min: 4 }, picked: { game-mode: [standard-game] } }
+
+  - id: solo-duchy
+    title: Solo duchy
+    text: The solo game uses its own double-sided duchy.
+    choose: { pool: solo-duchy, count: 1 }
+    when: { players: { max: 1 } }
+
+  - id: extra-tiles-choice
+    title: Extra hex tiles
+    text: Optional module, can be combined with the others.
+    choose: { pool: extra-tiles-choice, count: 1 }
+
+  - id: white-castles-choice
+    title: The White Castles
+    text: Optional module, can be combined with the others.
+    choose: { pool: white-castles-choice, count: 1 }
+
+  - id: inns-choice
+    title: The Inns
+    text: Optional module, can be combined with the others.
+    choose: { pool: inns-choice, count: 1 }
+
+  - id: trade-routes-choice
+    title: The Trade Routes
+    text: Optional module, can be combined with the others.
+    choose: { pool: trade-routes-choice, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: shields-choice
+    title: The Shields
+    text: Optional module, can be combined with the others.
+    choose: { pool: shields-choice, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: board
+    title: Game board
+    text: >
+      Put the board in the middle of the table, **front side** up (the 4-player side).
+    when: { players: { min: 4 } }
+
+  - id: board-small
+    title: Game board
+    text: >
+      Put the board in the middle of the table, **back side** up. With 2 players (and solo) only the 12 inner depot
+      spaces and 4 spaces of the central black depot are used; with 3 players also use the spaces marked "3".
+    when: { players: { max: 3 } }
+
+  - id: supply
+    title: Supply
+    text: >
+      Put the 24 silver coins, the 26 worker chips and the white die next to the board. Sort the 164 hex tiles by the
+      colour of their back and stack them face down in piles next to the board.
+
+  - id: goods
+    title: Goods tiles
+    text: >
+      Shuffle the 42 square goods tiles face down. Make 5 face-down stacks of 5 and put one on each phase space
+      A to E. Keep the other 17 aside in a face-down pile.
+
+  - id: bonus-tiles
+    title: Bonus tiles
+    text: Put the 12 bonus tiles on their spaces of the board, each large tile on top of the small tile of its colour.
+    when: { players: { min: 2 } }
+
+  - id: players
+    title: Player material
+    text: &player-kit >
+      Each player picks a colour and takes: the duchy chosen above, with **1 castle** (dark green hex tile) on the
+      central dark green **6** space of duchies 1 and 2 (with other duchies, on a dark green space of your choice);
+      **3 random goods tiles** from the 17 set aside, face up on the goods spaces of the board (same colours stacked);
+      **1 overview board** below the duchy; **2 dice** and **2 pieces** of their colour, one piece on the start space
+      (0/100) of the score track; **1 silver coin**; and the **100/200 tile**. Return the unused goods tiles to the box.
+    when: { players: { min: 2, max: 3 } }
+
+  - id: players-4p
+    title: Player material
+    text: *player-kit
+    when: { players: { min: 4 }, picked: { game-mode: [standard-game] } }
+
+  - id: turn-order
+    title: Starting player and workers
+    text: &turn-order >
+      Everyone rolls a die: the highest result starts and takes the white die. Clockwise from the starting player,
+      players take **1, 2, 3 and 4 workers**. Stack the second pieces on space 1 of the bridge (turn order track):
+      the starting player on top, the last player at the bottom.
+    when: { players: { min: 2, max: 3 } }
+
+  - id: turn-order-4p
+    title: Starting player and workers
+    text: *turn-order
+    when: { players: { min: 4 }, picked: { game-mode: [standard-game] } }
+
+  - id: solo-material
+    title: Solo material
+    text: >
+      Take your duchy with **1 castle** on any dark green space, **1 silver coin**, **2 workers** and **3 random
+      goods tiles** next to your board (no limit on goods colours in solo). Take your 2 dice and the white die. Put
+      one piece on the start space (0/100) of the score track and the other on space **50** as the target marker
+      (45–49 makes the game easier, 51–55 harder).
+    when: { players: { max: 1 } }
+
+  - id: first-phase
+    title: Phase A
+    text: >
+      Fill each space of the six numbered depots with a face-up hex tile of the matching colour, fill the black depot
+      with black-backed tiles, then lay the 5 goods tiles of phase A face up on the 5 round spaces. Ready to roll!

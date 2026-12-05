@@ -1,0 +1,16 @@
+steps:
+  - id: cards-4p
+    title: Trade routes
+    text: Shuffle the trade route cards and deal 3 to each player, laid in random order above their duchy.
+    when: { players: { min: 4 } }
+    after: first-phase
+  - id: cards-3p
+    title: Trade routes
+    text: Shuffle the trade route cards and deal 4 to each player, laid in random order above their duchy.
+    when: { players: { min: 3, max: 3 } }
+    after: first-phase
+  - id: cards-2p
+    title: Trade routes
+    text: Shuffle the trade route cards and deal 5 to each player, laid in random order above their duchy.
+    when: { players: { max: 2 } }
+    after: first-phase

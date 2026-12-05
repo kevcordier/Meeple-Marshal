@@ -1,0 +1,7 @@
+steps:
+  - id: inns
+    title: The Inns
+    text: >
+      Keep the 5 inns aside. At the start of each phase, put one inn next to the black depot, on top of any inn
+      still there (inns are not cleared at the end of a phase).
+    after: first-phase

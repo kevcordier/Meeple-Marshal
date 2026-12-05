@@ -1,0 +1,5 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  shuffle:
+    title: Los castillos blancos
+    text: Mezcla las 9 losetas de Castillo blanco en los montones que corresponden a su reverso (edificios, monasterios o negro).

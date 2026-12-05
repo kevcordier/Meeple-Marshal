@@ -1,0 +1,18 @@
+steps:
+  - id: shields-2p
+    title: The Shields
+    text: Shuffle the 18 shields face down, put 1 on the goods space of each depot, then turn them face up. Return the rest to the box.
+    when: { players: { max: 2 } }
+    after: first-phase
+  - id: shields-3p
+    title: The Shields
+    text: >
+      Shuffle the 18 shields face down, put 1 on the goods space of depots 1, 3 and 5 and 2 on depots 2, 4 and 6, then
+      turn them face up. Return the rest to the box.
+    when: { players: { min: 3, max: 3 } }
+    after: first-phase
+  - id: shields-4p
+    title: The Shields
+    text: Shuffle the 18 shields face down, put 2 on the goods space of each depot, then turn them face up. Return the rest to the box.
+    when: { players: { min: 4 } }
+    after: first-phase

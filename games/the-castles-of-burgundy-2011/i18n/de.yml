@@ -1,0 +1,233 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Die Burgen von Burgund
+description: >
+  Als Herzöge im Burgund des 15. Jahrhunderts würfeln Sie jede Runde mit zwei
+  Würfeln, um Sechseckplättchen zu nehmen und Ihr Herzogtum auszubauen: Burgen,
+  Bergwerke, Klöster, Schiffe, Weiden und Städte. Handeln, Viehzucht, Bauen und
+  Forschen über fünf Phasen bringen die meisten Siegpunkte. Von Stefan Feld
+  (alea, 2011).
+setup:
+  pools:
+    game-mode:
+      standard-game: { name: Normales Spiel, description: "Alle bauen ihr eigenes Herzogtum aus." }
+      team-game: { name: Das Teamspiel, description: "Zwei Teams zu zweit teilen sich ein Team-Herzogtum (Tableaus 12a / 12b)." }
+    duchies:
+      duchy-1: { name: Herzogtum 1 für alle, description: "Für die erste Partie empfohlen." }
+      duchy-2: { name: Herzogtum 2 für alle }
+      random-duchies: { name: Zufällige Herzogtümer, description: "Für erfahrene Spieler: Alle erhalten ein zufälliges Herzogtum." }
+      border-posts: { name: Die Grenzposten (Herzogtümer 11a–11f), description: "Wer die Grenzposten seines Herzogtums verbindet, erhält zusätzliche Siegpunkte." }
+    solo-duchy:
+      solo-13a: { name: Herzogtum 13A, description: "Für Einsteiger." }
+      solo-13b: { name: Herzogtum 13B, description: "Für Fortgeschrittene." }
+    extra-tiles-choice:
+      no-extra-tiles: { name: Ohne die zusätzlichen Sechseckplättchen }
+      extra-tiles: { name: 4 zusätzliche Sechseckplättchen, description: "Klöster Brücke und Arbeiter, schwarze Plättchen Kran und Gänse." }
+    white-castles-choice:
+      no-white-castles: { name: Ohne die weißen Burgen }
+      white-castles: { name: Die weißen Burgen, description: "9 Plättchen, die eine Aktion mit dem weißen Würfel gewähren." }
+    inns-choice:
+      no-inns: { name: Ohne die Gasthäuser }
+      inns: { name: Die Gasthäuser, description: "Ein Gasthaus pro Phase neben dem schwarzen Depot: ein Jokerplättchen, das ein Gebiet vergrößert." }
+    trade-routes-choice:
+      no-trade-routes: { name: Ohne die Handelsrouten }
+      trade-routes: { name: Die Handelsrouten, description: "Verkaufte Waren kommen auf Ihre Handelsroutenkarten und bringen Boni." }
+    shields-choice:
+      no-shields: { name: Ohne die Schilde }
+      shields: { name: Die Schilde, description: "Mit einem Pasch nehmen Sie Schilde mit starken Fähigkeiten, die Sie am Ende jeder Phase bezahlen." }
+  steps:
+    game-mode:
+      title: Spielmodus
+      text: Zu viert können Sie das normale Spiel oder das Teamspiel (2 gegen 2) spielen.
+    duchies: &duchies
+      title: Herzogtümer
+      text: Wählen Sie die Herzogtümer aus. Im Grundspiel verwenden alle dasselbe Herzogtum.
+    duchies-4p: *duchies
+    solo-duchy:
+      title: Solo-Herzogtum
+      text: Das Solospiel verwendet ein eigenes, doppelseitiges Herzogtum.
+    extra-tiles-choice:
+      title: Zusätzliche Sechseckplättchen
+      text: Optionales Modul, mit den anderen kombinierbar.
+    white-castles-choice:
+      title: Die weißen Burgen
+      text: Optionales Modul, mit den anderen kombinierbar.
+    inns-choice:
+      title: Die Gasthäuser
+      text: Optionales Modul, mit den anderen kombinierbar.
+    trade-routes-choice:
+      title: Die Handelsrouten
+      text: Optionales Modul, mit den anderen kombinierbar.
+    shields-choice:
+      title: Die Schilde
+      text: Optionales Modul, mit den anderen kombinierbar.
+    board:
+      title: Spielplan
+      text: >
+        Legen Sie den Spielplan mit der **Vorderseite** (Seite für 4 Spieler) nach oben in die Tischmitte.
+    board-small:
+      title: Spielplan
+      text: >
+        Legen Sie den Spielplan mit der **Rückseite** nach oben in die Tischmitte. Zu zweit (und solo) werden nur die
+        12 inneren Depotfelder und 4 Felder des schwarzen Depots in der Mitte genutzt; zu dritt kommen die mit „3“
+        markierten Felder hinzu.
+    supply:
+      title: Vorrat
+      text: >
+        Legen Sie die 24 Silberlinge, die 26 Arbeiterplättchen und den weißen Würfel neben den Spielplan. Sortieren Sie
+        die 164 Sechseckplättchen nach der Farbe ihrer Rückseite und stapeln Sie sie verdeckt neben dem Spielplan.
+    goods:
+      title: Warenplättchen
+      text: >
+        Mischen Sie die 42 quadratischen Warenplättchen verdeckt. Bilden Sie 5 verdeckte Stapel zu je 5 und legen Sie
+        je einen auf die Phasenfelder A bis E. Die übrigen 17 legen Sie als verdeckten Stapel beiseite.
+    bonus-tiles:
+      title: Bonusplättchen
+      text: Legen Sie die 12 Bonusplättchen auf ihre Felder des Spielplans, jedes große Plättchen auf das kleine seiner Farbe.
+    players: &players
+      title: Spielmaterial
+      text: >
+        Alle wählen eine Farbe und nehmen: das oben gewählte Herzogtum, mit **1 Burg** (dunkelgrünes
+        Sechseckplättchen) auf dem dunkelgrünen **6**-Feld in der Mitte der Herzogtümer 1 und 2 (bei anderen
+        Herzogtümern auf einem dunkelgrünen Feld nach Wahl); **3 zufällige Warenplättchen** aus den 17 beiseitegelegten,
+        offen auf die Warenfelder des Tableaus (gleiche Farben gestapelt); **1 Übersichtstafel** unter dem Herzogtum;
+        **2 Würfel** und **2 Spielfiguren** ihrer Farbe, eine Figur auf das Startfeld (0/100) der Siegpunktleiste;
+        **1 Silberling**; und das **100/200-Plättchen**. Legen Sie die nicht genutzten Warenplättchen in die Schachtel
+        zurück.
+    players-4p: *players
+    turn-order: &turn-order
+      title: Startspieler und Arbeiter
+      text: >
+        Alle würfeln mit einem Würfel: Wer am höchsten würfelt, beginnt und nimmt den weißen Würfel. Im Uhrzeigersinn
+        ab dem Startspieler erhalten die Spieler **1, 2, 3 und 4 Arbeiter**. Stapeln Sie die zweiten Spielfiguren auf
+        Feld 1 der Brücke (Reihenfolgeleiste): den Startspieler oben, den letzten Spieler unten.
+    turn-order-4p: *turn-order
+    solo-material:
+      title: Solo-Material
+      text: >
+        Nehmen Sie Ihr Herzogtum mit **1 Burg** auf einem beliebigen dunkelgrünen Feld, **1 Silberling**, **2 Arbeiter**
+        und **3 zufällige Warenplättchen** neben Ihr Tableau (solo gibt es keine Grenze für Warenfarben). Nehmen Sie
+        Ihre 2 Würfel und den weißen Würfel. Setzen Sie eine Spielfigur auf das Startfeld (0/100) der Siegpunktleiste
+        und die andere als Zielmarker auf Feld **50** (45–49 macht das Spiel leichter, 51–55 schwerer).
+    first-phase:
+      title: Phase A
+      text: >
+        Füllen Sie jedes Feld der sechs nummerierten Depots mit einem offenen Sechseckplättchen passender Farbe, füllen
+        Sie das schwarze Depot mit Plättchen mit schwarzer Rückseite und legen Sie dann die 5 Warenplättchen der
+        Phase A offen auf die 5 Rundenfelder. Es kann gewürfelt werden!
+score:
+  categories:
+    track: { label: Siegpunktleiste, hint: "Auf der Siegpunktleiste im Spiel erreichte Punkte (plus 100 oder 200 für das 100/200-Plättchen)" }
+    goods: { label: Nicht verkaufte Waren, hint: "Noch nicht verkaufte Warenplättchen in Ihrem Besitz: je 1 Punkt" }
+    silver: { label: Silberlinge, hint: "1 Punkt pro Silberling" }
+    workers: { label: Arbeiter, hint: "Anzahl übriger Arbeiterplättchen: 1 Punkt pro 2 Arbeiter" }
+    monasteries: { label: Klosterplättchen, hint: "Schlusswertung der gelben Klosterplättchen in Ihrem Herzogtum (nicht der auf Lagerfeldern)" }
+    shields: { label: Schilde, hint: "Modul Die Schilde: auf die Schilde in Ihrem Herzogtum gedruckte Punkte" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die **wenigsten leeren Felder** in seinem Herzogtum hat (so die englische
+    Spielregel; das deutsche Original sagt: wer die **meisten** leeren Felder hat – einigen Sie sich also vor der
+    Partie). Herrscht weiter Gleichstand, gewinnt, wer **am weitesten hinten auf der Brücke** steht. Im Teamspiel
+    gewinnt das Team mit mehr leeren Feldern.
+play:
+  turn:
+    phase-start:
+      title: Beginn einer Phase (Runden 1, 6, 11, 16, 21)
+      text: >
+        Legen Sie die auf dem Spielplan verbliebenen Sechseckplättchen in die Schachtel zurück (nicht die Waren).
+        Füllen Sie die sechs Depots und das schwarze Depot mit zufälligen Plättchen der passenden Rückseite auf und
+        legen Sie dann die 5 Warenplättchen der Phase auf die Rundenfelder.
+        *Modul Die Gasthäuser:* Legen Sie ein Gasthaus neben das schwarze Depot (Gasthäuser bleiben von Phase zu Phase liegen).
+    roll:
+      title: Würfeln
+      text: Alle würfeln gleichzeitig mit ihren 2 Würfeln; der Startspieler würfelt auch mit dem weißen Würfel.
+    white-die:
+      title: Waren in ein Depot
+      text: >
+        Der Startspieler legt das nächste Warenplättchen von den Rundenfeldern in das Depot, das der weiße Würfel
+        zeigt. Danach ist der weiße Würfel für diese Runde erledigt (er wird nie für Aktionen genutzt und nie mit
+        Arbeitern verändert).
+    solo-round:
+      title: Solorunde
+      text: >
+        Legen Sie das nächste Warenplättchen in das Depot, das der weiße Würfel zeigt, und entfernen Sie dann ein
+        Sechseckplättchen aus diesem Depot (von oben nach unten bei den Depots 2, 3, 5, 6; von links nach rechts bei 1
+        und 4; ist es leer, nehmen Sie das nächste Depot im Uhrzeigersinn). Führen Sie dann Ihre 2 Würfelaktionen aus.
+    turns:
+      title: Spielzüge
+      text: >
+        In der Reihenfolge der Brücke (vorderstes Feld zuerst, in einem Stapel die oberste Figur zuerst) führen alle
+        **eine Aktion pro Würfel** in beliebiger Reihenfolge aus, dazu höchstens einen Kauf aus dem schwarzen Depot.
+    phase-end:
+      title: Ende einer Phase (alle 5 Runden)
+      text: >
+        Jedes Bergwerk in Ihrem Herzogtum bringt 1 Silberling; führen Sie die Klostereffekte für das Phasenende aus.
+        *Modul Die Schilde:* Zahlen Sie vorher 1 Silberling pro Schild oder verlieren Sie es.
+    game-end:
+      title: Spielende (nach Phase E)
+      text: "Schlusswertung: 1 Punkt pro nicht verkauftem Warenplättchen und pro Silberling, 1 pro 2 Arbeiter, dazu die wertenden Klöster."
+    solo-end:
+      title: Ende des Solospiels
+      text: Sie gewinnen, wenn alle 37 Felder Ihres Herzogtums am Ende der 25. Runde belegt sind.
+  actions:
+    take-tile:
+      title: Sechseckplättchen nehmen
+      tag: Würfel
+      text: Nehmen Sie ein Plättchen aus dem Depot, das dem Würfel entspricht, und legen Sie es auf ein leeres Lagerfeld (sind alle 3 belegt, werfen Sie eines ab).
+    place-tile:
+      title: Sechseckplättchen einbauen
+      tag: Würfel
+      text: >
+        Legen Sie ein Plättchen von Ihren Lagerfeldern auf ein leeres Feld derselben Farbe mit der Würfelzahl,
+        angrenzend an ein bereits eingebautes Plättchen. Führen Sie seinen Effekt sofort aus.
+    sell-goods:
+      title: Waren verkaufen
+      tag: Würfel
+      text: >
+        Verkaufen Sie den ganzen Stapel der Warenfarbe, die dem Würfel entspricht: 1 Silberling, dazu 2 / 3 / 4 Punkte
+        pro Plättchen zu 2 / 3 / 4 Spielern. Verkaufte Plättchen kommen verdeckt auf Ihr Feld für verkaufte Waren.
+    take-workers:
+      title: 2 Arbeiter nehmen
+      tag: Würfel
+      text: "Beliebiges Würfelergebnis: Nehmen Sie 2 Arbeiterplättchen."
+    buy-black:
+      title: Aus dem schwarzen Depot kaufen
+      tag: Einmal pro Zug
+      text: Zahlen Sie 2 Silberlinge, um ein Plättchen des schwarzen Depots auf ein leeres Lagerfeld zu legen, jederzeit in Ihrem Zug.
+    use-workers:
+      title: Arbeiter einsetzen
+      tag: Frei
+      text: Jeder abgegebene Arbeiter verändert einen Würfel um ±1 (von 6 auf 1 und umgekehrt).
+    ship:
+      title: Schiff (blau)
+      tag: Effekt
+      text: Nehmen Sie alle Waren eines beliebigen Depots (höchstens 3 Farben) und ziehen Sie dann ein Feld auf der Brücke vor.
+    castle:
+      title: Burg (dunkelgrün)
+      tag: Effekt
+      text: Führen Sie eine zusätzliche Aktion aus, als hätten Sie einen Würfel mit beliebiger Zahl.
+    mine:
+      title: Bergwerk (grau)
+      tag: Effekt
+      text: Kein sofortiger Effekt; 1 Silberling am Ende jeder Phase.
+    livestock:
+      title: Tiere (hellgrün)
+      tag: Effekt
+      text: Werten Sie die Tiere auf dem Plättchen sowie die bereits auf Plättchen derselben Tierart in derselben Weide.
+    building:
+      title: Gebäude (beige)
+      tag: Effekt
+      text: >
+        Ein Effekt, einmalig beim Einbauen; jede Gebäudeart nur einmal pro Stadt. **Markt**: ein Schiff- oder
+        Tierplättchen aus einem Depot nehmen. **Schreinerei**: ein Gebäude nehmen. **Kirche**: ein Bergwerk, Kloster
+        oder eine Burg nehmen. **Lagerhaus**: Waren verkaufen. **Pension**: 4 Arbeiter. **Bank**: 2 Silberlinge.
+        **Rathaus**: ein weiteres Plättchen einbauen. **Wachturm**: 4 Punkte.
+    monastery:
+      title: Kloster (gelb)
+      tag: Effekt
+      text: Eine dauerhafte Regeländerung oder eine Schlusswertung, wie auf dem Plättchen gezeigt.
+    area:
+      title: Abgeschlossenes Gebiet
+      tag: Wertung
+      text: >
+        Größe 1–8 bringt 1 / 3 / 6 / 10 / 15 / 21 / 28 / 36, dazu den Phasenbonus 10 / 8 / 6 / 4 / 2 (A–E).
+        Wer zuerst eine Farbe ganz füllt: großes Bonusplättchen (5 / 6 / 7 Punkte zu 2 / 3 / 4 Spielern); wer als
+        Zweiter: kleines Plättchen (2 / 3 / 4).

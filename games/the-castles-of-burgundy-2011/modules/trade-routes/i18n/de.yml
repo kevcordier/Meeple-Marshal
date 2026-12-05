@@ -1,0 +1,11 @@
+# German translation of the Trade Routes module steps, keyed by the ids of modules/trade-routes/setup.yml.
+steps:
+  cards-4p:
+    title: Handelsrouten
+    text: Mischen Sie die Handelsroutenkarten und geben Sie jedem Spieler 3, in zufälliger Reihenfolge über seinem Herzogtum ausgelegt.
+  cards-3p:
+    title: Handelsrouten
+    text: Mischen Sie die Handelsroutenkarten und geben Sie jedem Spieler 4, in zufälliger Reihenfolge über seinem Herzogtum ausgelegt.
+  cards-2p:
+    title: Handelsrouten
+    text: Mischen Sie die Handelsroutenkarten und geben Sie jedem Spieler 5, in zufälliger Reihenfolge über seinem Herzogtum ausgelegt.

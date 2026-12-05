@@ -1,0 +1,6 @@
+[data-game='the-castles-of-burgundy-2011'] {
+  --game-accent: #6e1a2b;           /* burgundy wine */
+  --game-accent-contrast: #fbf3e2;
+  --game-surface: #f5ecd9;          /* parchment */
+  --game-font-title: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}

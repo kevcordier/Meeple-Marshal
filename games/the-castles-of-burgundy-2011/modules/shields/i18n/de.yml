@@ -1,0 +1,13 @@
+# German translation of the Shields module steps, keyed by the ids of modules/shields/setup.yml.
+steps:
+  shields-2p:
+    title: Die Schilde
+    text: Mischen Sie die 18 Schilde verdeckt, legen Sie 1 auf das Warenfeld jedes Depots und decken Sie sie dann auf. Legen Sie den Rest in die Schachtel zurück.
+  shields-3p:
+    title: Die Schilde
+    text: >
+      Mischen Sie die 18 Schilde verdeckt, legen Sie 1 auf das Warenfeld der Depots 1, 3 und 5 und 2 auf die Depots 2,
+      4 und 6 und decken Sie sie dann auf. Legen Sie den Rest in die Schachtel zurück.
+  shields-4p:
+    title: Die Schilde
+    text: Mischen Sie die 18 Schilde verdeckt, legen Sie 2 auf das Warenfeld jedes Depots und decken Sie sie dann auf. Legen Sie den Rest in die Schachtel zurück.

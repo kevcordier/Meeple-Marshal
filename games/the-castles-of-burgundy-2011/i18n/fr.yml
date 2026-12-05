@@ -1,0 +1,237 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/fr/*.md.
+
+name: Les Châteaux de Bourgogne
+description: >
+  Ducs de la Bourgogne du XVe siècle, les joueurs lancent deux dés à chaque tour pour choisir des tuiles
+  hexagonales et développer leur duché : châteaux, mines, monastères, bateaux, pâturages et villes. Commercez,
+  élevez, construisez et étudiez au fil de cinq phases pour marquer le plus de points de victoire. De Stefan Feld
+  (alea, 2011).
+
+setup:
+  pools:
+    game-mode:
+      standard-game: { name: Partie standard, description: "Chaque joueur développe son propre duché." }
+      team-game: { name: Jeu en équipe, description: "Deux équipes de deux partagent un duché d'équipe (plateaux 12a / 12b)." }
+    duchies:
+      duchy-1: { name: Duché 1 pour tous, description: "Recommandé pour une première partie." }
+      duchy-2: { name: Duché 2 pour tous }
+      random-duchies: { name: Duchés aléatoires, description: "Pour joueurs aguerris : chacun reçoit un plateau joueur au hasard." }
+      border-posts: { name: "Les postes frontières (duchés 11a–11f)", description: "Relier les postes frontières de votre duché rapporte des points supplémentaires." }
+    solo-duchy:
+      solo-13a: { name: Duché 13A, description: "Pour les débutants." }
+      solo-13b: { name: Duché 13B, description: "Pour les joueurs confirmés." }
+    extra-tiles-choice:
+      no-extra-tiles: { name: Sans les tuiles hexagonales supplémentaires }
+      extra-tiles: { name: 4 tuiles hexagonales supplémentaires, description: "Monastères Pont et Ouvriers, tuiles noires Grue et Oies." }
+    white-castles-choice:
+      no-white-castles: { name: Sans les châteaux blancs }
+      white-castles: { name: Les châteaux blancs, description: "9 tuiles qui donnent une action avec le dé blanc." }
+    inns-choice:
+      no-inns: { name: Sans les auberges }
+      inns: { name: Les auberges, description: "Une auberge par phase à côté du dépôt noir : une tuile joker qui agrandit une zone." }
+    trade-routes-choice:
+      no-trade-routes: { name: Sans les routes commerciales }
+      trade-routes: { name: Les routes commerciales, description: "Les marchandises vendues vont sur vos cartes route commerciale et rapportent des bonus." }
+    shields-choice:
+      no-shields: { name: Sans les boucliers }
+      shields: { name: Les boucliers, description: "Faites un double pour prendre un bouclier aux pouvoirs puissants, à payer à chaque fin de phase." }
+
+  steps:
+    game-mode:
+      title: Mode de jeu
+      text: "À 4 joueurs, vous pouvez jouer la partie standard ou le jeu en équipe (2 contre 2)."
+    duchies: &duchies
+      title: Duchés
+      text: Choisissez les plateaux joueur. Dans le jeu de base, tout le monde utilise le même duché.
+    duchies-4p: *duchies
+    solo-duchy:
+      title: Duché solo
+      text: Le jeu solo utilise son propre duché recto verso.
+    extra-tiles-choice:
+      title: Tuiles hexagonales supplémentaires
+      text: &optional Module facultatif, combinable avec les autres.
+    white-castles-choice:
+      title: Les châteaux blancs
+      text: *optional
+    inns-choice:
+      title: Les auberges
+      text: *optional
+    trade-routes-choice:
+      title: Les routes commerciales
+      text: *optional
+    shields-choice:
+      title: Les boucliers
+      text: *optional
+    board:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau au centre de la table, **recto** visible (la face 4 joueurs).
+    board-small:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau au centre de la table, **verso** visible. À 2 joueurs (et en solo), seules les 12 cases
+        intérieures des dépôts et 4 cases du dépôt noir central sont utilisées ; à 3 joueurs, utilisez aussi les cases
+        marquées « 3 ».
+    supply:
+      title: Réserve
+      text: >
+        Placez les 24 pièces d'argent, les 26 jetons ouvrier et le dé blanc à côté du plateau. Triez les 164 tuiles
+        hexagonales selon la couleur de leur dos et empilez-les face cachée à côté du plateau.
+    goods:
+      title: Tuiles marchandise
+      text: >
+        Mélangez les 42 tuiles marchandise carrées face cachée. Formez 5 piles de 5 face cachée et placez-en une sur
+        chaque case de phase, de A à E. Mettez les 17 autres de côté en une pile face cachée.
+    bonus-tiles:
+      title: Tuiles bonus
+      text: Placez les 12 tuiles bonus sur leurs cases du plateau, chaque grande tuile sur la petite tuile de sa couleur.
+    players: &player-kit
+      title: Matériel des joueurs
+      text: >
+        Chaque joueur choisit une couleur et prend : le duché choisi ci-dessus, avec **1 château** (tuile hexagonale
+        vert foncé) sur la case vert foncé centrale **6** des duchés 1 et 2 (avec les autres duchés, sur une case vert
+        foncé de son choix) ; **3 tuiles marchandise au hasard** parmi les 17 mises de côté, face visible sur les cases
+        de marchandises du plateau (mêmes couleurs empilées) ; **1 plateau récapitulatif** sous le duché ; **2 dés** et
+        **2 pions** de sa couleur, dont un sur la case de départ (0/100) de la piste de score ; **1 pièce d'argent** ;
+        et la **tuile 100/200**. Remettez les tuiles marchandise inutilisées dans la boîte.
+    players-4p: *player-kit
+    turn-order: &turn-order
+      title: Premier joueur et ouvriers
+      text: >
+        Chacun lance un dé : le plus haut résultat commence et prend le dé blanc. En partant du premier joueur et dans
+        le sens horaire, les joueurs prennent **1, 2, 3 et 4 ouvriers**. Empilez les seconds pions sur la case 1 du
+        pont (piste d'ordre du tour) : le premier joueur en haut, le dernier joueur en bas.
+    turn-order-4p: *turn-order
+    solo-material:
+      title: Matériel solo
+      text: >
+        Prenez votre duché avec **1 château** sur n'importe quelle case vert foncé, **1 pièce d'argent**, **2 ouvriers**
+        et **3 tuiles marchandise au hasard** à côté de votre plateau (pas de limite de couleurs de marchandises en
+        solo). Prenez vos 2 dés et le dé blanc. Placez un pion sur la case de départ (0/100) de la piste de score et
+        l'autre sur la case **50** comme marqueur d'objectif (45–49 rend la partie plus facile, 51–55 plus difficile).
+    first-phase:
+      title: Phase A
+      text: >
+        Remplissez chaque case des six dépôts numérotés avec une tuile hexagonale face visible de la couleur
+        correspondante, remplissez le dépôt noir avec des tuiles à dos noir, puis posez les 5 tuiles marchandise de la
+        phase A face visible sur les 5 cases de manche. À vos dés !
+
+score:
+  categories:
+    track: { label: Piste de score, hint: "Points atteints sur la piste de score pendant la partie (ajoutez 100 ou 200 pour la tuile 100/200)" }
+    goods: { label: Marchandises invendues, hint: "Tuiles marchandise encore dans votre stock : 1 point chacune" }
+    silver: { label: Pièces d'argent, hint: "1 point par pièce d'argent" }
+    workers: { label: Ouvriers, hint: "Nombre de jetons ouvrier restants : 1 point pour 2 ouvriers" }
+    monasteries: { label: Tuiles monastère, hint: "Points de fin de partie des tuiles monastère jaunes posées dans votre duché (pas celles en stock)" }
+    shields: { label: Boucliers, hint: "Module Les boucliers : points imprimés sur les boucliers de votre duché" }
+  tiebreakRule: >
+    Le joueur à égalité qui a **le moins de cases vides** dans son duché l'emporte (c'est la règle anglaise ; l'original
+    allemand désigne celui qui en a **le plus**, mettez-vous d'accord avant de jouer). En cas de nouvelle égalité, le
+    joueur **le plus en arrière sur le pont** l'emporte. Dans le jeu en équipe, l'équipe qui a le plus de cases vides
+    l'emporte.
+
+play:
+  turn:
+    phase-start:
+      title: "Début d'une phase (manches 1, 6, 11, 16, 21)"
+      text: >
+        Remettez dans la boîte les tuiles hexagonales restées sur le plateau (pas les marchandises). Remplissez les six
+        dépôts et le dépôt noir avec des tuiles au hasard du dos correspondant, puis posez les 5 tuiles marchandise de
+        la phase sur les cases de manche. *Module Les auberges :* placez une auberge à côté du dépôt noir (les
+        auberges restent d'une phase à l'autre).
+    roll:
+      title: Lancer
+      text: Tout le monde lance ses 2 dés en même temps ; le premier joueur lance aussi le dé blanc.
+    white-die:
+      title: Marchandise vers un dépôt
+      text: >
+        Le premier joueur déplace la tuile marchandise suivante des cases de manche vers le dépôt indiqué par le dé
+        blanc. Le dé blanc a ensuite fini son office pour la manche (il ne sert jamais aux actions et ne peut pas être
+        modifié avec des ouvriers).
+    solo-round:
+      title: Manche solo
+      text: >
+        Déplacez la tuile marchandise suivante vers le dépôt indiqué par le dé blanc, puis retirez une tuile hexagonale
+        de ce dépôt (de haut en bas pour les dépôts 2, 3, 5, 6 ; de gauche à droite pour les 1 et 4 ; s'il est vide,
+        prenez le dépôt suivant dans le sens horaire). Effectuez ensuite les actions de vos 2 dés.
+    turns:
+      title: Tours des joueurs
+      text: >
+        Dans l'ordre du pont (case la plus avancée d'abord, haut de la pile d'abord), chaque joueur effectue **une
+        action par dé**, dans l'ordre de son choix, plus au maximum un achat au dépôt noir.
+    phase-end:
+      title: Fin d'une phase (toutes les 5 manches)
+      text: >
+        Chaque mine de votre duché rapporte 1 pièce d'argent ; appliquez les effets de fin de phase des monastères.
+        *Module Les boucliers :* payez d'abord 1 pièce d'argent par bouclier ou perdez-le.
+    game-end:
+      title: Fin de la partie (après la phase E)
+      text: "Décompte final : 1 point par tuile marchandise invendue et par pièce d'argent, 1 pour 2 ouvriers, plus les monastères qui rapportent des points."
+    solo-end:
+      title: Fin de la partie solo
+      text: Vous gagnez si les 37 cases de votre duché sont remplies à la fin de la manche 25.
+  actions:
+    take-tile:
+      title: Prendre une tuile hexagonale
+      tag: Dé
+      text: Prenez une tuile dans le dépôt correspondant au dé et placez-la sur une case de stockage vide (défaussez-en une si les 3 sont pleines).
+    place-tile:
+      title: Poser une tuile hexagonale
+      tag: Dé
+      text: >
+        Posez une tuile de votre stock sur une case vide de la même couleur portant le chiffre du dé, à côté d'une tuile
+        déjà posée. Appliquez immédiatement son effet.
+    sell-goods:
+      title: Vendre des marchandises
+      tag: Dé
+      text: >
+        Vendez toute la pile de marchandises de la couleur correspondant au dé : 1 pièce d'argent, plus 2 / 3 / 4 points
+        par tuile à 2 / 3 / 4 joueurs. Les tuiles vendues vont face cachée sur votre case des marchandises vendues.
+    take-workers:
+      title: Prendre 2 ouvriers
+      tag: Dé
+      text: "Quel que soit le résultat du dé : prenez 2 jetons ouvrier."
+    buy-black:
+      title: Acheter au dépôt noir
+      tag: Une fois par tour
+      text: Payez 2 pièces d'argent pour placer une tuile du dépôt noir sur une case de stockage vide, à tout moment de votre tour.
+    use-workers:
+      title: Utiliser des ouvriers
+      tag: Gratuit
+      text: Chaque ouvrier dépensé modifie un dé de ±1 (on passe de 6 à 1 et de 1 à 6).
+    ship:
+      title: Bateau (bleu)
+      tag: Effet
+      text: Prenez toutes les marchandises d'un dépôt (3 couleurs au maximum), puis avancez d'une case sur le pont.
+    castle:
+      title: Château (vert foncé)
+      tag: Effet
+      text: Effectuez une action supplémentaire comme si vous aviez un dé du chiffre de votre choix.
+    mine:
+      title: Mine (gris)
+      tag: Effet
+      text: Aucun effet immédiat ; 1 pièce d'argent à la fin de chaque phase.
+    livestock:
+      title: Animaux (vert clair)
+      tag: Effet
+      text: Marquez les animaux de la tuile, plus ceux déjà présents sur les tuiles du même animal dans le même pâturage.
+    building:
+      title: Bâtiment (beige)
+      tag: Effet
+      text: >
+        Un effet, une seule fois, à la pose ; chaque type une seule fois par ville. **Marché** : prenez une tuile
+        bateau ou animaux dans un dépôt. **Menuiserie** : prenez un bâtiment. **Église** : prenez une mine, un monastère
+        ou un château. **Entrepôt** : vendez des marchandises. **Pension** : 4 ouvriers. **Banque** : 2 pièces d'argent.
+        **Hôtel de ville** : posez une autre tuile. **Tour de guet** : 4 points.
+    monastery:
+      title: Monastère (jaune)
+      tag: Effet
+      text: Une modification durable des règles ou un décompte de fin de partie, comme indiqué sur la tuile.
+    area:
+      title: Zone complétée
+      tag: Décompte
+      text: >
+        Une taille de 1 à 8 rapporte 1 / 3 / 6 / 10 / 15 / 21 / 28 / 36, plus le bonus de phase 10 / 8 / 6 / 4 / 2
+        (A–E). Premier à remplir toute une couleur : grande tuile bonus (5 / 6 / 7 points à 2 / 3 / 4 joueurs) ;
+        deuxième : petite tuile (2 / 3 / 4).

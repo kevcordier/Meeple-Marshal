@@ -1,0 +1,5 @@
+# German translation of the Border Posts module steps, keyed by the ids of modules/border-posts/setup.yml.
+steps:
+  duchies:
+    title: Herzogtümer der Grenzposten
+    text: Geben Sie jedem Spieler eines der Herzogtümer Nr. 11 (11a–11f), zufällig oder nach Wahl.

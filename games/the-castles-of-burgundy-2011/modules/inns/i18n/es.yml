@@ -1,0 +1,7 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  inns:
+    title: Las posadas
+    text: >
+      Deja aparte las 5 posadas. Al inicio de cada fase, pon una posada junto al depósito negro, encima de cualquier
+      posada que siga allí (las posadas no se retiran al final de una fase).

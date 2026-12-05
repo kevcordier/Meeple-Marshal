@@ -1,0 +1,18 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  team-boards:
+    title: Tableros de equipo
+    text: >
+      Formad 2 equipos de 2, con los compañeros sentados uno al lado del otro si es posible. Cada equipo toma un
+      ducado de equipo formado por 2 mitades: **12a1 + 12a2** (o el avanzado **12b** en el reverso) y pone un castillo
+      en el espacio central verde oscuro **1** (en el 12b, el equipo elige el espacio 1 o el 6).
+  team-material:
+    title: Material de los equipos
+    text: >
+      Cada equipo recibe **3 losetas de mercancía al azar** en sus espacios de almacén y **2 monedas de plata**; el
+      equipo A recibe **3 trabajadores** y el equipo B **5 trabajadores**, a la vista junto al tablero del equipo.
+      Cada jugador sigue tomando sus 2 dados, sus 2 marcadores (uno en la salida del marcador de puntuación) y su
+      loseta 100/200.
+  team-order:
+    title: Orden de turno
+    text: Apila los marcadores del puente para la primera ronda en el orden A1, B1, A2, B2 (A1 arriba, toma el dado blanco).

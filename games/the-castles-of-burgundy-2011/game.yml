@@ -1,0 +1,26 @@
+name: The Castles of Burgundy
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 84876
+# 2–4 players in the base game; the solo game (duchies 13A/13B) ships in the 2019 Ravensburger edition box.
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 90 }
+age: 12
+solo: true
+complexity: medium   # BGG weight 2.97
+melodiceUrl: null
+description: >
+  Dukes of 15th-century Burgundy roll two dice each turn to draft hex tiles
+  and grow their duchy: castles, mines, monasteries, ships, pastures and
+  towns. Trade, farm, build and research over five phases to score the most
+  victory points. By Stefan Feld (alea, 2011).
+# Facts from the BGG XML API (thing 84876). Publishers: original publisher only.
+released: 2011
+designers: [Stefan Feld]
+artists: [Julien Delval, Harald Lieske]
+publishers: [alea]
+tags: [dice, tile-placement, strategy, historical, animals, solo]
+relations: []
+# The rules follow the 2019 Ravensburger edition, whose box holds the base game and all the official mini-expansions
+# (extra tiles, Border Posts, White Castles, Inns, Trade Routes, Shields, Team Game, Solo Game). They are modelled as
+# setup choices (modules/<id>/, solo steps in setup.yml), not as expansions.
+expansions: []

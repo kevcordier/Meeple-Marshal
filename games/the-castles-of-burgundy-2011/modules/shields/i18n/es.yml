@@ -1,0 +1,13 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  shields-2p:
+    title: Los escudos
+    text: Baraja boca abajo los 18 escudos, pon 1 en el espacio de mercancía de cada depósito y luego dales la vuelta. Devuelve el resto a la caja.
+  shields-3p:
+    title: Los escudos
+    text: >
+      Baraja boca abajo los 18 escudos, pon 1 en el espacio de mercancía de los depósitos 1, 3 y 5 y 2 en los
+      depósitos 2, 4 y 6, y luego dales la vuelta. Devuelve el resto a la caja.
+  shields-4p:
+    title: Los escudos
+    text: Baraja boca abajo los 18 escudos, pon 2 en el espacio de mercancía de cada depósito y luego dales la vuelta. Devuelve el resto a la caja.

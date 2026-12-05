@@ -1,0 +1,10 @@
+steps:
+  cards-4p:
+    title: Routes commerciales
+    text: Mélangez les cartes route commerciale et distribuez-en 3 à chaque joueur, alignées dans un ordre aléatoire au-dessus de son duché.
+  cards-3p:
+    title: Routes commerciales
+    text: Mélangez les cartes route commerciale et distribuez-en 4 à chaque joueur, alignées dans un ordre aléatoire au-dessus de son duché.
+  cards-2p:
+    title: Routes commerciales
+    text: Mélangez les cartes route commerciale et distribuez-en 5 à chaque joueur, alignées dans un ordre aléatoire au-dessus de son duché.

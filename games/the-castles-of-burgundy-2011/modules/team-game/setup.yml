@@ -1,0 +1,19 @@
+steps:
+  - id: team-boards
+    title: Team boards
+    text: >
+      Form 2 teams of 2, teammates seated side by side if possible. Each team takes a team duchy made of 2 halves:
+      **12a1 + 12a2** (or the advanced **12b** on the back) and puts a castle on the central dark green **1** space
+      (on 12b, the team picks the 1 or the 6 space).
+    after: bonus-tiles
+  - id: team-material
+    title: Team material
+    text: >
+      Each team gets **3 random goods tiles** on its storage spaces and **2 silver coins**; team A gets **3 workers**,
+      team B **5 workers**, kept in view next to the team board. Each player still takes their 2 dice, 2 pieces (one
+      on the start of the score track) and their 100/200 tile.
+    after: bonus-tiles
+  - id: team-order
+    title: Turn order
+    text: Stack the bridge pieces for the first round in the order A1, B1, A2, B2 (A1 on top, takes the white die).
+    after: bonus-tiles

@@ -1,0 +1,5 @@
+# German translation of the White Castles module steps, keyed by the ids of modules/white-castles/setup.yml.
+steps:
+  shuffle:
+    title: Die weißen Burgen
+    text: Mischen Sie die 9 Plättchen der weißen Burgen in die Stapel, die zu ihrer Rückseite passen (Gebäude, Klöster oder schwarz).

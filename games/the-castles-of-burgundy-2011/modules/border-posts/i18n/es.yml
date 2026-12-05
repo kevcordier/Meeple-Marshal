@@ -1,0 +1,5 @@
+# Spanish translation of the module steps, keyed by the ids of setup.yml.
+steps:
+  duchies:
+    title: Ducados de Los puestos fronterizos
+    text: Da a cada jugador uno de los ducados n.º 11 (11a–11f), al azar o a elección.

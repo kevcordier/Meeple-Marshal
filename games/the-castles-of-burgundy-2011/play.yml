@@ -1,0 +1,112 @@
+# 5 phases (A–E) of 5 rounds each: 25 rounds. Turn order follows the bridge, not a rotation.
+rounds: 25
+rotateFirstPlayer: false
+
+turn:
+  - id: phase-start
+    title: Start of a phase (rounds 1, 6, 11, 16, 21)
+    text: >
+      Return the hex tiles left on the board to the box (not the goods). Refill the six depots and the black depot
+      with random tiles of the matching backs, then lay the phase's 5 goods tiles on the round spaces.
+      *Inns module:* put one inn next to the black depot (inns stay from phase to phase).
+  - id: roll
+    title: Roll
+    text: Everyone rolls their 2 dice at once; the starting player also rolls the white die.
+  - id: white-die
+    title: Goods to a depot
+    text: >
+      The starting player moves the next goods tile from the round spaces onto the depot shown by the white die.
+      The white die is then done for the round (it is never used for actions, nor changed with workers).
+    when: { players: { min: 2 } }
+  - id: solo-round
+    title: Solo round
+    text: >
+      Move the next goods tile onto the depot shown by the white die, then remove one hex tile from that depot
+      (top to bottom for depots 2, 3, 5, 6; left to right for 1 and 4; if empty, use the next depot clockwise).
+      Then take your 2 dice actions.
+    when: { players: { max: 1 } }
+  - id: turns
+    title: Player turns
+    text: >
+      In bridge order (front space first, top of a stack first), each player takes **one action per die**, in any
+      order, plus at most one purchase from the black depot.
+    when: { players: { min: 2 } }
+  - id: phase-end
+    title: End of a phase (every 5 rounds)
+    text: >
+      Each mine in your duchy pays 1 silver coin; apply end-of-phase monastery effects.
+      *Shields module:* first pay 1 silver per shield or lose it.
+  - id: game-end
+    title: End of the game (after phase E)
+    text: "Final scoring: 1 point per unsold goods tile and silver coin, 1 per 2 workers, plus scoring monasteries."
+    when: { players: { min: 2 } }
+  - id: solo-end
+    title: End of the solo game
+    text: You win if all 37 spaces of your duchy are filled by the end of round 25.
+    when: { players: { max: 1 } }
+
+actions:
+  - id: take-tile
+    title: Take a hex tile
+    tag: Die
+    text: Take one tile from the depot matching the die and put it on an empty storage space (discard one if all 3 are full).
+  - id: place-tile
+    title: Place a hex tile
+    tag: Die
+    text: >
+      Put a tile from your storage on an empty space of the same colour showing the die number, next to a tile
+      already placed. Resolve its effect at once.
+  - id: sell-goods
+    title: Sell goods
+    tag: Die
+    text: >
+      Sell the whole stack of the goods colour matching the die: 1 silver coin, plus 2 / 3 / 4 points per tile with
+      2 / 3 / 4 players. Sold tiles go face down on your sold-goods space.
+  - id: take-workers
+    title: Take 2 workers
+    tag: Die
+    text: "Any die result: take 2 worker chips."
+  - id: buy-black
+    title: Buy from the black depot
+    tag: Once per turn
+    text: Pay 2 silver coins to move a tile of the black depot to an empty storage space, at any time in your turn.
+  - id: use-workers
+    title: Use workers
+    tag: Free
+    text: Each worker spent changes a die by ±1 (1 and 6 wrap around).
+  - id: ship
+    title: Ship (blue)
+    tag: Effect
+    text: Take all goods of any depot (3 colours at most), then move one space forward on the bridge.
+  - id: castle
+    title: Castle (dark green)
+    tag: Effect
+    text: Take an extra action as if you had a die showing any number.
+  - id: mine
+    title: Mine (grey)
+    tag: Effect
+    text: No immediate effect; 1 silver coin at the end of each phase.
+  - id: livestock
+    title: Livestock (light green)
+    tag: Effect
+    text: Score the animals on the tile, plus those already on tiles of the same animal in the same pasture.
+  - id: building
+    title: Building (beige)
+    tag: Effect
+    text: >
+      One effect, once, when placed; each type only once per town. **Market**: take a ship or livestock tile from a
+      depot. **Carpenter's workshop**: take a building. **Church**: take a mine, monastery or castle.
+      **Warehouse**: sell goods. **Boarding house**: 4 workers. **Bank**: 2 silver coins. **Town hall**: place
+      another tile. **Watchtower**: 4 points.
+  - id: monastery
+    title: Monastery (yellow)
+    tag: Effect
+    text: A lasting rule change or an end-of-game scoring, as shown on the tile.
+  - id: area
+    title: Completed area
+    tag: Scoring
+    text: >
+      Size 1–8 scores 1 / 3 / 6 / 10 / 15 / 21 / 28 / 36, plus the phase bonus 10 / 8 / 6 / 4 / 2 (A–E).
+      First to fill a whole colour: large bonus tile (5 / 6 / 7 points for 2 / 3 / 4 players); second: small tile
+      (2 / 3 / 4).
+    when: { players: { min: 2 } }
