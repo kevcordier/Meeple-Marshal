@@ -366,3 +366,10 @@
 - Domain: Web
 - Status: resolved ([LRN-037](LEARNINGS.md))
 - Symptom: removing the `<title>` injected by `hooks.server.ts` once mounted left `document.title` empty.
+
+### BLK-038 — CI build failed: BGG badge asset never committed
+- Date: 2026-12-05
+- Domain: Web, CI
+- Status: resolved ([LRN-038](LEARNINGS.md))
+- Symptom: `pnpm build` failed in CI (main and the v0.0.3 release, deploy skipped): Rolldown could not resolve
+  `#lib/assets/powered-by-bgg.png`. Local builds passed because the file existed on disk.

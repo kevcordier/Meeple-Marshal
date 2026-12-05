@@ -8,5 +8,5 @@ coverage
 .DS_Store
 .vscode/
 Claude outputs/
-assets/
+/assets/
 *.log

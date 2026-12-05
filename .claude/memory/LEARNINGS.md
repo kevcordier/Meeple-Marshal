@@ -300,3 +300,8 @@
 - Fix: the root layout removes only the fallback `<meta name="description">`, the fallback `<title>` stays.
 - Lesson: in Svelte 5 a `<title>` in `<svelte:head>` sets `document.title`, which updates the first `<title>` element
   instead of adding one; never remove a `<title>` the page did not create itself.
+
+### LRN-038 — An unanchored ignore rule hides files in every folder of that name ([BLK-038](BLOCKERS.md))
+- Fix: `.gitignore` rule `assets/` → `/assets/` (root folder only); the badge is committed.
+- Lesson: a local build proves nothing about untracked files; before a release, check
+  `git status --short --ignored apps packages` or build from a clean clone.
