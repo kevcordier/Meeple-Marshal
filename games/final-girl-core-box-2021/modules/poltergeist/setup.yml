@@ -1,0 +1,10 @@
+# The Poltergeist (The Haunting of Creech Manor) — Carolyn and Mr. Floppy hide in the Item decks
+steps:
+  - id: poltergeist-items
+    title: Hide Carolyn and Mr. Floppy
+    text: >
+      Build the Item decks differently: take only **10** of the Location's Item cards and shuffle them. Set aside
+      one of them per Item deck, shuffle the rest with the **Carolyn** and **Mr. Floppy** Item cards and deal them
+      face down into equal piles. Then put one set-aside card face up on top of each pile: Carolyn and Mr. Floppy
+      must never start face up.
+    after: items

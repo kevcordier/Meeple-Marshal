@@ -1,0 +1,113 @@
+# Every Feature Film brings one Killer, one Location and two Final Girls: any Killer can be played at any Location.
+# A Killer or Location with its own rules or setup has a module folder (modules/<id>/).
+pools:
+  killers:
+    - { id: hans, name: "Hans, the Butcher", expansion: final-girl-the-happy-trails-horror-2021, description: "The Happy Trails Horror. A slow but brutal slasher, no special rules: a good first Killer." }
+    - { id: poltergeist, name: The Poltergeist, expansion: final-girl-the-haunting-of-creech-manor-2021, description: "The Haunting of Creech Manor. Cannot be harmed: win by finding Carolyn and escaping outside with her." }
+  locations:
+    - { id: camp-happy-trails, name: Camp Happy Trails, expansion: final-girl-the-happy-trails-horror-2021, description: "The Happy Trails Horror. A summer camp by the lake, no special rules: a good first Location." }
+    - { id: creech-manor, name: Creech Manor, expansion: final-girl-the-haunting-of-creech-manor-2021, description: "The Haunting of Creech Manor. A haunted house: one-way spaces, windows, a ladder, inside and outside spaces." }
+  final-girls:
+    - { id: laurie, name: Laurie, expansion: final-girl-the-happy-trails-horror-2021, description: "5 health." }
+    - { id: reiko, name: Reiko, expansion: final-girl-the-happy-trails-horror-2021, description: "6 health." }
+    - { id: alice, name: Alice, expansion: final-girl-the-haunting-of-creech-manor-2021, description: "4 health." }
+    - { id: selena, name: Selena, expansion: final-girl-the-haunting-of-creech-manor-2021, description: "6 health." }
+  modes:
+    - { id: normal, name: Normal, description: "Recommended for your first games." }
+    - { id: extreme, name: Extreme Horror Mode, description: "Reverse side of the Player board: harsher Horror track and only 5 Time per turn." }
+
+steps:
+  - id: killer
+    title: Killer
+    text: >
+      Take this Killer's board (the back of the Killer-side box cover) and its component tray out of its Feature
+      Film box. Read its rules sheet before playing.
+    choose: { pool: killers, count: 1 }
+
+  - id: location
+    title: Location
+    text: >
+      Take this Location's board (the back of the Location-side box cover) and its component tray. It may come
+      from another Feature Film than the Killer.
+    choose: { pool: locations, count: 1 }
+
+  - id: final-girl
+    title: Final Girl
+    text: >
+      Place this Final Girl card face up below the Player board, Victim Saved side showing. Final Girl cards are
+      kept in the Core Box and can face any Killer at any Location.
+    choose: { pool: final-girls, count: 1 }
+
+  - id: mode
+    title: Player board
+    text: Place the Player board on the side shown.
+    choose: { pool: modes, count: 1 }
+
+  - id: action-cards
+    title: Dice and Action cards
+    text: >
+      Set the 6 custom dice aside. Your starting hand is the **6 Zero Cost Action cards** (gold hourglass showing
+      0). Sort the other Action cards by name into piles and lay them out in two rows: this is the **Action
+      Tableau**.
+
+  - id: core-pieces
+    title: Core pieces
+    text: >
+      Keep the Victim meeples, the 3 Special Victim meeples, the 3 Victim Overflow boards with their tokens and
+      every other marker and token of the Core Box within reach.
+
+  - id: boards
+    title: Killer and Location boards
+    text: >
+      Place the Killer board above the Player board, and the Location board right of the Killer board.
+
+  - id: finale
+    title: Finale and Dark Power
+    text: >
+      Shuffle the Killer's Finale cards (upper-body back) and place 1 face down on its space of the Killer board.
+      Shuffle its Dark Power cards (lower-body back) and place 1 face down below it. Return the others to the
+      tray. For an epic challenge, use the Killer's **Epic Dark Power** (bloody border) instead.
+
+  - id: terror
+    title: Terror deck
+    text: >
+      Shuffle the Killer's and the Location's Terror cards together and deal **10** face down next to the
+      Location board: this is the Terror deck. Set the rest aside.
+
+  - id: items
+    title: Item decks
+    text: >
+      Shuffle the Location's Item cards, deal **3 piles of 4** face down above the Location board and turn the top
+      card of each pile face up. Return the rest to the tray.
+
+  - id: setup-card
+    title: Setup card
+    text: >
+      Draw 1 of the Location's Setup cards at random and keep it face up above the board. Place your Final Girl
+      meeple and one Killer meeple on the spaces it marks, and yellow Victims on the numbered spaces (as many as
+      the number shown). Return the other Setup cards.
+
+  - id: final-health
+    title: Final Health tokens
+    text: >
+      Mix the **9 black Final Health tokens** face down (+1 side up). **Without looking**, place one on the Killer
+      board's Final Health space and one on the Player board's. Put the other 7 back in the box, still unseen.
+
+  - id: health
+    title: Health
+    text: >
+      Fill both health tracks with Health markers up to the maximum health of the Killer board and of your Final
+      Girl card, the black token counting as 1 (Laurie, 5 health: the token plus 4 markers).
+
+  - id: tracks
+    title: Bloodlust, Time and Horror
+    text: >
+      Bloodlust marker at the bottom of the Killer's Bloodlust track. Time marker on the blue **6** (Extreme
+      Horror Mode: 5). The second Killer meeple becomes the Horror marker: put it on the Horror track at the
+      Killer's starting Horror Level (top-left corner of the Killer board).
+
+  - id: event
+    title: First Event
+    text: >
+      Shuffle the Location's Event cards face down next to its board. Draw the top one and resolve it. You are
+      ready to play.

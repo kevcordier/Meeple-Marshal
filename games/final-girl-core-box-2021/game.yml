@@ -1,0 +1,54 @@
+name: Final Girl Core Box
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 277659
+players: { min: 1, max: 1 }
+duration: { min: 20, max: 60 }
+age: 14
+solo: true           # solo-only game; the Killer is run by the rules and cards (no automa deck)
+complexity: medium   # BGG weight 2.77
+melodiceUrl: null
+website: https://vanrydergames.com/products/final-girl-core-box
+description: >
+  A solo horror-movie game: as the last survivor, play Action cards and push your luck on Horror Rolls to find
+  weapons, save Victims and destroy the Killer before it slays you. The Core Box needs at least one Feature Film
+  (a Killer and a Location). By Evan Derrick and A. J. Porfirio (Van Ryder Games, 2021).
+# Facts from the BGG XML API (thing 277659). Publishers: original publisher only.
+# Rules source: Core Box rulebook (©2020 Van Ryder Games) and the Feature Film rules sheets, read through RulesPal
+# (rulespal.com/final-girl/rulebook and its PDF, rulespal.com/final-girl-<film>/rulebook).
+# Feature Films of Series 1 to 4 only: promos (Paula, Meg, Julie, Jen, Iris, Bleeding Heart), character packs
+# (Carolyn's Revenge, Grandma's Grudge, Ursula's Faith, Elisabeth's Rebellion), the "Terror from…" vignettes and the
+# Bonus Features / Box of Props boxes are left out on purpose.
+released: 2021
+designers: [Evan Derrick, A. J. Porfirio]
+artists: [Scott Beavers, Evan Derrick, Tyler Johnson, Vladyslava Ladkova, Roland MacDonald, Tumo Mere]
+publishers: [Van Ryder Games]
+tags: [solo, horror, card-game, dice, hand-management, push-your-luck]
+relations: []        # implementation of Hostage Negotiator: read from BGG on sync
+# Every Feature Film is an expansion: it brings one Killer, one Location and two Final Girls.
+expansions:
+  # Series 1
+  - { slug: final-girl-the-happy-trails-horror-2021, name: "Final Girl: The Happy Trails Horror", bggId: 307683 }
+  - { slug: final-girl-the-haunting-of-creech-manor-2021, name: "Final Girl: The Haunting of Creech Manor", bggId: 307684 }
+  - { slug: final-girl-carnage-at-the-carnival-2021, name: "Final Girl: Carnage at the Carnival", bggId: 307686 }
+  - { slug: final-girl-slaughter-in-the-groves-2021, name: "Final Girl: Slaughter in the Groves", bggId: 307687 }
+  - { slug: final-girl-frightmare-on-maple-lane-2021, name: "Final Girl: Frightmare on Maple Lane", bggId: 310175 }
+  # Series 2
+  - { slug: final-girl-a-knock-at-the-door-2023, name: "Final Girl: A Knock at the Door", bggId: 354777 }
+  - { slug: final-girl-into-the-void-2023, name: "Final Girl: Into the Void", bggId: 354775 }
+  - { slug: final-girl-panic-at-station-2891-2023, name: "Final Girl: Panic at Station 2891", bggId: 354776 }
+  - { slug: final-girl-once-upon-a-full-moon-2023, name: "Final Girl: Once Upon a Full Moon", bggId: 354778 }
+  - { slug: final-girl-madness-in-the-dark-2023, name: "Final Girl: Madness in the Dark", bggId: 354779 }
+  # Series 3
+  - { slug: final-girl-the-killer-from-tomorrow-2025, name: "Final Girl: The Killer from Tomorrow", bggId: 401724 }
+  - { slug: final-girl-hell-to-pay-2025, name: "Final Girl: Hell to Pay", bggId: 401727 }
+  - { slug: final-girl-the-falconwood-files-2025, name: "Final Girl: The Falconwood Files", bggId: 401729 }
+  - { slug: final-girl-the-marrek-murders-2025, name: "Final Girl: The Marrek Murders", bggId: 401731 }
+  - { slug: final-girl-dont-make-a-sound-2025, name: "Final Girl: Don't Make a Sound", bggId: 401734 }
+  - { slug: final-girl-the-north-pole-nightmare-2023, name: "Final Girl: The North Pole Nightmare", bggId: 401763 }
+  # Series 4
+  - { slug: final-girl-a-demon-in-the-shadows-2025, name: "Final Girl: A Demon in the Shadows", bggId: 438604 }
+  - { slug: final-girl-a-rotten-harvest-2025, name: "Final Girl: A Rotten Harvest", bggId: 438601 }
+  - { slug: final-girl-bad-times-at-buddyland-2025, name: "Final Girl: Bad Times at Buddyland", bggId: 438599 }
+  - { slug: final-girl-shriek-2025, name: "Final Girl: Shriek", bggId: 438600 }
+  - { slug: final-girl-the-green-terror-2026, name: "Final Girl: The Green Terror", bggId: 438602 }
+  - { slug: final-girl-the-raptor-games-2026, name: "Final Girl: The Raptor Games", bggId: 464502 }

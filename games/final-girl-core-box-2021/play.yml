@@ -1,0 +1,102 @@
+# Game aids for one turn of Final Girl (5 phases). Play until the Killer or the Final Girl is dead.
+rotateFirstPlayer: false
+
+turn:
+  - id: action
+    title: 1. Action phase
+    text: >
+      Play Action cards one at a time, each with a Horror Roll, and pay their Time. The phase ends when you stop,
+      run out of cards, a card ends it, or Time drops **below 0**.
+  - id: planning
+    title: 2. Planning phase
+    text: >
+      Spend Time left to buy Action cards from the Tableau (never ones played or discarded since the last Planning
+      phase, never more than 10 in hand). Zero Cost cards are free. Reset Time to **6** (Extreme Horror Mode: 5),
+      then put the played and discarded cards back into the Tableau.
+  - id: killer
+    title: 3. Killer phase
+    text: >
+      Resolve the Killer Action of the Finale card (Minion Action too, if any). Unless the Finale is revealed,
+      draw the top Terror card and resolve it top to bottom.
+  - id: panic
+    title: 4. Panic phase
+    text: >
+      Only if a Victim died this turn: roll a die for each Victim in the Killer's space (or a Minion's) and move it
+      along the path showing that number; no matching number, it stays.
+  - id: upkeep
+    title: 5. Upkeep phase
+    text: >
+      Terror deck empty: reveal the Finale (and the Dark Power if still hidden). Resolve upkeep effects of Events,
+      Items and special rules. You may rearrange your hands and backpack.
+
+actions:
+  - id: horror-roll
+    title: Horror Roll
+    tag: Dice
+    text: >
+      Roll as many dice as the Horror Level shows (at least 1). **5–6** = success. **3–4** = partial: discard 2
+      Action cards to turn it into a success (once per die). Resolve the 2+ successes, 1 success or failure line.
+  - id: adrenaline
+    title: Adrenaline Rush
+    tag: Dice
+    text: >
+      +1 die to every Horror Roll while you or the Killer is down to the Final Health token alone (+2 if both are).
+  - id: gain-time
+    title: Discard for Time
+    tag: Free
+    text: Before the Action phase ends, discard any number of Action cards for **+1 Time** each.
+  - id: move
+    title: Move with Victims
+    tag: Movement
+    text: >
+      Move to adjacent (connected) spaces. When leaving a space, up to **2 Victims** may follow you, but never
+      into the Killer's space. Passing through the Killer's space is free.
+  - id: save
+    title: Save Victims
+    tag: Victims
+    text: >
+      On an Exit space during the Action phase (even passing through), save the Victims there: put them on your
+      Final Girl card and take each covered reward. All spaces covered: flip the card for the Ultimate Ability.
+  - id: search
+    title: Search
+    tag: Items
+    text: >
+      On a Search space, play a Search card to draw from that space's Item deck. Unkept cards go on top face up or
+      at the bottom face down. Two hands, one item each (two-handed items take both); the backpack is unlimited
+      but hand items do not work from it.
+  - id: attack
+    title: Attack the Killer
+    tag: Combat
+    text: >
+      In the Killer's space (or at a weapon's exact range), play an attack card. If it deals 1+ damage, add one
+      weapon's Damage Modifier. Minor Dark Power health markers go first.
+  - id: react
+    title: Reaction cards
+    tag: Combat
+    text: >
+      Blue Action cards are played only when the Killer attacks you: one card per attack, several cards on the
+      same attack allowed. They never stop unpreventable health loss nor protect Victims.
+  - id: final-health
+    title: Final Health token
+    tag: Health
+    text: >
+      Damage left with only the black token: reveal it. Blank = dead. Health on the back = back to life with that
+      health (white token), excess damage ignored, the current phase ends at once. The white token is the last.
+  - id: bloodlust
+    title: Bloodlust
+    tag: Killer
+    text: >
+      +1 each time a Victim dies or on the Bloodlust icon. Apply the row's special effect and read the new
+      Movement and Attack values. At the top, each further increase triggers the final effect.
+  - id: horror-limits
+    title: Horror track ends
+    tag: Horror
+    text: >
+      Horror cannot go past either end: lowering it below the bottom gains **1 Time**, raising it above the top
+      raises **Bloodlust by 1** instead.
+  - id: ambiguity
+    title: Game ambiguity
+    tag: Rule
+    text: >
+      Pick one rule before playing: worst outcome for you (Infinite Evil), most realistic (Abject Realism) or
+      funniest (Never-ending Hilarity).

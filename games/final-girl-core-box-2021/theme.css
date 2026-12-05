@@ -1,0 +1,6 @@
+[data-game='final-girl-core-box-2021'] {
+  --game-accent: #8e0e14;           /* blood red of the VHS-style box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f6ecea;          /* pale, bloodless tint */
+  --game-font-title: Impact, 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}
