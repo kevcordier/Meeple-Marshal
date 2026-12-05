@@ -223,6 +223,11 @@ export class MemoryLibraryStore extends LibraryStore {
     this.data.set(username, { ...lib, manual: structuredClone(manual), favorites: [...favorites] });
   }
 
+  async saveFavorites(username: string, favorites: string[]) {
+    const lib = this.data.get(username) ?? emptyLibrary(username);
+    this.data.set(username, { ...lib, favorites: [...favorites] });
+  }
+
   async deleteLibrary(username: string) {
     this.data.delete(username);
   }

@@ -1109,3 +1109,9 @@
 - Update: full sign-in verified by the user in a browser on the Cloud Run URL (mail received, session cookie OK).
 - Update (CD): GCP side created (service account, roles, WIF pool/provider, binding: all commands OK); `ci.yml` parses
   (jobs check + deploy). Not checked: a real run on GitHub (nothing pushed yet).
+
+### 2026-12-05 — Rebase of feat/favorites-library-end-game onto main (conflicts)
+- Kept main's library API (atomic `updateLists`, `libraries.favorites` text[]); took the branch's ⋮ `GameActionsMenu`,
+  i18n keys and shared `OwnedRequest` / `FavoriteRequest`; branch ADR renumbered ADR-047.
+- pnpm build ✅ · pnpm test ✅ (309) · pnpm check ✅ (0 errors, 2 pre-existing warnings) · api e2e ✅ (19) · api lint ✅.
+- Not checked: the menu in a real browser.

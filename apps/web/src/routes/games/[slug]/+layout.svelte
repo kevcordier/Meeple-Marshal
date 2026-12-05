@@ -1,10 +1,15 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import type { Library } from '@ubc/shared';
+	import { api } from '#lib/api.ts';
+	import GameActionsMenu from '#lib/components/GameActionsMenu.svelte';
 	import ComplexityLevel from '#lib/components/ComplexityLevel.svelte';
 	import GameDescription from '#lib/components/GameDescription.svelte';
 	import GameFacts from '#lib/components/GameFacts.svelte';
 	import { i18n, t, tn } from '#lib/i18n/index.svelte.ts';
 	import { loadSession } from '#lib/session.ts';
+	import { user } from '#lib/user.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -34,6 +39,18 @@
 		void page.url.href;
 		inProgress = !!loadSession(game.slug);
 	});
+	/** The player's library, for the favourite and "My library" actions of the ⋮ menu */
+	let library = $state<Library>();
+	$effect(() => {
+		const owner = user.owner;
+		library = undefined;
+		if (owner) api().library(owner).then((lib) => (library = lib), () => {});
+	});
+	/** The game in progress was ended from the ⋮ menu: leave the game screen, which still holds it */
+	function ended() {
+		inProgress = false;
+		if (playing) goto(base);
+	}
 </script>
 
 <svelte:head>
@@ -47,6 +64,7 @@
 		<a href={base} class="back" aria-label={t('game.backToSheet')}>←</a>
 		<h1 lang={game.locale}>{game.name}</h1>
 		<a class="button ghost" href={melodiceUrl} target="_blank" rel="noopener">{t('game.melodice')}</a>
+		<GameActionsMenu id={game.slug} name={game.name} {library} onlibrary={(lib) => (library = lib)} onend={ended} />
 	</header>
 	{:else}
 	<header class:with-cover={!!cover}>
@@ -59,7 +77,10 @@
 			<div class="row title">
 				<h1 lang={game.locale}>{game.name}</h1>
 				{#if !expansion}
-					<a class="button" href="{base}/play">{inProgress ? t('game.continueGame') : t('game.newGame')}</a>
+					<div class="row">
+						<a class="button" href="{base}/play">{inProgress ? t('game.continueGame') : t('game.newGame')}</a>
+						<GameActionsMenu id={game.slug} name={game.name} {library} onlibrary={(lib) => (library = lib)} onend={ended} />
+					</div>
 				{/if}
 			</div>
 			<p class="muted">

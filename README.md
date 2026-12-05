@@ -92,8 +92,8 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 | GET | `/api/games/:slug/automa/deck?expansions=&module=&players=` | Shuffled automa deck (or the `flipDeck` definition); `module`: the automa a scenario module brings; `players` (default 1): cards are kept by their `when` |
 | GET | `/api/library/:username` | Library (BGG + manual selection), read from the database only (`games`) |
 | POST | `/api/library/:username/sync` | Import the BGG collection, with the full BGG data of every game and expansion |
-| PUT | `/api/library/:username/games/:slug` | `{ owned, expansions? }` |
-| PUT | `/api/library/:username/favorites/:id` | `{ favorite }`: marks a game (`LibraryItem.id`, owned or not) as a favourite or unmarks it; the library's `favorites` lists their ids |
+| PUT | `/api/library/:username/games/:slug` | `{ owned, expansions? }`: add/remove any game (supported or BGG-only) by hand |
+| PUT | `/api/library/:username/favorites/:id` | `{ favorite }`: mark/unmark a game as a favourite (owned or not) |
 | GET | `/api/bgg/items` | Every BGG game of `games` the app does not support (imported or synced), best rank first |
 | GET | `/api/bgg/items/:bggId` | A game or expansion of `games` (supported by the app or not), with its full BGG data (`bgg`: description, credits, categories, families, ratings…) and its related games (`relations`); 404 when unknown |
 | POST | `/api/bgg/imports` | Admins only: start importing a BGG game into `games` (`{ bggId }`, 202 + job; 401 / 403) |

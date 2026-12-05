@@ -753,3 +753,16 @@
 - Update (CD trigger): deploy on a published GitHub release instead of every push on `main` (`release: published`
   trigger, `deploy` job only for that event). The WIF provider condition now requires `event_name == 'release'` and a
   `refs/tags/` ref, so no other event can get deploy credentials.
+
+### ADR-047 — Favourites, "My library" by hand for any game, ⋮ game menu
+- Context: games could only be added to the library by hand when the app supports them, the "I own it" checkbox was
+  gone from the game list, there were no favourites, and a game in progress could only be abandoned from its Play page.
+- Decision: `libraries.favorites` (text[], default `{}`) holds favourite game ids, served as
+  `Library.favorites`; `PUT /api/library/:username/favorites/:id` `{ favorite }` (any `games` row of kind `game`,
+  owned or not; merged by `moveOwner`). `setManual` accepts any game row of kind `game` (BGG-only games included;
+  hand-picked expansions stay for supported games). Web: `GameActionsMenu.svelte` ("⋮", `role="menu"`) on every card
+  of `GameBrowser` and in the game page header: favourite, add to / remove from My library (disabled for a game owned
+  on BGG: only a sync removes it), and "End the game in progress" when a `GameSession` is saved in the browser — it
+  discards it (after a confirm) without recording a play. The game list gets a "Favorites" filter and badges.
+- Consequences: + favourites and manual ownership work for every game. − a database needs `pnpm db:push` for the new
+  column (additive, no data move); favourites of a game that later loses its row stay in the list until unmarked.

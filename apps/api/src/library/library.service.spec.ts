@@ -730,7 +730,7 @@ describe('LibraryService', () => {
     expect(() => assertExpansions(updated, [exp])).toThrow();
   });
 
-  it('only adds a seeded game to the manual selection', async () => {
+  it('only adds a game of the database to the manual selection', async () => {
     const { games, service } = setup();
     await expect(service.setManual('kevin', slug, true)).rejects.toMatchObject({ key: 'gameNotFound', status: 404 });
     await service.syncCatalog(games.all());

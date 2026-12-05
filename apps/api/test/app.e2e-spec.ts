@@ -93,14 +93,16 @@ describe('API (e2e)', () => {
     expect(lib.body.ownedExpansions).toEqual({ [slug]: [exp] });
   });
 
-  it('marks and unmarks a favourite game, validating the body', async () => {
+  it('marks a game as a favourite then unmarks it', async () => {
     const server = app.getHttpServer();
-    await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: 'yes' }).expect(400);
+    const added = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: true }).expect(200);
+    expect(added.body.favorites).toEqual([slug]);
+    expect(added.body.items).toEqual([]);
+    expect((await request(server).get('/api/library/fan').expect(200)).body.favorites).toEqual([slug]);
+    const removed = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: false }).expect(200);
+    expect(removed.body.favorites).toEqual([]);
     await request(server).put('/api/library/fan/favorites/nope').send({ favorite: true }).expect(404);
-    const on = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: true }).expect(200);
-    expect(on.body.favorites).toEqual([slug]);
-    const off = await request(server).put(`/api/library/fan/favorites/${slug}`).send({ favorite: false }).expect(200);
-    expect(off.body.favorites).toEqual([]);
+    await request(server).put(`/api/library/fan/favorites/${slug}`).send({}).expect(400);
   });
 
   it('returns 404 for a BGG game the app does not know', async () => {

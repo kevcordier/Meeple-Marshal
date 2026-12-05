@@ -1,7 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Put } from '@nestjs/common';
 import { GamesService } from '../games/games.service.js';
 import { z } from 'zod';
-import { GAME_RELATION_TYPES, type Locale } from '@ubc/shared';
+import { type FavoriteRequest, GAME_RELATION_TYPES, type Locale, type OwnedRequest } from '@ubc/shared';
 import { AuthService } from '../auth/auth.service.js';
 import { SessionToken } from '../auth/session.js';
 import { AppException, Lang } from '../common/i18n.js';
@@ -22,9 +22,9 @@ const relationBody = z
 const manualBody = z.object({
   owned: z.boolean(),
   expansions: z.array(z.string()).optional(),
-});
+}) satisfies z.ZodType<OwnedRequest>;
 
-const favoriteBody = z.object({ favorite: z.boolean() });
+const favoriteBody = z.object({ favorite: z.boolean() }).strict() satisfies z.ZodType<FavoriteRequest>;
 
 /** `:username` is a BGG username (anonymous library) or `@me` (the signed-in account) */
 @Controller('library/:username')

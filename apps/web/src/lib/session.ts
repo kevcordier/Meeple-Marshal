@@ -132,6 +132,18 @@ export const humanCount = (s: Pick<GameSession, 'players' | 'bots'>) => s.player
 export const loadSession = (slug: string) => read<GameSession>(sessionKey(slug));
 export const saveSession = (session: GameSession) => write(sessionKey(session.slug), session);
 export const clearSession = (slug: string) => write(sessionKey(slug), undefined);
+/** Game ids (`slug`) with a game saved in this browser */
+export function sessionSlugs(): string[] {
+	if (!browser) return [];
+	const prefix = sessionKey('');
+	try {
+		return Object.keys(localStorage)
+			.filter((k) => k.startsWith(prefix))
+			.map((k) => k.slice(prefix.length));
+	} catch {
+		return [];
+	}
+}
 export const sessionPhase = (s: GameSession): SessionPhase => s.phase ?? 'playing';
 
 /** Names of the last game started, to prefill the next one */
