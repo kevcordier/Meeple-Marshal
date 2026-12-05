@@ -1198,3 +1198,30 @@
 - SQL migration run on a throwaway database of the local Postgres (fixture: duplicates, slugless row, catalogue and
   non-catalogue expansions): expected result, second run is a no-op. `DrizzleLibraryStore` not run against Postgres
   (the dev database was left untouched); not checked in a browser.
+
+### 2026-12-05 — Mobile header
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API untouched.
+- Browser at 375×812: no horizontal scroll (page was 599px wide before), bottom tab bar fixed, language selector in the
+  footer. 1280px: header unchanged. Not checked on a real iPhone (safe-area inset) nor signed in.
+
+### 2026-12-05 — Mobile game list toolbar
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser at 375px (fr, de): filters on one scrollable line, search full width, two equal action buttons, sort row
+  under a divider; no horizontal page scroll. 1280px: unchanged. Not checked signed in (library page with BGG form).
+
+### 2026-12-05 — Sort direction in the select
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser (fr, 375px): 14 options (7 keys × ↑/↓); "Nom ↓" lists Wingspan first and is saved in `mm:gameSort`.
+
+### 2026-12-05 — Fewer sort options
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser (fr): options are BGG rank, Popularity, Name ↑/↓, Year ↑/↓; a saved `complexity` sort falls back to BGG rank.
+
+### 2026-12-05 — Setup nav above the mobile tab bar
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Not checked in a browser.
+
+### 2026-12-05 — BLK-041 game menu on phones
+- `pnpm build`: OK. `pnpm test`: 312 passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser 375px: game page popup left 8px / right 248px (was off screen); list card popup untouched (no shift).
+  No automated test: the web app has no component test setup.

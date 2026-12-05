@@ -381,3 +381,17 @@
 - Symptom: since ubc-web-00007 (v0.0.4), any visitor with an owner (signed in or BGG username) sent ~250 req/min to
   `/api/library/@me` from the home page; the web service queued them (17 s latency), other API calls (`/api/games`)
   took ~15 s and the page stayed blank / errored.
+
+### BLK-040 — Setup step buttons hidden under the mobile tab bar
+- Date: 2026-12-05
+- Domain: Web
+- Status: resolved ([LRN-040](LEARNINGS.md))
+- Symptom: under 640px the new fixed bottom tab bar (`+layout.svelte`, z-index 10) covered the sticky Previous/Next
+  bar of `SetupChecklist.svelte` (`bottom: 0.5rem`, z-index 1) while scrolling a setup. Found in code review.
+
+### BLK-041 — Game "⋮" menu cut off on the left on phones
+- Date: 2026-12-05
+- Domain: Web
+- Status: resolved ([LRN-041](LEARNINGS.md))
+- Symptom: on the game page (375px) the `GameActionsMenu` popup, right-aligned on its button and 15rem wide, started
+  off screen on the left ("☆ Ajouter aux favoris" cut). Reported by the user with a screenshot.

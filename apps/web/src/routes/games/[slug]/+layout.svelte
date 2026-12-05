@@ -146,6 +146,11 @@
 	header { margin-bottom: 1.25rem; }
 	header.compact { flex-wrap: nowrap; }
 	.compact h1 { flex: 1; font-size: 1.5rem; }
+	/* Phones: back arrow and title fill the first line, Melodice and the menu go to the next one */
+	@media (max-width: 640px) {
+		header.compact { flex-wrap: wrap; }
+		.compact h1 { flex-basis: calc(100% - 3rem); }
+	}
 	.back { text-decoration: none; font-size: 1.5rem; line-height: 1; padding: 0.2rem 0.4rem; }
 	header.with-cover {
 		display: grid;

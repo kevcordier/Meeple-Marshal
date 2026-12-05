@@ -32,6 +32,8 @@
 	let inProgress = $state(false);
 	let root = $state<HTMLElement>();
 	let toggle = $state<HTMLButtonElement>();
+	/** Pixels the popup moves right when, aligned on the button's right edge, it would leave the screen on the left */
+	let shift = $state(0);
 
 	const item = $derived(id ? library?.items.find((i) => (i.slug ?? i.id) === id) : undefined);
 	const favorite = $derived(!!id && !!library?.favorites.includes(id));
@@ -41,7 +43,9 @@
 		inProgress = !!id && !!loadSession(id);
 		open = true;
 		error = '';
+		shift = 0;
 		await tick();
+		shift = Math.max(0, 8 - (root?.querySelector('.popup')?.getBoundingClientRect().left ?? 8));
 		root?.querySelector<HTMLElement>('[role="menuitem"]:not([disabled])')?.focus();
 	}
 
@@ -108,7 +112,7 @@
 	>
 	{#if open}
 		<!-- svelte-ignore a11y_interactive_supports_focus -->
-		<div class="popup card" role="menu" tabindex="-1" aria-label={t('gameMenu.open', { name })} {onkeydown}>
+		<div class="popup card" style:translate={shift ? `${shift}px` : undefined} role="menu" tabindex="-1" aria-label={t('gameMenu.open', { name })} {onkeydown}>
 			{#if canEdit}
 				<button type="button" role="menuitem" disabled={busy} onclick={toggleFavorite}>
 					{t(favorite ? 'gameMenu.removeFavorite' : 'gameMenu.addFavorite')}

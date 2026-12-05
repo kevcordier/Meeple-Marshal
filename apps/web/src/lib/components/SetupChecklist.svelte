@@ -183,4 +183,8 @@
 		background: color-mix(in srgb, var(--accent) 15%, transparent);
 		color: var(--accent);
 	}
+	/* Phones: stay above the fixed bottom tab bar of the layout (48px + safe area) */
+	@media (max-width: 640px) {
+		.nav { bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+	}
 </style>

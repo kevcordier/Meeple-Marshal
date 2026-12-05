@@ -311,3 +311,12 @@
 - Lesson: `x.count++` reads `$state` too; any shared helper called synchronously from an `$effect` must `untrack`
   its own state updates, or the effect reruns on every change of it (here: each request end restarted the fetch).
   Check the network tab for repeated calls after touching code reachable from an `$effect`.
+
+### LRN-040 — A fixed bottom bar must be cleared by every sticky-bottom element ([BLK-040](BLOCKERS.md))
+- Fix: `SetupChecklist.svelte` `.nav` gets `bottom: calc(3.5rem + env(safe-area-inset-bottom))` under 640px.
+- Lesson: before adding a fixed bar, grep `position: sticky` / `bottom:` across components and offset each one.
+
+### LRN-041 — Clamp a popup to the screen instead of flipping its side ([BLK-041](BLOCKERS.md))
+- Flipping to left-aligned just moved the overflow to the right edge: on a phone a button in the middle of the screen
+  has room on neither side. `GameActionsMenu` now measures the popup on open and shifts it right by what it lacks
+  (`translate`), so it stays on screen wherever the button is.

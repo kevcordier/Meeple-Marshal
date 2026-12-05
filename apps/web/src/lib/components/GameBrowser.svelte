@@ -18,7 +18,6 @@
   import { sessionSlugs } from "#lib/session.ts";
   import { user } from "#lib/user.svelte.ts";
   import {
-    complexityRank,
     eligible,
     hasCriteria,
     pickOptions,
@@ -205,23 +204,17 @@
    * Sort of the list; unknown values always go last, ties are broken by name. Popularity: the score of the chosen
    * rolling window (0 without activity), ties broken by BGG rank (unranked last) then by name.
    */
-  type SortKey =
-    | "rank"
-    | "popularity"
-    | "name"
-    | "year"
-    | "players"
-    | "duration"
-    | "complexity";
-  const SORT_KEYS: SortKey[] = [
-    "rank",
-    "popularity",
-    "name",
-    "year",
-    "players",
-    "duration",
-    "complexity",
+  type SortKey = "rank" | "popularity" | "name" | "year";
+  /** Rank and popularity only make sense best first; name and year go both ways */
+  const SORT_OPTIONS: { key: SortKey; desc: boolean }[] = [
+    { key: "rank", desc: false },
+    { key: "popularity", desc: true },
+    { key: "name", desc: false },
+    { key: "name", desc: true },
+    { key: "year", desc: false },
+    { key: "year", desc: true },
   ];
+  const twoWays = (key: SortKey) => SORT_OPTIONS.filter((o) => o.key === key).length > 1;
   const SORT_STORAGE = "mm:gameSort";
   type Sort = { key: SortKey; desc: boolean; period: PopularityPeriod };
   function loadSort(): Sort {
@@ -229,7 +222,8 @@
       const saved = browser
         ? JSON.parse(localStorage.getItem(SORT_STORAGE) ?? "null")
         : null;
-      if (saved && SORT_KEYS.includes(saved.key))
+      // A sort no longer offered (removed key or direction) falls back to the default
+      if (saved && SORT_OPTIONS.some((o) => o.key === saved.key && o.desc === !!saved.desc))
         return {
           key: saved.key,
           desc: !!saved.desc,
@@ -243,9 +237,11 @@
     return { key: "rank", desc: false, period: "week" };
   }
   let sort = $state(loadSort());
-  /** Most popular first when the popularity sort is chosen */
-  function changeSortKey() {
-    if (sort.key === "popularity") sort.desc = true;
+  /** The select holds key and direction together, as `<key>:asc` or `<key>:desc` */
+  function changeSort(e: Event) {
+    const [key, dir] = (e.currentTarget as HTMLSelectElement).value.split(":");
+    sort.key = key as SortKey;
+    sort.desc = dir === "desc";
   }
 
   /** Popularity scores of the chosen window, by game id; loaded with the popularity sort only */
@@ -286,12 +282,6 @@
       }
       case "year":
         return i.year || undefined;
-      case "players":
-        return i.maxPlayers ?? i.minPlayers;
-      case "duration":
-        return i.playingTime ?? i.maxPlayTime ?? i.minPlayTime;
-      case "complexity":
-        return i.weight ? complexityRank(i.weight) : undefined;
       default:
         return undefined;
     }
@@ -505,15 +495,17 @@
 <div class="row heading">
   <h2>{t("library.games")} <span class="muted">({visible.length})</span></h2>
   {#if library}
-    <div class="row" role="group" aria-label={t("library.games")}>
+    <div class="row filters" role="group" aria-label={t("library.games")}>
       {#each FILTERS as f (f)}
         <button
           type="button"
           class:ghost={filter !== f}
           aria-pressed={filter === f}
+          aria-label={f === "favorites" ? t("library.filter.favorites") : undefined}
+          title={f === "favorites" ? t("library.filter.favorites") : undefined}
           onclick={() => (filter = f)}
         >
-          {t(`library.filter.${f}`)}
+          {f === "favorites" ? "★" : t(`library.filter.${f}`)}
         </button>
       {/each}
     </div>
@@ -569,35 +561,6 @@
   <button type="button" disabled={!visible.length} onclick={pickForMe}
     >{t("library.pickForMe")}</button
   >
-  <div class="row sort-bar">
-    <label class="row sort">
-      {t("library.sortBy")}
-      <select bind:value={sort.key} onchange={changeSortKey}>
-        {#each SORT_KEYS as key (key)}
-          <option value={key}>{t(`library.sort.${key}`)}</option>
-        {/each}
-      </select>
-    </label>
-    {#if sort.key === "popularity"}
-      <label class="row sort">
-        {t("library.popularityPeriod")}
-        <select bind:value={sort.period}>
-          {#each POPULARITY_PERIODS as period (period)}
-            <option value={period}>{t(`library.period.${period}`)}</option>
-          {/each}
-        </select>
-      </label>
-    {/if}
-    <button
-      type="button"
-      class="ghost"
-      aria-label={t(sort.desc ? "library.sortDesc" : "library.sortAsc")}
-      title={t(sort.desc ? "library.sortDesc" : "library.sortAsc")}
-      onclick={() => (sort.desc = !sort.desc)}
-    >
-      {sort.desc ? "↓" : "↑"}
-    </button>
-  </div>
 </div>
 
 {#if criteriaOpen}
@@ -605,6 +568,29 @@
     <PickCriteriaFields bind:criteria {options} heading={false} />
   </div>
 {/if}
+
+<div class="row sort-bar">
+  <label class="row sort">
+    {t("library.sortBy")}
+    <select value="{sort.key}:{sort.desc ? 'desc' : 'asc'}" onchange={changeSort}>
+      {#each SORT_OPTIONS as { key, desc } (`${key}:${desc}`)}
+        <option value="{key}:{desc ? 'desc' : 'asc'}"
+          >{t(`library.sort.${key}`)}{twoWays(key) ? (desc ? " ↓" : " ↑") : ""}</option
+        >
+      {/each}
+    </select>
+  </label>
+  {#if sort.key === "popularity"}
+    <label class="row sort">
+      {t("library.popularityPeriod")}
+      <select bind:value={sort.period}>
+        {#each POPULARITY_PERIODS as period (period)}
+          <option value={period}>{t(`library.period.${period}`)}</option>
+        {/each}
+      </select>
+    </label>
+  {/if}
+</div>
 
 {#if picked}
   {@const game = picked.game}
@@ -774,9 +760,8 @@
   .sort select {
     font-size: 1rem;
   }
-  /* The sort controls always start a new line under the search */
   .sort-bar {
-    flex-basis: 100%;
+    margin-bottom: 0.75rem;
   }
   .combobox {
     position: relative;
@@ -786,6 +771,28 @@
   }
   .search {
     width: 100%;
+  }
+  /* Phones: one line per group — filters, search, actions, sort */
+  @media (max-width: 640px) {
+    .heading { row-gap: 0.25rem; }
+    .heading h2 { margin-bottom: 0; }
+    /* Filters scroll sideways on one line instead of wrapping, edge to edge of the page padding */
+    .filters {
+      flex: 0 0 calc(100% + 2.5rem);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -1.25rem;
+      padding: 0.25rem 1.25rem;
+    }
+    .filters button { flex: none; white-space: nowrap; padding: 0.3rem 0.8rem; font-size: 0.9rem; }
+    /* Stretch: the two action buttons keep one height when a label wraps */
+    .toolbar { row-gap: 0.6rem; align-items: stretch; }
+    .combobox { flex-basis: 100%; max-width: none; }
+    .toolbar > button { flex: 1; }
+    .sort-bar { padding-top: 0.6rem; border-top: 1px solid var(--border); }
+    .sort-bar > .sort:first-child { flex: 1; }
+    .sort-bar select { flex: 1; }
   }
   .suggestions {
     position: absolute;

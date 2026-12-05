@@ -26,9 +26,7 @@
 	const links = $derived([
 		{ href: '/', label: t('nav.search') },
 		{ href: '/library', label: t('nav.library') },
-		{ href: '/history', label: t('nav.history') },
-		// Importing BGG games is for admins only (the API refuses the others)
-		...(user.account?.role === 'admin' ? [{ href: '/import', label: t('nav.import') }] : [])
+		{ href: '/history', label: t('nav.history') }
 	]);
 
 	// Session check; a signed-in user gets the language saved in the account
@@ -71,27 +69,37 @@
 	<meta name="twitter:card" content={page.data.seo?.image ? 'summary_large_image' : 'summary'} />
 </svelte:head>
 
+{#snippet localeSelect(className: string)}
+	<select class={className} aria-label={t('nav.language')} value={i18n.locale} onchange={changeLocale}>
+		{#each LOCALES as locale (locale)}
+			<option value={locale} lang={locale}>{LOCALE_NAMES[locale]}</option>
+		{/each}
+	</select>
+{/snippet}
+
+{#snippet accountIcon()}
+	<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+{/snippet}
+
 <LoadingBar />
 
 <header>
-	<a class="brand" href="/"><img src={logo} alt="" width="32" height="32" />MeepleMarshal</a>
+	<a class="brand" href="/" aria-label="MeepleMarshal"><img src={logo} alt="" width="32" height="32" /><span>MeepleMarshal</span></a>
 	<nav>
 		{#each links as link (link.href)}
 			<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
 		{/each}
 	</nav>
 	<GlobalSearch />
-	<select class="locale" aria-label={t('nav.language')} value={i18n.locale} onchange={changeLocale}>
-		{#each LOCALES as locale (locale)}
-			<option value={locale} lang={locale}>{LOCALE_NAMES[locale]}</option>
-		{/each}
-	</select>
+	{@render localeSelect('locale header-locale')}
 	{#if user.account}
-		<a class="account" href="/account" aria-current={page.url.pathname === '/account' ? 'page' : undefined}>
-			{user.account.email}
+		<a class="account" href="/account" aria-label={user.account.email} aria-current={page.url.pathname === '/account' ? 'page' : undefined}>
+			{@render accountIcon()}<span>{user.account.email}</span>
 		</a>
 	{:else if user.ready}
-		<a class="account" href="/login?next={encodeURIComponent(page.url.pathname)}">{t('nav.signIn')}</a>
+		<a class="account" href="/login?next={encodeURIComponent(page.url.pathname)}" aria-label={t('nav.signIn')}>
+			{@render accountIcon()}<span>{t('nav.signIn')}</span>
+		</a>
 	{/if}
 </header>
 
@@ -108,8 +116,12 @@
 		<a href="https://boardgamegeek.com/using_the_xml_api" target="_blank" rel="noopener noreferrer">{t('footer.terms')}</a>
 	</p>
 	<p>{t('footer.rights')}</p>
+	<!-- Importing BGG games is for admins only (the API refuses the others) -->
+	{#if user.account?.role === 'admin'}<p><a href="/import">{t('nav.import')}</a></p>{/if}
 	<p><a href="https://ko-fi.com/frisoty" target="_blank" rel="noopener noreferrer">{t('footer.support')}</a></p>
 	<p>© {new Date().getFullYear()} {t('app.title')}</p>
+	<!-- The header has no room for the language selector on phones: it moves here -->
+	{@render localeSelect('locale footer-locale')}
 </footer>
 
 <style>
@@ -143,4 +155,37 @@
 	footer p { margin: 0; }
 	.bgg-badge { display: inline-block; line-height: 0; }
 	.bgg-badge img { height: 44px; width: auto; }
+	.account svg, .footer-locale { display: none; }
+
+	/* Phones: compact top bar (logo, search, account), main links in a tab bar at the bottom */
+	@media (max-width: 640px) {
+		header { gap: 0.75rem; padding: 0.5rem 1rem; }
+		.brand span, .account span, .header-locale { display: none; }
+		.account svg { display: block; }
+		.account { display: flex; padding: 0.35rem; }
+		.footer-locale { display: block; }
+		nav {
+			position: fixed;
+			inset: auto 0 0 0;
+			z-index: 10;
+			gap: 0;
+			background: var(--surface);
+			border-top: 1px solid var(--border);
+			padding-bottom: env(safe-area-inset-bottom);
+		}
+		nav a {
+			flex: 1;
+			min-height: 48px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			font-size: 0.8rem;
+			line-height: 1.2;
+			padding: 0.25rem;
+		}
+		nav a[aria-current='page'] { color: var(--accent); box-shadow: inset 0 2px var(--accent); }
+		/* Keep the end of the page clear of the tab bar */
+		footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+	}
 </style>

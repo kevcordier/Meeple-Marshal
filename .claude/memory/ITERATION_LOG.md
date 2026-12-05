@@ -737,3 +737,20 @@
 - The BGG sync adds the collection to the same list as the games added by hand (`libraries.manual`); `library_items` and
   `LibraryItem.source` are gone, so any game can be removed from the game menu. SQL migration in `apps/api/migrations/`.
 - Next: run the migration on Neon before `db:push` at the next deploy.
+
+## 2026-12-05 — Mobile header
+- Under 640px: top bar reduced to logo, search and an account icon; main links move to a tab bar fixed at the
+  bottom (48px targets, `env(safe-area-inset-bottom)`, `viewport-fit=cover`); the language selector moves to the footer.
+  The screen wake lock during a game already existed (`GameInProgress.svelte`).
+- Game list toolbar (`GameBrowser.svelte`), under 640px: one line per group — filter chips scrolling sideways, search,
+  the two actions side by side, sort behind a divider. CSS only.
+- Sort direction merged into the sort select (`<key>:asc|desc` options, ↑/↓ in the label); the toggle button and its
+  `library.sortAsc` / `library.sortDesc` keys (4 languages) are gone.
+- Sort options cut to BGG rank (best first), Popularity (most popular first), Name ↑/↓, Year ↑/↓; players, duration
+  and complexity sorts removed with their i18n keys. An old saved sort no longer offered falls back to the default.
+- Sort label "Year" renamed "Release date" in the 4 languages (BGG only gives the year: same sort). build/test/check OK.
+- Game list: the sort row now sits under the advanced search panel (panel right after its button); Favorites filter is
+  a ★ button (aria-label/title keep the word); "Supported" label shortened in 4 languages. build/test/check OK,
+  checked in the browser at 375px and 1280px.
+- Game pages compact header (play/score/…), under 640px: title on its own line, Melodice + ⋮ menu below. build/test/check OK, checked at 375px and 1280px.
+- BGG import link (admins only) moved from the main nav / mobile tab bar to the footer. build/test/check OK; not checked signed in as admin.
