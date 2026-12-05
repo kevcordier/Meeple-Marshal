@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import GlobalSearch from '#lib/components/GlobalSearch.svelte';
+	import LoadingBar from '#lib/components/LoadingBar.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import { isLocale, LOCALE_NAMES, LOCALES } from '@meeple-marshal/shared';
@@ -41,6 +42,8 @@
 	<link rel="icon" href={logo} type="image/svg+xml" />
 	<title>{t('app.title')}</title>
 </svelte:head>
+
+<LoadingBar />
 
 <header>
 	<a class="brand" href="/"><img src={logo} alt="" width="32" height="32" />MeepleMarshal</a>

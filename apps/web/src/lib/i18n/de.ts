@@ -2,6 +2,7 @@ import type { Messages } from './en.ts';
 
 const de: Messages = {
 	'app.title': 'MeepleMarshal',
+	'app.loading': 'Wird geladen…',
 	'nav.signIn': 'Anmelden',
 	'nav.account': 'Mein Konto',
 	'auth.title': 'Anmeldung',

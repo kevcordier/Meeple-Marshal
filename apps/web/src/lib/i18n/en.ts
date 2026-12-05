@@ -5,6 +5,7 @@
  */
 const en = {
 	'app.title': 'MeepleMarshal',
+	'app.loading': 'Loading…',
 	'nav.signIn': 'Sign in',
 	'nav.account': 'My account',
 	'auth.title': 'Sign in',

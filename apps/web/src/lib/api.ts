@@ -25,6 +25,7 @@ import type {
 } from '@meeple-marshal/shared';
 import { browser } from '$app/env';
 import { i18n } from './i18n/index.svelte.ts';
+import { loading } from './loading.svelte.ts';
 
 type Fetch = typeof fetch;
 
@@ -41,12 +42,20 @@ async function call<T>(f: Fetch, path: string, init?: { method?: string; body?: 
 	const headers: Record<string, string> = {};
 	if (init?.body !== undefined) headers['content-type'] = 'application/json';
 	// Server side, handleFetch (hooks.server.ts) sets the language of the request
-	if (browser) headers['accept-language'] = i18n.locale;
-	const res = await f(`/api${path}`, {
-		method: init?.method ?? 'GET',
-		headers,
-		body: init?.body !== undefined ? JSON.stringify(init.body) : undefined
-	});
+	if (browser) {
+		headers['accept-language'] = i18n.locale;
+		loading.count++;
+	}
+	let res: Response;
+	try {
+		res = await f(`/api${path}`, {
+			method: init?.method ?? 'GET',
+			headers,
+			body: init?.body !== undefined ? JSON.stringify(init.body) : undefined
+		});
+	} finally {
+		if (browser) loading.count--;
+	}
 	if (!res.ok) {
 		const err = await res.json().catch(() => ({}));
 		throw new ApiError(res.status, err.message ?? i18n.t('errors.http', { status: res.status }));
