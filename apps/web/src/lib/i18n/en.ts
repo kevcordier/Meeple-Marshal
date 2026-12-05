@@ -50,6 +50,7 @@ const en = {
 	'footer.bggData': "Game data comes from BoardGameGeek through its XML API, used under:",
 	'footer.terms': "BGG XML API terms of use",
 	'footer.rights': "Game names, images and trademarks belong to their respective owners. Rules and setup are original summaries, not reproductions of the rulebooks.",
+	'footer.support': "Enjoying the app? Support it on Ko-fi ☕",
 	'footer.poweredBy': "Powered by BGG",
 
 	'common.players': 'Players',

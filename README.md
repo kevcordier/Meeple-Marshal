@@ -6,6 +6,8 @@ Interface and content in English (default), French, German and Spanish.
 
 Source code: <https://github.com/kevcordier/Meeple-Marshal>
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/frisoty)
+
 pnpm monorepo:
 
 ```

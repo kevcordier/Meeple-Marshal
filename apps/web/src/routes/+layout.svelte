@@ -77,6 +77,7 @@
 		<a href="https://boardgamegeek.com/using_the_xml_api" target="_blank" rel="noopener noreferrer">{t('footer.terms')}</a>
 	</p>
 	<p>{t('footer.rights')}</p>
+	<p><a href="https://ko-fi.com/frisoty" target="_blank" rel="noopener noreferrer">{t('footer.support')}</a></p>
 	<p>© {new Date().getFullYear()} {t('app.title')}</p>
 </footer>
 

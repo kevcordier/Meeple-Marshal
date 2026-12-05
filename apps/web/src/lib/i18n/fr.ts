@@ -47,6 +47,7 @@ const fr: Messages = {
 	'footer.bggData': "Les données de jeux proviennent de BoardGameGeek via son API XML, utilisées conformément aux :",
 	'footer.terms': "conditions d’utilisation de l’API XML BGG",
 	'footer.rights': "Les noms, images et marques des jeux appartiennent à leurs propriétaires respectifs. Les règles et la mise en place sont des résumés originaux, pas des reproductions des livrets de règles.",
+	'footer.support': "L’app vous plaît ? Soutenez-la sur Ko-fi ☕",
 	'footer.poweredBy': "Powered by BGG",
 
 	'common.players': 'Joueurs',
