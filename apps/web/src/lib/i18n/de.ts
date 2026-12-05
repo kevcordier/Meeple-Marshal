@@ -158,7 +158,6 @@ const de: Messages = {
 	'library.expansions': 'Erweiterungen',
 	'library.pickForMe': '🎲 Wähl für mich',
 	'library.picked': 'Heute Abend spielen wir:',
-	'library.clearPick': 'Zurücksetzen',
 	'library.showing': '{n} von {total} Spielen angezeigt',
 	'library.showMore': 'Mehr anzeigen',
 
@@ -181,7 +180,6 @@ const de: Messages = {
 		one: '{count} Spiel deiner Sammlung passt.',
 		other: '{count} Spiele deiner Sammlung passen.'
 	},
-	'pick.setUp': 'Aufbauen',
 
 	'game.tabs.rules': 'Regeln',
 	'game.tabs.about': "Übersicht",
@@ -327,6 +325,10 @@ const de: Messages = {
 	'play.reopen': "Zurück zur Partie",
 	'play.newGame': "Neue Partie",
 	'play.confirmNew': "Laufende Partie abbrechen?",
+	'play.confirmReplace': 'Eine Partie {name} läuft bereits. Beenden, um diese zu starten? Sie wird nicht im Verlauf gespeichert.',
+	'banner.inProgress': 'Laufende Partie: {name}',
+	'banner.end': 'Beenden',
+	'banner.resume': 'Fortsetzen',
 	'play.round': "Runde {n}",
 	'play.roundOf': "Runde {n} / {total}",
 	'play.nextRound': "Nächste Runde →",

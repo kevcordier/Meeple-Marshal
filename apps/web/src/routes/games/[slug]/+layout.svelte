@@ -8,7 +8,7 @@
 	import GameDescription from '#lib/components/GameDescription.svelte';
 	import GameFacts from '#lib/components/GameFacts.svelte';
 	import { i18n, t, tn } from '#lib/i18n/index.svelte.ts';
-	import { loadSession } from '#lib/session.ts';
+	import { loadSession, SESSION_EVENT } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import type { LayoutProps } from './$types';
 
@@ -52,6 +52,12 @@
 	$effect(() => {
 		void page.url.href;
 		inProgress = !!loadSession(game.slug);
+	});
+	// Ended from the banner: no navigation happens
+	$effect(() => {
+		const refresh = () => (inProgress = !!loadSession(game.slug));
+		window.addEventListener(SESSION_EVENT, refresh);
+		return () => window.removeEventListener(SESSION_EVENT, refresh);
 	});
 	/** The player's library, for the favourite and "My library" actions of the ⋮ menu */
 	let library = $state<Library>();

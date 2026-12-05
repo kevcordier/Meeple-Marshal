@@ -15,7 +15,7 @@
   } from "#lib/game-search.ts";
   import PickCriteriaFields from "#lib/components/PickCriteriaFields.svelte";
   import { i18n, t } from "#lib/i18n/index.svelte.ts";
-  import { sessionSlugs } from "#lib/session.ts";
+  import { SESSION_EVENT, sessionSlugs } from "#lib/session.ts";
   import { user } from "#lib/user.svelte.ts";
   import {
     eligible,
@@ -30,7 +30,6 @@
   } from "@meeple-marshal/shared";
   import { browser } from "$app/env";
   import { goto } from "$app/navigation";
-  import { tick } from "svelte";
 
   /**
    * `all`: every game supported by the app, the games of the collection and `bggGames` (game search).
@@ -76,7 +75,11 @@
   /** Game ids with a game in progress saved in this browser (localStorage: read once mounted) */
   let inProgress = $state<ReadonlySet<string>>(new Set());
   $effect(() => {
-    inProgress = new Set(sessionSlugs());
+    const refresh = () => (inProgress = new Set(sessionSlugs()));
+    refresh();
+    // Ended from the banner: no navigation happens
+    window.addEventListener(SESSION_EVENT, refresh);
+    return () => window.removeEventListener(SESSION_EVENT, refresh);
   });
 
   const owned = (slug: string) => !!library?.items.some((i) => i.slug === slug);
@@ -410,22 +413,29 @@
     }
   }
 
-  /** "Pick for me": a random game among the visible ones, dropped when filters hide it */
+  /** "Pick for me": a random game among the visible ones, shown in a modal; dropped when filters hide it */
   let pickedKey = $state<string>();
   const picked = $derived(visible.find((e) => e.key === pickedKey));
+  let pickDialog = $state<HTMLDialogElement>();
+  /** Full-size image of the picked game (database `image`, only on the single-item route); the thumbnail until then */
+  let pickImage = $state<{ key: string; src?: string }>();
+  $effect(() => {
+    const key = pickedKey;
+    const id = picked && entryId(picked);
+    if (!key || !id) return;
+    api()
+      .bggItem(id)
+      .then(
+        (item) => pickedKey === key && (pickImage = { key, src: item.bgg?.image }),
+        () => {},
+      );
+  });
 
-  async function pickForMe() {
+  function pickForMe() {
     const others =
       visible.length > 1 ? visible.filter((e) => e.key !== pickedKey) : visible;
     pickedKey = others[Math.floor(Math.random() * others.length)]?.key;
-    // Render the pages up to the picked game so it can be scrolled to
-    const index = visible.findIndex((e) => e.key === pickedKey);
-    if (index >= limit)
-      limit = Math.ceil((index + 1) / PAGE_SIZE) * PAGE_SIZE;
-    await tick();
-    document
-      .getElementById("picked")
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!pickDialog?.open) pickDialog?.showModal();
   }
 </script>
 
@@ -592,23 +602,49 @@
   {/if}
 </div>
 
-{#if picked}
-  {@const game = picked.game}
-  <p class="card picked-banner row" role="status">
-    <span>{t("library.picked")} <strong>{picked.name}</strong></span>
-    {#if game}
-      <a
-        class="button"
-        href="/games/{game.slug}/play{criteria.players
-          ? `?players=${criteria.players}`
-          : ''}">{t("pick.setUp")}</a
-      >
-    {/if}
-    <button type="button" class="ghost" onclick={() => (pickedKey = undefined)}
-      >{t("library.clearPick")}</button
+<!-- A click on the backdrop (outside the panel) closes the dialog -->
+<dialog
+  bind:this={pickDialog}
+  class="pick-dialog"
+  aria-labelledby="pick-dialog-title"
+  onclick={(e) => e.target === pickDialog && pickDialog.close()}
+>
+  {#if picked}
+    {@const id = entryId(picked)}
+    {@const src =
+      (pickImage?.key === pickedKey && pickImage?.src) ||
+      picked.game?.thumbnail ||
+      picked.item?.thumbnail}
+    <button type="button" class="close" onclick={() => pickDialog?.close()}
+      aria-label={t("game.description.close")}>✕</button
     >
-  </p>
-{/if}
+    <!-- Keyed so the halo animation replays on every new pick -->
+    {#key pickedKey}
+      <div class="pick-result">
+        <p id="pick-dialog-title" class="pick-title">
+          {t("library.picked")} <strong>{picked.name}</strong>
+        </p>
+        {#if src}
+          <img class="pick-cover halo" {src} alt={picked.name} width="220" height="220" />
+        {/if}
+        <div class="row pick-actions">
+          {#if id}
+            <a
+              class="button halo"
+              href="/games/{id}/play{criteria.players
+                ? `?players=${criteria.players}`
+                : ''}"
+              >{t(inProgress.has(id) ? "game.continueGame" : "game.newGame")}</a
+            >
+          {/if}
+          <button type="button" class="ghost" onclick={pickForMe}
+            >{t("library.pickForMe")}</button
+          >
+        </div>
+      </div>
+    {/key}
+  {/if}
+</dialog>
 
 {#if !visible.length}
   {#if scope === "collection" && !entries.length && !loading}
@@ -809,9 +845,82 @@
   .suggestions[hidden] {
     display: none;
   }
-  .picked-banner {
-    justify-content: space-between;
-    margin: 0 0 0.75rem;
+  .pick-dialog {
+    position: relative;
+    width: min(420px, calc(100vw - 2rem));
+    margin: auto;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+  }
+  .pick-dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .pick-dialog .close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pick-result {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+  .pick-title {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .pick-title strong {
+    display: block;
+    font-size: 1.5rem;
+  }
+  .pick-cover {
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .pick-actions {
+    justify-content: center;
+  }
+  .halo {
+    animation:
+      pick-pop 0.5s ease-out,
+      pick-halo 2s ease-in-out 0.5s infinite;
+  }
+  @keyframes pick-pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+  @keyframes pick-halo {
+    0%,
+    100% {
+      box-shadow: 0 0 8px 2px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 28px 10px color-mix(in srgb, var(--accent) 70%, transparent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .halo {
+      animation: none;
+      box-shadow: 0 0 16px 4px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
   }
   article {
     position: relative;

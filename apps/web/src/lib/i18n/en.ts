@@ -161,7 +161,6 @@ const en = {
 	'library.expansions': 'Expansions',
 	'library.pickForMe': '🎲 Pick for me',
 	'library.picked': 'Tonight you play:',
-	'library.clearPick': 'Clear',
 	'library.showing': '{n} of {total} games shown',
 	'library.showMore': 'Show more',
 
@@ -184,7 +183,6 @@ const en = {
 		one: '{count} game in your library matches.',
 		other: '{count} games in your library match.'
 	},
-	'pick.setUp': 'Set up',
 
 	'game.tabs.rules': 'Rules',
 	'game.tabs.about': "Overview",
@@ -330,6 +328,10 @@ const en = {
 	'play.reopen': "Back to the game",
 	'play.newGame': "New game",
 	'play.confirmNew': "Abandon the game in progress?",
+	'play.confirmReplace': 'A game of {name} is already in progress. End it to start this one? It will not be saved to the history.',
+	'banner.inProgress': 'Game in progress: {name}',
+	'banner.end': 'End',
+	'banner.resume': 'Resume',
 	'play.round': "Round {n}",
 	'play.roundOf': "Round {n} / {total}",
 	'play.nextRound': "Next round →",

@@ -13,6 +13,7 @@
 		rememberPlayers,
 		saveSession,
 		sessionPhase,
+		sessionSlugs,
 		type AutomaOptions,
 		type GameSession
 	} from '#lib/session.ts';
@@ -70,6 +71,13 @@
 	});
 
 	function create(request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) {
+		// One game in progress per browser: ending another one is the players' call
+		const others = sessionSlugs().filter((s) => s !== game.slug);
+		if (others.length) {
+			const other = loadSession(others[0]);
+			if (!confirm(t('play.confirmReplace', { name: other?.name ?? others[0] }))) return;
+			others.forEach(clearSession);
+		}
 		const players = names.map((n, i) => n.trim() || t('common.player', { n: i + 1 }));
 		const playerColors = players.map((_, i) => colors[i] ?? defaultColor(i));
 		const seats = players.map((_, i) => !!bots[i]);
@@ -81,6 +89,9 @@
 		const automaSetup = own && automaPlays(own, humans) ? $state.snapshot(automa) : undefined;
 		session = {
 			slug: game.slug,
+			name: game.name,
+			thumbnail: game.thumbnail,
+			hasTheme: game.hasTheme,
 			phase: 'setup',
 			setup: { choices: request.choices, done: [] },
 			players,

@@ -158,7 +158,6 @@ const es: Messages = {
 	'library.expansions': 'Expansiones',
 	'library.pickForMe': '🎲 Elige por mí',
 	'library.picked': 'Esta noche jugamos a:',
-	'library.clearPick': 'Borrar',
 	'library.showing': '{n} de {total} juegos mostrados',
 	'library.showMore': 'Mostrar más',
 
@@ -181,7 +180,6 @@ const es: Messages = {
 		one: '{count} juego de tu ludoteca encaja.',
 		other: '{count} juegos de tu ludoteca encajan.'
 	},
-	'pick.setUp': 'Preparar',
 
 	'game.tabs.rules': 'Reglas',
 	'game.tabs.about': "Ficha",
@@ -327,6 +325,10 @@ const es: Messages = {
 	'play.reopen': "Volver a la partida",
 	'play.newGame': "Nueva partida",
 	'play.confirmNew': "¿Abandonar la partida en curso?",
+	'play.confirmReplace': 'Ya hay una partida de {name} en curso. ¿Terminarla para empezar esta? No se guardará en el historial.',
+	'banner.inProgress': 'Partida en curso: {name}',
+	'banner.end': 'Terminar',
+	'banner.resume': 'Reanudar',
 	'play.round': "Ronda {n}",
 	'play.roundOf': "Ronda {n} / {total}",
 	'play.nextRound': "Ronda siguiente →",

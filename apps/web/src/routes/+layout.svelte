@@ -8,6 +8,7 @@
 	import LoadingBar from '#lib/components/LoadingBar.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { alternates, LANG_PARAM, localeUrl, OG_LOCALES } from '#lib/seo.ts';
+	import { activeSession, clearSession, SESSION_EVENT, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import { isLocale, LOCALE_NAMES, LOCALES } from '@meeple-marshal/shared';
 	import '../app.css';
@@ -39,6 +40,26 @@
 		if (saved && saved !== i18n.locale) await i18n.set(saved);
 	});
 
+	/** Game in progress in this browser: a banner leads back to it (hidden on its own game screen) */
+	let active = $state<GameSession>();
+	$effect(() => {
+		void page.url.href;
+		active = activeSession();
+	});
+	onMount(() => {
+		const refresh = () => (active = activeSession());
+		window.addEventListener(SESSION_EVENT, refresh);
+		window.addEventListener('storage', refresh); // another tab
+		return () => {
+			window.removeEventListener(SESSION_EVENT, refresh);
+			window.removeEventListener('storage', refresh);
+		};
+	});
+	function endActive() {
+		if (active && confirm(t('gameMenu.confirmEnd'))) clearSession(active.slug);
+	}
+	const activeHref = $derived(active && `/games/${encodeURIComponent(active.slug)}/play`);
+
 	function changeLocale(e: Event) {
 		const value = (e.currentTarget as HTMLSelectElement).value;
 		if (!isLocale(value)) return;
@@ -66,6 +87,7 @@
 	<meta property="og:url" content={canonical} />
 	<meta property="og:locale" content={OG_LOCALES[i18n.locale]} />
 	{#if page.data.seo?.image}<meta property="og:image" content={page.data.seo.image} />{/if}
+	{#if active?.hasTheme}<link rel="stylesheet" href="/api/games/{active.slug}/theme.css" />{/if}
 	<meta name="twitter:card" content={page.data.seo?.image ? 'summary_large_image' : 'summary'} />
 </svelte:head>
 
@@ -102,6 +124,15 @@
 		</a>
 	{/if}
 </header>
+
+{#if active && page.url.pathname !== activeHref}
+	<div class="in-progress" role="status" data-game={active.slug}>
+		{#if active.thumbnail}<img src={active.thumbnail} alt="" width="40" height="40" />{/if}
+		<span>{t('banner.inProgress', { name: active.name ?? active.slug })}</span>
+		<a class="button" href={activeHref}>{t('banner.resume')}</a>
+		<button type="button" class="ghost" onclick={endActive}>{t('banner.end')}</button>
+	</div>
+{/if}
 
 <main>
 	{@render children()}
@@ -140,6 +171,20 @@
 	nav a, .account { text-decoration: none; color: var(--muted); }
 	.account { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
+	.in-progress {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		align-items: center;
+		justify-content: center;
+		padding: 0.5rem 1.25rem;
+		background: var(--accent);
+		color: var(--accent-contrast);
+		font-weight: 600;
+	}
+	.in-progress img { width: 40px; height: 40px; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
+	.in-progress .ghost { color: var(--accent-contrast); border-color: var(--accent-contrast); }
+	.in-progress .button { background: var(--accent-contrast); color: var(--accent); }
 	main { max-width: 960px; margin: 0 auto; padding: 1.25rem; }
 	footer {
 		max-width: 960px;

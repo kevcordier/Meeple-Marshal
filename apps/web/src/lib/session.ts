@@ -62,6 +62,12 @@ export const trackerTotals = (def: RoundsDef, tracker: RoundTracker, players: nu
 /** Game in progress, kept in the browser (survives a reload or the device going to sleep). */
 export interface GameSession {
 	slug: string;
+	/** Game name, for the "game in progress" banner (missing on older sessions: the slug is shown) */
+	name?: string;
+	/** Game image (BGG thumbnail), for the banner */
+	thumbnail?: string;
+	/** The game has a theme.css: the banner takes its colours */
+	hasTheme?: boolean;
 	/** Missing on sessions saved before the setup phase existed: treated as 'playing' */
 	phase?: SessionPhase;
 	setup?: SetupProgress;
@@ -130,8 +136,11 @@ function write(key: string, value: unknown) {
 export const humanCount = (s: Pick<GameSession, 'players' | 'bots'>) => s.players.filter((_, i) => !s.bots?.[i]).length;
 
 export const loadSession = (slug: string) => read<GameSession>(sessionKey(slug));
-export const saveSession = (session: GameSession) => write(sessionKey(session.slug), session);
-export const clearSession = (slug: string) => write(sessionKey(slug), undefined);
+/** Fired on `window` when a session is saved or cleared, so the banner follows changes made in the same tab */
+export const SESSION_EVENT = 'mm:session';
+const notify = () => browser && window.dispatchEvent(new Event(SESSION_EVENT));
+export const saveSession = (session: GameSession) => (write(sessionKey(session.slug), session), notify());
+export const clearSession = (slug: string) => (write(sessionKey(slug), undefined), notify());
 /** Game ids (`slug`) with a game saved in this browser */
 export function sessionSlugs(): string[] {
 	if (!browser) return [];
@@ -143,6 +152,14 @@ export function sessionSlugs(): string[] {
 	} catch {
 		return [];
 	}
+}
+/** The game in progress in this browser (only one at a time, see the play page) */
+export function activeSession(): GameSession | undefined {
+	for (const slug of sessionSlugs()) {
+		const s = loadSession(slug);
+		if (s) return s;
+	}
+	return undefined;
 }
 export const sessionPhase = (s: GameSession): SessionPhase => s.phase ?? 'playing';
 

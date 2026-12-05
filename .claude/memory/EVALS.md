@@ -1225,3 +1225,28 @@
 - `pnpm build`: OK. `pnpm test`: 312 passed. `pnpm check`: 0 errors, 2 existing warnings.
 - Browser 375px: game page popup left 8px / right 248px (was off screen); list card popup untouched (no shift).
   No automated test: the web app has no component test setup.
+
+### 2026-12-05 — "Pick for me" result in a modal
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser (fr): modal "Ce soir, on joue à : Brass: Birmingham" with pulsing halo on cover and Set up button;
+  re-pick replays the animation; games without cover or app support show name + re-pick/clear only.
+- Follow-up: "Clear" removed; "▶ New game" / "▶ Continue game" links to `/games/<id>/play` for every picked game
+  with an id (BGG-only games included). Same checks OK; browser: Scythe → `/games/scythe-2016/play`.
+
+### 2026-12-05 — One game in progress per browser + banner
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings (GameBrowser).
+- Browser (fr): with an Ark Nova session saved, banner "Partie en cours : Ark Nova · Reprendre" on every page;
+  starting Azul asks to end Ark Nova — declined keeps it, accepted replaces it; banner hidden on the game's own screen.
+  No automated test: the web app has no component test setup.
+- Follow-up: game thumbnail (40px) in the banner, saved in the session at start. Build/test/check same results;
+  browser: Azul started → banner shows its BGG image.
+- Follow-up: banner takes the game's theme colours (`data-game` + its theme.css, flag `hasTheme` saved in the session).
+  Build/test/check same results; browser: Azul in progress → banner background rgb(29, 78, 137) on /library.
+- Follow-up: "Arrêter" button in the banner (same confirm as the ⋮ menu); game page and GameBrowser refresh their
+  "Continue game" state on the session event. Build/test/check same results; browser: Azul ended from the banner →
+  confirm shown, session cleared, banner gone, game page button back to "Nouvelle partie" without navigation.
+
+### 2026-12-05 — Pick modal uses the full-size database image
+- Modal fetches `GET /api/bgg/items/:id` for the picked game and shows `bgg.image` (thumbnail until it loads / if absent).
+- `pnpm build`: OK. `pnpm test`: 312 passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Browser (fr): pick → Nemesis, cover = `__original` image 1431×1422 instead of the 200×150 thumbnail.
