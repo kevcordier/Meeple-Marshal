@@ -5,6 +5,8 @@
  */
 const en = {
 	'app.title': 'MeepleMarshal',
+	'app.tagline': 'Your board game companion',
+	'app.description': 'Free board game companion: rules, step-by-step setup, score sheet, turn timer, solo automa and play history, synced with your BoardGameGeek collection.',
 	'app.loading': 'Loading…',
 	'nav.signIn': 'Sign in',
 	'nav.account': 'My account',
@@ -47,6 +49,7 @@ const en = {
 	'search.placeholder': 'Type a game name…',
 	'search.loading': 'Loading games…',
 	'search.noResults': 'No game matches “{query}”.',
+	'search.requestGame': "Can't find your game? Ask for it to be added",
 	'search.hint': '↑ ↓ to move · Enter to open · Esc to close',
 	'footer.bggData': "Game data comes from BoardGameGeek through its XML API, used under:",
 	'footer.terms': "BGG XML API terms of use",

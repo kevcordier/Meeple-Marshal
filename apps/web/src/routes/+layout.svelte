@@ -1,10 +1,13 @@
 <script lang="ts">
 	import logo from '#lib/assets/logo.svg';
+	import poweredByBgg from '#lib/assets/powered-by-bgg.png';
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import GlobalSearch from '#lib/components/GlobalSearch.svelte';
 	import LoadingBar from '#lib/components/LoadingBar.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
+	import { alternates, LANG_PARAM, localeUrl, OG_LOCALES } from '#lib/seo.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import { isLocale, LOCALE_NAMES, LOCALES } from '@meeple-marshal/shared';
 	import '../app.css';
@@ -14,6 +17,11 @@
 
 	// Language negotiated by hooks.server.ts (cookie or browser); then the selector decides
 	i18n.locale = untrack(() => data.locale);
+
+	const title = $derived(page.data.seo?.title ?? `${t('app.title')} · ${t('app.tagline')}`);
+	const description = $derived(page.data.seo?.description ?? t('app.description'));
+	const canonical = $derived(localeUrl(page.url.origin, page.url.pathname, i18n.locale));
+	const languages = $derived(alternates(page.url.origin, page.url.pathname));
 
 	const links = $derived([
 		{ href: '/', label: t('nav.search') },
@@ -25,6 +33,9 @@
 
 	// Session check; a signed-in user gets the language saved in the account
 	onMount(async () => {
+		// Tags hooks.server.ts adds to client-only pages: this layout's own take over (the <title> stays,
+		// document.title writes into it)
+		document.querySelectorAll('[data-fallback-head]:not(title)').forEach((el) => el.remove());
 		await user.load().catch(() => (user.account = null));
 		const saved = user.account?.locale;
 		if (saved && saved !== i18n.locale) await i18n.set(saved);
@@ -33,6 +44,12 @@
 	function changeLocale(e: Event) {
 		const value = (e.currentTarget as HTMLSelectElement).value;
 		if (!isLocale(value)) return;
+		// A page opened in a language (?lang=) keeps its URL in step, so a reload or a shared link stays in that one
+		if (page.url.searchParams.has(LANG_PARAM)) {
+			const url = new URL(page.url.href);
+			url.searchParams.set(LANG_PARAM, value);
+			replaceState(url, page.state);
+		}
 		i18n.set(value);
 		if (user.account) user.update({ locale: value }).catch(() => {});
 	}
@@ -40,7 +57,18 @@
 
 <svelte:head>
 	<link rel="icon" href={logo} type="image/svg+xml" />
-	<title>{t('app.title')}</title>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	{#each languages as alt (alt.hreflang)}<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />{/each}
+	<meta property="og:site_name" content="MeepleMarshal" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:locale" content={OG_LOCALES[i18n.locale]} />
+	{#if page.data.seo?.image}<meta property="og:image" content={page.data.seo.image} />{/if}
+	<meta name="twitter:card" content={page.data.seo?.image ? 'summary_large_image' : 'summary'} />
 </svelte:head>
 
 <LoadingBar />
@@ -73,7 +101,7 @@
 
 <footer>
 	<a class="bgg-badge" href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer">
-		{t('footer.poweredBy')}
+		<img src={poweredByBgg} alt={t('footer.poweredBy')} width="150" height="44" />
 	</a>
 	<p>
 		{t('footer.bggData')}
@@ -113,13 +141,6 @@
 		justify-items: start;
 	}
 	footer p { margin: 0; }
-	.bgg-badge {
-		display: inline-block;
-		padding: 0.25rem 0.6rem;
-		border-radius: 6px;
-		background: #3f3a60;
-		color: #ff5100;
-		font-weight: 700;
-		text-decoration: none;
-	}
+	.bgg-badge { display: inline-block; line-height: 0; }
+	.bgg-badge img { height: 44px; width: auto; }
 </style>

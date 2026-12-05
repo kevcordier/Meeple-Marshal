@@ -711,3 +711,20 @@
 - API made internal-only and capped at one instance in DEPLOY-GCP.md (+ `--max-instances 1` in the deploy job);
   popularity views moved to `POST /api/games/:id/view`, recorded for known games only. BLK-034 / LRN-034 / ADR-048.
 - To do on GCP by hand: apply the network and instance settings, then check the client IP in the API logs.
+
+## 2026-12-05 — SEO lot 1
+- Added `/sitemap.xml`, `/robots.txt` (replaces static/robots.txt), root-layout SEO tags fed by `page.data.seo`,
+  JSON-LD on game sheets, fallback head for client-only pages, `app.tagline` / `app.description` in 4 languages. ADR-049.
+- Next: locale URLs + hreflang (one language indexed today); server-render the home page.
+
+## 2026-12-05 — Terraforming Mars added
+- `games/terraforming-mars-2016/`: base game + Hellas & Elysium, Venus Next, Prelude, Colonies, Turmoil (BGG ids
+  checked through the XML API). Maps as modules (`hellas`, `elysium`), Corporate Era as a yes/no module, colony tiles
+  as a pool per player count. Solo mode as setup steps and rules; no automa (MarsBot, the separate official Automa
+  expansion, left out by decision). Rules rephrased from RulesPal; fr/de/es complete.
+- Lesson: at intake, scan the RulesPal rulebook header links for a `-automa` expansion before saying a game has none.
+
+## 2026-12-05 — SEO lot 2
+- `?lang=` picks the page language (then saved), canonical per language, hreflang alternates (layout + fallback head),
+  og:locale with territory, sitemap × 4 languages, README updated. ADR-050.
+- Next: server-render the home page content; submit the sitemap in Google Search Console once deployed.

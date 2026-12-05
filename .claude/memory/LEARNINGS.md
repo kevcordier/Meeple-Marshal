@@ -290,3 +290,13 @@
 - Fix: `ubc-*` names and the `ubc` image repository back in `ci.yml` and DEPLOY-GCP.md, with a note saying why.
 - Lesson: a rename stops at what lives outside the repo; check `gcloud run services list` before changing a name the
   deploy job uses.
+
+### LRN-037 — Run the shared watcher in `pnpm dev` ([BLK-037](BLOCKERS.md))
+- Fix: root `dev` runs `@meeple-marshal/shared` `dev` (`tsc --watch`) in parallel with `api` and `web`, after the
+  initial build (kept so api/web start on an existing `dist`).
+- Lesson: to test HMR, probe with an export, not a comment: Svelte/esbuild strip comments from served modules.
+
+### LRN-037 — Svelte writes `document.title` into the first existing <title> ([BLK-037](BLOCKERS.md))
+- Fix: the root layout removes only the fallback `<meta name="description">`, the fallback `<title>` stays.
+- Lesson: in Svelte 5 a `<title>` in `<svelte:head>` sets `document.title`, which updates the first `<title>` element
+  instead of adding one; never remove a `<title>` the page did not create itself.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
 	import GameSuggestions, { optionId } from '#lib/components/GameSuggestions.svelte';
-	import { allGameSuggestions, suggest, type GameSuggestion } from '#lib/game-search.ts';
+	import { allGameSuggestions, requestGameUrl, suggest, type GameSuggestion } from '#lib/game-search.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import type { LibraryItem, Locale } from '@meeple-marshal/shared';
 	import { goto } from '$app/navigation';
@@ -138,6 +138,11 @@
 			<p class="muted status">{t('search.loading')}</p>
 		{:else if games && results.length === 0}
 			<p class="muted status">{t('search.noResults', { query: query.trim() })}</p>
+			{#if query.trim()}
+				<p class="status">
+					<a href={requestGameUrl(query.trim())} target="_blank" rel="noopener">{t('search.requestGame')}</a>
+				</p>
+			{/if}
 		{/if}
 
 		<GameSuggestions id={LIST_ID} label={t('search.open')} suggestions={results} bind:active onselect={select} />

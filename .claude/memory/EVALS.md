@@ -1143,3 +1143,33 @@
 
 ### 2026-12-05 — Release v0.0.2
 - `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.
+
+### 2026-12-05 — "Request a game" link in global search
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. Not checked in a browser.
+
+### 2026-12-05 — `pnpm dev` watches `packages/shared`
+- `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. Filter checked: it selects
+  shared (`tsc --watch`), api and web. `pnpm build` skipped (a `pnpm dev` was running, see BLK-029); `pnpm dev`
+  itself not restarted.
+
+### 2026-12-05 — SEO lot 1 (sitemap, robots, meta/OG, canonical, JSON-LD)
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API not touched.
+- Browser (dev): robots.txt and sitemap.xml (166 URLs) served; game sheet HTML has title, description, canonical, OG,
+  JSON-LD; home HTML has the fallback title/description; client side one <title> and one description, following navigation.
+
+### 2026-12-05 — Game added: Terraforming Mars (`terraforming-mars-2016`)
+- API load (in-memory, port 3999): listed; `en/fr/de/es` detail OK; no WARN/ERROR for the game (unknown translation
+  ids included). Rule search OK in 4 languages (module rules filtered by `modules=`). Setup checked: 3 players + all
+  5 expansions + Corporate Era + Hellas (module steps, 5 colony tiles), solo base (no era/first-player/milestones), solo
+  + Colonies/Venus/Elysium in fr/de/es (translated steps and pool names).
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API code not
+  touched (no e2e run). Not checked in a browser.
+
+### 2026-12-05 — SEO lot 2 (`?lang=` URLs, hreflang)
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API not touched.
+- Dev server: `?lang=de` overrides an `fr` cookie and resets it; canonical + 5 hreflang links on SSR game sheets and on
+  the client-only home (fallback); sitemap 664 URLs; selector rewrites `?lang=` in the URL; no duplicate head tags client side.
+
+### 2026-12-05 — "Powered by BGG" logo in the footer
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API not touched.
+  Not checked in a browser.

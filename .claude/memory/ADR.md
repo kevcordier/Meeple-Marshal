@@ -775,3 +775,21 @@
 - Consequences: + the per-IP sign-in limit holds, no state split between instances. − one API instance caps the
   throughput (enough for the expected load; move the in-memory state to Postgres before raising it); the web needs the
   VPC setup; the `TRUST_PROXY` hop count must be checked again after the network change.
+
+### ADR-049 — SEO: sitemap, robots and head tags rendered by the web
+- Context: the app had no sitemap, no meta description or Open Graph tags, and its home page is client-only
+  (`ssr = false`), so crawlers saw no title.
+- Decision: `/sitemap.xml` and `/robots.txt` are SvelteKit routes (absolute URLs from `ORIGIN`); pages pass a generic
+  `seo` field in their load data (`App.PageData`) that the root layout renders (title, description, canonical, OG,
+  Twitter); game sheets add schema.org `Game` JSON-LD. Client-only pages get a fallback title/description injected by
+  `hooks.server.ts`.
+- Consequences: + every game sheet is listed and previewable. − one URL serves every language (cookie), so only one
+  language is indexed until locale URLs + hreflang exist; the home page content itself is still not server-rendered.
+
+### ADR-050 — One indexable URL per language: `?lang=` query parameter
+- Context: the language came from a cookie or Accept-Language on a single URL, so search engines indexed one language.
+- Decision: the web honours `?lang=en|fr|de|es` (hooks.server.ts, before the cookie, then saved in the cookie); every
+  page links its four versions with hreflang (+ bare URL as `x-default`) and is canonical to `?lang=<its language>`;
+  the sitemap lists every language version. Chosen over `/fr/…` path prefixes: no route move, internal links unchanged.
+- Consequences: + all four languages indexable, no routing change. − internal links do not carry `?lang` (the cookie
+  keeps the language); a signed-in account's saved language still overrides the URL's once mounted.

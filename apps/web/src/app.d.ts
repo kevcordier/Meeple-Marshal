@@ -8,7 +8,10 @@ declare global {
 		interface Locals {
 			locale: Locale;
 		}
-		// interface PageData {}
+		interface PageData {
+			/** Search-engine / link-preview data of the page (root layout renders it); absent = app defaults */
+			seo?: { title: string; description?: string; image?: string };
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}

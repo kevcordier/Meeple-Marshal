@@ -88,3 +88,8 @@ export function allGameSuggestions(catalog: GameSummary[], bggGames: LibraryItem
 		.filter((s): s is GameSuggestion => !!s);
 	return [...catalog.map(catalogSuggestion), ...others];
 }
+
+/** GitHub issue form (.github/ISSUE_TEMPLATE/add-game.yml), prefilled with the searched name */
+export const requestGameUrl = (name: string) =>
+	'https://github.com/kevcordier/Meeple-Marshal/issues/new?' +
+	new URLSearchParams({ template: 'add-game.yml', title: `[Game request] ${name}`, 'game-name': name });

@@ -75,8 +75,9 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 ## Languages
 
 - **Interface**: dictionaries in `apps/web/src/lib/i18n/` (`en.ts` is the reference; TypeScript checks that
-  `fr.ts`, `de.ts`, `es.ts` have the same keys). Language picked with the selector (`mm-locale` cookie), otherwise
-  the browser's, otherwise English.
+  `fr.ts`, `de.ts`, `es.ts` have the same keys). Language from the page URL (`?lang=en|fr|de|es`, one indexable URL
+  per language, hreflang links, then saved), otherwise the selector's (`mm-locale` cookie), otherwise the browser's,
+  otherwise English.
 - **API**: every route accepts `?lang=en|fr|de|es` or the `Accept-Language` header; game texts, rule search and error
   messages follow that language. Languages are defined in `packages/shared/src/locales.ts`.
 

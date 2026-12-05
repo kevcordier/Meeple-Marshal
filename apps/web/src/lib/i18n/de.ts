@@ -2,6 +2,8 @@ import type { Messages } from './en.ts';
 
 const de: Messages = {
 	'app.title': 'MeepleMarshal',
+	'app.tagline': 'Dein Brettspiel-Begleiter',
+	'app.description': 'Kostenloser Brettspiel-Begleiter: Regeln, Aufbau Schritt für Schritt, Wertungsblock, Rundentimer, Solo-Automa und Partieverlauf, synchronisiert mit deiner BoardGameGeek-Sammlung.',
 	'app.loading': 'Wird geladen…',
 	'nav.signIn': 'Anmelden',
 	'nav.account': 'Mein Konto',
@@ -44,6 +46,7 @@ const de: Messages = {
 	'search.placeholder': 'Spielnamen eingeben…',
 	'search.loading': 'Spiele werden geladen…',
 	'search.noResults': 'Kein Spiel passt zu „{query}“.',
+	'search.requestGame': 'Spiel nicht gefunden? Hinzufügen anfragen',
 	'search.hint': '↑ ↓ zum Navigieren · Enter zum Öffnen · Esc zum Schließen',
 	'footer.bggData': "Die Spieldaten stammen von BoardGameGeek über dessen XML-API und werden verwendet gemäß den:",
 	'footer.terms': "Nutzungsbedingungen der BGG-XML-API",

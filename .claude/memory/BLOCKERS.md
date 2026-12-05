@@ -353,3 +353,16 @@
   log line that did not exist). A wrong hop count makes every visitor share one sign-in link limit per IP.
 - In progress: a TEMPORARY log line in `AuthController.link` (client ip + raw `x-forwarded-for`); to remove once
   `TRUST_PROXY` is confirmed or corrected.
+
+### BLK-037 — `pnpm dev` did not rebuild `packages/shared` on change
+- Date: 2026-12-05
+- Domain: Tooling
+- Status: resolved → [LRN-037](LEARNINGS.md)
+- Symptom: edits did not show up while `pnpm dev` was running. Vite HMR on `apps/web/src` worked; the root `dev`
+  script built `shared` once and then ran only `api` and `web`, so `packages/shared/src` changes never reached `dist`.
+
+### BLK-037 — Empty document title on the home page after removing the fallback <title>
+- Date: 2026-12-05
+- Domain: Web
+- Status: resolved ([LRN-037](LEARNINGS.md))
+- Symptom: removing the `<title>` injected by `hooks.server.ts` once mounted left `document.title` empty.

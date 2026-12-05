@@ -1,0 +1,35 @@
+name: Add a game
+description: Ask for a board game to be added to Meeple Marshal
+title: '[Game request] '
+labels: ['game request']
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the suggestion! Tell us which game you would like to see in Meeple Marshal.
+  - type: input
+    id: game-name
+    attributes:
+      label: Game name
+      placeholder: e.g. Terraforming Mars
+    validations:
+      required: true
+  - type: input
+    id: bgg-link
+    attributes:
+      label: BoardGameGeek link
+      placeholder: https://boardgamegeek.com/boardgame/...
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What would help you most?
+      options:
+        - label: Rules summary
+        - label: Setup steps
+        - label: Score sheet
+        - label: Play aids / turn reminders
+        - label: Solo automa
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Expansions, edition, language, or anything we should know.

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
 	import GameSuggestions, { optionId } from '#lib/components/GameSuggestions.svelte';
-	import { allGameSuggestions, suggest, type GameSuggestion } from '#lib/game-search.ts';
+	import { allGameSuggestions, requestGameUrl, suggest, type GameSuggestion } from '#lib/game-search.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { user } from '#lib/user.svelte.ts';
 	import { GAME_RELATION_TYPES, type LibraryItem, type Locale, type RelatedGame } from '@meeple-marshal/shared';
@@ -196,6 +196,9 @@
 					<p class="muted">{t('search.loading')}</p>
 				{:else if games && query.trim() && !selected && !results.length}
 					<p class="muted">{t('search.noResults', { query: query.trim() })}</p>
+					<p>
+						<a href={requestGameUrl(query.trim())} target="_blank" rel="noopener">{t('search.requestGame')}</a>
+					</p>
 				{/if}
 				{#if results.length}
 					<div class="suggestions">

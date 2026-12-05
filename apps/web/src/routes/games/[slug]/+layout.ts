@@ -2,6 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { BaseGame } from '@meeple-marshal/shared';
 import { api, ApiError } from '#lib/api.ts';
 import { bggGameDetail } from '#lib/bgg-game.ts';
+import { gameSeo } from '#lib/seo.ts';
 import type { LayoutLoad } from './$types';
 
 /** Pages of a game only known from BGG: its sheet, a game with the timer, and its history */
@@ -19,8 +20,10 @@ const EXPANSION_ROUTES = new Set(['/games/[slug]']);
 export const load: LayoutLoad = async ({ fetch, params, parent, route, url }) => {
 	let notFound: ApiError;
 	try {
+		const game = await api(fetch).game(params.slug);
 		return {
-			game: await api(fetch).game(params.slug),
+			game,
+			seo: gameSeo(game),
 			supported: true,
 			expansion: false,
 			baseGames: [] as BaseGame[]
@@ -44,8 +47,10 @@ export const load: LayoutLoad = async ({ fetch, params, parent, route, url }) =>
 		const expansion = item.kind === 'expansion';
 		if (expansion && !EXPANSION_ROUTES.has(route.id)) error(notFound.status, notFound.message);
 		const { locale } = await parent();
+		const game = bggGameDetail(item, params.slug, locale);
 		return {
-			game: bggGameDetail(item, params.slug, locale),
+			game,
+			seo: gameSeo(game),
 			supported: false,
 			expansion,
 			baseGames: item.baseGames ?? []

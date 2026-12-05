@@ -31,6 +31,20 @@
 			!expansion && { href: `${base}/history`, label: t('game.tabs.history') }
 		].filter((t): t is { href: string; label: string } => !!t)
 	);
+	/** schema.org data for search engines; `<` escaped so a text can never close the script tag */
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'Game',
+			name: game.name,
+			url: page.url.origin + base,
+			description: game.description,
+			image: game.thumbnail,
+			numberOfPlayers: { '@type': 'QuantitativeValue', minValue: game.players.min, maxValue: game.players.max },
+			typicalAgeRange: game.age ? `${game.age}-` : undefined,
+			sameAs: game.bggUrl
+		}).replace(/</g, '\\u003c')
+	);
 	/** The game itself (players → setup → game) gets a compact header, without the descriptions */
 	const playing = $derived(page.url.pathname === `${base}/play`);
 	/** A game saved in the browser: offer to continue it (read after navigation, localStorage is client-only) */
@@ -54,7 +68,7 @@
 </script>
 
 <svelte:head>
-	<title>{game.name} · MeepleMarshal</title>
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 	{#if game.hasTheme}<link rel="stylesheet" href="/api/games/{game.slug}/theme.css" />{/if}
 </svelte:head>
 
