@@ -1,0 +1,213 @@
+pools:
+  layouts:
+    - { id: first-game, name: First-game layout, description: "Sector tiles in the fixed arrangement printed in the rulebook, with fixed factions and starting mines." }
+    - { id: variable, name: Variable layout, description: "Sector tiles placed at random and rotated freely; any factions, starting mines placed by the players." }
+  # One double-sided board per colour: the player picks which side (faction) to play.
+  faction-boards:
+    - { id: blue, name: "Blue board: Terrans / Lantids", description: "Home planet: Terra." }
+    - { id: red, name: "Red board: Hadsch Hallas / Ivits", description: "Home planet: Oxide." }
+    - { id: brown, name: "Brown board: Taklons / Ambas", description: "Home planet: Swamp." }
+    - { id: yellow, name: "Yellow board: Xenos / Gleens", description: "Home planet: Desert." }
+    - { id: orange, name: "Orange board: Geodens / Bal T'aks", description: "Home planet: Volcanic." }
+    - { id: white, name: "White board: Itars / Nevlas", description: "Home planet: Ice." }
+    - { id: gray, name: "Gray board: Firaks / Bescods", description: "Home planet: Titanium." }
+  # The 7 Automa faction cards, one per base board colour.
+  automa-factions:
+    - { id: terrans, name: Terrans, description: "Blue. Its faction action favours Transdim Planets." }
+    - { id: hadsch-hallas, name: Hadsch Hallas, description: "Red. Extra VP for each trading station; colonizes at range 3 when it cannot upgrade." }
+    - { id: taklons, name: Taklons, description: "Brown. Its faction action builds close to your planets. Recommended for the first solo game." }
+    - { id: xenos, name: Xenos, description: "Yellow. Places a third starting mine; resolves power/Q.I.C. actions twice." }
+    - { id: geodens, name: Geodens, description: "Orange. Starts at level 1 in Terraforming; extra VP for each new planet type." }
+    - { id: itars, name: Itars, description: "White. Its faction action takes two power/Q.I.C. actions." }
+    - { id: firaks, name: Firaks, description: "Gray. Can downgrade a research lab to a trading station; extra research when building a lab." }
+  final-scoring:
+    - { id: federation-structures, name: Structures in federations, description: "Most structures that are part of a federation." }
+    - { id: structures, name: Structures, description: "Most structures on the board." }
+    - { id: planet-types, name: Planet types, description: "Most different planet types colonized (Gaia and the Lost Planet count as types)." }
+    - { id: gaia-planets, name: Gaia Planets, description: "Most Gaia Planets colonized." }
+    - { id: sectors, name: Sectors, description: "Present in the most space sectors." }
+    - { id: satellites, name: Satellites, description: "Most satellites built (Ivits space stations count)." }
+    - { id: asteroids, name: Asteroids, expansion: gaia-project-the-lost-fleet-2024, description: "Most asteroids colonized." }
+    - { id: institute-academy-distance, name: Institute to academy distance, expansion: gaia-project-the-lost-fleet-2024, description: "Longest distance between your planetary institute and one of your academies (0 without both)." }
+    - { id: deep-space, name: Deep Space sectors, expansion: gaia-project-the-lost-fleet-2024, description: "Present in the most Deep Space sectors (the Lost Planet counts)." }
+  boosters:
+    - { id: ore-knowledge, name: 1 ore + 1 knowledge, description: "Income only." }
+    - { id: credits-qic, name: 2 credits + 1 Q.I.C., description: "Income only." }
+    - { id: power-ore, name: 2 power tokens + 1 ore, description: "Income only." }
+    - { id: terraform-mine, name: "2 credits + mine with 1 free step", description: "Special action: build a mine with 1 free terraforming step." }
+    - { id: range-plus-three, name: "Charge 2 power + range +3", description: "Special action: build a mine or start a Gaia Project with +3 range." }
+    - { id: pass-mines, name: "1 ore, pass: 1 VP per mine", description: "When returned on passing: 1 VP per mine (Lost Planet included)." }
+    - { id: pass-labs, name: "1 knowledge, pass: 3 VP per research lab", description: "When returned on passing: 3 VP per research lab." }
+    - { id: pass-trading-stations, name: "1 ore, pass: 2 VP per trading station", description: "When returned on passing: 2 VP per trading station." }
+    - { id: pass-big-buildings, name: "Charge 4 power, pass: 4 VP per institute/academy", description: "When returned on passing: 4 VP per planetary institute and academy." }
+    - { id: pass-gaia, name: "4 credits, pass: 1 VP per Gaia Planet", description: "When returned on passing: 1 VP per Gaia Planet colonized." }
+    - { id: lf-pass-gaiaformers, name: "Lost Fleet booster: 3 VP per Gaiaformer", expansion: gaia-project-the-lost-fleet-2024, description: "When returned on passing: 3 VP per Gaiaformer (not those parked on asteroids)." }
+    - { id: lf-pass-planet-types, name: "Lost Fleet booster: 1 VP per planet type", expansion: gaia-project-the-lost-fleet-2024, description: "When returned on passing: 1 VP per planet type colonized." }
+    - { id: lf-pass-deep-space, name: "Lost Fleet booster: 2 VP per Deep Space sector", expansion: gaia-project-the-lost-fleet-2024, description: "When returned on passing: 2 VP per Deep Space sector with one of your planets." }
+    - { id: lf-instant-gaia, name: "Lost Fleet booster: instant Gaia Project", expansion: gaia-project-the-lost-fleet-2024, description: "Special action: start a Gaia Project without moving power and turn the Transdim Planet into a Gaia Planet at once." }
+
+steps:
+  - id: layout
+    title: Game board
+    text: |
+      Assemble the galaxy from the space sector tiles:
+
+      - **3–4 players**: all 10 sectors, tiles 05–07 on their solid side.
+      - **1–2 players**: sectors 01–07 only, tiles 05–07 on their outlined side.
+
+      First-game layout: copy the arrangement shown in the rulebook. Variable layout: place the tiles at
+      random in the same overall shape and rotate them freely, but two planets of the same type must never touch.
+    choose: { pool: layouts, count: 1 }
+    when: { withoutExpansion: gaia-project-the-lost-fleet-2024 }
+
+  - id: lost-fleet-layout
+    title: Game board (The Lost Fleet)
+    text: |
+      Sort the Interspace tiles by player count and use only your set. Lay out the space sectors with
+      gaps between them, fill the gaps with Interspace tiles (spaceships kept well apart) and surround
+      the galaxy with Deep Space tiles:
+
+      - **1–2 players**: sectors 01–07 (05–07 flipped), 6 Interspace tiles, Deep Space tiles 11–16.
+      - **3 players**: sectors 01–10 except 08 (05–07 flipped), 8 Interspace tiles, 8 Deep Space tiles.
+      - **4 players**: all 10 sectors, 10 Interspace tiles, 8 Deep Space tiles.
+
+      Before your first game with the expansion, swap in the revised tiles it provides.
+    when: { expansion: gaia-project-the-lost-fleet-2024 }
+
+  - id: research-board
+    title: Research board
+    text: >
+      Place the research board next to the galaxy. Shuffle the 9 standard tech tiles with a green mark,
+      lay one face up on each tech space and stack the 3 other copies of each on top (9 piles of 4).
+      Put one random advanced tech tile face up between levels 4 and 5 of each research area.
+
+  - id: federations
+    title: Federation tokens
+    text: >
+      Set the Gleens' federation token aside. Put one random token on level 5 of Terraforming and sort
+      the rest into piles by type, green side up (the 12 VP tokens are gray on both sides).
+
+  - id: scoring-board
+    title: Scoring board
+    text: >
+      Place one random round scoring tile on each of the 6 round spaces of the scoring board, in order.
+      Draw the 2 final scoring tiles below and put them next to the ranking tracks.
+
+  - id: final-scoring
+    title: Final scoring tiles
+    text: The two final scoring tiles for this game.
+    choose: { pool: final-scoring, count: 2 }
+
+  - id: boosters-small
+    title: Round boosters
+    text: Reveal these round boosters; the others go back to the box.
+    choose: { pool: boosters, count: 5 }
+    when: { players: { max: 2 } }
+
+  - id: boosters-three
+    title: Round boosters
+    text: Reveal these round boosters (players + 3); the others go back to the box.
+    choose: { pool: boosters, count: 6 }
+    when: { players: { min: 3, max: 3 } }
+
+  - id: boosters-four
+    title: Round boosters
+    text: Reveal these round boosters (players + 3); the others go back to the box.
+    choose: { pool: boosters, count: 7 }
+    when: { players: { min: 4 } }
+
+  - id: supply
+    title: General supply
+    text: >
+      Keep the action tokens, Gaia Planet tokens, the Lost Planet token, power tokens, Q.I.C. and
+      record tokens within reach of everyone.
+
+  - id: lost-fleet-components
+    title: The Lost Fleet components
+    text: |
+      - Cover the Q.I.C. actions of the research board with the colonization overlay (solo: see the
+        Automa step) and lay the new Economy tile over levels 3–4 of Economy.
+      - Put the Lost Fleet spaceships next to the board: **3 at 2 players** (return the Rebellion), **all 4 at
+        3–4 players**. Give each a random new standard tech tile and a new federation token.
+      - On the Twilight, place as many artifacts as there are players.
+      - Add the scoring board extension (2 players: 25 VP side) with one random extra advanced tech tile.
+      - Each player takes their exploration board and shuttles (2 shuttles at 2 players, 3 otherwise).
+    when: { expansion: gaia-project-the-lost-fleet-2024 }
+
+  - id: factions
+    title: Factions
+    text: |
+      In turn order, each player takes one faction board and chooses which side to play. With a random
+      draw, each player keeps the board below and picks a side.
+
+      First game: 1 player Hadsch Hallas (Automa: Taklons); 2 players Hadsch Hallas and Xenos; 3 players
+      Terrans, Taklons and Geodens; 4 players Terrans, Hadsch Hallas, Xenos and Taklons.
+    choose: { pool: faction-boards, perPlayer: 1 }
+
+  - id: lost-fleet-factions
+    title: The Lost Fleet factions
+    text: >
+      The Tinkeroids, Darkanians, Moweyds and Space Giants can be chosen instead of a base faction. They
+      have no home planet and start with a single structure on an asteroid or protoplanet. With the
+      Tinkeroids or Moweyds, fill their terraforming slots from the terraforming board.
+    when: { expansion: gaia-project-the-lost-fleet-2024 }
+
+  - id: player-components
+    title: Player components
+    text: |
+      Each player:
+
+      - places their structures on their faction board and keeps 3 Gaiaformers next to it;
+      - puts a player token on level 0 of each research area and moves up one level where their faction
+        board shows level 1 (taking any one-time bonus with a star);
+      - sets their ore, knowledge and credit markers to the starting values, takes any Q.I.C. shown and
+        fills their power areas as printed;
+      - places their 7th player token on **10 VP**, and one satellite on each "0" space of the scoring board.
+
+      Taklons take the brainstone, Gleens their federation token, Ivits the 6 space stations.
+
+  - id: starting-mines
+    title: Starting mines
+    text: >
+      Starting with the first player and going clockwise, each player places one mine on a planet of their
+      home type; then, from the last player counter-clockwise, a second mine. The Xenos then place a third mine,
+      and the Ivits place their planetary institute last. Nobody charges power during setup.
+
+  - id: neutral-player
+    title: Neutral player
+    text: >
+      Put two satellites of an unused colour on the ranking tracks, at the value printed on each final scoring
+      tile: they compete as a neutral player during final scoring.
+    when: { players: { max: 2 } }
+
+  - id: automa
+    title: The Automa (solo)
+    text: |
+      You take the first player marker. The Automa plays this faction (if it shares your board colour,
+      draw again). It uses its faction card instead of a faction board, a token on level 0 of each research
+      area (+1 where its card shows level 1), the terraforming reference card on the matching side, its VP
+      marker on **10 VP** and its satellites on the "0" spaces.
+
+      Board: sectors 01–07 placed at random, then turn the whole galaxy so the hexes form **horizontal rows**.
+      Return one federation token of each type except the Gleens' and put a random one on Terraforming
+      level 5. The Automa's two starting mines go on its home planets **closest to the centre**.
+
+      Build its deck from the 6 decision cards with a green number plus 1 random card from the others;
+      turn the 3 bottom cards sideways. See the Solo chapter for its booster choice and difficulty levels.
+    choose: { pool: automa-factions, count: 1 }
+    when: { players: { max: 1 } }
+
+  - id: automa-lost-fleet
+    title: The Automa with The Lost Fleet
+    text: >
+      Use 6 Interspace tiles and return the Twilight and the artifacts. Place the other 3 ships with a new
+      standard tech and federation token each. Cover the Q.I.C. actions with the 3 Automa spaceship tiles
+      (one random tile action side up, two spaceship side up) instead of the overlay. The Automa cannot play
+      the new factions and gets 3 exploration shuttles.
+    when: { players: { max: 1 }, expansion: gaia-project-the-lost-fleet-2024 }
+
+  - id: first-boosters
+    title: First round boosters
+    text: >
+      From the last player counter-clockwise, each player picks one revealed round booster. In a solo game
+      the Automa picks first (see the Solo chapter). Return all unused player components to the box.

@@ -1,0 +1,282 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: Gaia Project
+description: >
+  Quatorze factions extraterrestres rivalisent pour coloniser une galaxie de planètes étranges.
+  Terraformez des mondes adaptés à votre espèce, améliorez vos mines en laboratoires et académies,
+  progressez sur six domaines de recherche et reliez vos planètes en fédérations au fil de six manches.
+  De Jens Drögemüller et Helge Ostertag (Feuerland Spiele, 2017).
+expansions:
+  gaia-project-the-lost-fleet-2024: La Flotte Perdue
+
+setup:
+  pools:
+    layouts:
+      first-game: { name: Disposition de première partie, description: "Tuiles secteur dans la disposition fixe imprimée dans les règles, avec factions et mines de départ imposées." }
+      variable: { name: Disposition variable, description: "Tuiles secteur placées au hasard et pivotées librement ; factions au choix, mines de départ placées par les joueurs." }
+    faction-boards:
+      blue: { name: "Plateau bleu : Terrans / Lantids", description: "Planète d'origine : Terra." }
+      red: { name: "Plateau rouge : Hadsch Hallas / Ivits", description: "Planète d'origine : Oxyde." }
+      brown: { name: "Plateau marron : Taklons / Ambas", description: "Planète d'origine : Marais." }
+      yellow: { name: "Plateau jaune : Xenos / Gleens", description: "Planète d'origine : Désert." }
+      orange: { name: "Plateau orange : Geodens / Bal T'aks", description: "Planète d'origine : Volcanique." }
+      white: { name: "Plateau blanc : Itars / Nevlas", description: "Planète d'origine : Glace." }
+      gray: { name: "Plateau gris : Firaks / Bescods", description: "Planète d'origine : Titane." }
+    automa-factions:
+      terrans: { name: Terrans, description: "Bleu. Son action de faction privilégie les planètes Transdim." }
+      hadsch-hallas: { name: Hadsch Hallas, description: "Rouge. PV supplémentaires pour chaque comptoir commercial ; colonise à portée 3 quand il ne peut pas améliorer." }
+      taklons: { name: Taklons, description: "Marron. Son action de faction construit près de vos planètes. Recommandé pour la première partie solo." }
+      xenos: { name: Xenos, description: "Jaune. Place une troisième mine de départ ; résout deux fois les actions de pouvoir/Q.I.C." }
+      geodens: { name: Geodens, description: "Orange. Commence au niveau 1 en Terraformation ; PV supplémentaires pour chaque nouveau type de planète." }
+      itars: { name: Itars, description: "Blanc. Son action de faction effectue deux actions de pouvoir/Q.I.C." }
+      firaks: { name: Firaks, description: "Gris. Peut rétrograder un laboratoire de recherche en comptoir commercial ; recherche supplémentaire en construisant un laboratoire." }
+    final-scoring:
+      federation-structures: { name: Bâtiments en fédération, description: "Le plus de bâtiments faisant partie d'une fédération." }
+      structures: { name: Bâtiments, description: "Le plus de bâtiments sur le plateau." }
+      planet-types: { name: Types de planètes, description: "Le plus de types de planètes différents colonisés (Gaia et la Planète Perdue comptent comme des types)." }
+      gaia-planets: { name: Planètes Gaia, description: "Le plus de planètes Gaia colonisées." }
+      sectors: { name: Secteurs, description: "Présent dans le plus de secteurs spatiaux." }
+      satellites: { name: Satellites, description: "Le plus de satellites construits (les stations spatiales des Ivits comptent)." }
+      asteroids: { name: Astéroïdes, description: "Le plus d'astéroïdes colonisés." }
+      institute-academy-distance: { name: Distance institut–académie, description: "Plus grande distance entre votre institut planétaire et l'une de vos académies (0 s'il manque l'un des deux)." }
+      deep-space: { name: Secteurs d'Espace Profond, description: "Présent dans le plus de secteurs d'Espace Profond (la Planète Perdue compte)." }
+    boosters:
+      ore-knowledge: { name: 1 minerai + 1 savoir, description: "Revenu uniquement." }
+      credits-qic: { name: 2 crédits + 1 Q.I.C., description: "Revenu uniquement." }
+      power-ore: { name: 2 jetons de pouvoir + 1 minerai, description: "Revenu uniquement." }
+      terraform-mine: { name: "2 crédits + mine avec 1 étape gratuite", description: "Action spéciale : construisez une mine avec 1 étape de terraformation gratuite." }
+      range-plus-three: { name: "Charger 2 pouvoirs + portée +3", description: "Action spéciale : construisez une mine ou lancez un Projet Gaia avec +3 de portée." }
+      pass-mines: { name: "1 minerai, passe : 1 PV par mine", description: "Quand il est rendu en passant : 1 PV par mine (Planète Perdue comprise)." }
+      pass-labs: { name: "1 savoir, passe : 3 PV par laboratoire de recherche", description: "Quand il est rendu en passant : 3 PV par laboratoire de recherche." }
+      pass-trading-stations: { name: "1 minerai, passe : 2 PV par comptoir commercial", description: "Quand il est rendu en passant : 2 PV par comptoir commercial." }
+      pass-big-buildings: { name: "Charger 4 pouvoirs, passe : 4 PV par institut/académie", description: "Quand il est rendu en passant : 4 PV par institut planétaire et académie." }
+      pass-gaia: { name: "4 crédits, passe : 1 PV par planète Gaia", description: "Quand il est rendu en passant : 1 PV par planète Gaia colonisée." }
+      lf-pass-gaiaformers: { name: "Booster La Flotte Perdue : 3 PV par Gaiaformeur", description: "Quand il est rendu en passant : 3 PV par Gaiaformeur (hors ceux stationnés sur des astéroïdes)." }
+      lf-pass-planet-types: { name: "Booster La Flotte Perdue : 1 PV par type de planète", description: "Quand il est rendu en passant : 1 PV par type de planète colonisé." }
+      lf-pass-deep-space: { name: "Booster La Flotte Perdue : 2 PV par secteur d'Espace Profond", description: "Quand il est rendu en passant : 2 PV par secteur d'Espace Profond contenant l'une de vos planètes." }
+      lf-instant-gaia: { name: "Booster La Flotte Perdue : Projet Gaia instantané", description: "Action spéciale : lancez un Projet Gaia sans déplacer de pouvoir et transformez immédiatement la planète Transdim en planète Gaia." }
+
+  steps:
+    layout:
+      title: Plateau de jeu
+      text: |
+        Assemblez la galaxie avec les tuiles secteur spatial :
+
+        - **3–4 joueurs** : les 10 secteurs, tuiles 05–07 sur leur face pleine.
+        - **1–2 joueurs** : secteurs 01–07 uniquement, tuiles 05–07 sur leur face à contour.
+
+        Disposition de première partie : reproduisez l'agencement montré dans les règles. Disposition variable : placez les tuiles
+        au hasard en respectant la même forme générale et pivotez-les librement, mais deux planètes du même type ne doivent jamais se toucher.
+    lost-fleet-layout:
+      title: Plateau de jeu (La Flotte Perdue)
+      text: |
+        Triez les tuiles Interespace par nombre de joueurs et n'utilisez que votre lot. Disposez les secteurs spatiaux en
+        laissant des espaces entre eux, comblez ces espaces avec les tuiles Interespace (vaisseaux bien éloignés les uns des autres)
+        et entourez la galaxie de tuiles Espace Profond :
+
+        - **1–2 joueurs** : secteurs 01–07 (05–07 retournés), 6 tuiles Interespace, tuiles Espace Profond 11–16.
+        - **3 joueurs** : secteurs 01–10 sauf 08 (05–07 retournés), 8 tuiles Interespace, 8 tuiles Espace Profond.
+        - **4 joueurs** : les 10 secteurs, 10 tuiles Interespace, 8 tuiles Espace Profond.
+
+        Avant votre première partie avec l'extension, remplacez les tuiles révisées qu'elle fournit.
+    research-board:
+      title: Plateau de recherche
+      text: >
+        Placez le plateau de recherche à côté de la galaxie. Mélangez les 9 tuiles technologie standard marquées de vert,
+        posez-en une face visible sur chaque emplacement technologie et empilez dessus les 3 autres exemplaires de chacune (9 piles de 4).
+        Placez une tuile technologie avancée au hasard face visible entre les niveaux 4 et 5 de chaque domaine de recherche.
+    federations:
+      title: Jetons fédération
+      text: >
+        Mettez de côté le jeton fédération des Gleens. Placez un jeton au hasard sur le niveau 5 de Terraformation et triez
+        les autres en piles par type, face verte visible (les jetons 12 PV sont gris des deux côtés).
+    scoring-board:
+      title: Plateau de score
+      text: >
+        Placez une tuile de score de manche au hasard sur chacun des 6 emplacements de manche du plateau de score, dans l'ordre.
+        Tirez les 2 tuiles de score final en dessous et placez-les à côté des pistes de classement.
+    final-scoring: { title: Tuiles de score final, text: Les deux tuiles de score final de cette partie. }
+    boosters-small: { title: Boosters de manche, text: "Révélez ces boosters de manche ; les autres retournent dans la boîte." }
+    boosters-three: { title: Boosters de manche, text: "Révélez ces boosters de manche (joueurs + 3) ; les autres retournent dans la boîte." }
+    boosters-four: { title: Boosters de manche, text: "Révélez ces boosters de manche (joueurs + 3) ; les autres retournent dans la boîte." }
+    supply:
+      title: Réserve générale
+      text: >
+        Gardez à portée de tous les jetons action, les jetons planète Gaia, le jeton Planète Perdue, les jetons de pouvoir,
+        les Q.I.C. et les jetons marqueurs.
+    lost-fleet-components:
+      title: Matériel de La Flotte Perdue
+      text: |
+        - Recouvrez les actions Q.I.C. du plateau de recherche avec le cache de colonisation (solo : voir l'étape
+          Automa) et posez la nouvelle tuile Économie sur les niveaux 3–4 d'Économie.
+        - Placez les vaisseaux de La Flotte Perdue à côté du plateau : **3 à 2 joueurs** (rangez le Rebellion), **les 4 à
+          3–4 joueurs**. Donnez à chacun une nouvelle tuile technologie standard au hasard et un nouveau jeton fédération.
+        - Sur le Twilight, placez autant d'artefacts que de joueurs.
+        - Ajoutez l'extension du plateau de score (2 joueurs : face 25 PV) avec une tuile technologie avancée supplémentaire au hasard.
+        - Chaque joueur prend son plateau d'exploration et ses navettes (2 navettes à 2 joueurs, 3 sinon).
+    factions:
+      title: Factions
+      text: |
+        Dans l'ordre du tour, chaque joueur prend un plateau faction et choisit la face à jouer. En cas de tirage au
+        sort, chaque joueur garde le plateau ci-dessous et choisit une face.
+
+        Première partie : 1 joueur Hadsch Hallas (Automa : Taklons) ; 2 joueurs Hadsch Hallas et Xenos ; 3 joueurs
+        Terrans, Taklons et Geodens ; 4 joueurs Terrans, Hadsch Hallas, Xenos et Taklons.
+    lost-fleet-factions:
+      title: Factions de La Flotte Perdue
+      text: >
+        Les Tinkeroids, Darkanians, Moweyds et Space Giants peuvent être choisis à la place d'une faction de base. Ils
+        n'ont pas de planète d'origine et commencent avec un seul bâtiment sur un astéroïde ou une protoplanète. Avec les
+        Tinkeroids ou les Moweyds, remplissez leurs emplacements de terraformation depuis le plateau de terraformation.
+    player-components:
+      title: Matériel des joueurs
+      text: |
+        Chaque joueur :
+
+        - place ses bâtiments sur son plateau faction et garde 3 Gaiaformeurs à côté ;
+        - pose un jeton joueur sur le niveau 0 de chaque domaine de recherche et monte d'un niveau là où son plateau
+          faction indique le niveau 1 (en prenant tout bonus unique marqué d'une étoile) ;
+        - règle ses marqueurs de minerai, savoir et crédits sur les valeurs de départ, prend les Q.I.C. indiqués et
+          remplit ses zones de pouvoir comme imprimé ;
+        - place son 7e jeton joueur sur **10 PV**, et un satellite sur chaque case « 0 » du plateau de score.
+
+        Les Taklons prennent la Brainstone, les Gleens leur jeton fédération, les Ivits les 6 stations spatiales.
+    starting-mines:
+      title: Mines de départ
+      text: >
+        En commençant par le premier joueur et dans le sens horaire, chaque joueur place une mine sur une planète de son
+        type d'origine ; puis, du dernier joueur dans le sens antihoraire, une deuxième mine. Les Xenos placent ensuite une troisième mine,
+        et les Ivits placent leur institut planétaire en dernier. Personne ne charge de pouvoir pendant la mise en place.
+    neutral-player:
+      title: Joueur neutre
+      text: >
+        Placez deux satellites d'une couleur inutilisée sur les pistes de classement, à la valeur imprimée sur chaque tuile
+        de score final : ils concourent comme un joueur neutre lors du score final.
+    automa:
+      title: L'Automa (solo)
+      text: |
+        Vous prenez le marqueur premier joueur. L'Automa joue cette faction (si elle partage la couleur de votre plateau,
+        tirez à nouveau). Il utilise sa carte faction au lieu d'un plateau faction, un jeton sur le niveau 0 de chaque domaine
+        de recherche (+1 là où sa carte indique le niveau 1), la carte de référence de terraformation sur la face correspondante,
+        son marqueur de PV sur **10 PV** et ses satellites sur les cases « 0 ».
+
+        Plateau : secteurs 01–07 placés au hasard, puis tournez toute la galaxie pour que les hexagones forment des **rangées horizontales**.
+        Rangez un jeton fédération de chaque type sauf celui des Gleens et placez-en un au hasard sur le niveau 5 de Terraformation.
+        Les deux mines de départ de l'Automa vont sur ses planètes d'origine **les plus proches du centre**.
+
+        Constituez son paquet avec les 6 cartes décision portant un numéro vert plus 1 carte au hasard parmi les autres ;
+        tournez de côté les 3 cartes du dessous. Voir le chapitre Solo pour son choix de booster et les niveaux de difficulté.
+    automa-lost-fleet:
+      title: L'Automa avec La Flotte Perdue
+      text: >
+        Utilisez 6 tuiles Interespace et rangez le Twilight et les artefacts. Placez les 3 autres vaisseaux avec chacun une nouvelle
+        tuile technologie standard et un nouveau jeton fédération. Recouvrez les actions Q.I.C. avec les 3 tuiles vaisseau de l'Automa
+        (une tuile au hasard face action visible, deux face vaisseau visible) au lieu du cache. L'Automa ne peut pas jouer
+        les nouvelles factions et reçoit 3 navettes d'exploration.
+    first-boosters:
+      title: Boosters de la première manche
+      text: >
+        Du dernier joueur dans le sens antihoraire, chaque joueur choisit un booster de manche révélé. En solo,
+        l'Automa choisit en premier (voir le chapitre Solo). Rangez dans la boîte tout le matériel joueur inutilisé.
+
+score:
+  categories:
+    vp-track: { label: Piste de PV, hint: "Votre marqueur de PV à la fin de la manche 6 (départ à 10)" }
+    final-tile-1: { label: Tuile de score final 1, hint: "18 / 12 / 6 / 0 PV selon le rang ; les joueurs à égalité se partagent les PV des rangs qu'ils occupent (le joueur neutre compte à 1–2 joueurs)" }
+    final-tile-2: { label: Tuile de score final 2, hint: "Comme la tuile 1, pour la seconde tuile de score final" }
+    research: { label: Niveaux de recherche, hint: "Nombre de niveaux 3, 4 et 5 atteints ou dépassés dans tous les domaines de recherche : 4 PV chacun" }
+    resources: { label: Ressources restantes, hint: "1 PV par lot de 3 crédits, minerais et savoirs restants, en toute combinaison (arrondi inférieur)" }
+  tiebreakRule: >
+    Il n'y a pas de départage : les joueurs à égalité pour le plus de PV **se partagent la victoire**.
+
+play:
+  turn:
+    income:
+      title: I. Revenus
+      text: >
+        Chacun reçoit les revenus indiqués sur son plateau faction, son booster de manche, ses tuiles technologie et ses niveaux de recherche.
+        Prenez entièrement chaque icône de revenu avant la suivante ; vous choisissez l'ordre entre charger et gagner du pouvoir.
+    gaia:
+      title: II. Phase Gaia
+      text: >
+        Déplacez les jetons de pouvoir de votre zone Gaia vers la zone I (Terrans : zone II). Chaque planète Transdim portant
+        votre Gaiaformeur devient une planète Gaia (posez-y un jeton Gaia).
+    actions:
+      title: III. Actions
+      text: >
+        À partir du premier joueur, dans le sens horaire : **une action** par tour, avec des actions gratuites avant ou après.
+        Continuez les tours jusqu'à ce que tout le monde ait passé. Chaque fois que quelqu'un construit ou améliore, les voisins à
+        2 cases ou moins peuvent charger du pouvoir en payant des PV.
+    automa:
+      title: Le tour de l'Automa
+      text: >
+        Premier tour de la manche : piochez 2 cartes (gauche = action, droite = soutien). Tours suivants : défaussez la
+        carte soutien, glissez la carte action vers la droite et piochez une nouvelle carte action. Une carte de côté avec l'icône
+        passe signifie qu'il passe ; un paquet vide le fait aussi passer. Il marque les PV de la carte.
+    cleanup:
+      title: IV. Nettoyage
+      text: >
+        Retirez tous les jetons action, retournez les boosters de manche face visible et défaussez la tuile de score de cette manche.
+        Ignorez cette phase après la manche 6.
+    final-scoring:
+      title: Après la manche 6
+      text: "Tuiles de score final, niveaux de recherche (4 PV par niveau 3/4/5) et ressources restantes : passez à la feuille de score."
+  actions:
+    build-mine:
+      title: Construire une mine
+      tag: Action
+      text: >
+        2 crédits + 1 minerai. Une planète vide à portée (niveau de Navigation ; +2 par Q.I.C. dépensé) rendue
+        habitable : terraformez avec du minerai (3/2/1 minerai par étape selon le niveau de Terraformation) ou 1 Q.I.C. pour une planète Gaia.
+    gaia-project:
+      title: Lancer un Projet Gaia
+      tag: Action
+      text: >
+        Placez un Gaiaformeur disponible sur une planète Transdim à portée et déplacez 6/4/3 pouvoirs (selon le niveau de Projet Gaia)
+        vers votre zone Gaia. Elle devient une planète Gaia à la manche suivante.
+    upgrade:
+      title: Améliorer un bâtiment
+      tag: Action
+      text: |
+        - Mine → comptoir commercial : 6 crédits + 2 minerais (3 crédits si un adversaire est à 2 cases ou moins)
+        - Comptoir commercial → institut planétaire : 6 crédits + 4 minerais
+        - Comptoir commercial → laboratoire de recherche : 5 crédits + 3 minerais, gagnez une tuile technologie
+        - Laboratoire de recherche → académie : 6 crédits + 6 minerais, gagnez une tuile technologie
+    federation:
+      title: Former une fédération
+      tag: Action
+      text: >
+        Reliez des planètes d'une valeur de pouvoir totale de **7+** (mine 1, comptoir/laboratoire 2, institut/académie 3),
+        en défaussant 1 pouvoir par satellite et en en utilisant le moins possible. Prenez un jeton fédération.
+    research:
+      title: Recherche
+      tag: Action
+      text: >
+        Payez 4 savoirs pour monter d'un niveau. Le niveau 5 exige aussi de retourner un jeton fédération vert, et un seul
+        joueur peut l'atteindre. Passer du niveau 2 au niveau 3 charge 3 pouvoirs.
+    power-qic: { title: Action de pouvoir ou Q.I.C., tag: Action, text: "Payez le pouvoir ou les Q.I.C. indiqués sur un emplacement octogonal libre du plateau de recherche et recouvrez-le (une fois par manche)." }
+    special: { title: Action spéciale, tag: Action, text: "Utilisez une action orange de votre plateau faction, de vos tuiles technologie ou de votre booster de manche (gratuite, une fois par manche)." }
+    pass:
+      title: Passer
+      tag: Action
+      text: >
+        Échangez votre booster de manche contre l'un de ceux restants (pas à la manche 6) et marquez son bonus de passe. Le premier
+        à passer devient premier joueur de la manche suivante.
+    explore-ship:
+      title: Explorer un vaisseau de La Flotte Perdue
+      tag: Action
+      text: >
+        Un vaisseau à portée de vos planètes : placez une navette sur son emplacement libre le plus bas, payez le coût en PV (et en pouvoir
+        sauf si vous êtes le premier). Vous pouvez ensuite utiliser ses actions et sa tuile technologie.
+    artifact: { title: Examiner un artefact, tag: Action, text: "Avec une navette sur le Twilight, défaussez 6 pouvoirs pour prendre un artefact." }
+    free-actions:
+      title: Conversions
+      tag: Gratuite
+      text: >
+        4 pouvoirs → 1 Q.I.C. ou 1 savoir ; 3 pouvoirs → 1 minerai ; 1 pouvoir → 1 crédit ; 1 Q.I.C. → 1 minerai ;
+        1 savoir ou 1 minerai → 1 crédit ; 1 minerai → 1 jeton de pouvoir. Brûler : défaussez 1 pouvoir de la zone II pour en déplacer un autre vers la zone III.
+    charge-power:
+      title: Charger du pouvoir (passif)
+      tag: Passive
+      text: >
+        Quand un adversaire construit ou améliore à 2 cases ou moins de l'un de vos bâtiments, chargez autant de pouvoir que la
+        valeur de pouvoir de votre meilleur bâtiment concerné en payant 1 PV de moins que le pouvoir chargé.

@@ -1,0 +1,299 @@
+# Traducción al español: solo textos, por los ids de los archivos en inglés.
+name: Gaia Project
+description: >
+  Catorce facciones alienígenas compiten por colonizar una galaxia de planetas
+  extraños. Terraforma mundos para adaptarlos a tu especie, mejora minas a
+  laboratorios y academias, avanza en seis áreas de investigación y une tus
+  planetas en federaciones a lo largo de seis rondas.
+  De Jens Drögemüller y Helge Ostertag (Feuerland Spiele, 2017).
+expansions:
+  gaia-project-the-lost-fleet-2024: La Flota Perdida
+
+setup:
+  pools:
+    layouts:
+      first-game: { name: Disposición de primera partida, description: "Losetas de sector en la disposición fija impresa en el reglamento, con facciones y minas iniciales fijas." }
+      variable: { name: Disposición variable, description: "Losetas de sector colocadas al azar y giradas libremente; cualquier facción, minas iniciales colocadas por los jugadores." }
+    faction-boards:
+      blue: { name: "Tablero azul: Terrans / Lantids", description: "Planeta natal: Terra." }
+      red: { name: "Tablero rojo: Hadsch Hallas / Ivits", description: "Planeta natal: Óxido." }
+      brown: { name: "Tablero marrón: Taklons / Ambas", description: "Planeta natal: Pantano." }
+      yellow: { name: "Tablero amarillo: Xenos / Gleens", description: "Planeta natal: Desierto." }
+      orange: { name: "Tablero naranja: Geodens / Bal T'aks", description: "Planeta natal: Volcánico." }
+      white: { name: "Tablero blanco: Itars / Nevlas", description: "Planeta natal: Hielo." }
+      gray: { name: "Tablero gris: Firaks / Bescods", description: "Planeta natal: Titanio." }
+    automa-factions:
+      terrans: { name: Terrans, description: "Azul. Su acción de facción favorece los Planetas Transdim." }
+      hadsch-hallas: { name: Hadsch Hallas, description: "Rojo. PV adicionales por cada estación comercial; coloniza a alcance 3 cuando no puede mejorar." }
+      taklons: { name: Taklons, description: "Marrón. Su acción de facción construye cerca de tus planetas. Recomendada para la primera partida en solitario." }
+      xenos: { name: Xenos, description: "Amarillo. Coloca una tercera mina inicial; resuelve dos veces las acciones de poder/Q.I.C." }
+      geodens: { name: Geodens, description: "Naranja. Empieza en el nivel 1 de Terraformación; PV adicionales por cada nuevo tipo de planeta." }
+      itars: { name: Itars, description: "Blanco. Su acción de facción realiza dos acciones de poder/Q.I.C." }
+      firaks: { name: Firaks, description: "Gris. Puede degradar un laboratorio de investigación a estación comercial; investigación adicional al construir un laboratorio." }
+    final-scoring:
+      federation-structures: { name: Estructuras en federaciones, description: "Más estructuras que forman parte de una federación." }
+      structures: { name: Estructuras, description: "Más estructuras en el tablero." }
+      planet-types: { name: Tipos de planeta, description: "Más tipos de planeta distintos colonizados (Gaia y el Planeta Perdido cuentan como tipos)." }
+      gaia-planets: { name: Planetas Gaia, description: "Más Planetas Gaia colonizados." }
+      sectors: { name: Sectores, description: "Presencia en más sectores espaciales." }
+      satellites: { name: Satélites, description: "Más satélites construidos (las estaciones espaciales de los Ivits cuentan)." }
+      asteroids: { name: Asteroides, description: "Más asteroides colonizados." }
+      institute-academy-distance: { name: Distancia del instituto a una academia, description: "Mayor distancia entre tu instituto planetario y una de tus academias (0 si no tienes ambos)." }
+      deep-space: { name: Sectores de Espacio Profundo, description: "Presencia en más sectores de Espacio Profundo (el Planeta Perdido cuenta)." }
+    boosters:
+      ore-knowledge: { name: 1 mineral + 1 conocimiento, description: "Solo ingresos." }
+      credits-qic: { name: 2 créditos + 1 Q.I.C., description: "Solo ingresos." }
+      power-ore: { name: 2 fichas de poder + 1 mineral, description: "Solo ingresos." }
+      terraform-mine: { name: "2 créditos + mina con 1 paso gratis", description: "Acción especial: construye una mina con 1 paso de terraformación gratis." }
+      range-plus-three: { name: "Cargar 2 de poder + alcance +3", description: "Acción especial: construye una mina o inicia un Proyecto Gaia con +3 de alcance." }
+      pass-mines: { name: "1 mineral; al pasar: 1 PV por mina", description: "Al devolverlo al pasar: 1 PV por mina (incluido el Planeta Perdido)." }
+      pass-labs: { name: "1 conocimiento; al pasar: 3 PV por laboratorio de investigación", description: "Al devolverlo al pasar: 3 PV por laboratorio de investigación." }
+      pass-trading-stations: { name: "1 mineral; al pasar: 2 PV por estación comercial", description: "Al devolverlo al pasar: 2 PV por estación comercial." }
+      pass-big-buildings: { name: "Cargar 4 de poder; al pasar: 4 PV por instituto/academia", description: "Al devolverlo al pasar: 4 PV por instituto planetario y academia." }
+      pass-gaia: { name: "4 créditos; al pasar: 1 PV por Planeta Gaia", description: "Al devolverlo al pasar: 1 PV por Planeta Gaia colonizado." }
+      lf-pass-gaiaformers: { name: "Potenciador de La Flota Perdida: 3 PV por Gaiaformador", description: "Al devolverlo al pasar: 3 PV por Gaiaformador (no los aparcados en asteroides)." }
+      lf-pass-planet-types: { name: "Potenciador de La Flota Perdida: 1 PV por tipo de planeta", description: "Al devolverlo al pasar: 1 PV por tipo de planeta colonizado." }
+      lf-pass-deep-space: { name: "Potenciador de La Flota Perdida: 2 PV por sector de Espacio Profundo", description: "Al devolverlo al pasar: 2 PV por sector de Espacio Profundo con uno de tus planetas." }
+      lf-instant-gaia: { name: "Potenciador de La Flota Perdida: Proyecto Gaia instantáneo", description: "Acción especial: inicia un Proyecto Gaia sin mover poder y convierte al instante el Planeta Transdim en Planeta Gaia." }
+  steps:
+    layout:
+      title: Tablero de juego
+      text: |
+        Monta la galaxia con las losetas de sector espacial:
+
+        - **3–4 jugadores**: los 10 sectores, losetas 05–07 por su cara sólida.
+        - **1–2 jugadores**: solo los sectores 01–07, losetas 05–07 por su cara con contorno.
+
+        Disposición de primera partida: copia la disposición mostrada en el reglamento. Disposición variable: coloca las losetas
+        al azar con la misma forma general y gíralas libremente, pero dos planetas del mismo tipo nunca deben tocarse.
+    lost-fleet-layout:
+      title: Tablero de juego (La Flota Perdida)
+      text: |
+        Ordena las losetas de Interespacio por número de jugadores y usa solo tu juego. Dispón los sectores espaciales
+        dejando huecos entre ellos, rellena los huecos con losetas de Interespacio (naves espaciales bien separadas) y rodea
+        la galaxia con losetas de Espacio Profundo:
+
+        - **1–2 jugadores**: sectores 01–07 (05–07 dados la vuelta), 6 losetas de Interespacio, losetas de Espacio Profundo 11–16.
+        - **3 jugadores**: sectores 01–10 excepto el 08 (05–07 dados la vuelta), 8 losetas de Interespacio, 8 losetas de Espacio Profundo.
+        - **4 jugadores**: los 10 sectores, 10 losetas de Interespacio, 8 losetas de Espacio Profundo.
+
+        Antes de tu primera partida con la expansión, sustituye las losetas por las versiones revisadas que incluye.
+    research-board:
+      title: Tablero de investigación
+      text: >
+        Coloca el tablero de investigación junto a la galaxia. Baraja las 9 losetas de tecnología estándar con una marca verde,
+        coloca una boca arriba en cada espacio de tecnología y apila encima las otras 3 copias de cada una (9 pilas de 4).
+        Pon una loseta de tecnología avanzada al azar boca arriba entre los niveles 4 y 5 de cada área de investigación.
+    federations:
+      title: Fichas de federación
+      text: >
+        Aparta la ficha de federación de los Gleens. Pon una ficha al azar en el nivel 5 de Terraformación y ordena
+        el resto en pilas por tipo, con la cara verde arriba (las fichas de 12 PV son grises por ambas caras).
+    scoring-board:
+      title: Tablero de puntuación
+      text: >
+        Coloca una loseta de puntuación de ronda al azar en cada uno de los 6 espacios de ronda del tablero de puntuación, en orden.
+        Roba las 2 losetas de puntuación final de abajo y ponlas junto a los marcadores de clasificación.
+    final-scoring:
+      title: Losetas de puntuación final
+      text: Las dos losetas de puntuación final de esta partida.
+    boosters-small:
+      title: Potenciadores de ronda
+      text: Revela estos potenciadores de ronda; los demás vuelven a la caja.
+    boosters-three:
+      title: Potenciadores de ronda
+      text: Revela estos potenciadores de ronda (jugadores + 3); los demás vuelven a la caja.
+    boosters-four:
+      title: Potenciadores de ronda
+      text: Revela estos potenciadores de ronda (jugadores + 3); los demás vuelven a la caja.
+    supply:
+      title: Reserva general
+      text: >
+        Deja al alcance de todos las fichas de acción, las fichas de Planeta Gaia, la ficha del Planeta Perdido, las fichas de poder,
+        los Q.I.C. y las fichas de registro.
+    lost-fleet-components:
+      title: Componentes de La Flota Perdida
+      text: |
+        - Cubre las acciones Q.I.C. del tablero de investigación con la superposición de colonización (en solitario: ver el
+          paso del Automa) y coloca la nueva loseta de Economía sobre los niveles 3–4 de Economía.
+        - Pon las naves espaciales de La Flota Perdida junto al tablero: **3 a 2 jugadores** (devuelve la Rebellion), **las 4 a
+          3–4 jugadores**. Da a cada una una nueva loseta de tecnología estándar al azar y una nueva ficha de federación.
+        - En la Twilight, coloca tantos artefactos como jugadores haya.
+        - Añade la extensión del tablero de puntuación (2 jugadores: cara de 25 PV) con una loseta de tecnología avanzada adicional al azar.
+        - Cada jugador toma su tablero de exploración y sus lanzaderas (2 lanzaderas a 2 jugadores, 3 en otro caso).
+    factions:
+      title: Facciones
+      text: |
+        En orden de turno, cada jugador toma un tablero de facción y elige qué cara jugar. Con un sorteo al azar,
+        cada jugador se queda el tablero indicado abajo y elige una cara.
+
+        Primera partida: 1 jugador Hadsch Hallas (Automa: Taklons); 2 jugadores Hadsch Hallas y Xenos; 3 jugadores
+        Terrans, Taklons y Geodens; 4 jugadores Terrans, Hadsch Hallas, Xenos y Taklons.
+    lost-fleet-factions:
+      title: Facciones de La Flota Perdida
+      text: >
+        Los Tinkeroids, Darkanians, Moweyds y Space Giants pueden elegirse en lugar de una facción básica. No
+        tienen planeta natal y empiezan con una sola estructura en un asteroide o protoplaneta. Con los
+        Tinkeroids o los Moweyds, rellena sus casillas de terraformación desde el tablero de terraformación.
+    player-components:
+      title: Componentes de los jugadores
+      text: |
+        Cada jugador:
+
+        - coloca sus estructuras en su tablero de facción y deja 3 Gaiaformadores junto a él;
+        - pone un marcador de jugador en el nivel 0 de cada área de investigación y sube un nivel donde su tablero
+          de facción muestre el nivel 1 (obteniendo cualquier bonificación única con estrella);
+        - coloca sus marcadores de mineral, conocimiento y créditos en los valores iniciales, toma los Q.I.C. indicados y
+          llena sus zonas de poder según lo impreso;
+        - coloca su 7.º marcador de jugador en **10 PV**, y un satélite en cada espacio "0" del tablero de puntuación.
+
+        Los Taklons toman la piedra cerebral, los Gleens su ficha de federación y los Ivits las 6 estaciones espaciales.
+    starting-mines:
+      title: Minas iniciales
+      text: >
+        Empezando por el jugador inicial y en sentido horario, cada jugador coloca una mina en un planeta de su
+        tipo natal; después, desde el último jugador en sentido antihorario, una segunda mina. A continuación los Xenos
+        colocan una tercera mina y los Ivits colocan su instituto planetario en último lugar. Nadie carga poder durante la preparación.
+    neutral-player:
+      title: Jugador neutral
+      text: >
+        Pon dos satélites de un color no usado en los marcadores de clasificación, en el valor impreso en cada loseta
+        de puntuación final: compiten como jugador neutral durante la puntuación final.
+    automa:
+      title: El Automa (solitario)
+      text: |
+        Tomas el marcador de jugador inicial. El Automa juega con esta facción (si comparte el color de tu tablero,
+        roba otra). Usa su carta de facción en lugar de un tablero de facción, un marcador en el nivel 0 de cada área de
+        investigación (+1 donde su carta muestre el nivel 1), la carta de referencia de terraformación por la cara correspondiente,
+        su marcador de PV en **10 PV** y sus satélites en los espacios "0".
+
+        Tablero: sectores 01–07 colocados al azar; después gira toda la galaxia para que los hexágonos formen **filas horizontales**.
+        Devuelve una ficha de federación de cada tipo salvo la de los Gleens y pon una al azar en el nivel 5 de
+        Terraformación. Las dos minas iniciales del Automa van en sus planetas natales **más cercanos al centro**.
+
+        Forma su mazo con las 6 cartas de decisión con número verde más 1 carta al azar de las demás;
+        gira de lado las 3 cartas inferiores. Consulta el capítulo Solitario para su elección de potenciador y los niveles de dificultad.
+    automa-lost-fleet:
+      title: El Automa con La Flota Perdida
+      text: >
+        Usa 6 losetas de Interespacio y devuelve la Twilight y los artefactos. Coloca las otras 3 naves con una nueva
+        tecnología estándar y una ficha de federación cada una. Cubre las acciones Q.I.C. con las 3 losetas de nave del Automa
+        (una al azar por la cara de acción, dos por la cara de nave) en lugar de la superposición. El Automa no puede jugar
+        con las nuevas facciones y recibe 3 lanzaderas de exploración.
+    first-boosters:
+      title: Potenciadores de la primera ronda
+      text: >
+        Desde el último jugador en sentido antihorario, cada jugador elige un potenciador de ronda revelado. En una partida en
+        solitario el Automa elige primero (ver el capítulo Solitario). Devuelve a la caja todos los componentes de jugador no usados.
+
+score:
+  categories:
+    vp-track: { label: Marcador de PV, hint: "Tu marcador de PV al final de la ronda 6 (empieza en 10)" }
+    final-tile-1: { label: Loseta de puntuación final 1, hint: "18 / 12 / 6 / 0 PV según la posición; los jugadores empatados se reparten los PV de las posiciones que ocupan (el jugador neutral cuenta con 1–2 jugadores)" }
+    final-tile-2: { label: Loseta de puntuación final 2, hint: "Igual que la loseta 1, para la segunda loseta de puntuación final" }
+    research: { label: Niveles de investigación, hint: "Número de niveles 3, 4 y 5 alcanzados o superados en todas las áreas de investigación: 4 PV cada uno" }
+    resources: { label: Recursos sobrantes, hint: "1 PV por cada 3 créditos, mineral y conocimiento sobrantes, en cualquier combinación (redondeando hacia abajo)" }
+  tiebreakRule: >
+    No hay desempate: los jugadores empatados con más PV **comparten la victoria**.
+
+play:
+  turn:
+    income:
+      title: I. Ingresos
+      text: >
+        Todos obtienen los ingresos mostrados en su tablero de facción, potenciador de ronda, losetas de tecnología y niveles de investigación.
+        Toma cada icono de ingresos completo antes del siguiente; tú eliges el orden entre cargar y ganar poder.
+    gaia:
+      title: II. Fase Gaia
+      text: >
+        Mueve las fichas de poder de tu zona Gaia a la zona I (Terrans: zona II). Cada Planeta Transdim con tu
+        Gaiaformador se convierte en Planeta Gaia (pon una ficha Gaia en él).
+    actions:
+      title: III. Acciones
+      text: >
+        Desde el jugador inicial, en sentido horario: **una acción** por turno, con acciones gratuitas antes o después.
+        Seguid dando vueltas hasta que todos hayan pasado. Cada vez que alguien construye o mejora, los vecinos a 2
+        espacios o menos pueden cargar poder pagando PV.
+    automa:
+      title: El turno del Automa
+      text: >
+        Primer turno de la ronda: roba 2 cartas (izquierda = acción, derecha = apoyo). Turnos siguientes: descarta la
+        carta de apoyo, desliza la carta de acción a la derecha y roba una nueva carta de acción. Una carta girada con el icono
+        de pasar significa que pasa; con el mazo vacío también pasa. Obtiene los PV de la carta.
+    cleanup:
+      title: IV. Limpieza
+      text: >
+        Retira todas las fichas de acción, pon boca arriba los potenciadores de ronda y descarta la loseta de puntuación de esta ronda.
+        Omite esta fase tras la ronda 6.
+    final-scoring:
+      title: Tras la ronda 6
+      text: "Losetas de puntuación final, niveles de investigación (4 PV por nivel 3/4/5) y recursos sobrantes: pasa a la hoja de puntuación."
+  actions:
+    build-mine:
+      title: Construir una mina
+      tag: Acción
+      text: >
+        2 créditos + 1 mineral. Un planeta vacío dentro del alcance (nivel de Navegación; +2 por Q.I.C. gastado) que sea
+        habitable: terraforma con mineral (3/2/1 mineral por paso según el nivel de Terraformación) o 1 Q.I.C. para un Planeta Gaia.
+    gaia-project:
+      title: Iniciar un Proyecto Gaia
+      tag: Acción
+      text: >
+        Pon un Gaiaformador disponible en un Planeta Transdim dentro del alcance y mueve 6/4/3 de poder (según el nivel de Proyecto Gaia)
+        a tu zona Gaia. Se convierte en Planeta Gaia la ronda siguiente.
+    upgrade:
+      title: Mejorar una estructura
+      tag: Acción
+      text: |
+        - Mina → estación comercial: 6 créditos + 2 mineral (3 créditos si hay un rival a 2 espacios o menos)
+        - Estación comercial → instituto planetario: 6 créditos + 4 mineral
+        - Estación comercial → laboratorio de investigación: 5 créditos + 3 mineral, obtén una loseta de tecnología
+        - Laboratorio de investigación → academia: 6 créditos + 6 mineral, obtén una loseta de tecnología
+    federation:
+      title: Formar una federación
+      tag: Acción
+      text: >
+        Conecta planetas con un valor de poder total de **7+** (mina 1, estación/laboratorio 2, instituto/academia 3),
+        descartando 1 de poder por satélite y usando los menos posibles. Toma una ficha de federación.
+    research:
+      title: Investigar
+      tag: Acción
+      text: >
+        Paga 4 de conocimiento para subir un nivel. El nivel 5 requiere además girar una ficha de federación verde, y solo un
+        jugador puede alcanzarlo. Pasar del nivel 2 al 3 carga 3 de poder.
+    power-qic:
+      title: Acción de poder o Q.I.C.
+      tag: Acción
+      text: Paga el poder o los Q.I.C. indicados en un espacio octogonal libre del tablero de investigación y cúbrelo (una vez por ronda).
+    special:
+      title: Acción especial
+      tag: Acción
+      text: Usa una acción naranja de tu tablero de facción, losetas de tecnología o potenciador de ronda (gratis, una vez por ronda).
+    pass:
+      title: Pasar
+      tag: Acción
+      text: >
+        Cambia tu potenciador de ronda por uno de los que quedan (no en la ronda 6) y obtén su bonificación al pasar. El primero en pasar
+        será el jugador inicial de la ronda siguiente.
+    explore-ship:
+      title: Explorar una nave de La Flota Perdida
+      tag: Acción
+      text: >
+        Una nave dentro del alcance de tus planetas: pon una lanzadera en su espacio libre más bajo y paga el coste en PV (y poder
+        salvo que seas el primero). Después puedes usar sus acciones y su loseta de tecnología.
+    artifact:
+      title: Examinar un artefacto
+      tag: Acción
+      text: Con una lanzadera en la Twilight, descarta 6 de poder para tomar un artefacto.
+    free-actions:
+      title: Conversiones
+      tag: Gratuita
+      text: >
+        4 de poder → 1 Q.I.C. o 1 conocimiento; 3 de poder → 1 mineral; 1 de poder → 1 crédito; 1 Q.I.C. → 1 mineral;
+        1 conocimiento o 1 mineral → 1 crédito; 1 mineral → 1 ficha de poder. Quemar: descarta 1 de poder de la zona II para mover otra a la zona III.
+    charge-power:
+      title: Cargar poder (pasiva)
+      tag: Pasiva
+      text: >
+        Cuando un rival construye o mejora a 2 espacios o menos de tu estructura, carga poder igual al valor de poder de tu
+        mejor estructura pagando 1 PV menos que el poder cargado.

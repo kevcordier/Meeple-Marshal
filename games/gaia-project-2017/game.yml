@@ -1,0 +1,25 @@
+name: Gaia Project
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 220308
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 150 }
+age: 12
+solo: true
+complexity: hard     # BGG weight 4.40
+melodiceUrl: null
+website: https://capstone-games.com/products/gaia-project
+description: >
+  Fourteen alien factions race to settle a galaxy of strange planets. Terraform
+  worlds to suit your species, upgrade mines into labs and academies, climb six
+  research tracks and link your planets into federations over six rounds.
+  By Jens Drögemüller and Helge Ostertag (Feuerland Spiele, 2017).
+# Facts from the BGG XML API (thing 220308, credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2017
+designers: [Jens Drögemüller, Helge Ostertag]
+artists: [Dennis Lohausen]
+publishers: [Feuerland Spiele]
+tags: [sci-fi, strategy, economic, engine-building, solo]
+relations: []
+expansions:
+  - { slug: gaia-project-the-lost-fleet-2024, name: The Lost Fleet, bggId: 396802 }

@@ -1,0 +1,108 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 6
+rotateFirstPlayer: false   # the first player to pass takes the first player marker
+
+turn:
+  - id: income
+    title: I. Income
+    text: >
+      Everyone gains the income shown on their faction board, round booster, tech tiles and research levels.
+      Take each income icon in full before the next; you choose the order of charging and gaining power.
+  - id: gaia
+    title: II. Gaia phase
+    text: >
+      Move power tokens from your Gaia area to area I (Terrans: area II). Each Transdim Planet with your
+      Gaiaformer becomes a Gaia Planet (put a Gaia token on it).
+  - id: actions
+    title: III. Actions
+    text: >
+      From the first player, clockwise: **one action** per turn, with free actions before or after it.
+      Keep going round until everyone has passed. Whenever someone builds or upgrades, neighbours within
+      2 spaces may charge power by paying VP.
+  - id: automa
+    title: The Automa's turn
+    text: >
+      First turn of the round: draw 2 cards (left = action, right = support). Later turns: discard the
+      support card, slide the action card right and draw a new action card. A sideways card with the pass
+      icon means it passes; an empty deck means it passes too. It scores the card's VP.
+    when: { players: { max: 1 } }
+  - id: cleanup
+    title: IV. Clean-up
+    text: >
+      Remove all action tokens, turn round boosters face up and discard this round's scoring tile.
+      Skip this phase after round 6.
+  - id: final-scoring
+    title: After round 6
+    text: "Final scoring tiles, research levels (4 VP per level 3/4/5) and leftover resources: move on to the score sheet."
+
+actions:
+  - id: build-mine
+    title: Build a mine
+    tag: Action
+    text: >
+      2 credits + 1 ore. An empty planet within range (Navigation level; +2 per Q.I.C. spent) that is
+      habitable: terraform with ore (3/2/1 ore per step by Terraforming level) or 1 Q.I.C. for a Gaia Planet.
+  - id: gaia-project
+    title: Start a Gaia Project
+    tag: Action
+    text: >
+      Put an available Gaiaformer on a Transdim Planet in range and move 6/4/3 power (by Gaia Project level)
+      to your Gaia area. It becomes a Gaia Planet next round.
+  - id: upgrade
+    title: Upgrade a structure
+    tag: Action
+    text: |
+      - Mine → trading station: 6 credits + 2 ore (3 credits if an opponent is within 2 spaces)
+      - Trading station → planetary institute: 6 credits + 4 ore
+      - Trading station → research lab: 5 credits + 3 ore, gain a tech tile
+      - Research lab → academy: 6 credits + 6 ore, gain a tech tile
+  - id: federation
+    title: Form a federation
+    tag: Action
+    text: >
+      Connect planets with a total power value of **7+** (mine 1, station/lab 2, institute/academy 3),
+      discarding 1 power per satellite and using as few as possible. Take a federation token.
+  - id: research
+    title: Research
+    tag: Action
+    text: >
+      Pay 4 knowledge to go up one level. Level 5 also needs a green federation token flipped, and only one
+      player can reach it. Passing level 2 → 3 charges 3 power.
+  - id: power-qic
+    title: Power or Q.I.C. action
+    tag: Action
+    text: Pay the power or Q.I.C. shown on a free octagonal space of the research board and cover it (once per round).
+  - id: special
+    title: Special action
+    tag: Action
+    text: Use an orange action from your faction board, tech tiles or round booster (free, once per round).
+  - id: pass
+    title: Pass
+    tag: Action
+    text: >
+      Swap your round booster for one of those left (not in round 6) and score its pass bonus. The first to pass
+      becomes next round's first player.
+  - id: explore-ship
+    title: Explore a Lost Fleet spaceship
+    tag: Action
+    text: >
+      A ship within range of your planets: place a shuttle on its lowest free space, pay the VP cost (and power
+      unless you are first). You may then use its actions and tech tile.
+    when: { expansion: gaia-project-the-lost-fleet-2024 }
+  - id: artifact
+    title: Examine an artifact
+    tag: Action
+    text: With a shuttle on the Twilight, discard 6 power to take an artifact.
+    when: { expansion: gaia-project-the-lost-fleet-2024 }
+  - id: free-actions
+    title: Conversions
+    tag: Free
+    text: >
+      4 power → 1 Q.I.C. or 1 knowledge; 3 power → 1 ore; 1 power → 1 credit; 1 Q.I.C. → 1 ore;
+      1 knowledge or 1 ore → 1 credit; 1 ore → 1 power token. Burn: discard 1 power from area II to move another to area III.
+  - id: charge-power
+    title: Charge power (passive)
+    tag: Passive
+    text: >
+      When an opponent builds or upgrades within 2 spaces of your structure, charge power equal to your
+      best structure's power value by paying 1 VP less than the power charged.

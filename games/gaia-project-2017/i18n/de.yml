@@ -1,0 +1,300 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Gaia Project
+description: >
+  Vierzehn außerirdische Völker wetteifern um die Besiedlung einer Galaxie voller fremder Planeten.
+  Mache Welten per Terraforming für dein Volk bewohnbar, baue Minen zu Forschungslaboren und Akademien aus,
+  steige auf sechs Forschungsleisten auf und verbinde deine Planeten in sechs Runden zu Föderationen.
+  Von Jens Drögemüller und Helge Ostertag (Feuerland Spiele, 2017).
+expansions:
+  gaia-project-the-lost-fleet-2024: Die verlorene Flotte
+setup:
+  pools:
+    layouts:
+      first-game: { name: Aufbau für die erste Partie, description: "Sektorteile in der festen Anordnung aus der Spielregel, mit festen Völkern und Startminen." }
+      variable: { name: Variabler Aufbau, description: "Sektorteile zufällig gelegt und beliebig gedreht; beliebige Völker, Startminen werden von den Spielenden platziert." }
+    faction-boards:
+      blue: { name: "Blaues Tableau: Terraner / Lantida", description: "Heimatplanet: Terra." }
+      red: { name: "Rotes Tableau: Hadsch Halla / Ivits", description: "Heimatplanet: Oxid." }
+      brown: { name: "Braunes Tableau: Taklonen / Ambas", description: "Heimatplanet: Sumpf." }
+      yellow: { name: "Gelbes Tableau: Xenos / Gleen", description: "Heimatplanet: Wüste." }
+      orange: { name: "Oranges Tableau: Geoden / Bal T'aks", description: "Heimatplanet: Vulkan." }
+      white: { name: "Weißes Tableau: Itar / Nevla", description: "Heimatplanet: Eis." }
+      gray: { name: "Graues Tableau: Firaks / Bescods", description: "Heimatplanet: Titanium." }
+    automa-factions:
+      terrans: { name: Terraner, description: "Blau. Seine Volksaktion bevorzugt Transdim-Planeten." }
+      hadsch-hallas: { name: Hadsch Halla, description: "Rot. Zusätzliche SP für jede Handelsstation; besiedelt mit Reichweite 3, wenn es nicht ausbauen kann." }
+      taklons: { name: Taklonen, description: "Braun. Seine Volksaktion baut nahe an deinen Planeten. Empfohlen für die erste Solopartie." }
+      xenos: { name: Xenos, description: "Gelb. Platziert eine dritte Startmine; führt Macht-/QIC-Aktionen zweimal aus." }
+      geodens: { name: Geoden, description: "Orange. Beginnt auf Stufe 1 im Terraforming; zusätzliche SP für jeden neuen Planetentyp." }
+      itars: { name: Itar, description: "Weiß. Seine Volksaktion nimmt zwei Macht-/QIC-Aktionen." }
+      firaks: { name: Firaks, description: "Grau. Kann ein Forschungslabor zu einer Handelsstation zurückbauen; zusätzliche Forschung beim Bau eines Labors." }
+    final-scoring:
+      federation-structures: { name: Gebäude in Föderationen, description: "Die meisten Gebäude, die Teil einer Föderation sind." }
+      structures: { name: Gebäude, description: "Die meisten Gebäude auf dem Spielplan." }
+      planet-types: { name: Planetentypen, description: "Die meisten verschiedenen besiedelten Planetentypen (Gaia und der Verlorene Planet zählen als Typen)." }
+      gaia-planets: { name: Gaia-Planeten, description: "Die meisten besiedelten Gaia-Planeten." }
+      sectors: { name: Sektoren, description: "In den meisten Raumsektoren vertreten." }
+      satellites: { name: Satelliten, description: "Die meisten gebauten Satelliten (Raumstationen der Ivits zählen)." }
+      asteroids: { name: Asteroiden, description: "Die meisten besiedelten Asteroiden." }
+      institute-academy-distance: { name: Abstand Planetare Einrichtung zu Akademie, description: "Größter Abstand zwischen deiner Planetaren Einrichtung und einer deiner Akademien (0 ohne beide)." }
+      deep-space: { name: Tiefraum-Sektoren, description: "In den meisten Tiefraum-Sektoren vertreten (der Verlorene Planet zählt)." }
+    boosters:
+      ore-knowledge: { name: 1 Erz + 1 Wissen, description: "Nur Einkommen." }
+      credits-qic: { name: 2 Kredits + 1 QIC, description: "Nur Einkommen." }
+      power-ore: { name: 2 Machtsteine + 1 Erz, description: "Nur Einkommen." }
+      terraform-mine: { name: "2 Kredits + Mine mit 1 kostenlosen Schritt", description: "Sonderaktion: Baue eine Mine mit 1 kostenlosen Terraforming-Schritt." }
+      range-plus-three: { name: "2 Macht aufladen + Reichweite +3", description: "Sonderaktion: Baue eine Mine oder starte ein Gaia-Projekt mit Reichweite +3." }
+      pass-mines: { name: "1 Erz, Passen: 1 SP pro Mine", description: "Beim Zurückgeben nach dem Passen: 1 SP pro Mine (inklusive Verlorener Planet)." }
+      pass-labs: { name: "1 Wissen, Passen: 3 SP pro Forschungslabor", description: "Beim Zurückgeben nach dem Passen: 3 SP pro Forschungslabor." }
+      pass-trading-stations: { name: "1 Erz, Passen: 2 SP pro Handelsstation", description: "Beim Zurückgeben nach dem Passen: 2 SP pro Handelsstation." }
+      pass-big-buildings: { name: "4 Macht aufladen, Passen: 4 SP pro Planetare Einrichtung/Akademie", description: "Beim Zurückgeben nach dem Passen: 4 SP pro Planetarer Einrichtung und Akademie." }
+      pass-gaia: { name: "4 Kredits, Passen: 1 SP pro Gaia-Planet", description: "Beim Zurückgeben nach dem Passen: 1 SP pro besiedeltem Gaia-Planeten." }
+      lf-pass-gaiaformers: { name: "Booster der verlorenen Flotte: 3 SP pro Gaiaformer", description: "Beim Zurückgeben nach dem Passen: 3 SP pro Gaiaformer (nicht die auf Asteroiden geparkten)." }
+      lf-pass-planet-types: { name: "Booster der verlorenen Flotte: 1 SP pro Planetentyp", description: "Beim Zurückgeben nach dem Passen: 1 SP pro besiedeltem Planetentyp." }
+      lf-pass-deep-space: { name: "Booster der verlorenen Flotte: 2 SP pro Tiefraum-Sektor", description: "Beim Zurückgeben nach dem Passen: 2 SP pro Tiefraum-Sektor mit einem deiner Planeten." }
+      lf-instant-gaia: { name: "Booster der verlorenen Flotte: sofortiges Gaia-Projekt", description: "Sonderaktion: Starte ein Gaia-Projekt, ohne Macht zu verschieben, und verwandle den Transdim-Planeten sofort in einen Gaia-Planeten." }
+  steps:
+    layout:
+      title: Spielplan
+      text: |
+        Setze die Galaxie aus den Raumsektorteilen zusammen:
+
+        - **3–4 Personen**: alle 10 Sektoren, Teile 05–07 mit der durchgezogenen Seite nach oben.
+        - **1–2 Personen**: nur die Sektoren 01–07, Teile 05–07 mit der umrandeten Seite nach oben.
+
+        Aufbau für die erste Partie: Übernimm die Anordnung aus der Spielregel. Variabler Aufbau: Lege die Teile
+        zufällig in derselben Gesamtform aus und drehe sie beliebig, aber zwei Planeten desselben Typs dürfen sich nie berühren.
+    lost-fleet-layout:
+      title: Spielplan (Die verlorene Flotte)
+      text: |
+        Sortiere die Zwischenraumteile nach Personenzahl und verwende nur dein Set. Lege die Raumsektoren mit
+        Lücken dazwischen aus, fülle die Lücken mit Zwischenraumteilen (Raumschiffe weit auseinander) und umgib
+        die Galaxie mit Tiefraumteilen:
+
+        - **1–2 Personen**: Sektoren 01–07 (05–07 umgedreht), 6 Zwischenraumteile, Tiefraumteile 11–16.
+        - **3 Personen**: Sektoren 01–10 außer 08 (05–07 umgedreht), 8 Zwischenraumteile, 8 Tiefraumteile.
+        - **4 Personen**: alle 10 Sektoren, 10 Zwischenraumteile, 8 Tiefraumteile.
+
+        Tausche vor deiner ersten Partie mit der Erweiterung die überarbeiteten Teile ein, die sie enthält.
+    research-board:
+      title: Forschungstafel
+      text: >
+        Lege die Forschungstafel neben die Galaxie. Mische die 9 Standard-Technologieplättchen mit grüner Markierung,
+        lege je eines offen auf jedes Technologiefeld und staple die 3 anderen Exemplare darauf (9 Stapel zu je 4).
+        Lege ein zufälliges erweitertes Technologieplättchen offen zwischen Stufe 4 und 5 jedes Forschungsbereichs.
+    federations:
+      title: Föderationsplättchen
+      text: >
+        Lege das Föderationsplättchen der Gleen beiseite. Lege ein zufälliges Plättchen auf Stufe 5 des Terraformings
+        und sortiere die übrigen nach Art in Stapel, grüne Seite nach oben (die 12-SP-Plättchen sind beidseitig grau).
+    scoring-board:
+      title: Wertungstafel
+      text: >
+        Lege der Reihe nach ein zufälliges Rundenwertungsplättchen auf jedes der 6 Rundenfelder der Wertungstafel.
+        Ziehe darunter die 2 Schlusswertungsplättchen und lege sie neben die Rangleisten.
+    final-scoring:
+      title: Schlusswertungsplättchen
+      text: Die beiden Schlusswertungsplättchen dieser Partie.
+    boosters-small:
+      title: Rundenbooster
+      text: Decke diese Rundenbooster auf; die anderen kommen zurück in die Schachtel.
+    boosters-three:
+      title: Rundenbooster
+      text: Decke diese Rundenbooster auf (Personenzahl + 3); die anderen kommen zurück in die Schachtel.
+    boosters-four:
+      title: Rundenbooster
+      text: Decke diese Rundenbooster auf (Personenzahl + 3); die anderen kommen zurück in die Schachtel.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Legt die Aktionsmarker, Gaia-Planetenmarker, den Marker des Verlorenen Planeten, Machtsteine, QIC und
+        Markierungssteine für alle erreichbar bereit.
+    lost-fleet-components:
+      title: Material der verlorenen Flotte
+      text: |
+        - Decke die QIC-Aktionen der Forschungstafel mit der Kolonisierungsabdeckung ab (solo: siehe den
+          Automa-Schritt) und lege das neue Wirtschaftsteil über die Stufen 3–4 der Wirtschaft.
+        - Lege die Raumschiffe der verlorenen Flotte neben den Spielplan: **3 bei 2 Personen** (die Rebellion kommt
+          zurück), **alle 4 bei 3–4 Personen**. Gib jedem ein zufälliges neues Standard-Technologieplättchen und ein
+          neues Föderationsplättchen.
+        - Lege auf die Twilight so viele Artefakte, wie Personen mitspielen.
+        - Füge die Erweiterung der Wertungstafel hinzu (2 Personen: Seite mit 25 SP), mit einem zufälligen zusätzlichen
+          erweiterten Technologieplättchen.
+        - Jede Person nimmt ihr Erkundungstableau und ihre Shuttles (2 Shuttles bei 2 Personen, sonst 3).
+    factions:
+      title: Völker
+      text: |
+        In Spielreihenfolge nimmt jede Person ein Volkstableau und wählt, welche Seite sie spielt. Bei zufälliger
+        Verteilung behält jede Person das unten gezeigte Tableau und wählt eine Seite.
+
+        Erste Partie: 1 Person Hadsch Halla (Automa: Taklonen); 2 Personen Hadsch Halla und Xenos; 3 Personen
+        Terraner, Taklonen und Geoden; 4 Personen Terraner, Hadsch Halla, Xenos und Taklonen.
+    lost-fleet-factions:
+      title: Völker der verlorenen Flotte
+      text: >
+        Die Tinkeroids, Darkanier, Moweyds und Weltraumriesen können anstelle eines Grundspielvolks gewählt werden.
+        Sie haben keinen Heimatplaneten und beginnen mit einem einzigen Gebäude auf einem Asteroiden oder Protoplaneten.
+        Fülle bei den Tinkeroids oder Moweyds ihre Terraforming-Felder vom Terraforming-Tableau auf.
+    player-components:
+      title: Spielmaterial der Personen
+      text: |
+        Jede Person:
+
+        - stellt ihre Gebäude auf ihr Volkstableau und legt 3 Gaiaformer daneben;
+        - setzt einen Spielerstein auf Stufe 0 jedes Forschungsbereichs und steigt eine Stufe auf, wo ihr Volkstableau
+          Stufe 1 zeigt (einmalige Boni mit Stern werden genommen);
+        - stellt ihre Erz-, Wissens- und Kreditmarker auf die Startwerte, nimmt gezeigte QIC und füllt ihre
+          Machtbereiche wie aufgedruckt;
+        - setzt ihren 7. Spielerstein auf **10 SP** und je einen Satelliten auf jedes „0“-Feld der Wertungstafel.
+
+        Die Taklonen nehmen den Brainstone, die Gleen ihr Föderationsplättchen, die Ivits die 6 Raumstationen.
+    starting-mines:
+      title: Startminen
+      text: >
+        Beginnend mit der Startperson und im Uhrzeigersinn platziert jede Person eine Mine auf einem Planeten ihres
+        Heimattyps; dann, von der letzten Person gegen den Uhrzeigersinn, eine zweite Mine. Danach platzieren die
+        Xenos eine dritte Mine, und die Ivits setzen ihre Planetare Einrichtung als Letzte. Beim Aufbau lädt niemand Macht auf.
+    neutral-player:
+      title: Neutrale Person
+      text: >
+        Setze zwei Satelliten einer unbenutzten Farbe auf die Rangleisten, auf den Wert, der auf jedem
+        Schlusswertungsplättchen aufgedruckt ist: Sie treten bei der Schlusswertung als neutrale Person an.
+    automa:
+      title: Der Automa (solo)
+      text: |
+        Du nimmst den Startspielermarker. Der Automa spielt dieses Volk (hat es dieselbe Tableaufarbe wie du,
+        ziehe erneut). Er verwendet seine Volkskarte statt eines Volkstableaus, einen Stein auf Stufe 0 jedes
+        Forschungsbereichs (+1, wo seine Karte Stufe 1 zeigt), die Terraforming-Übersichtskarte auf der passenden
+        Seite, seinen SP-Marker auf **10 SP** und seine Satelliten auf den „0“-Feldern.
+
+        Spielplan: Sektoren 01–07 zufällig auslegen, dann die ganze Galaxie so drehen, dass die Hexfelder
+        **waagerechte Reihen** bilden. Lege von jeder Art ein Föderationsplättchen zurück (außer dem der Gleen) und ein
+        zufälliges auf Terraforming-Stufe 5. Die beiden Startminen des Automa kommen auf seine Heimatplaneten
+        **am nächsten zur Mitte**.
+
+        Bilde sein Deck aus den 6 Entscheidungskarten mit grüner Zahl plus 1 zufälligen Karte aus den übrigen;
+        drehe die 3 untersten Karten quer. Siehe das Solo-Kapitel für seine Boosterwahl und die Schwierigkeitsstufen.
+    automa-lost-fleet:
+      title: Der Automa mit Die verlorene Flotte
+      text: >
+        Verwende 6 Zwischenraumteile und lege die Twilight und die Artefakte zurück. Platziere die anderen 3 Schiffe
+        mit je einem neuen Standard-Technologieplättchen und Föderationsplättchen. Decke die QIC-Aktionen statt mit der
+        Abdeckung mit den 3 Automa-Raumschiffplättchen ab (eines zufällig mit der Aktionsseite nach oben, zwei mit der
+        Raumschiffseite). Der Automa kann die neuen Völker nicht spielen und erhält 3 Erkundungsshuttles.
+    first-boosters:
+      title: Rundenbooster der ersten Runde
+      text: >
+        Von der letzten Person gegen den Uhrzeigersinn wählt jede Person einen aufgedeckten Rundenbooster. In einer
+        Solopartie wählt der Automa zuerst (siehe Solo-Kapitel). Lege alles unbenutzte Spielmaterial zurück in die Schachtel.
+score:
+  categories:
+    vp-track: { label: SP-Leiste, hint: "Dein SP-Marker am Ende von Runde 6 (beginnt bei 10)" }
+    final-tile-1: { label: Schlusswertungsplättchen 1, hint: "18 / 12 / 6 / 0 SP nach Rang; Gleichstehende teilen sich die SP der belegten Ränge (die neutrale Person zählt bei 1–2 Personen mit)" }
+    final-tile-2: { label: Schlusswertungsplättchen 2, hint: "Wie Plättchen 1, für das zweite Schlusswertungsplättchen" }
+    research: { label: Forschungsstufen, hint: "Anzahl der in allen Forschungsbereichen erreichten oder überschrittenen Stufen 3, 4 und 5: je 4 SP" }
+    resources: { label: Übrige Ressourcen, hint: "1 SP pro 3 übrige Kredits, Erz und Wissen in beliebiger Mischung (abgerundet)" }
+  tiebreakRule: >
+    Es gibt keinen Gleichstandsbrecher: Personen mit den meisten SP **teilen sich den Sieg**.
+play:
+  turn:
+    income:
+      title: I. Einkommen
+      text: >
+        Alle erhalten das Einkommen von Volkstableau, Rundenbooster, Technologieplättchen und Forschungsstufen.
+        Nimm jedes Einkommenssymbol vollständig, bevor du das nächste nimmst; die Reihenfolge von Macht aufladen und
+        Macht erhalten wählst du selbst.
+    gaia:
+      title: II. Gaiaphase
+      text: >
+        Verschiebe die Machtsteine aus deinem Gaiabereich in Bereich I (Terraner: Bereich II). Jeder Transdim-Planet mit
+        deinem Gaiaformer wird ein Gaia-Planet (lege einen Gaiamarker darauf).
+    actions:
+      title: III. Aktionen
+      text: >
+        Ab der Startperson im Uhrzeigersinn: **eine Aktion** pro Zug, mit freien Aktionen davor oder danach.
+        Weiter reihum, bis alle gepasst haben. Wann immer jemand baut oder ausbaut, dürfen Nachbarn im Umkreis
+        von 2 Feldern Macht aufladen, indem sie SP bezahlen.
+    automa:
+      title: Der Zug des Automa
+      text: >
+        Erster Zug der Runde: Ziehe 2 Karten (links = Aktion, rechts = Unterstützung). Spätere Züge: Wirf die
+        Unterstützungskarte ab, schiebe die Aktionskarte nach rechts und ziehe eine neue Aktionskarte. Eine quer
+        liegende Karte mit Passen-Symbol bedeutet, dass er passt; ein leeres Deck bedeutet ebenfalls Passen. Er erhält
+        die SP der Karte.
+    cleanup:
+      title: IV. Aufräumen
+      text: >
+        Entferne alle Aktionsmarker, drehe die Rundenbooster offen und wirf das Rundenwertungsplättchen dieser Runde ab.
+        Nach Runde 6 entfällt diese Phase.
+    final-scoring:
+      title: Nach Runde 6
+      text: "Schlusswertungsplättchen, Forschungsstufen (4 SP pro Stufe 3/4/5) und übrige Ressourcen: weiter zum Wertungsblock."
+  actions:
+    build-mine:
+      title: Eine Mine bauen
+      tag: Aktion
+      text: >
+        2 Kredits + 1 Erz. Ein leerer Planet in Reichweite (Navigationsstufe; +2 pro ausgegebenem QIC), der
+        bewohnbar ist: Terraforming mit Erz (3/2/1 Erz pro Schritt je nach Terraforming-Stufe) oder 1 QIC für einen Gaia-Planeten.
+    gaia-project:
+      title: Ein Gaia-Projekt starten
+      tag: Aktion
+      text: >
+        Setze einen verfügbaren Gaiaformer auf einen Transdim-Planeten in Reichweite und verschiebe 6/4/3 Macht
+        (je nach Gaia-Projekt-Stufe) in deinen Gaiabereich. In der nächsten Runde wird er ein Gaia-Planet.
+    upgrade:
+      title: Ein Gebäude ausbauen
+      tag: Aktion
+      text: |
+        - Mine → Handelsstation: 6 Kredits + 2 Erz (3 Kredits, wenn ein Gegner im Umkreis von 2 Feldern ist)
+        - Handelsstation → Planetare Einrichtung: 6 Kredits + 4 Erz
+        - Handelsstation → Forschungslabor: 5 Kredits + 3 Erz, erhalte ein Technologieplättchen
+        - Forschungslabor → Akademie: 6 Kredits + 6 Erz, erhalte ein Technologieplättchen
+    federation:
+      title: Eine Föderation gründen
+      tag: Aktion
+      text: >
+        Verbinde Planeten mit einem Machtwert von insgesamt **7+** (Mine 1, Station/Labor 2, Einrichtung/Akademie 3),
+        indem du 1 Macht pro Satellit abwirfst und so wenige wie möglich verwendest. Nimm ein Föderationsplättchen.
+    research:
+      title: Forschen
+      tag: Aktion
+      text: >
+        Zahle 4 Wissen, um eine Stufe aufzusteigen. Stufe 5 erfordert zusätzlich ein umgedrehtes grünes
+        Föderationsplättchen, und nur eine Person kann sie erreichen. Der Schritt von Stufe 2 → 3 lädt 3 Macht auf.
+    power-qic:
+      title: Macht- oder QIC-Aktion
+      tag: Aktion
+      text: Zahle die Macht oder QIC, die auf einem freien achteckigen Feld der Forschungstafel angegeben sind, und decke es ab (einmal pro Runde).
+    special:
+      title: Sonderaktion
+      tag: Aktion
+      text: Nutze eine orangefarbene Aktion deines Volkstableaus, deiner Technologieplättchen oder deines Rundenboosters (kostenlos, einmal pro Runde).
+    pass:
+      title: Passen
+      tag: Aktion
+      text: >
+        Tausche deinen Rundenbooster gegen einen der übrigen (nicht in Runde 6) und erhalte seinen Passen-Bonus. Wer
+        zuerst passt, ist in der nächsten Runde Startperson.
+    explore-ship:
+      title: Ein Raumschiff der verlorenen Flotte erkunden
+      tag: Aktion
+      text: >
+        Ein Schiff in Reichweite deiner Planeten: Setze ein Shuttle auf sein unterstes freies Feld, zahle die SP-Kosten
+        (und Macht, außer du bist der erste). Danach darfst du seine Aktionen und sein Technologieplättchen nutzen.
+    artifact:
+      title: Ein Artefakt untersuchen
+      tag: Aktion
+      text: Wirf mit einem Shuttle auf der Twilight 6 Macht ab, um ein Artefakt zu nehmen.
+    free-actions:
+      title: Umwandlungen
+      tag: Frei
+      text: >
+        4 Macht → 1 QIC oder 1 Wissen; 3 Macht → 1 Erz; 1 Macht → 1 Kredit; 1 QIC → 1 Erz;
+        1 Wissen oder 1 Erz → 1 Kredit; 1 Erz → 1 Machtstein. Verbrennen: Wirf 1 Macht aus Bereich II ab, um eine andere in Bereich III zu verschieben.
+    charge-power:
+      title: Macht aufladen (passiv)
+      tag: Passiv
+      text: >
+        Wenn ein Gegner im Umkreis von 2 Feldern um dein Gebäude baut oder ausbaut, lade Macht in Höhe des Machtwerts
+        deines besten Gebäudes auf und zahle dafür 1 SP weniger als die aufgeladene Macht.

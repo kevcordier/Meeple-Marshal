@@ -1,0 +1,11 @@
+# Gaia Project has no score pad: VP are tracked on the board, then final scoring adds these columns.
+categories:
+  - { id: vp-track, label: VP track, hint: "Your VP marker at the end of round 6 (starts at 10)" }
+  - { id: final-tile-1, label: Final scoring tile 1, hint: "18 / 12 / 6 / 0 VP by rank; tied players share the VP of the ranks they cover (neutral player counts at 1–2 players)" }
+  - { id: final-tile-2, label: Final scoring tile 2, hint: "Same as tile 1, for the second final scoring tile" }
+  - { id: research, label: Research levels, multiplier: 4, hint: "Number of levels 3, 4 and 5 reached or passed across all research areas: 4 VP each" }
+  - { id: resources, label: Leftover resources, hint: "1 VP per 3 credits, ore and knowledge left, in any mix (round down)" }
+tiebreakers: []
+tiebreakRule: >
+  There is no tiebreaker: players tied for the most VP **share the victory**.
+lowestWins: false

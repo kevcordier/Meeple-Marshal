@@ -1,0 +1,6 @@
+[data-game='gaia-project-2017'] {
+  --game-accent: #2b1f5c;           /* deep space indigo */
+  --game-accent-contrast: #f3f7ff;
+  --game-surface: #eef2f8;          /* pale starlight */
+  --game-font-title: 'Futura', 'Trebuchet MS', sans-serif;
+}
