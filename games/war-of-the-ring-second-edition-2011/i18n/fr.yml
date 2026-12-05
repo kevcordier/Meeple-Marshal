@@ -1,0 +1,417 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Game name and in-game terms (region names included) from the French rulebook (version 2.2). Expansion names from the French editions.
+name: "La Guerre de l'Anneau : Deuxième Édition"
+description: >
+  Les Peuples Libres et les Ténèbres se disputent la Terre du Milieu. Les Ténèbres lèvent d'immenses armées pour
+  conquérir cités et bastions et traquent les Porteurs de l'Anneau ; les Peuples Libres rallient des nations
+  hésitantes pendant que la Communauté emporte en secret l'Anneau Unique vers la Montagne du Destin. Les dés
+  d'action commandent armées, héros et traque de l'Anneau.
+  Par Roberto Di Meglio, Marco Maggi et Francesco Nepitello (Ares Games, 2011).
+expansions:
+  war-of-the-ring-lords-of-middle-earth-2012: Les Seigneurs de la Terre du Milieu
+  war-of-the-ring-warriors-of-middle-earth-2016: Les Guerriers de la Terre du Milieu
+  war-of-the-ring-kings-of-middle-earth-2023: Les Rois de la Terre du Milieu
+
+setup:
+  steps:
+    sides:
+      title: Camps
+      text: >
+        Décidez qui joue les **Peuples Libres** et qui joue les **Ténèbres**. Chaque camp prend ses dés, ses cartes
+        événement et une aide de jeu.
+    four-players:
+      title: Quatre joueurs
+      text: |
+        Chaque camp se répartit entre deux joueurs :
+
+        - **Peuples Libres** : le joueur du **Gondor** (Gondor et Elfes) et le joueur du **Rohan** (Rohan, le Nord
+          et les Nains).
+        - **Ténèbres** : le joueur du **Roi-sorcier** (Sauron, le Roi-sorcier, la Bouche de Sauron) et le joueur de
+          **Saroumane** (Isengard, Suderons & Orientaux, Saroumane).
+
+        Le joueur du Gondor et le joueur du Roi-sorcier prennent les jetons de **joueur principal**.
+    three-players:
+      title: Trois joueurs
+      text: >
+        Un joueur dirige seul les **Peuples Libres** ; deux joueurs se partagent les **Ténèbres** : le joueur du
+        **Roi-sorcier** (Sauron, le Roi-sorcier, la Bouche de Sauron) et le joueur de **Saroumane** (Isengard,
+        Suderons & Orientaux, Saroumane). Le joueur du Roi-sorcier prend le jeton de **joueur principal** des
+        Ténèbres.
+    board:
+      title: Plateau
+      text: >
+        Dépliez les deux sections du plateau en laissant de la place autour pour les défausses, les pertes et les
+        lancers de dés.
+    ring-bearers:
+      title: Porteurs de l'Anneau et piste de la Communauté
+      text: >
+        Placez la figurine des **Porteurs de l'Anneau** (Frodon et Sam) à **Rivendell**. Placez le
+        **jeton de progression de la Communauté** sur la position **0** de la piste de la Communauté, côté
+        **caché** visible, et le **jeton de corruption** sur la position **0** de la même piste.
+    guide:
+      title: Guide de la Communauté
+      text: >
+        Empilez toutes les cartes Compagnon dans la case du **guide de la Communauté**, **Gandalf le Gris** au-dessus :
+        c'est le premier guide. Mettez de côté les cartes **Aragorn – Héritier d'Isildur**, **Gandalf le Blanc** et
+        **Gollum**.
+    guide-lords:
+      title: Guide de la Communauté (Les Seigneurs de la Terre du Milieu)
+      text: >
+        Empilez les cartes Compagnon dans la case du **guide de la Communauté**. Vous pouvez remplacer en secret
+        Gandalf le Gris standard par **Gandalf le Gris, Gardien de Narya**. Placez **Grands-Pas** ou **Gandalf**
+        (l'une ou l'autre version) au-dessus comme guide de départ. Mettez de côté les cartes **Aragorn – Héritier
+        d'Isildur**, **Gandalf le Blanc** et **Gollum**, ainsi que les nouveaux Compagnons et sbires (Elrond,
+        Galadriel, Sméagol, le Balrog, Gothmog, les nouvelles versions de la Bouche de Sauron et du Roi-sorcier).
+    council-of-rivendell:
+      title: Conseil d'Elrond (optionnel)
+      text: >
+        Variante optionnelle : le joueur des Peuples Libres peut remplacer en secret n'importe quelle carte
+        Compagnon standard par sa version **alternative** ; seul le guide est montré. Certains peuvent commencer hors
+        de la Communauté (à déclarer lors de la première phase de la Communauté) : les Ténèbres reçoivent alors un ou
+        deux **jetons d'action des Ténèbres**. Sans la variante, rangez les Compagnons alternatifs et les jetons
+        d'action dans la boîte.
+    fellowship-box:
+      title: Case de la Communauté
+      text: >
+        Placez toutes les figurines et tous les jetons de Compagnons dans la case de la **Communauté de l'Anneau**.
+        Mettez de côté la figurine de **Gollum**.
+    elven-rings:
+      title: Anneaux des Elfes
+      text: >
+        Placez les **3 jetons d'anneaux des Elfes** dans la case des anneaux des Elfes des Peuples Libres, côté
+        **anneau** visible.
+    elven-rings-lords:
+      title: Anneaux des Elfes (Les Seigneurs de la Terre du Milieu)
+      text: >
+        Utilisez les **jetons d'anneaux des Elfes** de l'extension (avec le portrait de leur Gardien : Elrond pour
+        Vilya, Galadriel pour Nenya, Gandalf pour Narya) à la place de ceux du jeu de base. Placez-les dans la case
+        des anneaux des Elfes des Peuples Libres, côté **anneau** visible.
+    minions:
+      title: Sbires des Ténèbres
+      text: >
+        Mettez de côté les cartes et figurines des sbires (**le Roi-sorcier**, **Saroumane**, **la Bouche de
+        Sauron**) : ils entreront en jeu plus tard, comme l'expliquent leurs cartes.
+    event-decks:
+      title: Paquets événement
+      text: >
+        Séparez les cartes événement de chaque camp en un paquet **personnage** et un paquet **stratégie** (voir le
+        dos des cartes). Mélangez les quatre paquets séparément et placez-les sur leurs cases du plateau.
+    event-cards-lords:
+      title: Cartes événement des Seigneurs de la Terre du Milieu
+      text: >
+        Remplacez la carte personnage des Ténèbres **n°17 « Balrog de la Moria »** par **« Un Balrog est venu ! »**.
+        Ajoutez les autres nouvelles cartes à leurs paquets : 4 dans chaque paquet personnage et 2 dans chaque
+        paquet stratégie. Gardez de côté la carte Sméagol **« Nous l'aurons »**.
+    event-cards-warriors:
+      title: Cartes événement des Guerriers de la Terre du Milieu
+      text: |
+        Retirez ces cartes, que l'extension remplace :
+
+        - Paquet personnage des Peuples Libres : **n°15** Gwaihir le Seigneur des Vents, **n°18** Les Aigles
+          arrivent !, **n°19 à 21** les trois cartes « Les Ents se réveillent », **n°22** Morts de Dunharrow.
+        - Paquet stratégie des Ténèbres : **n°10** Corsaires d'Umbar, **n°11** Rage des Dunlendings.
+        - Paquet personnage des Ténèbres : **n°1** Antre de Shelob.
+
+        Mélangez les nouvelles cartes événement dans les paquets correspondants. Chaque camp mélange aussi son
+        **paquet événement de faction** (20 cartes) et le place à côté de ses autres paquets.
+    event-cards-kings:
+      title: Cartes événement des Rois de la Terre du Milieu
+      text: >
+        Retirez de chaque paquet les cartes remplacées par une carte de l'extension de **même nom et même numéro**
+        (voir la liste de remplacement du livret), puis mélangez les nouvelles cartes dans leurs paquets.
+    hunt-pool:
+      title: Réserve de traque
+      text: >
+        Placez les **tuiles standard de traque** (beiges) dans un gobelet ou un autre contenant opaque : c'est la
+        **réserve de traque**. Mettez de côté les **tuiles spéciales de traque** (bleues et rouges).
+    hunt-pool-lords:
+      title: Tuiles Sméagol
+      text: >
+        Ajoutez **2 des 4 tuiles Sméagol** à la réserve de traque. Mettez les 2 autres de côté avec le jeton Sméagol
+        et le jeton d'état du Balrog.
+    hunt-pool-kings:
+      title: Tuiles de traque des Rois
+      text: Ajoutez les **2 tuiles de traque des Rois** (1/couronne et 2/couronne) à la réserve de traque.
+    action-dice:
+      title: Dés d'action
+      text: >
+        Donnez **7 dés d'action rouges** aux Ténèbres et **4 dés d'action bleus** aux Peuples Libres. Mettez de côté
+        les autres dés d'action pour plus tard, ainsi que les **5 dés de combat**.
+    special-dice:
+      title: Dés spéciaux
+      text: |
+        Mettez de côté les dés des extensions ; ils rejoignent les réserves de dés en cours de partie :
+
+        - **Les Seigneurs de la Terre du Milieu** : les 3 dés des Gardiens (Vilya, Nenya, Narya) et les 2 dés des
+          sbires mineurs (Balrog, Gothmog). Si Gandalf le Gris, Gardien de Narya est le guide de départ, le dé de
+          Narya est dans la réserve des Peuples Libres dès le tour 1.
+        - **Les Guerriers de la Terre du Milieu** : les dés de faction vert et orange.
+        - **Les Rois de la Terre du Milieu** : les dés de souverain bleu clair et marron.
+    political-track:
+      title: Échelle politique
+      text: |
+        Placez le jeton politique de chaque nation sur sa case de départ de l'échelle politique :
+
+        - **Case du haut** : Rohan, le Nord, les Elfes, les Nains.
+        - **Deuxième case** : Gondor, Suderons & Orientaux.
+        - **Troisième case** (juste au-dessus de « en guerre ») : Sauron, Isengard.
+
+        Les jetons des Peuples Libres sont côté **passif**, sauf celui des **Elfes** (actif). Tous les jetons des
+        Ténèbres sont côté **actif**.
+    armies-free-peoples:
+      title: Armées des Peuples Libres
+      text: |
+        Triez les figurines par couleur et par type, puis placez (R = régulière, É = élite, G = général) :
+
+        - **Nains** : Erebor 1R 2É 1G · Ered Luin 1R · Monts de Fer 1R. *Renforts : 2R 3É 3G.*
+        - **Elfes** : Havres Gris 1R 1É 1G · Rivendell 2É 1G · Royaume Sylvestre 1R 1É 1G · Lórien 1R 2É 1G.
+          *Renforts : 2R 4É.*
+        - **Gondor** : Minas Tirith 3R 1É 1G · Dol Amroth 3R · Osgiliath 2R · Pélargir 1R.
+          *Renforts : 6R 4É 3G.*
+        - **Le Nord** : Bree 1R · Carrock 1R · Dale 1R 1G · Hauts du Nord 1É · La Comté 1R.
+          *Renforts : 6R 4É 3G.*
+        - **Rohan** : Edoras 1R 1É · Gués de l'Isen 2R 1G · Gouffre de Helm 1R. *Renforts : 6R 4É 3G.*
+    armies-shadow:
+      title: Armées des Ténèbres
+      text: |
+        Placez (R = régulière, É = élite, N = Nazgûl) :
+
+        - **Isengard** : Orthanc 4R 1É · Nord du Pays de Dun 1R · Sud du Pays de Dun 1R. *Renforts : 6R 5É.*
+        - **Sauron** : Barad-dûr 4R 1É 1N · Dol Guldur 5R 1É 1N · Gorgoroth 3R · Minas Morgul 5R 1N · Moria 2R ·
+          Mont Gundabad 2R · Nurn 2R · Morannon 5R 1N. *Renforts : 8R 4É 4N.*
+        - **Suderons & Orientaux** : Harad Lointain 3R 1É · Proche Harad 3R 1É · Rhûn du Nord 2R · Rhûn du Sud
+          3R 1É · Umbar 3R. *Renforts : 10R 3É.*
+
+        Gardez les renforts à part des pertes. Mettez de côté les jetons d'armée.
+    factions:
+      title: Factions
+      text: >
+        Chaque camp pose ses **3 cartes de référence de faction** côté illustration (conditions d'entrée visibles)
+        et prend une fiche de référence des dés de faction. Mettez de côté les figurines de faction et les cartes
+        **Appel aux armes**. Aucune faction n'est en jeu au départ.
+    sovereigns:
+      title: Souverains et chefs des Ténèbres
+      text: >
+        Donnez à chaque camp une fiche de référence et placez le **plateau de corruption des souverains** entre les
+        joueurs. Placez les **figurines grises des souverains** : Brand à **Dale**, Dáin à **Erebor**, Denethor à
+        **Minas Tirith**, Théoden à **Edoras**, Thranduil au **Royaume Sylvestre**. Mettez de côté les cartes de
+        souverain et de chef des Ténèbres, les figurines argentées des souverains, celles des chefs, les anneaux
+        noirs, les jetons de souverain et les autres jetons.
+    start:
+      title: Prêts
+      text: >
+        Laissez le reste du matériel dans la boîte. La partie commence par la phase 1 du premier tour : chaque joueur
+        tire une carte dans chacun de ses paquets événement.
+
+score:
+  categories:
+    victory: { label: Victoire, hint: "1 si votre camp a gagné, 0 sinon" }
+    victory-points: { label: Points de victoire, hint: "Points de victoire des cités (1) et bastions (2) ennemis contrôlés par votre camp à la fin. En équipe : ceux conquis par vos propres nations, moins ceux que vous avez perdus" }
+    corruption: { label: Corruption, hint: "Corruption des Porteurs de l'Anneau à la fin (même valeur pour tous)" }
+  tiebreakRule: |
+    Il n'y a pas d'égalité entre les deux camps : la partie s'arrête dès qu'une condition de victoire est remplie,
+    et les conditions au plus petit numéro l'emportent si plusieurs le sont dans le même tour (1. corruption de 12,
+    2. Anneau détruit, 3. Ténèbres à 10 points de victoire, 4. Peuples Libres à 4 points de victoire).
+
+    **Partie en équipe** : si les Ténèbres gagnent, le joueur des Ténèbres dont les nations ont conquis le plus de
+    points de victoire (moins ceux de ses colonies perdues) gagne. Si les Peuples Libres gagnent, le joueur des
+    Peuples Libres qui a perdu le moins de points de victoire au profit des Ténèbres gagne.
+
+play:
+  turn:
+    recover:
+      title: 1. Récupération des dés et tirage
+      text: >
+        Chaque camp récupère ses dés d'action utilisés (et ceux de la zone de traque), en ajoutant ou retirant les
+        dés gagnés ou perdus au tour précédent. Puis chaque joueur tire **1 carte dans chacun** de ses paquets
+        événement. Limite de main : **6** (l'excédent est défaussé face cachée).
+    recover-team:
+      title: Tirage en équipe
+      text: >
+        Tour 1 : chaque joueur tire une carte dans chacun de ses paquets. Tours suivants : chaque joueur tire **1
+        carte** dans le paquet de son choix. Des coéquipiers peuvent s'accorder pour échanger une carte (sans montrer
+        ni discuter des cartes). Limite de main **4** à 4 joueurs. Le jeton de **joueur principal** passe au
+        coéquipier (sauf au tour 1).
+    recover-factions:
+      title: Cartes de faction
+      text: >
+        Chaque camp tire aussi **1 carte événement de faction** (max **4** en main, hors limite de main ; en équipe
+        seul le joueur principal tire, max 3 chacun). Ajoutez votre dé de faction si vous avez mis une faction en
+        jeu.
+    fellowship-phase:
+      title: 2. Phase de la Communauté
+      text: >
+        Les Peuples Libres peuvent **déclarer** la Communauté (déplacer les Porteurs de l'Anneau jusqu'à la valeur
+        de progression, puis la remettre à 0). Déclarée dans une cité ou un bastion libre d'une nation des Peuples
+        Libres : **activez** cette nation et **soignez 1 corruption**. À Minas Morgul ou Morannon, vous pouvez
+        **entrer en Mordor**. Vous pouvez aussi changer de guide.
+    hunt-allocation:
+      title: 3. Allocation de la traque
+      text: >
+        Les Ténèbres placent des dés d'action dans la **zone de traque** : au plus un par Compagnon de la
+        Communauté (toujours au moins 1 autorisé), et **au moins 1** si les Peuples Libres ont récupéré un dé de la
+        zone de traque ce tour-ci.
+    action-roll:
+      title: 4. Lancement des dés d'action
+      text: >
+        Les deux camps lancent leurs dés d'action restants. Chaque dé des Ténèbres montrant l'**Œil** va aussitôt
+        dans la zone de traque.
+    action-roll-special:
+      title: Dés spéciaux
+      text: >
+        Chaque camp qui a lancé plusieurs dés spéciaux n'en garde **qu'un** résultat (un **Œil** obtenu doit être
+        gardé ; il va dans la zone de traque) et met les autres de côté. Le camp qui a le plus de dés choisit en
+        premier (les Peuples Libres en cas d'égalité).
+    action-roll-ruler:
+      title: Défausse des dés de souverain
+      text: >
+        Un camp dont la réserve contient son **dé de souverain** défausse un dé : le dé de souverain ou un dé
+        standard (les Ténèbres ne peuvent pas défausser un dé standard montrant un Œil). Les Ténèbres choisissent en
+        premier, puis placent leurs Œils restants dans la zone de traque ; puis les Peuples Libres choisissent.
+    action-resolution:
+      title: 5. Résolution des actions
+      text: >
+        **Peuples Libres en premier**, les camps alternent, **un dé par action**. Un camp qui a moins de dés
+        inutilisés peut **passer**. Quand un camp n'a plus de dés, l'autre utilise ses dés restants l'un après
+        l'autre. Un dé utilisé pour déplacer la Communauté va dans la zone de traque.
+    action-order-team:
+      title: Ordre des actions en équipe
+      text: >
+        Répétez : joueur secondaire des Peuples Libres → joueur secondaire des Ténèbres → joueur principal des
+        Peuples Libres → joueur principal des Ténèbres. À 3 joueurs, les Peuples Libres ne peuvent pas faire deux
+        actions consécutives avec la même nation ni la même armée.
+    mordor-corruption:
+      title: Vérification en Mordor
+      text: >
+        Si la Communauté est sur la piste du Mordor et que les Peuples Libres ne l'ont ni déplacée ni cachée ce
+        tour-ci, ajoutez **1 corruption** à la fin de la phase.
+    victory-check:
+      title: 6. Vérification de la victoire
+      text: >
+        Les **Ténèbres** gagnent avec **10 points de victoire** de colonies des Peuples Libres. Les **Peuples
+        Libres** gagnent avec **4 points de victoire** de colonies des Ténèbres (cité 1, bastion 2). À tout moment :
+        **12 de corruption** → les Ténèbres gagnent ; Porteurs de l'Anneau au **Passage du Destin** → les Peuples
+        Libres gagnent.
+  actions:
+    character:
+      title: Dé personnage
+      tag: Dé
+      text: >
+        Déplacer/attaquer avec une armée ayant un général ou un personnage · jouer un événement **personnage**.
+        Peuples Libres aussi : **faire progresser la Communauté** (puis la traque), la **cacher**, **séparer** des
+        Compagnons, **déplacer les Compagnons**. Ténèbres aussi : **déplacer tous les Nazgûls et sbires**.
+    army:
+      title: Dé armée
+      tag: Dé
+      text: >
+        Déplacer **jusqu'à 2 armées différentes** d'une région chacune, **ou** attaquer avec une armée (ou bataille
+        de siège ou sortie), **ou** jouer un événement **armée**.
+    muster:
+      title: Dé recrutement
+      tag: Dé
+      text: >
+        **Action diplomatique** : avancer une nation amie d'un cran sur l'échelle politique (une nation passive des
+        Peuples Libres ne peut pas atteindre « en guerre ») · jouer un événement **recrutement** · nations **en
+        guerre** : recruter 1 élite, ou 2 régulières, ou 2 généraux/Nazgûls, ou 1 régulière + 1 général, dans des
+        colonies libres différentes de leur nation · Ténèbres : mettre un **sbire** en jeu.
+    event:
+      title: Dé événement
+      tag: Dé
+      text: Tirer une carte dans le paquet de votre choix, **ou** jouer n'importe quelle carte événement.
+    muster-army:
+      title: Dé recrutement/armée
+      tag: Dé
+      text: À utiliser comme résultat recrutement ou armée.
+    will-of-the-west:
+      title: Volonté de l'Ouest
+      tag: Peuples Libres
+      text: >
+        Avant d'agir, changez-la en n'importe quel autre résultat. Elle peut aussi faire entrer en jeu **Gandalf le
+        Blanc** ou **Aragorn – Héritier d'Isildur**.
+    eye:
+      title: Œil
+      tag: Ténèbres
+      text: Va dans la zone de traque après le lancement ; il ajoute un dé à chaque lancement de traque ce tour-ci.
+    elven-ring:
+      title: Utiliser un anneau des Elfes
+      tag: Gratuite
+      text: >
+        Une fois par tour, avant votre action, changez un dé inutilisé en n'importe quel résultat (Peuples Libres :
+        jamais en Volonté de l'Ouest). Les Peuples Libres donnent ensuite l'anneau, retourné, aux Ténèbres ; les
+        Ténèbres l'utilisent une fois (peuvent obtenir un Œil, pas changer un Œil) puis le retirent.
+    hunt:
+      title: Traque de l'Anneau
+      tag: Ténèbres
+      text: >
+        À chaque déplacement de la Communauté : lancez un dé de combat par dé de traque (max 5), **6+** réussit,
+        **+1** par dé des Peuples Libres déjà dans la zone de traque. Une relance par condition dans la région des
+        Porteurs : bastion des Ténèbres, unités d'armée des Ténèbres, Nazgûls. Succès : tirez une tuile de traque.
+    hunt-damage:
+      title: Dégâts de traque
+      tag: Peuples Libres
+      text: >
+        Dans l'ordre : cartes événement à jouer sur la table, puis capacité du guide ; vous pouvez perdre un
+        Compagnon (le guide ou un au hasard) pour absorber des dégâts jusqu'à son niveau ; le reste devient de la
+        **corruption**. Une icône **révélée** révèle la Communauté en dernier.
+    battle:
+      title: Phase de combat
+      tag: Bataille
+      text: >
+        Les deux camps : 1) choisir une carte de combat en secret (attaquant d'abord, révélation simultanée),
+        2) lancer autant de dés que la force de combat (max 5), frappe sur **5+**, 3) relancer les échecs jusqu'au
+        commandement (max 5), 4) retirer les pertes (attaquant d'abord), 5) l'attaquant peut cesser, puis le
+        défenseur peut battre en retraite.
+    terrain:
+      title: Cités, fortifications et sièges
+      tag: Bataille
+      text: >
+        Cité ou fortification : l'attaquant frappe sur **6** à la 1re phase de combat. Bastion : avant chaque phase,
+        le défenseur peut **se retirer comme assiégé** (max 5 unités). Bataille de siège : l'attaquant frappe sur
+        **6**, une seule phase (réduire une élite pour combattre une phase de plus).
+    keeper-dice:
+      title: Dés des Gardiens
+      tag: Seigneurs
+      text: >
+        Vilya (Elrond), Nenya (Galadriel) et Narya (Gandalf, Gardien de Narya comme guide) ajoutent des dés
+        spéciaux ; un résultat **tirage de carte** fait tirer une carte événement. Avec Gandalf le Blanc en jeu, un
+        résultat **retrait** choisi retire ce dé au tour suivant.
+    ring-abilities:
+      title: Pouvoirs des anneaux des Elfes
+      tag: Seigneurs
+      text: >
+        **Vilya** : conserver le dé que vous venez d'utiliser. **Nenya** : annuler une tuile Œil standard et en
+        tirer une autre. **Narya** : avec Gandalf dans une colonie libre des Peuples Libres, un anneau et un dé
+        quelconque font passer cette nation directement « en guerre ».
+    balrog:
+      title: Le Balrog
+      tag: Seigneurs
+      text: >
+        **Utiliser le Balrog** l'active (niveau 2, peut quitter la Moria) ou, s'il est actif, le déplace, ou
+        déplace/fait attaquer son armée. Les Peuples Libres le désactivent avec une Volonté de l'Ouest, ou un dé
+        personnage avec Gandalf dans sa région.
+    faction-die:
+      title: Dé de faction
+      tag: Guerriers
+      text: >
+        **Recruter une faction** (ou mettre une faction en jeu), **jouer** ou **tirer** un événement de faction ;
+        Ténèbres aussi **Œil** et **Joker**. Un dé recrutement peut aussi mettre une faction en jeu une fois sa
+        condition remplie.
+    call-to-battle:
+      title: Appel aux armes
+      tag: Guerriers
+      text: >
+        Au début d'une bataille, prenez les 2 cartes Appel aux armes de chaque faction pouvant y participer. À chaque
+        phase de combat, vous pouvez en jouer une au lieu d'une carte de combat ; reprenez-la après la phase.
+    ruler-die:
+      title: Dé de souverain
+      tag: Rois
+      text: >
+        Un dé d'action normal qui peut aussi réveiller un souverain ou déclencher la seconde capacité d'un souverain
+        réveillé (Peuples Libres), ou mettre en jeu un chef des Ténèbres (Ténèbres).
+    corrupt-sovereign:
+      title: Corrompre un souverain
+      tag: Rois
+      text: >
+        Au lieu d'agir, avec 2 Œils ou plus dans la zone de traque et un dé encore inutilisé aux Peuples Libres :
+        retirez un Œil, tirez autant de tuiles de traque que d'Œils restants (max 3), placez-en une face cachée sur
+        un souverain. Il est corrompu quand le total atteint sa résistance aux Ténèbres.

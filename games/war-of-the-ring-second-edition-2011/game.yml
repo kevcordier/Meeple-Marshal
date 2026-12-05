@@ -1,0 +1,31 @@
+name: "War of the Ring: Second Edition"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 115746
+players: { min: 2, max: 4 }   # 3–4 players: two teams (Free Peoples vs Shadow)
+duration: { min: 150, max: 240 }
+age: 13
+solo: false          # no official solo mode nor automa
+complexity: hard     # BGG weight 4.23
+melodiceUrl: null    # no verified playlist
+description: >
+  The Free Peoples and the Shadow fight for Middle-earth. The Shadow raises vast armies to conquer cities and
+  strongholds and hunts the Ring-bearers; the Free Peoples rally reluctant nations while the Fellowship secretly
+  carries the One Ring towards Mount Doom. Action dice drive armies, heroes and the Hunt for the Ring.
+  By Roberto Di Meglio, Marco Maggi and Francesco Nepitello (Ares Games, 2011).
+# Facts from the BGG XML API (thing 115746; expansions 122328, 179404, 299490). BGG lists no developer.
+# Publishers: original publisher only (localized editions and the licensor Sophisticated Games are listed on BGG).
+# Rules source: French rulebook "La Guerre de l'Anneau — Deuxième Édition", version 2.2 (BGG files, parts 1 and 2);
+# expansions: Lords, Warriors and Kings of Middle-earth rulebooks read on RulesPal
+# (rulespal.com/war-of-the-ring-<expansion>-of-middle-earth/rulebook). The base game is not on RulesPal.
+released: 2011
+designers: [Roberto Di Meglio, Marco Maggi, Francesco Nepitello]
+artists: [John Howe, Fabio Maiorana]
+publishers: [Ares Games]
+# Tags: BGG categories (Fantasy, Wargame) and mechanisms (area majority, dice rolling, hand management,
+# team-based game) that exist in the tag vocabulary.
+tags: [fantasy, wargame, strategy, area-control, dice, hand-management]
+relations: []
+expansions:
+  - { slug: war-of-the-ring-lords-of-middle-earth-2012, name: Lords of Middle-earth, bggId: 122328 }
+  - { slug: war-of-the-ring-warriors-of-middle-earth-2016, name: Warriors of Middle-earth, bggId: 179404 }
+  - { slug: war-of-the-ring-kings-of-middle-earth-2023, name: Kings of Middle-earth, bggId: 299490 }

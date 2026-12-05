@@ -1,0 +1,18 @@
+# War of the Ring has no score pad: a side wins as soon as one of four victory conditions is met (Ring destroyed,
+# Ring-bearers corrupted, military victory of either side). These categories keep a record of how the game ended
+# and settle the individual winner inside a team (chapter XI).
+categories:
+  - { id: victory, label: Victory, hint: "1 if your side won, 0 otherwise" }
+  - { id: victory-points, label: Victory points, hint: "Victory points of the enemy cities (1) and strongholds (2) your side controls at the end. Team game: those conquered by your own nations, minus those you lost" }
+  - { id: corruption, label: Corruption, hint: "Corruption of the Ring-bearers at the end (same value for everyone)" }
+tiebreakers: [victory, victory-points]
+tiebreakRule: >
+  There is no tie between the two sides: the game ends as soon as a victory condition is met, and lower-numbered
+  conditions win if several are met in the same turn (1. corruption of 12, 2. Ring destroyed, 3. Shadow at 10
+  victory points, 4. Free Peoples at 4 victory points).
+
+
+  **Team game**: if the Shadow wins, the Shadow player whose nations conquered the most victory points (minus the
+  points of their own settlements lost) wins. If the Free Peoples win, the Free Peoples player who lost the fewest
+  victory points to Shadow conquests wins.
+lowestWins: false

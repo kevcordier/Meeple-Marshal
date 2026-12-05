@@ -1,0 +1,413 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Game and expansion names from the German editions. In-game terms and region names follow the German Tolkien
+# translations; they were not checked against the German rulebook.
+name: "Der Ringkrieg: Zweite Edition"
+description: >
+  Die Freien Völker und der Schatten ringen um Mittelerde. Der Schatten stellt riesige Armeen auf, um Städte und
+  Festungen zu erobern, und jagt die Ringträger; die Freien Völker sammeln zögernde Nationen, während die
+  Gemeinschaft den Einen Ring heimlich zum Schicksalsberg trägt. Aktionswürfel lenken Armeen, Helden und die Jagd
+  nach dem Ring.
+  Von Roberto Di Meglio, Marco Maggi und Francesco Nepitello (Ares Games, 2011).
+expansions:
+  war-of-the-ring-lords-of-middle-earth-2012: Die Herren von Mittelerde
+  war-of-the-ring-warriors-of-middle-earth-2016: Krieger von Mittelerde
+  war-of-the-ring-kings-of-middle-earth-2023: Könige von Mittelerde
+
+setup:
+  steps:
+    sides:
+      title: Seiten
+      text: >
+        Legt fest, wer die **Freien Völker** und wer den **Schatten** spielt. Jede Seite nimmt ihre Würfel, ihre
+        Ereigniskarten und eine Spielhilfe.
+    four-players:
+      title: Vier Spieler
+      text: |
+        Jede Seite wird auf zwei Spieler aufgeteilt:
+
+        - **Freie Völker**: der **Gondor**-Spieler (Gondor und Elben) und der **Rohan**-Spieler (Rohan, der Norden
+          und die Zwerge).
+        - **Schatten**: der **Hexenkönig**-Spieler (Sauron, der Hexenkönig, der Mund Saurons) und der
+          **Saruman**-Spieler (Isengart, Südländer & Ostlinge, Saruman).
+
+        Der Gondor-Spieler und der Hexenkönig-Spieler nehmen die Marker **führender Spieler**.
+    three-players:
+      title: Drei Spieler
+      text: >
+        Ein Spieler führt allein die **Freien Völker**; zwei Spieler teilen sich den **Schatten**: der
+        **Hexenkönig**-Spieler (Sauron, der Hexenkönig, der Mund Saurons) und der **Saruman**-Spieler (Isengart,
+        Südländer & Ostlinge, Saruman). Der Hexenkönig-Spieler nimmt den Marker **führender Spieler** des Schattens.
+    board:
+      title: Spielplan
+      text: >
+        Legt die beiden Hälften des Spielplans aus und lasst rundherum Platz für Ablagen, Verluste und Würfelwürfe.
+    ring-bearers:
+      title: Ringträger und Gemeinschaftsleiste
+      text: >
+        Stellt die Figur der **Ringträger** (Frodo und Sam) nach **Bruchtal**. Legt den **Fortschrittsmarker der
+        Gemeinschaft** auf Feld **0** der Gemeinschaftsleiste, Seite **verborgen** oben, und den
+        **Verderbnismarker** auf Feld **0** derselben Leiste.
+    guide:
+      title: Führer der Gemeinschaft
+      text: >
+        Stapelt alle Gefährtenkarten im Feld **Führer der Gemeinschaft**, **Gandalf der Graue** obenauf: Er ist der
+        erste Führer. Legt die Karten **Aragorn – Isildurs Erbe**, **Gandalf der Weiße** und **Gollum** beiseite.
+    guide-lords:
+      title: Führer der Gemeinschaft (Die Herren von Mittelerde)
+      text: >
+        Stapelt die Gefährtenkarten im Feld **Führer der Gemeinschaft**. Ihr dürft den normalen Gandalf den Grauen
+        geheim durch **Gandalf den Grauen, Hüter von Narya** ersetzen. Legt **Streicher** oder **Gandalf** (beliebige
+        Version) als ersten Führer obenauf. Legt die Karten **Aragorn – Isildurs Erbe**, **Gandalf der Weiße** und
+        **Gollum** beiseite, ebenso die neuen Gefährten und Schergen (Elrond, Galadriel, Sméagol, der Balrog,
+        Gothmog, die neuen Versionen des Mundes Saurons und des Hexenkönigs).
+    council-of-rivendell:
+      title: Rat von Bruchtal (optional)
+      text: >
+        Optionale Variante: Der Spieler der Freien Völker darf beliebige normale Gefährtenkarten geheim durch ihre
+        **alternative** Version ersetzen; nur der Führer wird gezeigt. Manche dürfen außerhalb der Gemeinschaft
+        beginnen (in der ersten Gemeinschaftsphase angesagt): Der Schatten erhält dann einen oder beide
+        **Aktionsmarker des Schattens**. Ohne die Variante kommen die alternativen Gefährten und die Aktionsmarker
+        in die Schachtel.
+    fellowship-box:
+      title: Gemeinschaftsfeld
+      text: >
+        Stellt alle Gefährtenfiguren und legt alle Gefährtenmarker in das Feld **Die Gemeinschaft des Rings**. Legt
+        die Figur von **Gollum** beiseite.
+    elven-rings:
+      title: Elbenringe
+      text: >
+        Legt die **3 Elbenring-Marker** mit der **Ring**-Seite nach oben in das Elbenringfeld der Freien Völker.
+    elven-rings-lords:
+      title: Elbenringe (Die Herren von Mittelerde)
+      text: >
+        Verwendet die **Elbenring-Marker** der Erweiterung (mit dem Bild ihres Hüters: Elrond für Vilya, Galadriel
+        für Nenya, Gandalf für Narya) statt der Grundspiel-Marker. Legt sie mit der **Ring**-Seite nach oben in das
+        Elbenringfeld der Freien Völker.
+    minions:
+      title: Schergen des Schattens
+      text: >
+        Legt die Karten und Figuren der Schergen (**der Hexenkönig**, **Saruman**, **der Mund Saurons**) beiseite:
+        Sie kommen später ins Spiel, wie ihre Karten es erklären.
+    event-decks:
+      title: Ereignisstapel
+      text: >
+        Teilt die Ereigniskarten jeder Seite in einen **Charakter**- und einen **Strategie**-Stapel (siehe
+        Kartenrückseiten). Mischt die vier Stapel getrennt und legt sie auf ihre Felder des Spielplans.
+    event-cards-lords:
+      title: Ereigniskarten von Die Herren von Mittelerde
+      text: >
+        Ersetzt die Charakterkarte des Schattens **Nr. 17 „Balrog von Moria"** durch **„Ein Balrog ist gekommen!"**.
+        Mischt die übrigen neuen Karten in ihre Stapel: je 4 in jeden Charakterstapel und je 2 in jeden
+        Strategiestapel. Legt die Sméagol-Karte **„Wir kriegen ihn"** beiseite.
+    event-cards-warriors:
+      title: Ereigniskarten von Krieger von Mittelerde
+      text: |
+        Entfernt diese Karten, die die Erweiterung ersetzt:
+
+        - Charakterstapel der Freien Völker: **Nr. 15** Gwaihir der Windfürst, **Nr. 18** Die Adler kommen!,
+          **Nr. 19–21** die drei Karten „Die Ents erwachen", **Nr. 22** Die Toten von Dunharg.
+        - Strategiestapel des Schattens: **Nr. 10** Korsaren von Umbar, **Nr. 11** Zorn der Dunländer.
+        - Charakterstapel des Schattens: **Nr. 1** Kankras Lauer.
+
+        Mischt die neuen Ereigniskarten in die passenden Stapel. Jede Seite mischt außerdem ihren
+        **Fraktions-Ereignisstapel** (20 Karten) und legt ihn neben ihre anderen Stapel.
+    event-cards-kings:
+      title: Ereigniskarten von Könige von Mittelerde
+      text: >
+        Entfernt aus jedem Stapel die Karten, die durch eine Erweiterungskarte mit **gleichem Namen und gleicher
+        Nummer** ersetzt werden (siehe Ersatzliste der Regel), und mischt dann die neuen Karten in ihre Stapel.
+    hunt-pool:
+      title: Jagdvorrat
+      text: >
+        Gebt die **normalen Jagdplättchen** (beige) in einen Becher oder ein anderes undurchsichtiges Gefäß: Das ist
+        der **Jagdvorrat**. Legt die **besonderen Jagdplättchen** (blau und rot) beiseite.
+    hunt-pool-lords:
+      title: Sméagol-Plättchen
+      text: >
+        Gebt **2 der 4 Sméagol-Plättchen** in den Jagdvorrat. Legt die anderen 2 mit dem Sméagol-Marker und dem
+        Balrog-Statusmarker beiseite.
+    hunt-pool-kings:
+      title: Königs-Jagdplättchen
+      text: Gebt die **2 Königs-Jagdplättchen** (1/Krone und 2/Krone) in den Jagdvorrat.
+    action-dice:
+      title: Aktionswürfel
+      text: >
+        Gebt dem Schatten **7 rote Aktionswürfel** und den Freien Völkern **4 blaue Aktionswürfel**. Legt die übrigen
+        Aktionswürfel für später beiseite, ebenso die **5 Kampfwürfel**.
+    special-dice:
+      title: Sonderwürfel
+      text: |
+        Legt die Würfel der Erweiterungen beiseite; sie kommen im Lauf des Spiels in die Würfelvorräte:
+
+        - **Die Herren von Mittelerde**: die 3 Hüterwürfel (Vilya, Nenya, Narya) und die 2 Würfel der niederen
+          Schergen (Balrog, Gothmog). Ist Gandalf der Graue, Hüter von Narya, der erste Führer, liegt der
+          Narya-Würfel ab Runde 1 im Vorrat der Freien Völker.
+        - **Krieger von Mittelerde**: der grüne und der orange Fraktionswürfel.
+        - **Könige von Mittelerde**: der hellblaue und der braune Herrscherwürfel.
+    political-track:
+      title: Politikleiste
+      text: |
+        Legt den Politikmarker jeder Nation auf ihr Startfeld der Politikleiste:
+
+        - **Oberstes Feld**: Rohan, der Norden, die Elben, die Zwerge.
+        - **Zweites Feld**: Gondor, Südländer & Ostlinge.
+        - **Drittes Feld** (direkt über „Im Krieg"): Sauron, Isengart.
+
+        Die Marker der Freien Völker zeigen ihre **passive** Seite, außer den **Elben** (aktiv). Alle Marker des
+        Schattens zeigen ihre **aktive** Seite.
+    armies-free-peoples:
+      title: Armeen der Freien Völker
+      text: |
+        Sortiert die Figuren nach Farbe und Art und stellt dann auf (R = regulär, E = Elite, A = Anführer):
+
+        - **Zwerge**: Erebor 1R 2E 1A · Ered Luin 1R · Eisenberge 1R. *Verstärkung: 2R 3E 3A.*
+        - **Elben**: Graue Anfurten 1R 1E 1A · Bruchtal 2E 1A · Waldlandreich 1R 1E 1A · Lórien 1R 2E 1A.
+          *Verstärkung: 2R 4E.*
+        - **Gondor**: Minas Tirith 3R 1E 1A · Dol Amroth 3R · Osgiliath 2R · Pelargir 1R.
+          *Verstärkung: 6R 4E 3A.*
+        - **Der Norden**: Bree 1R · Carrock 1R · Thal 1R 1A · Nordhöhen 1E · Auenland 1R.
+          *Verstärkung: 6R 4E 3A.*
+        - **Rohan**: Edoras 1R 1E · Furten des Isen 2R 1A · Helms Klamm 1R. *Verstärkung: 6R 4E 3A.*
+    armies-shadow:
+      title: Armeen des Schattens
+      text: |
+        Stellt auf (R = regulär, E = Elite, N = Nazgûl):
+
+        - **Isengart**: Orthanc 4R 1E · Nord-Dunland 1R · Süd-Dunland 1R. *Verstärkung: 6R 5E.*
+        - **Sauron**: Barad-dûr 4R 1E 1N · Dol Guldur 5R 1E 1N · Gorgoroth 3R · Minas Morgul 5R 1N · Moria 2R ·
+          Berg Gundabad 2R · Nurn 2R · Morannon 5R 1N. *Verstärkung: 8R 4E 4N.*
+        - **Südländer & Ostlinge**: Fern-Harad 3R 1E · Nah-Harad 3R 1E · Nord-Rhûn 2R · Süd-Rhûn 3R 1E ·
+          Umbar 3R. *Verstärkung: 10R 3E.*
+
+        Haltet die Verstärkungen getrennt von den Verlusten. Legt die Armeemarker beiseite.
+    factions:
+      title: Fraktionen
+      text: >
+        Jede Seite legt ihre **3 Fraktions-Übersichtskarten** mit der Bildseite nach oben aus (Eintrittsbedingungen
+        sichtbar) und nimmt eine Übersicht der Fraktionswürfel. Legt die Fraktionsfiguren und die
+        **Ruf-zu-den-Waffen**-Karten beiseite. Zu Beginn ist keine Fraktion im Spiel.
+    sovereigns:
+      title: Herrscher und dunkle Heerführer
+      text: >
+        Gebt jeder Seite eine Übersicht und legt das **Verderbnistableau der Herrscher** zwischen die Spieler. Stellt
+        die **grauen Herrscherfiguren** auf: Brand nach **Thal**, Dáin nach **Erebor**, Denethor nach **Minas
+        Tirith**, Théoden nach **Edoras**, Thranduil ins **Waldlandreich**. Legt die Herrscher- und
+        Heerführerkarten, die silbernen Herrscherfiguren, die Heerführerfiguren, die schwarzen Ringe, die
+        Herrschermarker und die übrigen Marker beiseite.
+    start:
+      title: Bereit
+      text: >
+        Lasst das übrige Material in der Schachtel. Das Spiel beginnt mit Phase 1 der ersten Runde: Jeder Spieler
+        zieht eine Karte von jedem seiner Ereignisstapel.
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn deine Seite gewonnen hat, sonst 0" }
+    victory-points: { label: Siegpunkte, hint: "Siegpunkte der feindlichen Städte (1) und Festungen (2), die deine Seite am Ende kontrolliert. Im Team: die von deinen eigenen Nationen eroberten, minus die verlorenen" }
+    corruption: { label: Verderbnis, hint: "Verderbnis der Ringträger am Ende (für alle gleich)" }
+  tiebreakRule: |
+    Zwischen den beiden Seiten gibt es kein Unentschieden: Das Spiel endet, sobald eine Siegbedingung erfüllt ist,
+    und bei mehreren in derselben Runde gewinnt die mit der kleineren Nummer (1. Verderbnis 12, 2. Ring zerstört,
+    3. Schatten mit 10 Siegpunkten, 4. Freie Völker mit 4 Siegpunkten).
+
+    **Teamspiel**: Gewinnt der Schatten, gewinnt der Schattenspieler, dessen Nationen die meisten Siegpunkte erobert
+    haben (abzüglich der Punkte seiner verlorenen Siedlungen). Gewinnen die Freien Völker, gewinnt der Spieler der
+    Freien Völker, der die wenigsten Siegpunkte an den Schatten verloren hat.
+
+play:
+  turn:
+    recover:
+      title: 1. Würfel zurücknehmen und ziehen
+      text: >
+        Jede Seite nimmt ihre benutzten Aktionswürfel zurück (auch die im Jagdfeld) und fügt in der Vorrunde
+        gewonnene Würfel hinzu bzw. entfernt verlorene. Dann zieht jeder Spieler **1 Karte von jedem** seiner
+        Ereignisstapel. Handlimit: **6** (Überzählige verdeckt abwerfen).
+    recover-team:
+      title: Ziehen im Teamspiel
+      text: >
+        Runde 1: Jeder Spieler zieht eine Karte von jedem seiner Stapel. Spätere Runden: Jeder Spieler zieht **1
+        Karte** von einem Stapel seiner Wahl. Teamkollegen dürfen eine Karte tauschen (ohne Karten zu zeigen oder zu
+        besprechen). Handlimit **4** zu viert. Der Marker **führender Spieler** geht an den Teamkollegen (außer in
+        Runde 1).
+    recover-factions:
+      title: Fraktionskarten
+      text: >
+        Jede Seite zieht außerdem **1 Fraktions-Ereigniskarte** (max. **4** auf der Hand, zählt nicht zum Handlimit;
+        im Team zieht nur der führende Spieler, max. 3 je Spieler). Fügt euren Fraktionswürfel hinzu, wenn ihr eine
+        Fraktion ins Spiel gebracht habt.
+    fellowship-phase:
+      title: 2. Gemeinschaftsphase
+      text: >
+        Die Freien Völker dürfen die Gemeinschaft **ansagen** (Ringträger bis zum Fortschrittswert bewegen, ihn auf 0
+        setzen). In einer freien Stadt oder Festung einer Nation der Freien Völker angesagt: diese Nation
+        **aktivieren** und **1 Verderbnis heilen**. In Minas Morgul oder Morannon dürft ihr **Mordor betreten**. Ihr
+        dürft auch den Führer wechseln.
+    hunt-allocation:
+      title: 3. Jagdzuteilung
+      text: >
+        Der Schatten legt Aktionswürfel ins **Jagdfeld**: höchstens einen pro Gefährte in der Gemeinschaft (1 ist
+        immer erlaubt) und **mindestens 1**, wenn die Freien Völker in dieser Runde einen Würfel aus dem Jagdfeld
+        zurückgenommen haben.
+    action-roll:
+      title: 4. Aktionswurf
+      text: >
+        Beide Seiten werfen ihre übrigen Aktionswürfel. Jeder Schattenwürfel mit dem **Auge** kommt sofort ins
+        Jagdfeld.
+    action-roll-special:
+      title: Sonderwürfel
+      text: >
+        Jede Seite, die mehrere Sonderwürfel geworfen hat, behält **ein** Ergebnis (ein geworfenes **Auge** muss
+        behalten werden; es kommt ins Jagdfeld) und legt die anderen beiseite. Die Seite mit mehr Würfeln wählt
+        zuerst (bei Gleichstand die Freien Völker).
+    action-roll-ruler:
+      title: Herrscherwürfel abwerfen
+      text: >
+        Eine Seite mit ihrem **Herrscherwürfel** im Vorrat wirft einen Würfel ab: den Herrscherwürfel oder einen
+        normalen Würfel (der Schatten darf keinen normalen Würfel mit Auge abwerfen). Der Schatten wählt zuerst und
+        legt dann seine übrigen Augen ins Jagdfeld; danach wählen die Freien Völker.
+    action-resolution:
+      title: 5. Aktionsphase
+      text: >
+        **Freie Völker zuerst**, die Seiten wechseln sich ab, **ein Würfel pro Aktion**. Eine Seite mit weniger
+        unbenutzten Würfeln darf **passen**. Hat eine Seite keine Würfel mehr, nutzt die andere ihre restlichen
+        nacheinander. Ein Würfel, mit dem die Gemeinschaft bewegt wurde, kommt ins Jagdfeld.
+    action-order-team:
+      title: Aktionsreihenfolge im Team
+      text: >
+        Wiederholt: zweiter Spieler der Freien Völker → zweiter Spieler des Schattens → führender Spieler der Freien
+        Völker → führender Spieler des Schattens. Zu dritt dürfen die Freien Völker nicht zwei Aktionen
+        hintereinander mit derselben Nation oder derselben Armee ausführen.
+    mordor-corruption:
+      title: Mordor-Prüfung
+      text: >
+        Steht die Gemeinschaft auf der Mordorleiste und haben die Freien Völker sie in dieser Runde weder bewegt noch
+        versteckt, erhaltet ihr am Ende der Phase **1 Verderbnis**.
+    victory-check:
+      title: 6. Siegprüfung
+      text: >
+        Der **Schatten** gewinnt mit **10 Siegpunkten** aus Siedlungen der Freien Völker. Die **Freien Völker**
+        gewinnen mit **4 Siegpunkten** aus Siedlungen des Schattens (Stadt 1, Festung 2). Jederzeit: **12
+        Verderbnis** → der Schatten gewinnt; Ringträger in den **Schicksalsklüften** → die Freien Völker gewinnen.
+  actions:
+    character:
+      title: Charakterwürfel
+      tag: Würfel
+      text: >
+        Armee mit Anführer oder Charakter bewegen/angreifen lassen · ein **Charakter**-Ereignis spielen. Freie Völker
+        außerdem: **Gemeinschaft bewegen** (dann die Jagd), sie **verstecken**, Gefährten **trennen**, **Gefährten
+        bewegen**. Schatten außerdem: **alle Nazgûl und Schergen bewegen**.
+    army:
+      title: Armeewürfel
+      tag: Würfel
+      text: >
+        **Bis zu 2 verschiedene Armeen** je eine Region bewegen, **oder** mit einer Armee angreifen (auch
+        Belagerungsschlacht oder Ausfall), **oder** ein **Armee**-Ereignis spielen.
+    muster:
+      title: Sammelwürfel
+      tag: Würfel
+      text: >
+        **Diplomatie**: eine befreundete Nation einen Schritt auf der Politikleiste vorrücken (eine passive Nation
+        der Freien Völker kann „Im Krieg" nicht erreichen) · ein **Sammel**-Ereignis spielen · Nationen **im Krieg**:
+        1 Elite, oder 2 reguläre, oder 2 Anführer/Nazgûl, oder 1 reguläre + 1 Anführer in verschiedenen freien
+        Siedlungen ihrer Nation rekrutieren · Schatten: einen **Schergen** ins Spiel bringen.
+    event:
+      title: Ereigniswürfel
+      tag: Würfel
+      text: Eine Karte von einem Stapel deiner Wahl ziehen **oder** eine beliebige Ereigniskarte spielen.
+    muster-army:
+      title: Sammel-/Armeewürfel
+      tag: Würfel
+      text: Als Sammel- oder als Armee-Ergebnis nutzen.
+    will-of-the-west:
+      title: Wille des Westens
+      tag: Freie Völker
+      text: >
+        Vor der Aktion in ein beliebiges anderes Ergebnis ändern. Bringt außerdem **Gandalf den Weißen** oder
+        **Aragorn – Isildurs Erbe** ins Spiel.
+    eye:
+      title: Auge
+      tag: Schatten
+      text: Kommt nach dem Wurf ins Jagdfeld; es fügt jedem Jagdwurf dieser Runde einen Würfel hinzu.
+    elven-ring:
+      title: Einen Elbenring nutzen
+      tag: Frei
+      text: >
+        Einmal pro Runde, vor deiner Aktion, einen unbenutzten Würfel in ein beliebiges Ergebnis ändern (Freie
+        Völker: nie in Wille des Westens). Die Freien Völker geben den Ring danach umgedreht an den Schatten; der
+        Schatten nutzt ihn einmal (darf ein Auge erzeugen, aber kein Auge ändern) und entfernt ihn.
+    hunt:
+      title: Jagd nach dem Ring
+      tag: Schatten
+      text: >
+        Bei jeder Bewegung der Gemeinschaft: ein Kampfwürfel pro Jagdwürfel (max. 5), **6+** gelingt, **+1** je
+        Würfel der Freien Völker im Jagdfeld. Je ein Neuwurf für Schattenfestung, Armeeeinheiten des Schattens oder
+        Nazgûl in der Region der Ringträger. Erfolg: ein Jagdplättchen ziehen.
+    hunt-damage:
+      title: Jagdschaden
+      tag: Freie Völker
+      text: >
+        Der Reihe nach: Ereigniskarten im Spiel, dann die Fähigkeit des Führers; ihr dürft einen Gefährten (den
+        Führer oder einen zufälligen) verlieren, um Schaden bis zu seiner Stufe aufzufangen; der Rest wird zu
+        **Verderbnis**. Ein **Enthüllt**-Symbol enthüllt die Gemeinschaft zuletzt.
+    battle:
+      title: Kampfrunde
+      tag: Schlacht
+      text: >
+        Beide Seiten: 1) geheim eine Kampfkarte wählen (Angreifer zuerst, gleichzeitig aufdecken), 2) so viele
+        Würfel wie Kampfstärke werfen (max. 5), Treffer bei **5+**, 3) Fehlwürfe bis zur Führung neu werfen (max.
+        5), 4) Verluste entfernen (Angreifer zuerst), 5) der Angreifer darf abbrechen, dann darf der Verteidiger
+        sich zurückziehen.
+    terrain:
+      title: Städte, Befestigungen und Belagerungen
+      tag: Schlacht
+      text: >
+        Stadt oder Befestigung: Der Angreifer trifft in der 1. Runde nur bei **6**. Festung: Vor jeder Runde darf der
+        Verteidiger **sich in die Belagerung zurückziehen** (max. 5 Einheiten). Belagerungsschlacht: Angreifer
+        trifft bei **6**, nur eine Runde (eine Elite herabstufen für eine weitere Runde).
+    keeper-dice:
+      title: Hüterwürfel
+      tag: Herren
+      text: >
+        Vilya (Elrond), Nenya (Galadriel) und Narya (Gandalf, Hüter von Narya als Führer) bringen Sonderwürfel; ein
+        **Karte ziehen**-Ergebnis zieht eine Ereigniskarte. Mit Gandalf dem Weißen im Spiel entfernt ein gewähltes
+        **Entfernen**-Ergebnis diesen Würfel in der nächsten Runde.
+    ring-abilities:
+      title: Kräfte der Elbenringe
+      tag: Herren
+      text: >
+        **Vilya**: den gerade benutzten Würfel behalten. **Nenya**: ein normales Auge-Plättchen aufheben und neu
+        ziehen. **Narya**: Mit Gandalf in einer freien Siedlung der Freien Völker bringen ein Ring und ein beliebiger
+        Würfel diese Nation direkt auf „Im Krieg".
+    balrog:
+      title: Der Balrog
+      tag: Herren
+      text: >
+        **Balrog einsetzen** aktiviert ihn (Stufe 2, darf Moria verlassen) oder bewegt ihn, wenn er aktiv ist, bzw.
+        bewegt/greift mit seiner Armee an. Die Freien Völker deaktivieren ihn mit Wille des Westens oder einem
+        Charakterwürfel mit Gandalf in seiner Region.
+    faction-die:
+      title: Fraktionswürfel
+      tag: Krieger
+      text: >
+        **Fraktion rekrutieren** (oder eine Fraktion ins Spiel bringen), ein Fraktionsereignis **spielen** oder
+        **ziehen**; Schatten zusätzlich **Auge** und **Joker**. Auch ein Sammelwürfel bringt eine Fraktion ins
+        Spiel, sobald ihre Bedingung erfüllt ist.
+    call-to-battle:
+      title: Ruf zu den Waffen
+      tag: Krieger
+      text: >
+        Zu Beginn einer Schlacht nehmt die 2 Ruf-zu-den-Waffen-Karten jeder Fraktion, die teilnehmen kann. In jeder
+        Runde dürft ihr eine statt einer Kampfkarte spielen; nach der Runde nehmt ihr sie zurück.
+    ruler-die:
+      title: Herrscherwürfel
+      tag: Könige
+      text: >
+        Ein normaler Aktionswürfel, der außerdem einen Herrscher erwecken oder die zweite Fähigkeit eines erweckten
+        Herrschers auslösen (Freie Völker) oder einen dunklen Heerführer ins Spiel bringen kann (Schatten).
+    corrupt-sovereign:
+      title: Einen Herrscher verderben
+      tag: Könige
+      text: >
+        Statt einer Aktion, mit 2+ Augen im Jagdfeld und einem unbenutzten Würfel bei den Freien Völkern: ein Auge
+        entfernen, so viele Jagdplättchen ziehen wie Augen übrig sind (max. 3), eines verdeckt auf einen Herrscher
+        legen. Verdorben, sobald die Summe seinen Widerstand gegen den Schatten erreicht.

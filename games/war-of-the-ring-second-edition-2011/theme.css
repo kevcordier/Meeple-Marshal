@@ -1,0 +1,6 @@
+[data-game='war-of-the-ring-second-edition-2011'] {
+  --game-accent: #5a1414;           /* deep red of the Eye */
+  --game-accent-contrast: #f3dfa2;  /* ring gold, ~10:1 on the accent */
+  --game-surface: #f3ecdd;          /* parchment map */
+  --game-font-title: 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Georgia', serif;
+}

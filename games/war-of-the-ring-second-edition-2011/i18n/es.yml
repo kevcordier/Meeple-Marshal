@@ -1,0 +1,414 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Game and expansion names from the Spanish editions. In-game terms and region names follow the Spanish Tolkien
+# translations; they were not checked against the Spanish rulebook.
+name: "La Guerra del Anillo: Segunda Edición"
+description: >
+  Los Pueblos Libres y la Sombra luchan por la Tierra Media. La Sombra reúne enormes ejércitos para conquistar
+  ciudades y fortalezas y da caza a los Portadores del Anillo; los Pueblos Libres movilizan a naciones reticentes
+  mientras la Comunidad lleva en secreto el Anillo Único al Monte del Destino. Los dados de acción dirigen ejércitos,
+  héroes y la caza del Anillo.
+  De Roberto Di Meglio, Marco Maggi y Francesco Nepitello (Ares Games, 2011).
+expansions:
+  war-of-the-ring-lords-of-middle-earth-2012: Señores de la Tierra Media
+  war-of-the-ring-warriors-of-middle-earth-2016: Guerreros de la Tierra Media
+  war-of-the-ring-kings-of-middle-earth-2023: Reyes de la Tierra Media
+
+setup:
+  steps:
+    sides:
+      title: Bandos
+      text: >
+        Decidid quién juega con los **Pueblos Libres** y quién con la **Sombra**. Cada bando toma sus dados, sus
+        cartas de evento y una ayuda de juego.
+    four-players:
+      title: Cuatro jugadores
+      text: |
+        Cada bando se reparte entre dos jugadores:
+
+        - **Pueblos Libres**: el jugador de **Gondor** (Gondor y los Elfos) y el jugador de **Rohan** (Rohan, el
+          Norte y los Enanos).
+        - **Sombra**: el jugador del **Rey Brujo** (Sauron, el Rey Brujo, la Boca de Sauron) y el jugador de
+          **Saruman** (Isengard, Sureños y Orientales, Saruman).
+
+        El jugador de Gondor y el del Rey Brujo toman los marcadores de **jugador principal**.
+    three-players:
+      title: Tres jugadores
+      text: >
+        Un jugador lleva solo a los **Pueblos Libres**; dos jugadores se reparten la **Sombra**: el jugador del **Rey
+        Brujo** (Sauron, el Rey Brujo, la Boca de Sauron) y el jugador de **Saruman** (Isengard, Sureños y
+        Orientales, Saruman). El jugador del Rey Brujo toma el marcador de **jugador principal** de la Sombra.
+    board:
+      title: Tablero
+      text: >
+        Desplegad las dos mitades del tablero, dejando espacio alrededor para descartes, bajas y tiradas de dados.
+    ring-bearers:
+      title: Portadores del Anillo y marcador de la Comunidad
+      text: >
+        Colocad la figura de los **Portadores del Anillo** (Frodo y Sam) en **Rivendel**. Poned el **marcador de
+        progreso de la Comunidad** en la casilla **0** del track de la Comunidad, por su cara **Oculta**, y el
+        **marcador de Corrupción** en la casilla **0** del mismo track.
+    guide:
+      title: Guía de la Comunidad
+      text: >
+        Apilad todas las cartas de Compañero en la casilla **Guía de la Comunidad**, con **Gandalf el Gris** encima:
+        es el primer Guía. Apartad las cartas de **Aragorn – Heredero de Isildur**, **Gandalf el Blanco** y
+        **Gollum**.
+    guide-lords:
+      title: Guía de la Comunidad (Señores de la Tierra Media)
+      text: >
+        Apilad las cartas de Compañero en la casilla **Guía de la Comunidad**. Podéis cambiar en secreto el Gandalf el
+        Gris normal por **Gandalf el Gris, Guardián de Narya**. Poned a **Trancos** o a **Gandalf** (cualquier
+        versión) encima como Guía inicial. Apartad las cartas de **Aragorn – Heredero de Isildur**, **Gandalf el
+        Blanco** y **Gollum**, así como los nuevos Compañeros y Esbirros (Elrond, Galadriel, Sméagol, el Balrog,
+        Gothmog, las nuevas Boca de Sauron y Rey Brujo).
+    council-of-rivendell:
+      title: Concilio de Rivendel (opcional)
+      text: >
+        Variante opcional: el jugador de los Pueblos Libres puede cambiar en secreto cualquier carta de Compañero
+        normal por su versión **alternativa**; solo se muestra el Guía. Algunos pueden empezar fuera de la Comunidad
+        (se declara en la primera fase de la Comunidad): la Sombra recibe entonces una o las dos **fichas de Acción de
+        la Sombra**. Sin la variante, devolved a la caja los Compañeros alternativos y las fichas de Acción.
+    fellowship-box:
+      title: Casilla de la Comunidad
+      text: >
+        Poned todas las figuras y fichas de Compañero en la casilla **La Comunidad del Anillo**. Apartad la figura de
+        **Gollum**.
+    elven-rings:
+      title: Anillos élficos
+      text: >
+        Poned las **3 fichas de Anillo élfico** en la casilla de Anillos élficos de los Pueblos Libres, por su cara
+        **Anillo**.
+    elven-rings-lords:
+      title: Anillos élficos (Señores de la Tierra Media)
+      text: >
+        Usad las **fichas de Anillo élfico** de la expansión (con el retrato de su Guardián: Elrond para Vilya,
+        Galadriel para Nenya, Gandalf para Narya) en lugar de las del juego básico. Ponedlas en la casilla de Anillos
+        élficos de los Pueblos Libres, por su cara **Anillo**.
+    minions:
+      title: Esbirros de la Sombra
+      text: >
+        Apartad las cartas y figuras de los Esbirros (**el Rey Brujo**, **Saruman**, **la Boca de Sauron**): entran
+        en juego más tarde, como explican sus cartas.
+    event-decks:
+      title: Mazos de eventos
+      text: >
+        Separad las cartas de evento de cada bando en un mazo de **Personaje** y otro de **Estrategia** (ver el
+        reverso). Barajad los cuatro mazos por separado y ponedlos en sus espacios del tablero.
+    event-cards-lords:
+      title: Cartas de evento de Señores de la Tierra Media
+      text: >
+        Sustituid la carta de Personaje de la Sombra **n.º 17 «Balrog de Moria»** por **«¡Ha venido un Balrog!»**.
+        Añadid las demás cartas nuevas a sus mazos: 4 a cada mazo de Personaje y 2 a cada mazo de Estrategia.
+        Apartad la carta de Sméagol **«Lo atraparemos»**.
+    event-cards-warriors:
+      title: Cartas de evento de Guerreros de la Tierra Media
+      text: |
+        Retirad estas cartas, que la expansión sustituye:
+
+        - Mazo de Personaje de los Pueblos Libres: **n.º 15** Gwaihir, Señor de los Vientos, **n.º 18** ¡Vienen las
+          Águilas!, **n.º 19–21** las tres cartas «Los Ents despiertan», **n.º 22** Los Muertos del Sagrario.
+        - Mazo de Estrategia de la Sombra: **n.º 10** Corsarios de Umbar, **n.º 11** Furia de los Dunlendinos.
+        - Mazo de Personaje de la Sombra: **n.º 1** El Antro de Ella-Laraña.
+
+        Barajad las nuevas cartas en los mazos correspondientes. Cada bando baraja también su **mazo de eventos de
+        Facción** (20 cartas) y lo pone junto a sus otros mazos.
+    event-cards-kings:
+      title: Cartas de evento de Reyes de la Tierra Media
+      text: >
+        Retirad de cada mazo las cartas sustituidas por una carta de la expansión con el **mismo nombre y número**
+        (ver la lista de sustituciones del reglamento) y barajad las nuevas cartas en sus mazos.
+    hunt-pool:
+      title: Reserva de Caza
+      text: >
+        Poned las **fichas de Caza normales** (beige) en un vaso u otro recipiente opaco: es la **reserva de Caza**.
+        Apartad las **fichas de Caza especiales** (azules y rojas).
+    hunt-pool-lords:
+      title: Fichas de Sméagol
+      text: >
+        Añadid **2 de las 4 fichas de Sméagol** a la reserva de Caza. Apartad las otras 2 con el marcador de Sméagol
+        y el marcador de estado del Balrog.
+    hunt-pool-kings:
+      title: Fichas de Caza de Reyes
+      text: Añadid las **2 fichas de Caza de Reyes** (1/corona y 2/corona) a la reserva de Caza.
+    action-dice:
+      title: Dados de acción
+      text: >
+        Dad **7 dados de acción rojos** a la Sombra y **4 dados de acción azules** a los Pueblos Libres. Apartad los
+        demás dados de acción para más tarde, así como los **5 dados de combate**.
+    special-dice:
+      title: Dados especiales
+      text: |
+        Apartad los dados de las expansiones; se unen a las reservas de dados durante la partida:
+
+        - **Señores de la Tierra Media**: los 3 dados de Guardián (Vilya, Nenya, Narya) y los 2 dados de Esbirro
+          menor (Balrog, Gothmog). Si Gandalf el Gris, Guardián de Narya, es el Guía inicial, el dado de Narya está
+          en la reserva de los Pueblos Libres desde el turno 1.
+        - **Guerreros de la Tierra Media**: los dados de Facción verde y naranja.
+        - **Reyes de la Tierra Media**: los dados de Soberano azul claro y marrón.
+    political-track:
+      title: Track político
+      text: |
+        Poned el marcador político de cada nación en su casilla inicial del track político:
+
+        - **Casilla superior**: Rohan, el Norte, los Elfos, los Enanos.
+        - **Segunda casilla**: Gondor, Sureños y Orientales.
+        - **Tercera casilla** (justo encima de «En guerra»): Sauron, Isengard.
+
+        Los marcadores de los Pueblos Libres muestran su cara **Pasiva**, salvo los **Elfos** (Activa). Todos los
+        marcadores de la Sombra muestran su cara **Activa**.
+    armies-free-peoples:
+      title: Ejércitos de los Pueblos Libres
+      text: |
+        Ordenad las figuras por color y tipo y colocad (R = regular, E = élite, L = líder):
+
+        - **Enanos**: Erebor 1R 2E 1L · Ered Luin 1R · Colinas de Hierro 1R. *Refuerzos: 2R 3E 3L.*
+        - **Elfos**: Puertos Grises 1R 1E 1L · Rivendel 2E 1L · Reino del Bosque 1R 1E 1L · Lórien 1R 2E 1L.
+          *Refuerzos: 2R 4E.*
+        - **Gondor**: Minas Tirith 3R 1E 1L · Dol Amroth 3R · Osgiliath 2R · Pelargir 1R. *Refuerzos: 6R 4E 3L.*
+        - **El Norte**: Bree 1R · Carroca 1R · Valle 1R 1L · Quebradas del Norte 1E · La Comarca 1R.
+          *Refuerzos: 6R 4E 3L.*
+        - **Rohan**: Edoras 1R 1E · Vados del Isen 2R 1L · Abismo de Helm 1R. *Refuerzos: 6R 4E 3L.*
+    armies-shadow:
+      title: Ejércitos de la Sombra
+      text: |
+        Colocad (R = regular, E = élite, N = Nazgûl):
+
+        - **Isengard**: Orthanc 4R 1E · Dunland Norte 1R · Dunland Sur 1R. *Refuerzos: 6R 5E.*
+        - **Sauron**: Barad-dûr 4R 1E 1N · Dol Guldur 5R 1E 1N · Gorgoroth 3R · Minas Morgul 5R 1N · Moria 2R ·
+          Monte Gundabad 2R · Nurn 2R · Morannon 5R 1N. *Refuerzos: 8R 4E 4N.*
+        - **Sureños y Orientales**: Lejano Harad 3R 1E · Cercano Harad 3R 1E · Rhûn Norte 2R · Rhûn Sur 3R 1E ·
+          Umbar 3R. *Refuerzos: 10R 3E.*
+
+        Mantened los refuerzos separados de las bajas. Apartad los marcadores de ejército.
+    factions:
+      title: Facciones
+      text: >
+        Cada bando pone sus **3 cartas de referencia de Facción** por la cara ilustrada (condiciones de entrada a la
+        vista) y toma una hoja de referencia de los dados de Facción. Apartad las figuras de Facción y las cartas de
+        **Llamada a la batalla**. Al principio no hay ninguna Facción en juego.
+    sovereigns:
+      title: Soberanos y Caudillos oscuros
+      text: >
+        Dad a cada bando una hoja de referencia y poned el **tablero de Corrupción de los Soberanos** entre los
+        jugadores. Colocad las **figuras grises de Soberano**: Brand en **Valle**, Dáin en **Erebor**, Denethor en
+        **Minas Tirith**, Théoden en **Edoras**, Thranduil en el **Reino del Bosque**. Apartad las cartas de Soberano
+        y de Caudillo oscuro, las figuras plateadas de Soberano, las figuras de Caudillo, los anillos negros, las
+        fichas de Soberano y los demás marcadores.
+    start:
+      title: Listos
+      text: >
+        Dejad el resto del material en la caja. La partida empieza con la fase 1 del primer turno: cada jugador roba
+        una carta de cada uno de sus mazos de eventos.
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si tu bando ha ganado, si no 0" }
+    victory-points: { label: Puntos de victoria, hint: "Puntos de victoria de las ciudades (1) y fortalezas (2) enemigas que tu bando controla al final. En equipo: las conquistadas por tus propias naciones, menos las perdidas" }
+    corruption: { label: Corrupción, hint: "Corrupción de los Portadores del Anillo al final (la misma para todos)" }
+  tiebreakRule: |
+    No hay empate entre los dos bandos: la partida termina en cuanto se cumple una condición de victoria y, si se
+    cumplen varias en la misma fase, gana la de número más bajo (1. Corrupción 12, 2. Anillo destruido, 3. Sombra con
+    10 puntos de victoria, 4. Pueblos Libres con 4 puntos de victoria).
+
+    **En equipo**: si gana la Sombra, gana el jugador de la Sombra cuyas naciones hayan conquistado más puntos de
+    victoria (menos los de sus asentamientos perdidos). Si ganan los Pueblos Libres, gana el jugador de los Pueblos
+    Libres que haya perdido menos puntos de victoria ante la Sombra.
+
+play:
+  turn:
+    recover:
+      title: 1. Recuperar dados y robar
+      text: >
+        Cada bando recupera sus dados de acción usados (también los de la casilla de Caza) y añade los dados ganados o
+        retira los perdidos en el turno anterior. Después cada jugador roba **1 carta de cada** uno de sus mazos de
+        eventos. Límite de mano: **6** (descartad el exceso boca abajo).
+    recover-team:
+      title: Robo en equipo
+      text: >
+        Turno 1: cada jugador roba una carta de cada uno de sus mazos. Turnos siguientes: cada jugador roba **1
+        carta** de un mazo a su elección. Los compañeros de equipo pueden intercambiar una carta (sin mostrar ni
+        comentar las cartas). Límite de mano **4** a cuatro jugadores. El marcador de **jugador principal** pasa al
+        compañero (salvo en el turno 1).
+    recover-factions:
+      title: Cartas de Facción
+      text: >
+        Cada bando roba además **1 carta de evento de Facción** (máx. **4** en la mano, no cuentan para el límite; en
+        equipo solo roba el jugador principal, máx. 3 por jugador). Añadid vuestro dado de Facción si habéis puesto
+        una Facción en juego.
+    fellowship-phase:
+      title: 2. Fase de la Comunidad
+      text: >
+        Los Pueblos Libres pueden **declarar** la Comunidad (mover a los Portadores hasta su valor de progreso y
+        ponerlo a 0). Declarada en una ciudad o fortaleza libre de una nación de los Pueblos Libres: **activad** esa
+        nación y **curad 1 de Corrupción**. En Minas Morgul o Morannon podéis **entrar en Mordor**. También podéis
+        cambiar el Guía.
+    hunt-allocation:
+      title: 3. Asignación de la Caza
+      text: >
+        La Sombra pone dados de acción en la **casilla de Caza**: como máximo uno por Compañero en la Comunidad
+        (siempre se permite 1) y **al menos 1** si los Pueblos Libres recuperaron un dado de la casilla de Caza este
+        turno.
+    action-roll:
+      title: 4. Tirada de acción
+      text: >
+        Ambos bandos tiran sus dados de acción restantes. Cada dado de la Sombra con el **Ojo** va directamente a la
+        casilla de Caza.
+    action-roll-special:
+      title: Dados especiales
+      text: >
+        Cada bando que haya tirado varios dados especiales conserva **un** resultado (un **Ojo** obtenido debe
+        conservarse; va a la casilla de Caza) y aparta los demás. El bando con más dados elige primero (en caso de
+        empate, los Pueblos Libres).
+    action-roll-ruler:
+      title: Descartar con el dado de Soberano
+      text: >
+        Un bando con su **dado de Soberano** en la reserva descarta un dado: el dado de Soberano o uno normal (la
+        Sombra no puede descartar un dado normal con un Ojo). La Sombra elige primero y luego pone sus Ojos restantes
+        en la casilla de Caza; después eligen los Pueblos Libres.
+    action-resolution:
+      title: 5. Resolución de acciones
+      text: >
+        **Los Pueblos Libres primero**, los bandos se alternan, **un dado por acción**. Un bando con menos dados sin
+        usar puede **pasar**. Cuando un bando se queda sin dados, el otro usa los suyos uno tras otro. Un dado usado
+        para mover la Comunidad va a la casilla de Caza.
+    action-order-team:
+      title: Orden de acción en equipo
+      text: >
+        Repetid: segundo jugador de los Pueblos Libres → segundo jugador de la Sombra → jugador principal de los
+        Pueblos Libres → jugador principal de la Sombra. A tres jugadores, los Pueblos Libres no pueden hacer dos
+        acciones seguidas con la misma nación o el mismo ejército.
+    mordor-corruption:
+      title: Prueba de Mordor
+      text: >
+        Si la Comunidad está en el track de Mordor y los Pueblos Libres no la han movido ni ocultado este turno,
+        sufrís **1 de Corrupción** al final de la fase.
+    victory-check:
+      title: 6. Comprobación de victoria
+      text: >
+        La **Sombra** gana con **10 puntos de victoria** de asentamientos de los Pueblos Libres. Los **Pueblos
+        Libres** ganan con **4 puntos de victoria** de asentamientos de la Sombra (ciudad 1, fortaleza 2). En
+        cualquier momento: **12 de Corrupción** → gana la Sombra; Portadores en las **Grietas del Destino** → ganan
+        los Pueblos Libres.
+  actions:
+    character:
+      title: Dado de Personaje
+      tag: Dado
+      text: >
+        Mover/atacar con un ejército con líder o personaje · jugar un evento de **Personaje**. Pueblos Libres además:
+        **mover la Comunidad** (luego la Caza), **ocultarla**, **separar** Compañeros, **mover Compañeros**. Sombra
+        además: **mover todos los Nazgûl y Esbirros**.
+    army:
+      title: Dado de Ejército
+      tag: Dado
+      text: >
+        Mover **hasta 2 ejércitos distintos** una región cada uno, **o** atacar con un ejército (también batalla de
+        asedio o salida), **o** jugar un evento de **Ejército**.
+    muster:
+      title: Dado de Reclutamiento
+      tag: Dado
+      text: >
+        **Diplomacia**: hacer avanzar una nación amiga un paso en el track político (una nación pasiva de los Pueblos
+        Libres no puede llegar a «En guerra») · jugar un evento de **Reclutamiento** · naciones **en guerra**: reclutar
+        1 élite, o 2 regulares, o 2 líderes/Nazgûl, o 1 regular + 1 líder en asentamientos libres distintos de su
+        nación · Sombra: poner un **Esbirro** en juego.
+    event:
+      title: Dado de Evento
+      tag: Dado
+      text: Robar una carta del mazo que elijas **o** jugar cualquier carta de evento.
+    muster-army:
+      title: Dado de Reclutamiento/Ejército
+      tag: Dado
+      text: Usarlo como resultado de Reclutamiento o de Ejército.
+    will-of-the-west:
+      title: Voluntad de Occidente
+      tag: Pueblos Libres
+      text: >
+        Cámbialo por cualquier otro resultado antes de la acción. También pone en juego a **Gandalf el Blanco** o a
+        **Aragorn – Heredero de Isildur**.
+    eye:
+      title: Ojo
+      tag: Sombra
+      text: Va a la casilla de Caza tras la tirada; añade un dado a cada tirada de Caza de este turno.
+    elven-ring:
+      title: Usar un Anillo élfico
+      tag: Libre
+      text: >
+        Una vez por turno, antes de tu acción, cambia un dado sin usar por cualquier resultado (Pueblos Libres: nunca
+        Voluntad de Occidente). Los Pueblos Libres dan luego el Anillo, dado la vuelta, a la Sombra; la Sombra lo usa
+        una vez (puede obtener un Ojo pero no cambiar un Ojo) y lo retira.
+    hunt:
+      title: Caza del Anillo
+      tag: Sombra
+      text: >
+        A cada movimiento de la Comunidad: un dado de combate por dado de Caza (máx. 5), éxito con **6+**, **+1** por
+        cada dado de los Pueblos Libres en la casilla de Caza. Una repetición por fortaleza de la Sombra, unidades de
+        ejército de la Sombra o Nazgûl en la región de los Portadores. Éxito: robar una ficha de Caza.
+    hunt-damage:
+      title: Daño de la Caza
+      tag: Pueblos Libres
+      text: >
+        En orden: cartas de evento en juego, después la habilidad del Guía; podéis perder un Compañero (el Guía o uno
+        al azar) para absorber daño hasta su nivel; el resto se convierte en **Corrupción**. Un símbolo **Revelada**
+        revela la Comunidad al final.
+    battle:
+      title: Ronda de combate
+      tag: Batalla
+      text: >
+        Ambos bandos: 1) elegir en secreto una carta de combate (el atacante primero, revelación simultánea), 2) tirar
+        tantos dados como fuerza de combate (máx. 5), impacto con **5+**, 3) repetir fallos hasta el liderazgo (máx.
+        5), 4) retirar bajas (el atacante primero), 5) el atacante puede detenerse y luego el defensor puede
+        retirarse.
+    terrain:
+      title: Ciudades, fortificaciones y asedios
+      tag: Batalla
+      text: >
+        Ciudad o fortificación: el atacante solo impacta con **6** en la 1.ª ronda. Fortaleza: antes de cada ronda el
+        defensor puede **retirarse al asedio** (máx. 5 unidades). Batalla de asedio: el atacante impacta con **6**,
+        una sola ronda (degradar una élite para otra ronda).
+    keeper-dice:
+      title: Dados de Guardián
+      tag: Señores
+      text: >
+        Vilya (Elrond), Nenya (Galadriel) y Narya (Gandalf, Guardián de Narya como Guía) aportan dados especiales; un
+        resultado **Robar carta** roba una carta de evento. Con Gandalf el Blanco en juego, un resultado
+        **Retirar** elegido retira ese dado en el turno siguiente.
+    ring-abilities:
+      title: Poderes de los Anillos élficos
+      tag: Señores
+      text: >
+        **Vilya**: conservar el dado recién usado. **Nenya**: anular una ficha de Ojo normal y robar otra.
+        **Narya**: con Gandalf en un asentamiento libre de los Pueblos Libres, un Anillo y cualquier dado llevan esa
+        nación directamente a «En guerra».
+    balrog:
+      title: El Balrog
+      tag: Señores
+      text: >
+        **Desplegar al Balrog** lo activa (nivel 2, puede salir de Moria) o, si está activo, lo mueve o mueve/ataca
+        con su ejército. Los Pueblos Libres lo desactivan con Voluntad de Occidente o un dado de Personaje con
+        Gandalf en su región.
+    faction-die:
+      title: Dado de Facción
+      tag: Guerreros
+      text: >
+        **Reclutar Facción** (o poner una Facción en juego), **jugar** o **robar** un evento de Facción; la Sombra
+        tiene además **Ojo** y **Comodín**. Un dado de Reclutamiento también pone una Facción en juego cuando se
+        cumple su condición.
+    call-to-battle:
+      title: Llamada a la batalla
+      tag: Guerreros
+      text: >
+        Al empezar una batalla, tomad las 2 cartas de Llamada a la batalla de cada Facción que pueda participar. En
+        cada ronda podéis jugar una en lugar de una carta de combate; tras la ronda la recuperáis.
+    ruler-die:
+      title: Dado de Soberano
+      tag: Reyes
+      text: >
+        Un dado de acción normal que además puede despertar a un Soberano o activar la segunda habilidad de un
+        Soberano despertado (Pueblos Libres) o poner en juego a un Caudillo oscuro (Sombra).
+    corrupt-sovereign:
+      title: Corromper a un Soberano
+      tag: Reyes
+      text: >
+        En lugar de una acción, con 2+ Ojos en la casilla de Caza y un dado sin usar en los Pueblos Libres: retirar un
+        Ojo, robar tantas fichas de Caza como Ojos queden (máx. 3) y poner una boca abajo sobre un Soberano. Queda
+        corrompido cuando el total alcanza su Resistencia a la Sombra.
