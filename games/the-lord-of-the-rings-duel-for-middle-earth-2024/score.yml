@@ -1,0 +1,11 @@
+# Duel for Middle-earth has no points: a player wins at once by completing the Quest of the Ring, gathering
+# 6 different Race symbols or being present in all 7 regions. Otherwise, at the end of chapter 3, the player
+# present in the most regions wins. These categories record how the game ended.
+categories:
+  - { id: victory, label: Victory, hint: "1 if you won (Quest of the Ring, Support of the Races, Conquering Middle-earth or most regions), 0 otherwise" }
+  - { id: regions, label: Regions, hint: "Regions where you are present (a Fortress and/or at least 1 Unit) at the end of the game, out of 7" }
+tiebreakers: [victory, regions]
+tiebreakRule: >
+  If no immediate victory happened by the end of chapter 3 and both players are present in the same number of
+  regions, they **share the victory**.
+lowestWins: false

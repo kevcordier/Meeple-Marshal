@@ -1,0 +1,158 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Le Seigneur des Anneaux : Duel pour la Terre du Milieu"
+description: >
+  La Communauté et Sauron s'affrontent sur trois chapitres en piochant des cartes dans une disposition commune.
+  Développez vos Compétences et vos Pièces, ralliez les Races, étendez vos Unités sur la Terre du Milieu ou
+  avancez dans la Quête de l'Anneau : le premier à remplir l'une des trois conditions de victoire l'emporte
+  aussitôt.
+  Par Antoine Bauza et Bruno Cathala (Repos Production, 2024).
+expansions:
+  the-lord-of-the-rings-duel-for-middle-earth-allies-2025: Alliés
+
+setup:
+  steps:
+    sides:
+      title: Camps
+      text: >
+        Choisissez, ou tirez au sort, qui joue la **Communauté** et qui joue **Sauron**. Chaque joueur place devant
+        lui les pions **Unité** et **Forteresse** de son camp.
+    board:
+      title: Plateau central
+      text: >
+        Placez le **plateau central** entre les joueurs, à côté de l'espace réservé à la zone de jeu centrale.
+        Placez **2 Unités de la Communauté en Arnor** et **2 Unités de Sauron au Mordor**.
+    quest:
+      title: Piste de la Quête de l'Anneau
+      text: >
+        Assemblez les 4 pièces de la **piste de la Quête de l'Anneau** comme sur l'illustration de la règle et
+        placez-la sous le plateau central, avec **Frodon et Sam** et les **Nazgûl** sur leurs cases de départ.
+    coins:
+      title: Pièces
+      text: >
+        Le joueur de la Communauté prend **3 Pièces**, celui de Sauron **2 Pièces**. Les autres Pièces forment la
+        réserve.
+    alliances:
+      title: Jetons Alliance
+      text: >
+        Triez les **jetons Alliance** selon leur dos pour former une pile par Race (3 jetons chacune). Mélangez
+        chaque pile et placez-la face cachée dans son encoche au-dessus du plateau central.
+    landmarks:
+      title: Tuiles Lieu
+      text: >
+        Mélangez les **tuiles Lieu**, placez-en **3 face visible** sur la table et empilez les autres face cachée.
+    chapters:
+      title: Paquets de chapitre
+      text: >
+        Triez les **cartes Chapitre** selon la rune de leur dos en 3 paquets (chapitres **1**, **2** et **3**) et
+        mélangez chaque paquet séparément.
+    allies:
+      title: Alliés
+      text: >
+        Triez les **cartes Allié** selon leur dos. Chaque joueur mélange les 7 Alliés de son camp et en pioche
+        **3** au hasard, sans les montrer à l'adversaire ; les autres ne servent pas. Chaque joueur prend son aide
+        de jeu Alliés et **1 jeton Pouvoir** ; gardez les autres jetons Pouvoir à portée de main.
+    first-chapter:
+      title: Premier chapitre
+      text: >
+        Disposez les cartes du **chapitre 1** dans la zone de jeu centrale selon le schéma du chapitre 1 (rappelé
+        sur les côtés de la boîte) : certaines face visible, d'autres face cachée. Les **3 cartes restantes** vont
+        face cachée dans la défausse.
+    power-tokens:
+      title: Jetons Pouvoir
+      text: >
+        Placez **2 jetons Pouvoir** sur les 2 cartes face cachée indiquées par le schéma Alliés de ce chapitre.
+    first-player:
+      title: Premier joueur
+      text: Le joueur de **Sauron** joue le premier tour ; ensuite, les joueurs alternent jusqu'à la fin de la partie.
+
+score:
+  categories:
+    victory: { label: Victoire, hint: "1 si vous avez gagné (Quête de l'Anneau, Soutien des Races, Conquête de la Terre du Milieu ou plus de régions), 0 sinon" }
+    regions: { label: Régions, hint: "Régions où vous êtes présent (une Forteresse et/ou au moins 1 Unité) à la fin de la partie, sur 7" }
+  tiebreakRule: >
+    Si aucune victoire immédiate n'a eu lieu à la fin du chapitre 3 et que les deux joueurs sont présents dans le
+    même nombre de régions, ils **se partagent la victoire**.
+
+play:
+  turn:
+    action:
+      title: Votre tour
+      text: >
+        Soit vous **prenez une carte Chapitre accessible** (que n'en recouvre aucune autre, même partiellement) et
+        la jouez ou la défaussez, soit vous **prenez une tuile Lieu face visible**.
+    ally:
+      title: Faire appel à un Allié (une fois par tour)
+      text: >
+        À tout moment de votre tour, en plus de votre action, vous pouvez faire appel à un Allié : effet
+        d'**entrée** (défaussez 1 jeton Pouvoir, révélez un Allié) ou effet de **sortie** (défaussez 2 jetons
+        Pouvoir, utilisez un Allié déjà devant vous, puis mettez-le de côté).
+    reveal:
+      title: Révéler des cartes
+      text: >
+        Si vous avez pris une carte, retournez face visible chaque carte devenue accessible. Une tuile Lieu
+        prise n'est **pas** remplacée.
+    power:
+      title: Jetons Pouvoir
+      text: Avant de retourner une carte portant un jeton Pouvoir, prenez ce jeton.
+    victory-check:
+      title: Victoire immédiate ?
+      text: >
+        Frodon et Sam atteignent la Montagne du Destin (Communauté), les Nazgûl les rattrapent (Sauron),
+        **6 symboles de Race différents**, ou présence dans **les 7 régions** : la partie s'arrête aussitôt.
+    chapter-end:
+      title: Fin d'un chapitre
+      text: >
+        Quand la dernière carte d'un chapitre est prise, disposez le chapitre suivant et complétez les tuiles
+        Lieu jusqu'à **3 face visible** si possible. Les tours continuent d'alterner. Après le chapitre 3, le
+        joueur présent dans le plus de régions gagne (égalité : victoire partagée).
+  actions:
+    play-card:
+      title: Jouer une carte
+      tag: Carte
+      text: >
+        Payez son coût en Pièces et ses Compétences (1 Pièce par symbole de Compétence manquant), ou jouez-la
+        gratuitement grâce à un **symbole de chaînage** correspondant (dès le chapitre 2). Appliquez aussitôt son
+        effet.
+    discard-card:
+      title: Défausser une carte
+      tag: Carte
+      text: Placez-la face cachée dans la défausse et prenez **1 / 2 / 3 Pièces** au chapitre 1 / 2 / 3.
+    landmark:
+      title: Prendre une tuile Lieu
+      tag: Tuile
+      text: >
+        Payez son coût plus **1 Pièce par Forteresse** que vous avez déjà sur le plateau, placez une Forteresse
+        dans sa région et appliquez ses autres effets.
+    grey:
+      title: Carte grise — Compétences
+      tag: Effet
+      text: Chaque symbole de Compétence s'utilise une fois par tour ; face à un choix de Compétences, une seule par tour.
+    yellow:
+      title: Carte jaune — Pièces
+      tag: Effet
+      text: Prenez dans la réserve les Pièces indiquées.
+    blue:
+      title: Carte bleue — Quête
+      tag: Effet
+      text: >
+        Avancez votre personnage d'une case par Anneau. Atteindre ou dépasser une case Bonus donne son bonus. Les
+        Nazgûl sont posés sur Frodon et Sam : l'écart entre eux ne peut que diminuer.
+    green:
+      title: Carte verte — Races
+      tag: Effet
+      text: >
+        **2 symboles de Race identiques** : révélez les 2 premiers jetons Alliance de cette Race et gardez-en 1.
+        **3 symboles de Race différents** (une fois par partie) : révélez le premier jeton de chacune de ces Races
+        et gardez-en 1. Remettez les autres sur le dessus.
+    red:
+      title: Carte rouge — Unités
+      tag: Effet
+      text: >
+        Placez toutes les Unités indiquées dans l'une des deux régions de ses bannières. Unités ennemies
+        présentes : chaque camp retire une Unité à la fois jusqu'à ce qu'un camp n'en ait plus.
+    purple:
+      title: Carte violette — Manœuvres
+      tag: Effet
+      text: >
+        Chapitre 3 uniquement : déplacez des Unités vers des régions adjacentes (un déplacement à la fois, chaque
+        conflit résolu aussitôt), faites perdre des Pièces à l'adversaire ou retirez des Unités ennemies.

@@ -1,0 +1,156 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "El Señor de los Anillos: Duelo por la Tierra Media"
+description: >
+  La Comunidad y Sauron se enfrentan durante tres capítulos tomando cartas de una disposición común. Desarrolla
+  tus Habilidades y tus Monedas, gana el apoyo de las Razas, extiende tus Unidades por la Tierra Media o avanza en
+  la Búsqueda del Anillo: el primero en cumplir una de las tres condiciones de victoria gana al instante.
+  De Antoine Bauza y Bruno Cathala (Repos Production, 2024).
+expansions:
+  the-lord-of-the-rings-duel-for-middle-earth-allies-2025: Aliados
+
+setup:
+  steps:
+    sides:
+      title: Bandos
+      text: >
+        Elegid, o sortead, quién juega con la **Comunidad** y quién con **Sauron**. Cada jugador coloca delante de
+        sí las **Unidades** y **Fortalezas** de su bando.
+    board:
+      title: Tablero central
+      text: >
+        Colocad el **tablero central** entre los jugadores, junto al espacio de la zona de juego central. Poned
+        **2 Unidades de la Comunidad en Arnor** y **2 Unidades de Sauron en Mordor**.
+    quest:
+      title: Track de la Búsqueda del Anillo
+      text: >
+        Montad las 4 piezas del **track de la Búsqueda del Anillo** como muestra el reglamento y colocadlo debajo
+        del tablero central, con **Frodo y Sam** y los **Nazgûl** en sus casillas de salida.
+    coins:
+      title: Monedas
+      text: >
+        El jugador de la Comunidad toma **3 Monedas** y el de Sauron **2 Monedas**. Las demás Monedas forman la
+        reserva.
+    alliances:
+      title: Fichas de Alianza
+      text: >
+        Separad las **fichas de Alianza** por su reverso en una pila por Raza (3 fichas cada una). Barajad cada
+        pila y colocadla bocabajo en su muesca, encima del tablero central.
+    landmarks:
+      title: Losetas de Lugar
+      text: >
+        Barajad las **losetas de Lugar**, colocad **3 bocarriba** en la mesa y apilad las demás bocabajo.
+    chapters:
+      title: Mazos de capítulo
+      text: >
+        Separad las **cartas de Capítulo** según la runa de su reverso en 3 mazos (capítulos **1**, **2** y **3**)
+        y barajad cada mazo por separado.
+    allies:
+      title: Aliados
+      text: >
+        Separad las **cartas de Aliado** por su reverso. Cada jugador baraja los 7 Aliados de su bando y roba
+        **3** al azar sin enseñárselos al rival; los demás no se usan. Cada jugador toma su ayuda de juego de
+        Aliados y **1 ficha de Poder**; dejad las demás fichas de Poder a mano.
+    first-chapter:
+      title: Primer capítulo
+      text: >
+        Disponed las cartas del **capítulo 1** en la zona de juego central siguiendo el esquema del capítulo 1
+        (también en los laterales de la caja): unas bocarriba y otras bocabajo. Las **3 cartas sobrantes** van
+        bocabajo al descarte.
+    power-tokens:
+      title: Fichas de Poder
+      text: >
+        Colocad **2 fichas de Poder** sobre las 2 cartas bocabajo que marca el esquema de Aliados de este capítulo.
+    first-player:
+      title: Jugador inicial
+      text: El jugador de **Sauron** juega el primer turno; después los jugadores se alternan hasta el final de la partida.
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si has ganado (Búsqueda del Anillo, Apoyo de las Razas, Conquista de la Tierra Media o más regiones), 0 si no" }
+    regions: { label: Regiones, hint: "Regiones donde estás presente (una Fortaleza y/o al menos 1 Unidad) al final de la partida, de 7" }
+  tiebreakRule: >
+    Si no hubo victoria inmediata al final del capítulo 3 y ambos jugadores están presentes en el mismo número de
+    regiones, **comparten la victoria**.
+
+play:
+  turn:
+    action:
+      title: Tu turno
+      text: >
+        O bien **tomas una carta de Capítulo disponible** (que ninguna otra cubra parcialmente) y la juegas o la
+        descartas, o bien **tomas una loseta de Lugar bocarriba**.
+    ally:
+      title: Llamar a un Aliado (una vez por turno)
+      text: >
+        En cualquier momento de tu turno, además de tu acción, puedes llamar a un Aliado: efecto de **entrada**
+        (descarta 1 ficha de Poder y revela un Aliado) o efecto de **salida** (descarta 2 fichas de Poder, usa un
+        Aliado que ya tengas delante y luego apártalo).
+    reveal:
+      title: Revelar cartas
+      text: >
+        Si tomaste una carta, pon bocarriba cada carta que haya quedado disponible. Una loseta de Lugar tomada
+        **no** se repone.
+    power:
+      title: Fichas de Poder
+      text: Antes de girar una carta que tenga una ficha de Poder, toma la ficha.
+    victory-check:
+      title: ¿Victoria inmediata?
+      text: >
+        Frodo y Sam llegan al Monte del Destino (Comunidad), los Nazgûl los alcanzan (Sauron), **6 símbolos de
+        Raza distintos** o presencia en **las 7 regiones**: la partida termina al instante.
+    chapter-end:
+      title: Fin de un capítulo
+      text: >
+        Cuando se toma la última carta de un capítulo, disponed el siguiente y reponed las losetas de Lugar hasta
+        **3 bocarriba** si es posible. Los turnos siguen alternándose. Tras el capítulo 3, gana quien esté
+        presente en más regiones (empate: victoria compartida).
+  actions:
+    play-card:
+      title: Jugar una carta
+      tag: Carta
+      text: >
+        Paga su coste en Monedas y sus Habilidades (1 Moneda por símbolo de Habilidad que falte), o juégala gratis
+        gracias a un **símbolo de encadenamiento** que coincida (desde el capítulo 2). Aplica su efecto al momento.
+    discard-card:
+      title: Descartar una carta
+      tag: Carta
+      text: Ponla bocabajo en el descarte y toma **1 / 2 / 3 Monedas** en el capítulo 1 / 2 / 3.
+    landmark:
+      title: Tomar una loseta de Lugar
+      tag: Loseta
+      text: >
+        Paga su coste más **1 Moneda por cada Fortaleza** que ya tengas en el tablero, coloca una Fortaleza en su
+        región y aplica sus demás efectos.
+    grey:
+      title: Carta gris — Habilidades
+      tag: Efecto
+      text: Cada símbolo de Habilidad se usa una vez por turno; ante una elección de Habilidades, solo una por turno.
+    yellow:
+      title: Carta amarilla — Monedas
+      tag: Efecto
+      text: Toma de la reserva las Monedas indicadas.
+    blue:
+      title: Carta azul — Búsqueda
+      tag: Efecto
+      text: >
+        Avanza tu personaje una casilla por Anillo. Alcanzar o pasar una casilla de Bonificación da su bonificación.
+        Los Nazgûl están sobre Frodo y Sam: la distancia entre ellos solo puede reducirse.
+    green:
+      title: Carta verde — Razas
+      tag: Efecto
+      text: >
+        **2 símbolos de Raza iguales**: revela las 2 fichas de Alianza superiores de esa Raza y quédate 1.
+        **3 símbolos de Raza distintos** (una vez por partida): revela la ficha superior de cada una de esas Razas
+        y quédate 1. Devuelve las demás encima.
+    red:
+      title: Carta roja — Unidades
+      tag: Efecto
+      text: >
+        Coloca todas las Unidades indicadas en una de las dos regiones de sus estandartes. Si hay Unidades
+        enemigas: cada bando retira una Unidad cada vez hasta que uno se quede sin ninguna.
+    purple:
+      title: Carta morada — Maniobras
+      tag: Efecto
+      text: >
+        Solo en el capítulo 3: mueve Unidades a regiones adyacentes (un movimiento cada vez, resolviendo cada
+        conflicto al momento), haz que el rival pierda Monedas o retira Unidades enemigas.

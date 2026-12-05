@@ -1,0 +1,24 @@
+name: "The Lord of the Rings: Duel for Middle-earth"
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 421006
+players: { min: 2, max: 2 }
+duration: { min: 30, max: 30 }
+age: 10
+solo: false
+complexity: medium   # BGG weight 2.07
+melodiceUrl: null
+description: >
+  The Fellowship and Sauron face off over three chapters of card drafting from a shared layout. Build up
+  Skills and Coins, rally the Races, spread your Units across Middle-earth or race along the Quest of the
+  Ring: the first to meet one of three victory conditions wins at once.
+  By Antoine Bauza and Bruno Cathala (Repos Production, 2024).
+# Facts from the BGG XML API (thing 421006) and the rulebook credits (2024). Rules from the publisher rulebook PDF
+# linked by RulesPal (rulespal.com/duel-for-middle-earth) and the Allies rulebook on RulesPal.
+released: 2024
+designers: [Antoine Bauza, Bruno Cathala]
+artists: [Vincent Dutrait]
+publishers: [Repos Production]
+tags: [card-game, drafting, area-control, set-collection, fantasy, strategy]
+relations: []        # reimplements 7 Wonders Duel: read from BGG on sync
+expansions:
+  - { slug: the-lord-of-the-rings-duel-for-middle-earth-allies-2025, name: Allies, bggId: 450429 }

@@ -1,0 +1,86 @@
+# Game aids shown on the "Play" page. Three chapters, no fixed number of turns: the game may end at any moment
+# with an immediate victory. Sauron always starts the game; turns simply alternate, chapters included.
+rotateFirstPlayer: false
+
+turn:
+  - id: action
+    title: Your turn
+    text: >
+      Either **take an available Chapter card** (not partly covered by another card) and play or discard it,
+      or **take a face-up Landmark tile**.
+  - id: ally
+    title: Call upon an Ally (once per turn)
+    text: >
+      At any moment of your turn, on top of your action, you may call upon one Ally: **enter** effect (discard
+      1 Power token, reveal an Ally) or **exit** effect (discard 2 Power tokens, use an Ally already in front of
+      you, then set it aside).
+    when: { expansion: the-lord-of-the-rings-duel-for-middle-earth-allies-2025 }
+  - id: reveal
+    title: Reveal cards
+    text: >
+      If you took a card, turn face up every card that is now available. A Landmark tile is **not** replaced.
+  - id: power
+    title: Power tokens
+    text: Before turning over a card holding a Power token, take the token.
+    when: { expansion: the-lord-of-the-rings-duel-for-middle-earth-allies-2025 }
+  - id: victory-check
+    title: Immediate victory?
+    text: >
+      Frodo and Sam reach Mount Doom (Fellowship), the Nazgûl catch them (Sauron), **6 different Race
+      symbols**, or presence in **all 7 regions**: the game ends at once.
+  - id: chapter-end
+    title: End of a chapter
+    text: >
+      When the last card of a chapter is taken, lay out the next chapter and refill the Landmark tiles up to
+      **3 face up** if possible. Turns keep alternating. After chapter 3, the player present in the most regions
+      wins (tie: shared victory).
+
+actions:
+  - id: play-card
+    title: Play a card
+    tag: Card
+    text: >
+      Pay its Coin cost and its Skills (1 Coin per missing Skill symbol), or play it free through a matching
+      **chaining symbol** (from chapter 2). Apply its effect at once.
+  - id: discard-card
+    title: Discard a card
+    tag: Card
+    text: Put it face down in the discard and take **1 / 2 / 3 Coins** in chapter 1 / 2 / 3.
+  - id: landmark
+    title: Take a Landmark tile
+    tag: Tile
+    text: >
+      Pay its cost plus **1 Coin per Fortress** you already have on the board, place a Fortress in its region
+      and apply its other effects.
+  - id: grey
+    title: Grey card — Skills
+    tag: Effect
+    text: Each Skill symbol can be used once per turn; with a choice of Skills, use only one of them per turn.
+  - id: yellow
+    title: Yellow card — Coins
+    tag: Effect
+    text: Take the Coins shown from the reserve.
+  - id: blue
+    title: Blue card — Quest
+    tag: Effect
+    text: >
+      Move your character one space per Ring. Reaching or passing a Bonus space gives its bonus. The Nazgûl sit
+      on Frodo and Sam: the gap between them can only shrink.
+  - id: green
+    title: Green card — Races
+    tag: Effect
+    text: >
+      **2 matching** Race symbols: reveal the top 2 Alliance tokens of that Race, keep 1. **3 different** Race
+      symbols (once per game): reveal the top token of each of those Races, keep 1. Put the others back on top.
+  - id: red
+    title: Red card — Units
+    tag: Effect
+    text: >
+      Place all the Units shown in one of the two regions on its banners. Enemy Units there: each side removes
+      one Unit at a time until one side has none left.
+  - id: purple
+    title: Purple card — Maneuvers
+    tag: Effect
+    text: >
+      Chapter 3 only: move Units to adjacent regions (one move at a time, each conflict resolved at once),
+      make the opponent lose Coins, or remove enemy Units.

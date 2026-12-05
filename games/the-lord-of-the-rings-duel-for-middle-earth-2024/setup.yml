@@ -1,0 +1,68 @@
+# Follows the "Setup" and "Chapter overview" pages of the base rulebook and the setup of the Allies rulebook.
+pools: {}
+
+steps:
+  - id: sides
+    title: Sides
+    text: >
+      Choose, or draw at random, who plays the **Fellowship** and who plays **Sauron**. Each player puts the
+      **Unit** and **Fortress** pawns of their side in front of them.
+
+  - id: board
+    title: Central board
+    text: >
+      Put the **central board** between the players, beside the space left for the central play area. Place
+      **2 Fellowship Units on Arnor** and **2 Sauron Units on Mordor**.
+
+  - id: quest
+    title: Quest of the Ring track
+    text: >
+      Assemble the 4 pieces of the **Quest of the Ring track** as pictured in the rulebook and lay it below the
+      central board, with **Frodo and Sam** and the **Nazgûl** on their starting spaces.
+
+  - id: coins
+    title: Coins
+    text: >
+      The Fellowship player takes **3 Coins**, the Sauron player **2 Coins**. The other Coins form the reserve.
+
+  - id: alliances
+    title: Alliance tokens
+    text: >
+      Sort the **Alliance tokens** by their back into one stack per Race (3 tokens each). Shuffle each stack
+      and put it face down in its notch above the central board.
+
+  - id: landmarks
+    title: Landmark tiles
+    text: >
+      Shuffle the **Landmark tiles**, lay **3 face up** on the table and stack the others face down.
+
+  - id: chapters
+    title: Chapter decks
+    text: >
+      Sort the **Chapter cards** by the rune on their back into 3 decks (chapters **1**, **2** and **3**) and
+      shuffle each deck on its own.
+
+  - id: allies
+    title: Allies
+    text: >
+      Sort the **Ally cards** by their back. Each player shuffles the 7 Allies of their side and draws **3** at
+      random, keeping them hidden from the opponent; the others are out of the game. Each player takes their
+      Allies player aid and **1 Power token**; keep the other Power tokens nearby.
+    when: { expansion: the-lord-of-the-rings-duel-for-middle-earth-allies-2025 }
+
+  - id: first-chapter
+    title: First chapter
+    text: >
+      Lay out the **chapter 1** cards in the central play area following the chapter 1 diagram (also printed
+      on the sides of the box): some cards face up, some face down. The **3 cards left** go face down to the
+      discard.
+
+  - id: power-tokens
+    title: Power tokens
+    text: >
+      Put **2 Power tokens** on the 2 face-down cards marked on the Allies diagram for this chapter.
+    when: { expansion: the-lord-of-the-rings-duel-for-middle-earth-allies-2025 }
+
+  - id: first-player
+    title: First player
+    text: The **Sauron** player takes the first turn; then players alternate until the end of the game.

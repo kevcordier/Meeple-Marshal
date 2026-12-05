@@ -1,0 +1,156 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Der Herr der Ringe: Duell um Mittelerde"
+description: >
+  Die Gemeinschaft und Sauron kämpfen über drei Kapitel um Mittelerde und ziehen dabei Karten aus einer
+  gemeinsamen Auslage. Baut Fertigkeiten und Münzen auf, gewinnt die Völker für euch, breitet eure Einheiten
+  über Mittelerde aus oder treibt die Ringquest voran: Wer zuerst eine der drei Siegbedingungen erfüllt, gewinnt
+  sofort.
+  Von Antoine Bauza und Bruno Cathala (Repos Production, 2024).
+expansions:
+  the-lord-of-the-rings-duel-for-middle-earth-allies-2025: Verbündete
+
+setup:
+  steps:
+    sides:
+      title: Seiten
+      text: >
+        Wählt oder lost aus, wer die **Gemeinschaft** und wer **Sauron** spielt. Jeder legt die **Einheiten** und
+        **Festungen** seiner Seite vor sich.
+    board:
+      title: Zentraler Spielplan
+      text: >
+        Legt den **zentralen Spielplan** zwischen euch, neben den Platz für die zentrale Auslage. Stellt
+        **2 Einheiten der Gemeinschaft nach Arnor** und **2 Einheiten Saurons nach Mordor**.
+    quest:
+      title: Leiste der Ringquest
+      text: >
+        Setzt die 4 Teile der **Leiste der Ringquest** wie in der Anleitung abgebildet zusammen und legt sie unter
+        den zentralen Spielplan, mit **Frodo und Sam** und den **Nazgûl** auf ihren Startfeldern.
+    coins:
+      title: Münzen
+      text: >
+        Die Gemeinschaft erhält **3 Münzen**, Sauron **2 Münzen**. Die übrigen Münzen bilden den Vorrat.
+    alliances:
+      title: Bündnisplättchen
+      text: >
+        Sortiert die **Bündnisplättchen** nach ihrer Rückseite zu je einem Stapel pro Volk (je 3 Plättchen).
+        Mischt jeden Stapel und legt ihn verdeckt in seine Aussparung oberhalb des zentralen Spielplans.
+    landmarks:
+      title: Ortsplättchen
+      text: >
+        Mischt die **Ortsplättchen**, legt **3 offen** auf den Tisch und stapelt die übrigen verdeckt.
+    chapters:
+      title: Kapitelstapel
+      text: >
+        Sortiert die **Kapitelkarten** nach der Rune auf ihrer Rückseite in 3 Stapel (Kapitel **1**, **2** und
+        **3**) und mischt jeden Stapel einzeln.
+    allies:
+      title: Verbündete
+      text: >
+        Sortiert die **Verbündetenkarten** nach ihrer Rückseite. Jeder mischt die 7 Verbündeten seiner Seite und
+        zieht zufällig **3**, ohne sie dem Gegner zu zeigen; die übrigen werden nicht benutzt. Jeder nimmt seine
+        Übersicht „Verbündete“ und **1 Machtplättchen**; die übrigen Machtplättchen bleiben griffbereit.
+    first-chapter:
+      title: Erstes Kapitel
+      text: >
+        Legt die Karten von **Kapitel 1** nach dem Schema für Kapitel 1 (auch auf den Seiten der Schachtel) in die
+        zentrale Auslage: manche offen, manche verdeckt. Die **3 übrigen Karten** kommen verdeckt auf den
+        Ablagestapel.
+    power-tokens:
+      title: Machtplättchen
+      text: >
+        Legt **2 Machtplättchen** auf die 2 verdeckten Karten, die das Verbündeten-Schema dieses Kapitels zeigt.
+    first-player:
+      title: Startspieler
+      text: Der **Sauron**-Spieler beginnt; danach wechseln sich die Spieler bis zum Spielende ab.
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn du gewonnen hast (Ringquest, Unterstützung der Völker, Eroberung Mittelerdes oder meiste Regionen), sonst 0" }
+    regions: { label: Regionen, hint: "Regionen, in denen du am Spielende präsent bist (eine Festung und/oder mindestens 1 Einheit), von 7" }
+  tiebreakRule: >
+    Gab es bis zum Ende von Kapitel 3 keinen sofortigen Sieg und sind beide Spieler in gleich vielen Regionen
+    präsent, **teilen sie sich den Sieg**.
+
+play:
+  turn:
+    action:
+      title: Dein Zug
+      text: >
+        Entweder **nimmst du eine verfügbare Kapitelkarte** (von keiner anderen Karte teilweise verdeckt) und
+        spielst oder wirfst sie ab, oder du **nimmst ein offenes Ortsplättchen**.
+    ally:
+      title: Einen Verbündeten rufen (einmal pro Zug)
+      text: >
+        Jederzeit in deinem Zug darfst du zusätzlich zu deiner Aktion einen Verbündeten rufen: **Eintritts**effekt
+        (1 Machtplättchen abwerfen, einen Verbündeten aufdecken) oder **Austritts**effekt (2 Machtplättchen
+        abwerfen, einen Verbündeten vor dir nutzen und ihn dann beiseitelegen).
+    reveal:
+      title: Karten aufdecken
+      text: >
+        Hast du eine Karte genommen, decke jede jetzt verfügbare Karte auf. Ein genommenes Ortsplättchen wird
+        **nicht** ersetzt.
+    power:
+      title: Machtplättchen
+      text: Bevor du eine Karte mit einem Machtplättchen aufdeckst, nimm das Plättchen.
+    victory-check:
+      title: Sofortiger Sieg?
+      text: >
+        Frodo und Sam erreichen den Schicksalsberg (Gemeinschaft), die Nazgûl holen sie ein (Sauron),
+        **6 verschiedene Volkssymbole** oder Präsenz in **allen 7 Regionen**: Das Spiel endet sofort.
+    chapter-end:
+      title: Ende eines Kapitels
+      text: >
+        Wird die letzte Karte eines Kapitels genommen, legt das nächste Kapitel aus und füllt die Ortsplättchen
+        wenn möglich auf **3 offene** auf. Die Züge wechseln weiter ab. Nach Kapitel 3 gewinnt, wer in den meisten
+        Regionen präsent ist (Gleichstand: geteilter Sieg).
+  actions:
+    play-card:
+      title: Eine Karte spielen
+      tag: Karte
+      text: >
+        Bezahle ihre Münzkosten und Fertigkeiten (1 Münze pro fehlendem Fertigkeitssymbol) oder spiele sie über
+        ein passendes **Kettensymbol** kostenlos (ab Kapitel 2). Wende ihren Effekt sofort an.
+    discard-card:
+      title: Eine Karte abwerfen
+      tag: Karte
+      text: Lege sie verdeckt ab und nimm **1 / 2 / 3 Münzen** in Kapitel 1 / 2 / 3.
+    landmark:
+      title: Ein Ortsplättchen nehmen
+      tag: Plättchen
+      text: >
+        Bezahle seine Kosten plus **1 Münze pro Festung**, die du schon auf dem Spielplan hast, stelle eine Festung
+        in seine Region und wende seine weiteren Effekte an.
+    grey:
+      title: Graue Karte — Fertigkeiten
+      tag: Effekt
+      text: Jedes Fertigkeitssymbol einmal pro Zug; bei einer Auswahl von Fertigkeiten nur eine davon pro Zug.
+    yellow:
+      title: Gelbe Karte — Münzen
+      tag: Effekt
+      text: Nimm die angegebenen Münzen aus dem Vorrat.
+    blue:
+      title: Blaue Karte — Quest
+      tag: Effekt
+      text: >
+        Ziehe deine Figur pro Ring ein Feld weiter. Wer ein Bonusfeld erreicht oder überquert, erhält dessen
+        Bonus. Die Nazgûl stehen auf Frodo und Sam: Der Abstand kann nur kleiner werden.
+    green:
+      title: Grüne Karte — Völker
+      tag: Effekt
+      text: >
+        **2 gleiche** Volkssymbole: Decke die obersten 2 Bündnisplättchen dieses Volkes auf, behalte 1.
+        **3 verschiedene** Volkssymbole (einmal pro Spiel): Decke das oberste Plättchen jedes dieser Völker auf,
+        behalte 1. Lege die übrigen oben zurück.
+    red:
+      title: Rote Karte — Einheiten
+      tag: Effekt
+      text: >
+        Setze alle gezeigten Einheiten in eine der beiden Regionen auf den Bannern. Feindliche Einheiten dort:
+        Beide Seiten entfernen abwechselnd je eine Einheit, bis eine Seite keine mehr hat.
+    purple:
+      title: Lila Karte — Manöver
+      tag: Effekt
+      text: >
+        Nur in Kapitel 3: Bewege Einheiten in benachbarte Regionen (eine Bewegung nach der anderen, jeder Konflikt
+        sofort abgehandelt), lass den Gegner Münzen verlieren oder entferne feindliche Einheiten.

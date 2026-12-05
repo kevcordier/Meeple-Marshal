@@ -395,3 +395,10 @@
 - Status: resolved ([LRN-041](LEARNINGS.md))
 - Symptom: on the game page (375px) the `GameActionsMenu` popup, right-aligned on its button and 15rem wide, started
   off screen on the left ("☆ Ajouter aux favoris" cut). Reported by the user with a screenshot.
+
+### BLK-042 — Game validation server could not start (port taken, dist rebuilt under it)
+- Date: 2026-12-05
+- Domain: Tooling
+- Status: resolved ([LRN-042](LEARNINGS.md))
+- Symptom: during /add-game, `node apps/api/dist/main` on port 3999 failed with EADDRINUSE (a running
+  `nest start --watch` API held it), then failed with "Cannot find module dist/main" while that watcher rebuilt `dist`.

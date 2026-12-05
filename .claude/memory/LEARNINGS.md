@@ -320,3 +320,9 @@
 - Flipping to left-aligned just moved the overflow to the right edge: on a phone a button in the middle of the screen
   has room on neither side. `GameActionsMenu` now measures the popup on open and shifts it right by what it lacks
   (`translate`), so it stays on screen wherever the button is.
+
+### LRN-042 — Validate games on a free port, and wait out the dev watcher's rebuild ([BLK-042](BLOCKERS.md))
+- Fix: ran the validation API on another free port (3998) once `apps/api/dist/main.js` was back, started as a
+  background task (a server started with `&` inside a one-shot shell call dies with that call).
+- Lesson: before the /add-game load check, `lsof -iTCP:<port> -sTCP:LISTEN`; when `pnpm dev` is running, its
+  `nest start --watch` rewrites `dist` after any build, so retry once the file exists rather than killing the dev server.
