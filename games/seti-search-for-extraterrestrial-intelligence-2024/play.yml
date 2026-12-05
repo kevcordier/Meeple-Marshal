@@ -1,0 +1,130 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 5
+rotateFirstPlayer: true
+
+turn:
+  - id: income
+    title: Start of the round
+    text: >
+      From round 2: everyone gains the income of their starting income card plus every card tucked under it.
+      The starting player marker has moved one player to the left.
+  - id: organization-income
+    title: Organization income
+    text: >
+      At the start of rounds 3, 4 and 5, also gain your organization's income and remove the marker from its
+      once-per-round ability.
+    when: { expansion: seti-space-agencies-2025 }
+  - id: turn
+    title: Your turn
+    text: >
+      Take **one main action**, plus any free actions before, after or during it. Players who passed are
+      skipped.
+  - id: end-of-turn
+    title: End of turn
+    text: >
+      Resolve completed sectors (after the main action), then milestones (25 / 50 / 70 points: pick a gold tile;
+      20 / 30: neutral markers), from the current player clockwise, neutral last. Then resolve any species
+      discovered.
+  - id: rival
+    title: The rival's turn
+    text: >
+      Reveal the top card of its action deck and do the first action that is possible, from top to bottom. With an
+      empty deck, it passes: shuffle its played cards into a new deck and give it the top end-of-round card
+      (1 progress).
+    when: { players: { max: 1 } }
+  - id: pass
+    title: Passing
+    text: >
+      Discard down to 4 cards. The first player to pass rotates the solar system (in round 5 too). Then choose one
+      card from this round's end-of-round stack (rounds 1–4).
+  - id: objectives
+    title: Solo objectives
+    text: >
+      At the end of rounds 1–4, before income, spend as many completed objectives as the round number. The rival
+      advances 3 progress for each one you cannot spend.
+    when: { players: { max: 1 } }
+  - id: end
+    title: After round 5
+    text: "Add end-of-game scoring cards, gold scoring tiles and any alien scoring: move on to the score sheet."
+
+actions:
+  - id: launch
+    title: Launch a probe
+    tag: Main
+    text: Pay 2 credits and put a probe on Earth. Only 1 probe in space at a time (2 with the right probe tech).
+  - id: orbit
+    title: Orbit a planet
+    tag: Main
+    text: >
+      Pay 1 credit + 1 energy with a probe on a planet (not Earth): move it to that planet's orbit and gain the
+      bonuses. The first orbiter of a planet scores 3 points.
+  - id: land
+    title: Land on a planet or moon
+    tag: Main
+    text: >
+      Pay 3 energy (2 if any orbiter is already there) with a probe on a planet: place it on the planet and gain
+      its rewards (a life trace and points). The first lander also gets data. Moons need a tech or effect.
+  - id: scan
+    title: Scan nearby stars
+    tag: Main
+    text: >
+      Pay 1 credit + 2 energy: mark a signal in Earth's sector, discard a card from the card row to mark a signal
+      in a matching sector, then use your telescope techs.
+  - id: analyze
+    title: Analyze data
+    tag: Main
+    text: Pay 1 energy with the top row of your computer full. Clear your computer and mark the data life trace for one of the two species.
+  - id: play-card
+    title: Play a card
+    tag: Main
+    text: >
+      Pay the card's cost and resolve its effect. Missions and end-of-game cards stay in front of you; the others
+      are discarded.
+  - id: research
+    title: Research a tech
+    tag: Main
+    text: >
+      Pay 6 publicity. Rotate the solar system first, then take the top tile of a tech you don't own (+2 points if
+      you are first on that stack) and gain its bonus.
+  - id: pass
+    title: Pass
+    tag: Main
+    text: You are done for the round (see Passing).
+  - id: move
+    title: Move
+    tag: Free
+    text: >
+      1 energy (or a card discarded for its move icon) = 1 move to an adjacent space. Leaving asteroids costs 1 extra
+      move. Visiting a space with a publicity icon gives 1 publicity.
+  - id: place-data
+    title: Place data
+    tag: Free
+    text: Move a data token from your pool (6 max) to the next space of your computer and resolve that space.
+  - id: exchange
+    title: Exchange
+    tag: Free
+    text: 2 cards, 2 credits or 2 energy (same kind) → 1 card, 1 credit or 1 energy.
+  - id: buy-card
+    title: Buy a card
+    tag: Free
+    text: Pay 3 publicity to take a card from the card row or the top of the deck.
+  - id: discard-card
+    title: Discard a card
+    tag: Free
+    text: Discard a card from your hand for the free action in its corner.
+  - id: mission
+    title: Complete a mission
+    tag: Free
+    text: When a conditional mission's condition is met, gain its reward and turn it face down.
+  - id: organization-ability
+    title: Organization ability
+    tag: Free
+    text: Use your organization's once-per-round ability and mark its space.
+    when: { expansion: seti-space-agencies-2025 }
+  - id: signal-tokens
+    title: Signal tokens
+    tag: Scan
+    text: >
+      During a Scan action, discard a signal token to discard 1 more card from the card row and mark a signal in a
+      matching sector (2 tokens max per scan, the row is refilled after the scan).
+    when: { expansion: seti-space-agencies-2025 }

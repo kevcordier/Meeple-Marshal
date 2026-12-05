@@ -1,0 +1,114 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: "SETI : Search for Extraterrestrial Intelligence"
+description: >
+  Dirigez une agence spatiale en quête de vie extraterrestre. Lancez des sondes dans un système
+  solaire qui tourne, posez-vous sur des planètes et des lunes, scannez les étoiles proches et
+  analysez vos données jusqu'à découvrir deux espèces extraterrestres cachées, au fil de cinq
+  manches de gestion serrée. De Tomáš Holek (Czech Games Edition, 2024).
+expansions:
+  seti-space-agencies-2025: "SETI : Agences Spatiales"
+
+setup:
+  pools:
+    gold-tech:
+      tech-sets: { name: "Technologie : séries de trois", description: "Des points par série d'une technologie sonde, une télescope et une ordinateur." }
+      tech-pairs: { name: "Technologie : paires", description: "Des points par paire de technologies possédées." }
+    gold-mission:
+      missions: { name: "Mission : missions accomplies", description: "Des points par mission accomplie (conditionnelle ou déclenchable)." }
+      mission-pairs: { name: "Mission : paires", description: "Des points par paire formée de missions accomplies et de cartes de score de fin de partie." }
+    gold-income:
+      income-sets: { name: "Revenu : séries de trois", description: "Des points par série d'un crédit, une énergie et une carte glissés en revenu (la carte de revenu de départ ne compte pas)." }
+      income-majority: { name: "Revenu : type principal", description: "Des points par carte glissée du type le plus glissé : crédits ou énergie (la carte de revenu de départ ne compte pas)." }
+    gold-other:
+      trace-sets: { name: "Autre : séries de traces de vie", description: "Des points par série de trois traces de vie de couleurs différentes (les cases de débordement comptent)." }
+      wins-figures: { name: "Autre : secteurs gagnés et figurines", description: "Des points par victoire de secteur associée à l'un de vos orbiteurs ou atterrisseurs (le plus petit des deux nombres)." }
+  steps:
+    main-board: { title: Plateau principal, text: "Assemblez le plateau planétaire, le plateau du système solaire et le plateau des technologies, puis placez l'ensemble au centre de la table." }
+    alien-species: { title: Espèces extraterrestres, text: "Mélangez les plateaux d'espèces face cachée et glissez-en 2 au hasard dans les emplacements au bord du plateau planétaire, sans les regarder. Les autres retournent dans la boîte sans être vues ; les cartes et pièces extraterrestres restent dans la boîte jusqu'à une découverte." }
+    alien-species-agencies: { title: Nouvelles espèces, text: "Mélangez les 3 nouvelles espèces (Arkhos, Glyphides, Amibe) aux 5 espèces de base avant de tirer les 2 espèces cachées." }
+    solar-system: { title: Système solaire, text: "Disposez les 3 disques et les 4 plateaux de secteur au hasard (scannez le QR code des règles pour une disposition, ou mélangez à la main). Les disques doivent former 8 secteurs nets, chacun avec une étoile proche." }
+    card-row: { title: Rangée de cartes, text: "Mélangez la pioche principale et révélez 3 cartes à côté pour former la rangée." }
+    agencies-cards: { title: Cartes Agences Spatiales, text: "Avant de mélanger la pioche principale, ajoutez-y les 42 nouvelles cartes. Gardez les jetons Signal à portée de main." }
+    supply: { title: Réserve et données, text: "Gardez les jetons crédit et énergie près du plateau. Remplissez l'emplacement de données de chaque étoile proche avec des jetons donnée (certaines étoiles en prennent plus) et gardez le reste à côté." }
+    gold-tiles: { title: Tuiles de score dorées, text: "Placez les 4 tuiles de score dorées à côté du plateau, chacune sur une face au hasard. Les faces tirées pour cette partie sont listées ci-dessous." }
+    gold-tech: { title: Tuile dorée — Technologie, text: Face de la tuile Technologie. }
+    gold-mission: { title: Tuile dorée — Mission, text: Face de la tuile Mission. }
+    gold-income: { title: Tuile dorée — Revenu, text: Face de la tuile Revenu. }
+    gold-other: { title: Tuile dorée — Autre, text: Face de la tuile Autre. }
+    neutral-milestones-small: { title: Paliers neutres, text: "Avec des marqueurs d'une couleur inutilisée, placez **2 marqueurs neutres** au-dessus de la case 20 et 2 au-dessus de la case 30 de la piste de score." }
+    neutral-milestones-three: { title: Paliers neutres, text: "Avec des marqueurs d'une couleur inutilisée, placez **1 marqueur neutre** au-dessus de la case 20 et 1 au-dessus de la case 30 de la piste de score." }
+    technologies: { title: Technologies, text: "Pour chacune des 12 technologies (4 sonde, 4 télescope, 4 ordinateur), mélangez ses 4 tuiles et empilez-les face technologie cachée sur l'emplacement correspondant du plateau des technologies. Posez une tuile 2 points sur chaque pile." }
+    end-of-round: { title: Cartes de fin de manche, text: "Formez 4 piles face cachée depuis la pioche principale, chacune avec **une carte de plus que le nombre de joueurs** (solo : 3 cartes, comme à 2). On y pioche en passant lors des manches 1 à 4." }
+    end-of-round-agencies: { title: Cartes de fin de manche, text: "Avec les organisations, formez les piles de fin de manche pour les **manches 2, 3 et 4 seulement**, chacune avec une carte de plus que le nombre de joueurs (solo : 3 cartes). On ne pioche rien en passant à la manche 1." }
+    rotation-tokens: { title: Jetons de rotation, text: "Placez un jeton de rotation du système solaire sur sa case du plateau des technologies et l'autre sur la première pile de fin de manche, pour rappeler de faire tourner le système solaire quand le premier joueur passe." }
+    players: { title: Matériel des joueurs, text: "Chaque joueur prend un plateau joueur, les figurines, marqueurs, compteur de publicité, compteur de score, jeton 100/200 points et carte de revenu de départ de sa couleur, ainsi qu'une aide de jeu." }
+    first-player: { title: Premier joueur et score, text: "Désignez le premier joueur (officiellement : la dernière personne à avoir vu un OVNI) et donnez-lui le marqueur premier joueur. On joue en sens horaire. Le score de départ suit l'ordre du tour : **1 point** pour le premier, 2 pour le deuxième, 3 pour le troisième, 4 pour le quatrième." }
+    starting-resources: { title: Ressources de départ, text: "Chacun place son compteur de publicité sur **4**, prend **4 crédits et 3 énergies** et pioche **5 cartes**. Puis chacun glisse une carte de sa main sous sa carte de revenu de départ et gagne aussitôt son bonus." }
+    neutral-quick-start: { title: Cartes Démarrage rapide neutres, text: "Avant tout choix, révélez 4 cartes Démarrage rapide au hasard. Marquez les orbiteurs, signaux et traces de leur moitié haute avec des pièces neutres (sans récompense) et ignorez leur moitié basse. Les marqueurs neutres d'un secteur comptent comme ceux d'un autre joueur, mais un secteur n'en contient jamais plus de 2." }
+    organizations:
+      title: Organisations
+      text: |
+        Placez la publicité de chacun sur **0**. Distribuez à chaque joueur **2 organisations au hasard**, **3 cartes
+        Démarrage rapide au hasard** et **4 cartes** de la pioche principale. Chacun garde 1 organisation et 2 cartes
+        Démarrage rapide (et les 4 cartes).
+
+        Puis tous en même temps :
+
+        - résolvent leurs 2 cartes Démarrage rapide (moitié haute : placez les pièces indiquées sans récompense ;
+          moitié basse : gagnez ce qui est indiqué) ;
+        - gagnent les ressources et effets de départ de leur organisation ;
+        - résolvent ses augmentations de revenu une par une, en glissant des cartes de leur main et en gagnant aussitôt
+          chaque ressource.
+
+        Le revenu de l'organisation n'est pas pris maintenant : il arrive au début des manches 3, 4 et 5.
+    solo-rival:
+      title: Le rival (solo)
+      text: |
+        Mettez en place comme à 2 joueurs. Choisissez une difficulté (1 à 5 étoiles, au dos des plateaux du rival ;
+        1 et 2 étoiles partagent un plateau) et donnez au rival ce plateau et toutes les pièces d'une couleur. Posez un
+        marqueur du rival sur la case de départ de sa piste de progression et les deux compteurs de publicité sur **4**.
+        Tirez le premier joueur au hasard : il commence à 1 point, l'autre à 2.
+
+        Paquet du rival : mélangez face cachée les 4 cartes action de base (S.1–S.4). À partir de 3 étoiles, ajoutez
+        1 carte avancée au hasard (S.5–S.14). Gardez les autres cartes avancées mélangées à côté et mettez de côté les
+        cartes action des espèces.
+    solo-agencies: { title: Le rival avec Agences Spatiales, text: "Le rival ne prend ni organisation ni carte Démarrage rapide. Mélangez la carte action de départ supplémentaire de l'extension dans son paquet (elle lui donne 1 progression par étoile de difficulté) et placez sa publicité sur 4." }
+    solo-objectives: { title: Objectifs solo, text: "Sautez cette étape à 1 étoile. Mélangez séparément les tuiles objectif de niveau I, II et III, prenez-en le nombre indiqué sur le plateau du rival et empilez-les : niveau III en dessous, puis II, puis I au-dessus. Rangez le reste et révélez les 3 premières tuiles." }
+    solo-objectives-agencies: { title: Objectifs solo, text: "Sautez cette étape à 1 étoile. Retirez tous les objectifs de niveau I, empilez ceux de niveau II et III comme indiqué sur le plateau du rival (niveau III en dessous) et révélez les 3 premiers. Mélangez les 3 tuiles objectif à long terme et révélez-en 2 ; la troisième n'est pas utilisée. Choisissez ensuite votre organisation et vos cartes Démarrage rapide." }
+
+score:
+  categories:
+    track: { label: Piste de score, hint: "Votre compteur de score à la fin de la manche 5 (jeton 100/200 points compris)" }
+    end-game-cards: { label: Cartes de fin de partie, hint: "Points de vos cartes de score de fin de partie jouées (cadres dorés)" }
+    gold-tiles: { label: Tuiles de score dorées, hint: "Pour chaque tuile dorée marquée : la valeur de votre case × le nombre de séries que vous avez" }
+    aliens: { label: Espèces extraterrestres, hint: "Étape de score final ajoutée par une espèce découverte, le cas échéant" }
+  tiebreakRule: >
+    Il n'y a pas de départage : les joueurs à égalité **se partagent la victoire**.
+
+play:
+  turn:
+    income: { title: Début de manche, text: "À partir de la manche 2 : chacun gagne le revenu de sa carte de revenu de départ et de toutes les cartes glissées dessous. Le marqueur premier joueur est passé au joueur de gauche." }
+    organization-income: { title: Revenu de l'organisation, text: "Au début des manches 3, 4 et 5, gagnez aussi le revenu de votre organisation et retirez le marqueur de sa capacité une fois par manche." }
+    turn: { title: Votre tour, text: "Faites **une action principale**, plus autant d'actions gratuites que voulu avant, après ou pendant. Les joueurs qui ont passé sont sautés." }
+    end-of-turn: { title: Fin du tour, text: "Résolvez les secteurs complétés (après l'action principale), puis les paliers (25 / 50 / 70 points : choisissez une tuile dorée ; 20 / 30 : marqueurs neutres), du joueur actif en sens horaire, le neutre en dernier. Résolvez ensuite les espèces découvertes." }
+    rival: { title: Tour du rival, text: "Révélez la première carte de son paquet d'actions et effectuez la première action possible, de haut en bas. Paquet vide : il passe ; mélangez ses cartes jouées pour former un nouveau paquet et donnez-lui la première carte de fin de manche (1 progression)." }
+    pass: { title: Passer, text: "Défaussez jusqu'à 4 cartes. Le premier à passer fait tourner le système solaire (à la manche 5 aussi). Puis choisissez une carte dans la pile de fin de manche (manches 1 à 4)." }
+    objectives: { title: Objectifs solo, text: "À la fin des manches 1 à 4, avant le revenu, dépensez autant d'objectifs accomplis que le numéro de la manche. Le rival avance de 3 progressions par objectif que vous ne pouvez pas dépenser." }
+    end: { title: Après la manche 5, text: "Ajoutez les cartes de score de fin de partie, les tuiles dorées et l'éventuel score des espèces : passez à la feuille de score." }
+  actions:
+    launch: { title: Lancer une sonde, tag: Principale, text: "Payez 2 crédits et placez une sonde sur la Terre. Une seule sonde dans l'espace à la fois (2 avec la bonne technologie sonde)." }
+    orbit: { title: Mettre en orbite, tag: Principale, text: "Payez 1 crédit + 1 énergie avec une sonde sur une planète (pas la Terre) : placez-la en orbite de cette planète et gagnez les bonus. Le premier orbiteur d'une planète marque 3 points." }
+    land: { title: Se poser sur une planète ou une lune, tag: Principale, text: "Payez 3 énergies (2 s'il y a déjà un orbiteur) avec une sonde sur une planète : placez-la sur la planète et gagnez ses récompenses (une trace de vie et des points). Le premier atterrisseur gagne aussi des données. Les lunes nécessitent une technologie ou un effet." }
+    scan: { title: Scanner les étoiles proches, tag: Principale, text: "Payez 1 crédit + 2 énergies : marquez un signal dans le secteur de la Terre, défaussez une carte de la rangée pour marquer un signal dans un secteur correspondant, puis utilisez vos technologies télescope." }
+    analyze: { title: Analyser les données, tag: Principale, text: "Payez 1 énergie avec la rangée du haut de votre ordinateur pleine. Videz votre ordinateur et marquez la trace de vie des données pour l'une des deux espèces." }
+    play-card: { title: Jouer une carte, tag: Principale, text: "Payez le coût de la carte et résolvez son effet. Les missions et cartes de fin de partie restent devant vous ; les autres sont défaussées." }
+    research: { title: Rechercher une technologie, tag: Principale, text: "Payez 6 publicité. Faites d'abord tourner le système solaire, puis prenez la tuile du dessus d'une technologie que vous n'avez pas (+2 points si vous êtes le premier sur cette pile) et gagnez son bonus." }
+    pass: { title: Passer, tag: Principale, text: "Vous avez fini pour la manche (voir Passer)." }
+    move: { title: Se déplacer, tag: Gratuite, text: "1 énergie (ou une carte défaussée pour son icône de déplacement) = 1 déplacement vers une case adjacente. Quitter des astéroïdes coûte 1 déplacement de plus. Visiter une case avec une icône de publicité donne 1 publicité." }
+    place-data: { title: Placer une donnée, tag: Gratuite, text: "Déplacez une donnée de votre réserve (6 max) vers la case suivante de votre ordinateur et résolvez cette case." }
+    exchange: { title: Échanger, tag: Gratuite, text: "2 cartes, 2 crédits ou 2 énergies (du même type) → 1 carte, 1 crédit ou 1 énergie." }
+    buy-card: { title: Acheter une carte, tag: Gratuite, text: "Payez 3 publicité pour prendre une carte de la rangée ou du dessus de la pioche." }
+    discard-card: { title: Défausser une carte, tag: Gratuite, text: "Défaussez une carte de votre main pour l'action gratuite de son coin." }
+    mission: { title: Accomplir une mission, tag: Gratuite, text: "Quand la condition d'une mission conditionnelle est remplie, gagnez sa récompense et retournez-la face cachée." }
+    organization-ability: { title: Capacité d'organisation, tag: Gratuite, text: "Utilisez la capacité une fois par manche de votre organisation et marquez sa case." }
+    signal-tokens: { title: Jetons Signal, tag: Scan, text: "Pendant une action Scanner, défaussez un jeton Signal pour défausser 1 carte de plus de la rangée et marquer un signal dans un secteur correspondant (2 jetons max par scan, la rangée est complétée après le scan)." }

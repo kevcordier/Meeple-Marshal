@@ -1,0 +1,10 @@
+# SETI has no score pad: points are tracked on the scoring track, then final scoring adds these steps.
+categories:
+  - { id: track, label: Scoring track, hint: "Your score counter at the end of round 5 (100/200-point token included)" }
+  - { id: end-game-cards, label: End-of-game cards, hint: "Points from the end-of-game scoring cards you played (gold boxes)" }
+  - { id: gold-tiles, label: Gold scoring tiles, hint: "For each gold tile you marked: the value of your space × the number of sets you have" }
+  - { id: aliens, label: Alien species, hint: "Extra final scoring step added by a discovered species, if any" }
+tiebreakers: []
+tiebreakRule: >
+  There is no tiebreaker: players with the same score **share the victory**.
+lowestWins: false

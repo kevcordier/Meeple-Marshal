@@ -1,0 +1,204 @@
+# Each gold scoring tile is double-sided: a pool per tile, one side drawn at random.
+pools:
+  gold-tech:
+    - { id: tech-sets, name: "Tech: sets of three", description: "Points for each set of one probe, one telescope and one computer tech." }
+    - { id: tech-pairs, name: "Tech: pairs", description: "Points for each pair of techs you own." }
+  gold-mission:
+    - { id: missions, name: "Mission: completed missions", description: "Points for each completed mission (conditional or triggerable)." }
+    - { id: mission-pairs, name: "Mission: pairs", description: "Points for each pair made of completed missions and end-of-game scoring cards." }
+  gold-income:
+    - { id: income-sets, name: "Income: sets of three", description: "Points for each set of one credit, one energy and one card tucked for income (the starting income card does not count)." }
+    - { id: income-majority, name: "Income: main type", description: "Points for each tucked card of the type you tucked most: credits or energy (the starting income card does not count)." }
+  gold-other:
+    - { id: trace-sets, name: "Other: life trace sets", description: "Points for each set of three life traces of different colors (overflow spaces count)." }
+    - { id: wins-figures, name: "Other: sector wins and figures", description: "Points for each sector win paired with one of your orbiters or landers (the smaller of the two numbers)." }
+
+steps:
+  - id: main-board
+    title: Main board
+    text: >
+      Put together the planetary board, the solar system board and the tech board and place the result
+      in the middle of the table.
+
+  - id: alien-species
+    title: Alien species
+    text: >
+      Shuffle the alien species boards face down and slide 2 at random into the slots on the edge of the
+      planetary board, without looking at them. The others go back to the box unseen, and all alien cards
+      and pieces stay in the box until a species is discovered.
+
+  - id: alien-species-agencies
+    title: New alien species
+    text: >
+      Mix the 3 new species (Arkhos, Glyphids, Amoeba) with the 5 base species before drawing the 2 hidden
+      species.
+    when: { expansion: seti-space-agencies-2025 }
+
+  - id: solar-system
+    title: Solar system
+    text: >
+      Set the 3 discs and the 4 sector boards in a random layout (scan the QR code in the rulebook for one,
+      or randomize by hand). The discs must line up into 8 clear sectors, each with one nearby star.
+
+  - id: agencies-cards
+    title: Space Agencies cards
+    text: >
+      Before shuffling the main deck, add the 42 new cards to it. Keep the signal tokens within reach.
+    when: { expansion: seti-space-agencies-2025 }
+
+  - id: card-row
+    title: Card row
+    text: Shuffle the main deck and deal 3 cards face up next to it to form the card row.
+
+  - id: supply
+    title: Supply and data
+    text: >
+      Keep the credit and energy tokens near the board. Fill the data slot of every nearby star with data
+      tokens (some stars take more than others) and keep the remaining data close by.
+
+  - id: gold-tiles
+    title: Gold scoring tiles
+    text: >
+      Place the 4 gold scoring tiles beside the board, each with a random side up. The sides drawn for this
+      game are listed below.
+
+  - id: gold-tech
+    title: Gold tile — Tech
+    text: Side of the Tech tile.
+    choose: { pool: gold-tech, count: 1 }
+
+  - id: gold-mission
+    title: Gold tile — Mission
+    text: Side of the Mission tile.
+    choose: { pool: gold-mission, count: 1 }
+
+  - id: gold-income
+    title: Gold tile — Income
+    text: Side of the Income tile.
+    choose: { pool: gold-income, count: 1 }
+
+  - id: gold-other
+    title: Gold tile — Other
+    text: Side of the Other tile.
+    choose: { pool: gold-other, count: 1 }
+
+  - id: neutral-milestones-small
+    title: Neutral milestones
+    text: >
+      Using markers of an unused color, place **2 neutral markers** above the 20-point space and 2 above the
+      30-point space of the scoring track.
+    when: { players: { max: 2 } }
+
+  - id: neutral-milestones-three
+    title: Neutral milestones
+    text: >
+      Using markers of an unused color, place **1 neutral marker** above the 20-point space and 1 above the
+      30-point space of the scoring track.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: technologies
+    title: Technologies
+    text: >
+      For each of the 12 technologies (4 probe, 4 telescope, 4 computer), shuffle its 4 tiles and stack them
+      tech side down on the matching space of the tech board. Put a 2-point tile on top of each stack.
+
+  - id: end-of-round
+    title: End-of-round cards
+    text: >
+      Deal 4 face-down stacks of cards from the main deck, each with **one card more than the number of
+      players** (solo: 3 cards, as in a 2-player game). They are drawn when passing in rounds 1 to 4.
+    when: { withoutExpansion: seti-space-agencies-2025 }
+
+  - id: end-of-round-agencies
+    title: End-of-round cards
+    text: >
+      With organizations, deal the end-of-round stacks for **rounds 2, 3 and 4 only**, each with one card more
+      than the number of players (solo: 3 cards). Nothing is drawn when passing in round 1.
+    when: { expansion: seti-space-agencies-2025 }
+
+  - id: rotation-tokens
+    title: Rotation tokens
+    text: >
+      Put one solar system rotation token on its marked space of the tech board, and the other on the first
+      stack of end-of-round cards as a reminder to rotate the solar system when the first player passes.
+
+  - id: players
+    title: Player pieces
+    text: >
+      Each player takes a player board, the figures, markers, publicity counter, score counter,
+      100/200-point token and starting income card of their color, plus a quick reference sheet.
+
+  - id: first-player
+    title: First player and score
+    text: >
+      Pick a starting player (officially: whoever last saw a UFO) and give them the starting player marker.
+      Play goes clockwise. Starting scores follow turn order: **1 point** for the first player, 2 for the second,
+      3 for the third and 4 for the fourth.
+
+  - id: starting-resources
+    title: Starting resources
+    text: >
+      Everyone sets their publicity counter to **4**, takes **4 credits and 3 energy** and draws **5 cards**.
+      Then each player tucks one card from hand under their starting income card and gains its bonus at once.
+    when: { withoutExpansion: seti-space-agencies-2025 }
+
+  - id: neutral-quick-start
+    title: Neutral quick start cards
+    text: >
+      Before anyone chooses, reveal 4 random quick start cards. Mark the orbiters, signals and traces shown in
+      their top halves with neutral pieces (no rewards) and ignore their bottom halves. Neutral markers in a
+      sector count as another player's, but a sector never holds more than 2 of them.
+    when: { players: { max: 2 }, expansion: seti-space-agencies-2025 }
+
+  - id: organizations
+    title: Organizations
+    text: |
+      Set everyone's publicity to **0**. Deal each player **2 random organizations**, **3 random quick start
+      cards** and **4 cards** from the main deck. Each player keeps 1 organization and 2 quick start cards
+      (and all 4 cards).
+
+      Then all players at once:
+
+      - resolve their 2 quick start cards (top half: place the pieces shown without any reward; bottom half:
+        gain what is shown);
+      - gain the starting resources and effects of their organization;
+      - resolve its income increases one at a time, tucking cards from hand and gaining each resource at once.
+
+      The organization's income is not taken now: it comes at the start of rounds 3, 4 and 5.
+    when: { expansion: seti-space-agencies-2025 }
+
+  - id: solo-rival
+    title: The rival (solo)
+    text: |
+      Set up as for 2 players. Choose a difficulty (1 to 5 stars, on the back of the rival boards; 1 and
+      2 stars share a board) and give the rival that board and all pieces of one color. Put a rival marker on
+      the start space of its progress track and both publicity counters on **4**. Draw the starting player at
+      random: the first player starts at 1 point, the other at 2.
+
+      Rival deck: shuffle the 4 basic action cards (S.1–S.4) face down. From 3 stars up, shuffle in 1 random
+      advanced card (S.5–S.14). Keep the other advanced cards shuffled nearby and set the species action
+      cards aside.
+    when: { players: { max: 1 } }
+
+  - id: solo-agencies
+    title: The rival with Space Agencies
+    text: >
+      The rival takes no organization nor quick start card. Shuffle the expansion's extra starting action card
+      into its deck (it gives 1 progress per star of difficulty) and set its publicity to 4.
+    when: { players: { max: 1 }, expansion: seti-space-agencies-2025 }
+
+  - id: solo-objectives
+    title: Solo objectives
+    text: >
+      Skip at 1 star. Shuffle the level I, II and III objective tiles separately, take from each the number shown
+      on the rival's board and stack them: level III at the bottom, then II, then I on top. Return the rest and
+      reveal the top 3 tiles.
+    when: { players: { max: 1 }, withoutExpansion: seti-space-agencies-2025 }
+
+  - id: solo-objectives-agencies
+    title: Solo objectives
+    text: >
+      Skip at 1 star. Remove all level I objectives, stack the level II and III objectives as shown on the rival's
+      board (level III at the bottom) and reveal the top 3. Shuffle the 3 long-term objective tiles and reveal 2 of
+      them; the third is not used. You then choose your organization and quick start cards.
+    when: { players: { max: 1 }, expansion: seti-space-agencies-2025 }

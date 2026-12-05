@@ -1,0 +1,113 @@
+# Deutsche Übersetzung. Nur Texte, nach den IDs der (englischen) Originaldateien geordnet.
+name: "SETI: Search for Extraterrestrial Intelligence"
+description: >
+  Leite eine Raumfahrtagentur auf der Suche nach außerirdischem Leben. Schicke Sonden durch ein
+  sich drehendes Sonnensystem, lande auf Planeten und Monden, scanne nahe Sterne und werte deine
+  Daten aus, bis zwei verborgene außerirdische Spezies entdeckt sind – in fünf Runden knapper
+  Ressourcenplanung. Von Tomáš Holek (Czech Games Edition, 2024).
+expansions:
+  seti-space-agencies-2025: "SETI: Space Agencies"
+
+setup:
+  pools:
+    gold-tech:
+      tech-sets: { name: "Technologie: Dreiersätze", description: "Punkte für jeden Satz aus einer Sonden-, einer Teleskop- und einer Computer-Technologie." }
+      tech-pairs: { name: "Technologie: Paare", description: "Punkte für jedes Paar Technologien, das du besitzt." }
+    gold-mission:
+      missions: { name: "Mission: erfüllte Missionen", description: "Punkte für jede erfüllte Mission (bedingt oder auslösbar)." }
+      mission-pairs: { name: "Mission: Paare", description: "Punkte für jedes Paar aus erfüllten Missionen und Spielende-Wertungskarten." }
+    gold-income:
+      income-sets: { name: "Einkommen: Dreiersätze", description: "Punkte für jeden Satz aus einer Credit-, einer Energie- und einer Karten-Einkommenskarte (die Start-Einkommenskarte zählt nicht)." }
+      income-majority: { name: "Einkommen: Hauptart", description: "Punkte für jede untergeschobene Karte deiner häufigsten Art: Credits oder Energie (die Start-Einkommenskarte zählt nicht)." }
+    gold-other:
+      trace-sets: { name: "Sonstiges: Lebensspuren-Sätze", description: "Punkte für jeden Satz aus drei Lebensspuren verschiedener Farben (Überlauffelder zählen)." }
+      wins-figures: { name: "Sonstiges: Sektorsiege und Figuren", description: "Punkte für jeden Sektorsieg, der mit einem deiner Orbiter oder Lander ein Paar bildet (die kleinere der beiden Zahlen)." }
+  steps:
+    main-board: { title: Hauptspielplan, text: "Setze den Planetenplan, den Sonnensystemplan und den Technologieplan zusammen und lege alles in die Tischmitte." }
+    alien-species: { title: Außerirdische Spezies, text: "Mische die Spezies-Tafeln verdeckt und schiebe 2 zufällig, ohne sie anzusehen, in die Schlitze am Rand des Planetenplans. Die übrigen kommen ungesehen in die Schachtel; alle Spezies-Karten und -Teile bleiben bis zu einer Entdeckung in der Schachtel." }
+    alien-species-agencies: { title: Neue Spezies, text: "Mische die 3 neuen Spezies (Arkhos, Glyphiden, Amöbe) mit den 5 Grundspezies, bevor du die 2 verborgenen Spezies ziehst." }
+    solar-system: { title: Sonnensystem, text: "Lege die 3 Scheiben und die 4 Sektorplatten in einer zufälligen Anordnung aus (per QR-Code aus der Anleitung oder von Hand). Die Scheiben müssen 8 klare Sektoren mit je einem nahen Stern bilden." }
+    card-row: { title: Kartenreihe, text: "Mische den Hauptstapel und lege 3 Karten offen daneben als Kartenreihe aus." }
+    agencies-cards: { title: Space-Agencies-Karten, text: "Mische vor dem Mischen des Hauptstapels die 42 neuen Karten hinein. Lege die Signalmarker bereit." }
+    supply: { title: Vorrat und Daten, text: "Lege Credit- und Energiemarker neben den Plan. Fülle das Datenfeld jedes nahen Sterns mit Datenmarkern (manche Sterne fassen mehr als andere) und lege den Rest bereit." }
+    gold-tiles: { title: Goldene Wertungsplättchen, text: "Lege die 4 goldenen Wertungsplättchen jeweils mit zufälliger Seite nach oben neben den Plan. Die für diese Partie gezogenen Seiten stehen unten." }
+    gold-tech: { title: Goldplättchen – Technologie, text: Seite des Technologie-Plättchens. }
+    gold-mission: { title: Goldplättchen – Mission, text: Seite des Missions-Plättchens. }
+    gold-income: { title: Goldplättchen – Einkommen, text: Seite des Einkommens-Plättchens. }
+    gold-other: { title: Goldplättchen – Sonstiges, text: Seite des Sonstiges-Plättchens. }
+    neutral-milestones-small: { title: Neutrale Meilensteine, text: "Lege mit Markern einer unbenutzten Farbe **2 neutrale Marker** über das 20-Punkte-Feld und 2 über das 30-Punkte-Feld der Wertungsleiste." }
+    neutral-milestones-three: { title: Neutrale Meilensteine, text: "Lege mit Markern einer unbenutzten Farbe **1 neutralen Marker** über das 20-Punkte-Feld und 1 über das 30-Punkte-Feld der Wertungsleiste." }
+    technologies: { title: Technologien, text: "Mische für jede der 12 Technologien (4 Sonde, 4 Teleskop, 4 Computer) ihre 4 Plättchen und staple sie mit der Technologieseite nach unten auf das passende Feld des Technologieplans. Lege auf jeden Stapel ein 2-Punkte-Plättchen." }
+    end-of-round: { title: Rundenendkarten, text: "Bilde aus dem Hauptstapel 4 verdeckte Stapel mit je **einer Karte mehr als Spielende** (Solo: 3 Karten, wie zu zweit). Aus ihnen wird beim Passen in den Runden 1 bis 4 gewählt." }
+    end-of-round-agencies: { title: Rundenendkarten, text: "Mit Organisationen bildest du die Rundenendstapel **nur für die Runden 2, 3 und 4**, je mit einer Karte mehr als Spielende (Solo: 3 Karten). Beim Passen in Runde 1 gibt es keine Karte." }
+    rotation-tokens: { title: Rotationsmarker, text: "Lege einen Sonnensystem-Rotationsmarker auf sein Feld des Technologieplans und den anderen auf den ersten Rundenendstapel – zur Erinnerung, das Sonnensystem zu drehen, wenn die erste Person passt." }
+    players: { title: Spielermaterial, text: "Alle nehmen ein Spielertableau sowie Figuren, Marker, Publicity-Zähler, Punktezähler, 100/200-Punkte-Plättchen und Start-Einkommenskarte ihrer Farbe und eine Übersichtskarte." }
+    first-player: { title: Startspieler und Punkte, text: "Bestimmt die Startperson (offiziell: wer zuletzt ein UFO gesehen hat) und gebt ihr den Startspielermarker. Gespielt wird im Uhrzeigersinn. Die Startpunkte folgen der Reihenfolge: **1 Punkt** für die erste Person, 2 für die zweite, 3 für die dritte, 4 für die vierte." }
+    starting-resources: { title: Startressourcen, text: "Alle setzen ihren Publicity-Zähler auf **4**, nehmen **4 Credits und 3 Energie** und ziehen **5 Karten**. Dann schiebt jede Person eine Handkarte unter ihre Start-Einkommenskarte und erhält sofort deren Bonus." }
+    neutral-quick-start: { title: Neutrale Schnellstartkarten, text: "Decke vor jeder Wahl 4 zufällige Schnellstartkarten auf. Markiere die Orbiter, Signale und Spuren ihrer oberen Hälften mit neutralen Teilen (ohne Belohnung) und ignoriere die unteren Hälften. Neutrale Marker in einem Sektor zählen wie die einer anderen Person, aber ein Sektor enthält nie mehr als 2 davon." }
+    organizations:
+      title: Organisationen
+      text: |
+        Setzt alle Publicity auf **0**. Jede Person erhält **2 zufällige Organisationen**, **3 zufällige
+        Schnellstartkarten** und **4 Karten** vom Hauptstapel. Sie behält 1 Organisation und 2 Schnellstartkarten
+        (und alle 4 Karten).
+
+        Dann gleichzeitig:
+
+        - beide Schnellstartkarten abhandeln (obere Hälfte: abgebildete Teile ohne Belohnung platzieren; untere
+          Hälfte: das Abgebildete erhalten);
+        - die Startressourcen und -effekte der Organisation erhalten;
+        - ihre Einkommenserhöhungen nacheinander abhandeln: eine Handkarte unterschieben und sofort deren Ressource erhalten.
+
+        Das Einkommen der Organisation gibt es jetzt noch nicht: Es kommt zu Beginn der Runden 3, 4 und 5.
+    solo-rival:
+      title: Der Rivale (Solo)
+      text: |
+        Baue wie für 2 Personen auf. Wähle einen Schwierigkeitsgrad (1 bis 5 Sterne, auf der Rückseite der
+        Rivalentableaus; 1 und 2 Sterne teilen sich ein Tableau) und gib dem Rivalen dieses Tableau und alle Teile
+        einer Farbe. Setze einen Rivalenmarker auf das Startfeld seiner Fortschrittsleiste und beide Publicity-Zähler
+        auf **4**. Lose die Startperson aus: Sie beginnt mit 1 Punkt, die andere Seite mit 2.
+
+        Rivalendeck: Mische die 4 Grund-Aktionskarten (S.1–S.4) verdeckt. Ab 3 Sternen mischst du 1 zufällige
+        Fortgeschrittenen-Karte (S.5–S.14) hinein. Halte die übrigen Fortgeschrittenen-Karten gemischt bereit und lege
+        die Spezies-Aktionskarten beiseite.
+    solo-agencies: { title: Der Rivale mit Space Agencies, text: "Der Rivale erhält weder Organisation noch Schnellstartkarten. Mische die zusätzliche Start-Aktionskarte der Erweiterung in sein Deck (sie gibt ihm 1 Fortschritt pro Schwierigkeitsstern) und setze seine Publicity auf 4." }
+    solo-objectives: { title: Solo-Ziele, text: "Bei 1 Stern entfällt dies. Mische die Zielplättchen der Stufen I, II und III getrennt, nimm jeweils die auf dem Rivalentableau angegebene Anzahl und staple sie: Stufe III unten, dann II, dann I oben. Lege den Rest zurück und decke die obersten 3 auf." }
+    solo-objectives-agencies: { title: Solo-Ziele, text: "Bei 1 Stern entfällt dies. Entferne alle Ziele der Stufe I, staple Stufe II und III wie auf dem Rivalentableau angegeben (Stufe III unten) und decke die obersten 3 auf. Mische die 3 Langzeitziel-Plättchen und decke 2 davon auf; das dritte wird nicht benutzt. Danach wählst du Organisation und Schnellstartkarten." }
+
+score:
+  categories:
+    track: { label: Wertungsleiste, hint: "Dein Punktezähler am Ende von Runde 5 (inklusive 100/200-Punkte-Plättchen)" }
+    end-game-cards: { label: Spielende-Karten, hint: "Punkte deiner ausgespielten Spielende-Wertungskarten (goldene Kästen)" }
+    gold-tiles: { label: Goldene Wertungsplättchen, hint: "Für jedes markierte Goldplättchen: Wert deines Feldes × Anzahl deiner Sätze" }
+    aliens: { label: Außerirdische Spezies, hint: "Zusätzlicher Wertungsschritt einer entdeckten Spezies, falls vorhanden" }
+  tiebreakRule: >
+    Es gibt keinen Gleichstand-Entscheid: Bei Punktgleichheit **teilen sich** die Beteiligten den Sieg.
+
+play:
+  turn:
+    income: { title: Rundenbeginn, text: "Ab Runde 2: Alle erhalten das Einkommen ihrer Start-Einkommenskarte und aller darunter geschobenen Karten. Der Startspielermarker ist eine Person nach links gewandert." }
+    organization-income: { title: Organisations-Einkommen, text: "Zu Beginn der Runden 3, 4 und 5 erhältst du zusätzlich das Einkommen deiner Organisation und entfernst den Marker von ihrer Einmal-pro-Runde-Fähigkeit." }
+    turn: { title: Dein Zug, text: "Führe **eine Hauptaktion** aus, dazu beliebig viele freie Aktionen davor, danach oder währenddessen. Wer gepasst hat, wird übersprungen." }
+    end-of-turn: { title: Zugende, text: "Werte vervollständigte Sektoren aus (nach der Hauptaktion), dann Meilensteine (25 / 50 / 70 Punkte: ein Goldplättchen wählen; 20 / 30: neutrale Marker), ab der aktiven Person im Uhrzeigersinn, neutral zuletzt. Danach entdeckte Spezies abhandeln." }
+    rival: { title: Zug des Rivalen, text: "Decke die oberste Karte seines Aktionsdecks auf und führe die erste mögliche Aktion von oben nach unten aus. Leeres Deck: Er passt; mische seine gespielten Karten zu einem neuen Deck und gib ihm die oberste Rundenendkarte (1 Fortschritt)." }
+    pass: { title: Passen, text: "Wirf auf 4 Karten ab. Wer zuerst passt, dreht das Sonnensystem (auch in Runde 5). Dann eine Karte vom Rundenendstapel wählen (Runden 1–4)." }
+    objectives: { title: Solo-Ziele, text: "Am Ende der Runden 1–4, vor dem Einkommen, gibst du so viele erfüllte Ziele ab wie die Rundennummer. Für jedes fehlende Ziel rückt der Rivale 3 Fortschritt vor." }
+    end: { title: Nach Runde 5, text: "Spielende-Karten, Goldplättchen und eventuelle Spezies-Wertung addieren: weiter zum Wertungsblatt." }
+  actions:
+    launch: { title: Sonde starten, tag: Haupt, text: "Zahle 2 Credits und stelle eine Sonde auf die Erde. Nur 1 Sonde gleichzeitig im All (2 mit der passenden Sonden-Technologie)." }
+    orbit: { title: In den Orbit gehen, tag: Haupt, text: "Zahle 1 Credit + 1 Energie mit einer Sonde auf einem Planeten (nicht der Erde): Setze sie in den Orbit dieses Planeten und erhalte die Boni. Der erste Orbiter eines Planeten erhält 3 Punkte." }
+    land: { title: Auf Planet oder Mond landen, tag: Haupt, text: "Zahle 3 Energie (2, wenn dort schon ein Orbiter ist) mit einer Sonde auf einem Planeten: Setze sie auf den Planeten und erhalte seine Belohnungen (eine Lebensspur und Punkte). Der erste Lander erhält auch Daten. Monde brauchen eine Technologie oder einen Effekt." }
+    scan: { title: Nahe Sterne scannen, tag: Haupt, text: "Zahle 1 Credit + 2 Energie: Markiere ein Signal im Sektor der Erde, wirf eine Karte aus der Kartenreihe ab, um ein Signal in einem passenden Sektor zu markieren, und nutze dann deine Teleskop-Technologien." }
+    analyze: { title: Daten auswerten, tag: Haupt, text: "Zahle 1 Energie, wenn die obere Reihe deines Computers voll ist. Leere deinen Computer und markiere die Daten-Lebensspur für eine der beiden Spezies." }
+    play-card: { title: Karte ausspielen, tag: Haupt, text: "Zahle die Kosten der Karte und führe ihren Effekt aus. Missionen und Spielende-Karten bleiben vor dir liegen, die anderen werden abgeworfen." }
+    research: { title: Technologie erforschen, tag: Haupt, text: "Zahle 6 Publicity. Drehe zuerst das Sonnensystem, nimm dann das oberste Plättchen einer Technologie, die du noch nicht hast (+2 Punkte, wenn du als Erste/r von diesem Stapel nimmst), und erhalte seinen Bonus." }
+    pass: { title: Passen, tag: Haupt, text: "Du bist für diese Runde fertig (siehe Passen)." }
+    move: { title: Bewegen, tag: Frei, text: "1 Energie (oder eine für ihr Bewegungssymbol abgeworfene Karte) = 1 Bewegung auf ein angrenzendes Feld. Asteroiden zu verlassen kostet 1 Bewegung mehr. Ein Feld mit Publicity-Symbol zu besuchen bringt 1 Publicity." }
+    place-data: { title: Daten platzieren, tag: Frei, text: "Lege einen Datenmarker aus deinem Vorrat (max. 6) auf das nächste Feld deines Computers und handle dieses Feld ab." }
+    exchange: { title: Tauschen, tag: Frei, text: "2 Karten, 2 Credits oder 2 Energie (gleicher Art) → 1 Karte, 1 Credit oder 1 Energie." }
+    buy-card: { title: Karte kaufen, tag: Frei, text: "Zahle 3 Publicity für eine Karte aus der Kartenreihe oder von oben vom Stapel." }
+    discard-card: { title: Karte abwerfen, tag: Frei, text: "Wirf eine Handkarte für die freie Aktion in ihrer Ecke ab." }
+    mission: { title: Mission erfüllen, tag: Frei, text: "Ist die Bedingung einer bedingten Mission erfüllt, erhalte ihre Belohnung und drehe sie um." }
+    organization-ability: { title: Organisations-Fähigkeit, tag: Frei, text: "Nutze die Einmal-pro-Runde-Fähigkeit deiner Organisation und markiere ihr Feld." }
+    signal-tokens: { title: Signalmarker, tag: Scan, text: "Wirf während einer Scan-Aktion einen Signalmarker ab, um 1 weitere Karte aus der Reihe abzuwerfen und ein Signal in einem passenden Sektor zu markieren (max. 2 Marker pro Scan, die Reihe wird nach dem Scan aufgefüllt)." }

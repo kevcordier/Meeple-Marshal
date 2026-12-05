@@ -1,0 +1,112 @@
+# Traducción al español. Solo textos, ordenados por id de los archivos originales (en inglés).
+name: "SETI: Search for Extraterrestrial Intelligence"
+description: >
+  Dirige una agencia espacial en busca de vida extraterrestre. Lanza sondas por un sistema solar
+  que gira, aterriza en planetas y lunas, escanea estrellas cercanas y analiza tus datos hasta
+  descubrir dos especies alienígenas ocultas, a lo largo de cinco rondas de gestión ajustada.
+  De Tomáš Holek (Czech Games Edition, 2024).
+expansions:
+  seti-space-agencies-2025: "SETI: Space Agencies"
+
+setup:
+  pools:
+    gold-tech:
+      tech-sets: { name: "Tecnología: tríos", description: "Puntos por cada trío de una tecnología de sonda, una de telescopio y una de ordenador." }
+      tech-pairs: { name: "Tecnología: parejas", description: "Puntos por cada pareja de tecnologías que tengas." }
+    gold-mission:
+      missions: { name: "Misión: misiones completadas", description: "Puntos por cada misión completada (condicional o activable)." }
+      mission-pairs: { name: "Misión: parejas", description: "Puntos por cada pareja formada por misiones completadas y cartas de puntuación de final de partida." }
+    gold-income:
+      income-sets: { name: "Ingresos: tríos", description: "Puntos por cada trío de un crédito, una energía y una carta metidos como ingreso (la carta de ingresos inicial no cuenta)." }
+      income-majority: { name: "Ingresos: tipo principal", description: "Puntos por cada carta metida del tipo que más hayas metido: créditos o energía (la carta de ingresos inicial no cuenta)." }
+    gold-other:
+      trace-sets: { name: "Otros: tríos de rastros de vida", description: "Puntos por cada trío de rastros de vida de colores distintos (las casillas de desbordamiento cuentan)." }
+      wins-figures: { name: "Otros: sectores ganados y figuras", description: "Puntos por cada victoria de sector emparejada con uno de tus orbitadores o aterrizadores (el menor de los dos números)." }
+  steps:
+    main-board: { title: Tablero principal, text: "Une el tablero planetario, el tablero del sistema solar y el tablero de tecnologías y coloca el conjunto en el centro de la mesa." }
+    alien-species: { title: Especies alienígenas, text: "Mezcla los tableros de especie bocabajo y desliza 2 al azar en las ranuras del borde del tablero planetario, sin mirarlos. Los demás vuelven a la caja sin verse; las cartas y piezas alienígenas se quedan en la caja hasta un descubrimiento." }
+    alien-species-agencies: { title: Nuevas especies, text: "Mezcla las 3 nuevas especies (Arkhos, Glífidos, Ameba) con las 5 especies básicas antes de robar las 2 especies ocultas." }
+    solar-system: { title: Sistema solar, text: "Coloca los 3 discos y los 4 tableros de sector en una disposición aleatoria (con el código QR del reglamento o a mano). Los discos deben formar 8 sectores claros, cada uno con una estrella cercana." }
+    card-row: { title: Fila de cartas, text: "Baraja el mazo principal y coloca 3 cartas bocarriba a su lado para formar la fila." }
+    agencies-cards: { title: Cartas de Space Agencies, text: "Antes de barajar el mazo principal, añade las 42 cartas nuevas. Deja las fichas de señal a mano." }
+    supply: { title: Reserva y datos, text: "Deja las fichas de crédito y energía junto al tablero. Llena la ranura de datos de cada estrella cercana con fichas de dato (algunas estrellas admiten más que otras) y deja el resto cerca." }
+    gold-tiles: { title: Losetas de puntuación doradas, text: "Coloca las 4 losetas de puntuación doradas junto al tablero, cada una por una cara al azar. Las caras sorteadas para esta partida aparecen abajo." }
+    gold-tech: { title: Loseta dorada — Tecnología, text: Cara de la loseta de Tecnología. }
+    gold-mission: { title: Loseta dorada — Misión, text: Cara de la loseta de Misión. }
+    gold-income: { title: Loseta dorada — Ingresos, text: Cara de la loseta de Ingresos. }
+    gold-other: { title: Loseta dorada — Otros, text: Cara de la loseta de Otros. }
+    neutral-milestones-small: { title: Hitos neutrales, text: "Con marcadores de un color sin usar, coloca **2 marcadores neutrales** sobre la casilla de 20 puntos y 2 sobre la de 30 del marcador de puntuación." }
+    neutral-milestones-three: { title: Hitos neutrales, text: "Con marcadores de un color sin usar, coloca **1 marcador neutral** sobre la casilla de 20 puntos y 1 sobre la de 30 del marcador de puntuación." }
+    technologies: { title: Tecnologías, text: "Para cada una de las 12 tecnologías (4 de sonda, 4 de telescopio, 4 de ordenador), baraja sus 4 losetas y apílalas con la cara de tecnología bocabajo en su espacio del tablero de tecnologías. Pon una loseta de 2 puntos encima de cada pila." }
+    end-of-round: { title: Cartas de final de ronda, text: "Forma 4 pilas bocabajo con cartas del mazo principal, cada una con **una carta más que el número de jugadores** (solitario: 3 cartas, como a 2). Se eligen al pasar en las rondas 1 a 4." }
+    end-of-round-agencies: { title: Cartas de final de ronda, text: "Con organizaciones, forma las pilas de final de ronda **solo para las rondas 2, 3 y 4**, cada una con una carta más que el número de jugadores (solitario: 3 cartas). Al pasar en la ronda 1 no se toma nada." }
+    rotation-tokens: { title: Fichas de rotación, text: "Pon una ficha de rotación del sistema solar en su espacio del tablero de tecnologías y la otra sobre la primera pila de final de ronda, como recordatorio de girar el sistema solar cuando pase el primer jugador." }
+    players: { title: Material de los jugadores, text: "Cada jugador toma un tablero de jugador y las figuras, marcadores, contador de publicidad, contador de puntuación, ficha de 100/200 puntos y carta de ingresos inicial de su color, además de una hoja de referencia." }
+    first-player: { title: Jugador inicial y puntuación, text: "Elegid el jugador inicial (oficialmente: quien haya visto un OVNI más recientemente) y dadle el marcador de jugador inicial. Se juega en sentido horario. La puntuación inicial sigue el orden de turno: **1 punto** para el primero, 2 para el segundo, 3 para el tercero y 4 para el cuarto." }
+    starting-resources: { title: Recursos iniciales, text: "Cada jugador pone su contador de publicidad en **4**, toma **4 créditos y 3 de energía** y roba **5 cartas**. Luego cada uno mete una carta de su mano bajo su carta de ingresos inicial y gana su bonificación de inmediato." }
+    neutral-quick-start: { title: Cartas de inicio rápido neutrales, text: "Antes de elegir, revela 4 cartas de inicio rápido al azar. Marca los orbitadores, señales y rastros de su mitad superior con piezas neutrales (sin recompensa) e ignora su mitad inferior. Los marcadores neutrales de un sector cuentan como los de otro jugador, pero un sector nunca tiene más de 2." }
+    organizations:
+      title: Organizaciones
+      text: |
+        Pon la publicidad de todos en **0**. Reparte a cada jugador **2 organizaciones al azar**, **3 cartas de inicio
+        rápido al azar** y **4 cartas** del mazo principal. Cada uno se queda 1 organización y 2 cartas de inicio rápido
+        (y las 4 cartas).
+
+        Después, todos a la vez:
+
+        - resuelven sus 2 cartas de inicio rápido (mitad superior: colocan las piezas indicadas sin recompensa; mitad
+          inferior: ganan lo indicado);
+        - ganan los recursos y efectos iniciales de su organización;
+        - resuelven sus aumentos de ingresos uno a uno, metiendo cartas de la mano y ganando cada recurso al momento.
+
+        Los ingresos de la organización no se cobran ahora: llegan al inicio de las rondas 3, 4 y 5.
+    solo-rival:
+      title: El rival (solitario)
+      text: |
+        Prepara la partida como para 2 jugadores. Elige una dificultad (1 a 5 estrellas, en el reverso de los tableros del
+        rival; 1 y 2 estrellas comparten tablero) y dale al rival ese tablero y todas las piezas de un color. Pon un marcador
+        del rival en la casilla inicial de su marcador de progreso y ambos contadores de publicidad en **4**. Sortea el
+        jugador inicial: empieza con 1 punto y el otro con 2.
+
+        Mazo del rival: baraja bocabajo las 4 cartas de acción básicas (S.1–S.4). Desde 3 estrellas, añade 1 carta avanzada al
+        azar (S.5–S.14). Deja las demás cartas avanzadas barajadas cerca y aparta las cartas de acción de las especies.
+    solo-agencies: { title: El rival con Space Agencies, text: "El rival no recibe organización ni cartas de inicio rápido. Baraja en su mazo la carta de acción inicial adicional de la expansión (le da 1 progreso por estrella de dificultad) y pon su publicidad en 4." }
+    solo-objectives: { title: Objetivos en solitario, text: "Omite este paso con 1 estrella. Baraja por separado las losetas de objetivo de nivel I, II y III, toma de cada una el número indicado en el tablero del rival y apílalas: nivel III abajo, luego II y nivel I arriba. Devuelve el resto y revela las 3 primeras." }
+    solo-objectives-agencies: { title: Objetivos en solitario, text: "Omite este paso con 1 estrella. Retira todos los objetivos de nivel I, apila los de nivel II y III como indica el tablero del rival (nivel III abajo) y revela los 3 primeros. Baraja las 3 losetas de objetivo a largo plazo y revela 2; la tercera no se usa. Después elige tu organización y tus cartas de inicio rápido." }
+
+score:
+  categories:
+    track: { label: Marcador de puntuación, hint: "Tu contador de puntuación al final de la ronda 5 (ficha de 100/200 puntos incluida)" }
+    end-game-cards: { label: Cartas de final de partida, hint: "Puntos de las cartas de puntuación de final de partida que jugaste (recuadros dorados)" }
+    gold-tiles: { label: Losetas de puntuación doradas, hint: "Por cada loseta dorada marcada: el valor de tu casilla × el número de conjuntos que tienes" }
+    aliens: { label: Especies alienígenas, hint: "Paso de puntuación final añadido por una especie descubierta, si lo hay" }
+  tiebreakRule: >
+    No hay desempate: los jugadores empatados **comparten la victoria**.
+
+play:
+  turn:
+    income: { title: Inicio de ronda, text: "Desde la ronda 2: cada uno cobra los ingresos de su carta de ingresos inicial y de todas las cartas metidas debajo. El marcador de jugador inicial ha pasado al jugador de la izquierda." }
+    organization-income: { title: Ingresos de la organización, text: "Al inicio de las rondas 3, 4 y 5, cobra también los ingresos de tu organización y retira el marcador de su habilidad de una vez por ronda." }
+    turn: { title: Tu turno, text: "Haz **una acción principal**, más las acciones gratuitas que quieras antes, después o durante. Se salta a los jugadores que han pasado." }
+    end-of-turn: { title: Final del turno, text: "Resuelve los sectores completados (tras la acción principal), luego los hitos (25 / 50 / 70 puntos: elige una loseta dorada; 20 / 30: marcadores neutrales), desde el jugador activo en sentido horario, el neutral al final. Después resuelve las especies descubiertas." }
+    rival: { title: Turno del rival, text: "Revela la primera carta de su mazo de acciones y realiza la primera acción posible, de arriba abajo. Mazo vacío: pasa; baraja sus cartas jugadas en un nuevo mazo y dale la primera carta de final de ronda (1 progreso)." }
+    pass: { title: Pasar, text: "Descarta hasta quedarte con 4 cartas. El primero en pasar gira el sistema solar (también en la ronda 5). Después elige una carta de la pila de final de ronda (rondas 1 a 4)." }
+    objectives: { title: Objetivos en solitario, text: "Al final de las rondas 1 a 4, antes de los ingresos, gasta tantos objetivos completados como el número de la ronda. El rival avanza 3 de progreso por cada uno que no puedas gastar." }
+    end: { title: Tras la ronda 5, text: "Suma las cartas de final de partida, las losetas doradas y la posible puntuación de las especies: pasa a la hoja de puntuación." }
+  actions:
+    launch: { title: Lanzar una sonda, tag: Principal, text: "Paga 2 créditos y coloca una sonda en la Tierra. Solo 1 sonda en el espacio a la vez (2 con la tecnología de sonda adecuada)." }
+    orbit: { title: Poner en órbita, tag: Principal, text: "Paga 1 crédito + 1 de energía con una sonda en un planeta (no la Tierra): colócala en la órbita de ese planeta y gana las bonificaciones. El primer orbitador de un planeta gana 3 puntos." }
+    land: { title: Aterrizar en un planeta o luna, tag: Principal, text: "Paga 3 de energía (2 si ya hay un orbitador) con una sonda en un planeta: colócala en el planeta y gana sus recompensas (un rastro de vida y puntos). El primer aterrizador gana también datos. Las lunas requieren una tecnología o efecto." }
+    scan: { title: Escanear estrellas cercanas, tag: Principal, text: "Paga 1 crédito + 2 de energía: marca una señal en el sector de la Tierra, descarta una carta de la fila para marcar una señal en un sector correspondiente y usa tus tecnologías de telescopio." }
+    analyze: { title: Analizar datos, tag: Principal, text: "Paga 1 de energía con la fila superior de tu ordenador llena. Vacía tu ordenador y marca el rastro de vida de datos para una de las dos especies." }
+    play-card: { title: Jugar una carta, tag: Principal, text: "Paga el coste de la carta y resuelve su efecto. Las misiones y cartas de final de partida se quedan delante de ti; las demás se descartan." }
+    research: { title: Investigar una tecnología, tag: Principal, text: "Paga 6 de publicidad. Primero gira el sistema solar y luego toma la loseta superior de una tecnología que no tengas (+2 puntos si eres el primero en esa pila) y gana su bonificación." }
+    pass: { title: Pasar, tag: Principal, text: "Has terminado la ronda (ver Pasar)." }
+    move: { title: Mover, tag: Gratuita, text: "1 de energía (o una carta descartada por su icono de movimiento) = 1 movimiento a una casilla adyacente. Salir de asteroides cuesta 1 movimiento más. Visitar una casilla con icono de publicidad da 1 de publicidad." }
+    place-data: { title: Colocar un dato, tag: Gratuita, text: "Mueve una ficha de dato de tu reserva (6 máx.) a la siguiente casilla de tu ordenador y resuelve esa casilla." }
+    exchange: { title: Intercambiar, tag: Gratuita, text: "2 cartas, 2 créditos o 2 de energía (del mismo tipo) → 1 carta, 1 crédito o 1 de energía." }
+    buy-card: { title: Comprar una carta, tag: Gratuita, text: "Paga 3 de publicidad para tomar una carta de la fila o de la parte superior del mazo." }
+    discard-card: { title: Descartar una carta, tag: Gratuita, text: "Descarta una carta de tu mano por la acción gratuita de su esquina." }
+    mission: { title: Completar una misión, tag: Gratuita, text: "Cuando se cumple la condición de una misión condicional, gana su recompensa y ponla bocabajo." }
+    organization-ability: { title: Habilidad de la organización, tag: Gratuita, text: "Usa la habilidad de una vez por ronda de tu organización y marca su casilla." }
+    signal-tokens: { title: Fichas de señal, tag: Escaneo, text: "Durante una acción de Escanear, descarta una ficha de señal para descartar 1 carta más de la fila y marcar una señal en un sector correspondiente (2 fichas máx. por escaneo; la fila se repone tras el escaneo)." }

@@ -1,0 +1,6 @@
+[data-game='seti-search-for-extraterrestrial-intelligence-2024'] {
+  --game-accent: #14264a;           /* night-sky navy of the box */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef1f6;          /* pale starlight */
+  --game-font-title: 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+}

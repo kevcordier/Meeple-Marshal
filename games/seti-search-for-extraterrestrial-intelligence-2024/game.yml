@@ -1,0 +1,24 @@
+name: "SETI: Search for Extraterrestrial Intelligence"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 418059
+players: { min: 1, max: 4 }
+duration: { min: 40, max: 160 }
+age: 14
+solo: true
+complexity: hard     # BGG weight 3.85
+melodiceUrl: null
+website: https://www.czechgames.com/games/seti-search-for-extraterrestrial-intelligence
+description: >
+  Lead a space agency hunting for signs of alien life. Launch probes across a rotating solar
+  system, land on planets and moons, scan nearby stars and analyze your data until two hidden
+  alien species are discovered, over five rounds of tight resource management.
+  By Tomáš Holek (Czech Games Edition, 2024).
+# Facts from the BGG XML API (thing 418059) and the rulebook credits (October 2024).
+released: 2024
+designers: [Tomáš Holek]
+artists: [Ondřej Hrdina, Oto Kandera, Jiří Kůs, Jakub Lang, Michaela Lovecká, Jiří Mikovec, Jakub Politzer, Petra Ramešová, František Sedláček, Petr Štich, Josef Surý]
+publishers: [Czech Games Edition]
+tags: [sci-fi, strategy, exploration, hand-management, area-control, engine-building, solo]
+relations: []
+expansions:
+  - { slug: seti-space-agencies-2025, name: "SETI: Space Agencies", bggId: 445048 }
