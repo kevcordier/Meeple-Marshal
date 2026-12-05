@@ -1179,3 +1179,12 @@
 
 ### 2026-12-05 — Release v0.0.4
 - `pnpm build`: OK (also from a clean clone). `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.
+
+### 2026-12-05 — Error pages
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed. `pnpm check`: 0 errors, 2 existing warnings. API not touched.
+- Built server with the API unreachable, `accept-language: fr`: `/nope` → 404 "Page introuvable";
+  `/games/catan` → 500 "Oups, il y a un bug dans ma botte !". Not checked in a browser; `src/error.html` not triggered.
+
+### 2026-12-05 — BGG sync cooldown
+- `pnpm build`: OK. `pnpm test`: 25 files, 311 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+  `pnpm --filter api test:e2e`: 19 passed. `pnpm --filter api lint`: clean. Not checked in a browser.

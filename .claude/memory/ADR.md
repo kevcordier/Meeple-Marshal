@@ -793,3 +793,11 @@
   the sitemap lists every language version. Chosen over `/fr/…` path prefixes: no route move, internal links unchanged.
 - Consequences: + all four languages indexable, no routing change. − internal links do not carry `?lang` (the cookie
   keeps the language); a signed-in account's saved language still overrides the URL's once mounted.
+
+### ADR-051 — BGG sync cooldown per library
+- Context: every BGG request already goes through one queue (1 request/s), but `POST /library/:username/sync` could be
+  replayed at will, and each sync costs 2 collection requests + 1 `thing` request per 20 games.
+- Decision: `LibraryService.syncBgg` refuses a sync of a library synced less than 5 minutes ago (429 `bggSyncTooSoon`,
+  minutes left in the message) and a concurrent sync of the same library joins the running one. In memory, no config.
+- Consequences: + a user (or a script) can no longer flood BGG through the app. − a user adding a game on BGG must wait
+  up to 5 minutes to see it; the cooldown does not cover different usernames (the global queue still caps the rate).

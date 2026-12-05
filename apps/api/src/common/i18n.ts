@@ -114,6 +114,12 @@ const MESSAGES = {
     de: 'BGG braucht zu lange, um die Sammlung vorzubereiten – bitte gleich erneut versuchen',
     es: 'BGG tarda demasiado en preparar la colección, vuelva a intentarlo en un momento',
   },
+  bggSyncTooSoon: {
+    fr: 'Collection BGG synchronisée récemment, réessayez dans {minutes} min',
+    en: 'BGG collection synced recently, try again in {minutes} min',
+    de: 'BGG-Sammlung wurde gerade synchronisiert, in {minutes} Min. erneut versuchen',
+    es: 'Colección de BGG sincronizada hace poco, vuelva a intentarlo en {minutes} min',
+  },
   bggUnknownUser: {
     fr: 'Utilisateur BGG inconnu : {username}',
     en: 'Unknown BGG user: {username}',

@@ -728,3 +728,7 @@
 - `?lang=` picks the page language (then saved), canonical per language, hreflang alternates (layout + fallback head),
   og:locale with territory, sitemap × 4 languages, README updated. ADR-050.
 - Next: server-render the home page content; submit the sitemap in Google Search Console once deployed.
+
+## 2026-12-05 — Error pages
+- `routes/+error.svelte`: friendly localized page (5xx "bug in my boot" + retry, 404 not found, other 4xx their
+  message), noindex. `src/error.html`: static English fallback when the root layout itself fails. 6 i18n keys × 4.

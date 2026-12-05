@@ -196,6 +196,7 @@ describe('LibraryService', () => {
     const bgg = { fetchCollection: async () => collection } as unknown as BggClient;
     const popularity = new PopularityService(new MemoryPopularityStore());
     const service = new LibraryService(store, bgg, games, popularity);
+    service.syncCooldownMs = 0;
     return { games, store, service, popularity };
   }
 
@@ -331,6 +332,20 @@ describe('LibraryService', () => {
       ['Top', 'bgg', undefined],
       ['Unranked', 'bgg', undefined],
     ]);
+  });
+
+  it('refuses a BGG sync of the same library during the cooldown, and joins a running one', async () => {
+    const { store } = setup();
+    let calls = 0;
+    const bgg = { fetchCollection: async () => (calls++, []) } as unknown as BggClient;
+    const games = new GamesService(FIXTURES);
+    const service = new LibraryService(store, bgg, games, new PopularityService(new MemoryPopularityStore()));
+    const [a, b] = await Promise.all([service.syncBgg('kevin'), service.syncBgg('Kevin')]);
+    expect(a).toBe(b);
+    expect(calls).toBe(1);
+    await expect(service.syncBgg('kevin')).rejects.toMatchObject({ key: 'bggSyncTooSoon', params: { minutes: 5 } });
+    await service.syncBgg('other');
+    expect(calls).toBe(2);
   });
 
   it('stores a BGG collection as shared rows owned by the user', async () => {

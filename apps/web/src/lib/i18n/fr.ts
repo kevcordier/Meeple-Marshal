@@ -76,6 +76,12 @@ const fr: Messages = {
 	'color.grey': "Gris",
 	'color.teal': "Turquoise",
 	'errors.http': 'Erreur {status}',
+	'errors.bug': 'Oups, il y a un bug dans ma botte !',
+	'errors.bugText': "Quelque chose s'est mal passé de notre côté. Réessayez dans un instant.",
+	'errors.notFound': 'Page introuvable',
+	'errors.notFoundText': "Cette page n'existe pas, ou plus.",
+	'errors.retry': 'Réessayer',
+	'errors.home': 'Retour aux jeux',
 
 	'library.title': 'Ma bibliothèque',
 	'library.needUser': '<a href="/login">Connectez-vous</a> ou saisissez votre pseudo BGG ci-dessus pour voir votre collection.',

@@ -76,6 +76,12 @@ const de: Messages = {
 	'color.grey': "Grau",
 	'color.teal': "Türkis",
 	'errors.http': 'Fehler {status}',
+	'errors.bug': 'Hoppla, da ist ein Bug in meinem Stiefel!',
+	'errors.bugText': 'Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.',
+	'errors.notFound': 'Seite nicht gefunden',
+	'errors.notFoundText': 'Diese Seite gibt es nicht oder nicht mehr.',
+	'errors.retry': 'Erneut versuchen',
+	'errors.home': 'Zurück zu den Spielen',
 
 	'library.title': 'Meine Sammlung',
 	'library.needUser': '<a href="/login">Melde dich an</a> oder gib oben deinen BGG-Namen ein, um deine Sammlung zu sehen.',

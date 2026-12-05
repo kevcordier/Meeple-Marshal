@@ -305,3 +305,9 @@
 - Fix: `.gitignore` rule `assets/` → `/assets/` (root folder only); the badge is committed.
 - Lesson: a local build proves nothing about untracked files; before a release, check
   `git status --short --ignored apps packages` or build from a clean clone.
+
+### LRN-039 — A store write that reads it subscribes the calling $effect ([BLK-039](BLOCKERS.md))
+- Fix: `api.ts` bumps the loading-bar counter inside `untrack(() => loading.count++)`.
+- Lesson: `x.count++` reads `$state` too; any shared helper called synchronously from an `$effect` must `untrack`
+  its own state updates, or the effect reruns on every change of it (here: each request end restarted the fetch).
+  Check the network tab for repeated calls after touching code reachable from an `$effect`.

@@ -24,6 +24,7 @@ import type {
 	SetupRequest
 } from '@meeple-marshal/shared';
 import { browser } from '$app/env';
+import { untrack } from 'svelte';
 import { i18n } from './i18n/index.svelte.ts';
 import { loading } from './loading.svelte.ts';
 
@@ -44,7 +45,8 @@ async function call<T>(f: Fetch, path: string, init?: { method?: string; body?: 
 	// Server side, handleFetch (hooks.server.ts) sets the language of the request
 	if (browser) {
 		headers['accept-language'] = i18n.locale;
-		loading.count++;
+		// untrack: `count++` reads the counter, so an $effect calling the API would rerun on every count change (loop)
+		untrack(() => loading.count++);
 	}
 	let res: Response;
 	try {

@@ -79,6 +79,12 @@ const en = {
 	'color.grey': "Grey",
 	'color.teal': "Teal",
 	'errors.http': 'Error {status}',
+	'errors.bug': "Oops, there's a bug in my boot!",
+	'errors.bugText': 'Something went wrong on our side. Try again in a moment.',
+	'errors.notFound': 'Page not found',
+	'errors.notFoundText': 'This page does not exist, or no longer does.',
+	'errors.retry': 'Try again',
+	'errors.home': 'Back to the games',
 
 	'library.title': 'My library',
 	'library.needUser': '<a href="/login">Sign in</a> or enter your BGG username above to see your collection.',

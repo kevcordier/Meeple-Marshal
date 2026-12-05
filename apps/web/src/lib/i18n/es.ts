@@ -76,6 +76,12 @@ const es: Messages = {
 	'color.grey': "Gris",
 	'color.teal': "Turquesa",
 	'errors.http': 'Error {status}',
+	'errors.bug': '¡Ups, hay un bug en mi bota!',
+	'errors.bugText': 'Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento.',
+	'errors.notFound': 'Página no encontrada',
+	'errors.notFoundText': 'Esta página no existe, o ya no existe.',
+	'errors.retry': 'Reintentar',
+	'errors.home': 'Volver a los juegos',
 
 	'library.title': 'Mi ludoteca',
 	'library.needUser': '<a href="/login">Inicia sesión</a> o escribe tu usuario de BGG arriba para ver tu colección.',

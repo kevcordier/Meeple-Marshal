@@ -373,3 +373,11 @@
 - Status: resolved ([LRN-038](LEARNINGS.md))
 - Symptom: `pnpm build` failed in CI (main and the v0.0.3 release, deploy skipped): Rolldown could not resolve
   `#lib/assets/powered-by-bgg.png`. Local builds passed because the file existed on disk.
+
+### BLK-039 — Prod down: home page fetched `/api/library/<owner>` in an endless loop
+- Date: 2026-12-05
+- Domain: Web
+- Status: resolved ([LRN-039](LEARNINGS.md))
+- Symptom: since ubc-web-00007 (v0.0.4), any visitor with an owner (signed in or BGG username) sent ~250 req/min to
+  `/api/library/@me` from the home page; the web service queued them (17 s latency), other API calls (`/api/games`)
+  took ~15 s and the page stayed blank / errored.

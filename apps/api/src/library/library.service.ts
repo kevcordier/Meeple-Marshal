@@ -338,6 +338,10 @@ export class LibraryService implements OnModuleInit {
   private readonly logger = new Logger(LibraryService.name);
   /** Last copy of the games/ catalogue into an in-memory store; reads wait for it */
   private catalogSync: Promise<void> = Promise.resolve();
+  /** Minimum delay between two BGG syncs of one library: a sync costs dozens of BGG requests */
+  syncCooldownMs = 5 * 60_000;
+  /** BGG syncs running, per library: a second request joins the running one */
+  private readonly syncing = new Map<string, Promise<Library>>();
 
   constructor(
     private readonly store: LibraryStore,
@@ -688,9 +692,20 @@ export class LibraryService implements OnModuleInit {
    * Imports the BGG collection of `bggUsername` into the library of `owner` (a BGG username for anonymous data,
    * `user:<id>` for an account); `bggUsername` defaults to the owner.
    */
-  async syncBgg(owner: string, locale?: Locale, bggUsername = owner): Promise<Library> {
-    await this.catalogSync;
+  syncBgg(owner: string, locale?: Locale, bggUsername = owner): Promise<Library> {
     const key = normalizeUsername(owner);
+    const running = this.syncing.get(key);
+    if (running) return running;
+    const sync = this.fetchBgg(key, locale, bggUsername).finally(() => this.syncing.delete(key));
+    this.syncing.set(key, sync);
+    return sync;
+  }
+
+  private async fetchBgg(key: string, locale: Locale | undefined, bggUsername: string): Promise<Library> {
+    const syncedAt = (await this.store.get(key))?.syncedAt?.getTime();
+    const wait = syncedAt === undefined ? 0 : syncedAt + this.syncCooldownMs - Date.now();
+    if (wait > 0) throw new AppException(HttpStatus.TOO_MANY_REQUESTS, 'bggSyncTooSoon', { minutes: Math.ceil(wait / 60_000) });
+    await this.catalogSync;
     const items = await this.bgg.fetchCollection(bggUsername.trim());
     const existing = await this.store.findGames({ bggIds: items.map((i) => i.bggId!) });
     const byBggId = new Map(existing.map((e) => [e.bggId, e]));
