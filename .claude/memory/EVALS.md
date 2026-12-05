@@ -1188,3 +1188,6 @@
 ### 2026-12-05 — BGG sync cooldown
 - `pnpm build`: OK. `pnpm test`: 25 files, 311 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
   `pnpm --filter api test:e2e`: 19 passed. `pnpm --filter api lint`: clean. Not checked in a browser.
+
+### 2026-12-05 — Release v0.0.5
+- `pnpm build`: OK. `pnpm test`: 25 files, 311 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.

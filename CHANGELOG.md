@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.5 - 2026-12-05
+
+### Other
+- Friendly, translated error pages (page not found, unexpected error with a retry button), plus a static fallback when the app itself fails to load.
+- BoardGameGeek library sync now has a cooldown, to limit calls to the BGG API.
+- Fixed a loop of repeated account requests caused by the loading bar.
+
 ## v0.0.4 - 2026-12-05
 
 ### Fixes
