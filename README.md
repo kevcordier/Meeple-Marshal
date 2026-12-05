@@ -1,4 +1,4 @@
-# Ultimate Boardgame Companion
+# MeepleMarshal
 
 A companion app for board games: library synced with BoardGameGeek, random game picker, searchable rules, step-by-step
 setup, in-game companion (timer, turn order, game aids, rule search, automa), score sheet, play history with stats, solo automa and Melodice mood playlist link.

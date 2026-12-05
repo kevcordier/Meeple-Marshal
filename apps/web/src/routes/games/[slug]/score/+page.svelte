@@ -177,7 +177,7 @@
 	{:else}
 		<div class="row">
 			<label>{t('history.date')} <input type="datetime-local" bind:value={playedAt} required /></label>
-			<label>{t('history.duration')} <input type="number" min="1" step="5" bind:value={duration} /></label>
+			<label>{t('history.duration')} <input type="number" min="1" bind:value={duration} /></label>
 		</div>
 		<label>{t('history.notes')} <textarea bind:value={notes} rows="2" placeholder={t('history.notesPlaceholder')}></textarea></label>
 		<div class="row">

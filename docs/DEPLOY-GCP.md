@@ -51,7 +51,7 @@ WEB_URL=$(gcloud run services describe ubc-web --format='value(status.url)')
 
 # Once the web URL is known (or a custom domain); the delimiter ^|^ keeps the commas of MAIL_FROM / ADMIN_EMAILS
 gcloud run services update ubc-web --update-env-vars ORIGIN=$WEB_URL
-gcloud run services update ubc-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_PROXY=2|MAIL_FROM=Ultimate Boardgame Companion <no-reply@example.org>|ADMIN_EMAILS=you@example.org"
+gcloud run services update ubc-api --update-env-vars "^|^WEB_URL=$WEB_URL|TRUST_PROXY=2|MAIL_FROM=MeepleMarshal <no-reply@example.org>|ADMIN_EMAILS=you@example.org"
 ```
 
 Both services scale to zero (cold start of a few seconds on the first request). `TRUST_PROXY=2`: the API is behind

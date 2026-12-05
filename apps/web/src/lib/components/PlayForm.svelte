@@ -64,7 +64,7 @@
 <form class="stack" onsubmit={save}>
 	<div class="row">
 		<label>{t('history.date')} <input type="datetime-local" bind:value={playedAt} required /></label>
-		<label>{t('history.duration')} <input type="number" min="1" step="5" bind:value={duration} /></label>
+		<label>{t('history.duration')} <input type="number" min="1" bind:value={duration} /></label>
 	</div>
 	<ExpansionPicker slug={game.slug} expansions={game.expansions} bind:selected={expansions} keepSelection={!!played} />
 	<table>

@@ -4,7 +4,7 @@
  * `{x}` is replaced by the `x` parameter; `{ one, other }` = form depending on the number (`{count}`).
  */
 const en = {
-	'app.title': 'Ultimate Boardgame Companion',
+	'app.title': 'MeepleMarshal',
 	'nav.signIn': 'Sign in',
 	'nav.account': 'My account',
 	'auth.title': 'Sign in',

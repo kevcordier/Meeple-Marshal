@@ -1,4 +1,4 @@
-# PRD — Ultimate Boardgame Companion
+# PRD — MeepleMarshal
 
 > Status: draft v0.1 — 2026-11-28. Living document: update it whenever the scope changes.
 

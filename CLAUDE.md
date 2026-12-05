@@ -1,4 +1,4 @@
-# Ultimate Boardgame Companion — Constitution
+# MeepleMarshal — Constitution
 
 ## What
 

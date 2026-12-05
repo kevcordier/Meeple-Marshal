@@ -1,4 +1,4 @@
-# Architecture — Ultimate Boardgame Companion
+# Architecture — MeepleMarshal
 
 > Status: v0.1 — 2026-11-28. Every structural change is recorded in `.claude/memory/ADR.md`.
 

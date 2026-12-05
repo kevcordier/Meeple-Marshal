@@ -687,3 +687,10 @@
 ## 2026-12-04 — GCP deployment
 - SvelteKit `/api` relay (ADR-046), docs/DEPLOY-GCP.md, first deploy on Cloud Run (`ubc-api`, `ubc-web`) with Neon.
 - Fixed BLK-033 (unreadable game files in the API image). Next: SMTP secret, custom domain, check client IP.
+
+## 2026-12-05 — Rename to MeepleMarshal
+- Display name, docs, mail subjects and root package renamed; `assets/logo.svg` copied to
+  `apps/web/src/lib/assets/logo.svg` (header + favicon, replaces favicon.svg).
+- Kept on purpose: `ubc*` cookies / localStorage keys (renaming logs users out and drops local data), `@ubc/shared`,
+  GCP project and Cloud Run names, repo URL, local DB credentials.
+- Verified: build, 309 unit tests, 19 e2e, svelte-check 0 errors (2 pre-existing warnings in GameBrowser).

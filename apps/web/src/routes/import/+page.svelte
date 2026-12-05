@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('import.title')} · UBC</title>
+	<title>{t('import.title')} · MeepleMarshal</title>
 </svelte:head>
 
 <h1>{t('import.title')}</h1>

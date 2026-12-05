@@ -1,4 +1,4 @@
-# API — Ultimate Boardgame Companion
+# API — MeepleMarshal
 
 NestJS 12, ESM : les imports relatifs finissent par `.js`, `import.meta.dirname` remplace `__dirname`, tests sous Vitest (`vi.fn()`).
 

@@ -37,7 +37,7 @@
 </script>
 
 <svelte:head>
-	<title>{game.name} · UBC</title>
+	<title>{game.name} · MeepleMarshal</title>
 	{#if game.hasTheme}<link rel="stylesheet" href="/api/games/{game.slug}/theme.css" />{/if}
 </svelte:head>
 

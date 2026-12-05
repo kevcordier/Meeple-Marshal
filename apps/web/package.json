@@ -25,7 +25,7 @@
 		"typescript": "^6.0.3",
 		"vite": "^8.3.8"
 	},
-	"description": "Front SvelteKit — Ultimate Boardgame Companion",
+	"description": "Front SvelteKit — MeepleMarshal",
 	"dependencies": {
 		"@ubc/shared": "workspace:*",
 		"marked": "^18.3.0"

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import logo from '#lib/assets/logo.svg';
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import GlobalSearch from '#lib/components/GlobalSearch.svelte';
@@ -38,12 +38,12 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={logo} type="image/svg+xml" />
 	<title>{t('app.title')}</title>
 </svelte:head>
 
 <header>
-	<a class="brand" href="/">🎲 UBC</a>
+	<a class="brand" href="/"><img src={logo} alt="" width="32" height="32" />MeepleMarshal</a>
 	<nav>
 		{#each links as link (link.href)}
 			<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
@@ -89,7 +89,7 @@
 		background: var(--surface);
 		border-bottom: 1px solid var(--border);
 	}
-	.brand { font-weight: 700; text-decoration: none; color: var(--text); }
+	.brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; text-decoration: none; color: var(--text); }
 	nav { display: flex; gap: 1rem; }
 	.locale { width: auto; }
 	header > :global(.trigger) { margin-left: auto; }
