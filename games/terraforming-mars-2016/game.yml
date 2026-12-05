@@ -1,0 +1,31 @@
+name: Terraforming Mars
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 167791
+players: { min: 1, max: 5 }
+duration: { min: 120, max: 120 }
+age: 12
+solo: true
+complexity: medium   # BGG weight 3.27
+melodiceUrl: https://melodice.org/playlist/terraforming-mars-2016/
+website: https://fryxgames.se/games/terraforming-mars/
+description: >
+  Giant corporations race to make Mars habitable. Buy and play project cards,
+  build up your production, raise the temperature, the oxygen level and the
+  oceans, and place cities and greeneries on the red planet. The most
+  successful terraformer wins. By Jacob Fryxelius (FryxGames, 2016).
+# Facts from BGG (boardgamegeek.com/boardgame/167791/terraforming-mars/credits, XML API).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules sources: RulesPal rulebook pages (base game and the five expansions below), read and rephrased.
+released: 2016
+designers: [Jacob Fryxelius]
+artists: [Isaac Fryxelius, Daniel Fryxelius]
+publishers: [FryxGames]
+# Tags: BGG categories and mechanisms that exist in the tag vocabulary.
+tags: [sci-fi, economic, strategy, engine-building, hand-management, tile-placement, drafting, solo]
+relations: []
+expansions:
+  - { slug: terraforming-mars-hellas-elysium-2017, name: Hellas & Elysium, bggId: 218127 }
+  - { slug: terraforming-mars-venus-next-2017, name: Venus Next, bggId: 231965 }
+  - { slug: terraforming-mars-prelude-2018, name: Prelude, bggId: 247030 }
+  - { slug: terraforming-mars-colonies-2018, name: Colonies, bggId: 255681 }
+  - { slug: terraforming-mars-turmoil-2019, name: Turmoil, bggId: 273473 }

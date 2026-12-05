@@ -1,0 +1,7 @@
+# Corporate Era (extended game, in the base box): steps grafted into the setup when it is chosen.
+steps:
+  - id: cards
+    title: Corporate Era cards
+    text: >
+      Keep the cards with the red and white Corporate Era icon in the project cards, and its 2 corporations with the
+      other corporations. Players start with **no production** on their boards (only what their corporation gives).

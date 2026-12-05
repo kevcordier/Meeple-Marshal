@@ -1,0 +1,145 @@
+# Traduction française : uniquement les textes, rangés par id des fichiers anglais.
+name: Terraforming Mars
+description: >
+  De gigantesques corporations rivalisent pour rendre Mars habitable. Achetez
+  et jouez des cartes Projet, développez votre production, faites monter la
+  température, l'oxygène et les océans, et posez villes et forêts sur la
+  planète rouge. Le meilleur terraformeur l'emporte.
+  De Jacob Fryxelius (FryxGames, 2016).
+expansions:
+  terraforming-mars-hellas-elysium-2017: Hellas & Elysium
+  terraforming-mars-venus-next-2017: Venus Next
+  terraforming-mars-prelude-2018: Prélude
+  terraforming-mars-colonies-2018: Colonies
+  terraforming-mars-turmoil-2019: Turmoil
+
+setup:
+  pools:
+    maps:
+      tharsis: { name: Tharsis, description: "La carte imprimée sur le plateau du jeu de base." }
+      hellas: { name: Hellas, description: "Pôle Sud et mer d'Hellas : bonus de chaleur et une case du pôle qui apporte un océan supplémentaire." }
+      elysium: { name: Elysium, description: "À l'ouest de Tharsis, d'Olympus Mons à Elysium Mons : quatre zones volcaniques, pas de bonus spéciaux." }
+    era:
+      standard: { name: Partie standard, description: "Recommandée aux nouveaux joueurs : chacun commence avec 1 production de chaque ressource." }
+      corporate-era: { name: Ère des Corporations, description: "Partie longue : ajoute les cartes Ère des Corporations et 2 corporations, sans production de départ." }
+    colony-tiles:
+      callisto: { name: Callisto }
+      ceres: { name: Cérès }
+      enceladus: { name: Encelade, description: "Fermée au départ : son marqueur reste sur l'image de la lune tant qu'aucune carte pouvant recevoir des microbes n'est en jeu." }
+      europa: { name: Europe }
+      ganymede: { name: Ganymède }
+      io: { name: Io }
+      luna: { name: Lune }
+      miranda: { name: Miranda, description: "Fermée au départ : son marqueur reste sur l'image de la lune tant qu'aucune carte pouvant recevoir des animaux n'est en jeu." }
+      pluto: { name: Pluton }
+      titan: { name: Titan, description: "Fermée au départ : son marqueur reste sur l'image de la lune tant qu'aucune carte pouvant recevoir des flotteurs n'est en jeu." }
+      triton: { name: Triton }
+  steps:
+    board:
+      title: Plateau de jeu
+      text: >
+        Placez le plateau au centre de la table. Empilez les **9 tuiles Océan** sur leur emplacement, placez le marqueur
+        de température sur **-30 °C**, celui d'oxygène sur **0 %** et le marqueur de génération sur **1** de la piste NT.
+    map: { title: Carte, text: "Jouez sur cette carte. Hellas et Elysium sont des plateaux à part qui remplacent Tharsis, avec leurs propres objectifs et récompenses." }
+    supply: { title: Réserve, text: "Placez les cubes de ressource (bronze = 1, argent = 5, or = 10) et les tuiles Forêt, Ville et spéciales à portée de tous." }
+    era: { title: Mode de jeu, text: "Choisissez entre la partie standard et la partie longue Ère des Corporations (plus longue, axée sur l'économie et la technologie ; déconseillée pour une première partie)." }
+    standard-cards: { title: Retirez les cartes Ère des Corporations, text: "Retirez toutes les cartes portant l'icône rouge et blanche Ère des Corporations en bas à gauche, parmi les cartes Projet et les corporations (2), et rangez-les dans la boîte." }
+    venus:
+      title: Venus Next
+      text: >
+        Placez le plateau Vénus à côté du plateau de jeu, avec un marqueur blanc sur **0 %** de l'échelle de Vénus.
+        Posez la tuile **Seigneur des flotteurs** sur le titre des objectifs et la tuile **Vénusophile** sur celui des
+        récompenses. Ajoutez les 49 cartes Projet et les 5 corporations de Vénus à leurs paquets.
+    prelude: { title: Prélude, text: "Ajoutez les 7 cartes Projet Prélude aux cartes Projet et les 5 corporations Prélude aux corporations. Mélangez les **35 cartes Prélude** en un paquet séparé." }
+    colonies: { title: Colonies, text: "Placez la tuile Flottes commerciales à côté du plateau ; chaque joueur y pose une flotte avec un de ses marqueurs dedans. Ajoutez les cartes Projet et les corporations de Colonies à leurs paquets." }
+    colony-tiles: &colony-tiles
+      title: Tuiles Colonie
+      text: >
+        Placez ces tuiles Colonie à côté du plateau, avec un marqueur blanc sur la **deuxième case** mise en évidence
+        de chaque piste. Titan, Encelade et Miranda commencent avec leur marqueur sur l'image de la lune : ni colonie ni
+        commerce tant qu'aucune carte pouvant recevoir leur ressource n'est en jeu ; le marqueur passe alors sur la
+        deuxième case.
+    colony-tiles-4p: *colony-tiles
+    colony-tiles-5p: *colony-tiles
+    colony-tiles-solo:
+      title: Tuiles Colonie (solo)
+      text: >
+        Ces 4 tuiles Colonie sont tirées : gardez-en **3**, choisies en même temps que votre corporation et vos cartes.
+        Marqueur blanc sur la deuxième case de chaque piste (Titan, Encelade et Miranda : sur l'image de la lune tant
+        qu'aucune carte pouvant recevoir leur ressource n'est en jeu).
+    turmoil:
+      title: Turmoil
+      text: |
+        Placez le plateau du Comité de terraformation et celui des Événements mondiaux à côté du plateau de jeu. Sur
+        Tharsis, recouvrez l'objectif Terraformeur avec la nouvelle tuile (**NT 26**).
+
+        - Chaque joueur place 1 délégué dans le Lobby et ses 6 autres dans sa réserve de délégués. Un délégué neutre
+          gris prend le siège du Président ; les autres vont dans la réserve neutre.
+        - Mélangez le paquet Événements mondiaux sur son emplacement. Révélez une carte comme événement **à venir** : un
+          délégué neutre devient chef du parti indiqué en haut à gauche, qui devient **dominant** (marqueur de dominance).
+        - Révélez la carte suivante comme événement **lointain** et ajoutez un délégué neutre à son parti en haut à
+          gauche (comme chef, ou comme simple délégué s'il s'agit du même parti).
+        - Empilez les 6 tuiles Politique avec les **Verts** dessus : ils gouvernent pendant la première génération.
+        - Mélangez les 16 cartes Projet de Turmoil aux cartes Projet, et ses corporations aux corporations.
+    project-deck: { title: Pioche Projets, text: "Mélangez les cartes Projet en une pioche face cachée à côté du plateau, en laissant la place d'une défausse. Mélangez les corporations à part (les corporations Débutant, au dos incolore, restent de côté)." }
+    players: { title: Matériel des joueurs, text: "Chaque joueur choisit une couleur, prend ses marqueurs et un plateau individuel, et pose un marqueur sur **20** de la piste NT." }
+    starting-production: { title: Production de départ, text: "Chaque joueur pose un marqueur sur **1** de chacune des six pistes de production de son plateau." }
+    first-player: { title: Premier joueur, text: "Le dernier joueur à avoir gagné une partie de Terraforming Mars prend le marqueur premier joueur." }
+    solo:
+      title: Partie solo
+      text: |
+        Le solo utilise toujours les cartes **Ère des Corporations** (gardez toutes les cartes et corporations).
+
+        - Commencez à **NT 14** (case « solo »), sans production de départ. Ni objectifs ni récompenses.
+        - Placez **2 villes neutres**, chacune avec une forêt neutre adjacente (sans hausse d'oxygène) : révélez et
+          défaussez 4 cartes Projet et utilisez leurs coûts. Comptez la case de la première ville depuis le haut à
+          gauche, ligne par ligne comme on lit ; la seconde à rebours depuis le bas à droite. Comptez ensuite chaque forêt
+          dans le sens horaire autour de sa ville, en partant du haut à gauche. Sautez les cases interdites (océans…).
+          Tharsis Republic gagne quand même la production de M€ pour ces villes.
+        - Vous avez **14 générations** (12 avec les cartes Prélude ; marquez-le avec un cube or) pour achever la terraformation.
+    solo-venus: { title: Solo avec Venus Next, text: "Votre objectif inclut aussi l'**échelle de Vénus** : les quatre paramètres globaux doivent être au maximum à la fin de la dernière génération. En échange, vous contrôlez la terraformation du Gouvernement mondial à chaque génération." }
+    solo-colonies: { title: Solo avec Colonies, text: "Baissez votre production de M€ de **2 crans** avant de commencer." }
+    deal: { title: Corporations et cartes, text: "Les nouveaux joueurs prennent chacun une **corporation Débutant** : 42 M€ et 10 cartes Projet gratuites en main de départ. Les autres reçoivent **2 corporations** et **10 cartes Projet**. Avec des extensions, vous pouvez donner une corporation d'extension et une autre." }
+    prelude-deal: { title: Cartes Prélude, text: "Distribuez **4 cartes Prélude** à chaque joueur ; gardez-en 2 gratuitement en choisissant votre corporation." }
+    starting-hand: { title: Choix de la corporation et de la main, text: "Chacun choisit une corporation et les cartes Projet à garder, et défausse le reste face cachée (les corporations écartées retournent dans la boîte). Dans l'ordre du tour, révélez votre corporation, prenez ses M€, ressources et production de départ, puis payez **3 M€ par carte gardée**." }
+    prelude-play: { title: Jouez les cartes Prélude, text: "Dans l'ordre du tour, chaque joueur joue ses 2 cartes Prélude gardées (elles fonctionnent comme des cartes vertes et restent en jeu) et défausse les 2 autres. Toute la mise en place compte comme la génération 1." }
+    start: { title: Début de partie, text: "La génération 1 saute les phases d'ordre du tour et de recherche (faites pendant la mise en place) : le premier joueur commence la phase d'actions." }
+
+score:
+  categories:
+    tr: { label: Note de terraformation, hint: "Votre NT finale : votre score de base" }
+    awards: { label: Récompenses, hint: "5 PV par récompense gagnée, 2 PV par deuxième place (pas de deuxième place à 2 joueurs). Égalités amicales" }
+    milestones: { label: Objectifs, hint: "Nombre d'objectifs réclamés : 5 PV chacun" }
+    greeneries: { label: Tuiles Forêt, hint: "1 PV par tuile Forêt que vous possédez" }
+    cities: { label: Villes, hint: "1 PV par forêt adjacente à chacune de vos villes, quel que soit son propriétaire (Capitale : aussi ses PV d'océans)" }
+    cards: { label: Cartes, hint: "PV de vos cartes jouées, événements compris : d'abord les ressources sur les cartes, puis le reste" }
+    turmoil: { label: Chefs de parti et Président, hint: "1 PV par chef de parti à vous, et 1 PV si vous avez le Président" }
+    megacredits: { label: M€ restants (départage), hint: "Départage uniquement, aucun point : M€ restants sur votre plateau" }
+  tiebreakRule: Le joueur à égalité qui a le plus de **M€** l'emporte.
+
+play:
+  turn:
+    player-order: { title: 1. Ordre du tour, text: "Le marqueur premier joueur passe au joueur suivant dans le sens horaire et le marqueur de génération avance de 1. Sautée en génération 1." }
+    research: { title: 2. Recherche, text: "Chaque joueur pioche **4 cartes** et en achète autant qu'il veut pour **3 M€** pièce ; défaussez les autres face cachée. Pas de limite de main. Sautée en génération 1. Variante draft : gardez 1 carte et passez le reste, à gauche les générations paires et à droite les impaires, jusqu'à en avoir 4." }
+    action: { title: 3. Actions, text: "Dans l'ordre du tour, faites **1 ou 2 actions**, ou passez. Un joueur qui passe ne joue plus jusqu'à la génération suivante ; la phase se termine quand tout le monde a passé." }
+    production: { title: 4. Production, text: "Tous en même temps : toute l'énergie devient de la chaleur, puis gagnez **M€ = NT + production de M€**, et chaque autre ressource selon sa production. Retirez vos marqueurs des actions de cartes bleues utilisées." }
+    solar: { title: 5. Phase solaire, text: "1) Si température, oxygène et océans sont tous au maximum, la partie se termine. 2) Venus Next : le premier joueur, en tant que Gouvernement mondial, monte d'un cran un paramètre global non terminé ou pose un océan (ni NT ni bonus). 3) Colonies : les flottes reviennent et chaque marqueur de colonie monte d'une case." }
+    turmoil: { title: Phase Turmoil, text: "Chacun perd **1 NT**. Résolvez l'événement mondial actuel (l'influence compte). Le parti dominant gouverne : changez la politique, appliquez son bonus, son chef devient Président (+1 NT), ses délégués et l'ancien Président retournent en réserve, le marqueur de dominance se déplace, complétez les lobbys. Puis décalez les événements mondiaux (avec leurs délégués neutres)." }
+    game-end: { title: Fin de partie, text: "Après la dernière production, chaque joueur dans l'ordre du tour peut encore convertir ses plantes en forêts (en solo : sans monter l'oxygène). Passez ensuite à la feuille de score." }
+  actions:
+    play-card: { title: Jouer une carte, tag: Action, text: "Remplissez ses conditions, payez son coût (acier 2 M€ pour les bâtiments, titane 3 M€ pour l'espace), résolvez ses effets. Les événements vont face cachée, les cartes vertes s'empilent avec leurs symboles visibles, les bleues restent avec leur haut visible." }
+    blue-card: { title: Action d'une carte bleue, tag: Action, text: "Payez le coût à gauche de la flèche, prenez l'effet et posez un marqueur sur la carte. Une fois par génération et par carte." }
+    greenery: { title: Plantes en forêt, tag: Action, text: "Dépensez **8 plantes** pour poser une forêt à côté de vos tuiles si possible (+1 oxygène, +1 NT)." }
+    heat: { title: Chaleur en température, tag: Action, text: "Dépensez **8 chaleur** pour monter la température d'un cran (+1 NT)." }
+    milestone: { title: Réclamer un objectif, tag: Action, text: "Remplissez sa condition et payez **8 M€**. 5 PV en fin de partie ; seuls 3 objectifs peuvent être réclamés dans la partie." }
+    award: { title: Financer une récompense, tag: Action, text: "Payez **8, 14 puis 20 M€** pour la 1re, 2e et 3e récompense financée. C'est le meilleur en fin de partie qui la gagne, pas celui qui l'a financée." }
+    trade: { title: Commercer avec une colonie, tag: Action, text: "Payez **9 M€, 3 énergie ou 3 titane** et envoyez votre flotte sur une tuile Colonie libre : prenez le revenu indiqué par son marqueur, les propriétaires de colonies y prennent leur bonus, puis le marqueur redescend à côté des colonies." }
+    lobby: { title: Lobbying, tag: Action, text: "Placez un délégué dans un parti : gratuit depuis le Lobby, **5 M€** depuis votre réserve. Avoir plus de délégués que le chef du parti vous en fait le chef." }
+    sell-patents: { title: Vente de brevets, tag: Projet standard, text: "Défaussez autant de cartes de votre main que voulu pour 1 M€ chacune." }
+    power-plant: { title: Centrale électrique, tag: Projet standard, text: "**11 M€** : +1 production d'énergie." }
+    asteroid: { title: Astéroïde, tag: Projet standard, text: "**14 M€** : +1 cran de température (+1 NT)." }
+    aquifer: { title: Aquifère, tag: Projet standard, text: "**18 M€** : posez une tuile Océan (+1 NT et bonus de placement)." }
+    greenery-project: { title: Forêt, tag: Projet standard, text: "**23 M€** : posez une tuile Forêt (+1 oxygène, +1 NT et bonus de placement)." }
+    city: { title: Ville, tag: Projet standard, text: "**25 M€** : posez une tuile Ville (bonus de placement) et +1 production de M€." }
+    air-scrapping: { title: Prélèvement atmosphérique, tag: Projet standard, text: "**15 M€** : +1 cran de Vénus (+1 NT)." }
+    colony: { title: Fonder une colonie, tag: Projet standard, text: "**17 M€** : posez votre marqueur sur la case de colonie libre la plus basse d'une tuile Colonie et prenez son bonus. 3 colonies max par tuile, 1 par joueur." }

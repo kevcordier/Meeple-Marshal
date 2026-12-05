@@ -1,0 +1,204 @@
+pools:
+  maps:
+    - { id: tharsis, name: Tharsis, description: "The map printed on the base game board." }
+    - { id: hellas, name: Hellas, expansion: terraforming-mars-hellas-elysium-2017, description: "South pole and the Hellas sea: heat bonuses and a south-pole area that brings an extra ocean." }
+    - { id: elysium, name: Elysium, expansion: terraforming-mars-hellas-elysium-2017, description: "West of Tharsis, from Olympus Mons to Elysium Mons: four volcanic areas, no special bonuses." }
+  # Optional module (yes/no): only corporate-era has a modules/ folder, so the form shows a checkbox.
+  era:
+    - { id: standard, name: Standard game, description: "Recommended for new players: everyone starts with 1 production of each resource." }
+    - { id: corporate-era, name: Corporate Era, description: "Extended game: adds the Corporate Era cards and 2 corporations, no starting production." }
+  colony-tiles:
+    - { id: callisto, name: Callisto, expansion: terraforming-mars-colonies-2018 }
+    - { id: ceres, name: Ceres, expansion: terraforming-mars-colonies-2018 }
+    - { id: enceladus, name: Enceladus, expansion: terraforming-mars-colonies-2018, description: "Starts closed: its marker sits on the moon picture until a card that collects microbes is in play." }
+    - { id: europa, name: Europa, expansion: terraforming-mars-colonies-2018 }
+    - { id: ganymede, name: Ganymede, expansion: terraforming-mars-colonies-2018 }
+    - { id: io, name: Io, expansion: terraforming-mars-colonies-2018 }
+    - { id: luna, name: Luna, expansion: terraforming-mars-colonies-2018 }
+    - { id: miranda, name: Miranda, expansion: terraforming-mars-colonies-2018, description: "Starts closed: its marker sits on the moon picture until a card that collects animals is in play." }
+    - { id: pluto, name: Pluto, expansion: terraforming-mars-colonies-2018 }
+    - { id: titan, name: Titan, expansion: terraforming-mars-colonies-2018, description: "Starts closed: its marker sits on the moon picture until a card that collects floaters is in play." }
+    - { id: triton, name: Triton, expansion: terraforming-mars-colonies-2018 }
+
+steps:
+  - id: board
+    title: Game board
+    text: >
+      Place the game board in the middle of the table. Stack the **9 ocean tiles** on their space, put the
+      temperature marker on **-30 °C**, the oxygen marker on **0 %** and the generation marker on **1** of the
+      TR track.
+
+  - id: map
+    title: Map
+    text: >
+      Play on this map. Hellas and Elysium are separate boards that replace Tharsis, with their own milestones and
+      awards.
+    choose: { pool: maps, count: 1 }
+    when: { expansion: terraforming-mars-hellas-elysium-2017 }
+
+  - id: supply
+    title: Supply
+    text: >
+      Put the resource cubes (bronze = 1, silver = 5, gold = 10) and the remaining greenery, city and special tiles
+      within everyone's reach.
+
+  - id: era
+    title: Game mode
+    text: >
+      Choose between the standard game and the Corporate Era extended game (longer, focused on economy and
+      technology; not recommended for a first game).
+    choose: { pool: era, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: standard-cards
+    title: Remove the Corporate Era cards
+    text: >
+      Take out every card with the red and white Corporate Era icon in its lower left corner, from the project cards
+      and from the corporations (2 of them), and put them back in the box.
+    when: { picked: { era: [standard] } }
+
+  - id: venus
+    title: Venus Next
+    text: >
+      Place the Venus board next to the game board with a white marker on **0 %** of the Venus scale. Lay the
+      **Hoverlord** tile over the milestones heading and the **Venuphile** tile over the awards heading of the game
+      board. Add the 49 Venus project cards and the 5 Venus corporations to their decks.
+    when: { expansion: terraforming-mars-venus-next-2017 }
+
+  - id: prelude
+    title: Prelude
+    text: >
+      Add the 7 Prelude project cards to the project cards and the 5 Prelude corporations to the corporations. Shuffle
+      the **35 Prelude cards** into a separate deck.
+    when: { expansion: terraforming-mars-prelude-2018 }
+
+  - id: colonies
+    title: Colonies
+    text: >
+      Place the Trade Fleets tile next to the board; each player puts a trade fleet on it with one of their markers
+      inside. Add the Colonies project cards and corporations to their decks.
+    when: { expansion: terraforming-mars-colonies-2018 }
+
+  - id: colony-tiles
+    title: Colony tiles
+    text: &colony-tiles >
+      Place these Colony tiles next to the board, with a white marker on the highlighted **second step** of each track.
+      Titan, Enceladus and Miranda start with their marker on the moon picture: no colony and no trade there until a
+      card that can collect their resource is in play, then the marker moves to the second step.
+    choose: { pool: colony-tiles, count: 5 }
+    when: { expansion: terraforming-mars-colonies-2018, players: { min: 2, max: 3 } }
+
+  - id: colony-tiles-4p
+    title: Colony tiles
+    text: *colony-tiles
+    choose: { pool: colony-tiles, count: 6 }
+    when: { expansion: terraforming-mars-colonies-2018, players: { min: 4, max: 4 } }
+
+  - id: colony-tiles-5p
+    title: Colony tiles
+    text: *colony-tiles
+    choose: { pool: colony-tiles, count: 7 }
+    when: { expansion: terraforming-mars-colonies-2018, players: { min: 5 } }
+
+  - id: colony-tiles-solo
+    title: Colony tiles (solo)
+    text: >
+      These 4 Colony tiles are drawn: keep **3 of them**, chosen while you pick your corporation and cards. Put a white
+      marker on the highlighted second step of each track (Titan, Enceladus and Miranda: on the moon picture until a
+      card that can collect their resource is in play).
+    choose: { pool: colony-tiles, count: 4 }
+    when: { expansion: terraforming-mars-colonies-2018, players: { max: 1 } }
+
+  - id: turmoil
+    title: Turmoil
+    text: |
+      Place the Terraforming Committee board and the Global Event board next to the game board. On Tharsis, cover the
+      Terraformer milestone with the new tile (**TR 26**).
+
+      - Each player puts 1 delegate in the Lobby and their 6 others in the Delegate Reserve. A grey neutral delegate
+        takes the Chairman seat; the others go to the Neutral Reserve.
+      - Shuffle the Global Event deck onto its space. Reveal one card as the **Coming** Global Event: a neutral
+        delegate becomes leader of the party shown top left, which becomes **dominant** (Dominance marker).
+      - Reveal the next card as the **Distant** Global Event and add a neutral delegate to its top-left party (as
+        leader, or as a plain delegate if it is the same party).
+      - Stack the 6 Policy tiles with **Greens** on top: they rule during the first generation.
+      - Shuffle the 16 Turmoil project cards into the project cards, and its corporations into the corporations.
+    when: { expansion: terraforming-mars-turmoil-2019 }
+
+  - id: project-deck
+    title: Project deck
+    text: >
+      Shuffle the project cards into a face-down deck next to the board, leaving room for a discard pile. Shuffle the
+      corporations separately (the Beginner corporations, with a colourless back, stay aside).
+
+  - id: players
+    title: Player components
+    text: >
+      Each player chooses a colour, takes its markers and a player board, and puts a marker on **20** of the TR track.
+
+  - id: starting-production
+    title: Starting production
+    text: Each player puts a marker on **1** of each of the six production tracks of their board.
+    when: { picked: { era: [standard] } }
+
+  - id: first-player
+    title: First player
+    text: The player who most recently won a game of Terraforming Mars takes the first player marker.
+    when: { players: { min: 2 } }
+
+  - id: solo
+    title: Solo game
+    text: |
+      The solo game always uses the **Corporate Era** cards (keep every card and corporation).
+
+      - Start at **TR 14** (the "solo" space), with no starting production. Milestones and awards are not used.
+      - Place **2 neutral cities**, each with a neutral greenery next to it (they raise no oxygen): reveal and discard
+        4 project cards and use their costs. Count the first city's area from the top left, row by row like reading;
+        count the second one backwards from the bottom right. Then count each greenery clockwise around its city,
+        starting top left. Skip illegal areas (ocean areas…). Tharsis Republic still gains M€ production for them.
+      - You have **14 generations** (12 with the Prelude cards; mark it with a gold cube) to complete terraforming.
+    when: { players: { max: 1 } }
+
+  - id: solo-venus
+    title: Solo with Venus Next
+    text: >
+      Your goal also includes the **Venus scale**: all four global parameters must be maxed out by the end of the last
+      generation. In return, you control the World Government Terraforming every generation.
+    when: { expansion: terraforming-mars-venus-next-2017, players: { max: 1 } }
+
+  - id: solo-colonies
+    title: Solo with Colonies
+    text: Lower your M€ production **2 steps** before the game starts.
+    when: { expansion: terraforming-mars-colonies-2018, players: { max: 1 } }
+
+  - id: deal
+    title: Corporations and cards
+    text: >
+      New players each take a **Beginner corporation**: 42 M€ and 10 free project cards as a starting hand. Everyone
+      else is dealt **2 corporations** and **10 project cards**. With expansions, you may deal one corporation from an
+      expansion and one from the rest.
+
+  - id: prelude-deal
+    title: Prelude cards
+    text: Deal **4 Prelude cards** to each player; keep 2 of them for free when choosing your corporation.
+    when: { expansion: terraforming-mars-prelude-2018 }
+
+  - id: starting-hand
+    title: Choose your corporation and starting hand
+    text: >
+      Each player chooses one corporation and which project cards to keep, discarding the rest face down (unused
+      corporations go back in the box). In turn order, reveal your corporation, take its starting M€, resources and
+      production, then pay **3 M€ for each card kept**.
+
+  - id: prelude-play
+    title: Play the Prelude cards
+    text: >
+      In turn order, each player plays their 2 kept Prelude cards (they work like green cards and stay in play) and
+      discards the other 2. All of setup counts as generation 1.
+    when: { expansion: terraforming-mars-prelude-2018 }
+
+  - id: start
+    title: Start of the game
+    text: >
+      Generation 1 skips the player order and research phases (done during setup): the first player begins the action
+      phase.

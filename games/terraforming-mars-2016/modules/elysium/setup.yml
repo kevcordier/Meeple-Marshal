@@ -1,0 +1,12 @@
+# Elysium map (Hellas & Elysium): steps grafted into the setup when it is chosen.
+steps:
+  - id: board
+    title: Elysium board
+    text: |
+      Use the Elysium board instead of Tharsis, with its own milestones and awards:
+
+      - Milestones: Generalist, Specialist, Ecologist, Tycoon, Legend.
+      - Awards: Celebrity, Industrialist, Desert Settler, Estate Dealer, Benefactor.
+
+      Noctis City may go on any legal area; Lava Flows goes on one of the 4 volcanic areas (Arsia Mons, Olympus Mons,
+      Elysium Mons, Hecates Tholus).

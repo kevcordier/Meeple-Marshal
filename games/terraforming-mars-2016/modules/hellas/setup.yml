@@ -1,0 +1,11 @@
+# Hellas map (Hellas & Elysium): steps grafted into the setup when it is chosen.
+steps:
+  - id: board
+    title: Hellas board
+    text: |
+      Use the Hellas board instead of Tharsis, with its own milestones and awards:
+
+      - Milestones: Diversifier, Tactician, Polar Explorer, Energizer, Rim Settler.
+      - Awards: Cultivator, Magnate, Space Baron, Excentric, Contractor.
+
+      Noctis City and Lava Flows lose their placement restrictions (any non-ocean area).

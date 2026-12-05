@@ -1,0 +1,10 @@
+steps:
+  board:
+    title: Spielplan Hellas
+    text: |
+      Verwendet den Hellas-Spielplan statt Tharsis, mit eigenen Meilensteinen und Auszeichnungen:
+
+      - Meilensteine: Diversifizierer, Taktiker, Polarforscher, Energetiker, Randsiedler.
+      - Auszeichnungen: Kultivator, Magnat, Weltraumbaron, Exzentriker, Bauunternehmer.
+
+      Noctis City und Lavaströme verlieren ihre Platzierungsbeschränkung (jedes Nicht-Ozeanfeld).

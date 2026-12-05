@@ -1,0 +1,123 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of generations: the game ends after the generation in which temperature, oxygen and oceans are
+# all maxed out (solo: 14 generations, 12 with Prelude).
+rotateFirstPlayer: true   # the first player marker moves clockwise every generation
+
+turn:
+  - id: player-order
+    title: 1. Player order
+    text: The first player marker moves one player clockwise and the generation marker goes up 1. Skipped in generation 1.
+  - id: research
+    title: 2. Research
+    text: >
+      Each player draws **4 cards** and buys any of them for **3 M€** each; discard the others face down. No hand
+      limit. Skipped in generation 1. Draft variant: pick 1 card and pass the rest, to the left in even generations
+      and to the right in odd ones, until you have 4.
+  - id: action
+    title: 3. Actions
+    text: >
+      In turn order, take **1 or 2 actions**, or pass. A player who passes is out until the next generation; the phase
+      ends when everyone has passed.
+  - id: production
+    title: 4. Production
+    text: >
+      All at once: turn all energy into heat, then gain **M€ = TR + M€ production**, and every other resource equal to
+      its production. Take your markers off used blue-card actions.
+  - id: solar
+    title: 5. Solar phase
+    text: >
+      1) If temperature, oxygen and oceans are all maxed out, the game ends now. 2) Venus Next: the first player, as
+      the World Government, raises one unfinished global parameter by 1 step or places an ocean (no TR, no bonus).
+      3) Colonies: trade fleets come back and every colony marker moves 1 step up.
+    when: { expansion: [terraforming-mars-venus-next-2017, terraforming-mars-colonies-2018, terraforming-mars-turmoil-2019] }
+  - id: turmoil
+    title: Turmoil phase
+    text: >
+      Everyone loses **1 TR**. Resolve the current Global Event (influence counts). The dominant party rules: change
+      the policy, apply its ruling bonus, its leader becomes Chairman (+1 TR), its delegates and the old Chairman go
+      back to the reserves, the Dominance marker moves, refill the lobbies. Then shift the Global Events (with their
+      neutral delegates).
+    when: { expansion: terraforming-mars-turmoil-2019 }
+  - id: game-end
+    title: Game end
+    text: >
+      After the last production, each player in turn order may still turn plants into greeneries (solo: without raising
+      oxygen). Then go to the score sheet.
+
+actions:
+  - id: play-card
+    title: Play a card
+    tag: Action
+    text: >
+      Meet its requirements, pay its cost (steel 2 M€ for building, titanium 3 M€ for space), resolve its effects.
+      Events go face down, green cards stack with their tags visible, blue cards stay with their top visible.
+  - id: blue-card
+    title: Use a blue card action
+    tag: Action
+    text: Pay the cost left of the arrow, take the effect and put a marker on the card. Once per generation per card.
+  - id: greenery
+    title: Plants into greenery
+    tag: Action
+    text: Spend **8 plants** to place a greenery next to your tiles if possible (+1 oxygen, +1 TR).
+  - id: heat
+    title: Heat into temperature
+    tag: Action
+    text: Spend **8 heat** to raise the temperature 1 step (+1 TR).
+  - id: milestone
+    title: Claim a milestone
+    tag: Action
+    text: Meet its condition and pay **8 M€**. 5 VP at the end; only 3 milestones can be claimed in the game.
+  - id: award
+    title: Fund an award
+    tag: Action
+    text: Pay **8, 14 then 20 M€** for the 1st, 2nd and 3rd award funded. The leader at the end wins it, not the funder.
+  - id: trade
+    title: Trade with a colony
+    tag: Action
+    text: >
+      Pay **9 M€, 3 energy or 3 titanium** and send your fleet to a free Colony tile: take the income shown by its
+      marker, colony owners take their colony bonus, then the marker drops back next to the colonies.
+    when: { expansion: terraforming-mars-colonies-2018 }
+  - id: lobby
+    title: Lobby
+    tag: Action
+    text: >
+      Put a delegate in a party: free from the Lobby, **5 M€** from your reserve. More delegates than the party leader
+      makes you the leader.
+    when: { expansion: terraforming-mars-turmoil-2019 }
+  - id: sell-patents
+    title: Sell patents
+    tag: Standard project
+    text: Discard any number of cards from your hand for 1 M€ each.
+  - id: power-plant
+    title: Power plant
+    tag: Standard project
+    text: "**11 M€**: +1 energy production."
+  - id: asteroid
+    title: Asteroid
+    tag: Standard project
+    text: "**14 M€**: +1 temperature step (+1 TR)."
+  - id: aquifer
+    title: Aquifer
+    tag: Standard project
+    text: "**18 M€**: place an ocean tile (+1 TR and placement bonus)."
+  - id: greenery-project
+    title: Greenery
+    tag: Standard project
+    text: "**23 M€**: place a greenery tile (+1 oxygen, +1 TR and placement bonus)."
+  - id: city
+    title: City
+    tag: Standard project
+    text: "**25 M€**: place a city tile (placement bonus) and +1 M€ production."
+  - id: air-scrapping
+    title: Air scrapping
+    tag: Standard project
+    text: "**15 M€**: +1 Venus step (+1 TR)."
+    when: { expansion: terraforming-mars-venus-next-2017 }
+  - id: colony
+    title: Build colony
+    tag: Standard project
+    text: >
+      **17 M€**: put your marker on the lowest free colony spot of a Colony tile and take its placement bonus. Max
+      3 colonies per tile, 1 per player.
+    when: { expansion: terraforming-mars-colonies-2018 }

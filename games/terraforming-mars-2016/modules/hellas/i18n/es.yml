@@ -1,0 +1,10 @@
+steps:
+  board:
+    title: Tablero Hellas
+    text: |
+      Usad el tablero Hellas en lugar de Tharsis, con sus propios hitos y recompensas:
+
+      - Hitos: Diversificador, Táctico, Explorador polar, Energizador, Colono del borde.
+      - Recompensas: Cultivador, Magnate, Barón espacial, Excéntrico, Contratista.
+
+      Noctis City y Flujos de lava pierden sus restricciones de colocación (cualquier casilla que no sea de océano).

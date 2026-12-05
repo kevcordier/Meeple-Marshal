@@ -1,0 +1,11 @@
+steps:
+  board:
+    title: Tablero Elysium
+    text: |
+      Usad el tablero Elysium en lugar de Tharsis, con sus propios hitos y recompensas:
+
+      - Hitos: Generalista, Especialista, Ecologista, Magnate industrial, Leyenda.
+      - Recompensas: Celebridad, Industrial, Colono del desierto, Agente inmobiliario, Benefactor.
+
+      Noctis City puede ir en cualquier casilla válida; Flujos de lava va en una de las 4 zonas volcánicas (Arsia Mons,
+      Olympus Mons, Elysium Mons, Hecates Tholus).

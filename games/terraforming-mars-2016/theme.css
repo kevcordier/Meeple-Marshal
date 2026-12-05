@@ -1,0 +1,6 @@
+[data-game='terraforming-mars-2016'] {
+  --game-accent: #a8361c;           /* Martian rust red */
+  --game-accent-contrast: #fff6ee;
+  --game-surface: #f6e9df;          /* dusty sand */
+  --game-font-title: 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+}

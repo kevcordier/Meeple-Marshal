@@ -1,0 +1,144 @@
+# Deutsche Übersetzung: nur Texte, nach den IDs der englischen Dateien.
+name: Terraforming Mars
+description: >
+  Riesige Konzerne wetteifern darum, den Mars bewohnbar zu machen. Kauft und
+  spielt Projektkarten, baut eure Produktion aus, erhöht Temperatur,
+  Sauerstoff und Ozeane und setzt Städte und Grünflächen auf den roten
+  Planeten. Wer am erfolgreichsten terraformt, gewinnt.
+  Von Jacob Fryxelius (FryxGames, 2016).
+expansions:
+  terraforming-mars-hellas-elysium-2017: Hellas & Elysium
+  terraforming-mars-venus-next-2017: Venus Next
+  terraforming-mars-prelude-2018: Prelude
+  terraforming-mars-colonies-2018: Kolonien
+  terraforming-mars-turmoil-2019: Turmoil
+
+setup:
+  pools:
+    maps:
+      tharsis: { name: Tharsis, description: "Die Karte auf dem Spielplan des Grundspiels." }
+      hellas: { name: Hellas, description: "Südpol und Hellas-Meer: Wärmeboni und ein Polfeld, das einen zusätzlichen Ozean bringt." }
+      elysium: { name: Elysium, description: "Westlich von Tharsis, vom Olympus Mons bis zum Elysium Mons: vier Vulkanfelder, keine Sonderboni." }
+    era:
+      standard: { name: Standardspiel, description: "Für neue Spielende empfohlen: alle beginnen mit 1 Produktion jeder Ressource." }
+      corporate-era: { name: Konzern-Ära, description: "Erweitertes Spiel: fügt die Karten der Konzern-Ära und 2 Konzerne hinzu, keine Startproduktion." }
+    colony-tiles:
+      callisto: { name: Kallisto }
+      ceres: { name: Ceres }
+      enceladus: { name: Enceladus, description: "Anfangs geschlossen: ihr Marker bleibt auf dem Mondbild, bis eine Karte im Spiel ist, die Mikroben sammeln kann." }
+      europa: { name: Europa }
+      ganymede: { name: Ganymed }
+      io: { name: Io }
+      luna: { name: Luna }
+      miranda: { name: Miranda, description: "Anfangs geschlossen: ihr Marker bleibt auf dem Mondbild, bis eine Karte im Spiel ist, die Tiere sammeln kann." }
+      pluto: { name: Pluto }
+      titan: { name: Titan, description: "Anfangs geschlossen: ihr Marker bleibt auf dem Mondbild, bis eine Karte im Spiel ist, die Schwebekörper sammeln kann." }
+      triton: { name: Triton }
+  steps:
+    board:
+      title: Spielplan
+      text: >
+        Legt den Spielplan in die Tischmitte. Stapelt die **9 Ozeanplättchen** auf ihr Feld, setzt den
+        Temperaturmarker auf **-30 °C**, den Sauerstoffmarker auf **0 %** und den Generationsmarker auf **1** der TW-Leiste.
+    map: { title: Karte, text: "Spielt auf dieser Karte. Hellas und Elysium sind eigene Spielpläne, die Tharsis ersetzen, mit eigenen Meilensteinen und Auszeichnungen." }
+    supply: { title: Vorrat, text: "Legt die Ressourcenwürfel (Bronze = 1, Silber = 5, Gold = 10) und die übrigen Grünflächen-, Stadt- und Sonderplättchen für alle erreichbar bereit." }
+    era: { title: Spielmodus, text: "Wählt zwischen dem Standardspiel und dem erweiterten Spiel Konzern-Ära (länger, auf Wirtschaft und Technologie ausgerichtet; nicht für die erste Partie empfohlen)." }
+    standard-cards: { title: Karten der Konzern-Ära entfernen, text: "Nehmt alle Karten mit dem rot-weißen Symbol der Konzern-Ära unten links aus den Projektkarten und den Konzernen (2) heraus und legt sie in die Schachtel zurück." }
+    venus:
+      title: Venus Next
+      text: >
+        Legt den Venus-Spielplan neben den Spielplan, mit einem weißen Marker auf **0 %** der Venus-Leiste. Legt das
+        Plättchen **Schwebeherr** über die Überschrift der Meilensteine und das Plättchen **Venusfreund** über die der
+        Auszeichnungen. Mischt die 49 Venus-Projektkarten und die 5 Venus-Konzerne in ihre Stapel.
+    prelude: { title: Prelude, text: "Mischt die 7 Prelude-Projektkarten in die Projektkarten und die 5 Prelude-Konzerne in die Konzerne. Mischt die **35 Prelude-Karten** zu einem eigenen Stapel." }
+    colonies: { title: Kolonien, text: "Legt das Handelsflotten-Plättchen neben den Spielplan; alle stellen eine Flotte mit einem ihrer Marker darin darauf. Mischt die Projektkarten und Konzerne von Kolonien in ihre Stapel." }
+    colony-tiles: &colony-tiles
+      title: Kolonieplättchen
+      text: >
+        Legt diese Kolonieplättchen neben den Spielplan, mit einem weißen Marker auf dem hervorgehobenen **zweiten
+        Feld** jeder Leiste. Titan, Enceladus und Miranda beginnen mit ihrem Marker auf dem Mondbild: keine Kolonie und
+        kein Handel, bis eine Karte im Spiel ist, die ihre Ressource sammeln kann; dann rückt der Marker aufs zweite Feld.
+    colony-tiles-4p: *colony-tiles
+    colony-tiles-5p: *colony-tiles
+    colony-tiles-solo:
+      title: Kolonieplättchen (Solo)
+      text: >
+        Diese 4 Kolonieplättchen werden gezogen: behalte **3 davon**, gewählt zusammen mit deinem Konzern und deinen
+        Karten. Weißer Marker auf das zweite Feld jeder Leiste (Titan, Enceladus und Miranda: auf das Mondbild, bis
+        eine Karte im Spiel ist, die ihre Ressource sammeln kann).
+    turmoil:
+      title: Turmoil
+      text: |
+        Legt den Plan des Terraforming-Komitees und den Plan der globalen Ereignisse neben den Spielplan. Auf Tharsis
+        deckt ihr den Meilenstein Terraformer mit dem neuen Plättchen ab (**TW 26**).
+
+        - Alle stellen 1 Delegierten in die Lobby und ihre 6 anderen in ihren Delegiertenvorrat. Ein grauer neutraler
+          Delegierter nimmt den Vorsitz ein; die übrigen kommen in den neutralen Vorrat.
+        - Mischt die globalen Ereignisse auf ihr Feld. Deckt eine Karte als **kommendes** Ereignis auf: ein neutraler
+          Delegierter wird Anführer der oben links gezeigten Partei, die **dominant** wird (Dominanzmarker).
+        - Deckt die nächste Karte als **fernes** Ereignis auf und setzt einen neutralen Delegierten in ihre Partei oben
+          links (als Anführer oder, bei derselben Partei, als einfachen Delegierten).
+        - Stapelt die 6 Richtlinienplättchen mit den **Grünen** oben: sie regieren in der ersten Generation.
+        - Mischt die 16 Turmoil-Projektkarten in die Projektkarten und seine Konzerne in die Konzerne.
+    project-deck: { title: Projektstapel, text: "Mischt die Projektkarten zu einem verdeckten Stapel neben dem Spielplan und lasst Platz für einen Ablagestapel. Mischt die Konzerne getrennt (die Einsteiger-Konzerne mit farbloser Rückseite bleiben beiseite)." }
+    players: { title: Spielmaterial, text: "Alle wählen eine Farbe, nehmen deren Marker und ein Spielertableau und setzen einen Marker auf **20** der TW-Leiste." }
+    starting-production: { title: Startproduktion, text: "Alle setzen einen Marker auf **1** jeder der sechs Produktionsleisten ihres Tableaus." }
+    first-player: { title: Startspieler, text: "Wer zuletzt eine Partie Terraforming Mars gewonnen hat, nimmt den Startspielermarker." }
+    solo:
+      title: Solospiel
+      text: |
+        Das Solospiel verwendet immer die Karten der **Konzern-Ära** (behalte alle Karten und Konzerne).
+
+        - Beginne mit **TW 14** (Feld „Solo“), ohne Startproduktion. Keine Meilensteine und keine Auszeichnungen.
+        - Setze **2 neutrale Städte**, jede mit einer angrenzenden neutralen Grünfläche (ohne Sauerstoffanstieg): decke
+          4 Projektkarten auf, wirf sie ab und nutze ihre Kosten. Zähle das Feld der ersten Stadt von oben links Zeile
+          für Zeile wie beim Lesen; die zweite rückwärts von unten rechts. Zähle dann jede Grünfläche im Uhrzeigersinn
+          um ihre Stadt, oben links beginnend. Überspringe unzulässige Felder (Ozeanfelder …). Tharsis Republic erhält
+          trotzdem M€-Produktion für diese Städte.
+        - Du hast **14 Generationen** (12 mit den Prelude-Karten; markiere es mit einem Goldwürfel), um das Terraforming abzuschließen.
+    solo-venus: { title: Solo mit Venus Next, text: "Dein Ziel umfasst auch die **Venus-Leiste**: alle vier globalen Parameter müssen am Ende der letzten Generation ausgereizt sein. Dafür steuerst du in jeder Generation das Terraforming der Weltregierung." }
+    solo-colonies: { title: Solo mit Kolonien, text: "Senke deine M€-Produktion vor Spielbeginn um **2 Stufen**." }
+    deal: { title: Konzerne und Karten, text: "Neue Spielende nehmen je einen **Einsteiger-Konzern**: 42 M€ und 10 kostenlose Projektkarten als Starthand. Alle anderen erhalten **2 Konzerne** und **10 Projektkarten**. Mit Erweiterungen könnt ihr einen Erweiterungskonzern und einen anderen austeilen." }
+    prelude-deal: { title: Prelude-Karten, text: "Teilt allen **4 Prelude-Karten** aus; behaltet bei der Konzernwahl 2 davon kostenlos." }
+    starting-hand: { title: Konzern und Starthand wählen, text: "Alle wählen einen Konzern und die Projektkarten, die sie behalten, und werfen den Rest verdeckt ab (ungenutzte Konzerne zurück in die Schachtel). Deckt in Spielreihenfolge euren Konzern auf, nehmt dessen Start-M€, Ressourcen und Produktion und bezahlt dann **3 M€ pro behaltener Karte**." }
+    prelude-play: { title: Prelude-Karten spielen, text: "In Spielreihenfolge spielen alle ihre 2 behaltenen Prelude-Karten (sie wirken wie grüne Karten und bleiben im Spiel) und werfen die anderen 2 ab. Der ganze Aufbau zählt als Generation 1." }
+    start: { title: Spielbeginn, text: "Generation 1 überspringt die Phasen Spielreihenfolge und Forschung (beim Aufbau erledigt): der Startspieler beginnt die Aktionsphase." }
+
+score:
+  categories:
+    tr: { label: Terraformwert, hint: "Dein End-TW: deine Grundpunkte" }
+    awards: { label: Auszeichnungen, hint: "5 SP pro gewonnener Auszeichnung, 2 SP pro zweitem Platz (kein zweiter Platz zu zweit). Gleichstände sind freundlich" }
+    milestones: { label: Meilensteine, hint: "Anzahl beanspruchter Meilensteine: je 5 SP" }
+    greeneries: { label: Grünflächen, hint: "1 SP pro eigener Grünfläche" }
+    cities: { label: Städte, hint: "1 SP pro angrenzender Grünfläche an jeder deiner Städte, egal wem sie gehört (Hauptstadt: auch ihre Ozean-SP)" }
+    cards: { label: Karten, hint: "SP deiner gespielten Karten, Ereignisse inklusive: zuerst Ressourcen auf Karten, dann der Rest" }
+    turmoil: { label: Parteianführer und Vorsitz, hint: "1 SP pro eigenem Parteianführer und 1 SP für den Vorsitz" }
+    megacredits: { label: Übrige M€ (Gleichstand), hint: "Nur für den Gleichstand, keine Punkte: übrige M€ auf deinem Tableau" }
+  tiebreakRule: Bei Gleichstand gewinnt, wer davon die meisten **M€** übrig hat.
+
+play:
+  turn:
+    player-order: { title: 1. Spielreihenfolge, text: "Der Startspielermarker wandert im Uhrzeigersinn weiter und der Generationsmarker rückt 1 vor. Entfällt in Generation 1." }
+    research: { title: 2. Forschung, text: "Alle ziehen **4 Karten** und kaufen beliebig viele davon für je **3 M€**; die anderen werden verdeckt abgeworfen. Kein Handkartenlimit. Entfällt in Generation 1. Draft-Variante: 1 Karte behalten und den Rest weitergeben, in geraden Generationen nach links, in ungeraden nach rechts, bis du 4 hast." }
+    action: { title: 3. Aktionen, text: "In Spielreihenfolge **1 oder 2 Aktionen** ausführen oder passen. Wer passt, ist bis zur nächsten Generation raus; die Phase endet, wenn alle gepasst haben." }
+    production: { title: 4. Produktion, text: "Alle gleichzeitig: alle Energie wird zu Wärme, dann erhaltet ihr **M€ = TW + M€-Produktion** und jede andere Ressource gemäß ihrer Produktion. Nehmt eure Marker von genutzten Aktionen blauer Karten." }
+    solar: { title: 5. Sonnenphase, text: "1) Sind Temperatur, Sauerstoff und Ozeane alle ausgereizt, endet das Spiel. 2) Venus Next: der Startspieler erhöht als Weltregierung einen nicht ausgereizten globalen Parameter um 1 Stufe oder legt einen Ozean (kein TW, kein Bonus). 3) Kolonien: die Flotten kehren zurück und jeder Kolonie-Marker rückt 1 Feld hoch." }
+    turmoil: { title: Turmoil-Phase, text: "Alle verlieren **1 TW**. Handelt das aktuelle globale Ereignis ab (Einfluss zählt). Die dominante Partei regiert: Richtlinie wechseln, ihren Bonus anwenden, ihr Anführer wird Vorsitz (+1 TW), ihre Delegierten und der alte Vorsitz kehren in die Vorräte zurück, der Dominanzmarker wandert, Lobbys auffüllen. Dann die globalen Ereignisse weiterschieben (mit ihren neutralen Delegierten)." }
+    game-end: { title: Spielende, text: "Nach der letzten Produktion dürfen alle in Spielreihenfolge noch Pflanzen in Grünflächen umwandeln (solo: ohne Sauerstoffanstieg). Dann geht es zum Wertungsblatt." }
+  actions:
+    play-card: { title: Karte spielen, tag: Aktion, text: "Erfülle ihre Voraussetzungen, bezahle ihre Kosten (Stahl 2 M€ für Gebäude, Titan 3 M€ für Raumfahrt), handle ihre Effekte ab. Ereignisse kommen verdeckt weg, grüne Karten werden mit sichtbaren Symbolen gestapelt, blaue liegen mit sichtbarem oberem Teil aus." }
+    blue-card: { title: Aktion einer blauen Karte, tag: Aktion, text: "Bezahle die Kosten links vom Pfeil, nimm den Effekt und lege einen Marker auf die Karte. Einmal pro Generation und Karte." }
+    greenery: { title: Pflanzen zu Grünfläche, tag: Aktion, text: "Gib **8 Pflanzen** aus, um möglichst neben deinen Plättchen eine Grünfläche zu legen (+1 Sauerstoff, +1 TW)." }
+    heat: { title: Wärme zu Temperatur, tag: Aktion, text: "Gib **8 Wärme** aus, um die Temperatur um 1 Stufe zu erhöhen (+1 TW)." }
+    milestone: { title: Meilenstein beanspruchen, tag: Aktion, text: "Erfülle seine Bedingung und bezahle **8 M€**. 5 SP am Ende; nur 3 Meilensteine können im Spiel beansprucht werden." }
+    award: { title: Auszeichnung finanzieren, tag: Aktion, text: "Bezahle **8, 14, dann 20 M€** für die 1., 2. und 3. finanzierte Auszeichnung. Am Ende gewinnt sie, wer vorne liegt, nicht wer sie finanziert hat." }
+    trade: { title: Mit einer Kolonie handeln, tag: Aktion, text: "Bezahle **9 M€, 3 Energie oder 3 Titan** und schicke deine Flotte zu einem freien Kolonieplättchen: nimm das vom Marker angezeigte Einkommen, die Kolonie-Besitzer erhalten ihren Koloniebonus, dann fällt der Marker zurück bis neben die Kolonien." }
+    lobby: { title: Lobbyarbeit, tag: Aktion, text: "Setze einen Delegierten in eine Partei: kostenlos aus der Lobby, **5 M€** aus deinem Vorrat. Mehr Delegierte als der Anführer machen dich zum Anführer." }
+    sell-patents: { title: Patente verkaufen, tag: Standardprojekt, text: "Wirf beliebig viele Handkarten ab, je 1 M€." }
+    power-plant: { title: Kraftwerk, tag: Standardprojekt, text: "**11 M€**: +1 Energieproduktion." }
+    asteroid: { title: Asteroid, tag: Standardprojekt, text: "**14 M€**: +1 Temperaturstufe (+1 TW)." }
+    aquifer: { title: Grundwasser, tag: Standardprojekt, text: "**18 M€**: lege ein Ozeanplättchen (+1 TW und Platzierungsbonus)." }
+    greenery-project: { title: Grünfläche, tag: Standardprojekt, text: "**23 M€**: lege eine Grünfläche (+1 Sauerstoff, +1 TW und Platzierungsbonus)." }
+    city: { title: Stadt, tag: Standardprojekt, text: "**25 M€**: lege ein Stadtplättchen (Platzierungsbonus) und +1 M€-Produktion." }
+    air-scrapping: { title: Luftabschöpfung, tag: Standardprojekt, text: "**15 M€**: +1 Venusstufe (+1 TW)." }
+    colony: { title: Kolonie gründen, tag: Standardprojekt, text: "**17 M€**: setze deinen Marker auf das niedrigste freie Koloniefeld eines Kolonieplättchens und nimm dessen Bonus. Max. 3 Kolonien pro Plättchen, 1 pro Person." }

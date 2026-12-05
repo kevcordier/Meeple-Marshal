@@ -1,0 +1,10 @@
+steps:
+  board:
+    title: Plateau Hellas
+    text: |
+      Utilisez le plateau Hellas à la place de Tharsis, avec ses propres objectifs et récompenses :
+
+      - Objectifs : Diversificateur, Tacticien, Explorateur polaire, Énergiseur, Colon de la bordure.
+      - Récompenses : Cultivateur, Magnat, Baron de l'espace, Excentrique, Entrepreneur.
+
+      Noctis City et Coulées de lave perdent leurs restrictions de placement (toute case hors océan).

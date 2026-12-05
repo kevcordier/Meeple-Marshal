@@ -1,0 +1,11 @@
+steps:
+  board:
+    title: Plateau Elysium
+    text: |
+      Utilisez le plateau Elysium à la place de Tharsis, avec ses propres objectifs et récompenses :
+
+      - Objectifs : Généraliste, Spécialiste, Écologiste, Magnat industriel, Légende.
+      - Récompenses : Célébrité, Industriel, Colon du désert, Agent immobilier, Bienfaiteur.
+
+      Noctis City peut aller sur toute case autorisée ; Coulées de lave va sur l'une des 4 zones volcaniques (Arsia
+      Mons, Olympus Mons, Elysium Mons, Hecates Tholus).

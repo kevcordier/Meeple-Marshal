@@ -1,0 +1,13 @@
+# Follows the official score pad: TR, awards, milestones, game board (greeneries, cities), cards.
+categories:
+  - { id: tr, label: Terraform rating, hint: "Your final TR: your base score" }
+  - { id: awards, label: Awards, hint: "5 VP per award won, 2 VP per second place (no second place at 2 players). Ties are friendly" }
+  - { id: milestones, label: Milestones, multiplier: 5, hint: "Number of milestones you claimed: 5 VP each" }
+  - { id: greeneries, label: Greenery tiles, hint: "1 VP per greenery tile you own" }
+  - { id: cities, label: Cities, hint: "1 VP per greenery next to each of your cities, whoever owns it (Capital: also its ocean VP)" }
+  - { id: cards, label: Cards, hint: "VP on your played cards, events included: resources on cards first, then the rest" }
+  - { id: turmoil, label: Party leaders and Chairman, expansion: terraforming-mars-turmoil-2019, hint: "1 VP for each party leader you own, and 1 VP if you hold the Chairman" }
+  - { id: megacredits, label: M€ left (tiebreaker), multiplier: 0, hint: "Tiebreaker only, no points: M€ left on your board" }
+tiebreakers: [megacredits]
+tiebreakRule: The tied player with the most **M€** left wins.
+lowestWins: false

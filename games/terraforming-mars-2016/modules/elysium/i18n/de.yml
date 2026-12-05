@@ -1,0 +1,11 @@
+steps:
+  board:
+    title: Spielplan Elysium
+    text: |
+      Verwendet den Elysium-Spielplan statt Tharsis, mit eigenen Meilensteinen und Auszeichnungen:
+
+      - Meilensteine: Generalist, Spezialist, Ökologe, Tycoon, Legende.
+      - Auszeichnungen: Berühmtheit, Industrieller, Wüstensiedler, Immobilienmakler, Wohltäter.
+
+      Noctis City darf auf jedes zulässige Feld; Lavaströme kommt auf eines der 4 Vulkanfelder (Arsia Mons, Olympus
+      Mons, Elysium Mons, Hecates Tholus).
