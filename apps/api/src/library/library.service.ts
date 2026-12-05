@@ -797,6 +797,14 @@ export class LibraryService implements OnModuleInit {
     return this.get(key, locale);
   }
 
+  /** Counts an opening of the page of game `id` in its popularity; 404 unless `id` is a game of the `games` table */
+  async recordView(id: string): Promise<void> {
+    await this.catalogSync;
+    const [row] = await this.store.findGames({ slugs: [id] });
+    if (row?.kind !== 'game') throw new AppException(HttpStatus.NOT_FOUND, 'gameNotFound', { slug: id });
+    await this.popularity.record('view', [id]);
+  }
+
   /** Marks a game (any `games` row of kind `game` with a game id, owned or not) as a favourite, or unmarks it */
   async setFavorite(username: string, id: string, favorite: boolean, locale?: Locale): Promise<Library> {
     await this.catalogSync;

@@ -766,6 +766,15 @@ describe('LibraryService', () => {
     await expect(service.setFavorite('kevin', 'nope', true)).rejects.toMatchObject({ key: 'gameNotFound', status: 404 });
   });
 
+  it('records a page view only for a game of the games table', async () => {
+    const { games, service, popularity } = setup();
+    await service.syncCatalog(games.all());
+    await service.recordView(slug);
+    await expect(service.recordView('made-up-1999')).rejects.toMatchObject({ key: 'gameNotFound', status: 404 });
+    await expect(service.recordView(exp)).rejects.toMatchObject({ key: 'gameNotFound' });
+    expect((await popularity.scores('all')).entries.map((e) => [e.id, e.views])).toEqual([[slug, 1]]);
+  });
+
   it('keeps every change of concurrent favourite and manual updates', async () => {
     const { games, service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 })]);
     await service.syncCatalog(games.all());

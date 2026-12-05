@@ -97,7 +97,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
   The BGG rank is not part of the score; the web uses it only to break ties of the popularity sort (ADR-027).
 - **Files**: `apps/api/src/popularity`, `apps/api/src/compact-popularity.ts`, `packages/shared/src/popularity.ts`;
   web: the "Popularity" sort of `GameBrowser.svelte`, the page view sent by `routes/games/[slug]/+page.svelte`.
-- **Routes**: `GET /api/popularity?period=week|month|all`, `POST /api/popularity/:id/view`.
+- **Routes**: `GET /api/popularity?period=week|month|all`, `POST /api/games/:id/view`.
 - **Tables**: `game_events` (append-only, no owner key), `game_event_totals` (events folded by
   `pnpm db:compact-popularity`: events older than 30 days are summed per game and kind, then deleted).
 - **Depends on**: nothing. Library (games added by hand or newly owned on BGG) and Scores & stats (plays) record

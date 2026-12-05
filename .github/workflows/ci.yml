@@ -39,7 +39,7 @@ jobs:
       id-token: write
     env:
       REGION: europe-west1
-      IMG: europe-west1-docker.pkg.dev/ultimate-boardgame-companion/meeple-marshal
+      IMG: europe-west1-docker.pkg.dev/ultimate-boardgame-companion/ubc
     steps:
       - uses: actions/checkout@v4
       - uses: google-github-actions/auth@v2
@@ -53,10 +53,10 @@ jobs:
           docker build -f apps/web/Dockerfile -t $IMG/web:$GITHUB_SHA .
           docker push $IMG/api:$GITHUB_SHA
           docker push $IMG/web:$GITHUB_SHA
-      # Env vars and secrets stay as set on the services
+      # Env vars, secrets and network settings stay as set on the services; one API instance (in-memory state)
       - run: |
-          gcloud run deploy meeple-marshal-api --image $IMG/api:$GITHUB_SHA --region $REGION --quiet
-          gcloud run deploy meeple-marshal-web --image $IMG/web:$GITHUB_SHA --region $REGION --quiet
-          gcloud run jobs update meeple-marshal-compact-popularity --image $IMG/api:$GITHUB_SHA --region $REGION --quiet
+          gcloud run deploy ubc-api --image $IMG/api:$GITHUB_SHA --region $REGION --max-instances 1 --quiet
+          gcloud run deploy ubc-web --image $IMG/web:$GITHUB_SHA --region $REGION --quiet
+          gcloud run jobs update ubc-compact-popularity --image $IMG/api:$GITHUB_SHA --region $REGION --quiet
       - name: Smoke test (web relay → API)
-        run: curl -fsS "$(gcloud run services describe meeple-marshal-web --region $REGION --format='value(status.url)')/api/health"
+        run: curl -fsS "$(gcloud run services describe ubc-web --region $REGION --format='value(status.url)')/api/health"

@@ -143,5 +143,5 @@ export const api = (f: Fetch = fetch) => ({
 	/** Popularity scores of the games over a rolling window (games with at least one event) */
 	popularity: (period: PopularityPeriod) => call<PopularityScores>(f, `/popularity?period=${u(period)}`),
 	/** Counts an opening of a game page in its popularity */
-	trackView: (id: string) => call<void>(f, `/popularity/${u(id)}/view`, { method: 'POST' })
+	trackView: (id: string) => call<void>(f, `/games/${u(id)}/view`, { method: 'POST' })
 });

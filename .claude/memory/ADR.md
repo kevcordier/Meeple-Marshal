@@ -766,3 +766,12 @@
   discards it (after a confirm) without recording a play. The game list gets a "Favorites" filter and badges.
 - Consequences: + favourites and manual ownership work for every game. − a database needs `pnpm db:push` for the new
   column (additive, no data move); favourites of a game that later loses its row stay in the list until unmarked.
+
+### ADR-048 — Internal-only API, one API instance
+- Context: the API was reachable on its own Cloud Run URL, so the client IP it reads from `X-Forwarded-For` could be
+  forged; its throttles, BGG queue and import jobs are per process.
+- Decision: the API service has `--ingress internal` and `--max-instances 1`; the web reaches it through Direct VPC
+  egress. Popularity views are recorded by `POST /api/games/:id/view` for known games only.
+- Consequences: + the per-IP sign-in limit holds, no state split between instances. − one API instance caps the
+  throughput (enough for the expected load; move the in-memory state to Postgres before raising it); the web needs the
+  VPC setup; the `TRUST_PROXY` hop count must be checked again after the network change.

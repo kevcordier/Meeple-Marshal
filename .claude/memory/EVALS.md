@@ -1123,3 +1123,16 @@
   (`three-players`, Lords/Warriors/Kings steps, base `guide` / `elven-rings` replaced by their Lords versions).
 - pnpm build ✅ · pnpm test ✅ (309) · pnpm check ✅ (0 errors, 2 pre-existing warnings). No API code touched (no e2e).
 - Not checked: the game pages in a browser; de/es terminology against the official German/Spanish rulebooks.
+
+### 2026-12-05 — Audit fixes 1–3 (BLK-034): internal API, one instance, popularity views for known games
+- `pnpm build`: OK. `pnpm test`: 25 files, 310 tests passed (new: `recordView` only for a `games` row of kind game).
+- `pnpm check`: 0 errors, 2 existing warnings (GameBrowser.svelte unused CSS).
+- `pnpm --filter api test:e2e`: 19 passed (view route moved to `POST /api/games/:id/view`, unknown id → 404).
+- `pnpm --filter api lint`: clean.
+- Not verified: the Cloud Run changes (ingress internal, Direct VPC egress, `--max-instances 1`) are docs/CI only, not
+  applied to the live services; the `TRUST_PROXY` hop count behind the VPC path is unchecked.
+
+### 2026-12-05 — GCP network settings applied, temporary IP log (BLK-036)
+- Live: `ubc-web` on Direct VPC egress (revision 00004), `ubc-api` with ingress internal and max 1 instance
+  (revisions 00009/00010). Direct API URLs answer 404; `/api/health` and `/api/games` through the web answer 200.
+- Temporary log added; build OK, 310 tests, check 0 errors, 19 e2e, lint clean. `TRUST_PROXY` not checked yet.

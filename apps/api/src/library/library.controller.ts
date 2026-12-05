@@ -117,6 +117,13 @@ export class CatalogController {
     return this.library.addRelation(id, body, locale);
   }
 
+  /** A game page was opened (the "searched" popularity signal); 404 for an id that is not a game */
+  @Post(':id/view')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async view(@Param('id') id: string): Promise<void> {
+    await this.library.recordView(id);
+  }
+
   @Get(':slug')
   detail(@Param('slug') slug: string, @Lang() locale: Locale) {
     return this.library.catalogDetail(slug, locale);

@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Ip, Post, Res } from '@nestjs/common';
+import { Body, Controller, Headers, HttpCode, HttpStatus, Ip, Logger, Post, Res } from '@nestjs/common';
 import { isSafeNext, type Locale } from '@meeple-marshal/shared';
 import type { Response } from 'express';
 import { z } from 'zod';
@@ -16,12 +16,21 @@ const verifyBody = z.object({ token: z.string().min(16).max(128) });
 
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(private readonly auth: AuthService) {}
 
   /** Always 204: the answer does not tell whether the address has an account */
   @Post('link')
   @HttpCode(HttpStatus.NO_CONTENT)
-  link(@Body(new ZodPipe(linkBody)) body: z.infer<typeof linkBody>, @Lang() locale: Locale, @Ip() ip: string) {
+  link(
+    @Body(new ZodPipe(linkBody)) body: z.infer<typeof linkBody>,
+    @Lang() locale: Locale,
+    @Ip() ip: string,
+    @Headers('x-forwarded-for') forwardedFor?: string,
+  ) {
+    // TEMPORARY (BLK-036): shows which address TRUST_PROXY picks behind the VPC path; remove once checked
+    this.logger.log(`sign-in link: client ip ${ip}, x-forwarded-for ${forwardedFor ?? '-'}`);
     return this.auth.requestLink(body.email, locale, body.next, ip);
   }
 

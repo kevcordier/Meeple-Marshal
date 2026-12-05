@@ -277,3 +277,16 @@
 - Fix: `COPY --chown=node games /app/games` in `apps/api/Dockerfile`.
 - Lesson: git does not keep read permissions, but `docker build` copies the local working tree with its modes; for a
   non-root container, own (or chmod) what it reads. After a deploy, check the API log line "N game(s) loaded".
+
+### LRN-034 — Close the API to the internet, one instance, views only for known games ([BLK-034](BLOCKERS.md))
+- Fix: `docs/DEPLOY-GCP.md`: API deployed with `--ingress internal --max-instances 1`, web with Direct VPC egress
+  (`--network default --subnet default --vpc-egress all-traffic`, Private Google Access on the subnet); the `deploy`
+  job keeps `--max-instances 1`. The view route moved to `POST /api/games/:id/view` (`LibraryService.recordView`): 404
+  unless the id is a `games` row of kind `game` (PopularityModule cannot reach the library store without a cycle).
+- Lesson: an IP read from `X-Forwarded-For` is only as trusted as the only path to the service; any in-memory state
+  needs the platform to run one process; an anonymous write must be checked against data we already have.
+
+### LRN-035 — Deployed resource names are not renamed with the code ([BLK-035](BLOCKERS.md))
+- Fix: `ubc-*` names and the `ubc` image repository back in `ci.yml` and DEPLOY-GCP.md, with a note saying why.
+- Lesson: a rename stops at what lives outside the repo; check `gcloud run services list` before changing a name the
+  deploy job uses.

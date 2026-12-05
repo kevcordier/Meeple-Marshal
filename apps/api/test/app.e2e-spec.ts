@@ -320,8 +320,9 @@ describe('API (e2e)', () => {
     };
     const before = await score();
 
-    await request(server).post(`/api/popularity/${slug}/view`).expect(204);
-    await request(server).post('/api/popularity/Not_An_Id/view').expect(400);
+    await request(server).post(`/api/games/${slug}/view`).expect(204);
+    // An id that is not a game of the catalogue is not recorded
+    await request(server).post('/api/games/not-a-game-1999/view').expect(404);
     await request(server).put(`/api/library/popular-user/games/${slug}`).send({ owned: true }).expect(200);
     await request(server)
       .post('/api/plays/popular-user')

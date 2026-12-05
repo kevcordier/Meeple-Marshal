@@ -105,7 +105,7 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 | DELETE | `/api/plays/:username/:id` | Delete a play |
 | GET | `/api/plays/:username/stats?game=` | Per-game stats: plays, play time, high score, wins/best/average per player |
 | GET | `/api/popularity?period=week\|month\|all` | Popularity scores (play ×5, library add ×3, page view ×1) over the last 7 days, 30 days or all time; games with at least one event, highest first |
-| POST | `/api/popularity/:id/view` | Counts an opening of the page of game `:id` (204) |
+| POST | `/api/games/:id/view` | Counts an opening of the page of game `:id` in its popularity (204; 404 when `:id` is not a game) |
 | POST | `/api/games/reload` | Reload `games/` (companion content); inserts the new games into the database; returns the supported games. Changes to an existing game's `game.yml` need `pnpm db:seed`. Admins only |
 | POST | `/api/auth/link` | `{ email, next? }` → emails a single-use sign-in link (always 204; logged when `SMTP_URL` is unset) |
 | POST | `/api/auth/verify` | `{ token }` → account, sets the httpOnly `mm_session` cookie (account created on first sign-in) |

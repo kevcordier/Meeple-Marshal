@@ -706,3 +706,8 @@
   Registry repo `meeple-marshal` (ci.yml, DEPLOY-GCP.md); local Postgres `mm:mm@…/mm`; test temp dirs.
 - Kept: GCP project id `ultimate-boardgame-companion` (immutable), historical entries in EVALS / ITERATION_LOG.
 - Verified: build, 309 unit tests, 19 e2e, svelte-check, oxlint all pass.
+
+## 2026-12-05 — Audit fixes 1–3
+- API made internal-only and capped at one instance in DEPLOY-GCP.md (+ `--max-instances 1` in the deploy job);
+  popularity views moved to `POST /api/games/:id/view`, recorded for known games only. BLK-034 / LRN-034 / ADR-048.
+- To do on GCP by hand: apply the network and instance settings, then check the client IP in the API logs.

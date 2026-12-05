@@ -324,3 +324,32 @@
 - Symptom: on Cloud Run, `GamesService` logged `skipped: EACCES: permission denied` for 11 games; `/api/games`
   returned 10 games. 36 files in the local `games/` had mode 600, copied as-is into the image owned by root, and the
   container runs as `node`.
+
+### BLK-034 — Audit 2026-12-05: spoofable client IP, API assumes one instance, open popularity writes
+- Date: 2026-12-05
+- Domain: Deployment, Auth, Popularity
+- Status: resolved → [LRN-034](LEARNINGS.md)
+- Symptom (repo audit): the Cloud Run API was public, so a direct call with a forged `X-Forwarded-For` set the client
+  IP read with `TRUST_PROXY=2` and dodged the sign-in link limit per IP; Cloud Run could start a second API instance
+  while the throttles, the BGG queue and the BGG import jobs live in process memory (import polls answering 404,
+  limits doubled); `POST /api/popularity/:id/view` recorded any well-formed id, so a script could fill `game_events`
+  with made-up ids that every `GET /api/popularity` then returned.
+
+### BLK-035 — Rename pointed the deploy job at Cloud Run services that do not exist
+- Date: 2026-12-05
+- Domain: Deployment
+- Status: resolved → [LRN-035](LEARNINGS.md)
+- Symptom: after the MeepleMarshal rename, `ci.yml` and DEPLOY-GCP.md used `meeple-marshal-api/web/compact-popularity`
+  and the `meeple-marshal` image repository, while the live resources are `ubc-*` and `ubc`.
+  `gcloud run services update meeple-marshal-web` answered "could not be found"; the next release would have created
+  empty services (no env vars or secrets) and failed on the job update.
+
+### BLK-036 — Client IP behind the VPC path unknown (TRUST_PROXY unchecked)
+- Date: 2026-12-05
+- Domain: Deployment, Auth
+- Status: open
+- Symptom: since the web reaches the internal-only API through Direct VPC egress, the `X-Forwarded-For` chain may
+  have changed, and the API logged no client IP, so `TRUST_PROXY=2` could not be checked (DEPLOY-GCP.md asked for a
+  log line that did not exist). A wrong hop count makes every visitor share one sign-in link limit per IP.
+- In progress: a TEMPORARY log line in `AuthController.link` (client ip + raw `x-forwarded-for`); to remove once
+  `TRUST_PROXY` is confirmed or corrected.
