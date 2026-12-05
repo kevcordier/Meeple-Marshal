@@ -10,7 +10,7 @@
 	import { alternates, LANG_PARAM, localeUrl, OG_LOCALES } from '#lib/seo.ts';
 	import { activeSession, clearSession, SESSION_EVENT, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import { isLocale, LOCALE_NAMES, LOCALES } from '@meeple-marshal/shared';
+	import { isLocale, LOCALE_NAMES, LOCALES, type Locale } from '@meeple-marshal/shared';
 	import '../app.css';
 	import type { LayoutProps } from './$types';
 
@@ -60,6 +60,8 @@
 	}
 	const activeHref = $derived(active && `/games/${encodeURIComponent(active.slug)}/play`);
 
+	const LOCALE_FLAGS: Record<Locale, string> = { en: '🇬🇧', fr: '🇫🇷', de: '🇩🇪', es: '🇪🇸' };
+
 	function changeLocale(e: Event) {
 		const value = (e.currentTarget as HTMLSelectElement).value;
 		if (!isLocale(value)) return;
@@ -94,7 +96,7 @@
 {#snippet localeSelect(className: string)}
 	<select class={className} aria-label={t('nav.language')} value={i18n.locale} onchange={changeLocale}>
 		{#each LOCALES as locale (locale)}
-			<option value={locale} lang={locale}>{LOCALE_NAMES[locale]}</option>
+			<option value={locale} lang={locale} title={LOCALE_NAMES[locale]} aria-label={LOCALE_NAMES[locale]}>{LOCALE_FLAGS[locale]}</option>
 		{/each}
 	</select>
 {/snippet}
