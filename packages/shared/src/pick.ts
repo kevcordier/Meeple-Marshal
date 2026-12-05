@@ -19,8 +19,8 @@ export function eligible(item: LibraryItem, c: PickCriteria = {}): boolean {
   if (c.maxTime !== undefined && item.playingTime && item.playingTime > c.maxTime) return false;
   if (c.minWeight !== undefined && item.weight && complexityRank(item.weight) < complexityRank(c.minWeight)) return false;
   if (c.maxWeight !== undefined && item.weight && complexityRank(item.weight) > complexityRank(c.maxWeight)) return false;
-  if (c.tag !== undefined && !item.tags?.includes(c.tag)) return false;
-  if (c.mechanicId !== undefined && !item.mechanics?.some((m) => m.id === c.mechanicId)) return false;
+  if (c.tags?.some((t) => !item.tags?.includes(t))) return false;
+  if (c.mechanicIds?.some((id) => !item.mechanics?.some((m) => m.id === id))) return false;
   return true;
 }
 
@@ -34,6 +34,16 @@ export function pickOptions(items: LibraryItem[], locale?: Locale): PickOptions 
   const games = items.filter((i) => i.kind === 'game');
   const tags = [...new Set(games.flatMap((g) => g.tags ?? []))].sort();
   return { tags, mechanics: distinct(games.map((g) => g.mechanics)) };
+}
+
+/** Criteria saved before tags and mechanics became lists (`tag`, `mechanicId`), in the current shape */
+export function upgradeCriteria(c: PickCriteria & { tag?: string; mechanicId?: number }): PickCriteria {
+  const { tag, mechanicId, ...rest } = c;
+  return {
+    ...rest,
+    ...(tag && !rest.tags && { tags: [tag] }),
+    ...(mechanicId && !rest.mechanicIds && { mechanicIds: [mechanicId] }),
+  };
 }
 
 /** Whether at least one criterion is set */

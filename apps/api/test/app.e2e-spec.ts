@@ -169,7 +169,7 @@ describe('API (e2e)', () => {
     // The catalogue game added by hand (from the database copy of games/) only has the "strategy" tag
     const res = await request(app.getHttpServer())
       .post('/api/picker')
-      .send({ username: 'kevin', tag: 'cooperative' })
+      .send({ username: 'kevin', tags: ['cooperative'] })
       .expect(201);
     expect(res.body).toEqual({ candidates: 0, picks: [] });
   });

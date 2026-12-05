@@ -18,6 +18,7 @@
   import { SESSION_EVENT, sessionSlugs } from "#lib/session.ts";
   import { user } from "#lib/user.svelte.ts";
   import {
+    COMPLEXITIES,
     eligible,
     hasCriteria,
     pickOptions,
@@ -29,7 +30,10 @@
     type PopularityPeriod,
   } from "@meeple-marshal/shared";
   import { browser } from "$app/env";
+  import { untrack } from "svelte";
   import { goto } from "$app/navigation";
+  import { page } from "$app/state";
+  import { mechanicLabel, tagLabel } from "#lib/tags.ts";
 
   /**
    * `all`: every game supported by the app, the games of the collection and `bggGames` (game search).
@@ -113,7 +117,12 @@
       ? ["all", "collection", "favorites", "supported"]
       : ["all", "favorites", "supported"],
   );
-  let filter = $state<Filter>("all");
+  const filter = $derived.by((): Filter => {
+    const f = page.url.searchParams.get("filter") as Filter;
+    return FILTERS.includes(f) ? f : "all";
+  });
+  const setFilter = (f: Filter) =>
+    setParams({ filter: f === "all" ? null : f, page: null });
 
   /** Game id of an entry (`LibraryItem.id`, the slug of a supported game); absent on old BGG rows */
   const entryId = (e: Entry) => e.game?.slug ?? (e.item ?? e.known)?.id;
@@ -150,16 +159,88 @@
     return scope === "collection" ? all.filter((e) => !!e.item) : all;
   });
 
-  let search = $state("");
+  /**
+   * Search, filter, criteria, sort and paging live in the URL (`?q=`, `?filter=`, `?players=`…, `?sort=`, `?page=`):
+   * a reload, a shared link or the back button restore them
+   */
+  function setParams(params: Record<string, string | null>) {
+    const url = new URL(page.url.href);
+    for (const [k, v] of Object.entries(params))
+      v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    if (url.href !== page.url.href) goto(url, { replace: true, reset: false });
+  }
+  const search = $derived(page.url.searchParams.get("q") ?? "");
 
-  /** Advanced search: the "What do we play?" criteria applied to the list */
-  let criteria = $state<PickCriteria>({});
-  /** A signed-in user gets the criteria of their last visit back, and every change is saved to the account */
+  /** URL params of the criteria, in a fixed order (also the canonical form used to compare two criteria) */
+  const criteriaParams = (c: PickCriteria): Record<string, string | null> => ({
+    players: c.players ? String(c.players) : null,
+    minTime: c.minTime ? String(c.minTime) : null,
+    maxTime: c.maxTime ? String(c.maxTime) : null,
+    minWeight: c.minWeight ?? null,
+    maxWeight: c.maxWeight ?? null,
+    // Lists are comma-separated (`?tag=a,b`); a single value is still a valid old link
+    tag: c.tags?.join(",") || null,
+    mechanic: c.mechanicIds?.join(",") || null,
+  });
+  const CRITERIA_KEYS = Object.keys(criteriaParams({}));
+  /** Criteria read from the URL; invalid values are ignored */
+  function criteriaFromUrl(p: Pick<URLSearchParams, "get">): PickCriteria {
+    const num = (k: string) => {
+      const n = Number(p.get(k));
+      return Number.isInteger(n) && n > 0 ? n : undefined;
+    };
+    const weight = (k: string) => {
+      const w = p.get(k) as PickCriteria["minWeight"];
+      return w && COMPLEXITIES.includes(w) ? w : undefined;
+    };
+    /** Comma-separated list; empty = absent */
+    const list = <T,>(k: string, parse: (s: string) => T | undefined) => {
+      const l = (p.get(k) ?? "").split(",").map((s) => parse(s.trim())).filter((v) => v !== undefined);
+      return l.length ? l : undefined;
+    };
+    const c: PickCriteria = {
+      players: num("players"),
+      minTime: num("minTime"),
+      maxTime: num("maxTime"),
+      minWeight: weight("minWeight"),
+      maxWeight: weight("maxWeight"),
+      tags: list("tag", (s) => s || undefined),
+      mechanicIds: list("mechanic", (s) => {
+        const n = Number(s);
+        return Number.isInteger(n) && n > 0 ? n : undefined;
+      }),
+    };
+    return Object.fromEntries(Object.entries(c).filter(([, v]) => v !== undefined));
+  }
+  const sameCriteria = (a: PickCriteria, b: PickCriteria) =>
+    JSON.stringify(criteriaParams(a)) === JSON.stringify(criteriaParams(b));
+
+  /**
+   * Advanced search: the "What do we play?" criteria applied to the list. The URL is the source of truth; this state
+   * mirrors it for the criteria panel, whose changes are written back to the URL.
+   */
+  let criteria = $state<PickCriteria>(criteriaFromUrl(page.url.searchParams));
+  $effect(() => {
+    const fromUrl = criteriaFromUrl(page.url.searchParams);
+    if (!sameCriteria(fromUrl, untrack(() => $state.snapshot(criteria)))) criteria = fromUrl;
+  });
+  $effect(() => {
+    const current = $state.snapshot(criteria);
+    untrack(() => {
+      if (!sameCriteria(current, criteriaFromUrl(page.url.searchParams)))
+        setParams({ ...criteriaParams(current), page: null });
+    });
+  });
+  /**
+   * A signed-in user gets the criteria of their last visit back (unless the URL brings its own), and every change is
+   * saved to the account
+   */
   let criteriaRestored = false;
   $effect(() => {
     if (!user.account || criteriaRestored) return;
     criteriaRestored = true;
-    if (user.account.pickCriteria) criteria = { ...user.account.pickCriteria };
+    const fromUrl = CRITERIA_KEYS.some((k) => page.url.searchParams.has(k));
+    if (user.account.pickCriteria && !fromUrl) criteria = { ...user.account.pickCriteria };
   });
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
   $effect(() => {
@@ -239,12 +320,38 @@
     }
     return { key: "rank", desc: false, period: "week" };
   }
-  let sort = $state(loadSort());
+  /** The last sort chosen in this browser: the default when the URL has none */
+  const savedSort = loadSort();
+  /** The sort lives in the URL (`?sort=<key>:asc|desc`, `?period=` with the popularity sort); invalid values are ignored */
+  const sort = $derived.by((): Sort => {
+    const p = page.url.searchParams;
+    const [key, dir] = (p.get("sort") ?? "").split(":");
+    const option = SORT_OPTIONS.find((o) => o.key === key && o.desc === (dir === "desc"));
+    const period = p.get("period") as PopularityPeriod;
+    return {
+      key: option?.key ?? savedSort.key,
+      desc: option ? option.desc : savedSort.desc,
+      period: POPULARITY_PERIODS.includes(period) ? period : savedSort.period,
+    };
+  });
+  /** A new sort goes to the URL (back to the first page) and is remembered in this browser */
+  function setSort(next: Partial<Sort>) {
+    const value = { ...sort, ...next };
+    try {
+      localStorage.setItem(SORT_STORAGE, JSON.stringify(value));
+    } catch {
+      // Storage unavailable (private mode…): the sort just isn't remembered
+    }
+    setParams({
+      sort: `${value.key}:${value.desc ? "desc" : "asc"}`,
+      period: value.key === "popularity" ? value.period : null,
+      page: null,
+    });
+  }
   /** The select holds key and direction together, as `<key>:asc` or `<key>:desc` */
   function changeSort(e: Event) {
     const [key, dir] = (e.currentTarget as HTMLSelectElement).value.split(":");
-    sort.key = key as SortKey;
-    sort.desc = dir === "desc";
+    setSort({ key: key as SortKey, desc: dir === "desc" });
   }
 
   /** Popularity scores of the chosen window, by game id; loaded with the popularity sort only */
@@ -266,13 +373,6 @@
     };
   });
   const gameId = (e: Entry) => e.game?.slug ?? e.item?.id ?? e.known?.id;
-  $effect(() => {
-    try {
-      localStorage.setItem(SORT_STORAGE, JSON.stringify(sort));
-    } catch {
-      // Storage unavailable (private mode…): the sort just isn't remembered
-    }
-  });
 
   const sortValue = (e: Entry): number | undefined => {
     const i = data(e);
@@ -330,18 +430,91 @@
    * next page. Search, filters, criteria and sort always apply to the whole list.
    */
   const PAGE_SIZE = 24;
-  let limit = $state(PAGE_SIZE);
-  const shown = $derived(visible.slice(0, limit));
+  /** Number of pages shown (`?page=`, 1 when absent or invalid) */
+  const pages = $derived(
+    Math.max(1, Math.floor(Number(page.url.searchParams.get("page"))) || 1),
+  );
+  const shown = $derived(visible.slice(0, pages * PAGE_SIZE));
 
-  // Back to the first page whenever the list changes shape
-  $effect(() => {
-    void [search, filter, JSON.stringify(criteria), sort.key, sort.desc, sort.period];
-    limit = PAGE_SIZE;
-  });
+
+  /** Removes the search, the filter and every criterion */
+  function clearAll() {
+    setParams({
+      q: null,
+      filter: null,
+      page: null,
+      ...Object.fromEntries(CRITERIA_KEYS.map((k) => [k, null])),
+    });
+  }
 
   function showMore() {
-    limit = Math.min(limit + PAGE_SIZE, visible.length);
+    setParams({ page: String(pages + 1) });
   }
+
+  /** The active filters, shown as removable pills under the search bar */
+  const pills = $derived.by(() => {
+    const list: { key: string; label: string; remove: () => void }[] = [];
+    const q = search.trim();
+    if (q)
+      list.push({
+        key: "q",
+        label: `"${q}"`,
+        remove: () => setParams({ q: null, page: null }),
+      });
+    if (filter !== "all")
+      list.push({
+        key: "filter",
+        label: t(`library.filter.${filter}`),
+        remove: () => setFilter("all"),
+      });
+    const c = criteria;
+    if (c.players)
+      list.push({
+        key: "players",
+        label: `${t("pick.players")}: ${c.players}`,
+        remove: () => (criteria.players = undefined),
+      });
+    if (c.minTime)
+      list.push({
+        key: "minTime",
+        label: `${t("pick.minTime")}: ${c.minTime}`,
+        remove: () => (criteria.minTime = undefined),
+      });
+    if (c.maxTime)
+      list.push({
+        key: "maxTime",
+        label: `${t("pick.maxTime")}: ${c.maxTime}`,
+        remove: () => (criteria.maxTime = undefined),
+      });
+    const weight = c.minWeight ?? c.maxWeight;
+    if (weight)
+      list.push({
+        key: "weight",
+        label: `${t("pick.complexity")}: ${t(`game.complexity.${weight}`)}`,
+        remove: () => {
+          criteria.minWeight = undefined;
+          criteria.maxWeight = undefined;
+        },
+      });
+    /** The list without `v`, absent once empty */
+    const without = <T,>(l: T[] | undefined, v: T) => {
+      const next = l?.filter((x) => x !== v);
+      return next?.length ? next : undefined;
+    };
+    for (const tag of c.tags ?? [])
+      list.push({
+        key: `tag:${tag}`,
+        label: `${t("pick.tag")}: ${tagLabel(tag)}`,
+        remove: () => (criteria.tags = without(criteria.tags, tag)),
+      });
+    for (const id of c.mechanicIds ?? [])
+      list.push({
+        key: `mechanic:${id}`,
+        label: `${t("pick.mechanic")}: ${mechanicLabel(options.mechanics.find((m) => m.id === id) ?? { id, name: String(id) })}`,
+        remove: () => (criteria.mechanicIds = without(criteria.mechanicIds, id)),
+      });
+    return list;
+  });
 
   /**
    * Autocomplete of the search box: the best matches among the visible games (same filters and criteria as the
@@ -498,7 +671,7 @@
           aria-pressed={filter === f}
           aria-label={f === "favorites" ? t("library.filter.favorites") : undefined}
           title={f === "favorites" ? t("library.filter.favorites") : undefined}
-          onclick={() => (filter = f)}
+          onclick={() => setFilter(f)}
         >
           {f === "favorites" ? "★" : t(`library.filter.${f}`)}
         </button>
@@ -515,8 +688,9 @@
       role="combobox"
       autocomplete="off"
       spellcheck="false"
-      bind:value={search}
-      oninput={() => {
+      value={search}
+      oninput={(e) => {
+        setParams({ q: e.currentTarget.value || null, page: null });
         suggestOpen = true;
         activeSuggestion = -1;
       }}
@@ -558,6 +732,22 @@
   >
 </div>
 
+{#if pills.length}
+  <ul class="pills" aria-label={t("library.activeFilters")}>
+    {#each pills as pill (pill.key)}
+      <li class="pill">
+        <span>{pill.label}</span>
+        <button
+          type="button"
+          onclick={pill.remove}
+          aria-label={t("library.removeFilter", { filter: pill.label })}
+          title={t("library.removeFilter", { filter: pill.label })}>✕</button
+        >
+      </li>
+    {/each}
+  </ul>
+{/if}
+
 {#if criteriaOpen}
   <div id="pick-criteria" class="card stack picker">
     <PickCriteriaFields bind:criteria {options} heading={false} />
@@ -578,7 +768,10 @@
   {#if sort.key === "popularity"}
     <label class="row sort">
       {t("library.popularityPeriod")}
-      <select bind:value={sort.period}>
+      <select
+        value={sort.period}
+        onchange={(e) => setSort({ period: e.currentTarget.value as PopularityPeriod })}
+      >
         {#each POPULARITY_PERIODS as period (period)}
           <option value={period}>{t(`library.period.${period}`)}</option>
         {/each}
@@ -665,6 +858,9 @@
       class:picked={entry.key === pickedKey}
       id={entry.key === pickedKey ? "picked" : undefined}
     >
+      {#if isFavorite(entry)}
+        <span class="favorite" role="img" aria-label={t("library.favorite")} title={t("library.favorite")}>★</span>
+      {/if}
       <div class="actions">
         <GameActionsMenu
           {id}
@@ -718,13 +914,10 @@
         {/if}
       </div>
       <GameFeatures features={game?.features || []} />
-      {#if entry.item || isFavorite(entry) || (id && inProgress.has(id))}
+      {#if entry.item || (id && inProgress.has(id))}
         <div class="badges">
           {#if entry.item}
             <span class="muted">✓ {t("library.inCollection")}</span>
-          {/if}
-          {#if isFavorite(entry)}
-            <span class="favorite">{t("library.favorite")}</span>
           {/if}
           {#if id && inProgress.has(id)}
             <span class="muted">{t("library.inProgress")}</span>
@@ -775,6 +968,40 @@
   }
   .sort {
     gap: 0.4rem;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.25rem 0.15rem 0.7rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .pills .clear {
+    padding: 0.15rem 0.7rem;
+    font-size: 0.85rem;
+  }
+  .pill button {
+    padding: 0.1rem 0.4rem;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--text);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pill button:hover,
+  .pill button:focus-visible {
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
   }
   /* Labels shrink their text; the select keeps the regular size to match the buttons beside it */
   .sort select {
@@ -933,8 +1160,22 @@
     flex-wrap: wrap;
     gap: 0.25rem 0.75rem;
   }
+  /* Favorite star over the top-left corner, mirroring the ⋮ menu */
   .favorite {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--accent);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  /* Room for the star when the card has no cover */
+  article:has(.favorite):not(:has(.cover)) .info {
+    padding-left: 2rem;
   }
   article.picked {
     outline: 3px solid var(--accent);

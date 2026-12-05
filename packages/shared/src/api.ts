@@ -11,10 +11,10 @@ export interface PickCriteria {
   /** Complexity bounds (light < medium < hard) */
   minWeight?: Complexity;
   maxWeight?: Complexity;
-  /** Tag id of the app vocabulary */
-  tag?: string;
-  /** BGG board game mechanic id */
-  mechanicId?: number;
+  /** Tag ids of the app vocabulary: the game must have all of them */
+  tags?: string[];
+  /** BGG board game mechanic ids: the game must have all of them */
+  mechanicIds?: number[];
 }
 
 /** Values offered by the picker's advanced filters, taken from the games of a library */

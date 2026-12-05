@@ -2,6 +2,7 @@ import { OnModuleDestroy } from '@nestjs/common';
 import { eq, lte, type SQL } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
+import { upgradeCriteria } from '@meeple-marshal/shared';
 import { loginTokens, sessions, users } from './auth.schema.js';
 import { AuthStore, type LoginTokenRecord, type SessionRecord, type UserQuery, type UserRecord } from './auth.store.js';
 
@@ -35,7 +36,8 @@ export class DrizzleAuthStore extends AuthStore implements OnModuleDestroy {
       email: row.email,
       bggUsername: nullable(row.bggUsername),
       locale: nullable(row.locale),
-      pickCriteria: nullable(row.pickCriteria),
+      // Rows saved before tags and mechanics became lists keep their filters
+      pickCriteria: row.pickCriteria ? upgradeCriteria(row.pickCriteria) : undefined,
       role: row.role === 'user' ? undefined : row.role,
       createdAt: row.createdAt,
     };

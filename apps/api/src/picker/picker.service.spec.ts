@@ -1,4 +1,4 @@
-import type { Library, LibraryItem } from '@meeple-marshal/shared';
+import { upgradeCriteria, type Library, type LibraryItem } from '@meeple-marshal/shared';
 import type { LibraryService } from '../library/library.service.js';
 import { eligible, PickerService, pickOptions } from './picker.service.js';
 
@@ -38,13 +38,26 @@ describe('eligible', () => {
     expect(eligible(game({}), { minWeight: 'hard' })).toBe(true);
   });
 
-  it('filters on a tag and a mechanic id', () => {
+  it('filters on tags and mechanic ids, the game having all of them', () => {
     const g = game({ tags: ['abstract', 'drafting'], mechanics: [setCollection, drafting] });
-    expect(eligible(g, { tag: 'drafting', mechanicId: drafting.id })).toBe(true);
-    expect(eligible(g, { tag: 'cooperative' })).toBe(false);
-    expect(eligible(g, { mechanicId: 999 })).toBe(false);
-    expect(eligible(game({}), { tag: 'abstract' })).toBe(false);
-    expect(eligible(game({}), { mechanicId: setCollection.id })).toBe(false);
+    expect(eligible(g, { tags: ['drafting'], mechanicIds: [drafting.id] })).toBe(true);
+    expect(eligible(g, { tags: ['abstract', 'drafting'], mechanicIds: [setCollection.id, drafting.id] })).toBe(true);
+    expect(eligible(g, { tags: ['abstract', 'cooperative'] })).toBe(false);
+    expect(eligible(g, { mechanicIds: [drafting.id, 999] })).toBe(false);
+    expect(eligible(g, { tags: [], mechanicIds: [] })).toBe(true);
+    expect(eligible(game({}), { tags: ['abstract'] })).toBe(false);
+    expect(eligible(game({}), { mechanicIds: [setCollection.id] })).toBe(false);
+  });
+});
+
+describe('upgradeCriteria', () => {
+  it('turns the saved single tag and mechanic into lists', () => {
+    expect(upgradeCriteria({ players: 2, tag: 'abstract', mechanicId: 7 } as never)).toEqual({
+      players: 2,
+      tags: ['abstract'],
+      mechanicIds: [7],
+    });
+    expect(upgradeCriteria({ tags: ['a'] })).toEqual({ tags: ['a'] });
   });
 });
 
@@ -58,13 +71,13 @@ describe('PickerService.pick', () => {
   const picker = new PickerService(library as unknown as LibraryService);
 
   it('draws one game among those matching every criterion', async () => {
-    const res = await picker.pick({ username: 'k', tag: 'abstract', maxWeight: 'medium', seed: 1 });
+    const res = await picker.pick({ username: 'k', tags: ['abstract'], maxWeight: 'medium', seed: 1 });
     expect(res.candidates).toBe(1);
     expect(res.picks.map((p) => p.name)).toEqual(['Azul']);
   });
 
   it('returns no pick when nothing matches', async () => {
-    const res = await picker.pick({ username: 'k', tag: 'horror', seed: 1 });
+    const res = await picker.pick({ username: 'k', tags: ['horror'], seed: 1 });
     expect(res).toEqual({ candidates: 0, picks: [] });
   });
 });

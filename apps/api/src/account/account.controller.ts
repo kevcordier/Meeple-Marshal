@@ -17,8 +17,8 @@ const criteria = z
     maxTime: minutes,
     minWeight: weight,
     maxWeight: weight,
-    tag: z.string().min(1).max(64).optional(),
-    mechanicId: z.number().int().positive().optional(),
+    tags: z.array(z.string().min(1).max(64)).max(50).optional(),
+    mechanicIds: z.array(z.number().int().positive()).max(50).optional(),
   })
   .strict();
 

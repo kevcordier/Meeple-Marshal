@@ -20,8 +20,8 @@ const pickBody = z
     maxTime: minutes,
     minWeight: weight,
     maxWeight: weight,
-    tag: z.string().min(1).optional(),
-    mechanicId: z.number().int().positive().optional(),
+    tags: z.array(z.string().min(1)).max(50).optional(),
+    mechanicIds: z.array(z.number().int().positive()).max(50).optional(),
     count: z.number().int().min(1).max(10).default(1),
     seed: z.number().int().nonnegative().optional(),
   })

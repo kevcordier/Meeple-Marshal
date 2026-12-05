@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.svelte.ts';
-	import { tagLabel } from '#lib/tags.ts';
+	import { mechanicLabel, tagLabel } from '#lib/tags.ts';
+	import MultiSelect from './MultiSelect.svelte';
 	import { COMPLEXITIES, hasCriteria, type Complexity, type PickCriteria, type PickOptions } from '@meeple-marshal/shared';
 	import type { Snippet } from 'svelte';
 
@@ -34,7 +35,11 @@
 	const MINUTES = [15, 30, 45, 60, 90, 120, 180, 240];
 	/** Tags sorted by their label in the current language */
 	const tags = $derived(
-		options.tags.map((id) => ({ id, label: tagLabel(id) })).sort((a, b) => a.label.localeCompare(b.label))
+		options.tags.map((id) => ({ value: id, label: tagLabel(id) })).sort((a, b) => a.label.localeCompare(b.label))
+	);
+	/** Mechanics sorted by their label in the current language */
+	const mechanics = $derived(
+		options.mechanics.map((m) => ({ value: m.id, label: mechanicLabel(m) })).sort((a, b) => a.label.localeCompare(b.label))
 	);
 </script>
 
@@ -71,20 +76,8 @@
 			{#each COMPLEXITIES as c (c)}<option value={c}>{t(`game.complexity.${c}`)}</option>{/each}
 		</select>
 	</label>
-	<label>
-		{t('pick.tag')}
-		<select bind:value={criteria.tag}>
-			<option value={undefined}>{t('pick.choose')}</option>
-			{#each tags as tag (tag.id)}<option value={tag.id}>{tag.label}</option>{/each}
-		</select>
-	</label>
-	<label>
-		{t('pick.mechanic')}
-		<select bind:value={criteria.mechanicId}>
-			<option value={undefined}>{t('pick.choose')}</option>
-			{#each options.mechanics as m (m.id)}<option value={m.id}>{m.name}</option>{/each}
-		</select>
-	</label>
+	<MultiSelect bind:value={criteria.tags} label={t('pick.tag')} items={tags} placeholder={t('pick.choose')} />
+	<MultiSelect bind:value={criteria.mechanicIds} label={t('pick.mechanic')} items={mechanics} placeholder={t('pick.choose')} />
 </div>
 
 {#if hasCriteria(criteria)}
