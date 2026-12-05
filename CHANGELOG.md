@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.4 - 2026-12-05
+
+### Fixes
+- The "Powered by BoardGameGeek" badge is now shipped with the app, which fixes the build of v0.0.3 (never deployed). This release brings the v0.0.3 changes online.
+
 ## v0.0.3 - 2026-12-05
 
 ### Features
