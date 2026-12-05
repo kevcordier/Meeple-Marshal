@@ -1288,3 +1288,7 @@
   label-in-name mismatch (Dune ×2, Mage Knight setup/play). Build OK, 312 tests, check 0 errors / 2 existing warnings.
   axe on 155 pages × 2 viewports (every game tab + main pages): A, AA, AAA and best-practice pass on all 310 runs.
   Not checked: hover/open states (colour palette open, dialogs, menus), dark backgrounds in images, visual review.
+
+### 2026-12-05 — Release v0.1.0
+- `pnpm build`: OK. `pnpm test`: 25 files, 313 tests passed. `pnpm check`: 0 errors, 3 warnings (new: unused CSS
+  selectors `fieldset` and `.pills .clear` in GameBrowser.svelte). `pnpm --filter api test:e2e`: 19 passed.

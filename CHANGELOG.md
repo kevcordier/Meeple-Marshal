@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.1.0 - 2026-12-05
+
+### Features
+- Better search filters: multi-select filters in the game browser and the random picker.
+- Plays in progress are shown, and the "Choose for me" display was redesigned.
+
+### Games
+- Added Final Girl.
+
+### Other
+- BoardGameGeek and manual libraries are merged into a single list.
+- Improved display on mobile.
+- The language selector now shows flags.
+- Accessibility fixes (contrast, labels, landmarks).
+- Added missing app icons (favicon, touch and Android icons).
+
 ## v0.0.5 - 2026-12-05
 
 ### Other
