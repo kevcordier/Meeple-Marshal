@@ -1,0 +1,235 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Terms follow the usual Spanish (Devir) vocabulary; most card titles stay in English.
+name: Twilight Struggle
+description: >
+  La Unión Soviética y los Estados Unidos se disputan la influencia sobre el mundo entre 1945 y 1989. Cada carta es
+  o bien un evento histórico o bien operaciones para extender la influencia, dar golpes de Estado y competir en la
+  carrera espacial, mientras cada golpe acerca la tensión nuclear al Armagedón. Las cartas de puntuación regional
+  deciden quién va por delante.
+  De Ananda Gupta y Jason Matthews (GMT Games, 2005).
+expansions:
+  twilight-struggle-turn-zero-2015: Turn Zero
+
+setup:
+  steps:
+    sides:
+      title: Bandos
+      text: >
+        Decidid quién juega con la **URSS** y quién con **EE. UU.** Cada jugador toma una carta de ayuda.
+    tournament-bid:
+      title: Puja por los bandos (opcional)
+      text: >
+        Los jugadores competitivos pueden pujar por los bandos: cada puja es una cantidad de **Influencia inicial
+        adicional** para el bando que se queda el pujador. El ganador de la puja coloca esos puntos de Influencia
+        adicionales durante la preparación, en países donde ese bando puede colocar Influencia inicial.
+    map:
+      title: Mapa y marcadores
+      text: |
+        Desplegad el mapa y colocad:
+
+        - los dos marcadores de **Carrera espacial** en la casilla de inicio, a la izquierda del marcador de Carrera
+          espacial;
+        - los dos marcadores de **Operaciones militares** en **0**;
+        - el marcador de **Turno** en el turno **1**;
+        - el marcador de **DEFCON** en **5**;
+        - el marcador de **PV** en la casilla **0** ("At Start") del marcador de puntos de victoria.
+    turn-zero-cards:
+      title: "Turn Zero: cartas de superpotencia"
+      text: >
+        No se recomienda pujar con Turn Zero. Cada jugador toma las **5 cartas de superpotencia** de su bando
+        (estrella roja: URSS, estrella azul: EE. UU.).
+    turn-zero-crises:
+      title: "Turn Zero: mazos de crisis"
+      text: |
+        Formad dos mazos boca abajo de cartas de crisis y barajad cada uno por separado:
+
+        - **Mazo 1**: Victory in Europe, Yalta and Potsdam, Elections of 1945 in Great Britain.
+        - **Mazo 2**: Creation of Israel, Victory over Japan, Chinese Civil War.
+
+        Con la variante de la Guerra Civil China, dejad fuera la crisis Chinese Civil War (el mazo 2 tiene 2 cartas).
+    turn-zero-resolve:
+      title: "Turn Zero: resolver las crisis"
+      text: >
+        Revelad la crisis superior del mazo 1. Ambos jugadores eligen en secreto una carta de superpotencia y luego
+        las revelan a la vez. Tirad el dado, aplicad los modificadores de las cartas reveladas y llevad a cabo el
+        resultado impreso en la carta de crisis (algunos resultados no cambian nada). Poned la Influencia adicional
+        junto a su región y marcad los demás efectos con las fichas. Descartad las cartas de modificador usadas; una
+        carta de farol vuelve a la mano de su dueño. Resolved el resto del mazo 1 y después el mazo 2 de la misma
+        manera.
+    turn-zero-end:
+      title: "Turn Zero: cierre"
+      text: >
+        Retirad del juego las cartas de superpotencia. Aplicad los cambios al mazo de eventos indicados por los
+        resultados de las crisis (una carta cuyo evento queda "sin efecto" se queda en el mazo). Si **Yalta and
+        Potsdam** ha dado una carta a un jugador, ese jugador la toma en la mano ahora: cuenta para la primera mano.
+    decks:
+      title: Mazos de cartas
+      text: >
+        Separad las cartas en los mazos de **Guerra temprana**, **Guerra intermedia** y **Guerra tardía**. Apartad
+        los mazos de Guerra intermedia y Guerra tardía: se unen al mazo de robo al comienzo de los turnos 4 y 8. Las
+        **cartas opcionales** (104–110, marcadas OPTIONAL) van al mazo de su guerra si las usáis; los autores las
+        concibieron como un único conjunto.
+    turn-zero-decks:
+      title: Cartas de Turn Zero
+      text: >
+        Turn Zero se diseñó sin las cartas opcionales de la edición Deluxe; aun así, muchos jugadores las añaden.
+        Las nuevas cartas de evento de la expansión (la carta de Puntuación de Europa modificada, National
+        Government of China y las cartas promocionales) se usan según indiquen los resultados de las crisis y las
+        reglas de Turn Zero.
+    china-card:
+      title: La Carta de China
+      text: >
+        Poned **La Carta de China** boca arriba delante del jugador de la URSS. No forma parte de ninguna mano.
+    chinese-civil-war:
+      title: Guerra Civil China (variante opcional)
+      text: >
+        Variante: en su lugar, La Carta de China no pertenece a nadie al principio. La URSS la reclama, boca arriba,
+        en cuanto ha colocado **3 de Influencia** en la casilla de la Guerra Civil China del mapa. Los autores
+        desaconsejan combinar esta variante con todas las cartas opcionales, ya que ambas favorecen a EE. UU.
+    deal:
+      title: Reparto
+      text: >
+        Barajad el mazo de Guerra temprana y repartid **8 cartas** a cada jugador. Mirad vuestra mano antes de
+        colocar la Influencia inicial.
+    ussr-influence:
+      title: Influencia de la URSS
+      text: |
+        La URSS coloca primero sus **15** de Influencia inicial:
+
+        - **1** Siria, **1** Irak, **3** Corea del Norte, **3** Alemania del Este, **1** Finlandia;
+        - **6** en cualquier lugar de Europa del Este.
+    us-influence:
+      title: Influencia de EE. UU.
+      text: |
+        Después EE. UU. coloca sus **25** de Influencia inicial:
+
+        - **2** Canadá, **1** Irán, **1** Israel, **1** Japón, **4** Australia, **1** Filipinas, **1** Corea del
+          Sur, **1** Panamá, **1** Sudáfrica, **5** Reino Unido;
+        - **7** en cualquier lugar de Europa Occidental.
+    turn-zero-influence:
+      title: Cambios de Influencia de Turn Zero
+      text: >
+        Añadid o quitad de las colocaciones estándar anteriores la Influencia apartada durante Turn Zero.
+    start:
+      title: Listos
+      text: >
+        Empieza el turno 1. El DEFCON ya está en 5, así que comenzad por la **fase de Titulares**.
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si has ganado (victoria automática o Puntuación final), si no 0" }
+    vp: { label: Puntos de victoria, hint: "Posición final del marcador de PV a tu favor (p. ej. EE. UU. 7: EE. UU. anota 7, la URSS -7)" }
+  tiebreakRule: >
+    Si el marcador de PV está en **0** tras la Puntuación final (final del turno 10), la partida acaba en **empate**.
+
+play:
+  turn:
+    defcon:
+      title: A. Mejorar el DEFCON
+      text: Si el DEFCON está por debajo de 5, súbelo **1**.
+    deal:
+      title: B. Repartir cartas
+      text: >
+        Completa cada mano hasta **8** cartas (turnos 1–3) o **9** (turnos 4–10); La Carta de China no cuenta.
+        Comienzo del turno 4: baraja las cartas de **Guerra intermedia** en el mazo de robo; comienzo del turno 8:
+        las cartas de **Guerra tardía** (no los descartes). Un mazo de robo vacío se rehace con los descartes.
+    headline:
+      title: C. Titulares
+      text: >
+        Ambos jugadores eligen en secreto una carta y las revelan a la vez; ocurren ambos eventos, primero el de
+        mayor valor de Ops (EE. UU. en caso de empate). Las cartas de Puntuación cuentan como 0 y van en segundo
+        lugar. No se obtienen Ops; La Carta de China no puede jugarse como titular.
+    action-rounds:
+      title: D. Rondas de acción
+      text: >
+        **6** Rondas de acción en los turnos 1–3, **7** en los turnos 4–10, la **URSS primero** y luego alternando,
+        una carta cada vez. La carta sobrante se guarda; una **carta de Puntuación nunca puede guardarse**. Un
+        jugador sin cartas se queda fuera.
+    military-ops:
+      title: E. Comprobación de Operaciones militares
+      text: >
+        Cada jugador debe haber hecho Operaciones militares al menos iguales al nivel de **DEFCON**; el rival gana
+        **1 PV por cada punto que falte**. Devuelve ambos marcadores a 0.
+    reveal-held:
+      title: F. Revelar las cartas guardadas (torneo)
+      text: >
+        Opcional: ambos jugadores muestran la carta que guardan. Guardar una carta de Puntuación hace perder la
+        partida.
+    china-flip:
+      title: G. Girar La Carta de China
+      text: Si La Carta de China se ha pasado boca abajo este turno, ponla boca arriba.
+    advance:
+      title: H. Avanzar el turno
+      text: Mueve el marcador de Turno. Tras el turno 10, haz la **Puntuación final**.
+    final-scoring:
+      title: I. Puntuación final (tras el turno 10)
+      text: >
+        Puntúa cada región como si se jugara su carta de Puntuación (el Sudeste Asiático solo dentro de Asia).
+        Alcanzar 20 PV aquí no da la victoria inmediata, pero el Control de Europa sí. Después decide el marcador:
+        lado de EE. UU., lado de la URSS, o 0 = empate.
+
+  actions:
+    event:
+      title: Jugar el evento
+      tag: Carta
+      text: >
+        Tu propio evento o un evento neutral se aplica. Un asterisco (*) retira la carta tras su evento; un evento
+        subrayado sigue en vigor.
+    opponent-event:
+      title: Evento del rival
+      tag: Carta
+      text: >
+        Jugar por sus Ops una carta que solo lleva la estrella de tu rival activa igualmente su evento, antes o
+        después de tus Ops (tú eliges). Descartarla en la Carrera espacial lo evita.
+    influence:
+      title: Colocar Influencia
+      tag: Ops
+      text: >
+        De una en una, en o junto a países donde tenías Influencia al comienzo de la ronda (o junto a tu
+        superpotencia). **1 Op** por marcador, **2** en un país Controlado por el enemigo.
+    realign:
+      title: Tiradas de Realineamiento
+      tag: Ops
+      text: >
+        **1 Op** por tirada. Ambos tiran un dado: +1 por cada país adyacente Controlado, +1 por tener más Influencia
+        en el objetivo, +1 si tu superpotencia es adyacente. Quien saca más retira la diferencia de la Influencia del
+        otro.
+    coup:
+      title: Golpe de Estado
+      tag: Ops
+      text: >
+        Elige como objetivo un país con Influencia enemiga. Dado + Ops; por encima de **2 × Estabilidad**, retira
+        tanta Influencia enemiga como la diferencia y luego añade la tuya con el resto. Cuenta como Operaciones
+        militares. En un **Campo de batalla**, el DEFCON baja 1.
+    space-race:
+      title: Carrera espacial
+      tag: Ops
+      text: >
+        Una vez por turno, juega una carta con al menos las Ops indicadas en la siguiente casilla y saca un
+        resultado dentro de su rango para avanzar. El evento nunca se activa. Los PV y las habilidades están
+        impresos en el marcador.
+    china-card:
+      title: La Carta de China
+      tag: Carta
+      text: >
+        4 Ops, **+1** si se gastan todas en Asia. Después dásela a tu rival boca abajo (jugable el turno siguiente).
+        Nunca en los Titulares ni como descarte obligatorio.
+    defcon-limits:
+      title: Límites del DEFCON
+      tag: DEFCON
+      text: >
+        **4**: ni golpes ni realineamientos en Europa. **3**: tampoco en Asia. **2**: tampoco en Oriente Medio.
+        **1**: guerra nuclear, el jugador en fase pierde.
+    scoring:
+      title: Puntuación regional
+      tag: Puntuación
+      text: >
+        **Presencia** (1 país Controlado), **Dominio** (más países y más Campos de batalla, al menos uno de cada),
+        **Control** (más países y todos los Campos de batalla): PV de la carta, más **+1** por cada Campo de batalla
+        Controlado y por cada país Controlado adyacente a la superpotencia enemiga.
+    victory:
+      title: Victoria automática
+      tag: Victoria
+      text: >
+        **20 PV** para un bando; **Control de Europa** cuando se juega la Puntuación de Europa; el rival lleva el
+        DEFCON a **1**.

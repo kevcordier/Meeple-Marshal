@@ -1,0 +1,234 @@
+# German translation: texts only, keyed by the ids of the English files. Card titles stay in English.
+name: Twilight Struggle
+description: >
+  Die Sowjetunion und die Vereinigten Staaten ringen von 1945 bis 1989 um Einfluss in der Welt. Jede Karte ist
+  entweder ein historisches Ereignis oder Operationspunkte, um Einfluss zu verbreiten, Putsche anzuzetteln und ins
+  Weltraumrennen einzusteigen, während jeder Putsch die nukleare Spannung näher an den Weltuntergang treibt.
+  Regionale Wertungskarten entscheiden, wer vorne liegt.
+  Von Ananda Gupta und Jason Matthews (GMT Games, 2005).
+expansions:
+  twilight-struggle-turn-zero-2015: Turn Zero
+
+setup:
+  steps:
+    sides:
+      title: Seiten
+      text: >
+        Legt fest, wer die **UdSSR** und wer die **USA** spielt. Jeder Spieler nimmt eine Spielhilfekarte.
+    tournament-bid:
+      title: Bieten um die Seiten (optional)
+      text: >
+        Erfahrene Spieler können um die Seiten bieten: Jedes Gebot ist eine Anzahl **zusätzlicher Start-Einfluss**
+        für die Seite, die der Bietende übernimmt. Der Gewinner des Gebots platziert diesen zusätzlichen Einfluss
+        beim Aufbau in Ländern, in denen diese Seite Start-Einfluss platzieren darf.
+    map:
+      title: Spielplan und Marker
+      text: |
+        Faltet den Spielplan aus und legt:
+
+        - beide **Weltraumrennen**-Marker in das Startfeld links von der Weltraumrennen-Leiste;
+        - beide **Militäroperationen**-Marker auf **0**;
+        - den **Rundenmarker** auf Runde **1**;
+        - den **DEFCON**-Marker auf **5**;
+        - den **SP**-Marker auf das Feld **0** („At Start“) der Siegpunktleiste.
+    turn-zero-cards:
+      title: "Turn Zero: Supermachtkarten"
+      text: >
+        Mit Turn Zero wird das Bieten nicht empfohlen. Jeder Spieler nimmt die **5 Supermachtkarten** seiner Seite
+        (roter Stern: UdSSR, blauer Stern: USA).
+    turn-zero-crises:
+      title: "Turn Zero: Krisenstapel"
+      text: |
+        Bildet zwei verdeckte Stapel aus Krisenkarten und mischt jeden getrennt:
+
+        - **Stapel 1**: Victory in Europe, Yalta and Potsdam, Elections of 1945 in Great Britain.
+        - **Stapel 2**: Creation of Israel, Victory over Japan, Chinese Civil War.
+
+        Mit der Variante Chinesischer Bürgerkrieg lasst ihr die Krise Chinese Civil War weg (Stapel 2 hat 2 Karten).
+    turn-zero-resolve:
+      title: "Turn Zero: Krisen abhandeln"
+      text: >
+        Deckt die oberste Krise von Stapel 1 auf. Beide Spieler wählen geheim eine Supermachtkarte und decken sie
+        gleichzeitig auf. Würfelt, wendet die Modifikatoren der aufgedeckten Karten an und führt das auf der
+        Krisenkarte aufgedruckte Ergebnis aus (manche Ergebnisse ändern nichts). Legt zusätzlichen Einfluss neben
+        seine Region, markiert andere Effekte mit den Plättchen. Werft die benutzten Modifikatorkarten ab; eine
+        Bluffkarte geht auf die Hand ihres Besitzers zurück. Handelt den Rest von Stapel 1, dann Stapel 2, genauso ab.
+    turn-zero-end:
+      title: "Turn Zero: Abschluss"
+      text: >
+        Entfernt die Supermachtkarten aus dem Spiel. Wendet die von den Krisenergebnissen angezeigten Änderungen am
+        Ereignisstapel an (eine Karte, deren Ereignis „keine Wirkung“ hat, bleibt im Stapel). Hat **Yalta and
+        Potsdam** einem Spieler eine Karte gegeben, nimmt dieser Spieler sie jetzt auf die Hand: Sie zählt zur
+        ersten Hand.
+    decks:
+      title: Kartenstapel
+      text: >
+        Sortiert die Karten in die Stapel **Frühe Kriegsphase**, **Mittlere Kriegsphase** und **Späte
+        Kriegsphase**. Legt die Stapel der Mittleren und Späten Kriegsphase beiseite: Sie kommen zu Beginn der
+        Runden 4 und 8 in den Nachziehstapel. Die **optionalen Karten** (104–110, mit OPTIONAL markiert) kommen in
+        den Stapel ihrer Kriegsphase, wenn ihr sie verwendet; die Autoren haben sie als ein Paket gedacht.
+    turn-zero-decks:
+      title: Turn-Zero-Karten
+      text: >
+        Turn Zero wurde ohne die optionalen Karten der Deluxe-Ausgabe entworfen; viele Spieler nehmen sie trotzdem
+        hinzu. Die neuen Ereigniskarten der Erweiterung (die geänderte Karte Europe Scoring, National Government of
+        China und die Promokarten) werden so verwendet, wie es die Krisenergebnisse und die Turn-Zero-Regeln sagen.
+    china-card:
+      title: Die China-Karte
+      text: >
+        Legt **Die China-Karte** offen vor den UdSSR-Spieler. Sie gehört zu keiner Hand.
+    chinese-civil-war:
+      title: Chinesischer Bürgerkrieg (optionale Variante)
+      text: >
+        Variante: Stattdessen gehört Die China-Karte zu Beginn niemandem. Die UdSSR erhält sie offen, sobald sie
+        **3 Einfluss** auf das Feld Chinesischer Bürgerkrieg des Spielplans gelegt hat. Die Autoren raten davon ab,
+        diese Variante mit allen optionalen Karten zu kombinieren, da beide die USA begünstigen.
+    deal:
+      title: Austeilen
+      text: >
+        Mischt den Stapel der Frühen Kriegsphase und teilt jedem Spieler **8 Karten** aus. Seht euch eure Hand an,
+        bevor ihr euren Start-Einfluss platziert.
+    ussr-influence:
+      title: Einfluss der UdSSR
+      text: |
+        Die UdSSR platziert zuerst ihre **15** Start-Einfluss:
+
+        - **1** Syrien, **1** Irak, **3** Nordkorea, **3** Ostdeutschland, **1** Finnland;
+        - **6** beliebig in Osteuropa.
+    us-influence:
+      title: Einfluss der USA
+      text: |
+        Dann platzieren die USA ihre **25** Start-Einfluss:
+
+        - **2** Kanada, **1** Iran, **1** Israel, **1** Japan, **4** Australien, **1** Philippinen, **1**
+          Südkorea, **1** Panama, **1** Südafrika, **5** Großbritannien;
+        - **7** beliebig in Westeuropa.
+    turn-zero-influence:
+      title: Einflussänderungen durch Turn Zero
+      text: >
+        Fügt den während Turn Zero beiseitegelegten Einfluss zu den obigen Standardplatzierungen hinzu bzw. entfernt
+        ihn davon.
+    start:
+      title: Bereit
+      text: >
+        Runde 1 beginnt. DEFCON steht bereits auf 5, also beginnt mit der **Schlagzeilenphase**.
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn du gewonnen hast (automatischer Sieg oder Schlusswertung), sonst 0" }
+    vp: { label: Siegpunkte, hint: "Endposition des SP-Markers zu deinen Gunsten (z. B. USA 7: die USA schreiben 7, die UdSSR -7)" }
+  tiebreakRule: >
+    Steht der SP-Marker nach der Schlusswertung (Ende von Runde 10) auf **0**, endet das Spiel
+    **unentschieden**.
+
+play:
+  turn:
+    defcon:
+      title: A. DEFCON verbessern
+      text: Steht DEFCON unter 5, erhöht es um **1**.
+    deal:
+      title: B. Karten austeilen
+      text: >
+        Füllt jede Hand auf **8** Karten (Runden 1–3) bzw. **9** (Runden 4–10) auf; Die China-Karte zählt nicht.
+        Beginn von Runde 4: Mischt die Karten der **Mittleren Kriegsphase** in den Nachziehstapel; Beginn von Runde
+        8: die Karten der **Späten Kriegsphase** (nicht den Ablagestapel). Ein leerer Nachziehstapel wird aus dem
+        Ablagestapel neu gebildet.
+    headline:
+      title: C. Schlagzeilenphase
+      text: >
+        Beide Spieler wählen geheim eine Karte und decken sie gleichzeitig auf; beide Ereignisse treten ein, das mit
+        dem höheren OP-Wert zuerst (bei Gleichstand die USA). Wertungskarten zählen als 0 und kommen als zweite. Es
+        gibt keine OPs; Die China-Karte kann nicht als Schlagzeile gespielt werden.
+    action-rounds:
+      title: D. Aktionsrunden
+      text: >
+        **6** Aktionsrunden in den Runden 1–3, **7** in den Runden 4–10, die **UdSSR zuerst**, dann abwechselnd, je
+        eine Karte. Die übrige Karte wird behalten; eine **Wertungskarte darf nie behalten werden**. Ein Spieler
+        ohne Karten setzt aus.
+    military-ops:
+      title: E. Prüfung der Militäroperationen
+      text: >
+        Jeder Spieler muss Militäroperationen mindestens in Höhe der **DEFCON**-Stufe durchgeführt haben; der Gegner
+        erhält **1 SP pro fehlendem Punkt**. Setzt beide Marker auf 0 zurück.
+    reveal-held:
+      title: F. Behaltene Karten zeigen (Turnier)
+      text: >
+        Optional: Beide Spieler zeigen ihre behaltene Karte. Wer eine Wertungskarte behalten hat, verliert das
+        Spiel.
+    china-flip:
+      title: G. Die China-Karte umdrehen
+      text: Wurde Die China-Karte in dieser Runde verdeckt weitergegeben, dreht sie offen.
+    advance:
+      title: H. Runde vorrücken
+      text: Rückt den Rundenmarker vor. Nach Runde 10 folgt die **Schlusswertung**.
+    final-scoring:
+      title: I. Schlusswertung (nach Runde 10)
+      text: >
+        Wertet jede Region, als würde ihre Wertungskarte gespielt (Südostasien nur innerhalb Asiens). 20 SP zu
+        erreichen bringt hier keinen sofortigen Sieg, Kontrolle über Europa aber schon. Dann entscheidet der Marker:
+        Seite der USA, Seite der UdSSR oder 0 = unentschieden.
+
+  actions:
+    event:
+      title: Ereignis spielen
+      tag: Karte
+      text: >
+        Ein eigenes oder neutrales Ereignis tritt ein. Ein Sternchen (*) entfernt die Karte nach ihrem Ereignis; ein
+        unterstrichenes Ereignis bleibt in Kraft.
+    opponent-event:
+      title: Gegnerisches Ereignis
+      tag: Karte
+      text: >
+        Spielst du eine Karte, die nur den Stern deines Gegners trägt, für OPs, wird ihr Ereignis trotzdem
+        ausgelöst, vor oder nach deinen OPs (du entscheidest). Wirfst du sie im Weltraumrennen ab, vermeidest du es.
+    influence:
+      title: Einfluss platzieren
+      tag: OPs
+      text: >
+        Einzeln, in oder neben Ländern, in denen du zu Beginn der Runde Einfluss hattest (oder neben deiner
+        Supermacht). **1 OP** pro Marker, **2** in einem vom Gegner kontrollierten Land.
+    realign:
+      title: Neuausrichtungswürfe
+      tag: OPs
+      text: >
+        **1 OP** pro Wurf. Beide würfeln: +1 pro angrenzendem kontrolliertem Land, +1 für mehr Einfluss im Zielland,
+        +1, wenn die eigene Supermacht angrenzt. Wer höher würfelt, entfernt die Differenz vom Einfluss des anderen.
+    coup:
+      title: Putsch
+      tag: OPs
+      text: >
+        Ziel ist ein Land mit gegnerischem Einfluss. Würfel + OPs; über **2 × Stabilitätswert** entfernst du
+        gegnerischen Einfluss in Höhe der Differenz und fügst mit dem Rest eigenen hinzu. Zählt als
+        Militäroperationen. In einem **Schlachtfeldstaat** sinkt DEFCON um 1.
+    space-race:
+      title: Weltraumrennen
+      tag: OPs
+      text: >
+        Einmal pro Runde: Spiele eine Karte mit mindestens den OPs des nächsten Feldes und würfle innerhalb seines
+        Bereichs, um aufzusteigen. Das Ereignis wird nie ausgelöst. SP und Fähigkeiten stehen auf der Leiste.
+    china-card:
+      title: Die China-Karte
+      tag: Karte
+      text: >
+        4 OPs, **+1**, wenn alle in Asien ausgegeben werden. Danach gibst du sie verdeckt deinem Gegner (in der
+        nächsten Runde spielbar). Nie in der Schlagzeilenphase und nie als erzwungene Abwurfkarte.
+    defcon-limits:
+      title: DEFCON-Beschränkungen
+      tag: DEFCON
+      text: >
+        **4**: keine Putsche oder Neuausrichtungen in Europa. **3**: auch nicht in Asien. **2**: auch nicht im Nahen
+        Osten. **1**: Atomkrieg, der aktive Spieler verliert.
+    scoring:
+      title: Regionale Wertung
+      tag: Wertung
+      text: >
+        **Präsenz** (1 kontrolliertes Land), **Dominanz** (mehr Länder und mehr Schlachtfeldstaaten, darunter
+        mindestens ein Schlachtfeldstaat und ein anderes Land), **Kontrolle** (mehr Länder und alle
+        Schlachtfeldstaaten): SP laut Karte, plus **+1** pro kontrolliertem Schlachtfeldstaat und pro kontrolliertem
+        Land, das an die gegnerische Supermacht angrenzt.
+    victory:
+      title: Automatischer Sieg
+      tag: Sieg
+      text: >
+        **20 SP** für eine Seite; **Kontrolle über Europa**, wenn Europe Scoring gespielt wird; der Gegner senkt
+        DEFCON auf **1**.

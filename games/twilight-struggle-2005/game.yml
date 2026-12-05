@@ -1,0 +1,30 @@
+name: Twilight Struggle
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 12333
+players: { min: 2, max: 2 }
+duration: { min: 120, max: 180 }   # BGG playing time 180 min
+age: 13
+solo: false          # no official solo mode nor automa
+complexity: hard     # BGG weight 3.61
+melodiceUrl: null    # no verified playlist
+description: >
+  The Soviet Union and the United States wrestle for influence over the world from 1945 to 1989. Each card is
+  either a historical event or operations to spread influence, stage coups and race into space, while every coup
+  pushes nuclear tension closer to Armageddon. Regional scoring cards decide who is ahead.
+  By Ananda Gupta and Jason Matthews (GMT Games, 2005).
+# Facts from the BGG XML API (thing 12333; expansion 163247). BGG lists no developer.
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: Twilight Struggle Deluxe Edition rulebook (2nd edition rules, © 2007 GMT Games), PDF linked from
+# rulespal.com/twilight-struggle/rulebook, plus the RulesPal FAQ. Turn Zero: rulespal.com/twilight-struggle-turn-zero/rulebook.
+# Values printed only on components (scoring cards, Space Race track, Turn Zero crisis results) are not reproduced:
+# no text source could confirm them; the rules point players to the components instead.
+released: 2005
+designers: [Ananda Gupta, Jason Matthews]
+artists: [Viktor Csete, Rodger B. MacGowan, Chechu Nieto, Guillaume Ries, Mark Simonitch]
+publishers: [GMT Games]
+# Tags: BGG categories (Wargame, Political, Modern Warfare) and mechanisms (area majority / influence, card driven,
+# dice rolling, hand management) that exist in the tag vocabulary.
+tags: [wargame, historical, strategy, area-control, card-game, hand-management, dice]
+relations: []
+expansions:
+  - { slug: twilight-struggle-turn-zero-2015, name: Turn Zero, bggId: 163247 }

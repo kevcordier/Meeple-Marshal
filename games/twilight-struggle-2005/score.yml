@@ -1,0 +1,9 @@
+# Twilight Struggle has no score pad: one shared VP track runs from USSR 20 to US 20, and the game can end at once
+# (20 VP, Control of Europe when Europe Scoring is played, DEFCON 1). These categories record how the game ended.
+categories:
+  - { id: victory, label: Victory, hint: "1 if you won (automatic victory or Final Scoring), 0 otherwise" }
+  - { id: vp, label: Victory points, hint: "Final position of the VP marker in your favour (e.g. US 7: the USA writes 7, the USSR -7)" }
+tiebreakers: [victory, vp]
+tiebreakRule: >
+  If the VP marker is on **0** after Final Scoring (end of turn 10), the game is a **draw**.
+lowestWins: false

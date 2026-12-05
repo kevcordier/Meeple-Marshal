@@ -1,0 +1,6 @@
+[data-game='twilight-struggle-2005'] {
+  --game-accent: #7a1212;           /* Soviet red of the box art, 9.6:1 on the surface */
+  --game-accent-contrast: #ffffff;  /* 10.9:1 on the accent */
+  --game-surface: #f3f0ea;          /* newsprint grey-white */
+  --game-font-title: 'Franklin Gothic Medium', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+}

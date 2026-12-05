@@ -1,0 +1,127 @@
+# Follows section 3.0 "Game Setup" of the Deluxe rulebook, the Chinese Civil War variant (section 12), the
+# tournament bid (FAQ, designer ruling) and the "Expansion setup (before basic setup)" of the Turn Zero rulebook.
+# Turn Zero crisis results are printed on the crisis cards and are not reproduced here.
+pools: {}
+
+steps:
+  - id: sides
+    title: Sides
+    text: >
+      Decide who plays the **USSR** and who plays the **USA**. Each player takes a player aid card.
+
+  - id: tournament-bid
+    title: Bidding for sides (optional)
+    text: >
+      Competitive players may bid for sides: each bid is a number of **extra starting Influence** for the side
+      the bidder takes. The winner of the bid places those extra Influence points during setup, in countries
+      where that side may place starting Influence.
+    when: { withoutExpansion: twilight-struggle-turn-zero-2015 }
+
+  - id: map
+    title: Map and markers
+    text: |
+      Unfold the map and place:
+
+      - both **Space Race** markers in the start box, left of the Space Race track;
+      - both **Military Operations** markers on **0**;
+      - the **Turn** marker on turn **1**;
+      - the **DEFCON** marker on **5**;
+      - the **VP** marker on the **0** box ("At Start") of the Victory Points track.
+
+  - id: turn-zero-cards
+    title: "Turn Zero: superpower cards"
+    text: >
+      Bidding is not recommended with Turn Zero. Each player takes the **5 superpower cards** of their side
+      (red star: USSR, blue star: USA).
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: turn-zero-crises
+    title: "Turn Zero: crisis stacks"
+    text: |
+      Make two face-down stacks of crisis cards and shuffle each one separately:
+
+      - **Stack 1**: Victory in Europe, Yalta and Potsdam, Elections of 1945 in Great Britain.
+      - **Stack 2**: Creation of Israel, Victory over Japan, Chinese Civil War.
+
+      With the Chinese Civil War variant, leave the Chinese Civil War crisis out (stack 2 has 2 cards).
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: turn-zero-resolve
+    title: "Turn Zero: resolve the crises"
+    text: >
+      Reveal the top crisis of stack 1. Both players secretly choose a superpower card, then reveal them together.
+      Roll the die, apply the modifiers of the revealed cards and carry out the result printed on the crisis card
+      (some results change nothing). Put extra Influence next to its region, mark other effects with the tokens.
+      Discard the modifier cards used; a bluff card goes back to its owner's hand. Resolve the rest of stack 1,
+      then stack 2, the same way.
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: turn-zero-end
+    title: "Turn Zero: wrap-up"
+    text: >
+      Remove the superpower cards from the game. Apply the event deck changes shown by the crisis results (a card
+      whose event has "no effect" stays in the deck). If **Yalta and Potsdam** gave a player a card, that player
+      takes it into hand now: it counts towards the first hand.
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: decks
+    title: Card decks
+    text: >
+      Sort the cards into the **Early War**, **Mid War** and **Late War** decks. Set the Mid War and Late War
+      decks aside: they join the draw deck at the start of turns 4 and 8. The **optional cards** (104–110, marked
+      OPTIONAL) go into the deck of their war if you use them; the designers meant them as one package.
+
+  - id: turn-zero-decks
+    title: Turn Zero cards
+    text: >
+      Turn Zero was designed without the Deluxe optional cards; many players add them anyway. The expansion's
+      new event cards (the modified Europe Scoring card, National Government of China and the promo cards) are
+      used as the crisis results and the Turn Zero rules say.
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: china-card
+    title: The China Card
+    text: >
+      Put **The China Card** face up in front of the USSR player. It is not part of any hand.
+
+  - id: chinese-civil-war
+    title: Chinese Civil War (optional variant)
+    text: >
+      Variant: instead, The China Card belongs to nobody at the start. The USSR claims it, face up, as soon as it
+      has placed **3 Influence** on the Chinese Civil War space of the map. The designers advise against combining
+      this variant with all the optional cards, as both favour the USA.
+    when: { withoutExpansion: twilight-struggle-turn-zero-2015 }
+
+  - id: deal
+    title: Deal
+    text: >
+      Shuffle the Early War deck and deal **8 cards** to each player. Look at your hand before placing your
+      starting Influence.
+
+  - id: ussr-influence
+    title: USSR Influence
+    text: |
+      The USSR places its **15** starting Influence first:
+
+      - **1** Syria, **1** Iraq, **3** North Korea, **3** East Germany, **1** Finland;
+      - **6** anywhere in Eastern Europe.
+
+  - id: us-influence
+    title: US Influence
+    text: |
+      Then the USA places its **25** starting Influence:
+
+      - **2** Canada, **1** Iran, **1** Israel, **1** Japan, **4** Australia, **1** Philippines, **1** South
+        Korea, **1** Panama, **1** South Africa, **5** United Kingdom;
+      - **7** anywhere in Western Europe.
+
+  - id: turn-zero-influence
+    title: Turn Zero Influence changes
+    text: >
+      Add or remove the Influence set aside during Turn Zero to the standard placements above.
+    when: { expansion: twilight-struggle-turn-zero-2015 }
+
+  - id: start
+    title: Ready
+    text: >
+      Turn 1 begins. DEFCON is already at 5, so start with the **Headline phase**.

@@ -1,0 +1,110 @@
+# Game aids shown on the "Play" page while a game is in progress (turn sequence, section 4.5 of the rulebook).
+# The USSR always takes the first Action Round; the order never changes.
+rounds: 10
+rotateFirstPlayer: false
+
+turn:
+  - id: defcon
+    title: A. Improve DEFCON
+    text: If DEFCON is below 5, raise it by **1**.
+  - id: deal
+    title: B. Deal cards
+    text: >
+      Fill each hand to **8** cards (turns 1–3) or **9** (turns 4–10); The China Card does not count. Start of
+      turn 4: shuffle the **Mid War** cards into the draw deck; start of turn 8: the **Late War** cards (not the
+      discards). An empty draw deck is rebuilt from the discards.
+  - id: headline
+    title: C. Headline
+    text: >
+      Both players secretly choose a card and reveal them together; both events happen, the higher Ops value
+      first (US on a tie). Scoring cards count as 0 and go second. No Ops are gained; The China Card cannot be
+      headlined.
+  - id: action-rounds
+    title: D. Action Rounds
+    text: >
+      **6** Action Rounds on turns 1–3, **7** on turns 4–10, the **USSR first**, then alternating, one card each.
+      The card left over is held; a **Scoring card can never be held**. A player without cards sits out.
+  - id: military-ops
+    title: E. Military Operations check
+    text: >
+      Each player must have done Military Operations at least equal to the **DEFCON** level; the opponent gains
+      **1 VP per missing point**. Reset both markers to 0.
+  - id: reveal-held
+    title: F. Reveal held cards (tournament)
+    text: >
+      Optional: both players show the card they hold. Holding a Scoring card loses the game.
+  - id: china-flip
+    title: G. Flip The China Card
+    text: If The China Card was passed face down this turn, turn it face up.
+  - id: advance
+    title: H. Advance the turn
+    text: Move the Turn marker. After turn 10, do **Final Scoring**.
+  - id: final-scoring
+    title: I. Final Scoring (after turn 10)
+    text: >
+      Score every region as if its scoring card were played (Southeast Asia only inside Asia). Reaching 20 VP here
+      does not win at once, but Control of Europe still does. Then the marker decides: US side, USSR side, or 0 =
+      draw.
+
+actions:
+  - id: event
+    title: Play the event
+    tag: Card
+    text: >
+      Your own or a neutral event takes effect. An asterisk (*) removes the card after its event; an underlined
+      event stays in effect.
+  - id: opponent-event
+    title: Opponent's event
+    tag: Card
+    text: >
+      Playing a card with only your opponent's star for Ops still triggers its event, before or after your Ops
+      (you choose). Dumping it on the Space Race avoids it.
+  - id: influence
+    title: Place Influence
+    tag: Ops
+    text: >
+      One by one, in or next to countries where you had Influence at the start of the round (or next to your
+      superpower). **1 Op** per marker, **2** in an enemy-Controlled country.
+  - id: realign
+    title: Realignment rolls
+    tag: Ops
+    text: >
+      **1 Op** per roll. Both roll a die: +1 per adjacent Controlled country, +1 for more Influence in the target,
+      +1 if your superpower is adjacent. The higher roller removes the difference from the other's Influence.
+  - id: coup
+    title: Coup
+    tag: Ops
+    text: >
+      Target a country with enemy Influence. Die + Ops; above **2 × Stability**, remove enemy Influence equal to
+      the difference, then add yours with the rest. Counts as Military Ops. In a **Battleground**, DEFCON drops 1.
+  - id: space-race
+    title: Space Race
+    tag: Ops
+    text: >
+      Once per turn, play a card with at least the Ops shown on the next box and roll within its range to move
+      up. The event is never triggered. VP and abilities are printed on the track.
+  - id: china-card
+    title: The China Card
+    tag: Card
+    text: >
+      4 Ops, **+1** if all spent in Asia. Afterwards give it to your opponent face down (playable next turn).
+      Never in the Headline nor as a forced discard.
+  - id: defcon-limits
+    title: DEFCON limits
+    tag: DEFCON
+    text: >
+      **4**: no coups or realignments in Europe. **3**: nor in Asia. **2**: nor in the Middle East. **1**: nuclear
+      war, the phasing player loses.
+  - id: scoring
+    title: Regional scoring
+    tag: Scoring
+    text: >
+      **Presence** (1 Controlled country), **Domination** (more countries and more Battlegrounds, at least one of
+      each), **Control** (more countries and all Battlegrounds): VP on the card, plus **+1** per Controlled
+      Battleground and per Controlled country adjacent to the enemy superpower.
+  - id: victory
+    title: Automatic victory
+    tag: Victory
+    text: >
+      **20 VP** for a side; **Control of Europe** when Europe Scoring is played; the opponent sends DEFCON to
+      **1**.
