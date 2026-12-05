@@ -1,0 +1,205 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# No fixed number of turns: the game ends as soon as a side meets a victory condition.
+# The Free Peoples always act first; in team games the leading player token passes to the teammate each turn.
+rotateFirstPlayer: false
+
+turn:
+  - id: recover
+    title: 1. Recover dice and draw
+    text: >
+      Each side takes back its used Action dice (and those in the Hunt box), adding or removing dice gained or
+      lost last turn. Then each player draws **1 card from each** of their event decks. Hand limit: **6** (excess
+      discarded face down).
+  - id: recover-team
+    title: Team game draw
+    text: >
+      Turn 1: each player draws one card from each deck. Later turns: each player draws **1 card** from the deck
+      of their choice. Teammates may agree to swap one card (no showing nor talking about cards). Hand limit
+      **4** with 4 players. The **leading player** token passes to the teammate (except on turn 1).
+    when: { players: { min: 3 } }
+  - id: recover-factions
+    title: Faction cards
+    text: >
+      Each side also draws **1 Faction event card** (max **4** in hand, not counted in the hand limit; in a team
+      game only the leading player draws, max 3 each). Add your Faction die if you brought a Faction into play.
+    when: { expansion: war-of-the-ring-warriors-of-middle-earth-2016 }
+  - id: fellowship-phase
+    title: 2. Fellowship phase
+    text: >
+      The Free Peoples may **declare** the Fellowship (move the Ring-bearers up to the progress value, reset it to
+      0). Declared in a free city or stronghold of a Free Peoples nation: **activate** that nation and **heal 1
+      corruption**. At Minas Morgul or Morannon you may **enter Mordor**. You may also change the Guide.
+  - id: hunt-allocation
+    title: 3. Hunt allocation
+    text: >
+      The Shadow puts Action dice in the **Hunt box**: at most one per Companion in the Fellowship (always at least
+      1 allowed), and **at least 1** if the Free Peoples took back a die from the Hunt box this turn.
+  - id: action-roll
+    title: 4. Action roll
+    text: >
+      Both sides roll their remaining Action dice. Every Shadow die showing the **Eye** goes to the Hunt box at
+      once.
+  - id: action-roll-special
+    title: Special dice
+    text: >
+      Each side that rolled several special dice keeps **one** result (an **Eye** must be kept if rolled; it goes
+      to the Hunt box) and sets the others aside. The side with more dice chooses first (Free Peoples on a tie).
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+  - id: action-roll-ruler
+    title: Ruler dice discard
+    text: >
+      A side whose pool includes its **Ruler die** discards one die: the Ruler die or a standard die (the Shadow
+      cannot discard a standard die showing an Eye). The Shadow chooses first, then puts its remaining Eyes in the
+      Hunt box; then the Free Peoples choose.
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }
+  - id: action-resolution
+    title: 5. Action resolution
+    text: >
+      **Free Peoples first**, the sides alternate, using **one die per action**. A side with fewer unused dice may
+      **pass**. When a side runs out of dice, the other uses its remaining dice one after another. A die used to
+      move the Fellowship goes to the Hunt box.
+  - id: action-order-team
+    title: Team action order
+    text: >
+      Repeat: secondary Free Peoples player → secondary Shadow player → leading Free Peoples player → leading
+      Shadow player. With 3 players, the Free Peoples cannot take two actions in a row with the same nation or
+      the same army.
+    when: { players: { min: 3 } }
+  - id: mordor-corruption
+    title: Mordor check
+    text: >
+      If the Fellowship is on the Mordor track and the Free Peoples neither moved nor hid it this turn, add **1
+      corruption** at the end of the phase.
+  - id: victory-check
+    title: 6. Victory check
+    text: >
+      **Shadow** wins with **10 victory points** of Free Peoples settlements. **Free Peoples** win with **4
+      victory points** of Shadow settlements (city 1, stronghold 2). At any time: **12 corruption** → Shadow
+      wins; Ring-bearers on **Crack of Doom** → Free Peoples win.
+
+actions:
+  - id: character
+    title: Character die
+    tag: Die
+    text: >
+      Move/attack with an army that has a leader or character · play a **Character** event. Free Peoples also:
+      **move the Fellowship** (then the Hunt), **hide** it, **separate** Companions, **move Companions**. Shadow
+      also: **move all Nazgûl and Minions**.
+  - id: army
+    title: Army die
+    tag: Die
+    text: >
+      Move **up to 2 different armies** one region each, **or** attack with one army (or a siege or a sortie),
+      **or** play an **Army** event.
+  - id: muster
+    title: Muster die
+    tag: Die
+    text: >
+      **Diplomatic action**: advance a friendly nation one step on the Political track (a passive Free Peoples
+      nation cannot reach "At War") · play a **Muster** event · nations **At War**: recruit 1 elite, or 2 regulars,
+      or 2 leaders/Nazgûl, or 1 regular + 1 leader, in different free settlements of their nation · Shadow: bring
+      a **Minion** into play.
+  - id: event
+    title: Event die
+    tag: Die
+    text: Draw an event card from the deck of your choice, **or** play any event card.
+  - id: muster-army
+    title: Muster/Army die
+    tag: Die
+    text: Use it as either a Muster or an Army result.
+  - id: will-of-the-west
+    title: Will of the West
+    tag: Free Peoples
+    text: >
+      Before acting, turn it into any other result. It can also bring **Gandalf the White** or **Aragorn – Heir to
+      Isildur** into play.
+  - id: eye
+    title: Eye
+    tag: Shadow
+    text: Goes to the Hunt box after the roll; it adds a die to every Hunt roll this turn.
+  - id: elven-ring
+    title: Use an Elven Ring
+    tag: Free
+    text: >
+      Once per turn, before your action, change one unused die to any result (Free Peoples: never to Will of the
+      West). The Free Peoples then give the Ring to the Shadow, flipped; the Shadow uses it once (may make an Eye,
+      not change an Eye) and removes it.
+  - id: hunt
+    title: Hunt for the Ring
+    tag: Shadow
+    text: >
+      Each time the Fellowship moves: roll one combat die per Hunt die (max 5), **6+** succeeds, **+1** per Free
+      Peoples die already in the Hunt box. One re-roll each for a Shadow stronghold, Shadow army units or Nazgûl in
+      the Ring-bearers' region. Success: draw a Hunt tile.
+  - id: hunt-damage
+    title: Hunt damage
+    tag: Free Peoples
+    text: >
+      Apply in order: on-the-table event cards, then the Guide's ability; you may lose a Companion (the Guide or a
+      random one) to absorb damage up to its level; the rest becomes **corruption**. A **Reveal** icon reveals the
+      Fellowship last.
+  - id: battle
+    title: Battle round
+    tag: Battle
+    text: >
+      Both sides: 1) choose a combat card secretly (attacker first, reveal together), 2) roll dice = combat
+      strength (max 5), hits on **5+**, 3) re-roll misses up to leadership (max 5), 4) remove casualties
+      (attacker first), 5) attacker may cease, then the defender may retreat.
+  - id: terrain
+    title: Cities, fortifications and sieges
+    tag: Battle
+    text: >
+      City or fortification: the attacker hits on **6** in the first round. Stronghold: before each round the
+      defender may **retreat into the siege** (max 5 units). Siege battle: attacker hits on **6**, one round only
+      (downgrade an elite to fight one more round).
+  - id: keeper-dice
+    title: Keeper dice
+    tag: Lords
+    text: >
+      Vilya (Elrond), Nenya (Galadriel) and Narya (Gandalf, Keeper of Narya as Guide) add special dice; a **Card
+      draw** result draws an event card. With Gandalf the White in play, a chosen **Remove** result removes that
+      die next turn.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+  - id: ring-abilities
+    title: Elven Ring abilities
+    tag: Lords
+    text: >
+      **Vilya**: keep the die you just used. **Nenya**: cancel a standard Eye tile and redraw. **Narya**: with
+      Gandalf in a free Free Peoples settlement, a Ring and any die bring that nation straight to "At War".
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+  - id: balrog
+    title: The Balrog
+    tag: Lords
+    text: >
+      **Use Balrog** activates it (level 2, can leave Moria) or, once active, moves it, or moves/attacks with its
+      army. Free Peoples make it inactive with a Will of the West, or a Character die with Gandalf in its region.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+  - id: faction-die
+    title: Faction die
+    tag: Warriors
+    text: >
+      **Recruit Faction** (or bring a Faction into play), **Play** or **Draw** a Faction event; Shadow also
+      **Eye** and **Wild**. A Muster die can also bring a Faction into play once its condition is met.
+    when: { expansion: war-of-the-ring-warriors-of-middle-earth-2016 }
+  - id: call-to-battle
+    title: Call to Battle
+    tag: Warriors
+    text: >
+      At the start of a battle take the 2 Call to Battle cards of each Faction able to join it. Each round you may
+      play one instead of a combat card; take it back after the round.
+    when: { expansion: war-of-the-ring-warriors-of-middle-earth-2016 }
+  - id: ruler-die
+    title: Ruler die
+    tag: Kings
+    text: >
+      A normal Action die that can also awaken a Sovereign or trigger an Awakened Sovereign's second ability (Free
+      Peoples), or bring a Dark Chieftain into play (Shadow).
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }
+  - id: corrupt-sovereign
+    title: Corrupt a Sovereign
+    tag: Kings
+    text: >
+      Instead of acting, with 2+ Eyes in the Hunt box and the Free Peoples still holding a die: remove one Eye,
+      draw Hunt tiles equal to the Eyes left (max 3), place one face down on a Sovereign. Corrupted when the total
+      reaches his Shadow Resistance.
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }

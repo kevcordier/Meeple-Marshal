@@ -1,0 +1,230 @@
+# Follows chapter III "Setting up the game" and the army setup (pp. 14–17) of the base rulebook, the multiplayer
+# rules (chapter XI) and the setup sections of the Lords, Warriors and Kings of Middle-earth rulebooks.
+# Note: the French rulebook lists "Monts Brumeux" as a Dwarven starting region; the Dwarven town is the Iron Hills
+# (the Misty Mountains are not a Dwarven region), so the English board name is used here.
+pools: {}
+
+steps:
+  - id: sides
+    title: Sides
+    text: >
+      Decide who plays the **Free Peoples** and who plays the **Shadow**. Each side takes its dice, its event
+      cards and a player aid.
+
+  - id: four-players
+    title: Four players
+    text: |
+      Split each side between two players:
+
+      - **Free Peoples**: the **Gondor** player (Gondor and the Elves) and the **Rohan** player (Rohan, the North
+        and the Dwarves).
+      - **Shadow**: the **Witch-king** player (Sauron, the Witch-king, the Mouth of Sauron) and the **Saruman**
+        player (Isengard, the Southrons & Easterlings, Saruman).
+
+      The Gondor player and the Witch-king player take the **leading player** tokens.
+    when: { players: { min: 4, max: 4 } }
+
+  - id: three-players
+    title: Three players
+    text: >
+      One player runs the whole **Free Peoples** side; two players share the **Shadow**: the **Witch-king** player
+      (Sauron, the Witch-king, the Mouth of Sauron) and the **Saruman** player (Isengard, the Southrons &
+      Easterlings, Saruman). The Witch-king player takes the Shadow **leading player** token.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: board
+    title: Board
+    text: >
+      Unfold the two halves of the board, leaving room around it for discards, casualties and dice rolls.
+
+  - id: ring-bearers
+    title: Ring-bearers and Fellowship track
+    text: >
+      Put the **Ring-bearers** figure (Frodo and Sam) in **Rivendell**. Put the **Fellowship progress counter**
+      on step **0** of the Fellowship track, **Hidden** side up, and the **Corruption counter** on step **0** of
+      the same track.
+
+  - id: guide
+    title: Guide of the Fellowship
+    text: >
+      Stack all the Companion cards in the **Guide of the Fellowship** box, **Gandalf the Grey** on top: he is the
+      first Guide. Set aside the cards of **Aragorn – Heir to Isildur**, **Gandalf the White** and **Gollum**.
+    when: { withoutExpansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: guide-lords
+    title: Guide of the Fellowship (Lords of Middle-earth)
+    text: >
+      Stack the Companion cards in the **Guide of the Fellowship** box. You may secretly replace the standard
+      Gandalf the Grey with **Gandalf the Grey, Keeper of Narya**. Put either **Strider** or **Gandalf** (either
+      version) on top as the starting Guide. Set aside the cards of **Aragorn – Heir to Isildur**, **Gandalf the
+      White** and **Gollum**, and the new Companions and Minions (Elrond, Galadriel, Sméagol, the Balrog, Gothmog,
+      the new Mouth of Sauron and Witch-king).
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: council-of-rivendell
+    title: Council of Rivendell (optional)
+    text: >
+      Optional variant: the Free Peoples player may secretly swap any of the standard Companion cards for their
+      **alternate** versions; only the Guide is shown. Some of them may start outside the Fellowship (declared in
+      the first Fellowship phase): the Shadow then gets one or both **Shadow Action tokens**. Without the variant,
+      put the alternate Companions and the Action tokens back in the box.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: fellowship-box
+    title: Fellowship box
+    text: >
+      Put every Companion figure and Companion counter in the **Fellowship of the Ring** box. Set the **Gollum**
+      figure aside.
+
+  - id: elven-rings
+    title: Elven Rings
+    text: >
+      Put the **3 Elven Ring counters** in the Free Peoples Elven Rings box, **Ring** side up.
+    when: { withoutExpansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: elven-rings-lords
+    title: Elven Rings (Lords of Middle-earth)
+    text: >
+      Use the expansion's **Elven Ring counters** (with the portrait of their Keeper: Elrond for Vilya, Galadriel
+      for Nenya, Gandalf for Narya) instead of the base ones. Put them in the Free Peoples Elven Rings box, **Ring**
+      side up.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: minions
+    title: Shadow Minions
+    text: >
+      Set aside the Minion cards and figures (**the Witch-king**, **Saruman**, **the Mouth of Sauron**): they enter
+      play later, as their cards explain.
+
+  - id: event-decks
+    title: Event decks
+    text: >
+      Split each side's event cards into a **Character** deck and a **Strategy** deck (see the card backs). Shuffle
+      the four decks separately and put them on their spaces of the board.
+
+  - id: event-cards-lords
+    title: Lords of Middle-earth event cards
+    text: >
+      Replace Shadow Character card **#17 "Balrog of Moria"** with **"A Balrog is Come!"**. Add the other new cards
+      to their decks: 4 to each Character deck and 2 to each Strategy deck. Keep the Sméagol card **"We Shall Get
+      It"** aside.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: event-cards-warriors
+    title: Warriors of Middle-earth event cards
+    text: |
+      Remove these cards, which the expansion replaces:
+
+      - Free Peoples Character deck: **#15** Gwaihir the Windlord, **#18** The Eagles are Coming!, **#19–21** the
+        three Ents Awake cards, **#22** Dead Men of Dunharrow.
+      - Shadow Strategy deck: **#10** Corsairs of Umbar, **#11** Rage of the Dunlendings.
+      - Shadow Character deck: **#1** Shelob's Lair.
+
+      Shuffle the new Free Peoples and Shadow event cards into the matching decks. Each side also shuffles its
+      **Faction event deck** (20 cards) and puts it next to its other decks.
+    when: { expansion: war-of-the-ring-warriors-of-middle-earth-2016 }
+
+  - id: event-cards-kings
+    title: Kings of Middle-earth event cards
+    text: >
+      Remove from each deck the cards replaced by an expansion card with the **same name and number** (see the
+      card replacement reference of the rulebook), then shuffle the new event cards into their decks.
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }
+
+  - id: hunt-pool
+    title: Hunt pool
+    text: >
+      Put the **standard Hunt tiles** (beige) in a cup or another opaque container: this is the **Hunt pool**. Set
+      the **special Hunt tiles** (blue and red) aside.
+
+  - id: hunt-pool-lords
+    title: Sméagol tiles
+    text: >
+      Add **2 of the 4 Sméagol tiles** to the Hunt pool. Set the other 2 aside with the Sméagol counter and the
+      Balrog status counter.
+    when: { expansion: war-of-the-ring-lords-of-middle-earth-2012 }
+
+  - id: hunt-pool-kings
+    title: Kings Hunt tiles
+    text: Add the **2 Kings Hunt tiles** (1/crown and 2/crown) to the Hunt pool.
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }
+
+  - id: action-dice
+    title: Action dice
+    text: >
+      Give **7 red Action dice** to the Shadow and **4 blue Action dice** to the Free Peoples. Set the other
+      Action dice aside for later, as well as the **5 combat dice**.
+
+  - id: special-dice
+    title: Special dice
+    text: |
+      Set the expansion dice aside; they join the dice pools during the game:
+
+      - **Lords of Middle-earth**: the 3 Keeper dice (Vilya, Nenya, Narya) and the 2 Lesser Minion dice (Balrog,
+        Gothmog). If Gandalf the Grey, Keeper of Narya is the starting Guide, the Narya die is in the Free Peoples
+        pool from turn 1.
+      - **Warriors of Middle-earth**: the green and orange Faction dice.
+      - **Kings of Middle-earth**: the light blue and brown Ruler dice.
+    when: { expansion: [war-of-the-ring-lords-of-middle-earth-2012, war-of-the-ring-warriors-of-middle-earth-2016, war-of-the-ring-kings-of-middle-earth-2023] }
+
+  - id: political-track
+    title: Political track
+    text: |
+      Put each nation's political counter on its starting box of the Political track:
+
+      - **Top box**: Rohan, the North, the Elves, the Dwarves.
+      - **Second box**: Gondor, the Southrons & Easterlings.
+      - **Third box** (just above "At War"): Sauron, Isengard.
+
+      Free Peoples counters show their **Passive** side, except the **Elves** (Active). All Shadow counters show
+      their **Active** side.
+
+  - id: armies-free-peoples
+    title: Free Peoples armies
+    text: |
+      Sort the figures by colour and type, then place (R = regular, E = elite, L = leader):
+
+      - **Dwarves**: Erebor 1R 2E 1L · Ered Luin 1R · Iron Hills 1R. *Reinforcements: 2R 3E 3L.*
+      - **Elves**: Grey Havens 1R 1E 1L · Rivendell 2E 1L · Woodland Realm 1R 1E 1L · Lórien 1R 2E 1L.
+        *Reinforcements: 2R 4E.*
+      - **Gondor**: Minas Tirith 3R 1E 1L · Dol Amroth 3R · Osgiliath 2R · Pelargir 1R.
+        *Reinforcements: 6R 4E 3L.*
+      - **The North**: Bree 1R · Carrock 1R · Dale 1R 1L · North Downs 1E · The Shire 1R.
+        *Reinforcements: 6R 4E 3L.*
+      - **Rohan**: Edoras 1R 1E · Fords of Isen 2R 1L · Helm's Deep 1R. *Reinforcements: 6R 4E 3L.*
+
+  - id: armies-shadow
+    title: Shadow armies
+    text: |
+      Place (R = regular, E = elite, N = Nazgûl):
+
+      - **Isengard**: Orthanc 4R 1E · North Dunland 1R · South Dunland 1R. *Reinforcements: 6R 5E.*
+      - **Sauron**: Barad-dûr 4R 1E 1N · Dol Guldur 5R 1E 1N · Gorgoroth 3R · Minas Morgul 5R 1N · Moria 2R ·
+        Mount Gundabad 2R · Nurn 2R · Morannon 5R 1N. *Reinforcements: 8R 4E 4N.*
+      - **Southrons & Easterlings**: Far Harad 3R 1E · Near Harad 3R 1E · North Rhûn 2R · South Rhûn 3R 1E ·
+        Umbar 3R. *Reinforcements: 10R 3E.*
+
+      Keep the reinforcements apart from casualties. Set the army counters aside.
+
+  - id: factions
+    title: Factions
+    text: >
+      Each side lays its **3 Faction reference cards** image side up (entry conditions visible) and takes a
+      Faction dice reference sheet. Set the Faction figures and the **Call to Battle** cards aside. No Faction is
+      in play at the start.
+    when: { expansion: war-of-the-ring-warriors-of-middle-earth-2016 }
+
+  - id: sovereigns
+    title: Sovereigns and Dark Chieftains
+    text: >
+      Give each side a Kings reference sheet and put the **Sovereign Corruption board** between the players. Place
+      the **grey Sovereign figures**: Brand in **Dale**, Dáin in **Erebor**, Denethor in **Minas Tirith**, Théoden
+      in **Edoras**, Thranduil in **Woodland Realm**. Set aside the Sovereign and Dark Chieftain cards, the silver
+      Sovereign figures, the Dark Chieftain figures, the black rings, the Ruler tokens and the other counters.
+    when: { expansion: war-of-the-ring-kings-of-middle-earth-2023 }
+
+  - id: start
+    title: Ready
+    text: >
+      Keep the remaining components in the box. The game starts with phase 1 of the first turn: each player draws
+      one card from each of their event decks.
