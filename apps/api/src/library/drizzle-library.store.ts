@@ -14,7 +14,6 @@ import {
   gamesTags,
   gamesTranslations,
   libraries,
-  libraryItems,
   mechanics,
   tags,
 } from './library.schema.js';
@@ -151,29 +150,19 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
   async get(username: string): Promise<StoredLibrary | undefined> {
     const [lib] = await this.db.select().from(libraries).where(eq(libraries.username, username));
     if (!lib) return undefined;
-    const owned = await this.db
-      .select({ itemId: libraryItems.itemId })
-      .from(libraryItems)
-      .where(eq(libraryItems.username, username));
     return {
       username,
       syncedAt: nullable(lib.syncedAt),
       manual: lib.manual,
       favorites: lib.favorites,
-      owned: owned.map((o) => o.itemId),
     };
   }
 
-  async replaceOwned(username: string, ids: number[], syncedAt: Date) {
-    await this.db.transaction(async (tx) => {
-      await tx
-        .insert(libraries)
-        .values({ username, syncedAt })
-        .onConflictDoUpdate({ target: libraries.username, set: { syncedAt } });
-      await tx.delete(libraryItems).where(eq(libraryItems.username, username));
-      const unique = [...new Set(ids)];
-      if (unique.length) await tx.insert(libraryItems).values(unique.map((itemId) => ({ username, itemId })));
-    });
+  async setSyncedAt(username: string, syncedAt: Date) {
+    await this.db
+      .insert(libraries)
+      .values({ username, syncedAt })
+      .onConflictDoUpdate({ target: libraries.username, set: { syncedAt } });
   }
 
   async updateLists(username: string, change: (current: LibraryLists) => LibraryLists) {
@@ -190,7 +179,6 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
   }
 
   async deleteLibrary(username: string) {
-    // library_items rows go with it (on delete cascade)
     await this.db.delete(libraries).where(eq(libraries.username, username));
   }
 

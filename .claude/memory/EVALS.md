@@ -1191,3 +1191,10 @@
 
 ### 2026-12-05 — Release v0.0.5
 - `pnpm build`: OK. `pnpm test`: 25 files, 311 tests passed. `pnpm check`: 0 errors, 2 existing warnings. `pnpm --filter api test:e2e`: 19 passed.
+
+### 2026-12-05 — One library list (ADR-052)
+- `pnpm build`: OK. `pnpm test`: 25 files, 312 tests passed. `pnpm check`: 0 errors, 2 existing warnings.
+  `pnpm --filter api test:e2e`: 19 passed. `pnpm --filter api lint`: clean.
+- SQL migration run on a throwaway database of the local Postgres (fixture: duplicates, slugless row, catalogue and
+  non-catalogue expansions): expected result, second run is a no-op. `DrizzleLibraryStore` not run against Postgres
+  (the dev database was left untouched); not checked in a browser.

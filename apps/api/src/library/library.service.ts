@@ -10,7 +10,6 @@ import {
   type GameSummary,
   type Library,
   type LibraryItem,
-  type LibrarySource,
   type Locale,
   LOCALES,
   type ManualSelection,
@@ -178,13 +177,12 @@ export function bggRecord(item: LibraryItem, existing?: GameRecord): GameRecord 
  * A library item from a `games` row, its name in `locale` when translated. The full BGG data (`bgg`) is only added
  * with `withBgg` (single item), to keep the library listings light.
  */
-export function toLibraryItem(r: GameRecord, source: LibrarySource, locale: Locale, withBgg = false): LibraryItem {
+export function toLibraryItem(r: GameRecord, locale: Locale, withBgg = false): LibraryItem {
   const c = r.catalog;
   return {
     id: r.slug,
     bggId: r.bggId,
     kind: r.kind,
-    source,
     name: c?.texts[locale]?.name ?? r.name,
     year: r.year,
     minPlayers: r.minPlayers,
@@ -508,22 +506,12 @@ export class LibraryService implements OnModuleInit {
     await this.catalogSync;
     const key = normalizeUsername(username);
     const lib = (await this.store.get(key)) ?? emptyLibrary(key);
-    const [owned, manual] = await Promise.all([
-      this.store.findGames({ ids: lib.owned }),
-      this.store.findGames({ slugs: lib.manual.games }),
-    ]);
-
-    const items = owned.map((r) => toLibraryItem(r, 'bgg', locale));
-    const ownedIds = new Set(owned.map((r) => r.id));
-    for (const r of manual) if (!ownedIds.has(r.id)) items.push(toLibraryItem(r, 'manual', locale));
-
-    // Owned expansions of the catalogue games: linked expansion rows owned on BGG + the manual selection
+    const rows = await this.store.findGames({ slugs: lib.manual.games });
+    const items = rows.map((r) => toLibraryItem(r, locale));
     const ownedExpansions: Record<string, string[]> = {};
-    for (const r of [...owned, ...manual]) {
-      if (!r.catalog) continue;
-      const set = new Set(lib.manual.expansions[r.catalog.slug] ?? []);
-      for (const e of r.catalog.expansions) if (ownedIds.has(e.id)) set.add(e.slug);
-      if (set.size) ownedExpansions[r.catalog.slug] = [...set];
+    for (const r of rows) {
+      const owned = r.catalog && lib.manual.expansions[r.catalog.slug];
+      if (owned?.length) ownedExpansions[r.catalog!.slug] = owned;
     }
 
     items.sort((a, b) => byRank(a, b) || a.name.localeCompare(b.name, locale));
@@ -571,7 +559,7 @@ export class LibraryService implements OnModuleInit {
   /** Every BGG game of the shared `games` table the app does not support (imported or synced by any user), best rank first */
   async bggGames(locale: Locale = DEFAULT_LOCALE): Promise<LibraryItem[]> {
     await this.catalogSync;
-    const items = (await this.store.listBggGames()).map((r) => toLibraryItem(r, 'bgg', locale));
+    const items = (await this.store.listBggGames()).map((r) => toLibraryItem(r, locale));
     return items.sort((a, b) => byRank(a, b) || a.name.localeCompare(b.name, locale));
   }
 
@@ -579,7 +567,7 @@ export class LibraryService implements OnModuleInit {
   async items(ids: string[], locale: Locale = DEFAULT_LOCALE): Promise<LibraryItem[]> {
     if (!ids.length) return [];
     await this.catalogSync;
-    return (await this.store.findGames({ slugs: ids })).map((r) => toLibraryItem(r, r.catalog ? 'manual' : 'bgg', locale));
+    return (await this.store.findGames({ slugs: ids })).map((r) => toLibraryItem(r, locale));
   }
 
   /**
@@ -590,7 +578,7 @@ export class LibraryService implements OnModuleInit {
     await this.catalogSync;
     const [row] = await this.store.findGames(typeof id === 'number' ? { bggIds: [id] } : { slugs: [id] });
     if (!row) throw new AppException(HttpStatus.NOT_FOUND, 'bggItemNotFound', { bggId: id });
-    const item = toLibraryItem(row, row.catalog ? 'manual' : 'bgg', locale, true);
+    const item = toLibraryItem(row, locale, true);
     const relations = toRelatedGames(await this.store.findRelations(row.id!), locale);
     if (relations.length) item.relations = relations;
     if (row.kind !== 'expansion') {
@@ -639,7 +627,7 @@ export class LibraryService implements OnModuleInit {
     const [saved] = await this.store.upsertGames(await this.withSlugs([bggRecord(item, existing)]));
     await this.linkBaseGames([item], [saved]);
     await this.linkImplementations([item], [saved]);
-    return toLibraryItem(saved, saved.catalog ? 'manual' : 'bgg', locale);
+    return toLibraryItem(saved, locale);
   }
 
   /**
@@ -714,21 +702,32 @@ export class LibraryService implements OnModuleInit {
     );
     await this.linkBaseGames(items, saved);
     await this.linkImplementations(items, saved);
-    const before = new Set((await this.store.get(key))?.owned ?? []);
-    await this.store.replaceOwned(
-      key,
-      saved.map((r) => r.id!),
-      new Date(),
-    );
-    // Popularity: the games newly owned on BGG (expansions and rows without id are not counted)
-    const added = saved.filter((r) => r.kind === 'game' && r.slug && !before.has(r.id!)).map((r) => r.slug!);
+    // The BGG games join the library's single list, like the games added by hand, and the expansions owned on BGG of its
+    // catalogue games their owned expansions. Nothing is removed: a game removed on BGG stays until removed in the app.
+    const gameIds = [...new Set(saved.filter((r) => r.kind === 'game' && r.slug).map((r) => r.slug!))];
+    const expansionIds = new Set(saved.filter((r) => r.kind === 'expansion').map((r) => r.id!));
+    const bases = expansionIds.size ? await this.store.findGames({ expansionIds: [...expansionIds] }) : [];
+    let added: string[] = [];
+    await this.store.updateLists(key, ({ manual, favorites }) => {
+      const games = new Set(manual.games);
+      added = gameIds.filter((id) => !games.has(id));
+      manual.games = [...new Set([...games, ...gameIds])].sort();
+      for (const { catalog } of bases) {
+        if (!catalog || !manual.games.includes(catalog.slug)) continue;
+        const owned = catalog.expansions.filter((e) => expansionIds.has(e.id)).map((e) => e.slug);
+        if (owned.length) manual.expansions[catalog.slug] = [...new Set([...(manual.expansions[catalog.slug] ?? []), ...owned])];
+      }
+      return { manual, favorites };
+    });
+    await this.store.setSyncedAt(key, new Date());
+    // Popularity: the games newly added by the sync (expansions and rows without id are not counted)
     await this.popularity.record('library', added);
     return this.get(key, locale);
   }
 
   /**
-   * Moves the library of `from` into the one of `to` (account claiming anonymous data): union of the games owned on
-   * BGG, of the manual selection (expansions merged per game) and of the favourites, latest sync date; `from` is then
+   * Moves the library of `from` into the one of `to` (account claiming anonymous data): union of the games
+   * (expansions merged per game) and of the favourites, latest sync date; `from` is then
    * deleted.
    */
   async moveOwner(from: string, to: string): Promise<void> {
@@ -739,7 +738,7 @@ export class LibraryService implements OnModuleInit {
     const dates = [src.syncedAt, dst.syncedAt].filter((d): d is Date => !!d);
     if (dates.length) {
       const latest = new Date(Math.max(...dates.map((d) => d.getTime())));
-      await this.store.replaceOwned(key, [...new Set([...dst.owned, ...src.owned])], latest);
+      await this.store.setSyncedAt(key, latest);
     }
     await this.store.updateLists(key, (lists) => {
       const manual: ManualSelection = {
@@ -780,8 +779,8 @@ export class LibraryService implements OnModuleInit {
 
   /**
    * Adds/removes a game (any `games` row of kind `game` with a game id: supported by the app or only known from BGG)
-   * to/from the manual selection, and sets the owned expansions picked by hand (supported games only). A game owned on
-   * BGG stays in the library until the next sync no longer lists it.
+   * to/from the library, and sets the owned expansions picked by hand (supported games only). A game added by a BGG
+   * sync is removed the same way (the next sync adds it back while it is in the BGG collection).
    */
   async setManual(
     username: string,

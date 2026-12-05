@@ -732,3 +732,8 @@
 ## 2026-12-05 — Error pages
 - `routes/+error.svelte`: friendly localized page (5xx "bug in my boot" + retry, 404 not found, other 4xx their
   message), noindex. `src/error.html`: static English fallback when the root layout itself fails. 6 i18n keys × 4.
+
+## 2026-12-05 — One library list (ADR-052)
+- The BGG sync adds the collection to the same list as the games added by hand (`libraries.manual`); `library_items` and
+  `LibraryItem.source` are gone, so any game can be removed from the game menu. SQL migration in `apps/api/migrations/`.
+- Next: run the migration on Neon before `db:push` at the next deploy.

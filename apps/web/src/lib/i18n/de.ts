@@ -107,7 +107,6 @@ const de: Messages = {
 	'gameMenu.removeFavorite': '★ Aus den Favoriten entfernen',
 	'gameMenu.addToLibrary': '+ Zu meiner Bibliothek hinzufügen',
 	'gameMenu.removeFromLibrary': '− Aus meiner Bibliothek entfernen',
-	'gameMenu.ownedOnBgg': 'In deiner BoardGameGeek-Sammlung: entferne es auf BGG und synchronisiere dann',
 	'gameMenu.needUser': 'Melde dich an oder gib deinen BGG-Benutzernamen unter Meine Bibliothek ein, um Favoriten und deine Bibliothek zu nutzen.',
 	'gameMenu.endGame': '■ Laufende Partie beenden',
 	'gameMenu.confirmEnd': 'Laufende Partie beenden? Sie wird nicht im Verlauf gespeichert.',

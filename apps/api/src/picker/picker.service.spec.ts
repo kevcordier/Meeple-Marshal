@@ -5,7 +5,7 @@ import { eligible, PickerService, pickOptions } from './picker.service.js';
 const setCollection = { id: 2004, name: 'Set Collection' };
 const drafting = { id: 2041, name: 'Open Drafting' };
 
-const game = (o: Partial<LibraryItem>): LibraryItem => ({ kind: 'game', source: 'bgg', name: 'x', ...o });
+const game = (o: Partial<LibraryItem>): LibraryItem => ({ kind: 'game', name: 'x', ...o });
 
 describe('eligible', () => {
   it('keeps every game when no criterion is set, never an expansion', () => {

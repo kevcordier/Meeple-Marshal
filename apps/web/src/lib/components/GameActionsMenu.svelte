@@ -35,8 +35,6 @@
 
 	const item = $derived(id ? library?.items.find((i) => (i.slug ?? i.id) === id) : undefined);
 	const favorite = $derived(!!id && !!library?.favorites.includes(id));
-	/** Owned on BGG: only a sync can remove it */
-	const fromBgg = $derived(item?.source === 'bgg');
 	const canEdit = $derived(!!id && !!user.owner && !!library);
 
 	async function show() {
@@ -118,13 +116,11 @@
 				<button
 					type="button"
 					role="menuitem"
-					disabled={busy || fromBgg}
-					title={fromBgg ? t('gameMenu.ownedOnBgg') : undefined}
+					disabled={busy}
 					onclick={toggleOwned}
 				>
 					{t(item ? 'gameMenu.removeFromLibrary' : 'gameMenu.addToLibrary')}
 				</button>
-				{#if fromBgg}<p class="muted note">{t('gameMenu.ownedOnBgg')}</p>{/if}
 			{:else if user.ready && !user.owner}
 				<p class="muted note">{t('gameMenu.needUser')}</p>
 			{/if}

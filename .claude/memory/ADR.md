@@ -801,3 +801,15 @@
   minutes left in the message) and a concurrent sync of the same library joins the running one. In memory, no config.
 - Consequences: + a user (or a script) can no longer flood BGG through the app. − a user adding a game on BGG must wait
   up to 5 minutes to see it; the cooldown does not cover different usernames (the global queue still caps the rate).
+
+### ADR-052 — One library list for the BGG sync and the games added by hand
+- Context: the games owned on BGG (`library_items`, replaced by every sync) and the games added by hand
+  (`libraries.manual`) were two sources; a BGG game could not be removed in the app.
+- Decision: one list, `libraries.manual` (`games` + `expansions`). A BGG sync adds every game of the collection to it,
+  and its expansions linked to a catalogue game of the library to that game's owned expansions; it never removes
+  anything. `library_items` and `LibraryItem.source` are dropped. Existing data moves with the SQL migration
+  `apps/api/migrations/2026-12-05-library-single-list.sql` (run before `db:push`).
+- Consequences: + any game can be removed in the app; + one code path for the library listing. − a game removed in the
+  app comes back with the next sync while it is in the BGG collection; a game removed on BGG stays until removed in the
+  app; BGG expansions of games the app does not support are no longer in the library listing (nothing used them); an
+  expansion owned on BGG counts only from the first sync after its catalogue game is in the library.

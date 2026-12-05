@@ -155,7 +155,6 @@ describe('BggClient.parseItem', () => {
     expect(client.parseItem(thing, 230802)).toEqual({
       bggId: 230802,
       kind: 'game',
-      source: 'bgg',
       // The primary name, entities decoded
       name: "Azul 'Deluxe'",
       year: 2017,

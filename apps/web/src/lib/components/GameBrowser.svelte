@@ -188,7 +188,6 @@
   /** A supported game outside the collection, described with the catalogue data for the criteria */
   const asItem = (game: GameSummary): LibraryItem => ({
     kind: "game",
-    source: "manual",
     name: game.name,
     minPlayers: game.players.min,
     maxPlayers: game.players.max,
@@ -815,6 +814,12 @@
     position: absolute;
     top: 0.5rem;
     right: 0.5rem;
+    /* Above the cover link, whose hover opacity creates a stacking context painted later */
+    z-index: 1;
+  }
+  /* An open menu must also cover the cards that follow */
+  .actions:has(:global(.popup)) {
+    z-index: 2;
   }
   .actions :global(.toggle) {
     background: var(--surface);

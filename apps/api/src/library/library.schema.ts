@@ -175,20 +175,6 @@ export const gamesMechanics = pgTable(
   (t) => [primaryKey({ columns: [t.itemId, t.mechanicId] })],
 );
 
-/** Games and expansions a user owns on BGG */
-export const libraryItems = pgTable(
-  'library_items',
-  {
-    username: text('username')
-      .notNull()
-      .references(() => libraries.username, { onDelete: 'cascade' }),
-    itemId: integer('item_id')
-      .notNull()
-      .references(() => games.id, { onDelete: 'cascade' }),
-  },
-  (t) => [primaryKey({ columns: [t.username, t.itemId] })],
-);
-
 /** BGG board game categories */
 export const categories = pgTable('categories', {
   /** BGG id */

@@ -47,8 +47,8 @@ and does not read another domain's internals. Allowed dependencies are listed fo
 - **Storage**: `games` is the source of the library listing and of the picker: one row per game/expansion shared by
   every user (BGG data + a copy of `game.yml`, which wins), with `games_translations`, `games_tags` → `tags`,
   `games_mechanics` → `mechanics`, `games_relations` (every link between two rows: expansion of a game — game.yml `expansions`, BGG sync of the
-  expansion — and sequel / re-edition / standalone — game.yml `relations`, BGG re-edition links; ADR-036, ADR-037); `library_items` holds what a user owns on BGG, `libraries.manual` the hand-picked
-  slugs, `libraries.favorites` the favourite game ids. `users` (with their `role`: `user` / `admin`, ADR-038), `login_tokens`, `sessions` hold the accounts; library and plays rows are keyed by an owner key
+  expansion — and sequel / re-edition / standalone — game.yml `relations`, BGG re-edition links; ADR-036, ADR-037); `libraries.manual` holds the games of a library
+  (one list: added by hand or by a BGG sync, ADR-052) and their owned expansions, `libraries.favorites` the favourite game ids. `users` (with their `role`: `user` / `admin`, ADR-038), `login_tokens`, `sessions` hold the accounts; library and plays rows are keyed by an owner key
   (BGG username, or `user:<id>` for an account). Every game listing (`GET /api/games`, library, picker, BGG items)
   reads `games` only, and so does every use of the `game.yml` data (game page, player count and expansion checks of
   the setup, score sheet, plays and automa: `LibraryService.catalogGame` + `assertExpansions`, ADR-023); the `games/`
@@ -100,7 +100,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
 - **Routes**: `GET /api/popularity?period=week|month|all`, `POST /api/games/:id/view`.
 - **Tables**: `game_events` (append-only, no owner key), `game_event_totals` (events folded by
   `pnpm db:compact-popularity`: events older than 30 days are summed per game and kind, then deleted).
-- **Depends on**: nothing. Library (games added by hand or newly owned on BGG) and Scores & stats (plays) record
+- **Depends on**: nothing. Library (games newly added by hand or by a BGG sync) and Scores & stats (plays) record
   events into it through `PopularityService.record`, which never throws.
 
 ## Cross-cutting (shared by all domains)

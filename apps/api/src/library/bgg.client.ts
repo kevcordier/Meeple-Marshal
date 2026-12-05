@@ -309,7 +309,6 @@ export class BggClient {
     return items.map((i) => ({
       bggId: Number(i.objectid),
       kind,
-      source: 'bgg' as const,
       name: decodeEntities(typeof i.name === 'string' ? i.name : (i.name?.['#text'] ?? `#${i.objectid}`)),
       year: num(i.yearpublished),
       minPlayers: num(i.stats?.minplayers),
@@ -339,7 +338,6 @@ export class BggClient {
     return {
       bggId,
       kind,
-      source: 'bgg',
       name: name ? decodeEntities(name) : `#${bggId}`,
       year: num(t.yearpublished?.value),
       minPlayers: num(t.minplayers?.value),

@@ -110,7 +110,6 @@ const en = {
 	'gameMenu.removeFavorite': '★ Remove from favorites',
 	'gameMenu.addToLibrary': '+ Add to my library',
 	'gameMenu.removeFromLibrary': '− Remove from my library',
-	'gameMenu.ownedOnBgg': 'In your BoardGameGeek collection: remove it on BGG, then sync',
 	'gameMenu.needUser': 'Sign in or enter your BGG username in My library to use favorites and your library.',
 	'gameMenu.endGame': '■ End the game in progress',
 	'gameMenu.confirmEnd': 'End the game in progress? It will not be saved to the history.',

@@ -51,7 +51,7 @@ describe('BggImportService', () => {
     expect(imports.get(started.id).step).toBe('fetching');
     release();
     const job = await settle(imports, started.id);
-    expect(job).toMatchObject({ status: 'done', step: 'done', item: { bggId: 4242, name: 'Imported game', source: 'bgg' } });
+    expect(job).toMatchObject({ status: 'done', step: 'done', item: { bggId: 4242, name: 'Imported game' } });
     expect(await store.findGames({ bggIds: [4242] })).toEqual([
       expect.objectContaining({ bggId: 4242, name: 'Imported game', minPlayers: 1, maxPlayers: 4 }),
     ]);

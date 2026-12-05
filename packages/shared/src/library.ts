@@ -2,7 +2,6 @@ import type { Complexity } from './facts.js';
 import type { Expansion, RelatedGame } from './game.js';
 
 export type LibraryItemKind = 'game' | 'expansion';
-export type LibrarySource = 'bgg' | 'manual';
 
 /** A BGG classification entry (mechanic…) */
 export interface BggLink {
@@ -50,7 +49,6 @@ export interface LibraryItem {
   /** Absent for a catalogue game added by hand without BGG id */
   bggId?: number;
   kind: LibraryItemKind;
-  source: LibrarySource;
   /** Name in the requested language when the game is translated */
   name: string;
   year?: number;
@@ -104,10 +102,11 @@ export interface BaseGame {
   name: string;
 }
 
-/** Selection made by hand in the app, on top of BGG */
+/** The games of a library, added by hand or by a BGG sync (one list: a game removed by hand can be removed whatever its origin) */
 export interface ManualSelection {
+  /** Game ids */
   games: string[];
-  /** Game slug → expansion ids (see game.yml) */
+  /** Game slug → owned expansion ids (see game.yml) */
   expansions: Record<string, string[]>;
 }
 
@@ -115,7 +114,7 @@ export interface Library {
   username: string;
   syncedAt?: string;
   items: LibraryItem[];
-  /** Game slug → owned expansion ids (BGG + manual selection) */
+  /** Game slug → owned expansion ids */
   ownedExpansions: Record<string, string[]>;
   /** Favourite game slugs, owned or not */
   favorites: string[];

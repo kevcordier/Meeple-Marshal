@@ -35,6 +35,10 @@ done
 DATABASE_URL='postgres://…' pnpm db:push
 ```
 
+Data migrations live in [apps/api/migrations/](../apps/api/migrations/): on an existing database, run the new ones
+(file name order) with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f <file>` **before** `pnpm db:push`, which would
+otherwise drop the old tables with their data.
+
 ## Deploy (first time and every release)
 
 ```sh

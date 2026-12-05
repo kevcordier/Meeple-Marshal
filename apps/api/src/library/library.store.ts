@@ -96,8 +96,6 @@ export interface GameRecord {
 export interface StoredLibrary {
   username: string;
   syncedAt?: Date;
-  /** Rows (`GameRecord.id`) owned on BGG */
-  owned: number[];
   manual: ManualSelection;
   /** Favourite game slugs, owned or not */
   favorites: string[];
@@ -108,7 +106,6 @@ export type LibraryLists = Pick<StoredLibrary, 'manual' | 'favorites'>;
 
 export const emptyLibrary = (username: string): StoredLibrary => ({
   username,
-  owned: [],
   manual: { games: [], expansions: {} },
   favorites: [],
 });
@@ -151,14 +148,14 @@ export abstract class LibraryStore {
    */
   abstract readonly persistent: boolean;
   abstract get(username: string): Promise<StoredLibrary | undefined>;
-  /** Replaces the games owned on BGG by a user */
-  abstract replaceOwned(username: string, ids: number[], syncedAt: Date): Promise<void>;
+  /** Records the date of the last BGG sync of a library (creating the library when needed) */
+  abstract setSyncedAt(username: string, syncedAt: Date): Promise<void>;
   /**
    * Replaces the manual selection and favourites of a user by `change(current)`, atomically: two concurrent updates
    * never lose one another (read and write under a row lock)
    */
   abstract updateLists(username: string, change: (current: LibraryLists) => LibraryLists): Promise<void>;
-  /** Deletes a library (its owned games and manual selection) */
+  /** Deletes a library (its games and favourites) */
   abstract deleteLibrary(username: string): Promise<void>;
   /** Games matching any of the given ids, BGG ids or slugs */
   abstract findGames(query: GameQuery): Promise<GameRecord[]>;
@@ -212,9 +209,9 @@ export class MemoryLibraryStore extends LibraryStore {
     return lib && structuredClone(lib);
   }
 
-  async replaceOwned(username: string, ids: number[], syncedAt: Date) {
+  async setSyncedAt(username: string, syncedAt: Date) {
     const lib = this.data.get(username) ?? emptyLibrary(username);
-    this.data.set(username, { ...lib, owned: [...ids], syncedAt });
+    this.data.set(username, { ...lib, syncedAt });
   }
 
   async updateLists(username: string, change: (current: LibraryLists) => LibraryLists) {
@@ -347,7 +344,6 @@ export class MemoryLibraryStore extends LibraryStore {
       if (g.bggId === undefined) {
         this.games.delete(id);
         this.dropRelations(id);
-        for (const lib of this.data.values()) lib.owned = lib.owned.filter((o) => o !== id);
       } else {
         // The id goes with the catalogue data: another row may take it over
         delete g.catalog;
@@ -362,7 +358,6 @@ export class MemoryLibraryStore extends LibraryStore {
       if (g.kind === 'expansion' && g.bggId === undefined && !g.catalog && !linked.has(id)) {
         this.games.delete(id);
         this.dropRelations(id);
-        for (const lib of this.data.values()) lib.owned = lib.owned.filter((o) => o !== id);
       }
     }
   }

@@ -26,7 +26,7 @@ on logistics and more time playing.
 | Domain | Features | State |
 | --- | --- | --- |
 | Catalogue & content | Game pages, searchable markdown rules, themes, BGG images, translations, modules | Done |
-| Library & users | BGG collection sync, manual selection, owned expansions | Done (accounts by email magic link, anonymous mode kept) |
+| Library & users | BGG collection sync and manual additions into one list, owned expansions | Done (accounts by email magic link, anonymous mode kept) |
 | Game preparation | Filtered random pick, step-by-step setup with draws | Done |
 | In-game companion | Timer, turn order, game aids, live round scores with a per-game calculator (race to N points), rule search, automa, Melodice playlist | Done |
 | Scores & stats | Computed score sheet, play history, per-game/per-player stats | Done |

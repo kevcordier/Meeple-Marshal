@@ -93,7 +93,7 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 | POST | `/api/games/:slug/setup` | `{ players, expansions, seed? }` → steps + draws |
 | POST | `/api/games/:slug/score` | `{ players: [{ name, values }], expansions }` → totals, ranking |
 | GET | `/api/games/:slug/automa/deck?expansions=&module=&players=` | Shuffled automa deck (or the `flipDeck` definition); `module`: the automa a scenario module brings; `players` (default 1): cards are kept by their `when` |
-| GET | `/api/library/:username` | Library (BGG + manual selection), read from the database only (`games`) |
+| GET | `/api/library/:username` | Library (one list: games added by hand or by a BGG sync), read from the database only (`games`) |
 | POST | `/api/library/:username/sync` | Import the BGG collection, with the full BGG data of every game and expansion |
 | PUT | `/api/library/:username/games/:slug` | `{ owned, expansions? }`: add/remove any game (supported or BGG-only) by hand |
 | PUT | `/api/library/:username/favorites/:id` | `{ favorite }`: mark/unmark a game as a favourite (owned or not) |

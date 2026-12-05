@@ -44,7 +44,6 @@ const details: BggDetails = {
 const bggGame = (o: Partial<LibraryItem> = {}): LibraryItem => ({
   bggId: 42,
   kind: 'game',
-  source: 'bgg',
   name: 'Mist Merchants',
   year: 2019,
   minPlayers: 2,
@@ -123,7 +122,7 @@ describe('catalogExpansionRecord', () => {
   });
 
   it('keeps the BGG data of an existing row, its slug replaced by the game.yml one', () => {
-    const existing = { ...bggRecord({ bggId: 43, kind: 'expansion', source: 'bgg', name: 'Mist: Lighthouses', thumbnail: 't.jpg' }), id: 5, slug: 'x' };
+    const existing = { ...bggRecord({ bggId: 43, kind: 'expansion', name: 'Mist: Lighthouses', thumbnail: 't.jpg' }), id: 5, slug: 'x' };
     expect(catalogExpansionRecord(fixture(), exp, existing)).toMatchObject({
       id: 5,
       bggId: 43,
@@ -267,7 +266,6 @@ describe('LibraryService', () => {
     const expansion: LibraryItem = {
       bggId: 43,
       kind: 'expansion',
-      source: 'bgg',
       name: 'Mist: Lighthouses',
       year: 2021,
       thumbnail: 'https://example.org/lighthouses.jpg',
@@ -281,9 +279,10 @@ describe('LibraryService', () => {
 
     const [row] = await store.findGames({ slugs: [slug] });
     expect(row.catalog!.expansions).toEqual([expect.objectContaining({ slug: exp, id: synced.id, bggId: 43 })]);
-    // Owned on BGG: owned with the game
+    // Owned on BGG: owned with the game, from the next sync once the game is in the library
     await service.setManual('kevin', slug, true);
-    expect((await service.get('kevin')).ownedExpansions).toEqual({ [slug]: [exp] });
+    expect((await service.get('kevin')).ownedExpansions).toEqual({});
+    expect((await service.syncBgg('kevin')).ownedExpansions).toEqual({ [slug]: [exp] });
     expect((await service.catalogDetail(slug, 'de')).expansions).toEqual([
       {
         id: exp,
@@ -313,7 +312,7 @@ describe('LibraryService', () => {
     games.all = () => new Map();
     const lib = await service.get('kevin', 'de');
     expect(lib.items).toEqual([
-      expect.objectContaining({ name: 'Die Nebelhändler', source: 'manual', slug, tags: ['strategy'], age: 10 }),
+      expect.objectContaining({ name: 'Die Nebelhändler', slug, tags: ['strategy'], age: 10 }),
     ]);
     expect(lib.ownedExpansions).toEqual({ [slug]: [exp] });
   });
@@ -324,13 +323,13 @@ describe('LibraryService', () => {
     await store.upsertGames([
       bggRecord(bggGame({ bggId: 1, name: 'Unranked' })),
       bggRecord(bggGame({ bggId: 2, name: 'Top', rank: 3 })),
-      bggRecord({ bggId: 3, kind: 'expansion', source: 'bgg', name: 'An expansion' }),
+      bggRecord({ bggId: 3, kind: 'expansion', name: 'An expansion' }),
     ]);
     const list = await service.bggGames();
     // The catalogue game and the expansion are left out
-    expect(list.map((i) => [i.name, i.source, i.slug])).toEqual([
-      ['Top', 'bgg', undefined],
-      ['Unranked', 'bgg', undefined],
+    expect(list.map((i) => [i.name, i.slug])).toEqual([
+      ['Top', undefined],
+      ['Unranked', undefined],
     ]);
   });
 
@@ -348,16 +347,14 @@ describe('LibraryService', () => {
     expect(calls).toBe(2);
   });
 
-  it('stores a BGG collection as shared rows owned by the user', async () => {
-    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', source: 'bgg', name: 'Mist: Lighthouses' };
+  it('stores a BGG collection as shared rows, its games added to the library', async () => {
+    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', name: 'Mist: Lighthouses' };
     const { games, store, service } = setup([bggGame({ bggId: 100, name: 'Other' }), expansion]);
     await service.syncCatalog(games.all());
     const lib = await service.syncBgg('Kevin', 'en');
     expect(lib.syncedAt).toBeDefined();
-    expect(lib.items.map((i) => [i.name, i.kind, i.weight])).toEqual([
-      ['Mist: Lighthouses', 'expansion', undefined],
-      ['Other', 'game', 'hard'],
-    ]);
+    // The library lists games only: an expansion counts as an owned expansion of its catalogue game
+    expect(lib.items.map((i) => [i.name, i.kind, i.weight])).toEqual([['Other', 'game', 'hard']]);
     // One shared row per BGG id, the catalogue game row included
     expect(await store.findGames({ bggIds: [100, 43] })).toHaveLength(2);
   });
@@ -386,7 +383,6 @@ describe('LibraryService', () => {
     expect(lib.items).toEqual([
       expect.objectContaining({
         bggId: 42,
-        source: 'bgg',
         slug,
         name: 'The Mist Merchants',
         maxPlayers: 4,
@@ -408,7 +404,7 @@ describe('LibraryService', () => {
     const { games, service } = setup([bggGame({ bggId: 100, name: 'Other' })]);
     await service.syncCatalog(games.all());
     await service.syncBgg('kevin', 'en');
-    expect(await service.item(100, 'en')).toMatchObject({ bggId: 100, name: 'Other', source: 'bgg', weight: 'hard' });
+    expect(await service.item(100, 'en')).toMatchObject({ bggId: 100, name: 'Other', weight: 'hard' });
     expect((await service.item(100, 'en')).slug).toBeUndefined();
   });
 
@@ -754,15 +750,27 @@ describe('LibraryService', () => {
   });
 
   it('adds and removes a game only known from BGG by hand, never an expansion', async () => {
-    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', source: 'bgg', name: 'Mist: Lighthouses', year: 2021 };
+    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', name: 'Mist: Lighthouses', year: 2021 };
     const { service } = setup([bggGame({ bggId: 100, name: 'Other', year: 2001 }), expansion]);
     await service.syncBgg('someone');
     const added = await service.setManual('kevin', 'other-2001', true);
-    expect(added.items).toEqual([expect.objectContaining({ id: 'other-2001', source: 'manual' })]);
+    expect(added.items).toEqual([expect.objectContaining({ id: 'other-2001' })]);
     // Expansions picked by hand only exist for the supported games
     await expect(service.setManual('kevin', 'other-2001', true, ['x'])).rejects.toMatchObject({ key: 'unknownExpansions' });
     await expect(service.setManual('kevin', 'mist-lighthouses-2021', true)).rejects.toMatchObject({ key: 'gameNotFound' });
     expect((await service.setManual('kevin', 'other-2001', false)).items).toEqual([]);
+  });
+
+  it('adds the BGG games to the same list as the games added by hand: removable, added back by the next sync', async () => {
+    const collection = [bggGame({ bggId: 100, name: 'Other', year: 2001 })];
+    const { store, service } = setup(collection);
+    await service.syncBgg('kevin');
+    expect((await store.get('kevin'))!.manual.games).toEqual(['other-2001']);
+    expect((await service.setManual('kevin', 'other-2001', false)).items).toEqual([]);
+    expect((await service.syncBgg('kevin')).items).toEqual([expect.objectContaining({ id: 'other-2001' })]);
+    // A game gone from the BGG collection stays in the library
+    collection.length = 0;
+    expect((await service.syncBgg('kevin')).items).toHaveLength(1);
   });
 
   it('marks and unmarks favourite games, owned or not', async () => {
@@ -864,7 +872,7 @@ describe('LibraryService', () => {
   });
 
   it('records a popularity event for the games newly owned on BGG only', async () => {
-    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', source: 'bgg', name: 'Mist: Lighthouses' };
+    const expansion: LibraryItem = { bggId: 43, kind: 'expansion', name: 'Mist: Lighthouses' };
     const collection = [bggGame({ bggId: 100, name: 'Other', year: 2001 }), expansion];
     const { games, service, popularity } = setup(collection);
     await service.syncCatalog(games.all());
