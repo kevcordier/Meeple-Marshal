@@ -49,8 +49,7 @@
 <ul class="features" aria-label={t("game.features.title")}>
   {#each features as feature (feature)}
     {@const label = t(`game.features.${feature}`)}
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <li tabindex="0" data-tooltip={label}>
+    <li data-tooltip={label}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         {#each ICONS[feature] as d (d)}<path {d} />{/each}
       </svg>
@@ -101,14 +100,9 @@
       transform 0.12s;
     z-index: 10;
   }
-  li:hover::after,
-  li:focus-visible::after {
+  li:hover::after {
     opacity: 1;
     transform: translate(-50%, 0);
-  }
-  li:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
   }
   svg {
     fill: none;

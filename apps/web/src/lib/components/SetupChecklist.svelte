@@ -95,13 +95,13 @@
 	<span class="muted hint">{t('setup.skipHint')}</span>
 </div>
 
-{#if error}<p class="error">{error}</p>{/if}
+{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 {#if setup}
 	<p class="muted">{t('setup.progress', { done: done.size, total: setup.steps.length })}</p>
 	<ol class="stack steps">
 		{#each setup.steps as step, i (step.id)}
-			<li class="card step" bind:this={stepEls[i]} class:current={i === current} class:done={done.has(step.id)}>
+			<li class="card step" bind:this={stepEls[i]} class:current={i === current} class:done={done.has(step.id)} aria-current={i === current ? 'step' : undefined}>
 				<label class="row">
 					<input type="checkbox" checked={done.has(step.id)} onchange={() => toggle(step.id)} />
 					<strong>{step.title}</strong>

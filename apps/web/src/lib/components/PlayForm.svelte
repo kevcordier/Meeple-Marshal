@@ -97,7 +97,7 @@
 	<label>{t('history.notes')} <textarea bind:value={notes} rows="2" placeholder={t('history.notesPlaceholder')}></textarea></label>
 	<div class="row">
 		<button type="submit" disabled={saving}>{t('history.save')}</button>
-		{#if error}<span class="error">{error}</span>{/if}
+		{#if error}<span class="error" role="alert">{error}</span>{/if}
 	</div>
 </form>
 

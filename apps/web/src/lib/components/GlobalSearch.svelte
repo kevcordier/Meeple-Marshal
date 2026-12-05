@@ -107,7 +107,7 @@
 
 <svelte:window onkeydown={onWindowKeydown} />
 
-<button type="button" class="trigger ghost" onclick={open} aria-keyshortcuts="Control+K Meta+K">
+<button type="button" id="search" class="trigger ghost" onclick={open} aria-keyshortcuts="Control+K Meta+K">
 	<span aria-hidden="true">🔍</span>
 	<span class="label">{t('search.open')}</span>
 	<kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
@@ -133,7 +133,7 @@
 		/>
 
 		{#if error}
-			<p class="error status">{error}</p>
+			<p class="error status" role="alert">{error}</p>
 		{:else if loading && !games}
 			<p class="muted status">{t('search.loading')}</p>
 		{:else if games && results.length === 0}
@@ -169,8 +169,18 @@
 		background: var(--bg);
 	}
 	@media (max-width: 640px) {
-		.trigger .label,
 		.trigger kbd { display: none; }
+	}
+	@media (max-width: 1100px) {
+		/* visually hidden, still the button's accessible name */
+		.trigger .label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
 	}
 
 	dialog {

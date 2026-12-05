@@ -754,3 +754,15 @@
   checked in the browser at 375px and 1280px.
 - Game pages compact header (play/score/…), under 640px: title on its own line, Melodice + ⋮ menu below. build/test/check OK, checked at 375px and 1280px.
 - BGG import link (admins only) moved from the main nav / mobile tab bar to the footer. build/test/check OK; not checked signed in as admin.
+- Accessibility audit + fixes: errors announced (`role="alert"`), rule search labelled, language selector shows names
+  next to flags, base accent darkened to pass AA contrast. build/test/check OK; no browser or screen-reader check.
+- Accessibility minor points: skip link, global focus-visible outline, `aria-current="step"` on the setup checklist.
+  build/test/check OK; skip link checked in the browser by keyboard.
+- Accessibility: success messages announced (`role="status"`), feature icons removed from the tab order. build/test/check OK.
+- Skip links extended to content, navigation, search and footer (4 languages). build/test/check OK, checked by keyboard.
+- WCAG check with axe (A/AA/AAA, 11 pages, desktop + mobile): 2 Level A failures fixed (unnamed slot select in setup,
+  unnamed search button on mobile). A and AA now clean in axe; AAA contrast not addressed. build/test/check OK.
+- axe best-practice points fixed (game nav label, score table header, tie heading level); game list infinite scroll
+  replaced by the "show more" button only. build/test/check OK, axe clean (A/AA/BP), button checked in the browser.
+- WCAG AAA contrast: base muted/accent/danger, 12 game accents and 9 player colours adjusted to ≥ 7:1; colour button
+  label-in-name fixed; theme contrast rule added to games/README and add-game skill. axe clean (A/AA/AAA/BP) on 310 runs.

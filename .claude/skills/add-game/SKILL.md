@@ -110,7 +110,7 @@ Write everything in **English**, with **English kebab-case ids**. Keep `lang: en
 | `play.yml` | `rounds` if fixed, `rotateFirstPlayer`, `turn` steps in order, `actions` with an optional `tag`. |
 | `automa.yml` | Only if the developer asked for it in step 0 and the game has an official solo automa: `name`, `intro`, `reshuffle`, `cards` (`id`, `title`, `text`; optional `when` for player-count or expansion-dependent cards, incl. `withoutExpansion` for base cards an expansion removes, and `reshuffle: true` for a reshuffle card). |
 | `rules/NN-<chapter>.md` | One file per chapter, numbered to sort (`01-overview.md`, `02-round.md`…). Headings `#`/`##` so the rule search can index sections. |
-| `theme.css` | `[data-game='<slug>']` with `--game-accent`, `--game-accent-contrast`, `--game-surface`, `--game-font-title`, inspired by the box art. Check accent/contrast legibility. |
+| `theme.css` | `[data-game='<slug>']` with `--game-accent`, `--game-accent-contrast`, `--game-surface`, `--game-font-title`, inspired by the box art. Contrast ≥ 7:1 (WCAG AAA) for the accent on the surface, on white and under the accent contrast colour, and for `--muted` (#4d4943) on the surface. |
 | `cover.webp` (or `.jpg` / `.png`) | Optional, only with a rights-cleared image (publisher press kit preferred): one file, ≤ 1 MB, ~600 px wide webp recommended. Credit it with `coverCredit:` in `game.yml`. Never invent or scrape an image without clear rights. |
 | `modules/<id>/` | Only when a pool item (board side, scenario…) brings its own setup steps or rules. See the README. |
 

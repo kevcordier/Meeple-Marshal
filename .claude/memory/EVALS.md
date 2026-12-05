@@ -1250,3 +1250,41 @@
 - Modal fetches `GET /api/bgg/items/:id` for the picked game and shows `bgg.image` (thumbnail until it loads / if absent).
 - `pnpm build`: OK. `pnpm test`: 312 passed. `pnpm check`: 0 errors, 2 existing warnings.
 - Browser (fr): pick → Nemesis, cover = `__original` image 1431×1422 instead of the 200×150 thumbnail.
+
+### 2026-12-05 — Accessibility fixes (static audit)
+- Error messages (18) get `role="alert"`; rule search input gets `aria-label`; language options show flag + name;
+  base `--accent` #b5562b → #a94f27 (4.49 → 5.07:1 on `--bg`). Game theme colours all already pass AA.
+- `pnpm build`: OK. `pnpm test`: 312 passed. `pnpm check`: 0 errors, 2 existing warnings.
+- Not checked: browser rendering, axe/Lighthouse, screen reader.
+- Follow-up (minor points): skip link "Skip to content" (4 languages) → `main#main`; global `:focus-visible` outline in
+  `--text` colour; current setup step gets `aria-current="step"`. Build/test/check same results. Browser (fr, user's dev
+  server): first Tab focuses the skip link (visible, 2px outline), Enter then Tab lands on the first control in main;
+  `--accent` = #a94f27; language options read "🇫🇷 Français" etc.
+- Follow-up: success messages (account save, login link sent) get `role="status"`; game feature icons are no longer tab
+  stops (label still read via `.sr-only`, tooltip on hover only). Build/test/check same results; not checked in the browser.
+- Follow-up: 4 skip links (content, navigation, search, footer; keys `nav.skip*` in 4 languages), targets `main#main`,
+  `nav#nav`, `footer#footer` (tabindex -1) and the search trigger `#search`. Build/test/check same results. Browser (fr):
+  each link shown on focus; Enter + Tab lands in main / nav ("Trouver un jeu") / footer; search link focuses the trigger,
+  Enter opens the dialog with focus in its input. Not checked at mobile width.
+- WCAG conformance check (axe-core 4, tags wcag2/21/22 a/aa/aaa, user's dev server, 11 pages × 1280px and 375px):
+  Level AA: no violations. Level A: 2 failures — `button-name` on `#search` at 375px (GlobalSearch trigger, label hidden
+  on mobile), `select-name` on setup/play (GameConfigForm select wrapped in a `<label>` with no text when `slotLabel` is
+  empty). AAA: `color-contrast-enhanced` (`--muted` #6b665e 5.69:1, accent 5.47:1 < 7:1). Best practice: `#nav`
+  landmark not unique on game pages, empty `th` + heading-order on score page. Not checked: screen reader, 200% zoom.
+- Level A fixes: GameConfigForm slot `<select>` gets `aria-label` (step title + slot label); GlobalSearch trigger label is
+  visually hidden (not `display: none`) under 640px so it stays the button's name. A first try with `aria-label` on the
+  trigger broke 2.5.3 label-in-name on desktop (visible "… Ctrl K" not in the name), reverted. Build OK, 312 tests,
+  check 0 errors / 2 existing warnings. axe rerun: Level A and AA pass on all 22 page×viewport runs.
+- Best-practice fixes: game tabs `<nav>` labelled with the game name (landmark-unique), score table corner `<th>` gets a
+  visually hidden "Category" (`score.category`, 4 languages), tie title h3 → h2 (heading-order). Game list infinite
+  scroll removed (IntersectionObserver + sentinel), the "show more" button is now the only way to load the next 24.
+  Build OK, 312 tests, check 0 errors / 2 existing warnings. axe: A, AA and best-practice pass on all 22 runs.
+  Browser (home, 1280px): 24/166 shown, still 24 after scrolling to the bottom, 48 after one click on the button.
+- AAA contrast: `--muted` #4d4943, `--accent` #863f1f, new `--danger` #950f1e (used by `.error` and the red text in
+  GameActionsMenu, import, account); 12 game `--game-accent` darkened (same hue) to ≥ 7:1 on their surface, white and
+  their contrast colour; 9 player colours in `colors.ts` darkened/lightened to ≥ 7:1 with their text colour (user's
+  choice over redesigning badges). PlayerOrder colour button name now starts with its visible number (2.5.3).
+  The wider run found 2 issues missed by the first audit: green badge 3.59:1 (Mage Knight solo, failed AA too) and the
+  label-in-name mismatch (Dune ×2, Mage Knight setup/play). Build OK, 312 tests, check 0 errors / 2 existing warnings.
+  axe on 155 pages × 2 viewports (every game tab + main pages): A, AA, AAA and best-practice pass on all 310 runs.
+  Not checked: hover/open states (colour palette open, dialogs, menus), dark backgrounds in images, visual review.

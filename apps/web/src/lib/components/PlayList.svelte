@@ -31,7 +31,7 @@
 			.sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.i - b.i);
 </script>
 
-{#if error}<p class="error">{error}</p>{/if}
+{#if error}<p class="error" role="alert">{error}</p>{/if}
 <ul class="stack">
 	{#each plays as play (play.id)}
 		<li class="card stack">

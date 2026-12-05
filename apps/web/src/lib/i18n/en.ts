@@ -4,7 +4,7 @@
  * `{x}` is replaced by the `x` parameter; `{ one, other }` = form depending on the number (`{count}`).
  */
 const en = {
-	'app.title': 'MeepleMarshal',
+	'app.title': 'Meeple Marshal',
 	'app.tagline': 'Your board game companion',
 	'app.description': 'Free board game companion: rules, step-by-step setup, score sheet, turn timer, solo automa and play history, synced with your BoardGameGeek collection.',
 	'app.loading': 'Loading…',
@@ -44,6 +44,10 @@ const en = {
 	'nav.pick': 'What do we play?',
 	'nav.history': "History",
 	'nav.language': 'Language',
+	'nav.skipContent': 'Skip to content',
+	'nav.skipNav': 'Skip to navigation',
+	'nav.skipSearch': 'Skip to search',
+	'nav.skipFooter': 'Skip to footer',
 	'nav.import': "Import from BGG",
 	'search.open': 'Search games',
 	'search.placeholder': 'Type a game name…',
@@ -262,6 +266,7 @@ const en = {
 	'setup.namePicks': "{name}:",
 
 	'score.playerName': 'Name of player {n}',
+	'score.category': 'Category',
 	'score.total': 'Total',
 	'score.addPlayer': '+ Player',
 	'score.removePlayer': '− Player',

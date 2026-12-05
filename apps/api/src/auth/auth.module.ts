@@ -21,7 +21,7 @@ import { LogMailer, Mailer, SmtpMailer } from './mailer.js';
       provide: Mailer,
       useFactory: () => {
         const url = process.env.SMTP_URL;
-        if (url) return new SmtpMailer(url, process.env.MAIL_FROM ?? 'MeepleMarshal <no-reply@localhost>');
+        if (url) return new SmtpMailer(url, process.env.MAIL_FROM ?? 'Meeple Marshal <no-reply@localhost>');
         new Logger('AuthModule').warn('SMTP_URL not set: sign-in links are written to the log');
         return new LogMailer();
       },

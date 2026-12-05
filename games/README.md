@@ -15,7 +15,7 @@ from `released` in `game.yml` (which is therefore required).
 | `automa.yml` | Solo automa: a card deck, or a simulated flip deck (see below) | no |
 | `play.yml` | Game aids for the *Play* page: rounds, turn steps, available actions | no |
 | `rules/*.md` | Rules, one file per chapter, sorted by name | no |
-| `theme.css` | CSS variables under `[data-game='<slug>']` | no |
+| `theme.css` | CSS variables under `[data-game='<slug>']`; contrast ≥ 7:1 (WCAG AAA) for `--game-accent` on `--game-surface`, on white and under `--game-accent-contrast`, and for `--muted` (#4d4943) on `--game-surface` | no |
 | `i18n/<lang>.yml` | Text translations (`fr`, `de`, `es`, `en`) | no |
 | `rules/<lang>/*.md` | Translated rules | no |
 | `modules/<id>/` | A pool item with its own setup steps and rules (see below) | no |

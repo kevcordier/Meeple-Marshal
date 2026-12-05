@@ -102,7 +102,7 @@
 		<table>
 			<thead>
 				<tr>
-					<th></th>
+					<th><span class="sr-only">{t('score.category')}</span></th>
 					{#each players as player, i (i)}
 						<th><input bind:value={player.name} aria-label={t('score.playerName', { n: i + 1 })} /></th>
 					{/each}
@@ -147,10 +147,10 @@
 			<button class="ghost" onclick={() => players.pop()}>{t('score.removePlayer')}</button>
 		{/if}
 	</div>
-	{#if error}<p class="error">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if tied.length > 1}
 		<section class="tie stack" aria-labelledby="tie-title">
-			<h3 id="tie-title">{t('score.tie.title')}</h3>
+			<h2 id="tie-title">{t('score.tie.title')}</h2>
 			{#if def.tiebreakRule}<div class="rule" lang={game.locale}>{@html md(def.tiebreakRule)}</div>{/if}
 			<fieldset class="stack">
 				<legend>{t('score.tie.who')}</legend>
@@ -185,7 +185,7 @@
 				{saved ? t('history.saved') : t('history.save')}
 			</button>
 			{#if saved}<a href="/games/{game.slug}/history">{t('history.see')}</a>{/if}
-			{#if saveError}<span class="error">{saveError}</span>{/if}
+			{#if saveError}<span class="error" role="alert">{saveError}</span>{/if}
 		</div>
 	{/if}
 </section>
@@ -198,7 +198,15 @@
 	.hint { font-weight: normal; font-size: 0.8rem; }
 	th input { width: 8rem; font-weight: 600; }
 	.tie { border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1rem; }
-	.tie h3 { margin: 0; font-size: 1rem; }
+	.tie h2 { margin: 0; font-size: 1rem; }
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
 	.rule :global(p) { margin: 0; }
 	fieldset { border: none; padding: 0; margin: 0; }
 	legend { font-weight: 600; margin-bottom: 0.25rem; }

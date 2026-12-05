@@ -95,7 +95,7 @@
 					style={colorStyle(color)}
 					onclick={() => (picking = picking === i ? undefined : i)}
 					aria-expanded={picking === i}
-					aria-label={t('play.pickColor', { name, color: colorName(color) })}
+					aria-label={`${i + 1}. ${t('play.pickColor', { name, color: colorName(color) })}`}
 					title={colorName(color)}>{i + 1}</button
 				>
 				{#if bots[i]}<span class="bot" title={t('play.automaSeat')} aria-label={t('play.automaSeat')}>🤖</span>{/if}

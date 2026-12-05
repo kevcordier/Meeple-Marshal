@@ -43,7 +43,7 @@
 </script>
 
 <div class="search card" class:sticky>
-	<input type="search" bind:value={query} placeholder={t('rules.search')} />
+	<input type="search" bind:value={query} placeholder={t('rules.search')} aria-label={t('rules.search')} />
 	{#if hits.length}
 		<ul>
 			{#each hits as hit (hit.id)}

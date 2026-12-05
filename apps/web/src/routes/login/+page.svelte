@@ -35,7 +35,7 @@
 {#if user.account}
 	<p>{t('auth.already', { email: user.account.email })} <a href="/account">{t('nav.account')}</a></p>
 {:else if sent}
-	<p class="card">{t('auth.sent', { email: email.trim() })}</p>
+	<p class="card" role="status">{t('auth.sent', { email: email.trim() })}</p>
 	<button type="button" class="ghost" onclick={() => (sent = false)}>{t('auth.retry')}</button>
 {:else}
 	<p class="muted">{t('auth.intro')}</p>
@@ -46,5 +46,5 @@
 		</label>
 		<button type="submit" disabled={sending}>{sending ? t('auth.sending') : t('auth.send')}</button>
 	</form>
-	{#if error}<p class="error">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 {/if}

@@ -1,7 +1,7 @@
 import type { Messages } from './en.ts';
 
 const es: Messages = {
-	'app.title': 'MeepleMarshal',
+	'app.title': 'Meeple Marshal',
 	'app.tagline': 'Tu compañero de juegos de mesa',
 	'app.description': 'Compañero gratuito de juegos de mesa: reglas, preparación paso a paso, hoja de puntuación, temporizador, automa en solitario e historial de partidas, sincronizado con tu colección de BoardGameGeek.',
 	'app.loading': 'Cargando…',
@@ -41,6 +41,10 @@ const es: Messages = {
 	'nav.pick': '¿A qué jugamos?',
 	'nav.history': "Historial",
 	'nav.language': 'Idioma',
+	'nav.skipContent': 'Saltar al contenido',
+	'nav.skipNav': 'Saltar a la navegación',
+	'nav.skipSearch': 'Saltar a la búsqueda',
+	'nav.skipFooter': 'Saltar al pie de página',
 	'nav.import': "Importar desde BGG",
 	'search.open': 'Buscar juegos',
 	'search.placeholder': 'Escribe el nombre de un juego…',
@@ -259,6 +263,7 @@ const es: Messages = {
 	'setup.namePicks': "{name}:",
 
 	'score.playerName': 'Nombre del jugador {n}',
+	'score.category': 'Categoría',
 	'score.total': 'Total',
 	'score.addPlayer': '+ Jugador',
 	'score.removePlayer': '− Jugador',

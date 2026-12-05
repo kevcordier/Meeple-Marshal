@@ -34,7 +34,7 @@
 {#if user.ready && !user.owner}
 	<p>{@html t('history.needUser')}</p>
 {:else if error}
-	<p class="error">{error}</p>
+	<p class="error" role="alert">{error}</p>
 {:else if loaded && !plays.length}
 	<p class="muted">{t('history.empty')}</p>
 {:else if loaded}

@@ -54,7 +54,7 @@
 </script>
 
 <svelte:head>
-	<title>{t('import.title')} · MeepleMarshal</title>
+	<title>{t('import.title')} · Meeple Marshal</title>
 </svelte:head>
 
 <h1>{t('import.title')}</h1>
@@ -162,7 +162,7 @@
 	}
 	.steps .past { color: var(--text); }
 	.steps .current { color: var(--text); font-weight: 600; }
-	.steps .failed { color: #a12; }
+	.steps .failed { color: var(--danger); }
 	.result p { margin: 0; flex: 1; }
 	.result img { object-fit: contain; border-radius: 6px; background: var(--bg); }
 </style>

@@ -81,8 +81,8 @@
 		<button type="submit" disabled={saving}>{t('account.save')}</button>
 	</form>
 
-	{#if message}<p class="card">{message}</p>{/if}
-	{#if error}<p class="error">{error}</p>{/if}
+	{#if message}<p class="card" role="status">{message}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	<section class="row">
 		<button type="button" class="ghost" disabled={saving} onclick={signOut}>{t('account.signOut')}</button>
@@ -92,5 +92,5 @@
 {/if}
 
 <style>
-	.danger { color: var(--danger, #b42318); }
+	.danger { color: var(--danger); }
 </style>

@@ -20,5 +20,5 @@ export const alternates = (origin: string, pathname: string) => [
 export function gameSeo(game: GameDetail): App.PageData['seo'] {
 	const text = game.description?.replace(/\s+/g, ' ').trim();
 	const description = text && text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…` : text;
-	return { title: `${game.name} · MeepleMarshal`, description, image: game.thumbnail };
+	return { title: `${game.name} · Meeple Marshal`, description, image: game.thumbnail };
 }

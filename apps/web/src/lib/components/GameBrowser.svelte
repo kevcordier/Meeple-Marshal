@@ -326,13 +326,12 @@
   });
 
   /**
-   * Infinite scroll: only the first `limit` visible games are rendered; a sentinel under the grid renders the next
-   * page when it comes near the viewport. Search, filters, criteria and sort always apply to the whole list.
+   * Paging: only the first `limit` visible games are rendered; the "show more" button under the grid renders the
+   * next page. Search, filters, criteria and sort always apply to the whole list.
    */
   const PAGE_SIZE = 24;
   let limit = $state(PAGE_SIZE);
   const shown = $derived(visible.slice(0, limit));
-  let sentinel = $state<HTMLElement>();
 
   // Back to the first page whenever the list changes shape
   $effect(() => {
@@ -343,20 +342,6 @@
   function showMore() {
     limit = Math.min(limit + PAGE_SIZE, visible.length);
   }
-
-  // A new observer per page: its first callback reports the current state, so pages keep loading while the
-  // sentinel stays in view (tall screens) instead of waiting for a scroll
-  $effect(() => {
-    if (!sentinel || limit >= visible.length) return;
-    const observer = new IntersectionObserver(
-      (records) => {
-        if (records.some((r) => r.isIntersecting)) showMore();
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  });
 
   /**
    * Autocomplete of the search box: the best matches among the visible games (same filters and criteria as the
@@ -500,7 +485,7 @@
     {/if}
   </form>
 {/if}
-{#if error}<p class="error">{error}</p>{/if}
+{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 <div class="row heading">
   <h2>{t("library.games")} <span class="muted">({visible.length})</span></h2>
@@ -751,8 +736,7 @@
 </div>
 
 {#if shown.length < visible.length}
-  <!-- Watched by the infinite scroll; the button is the keyboard / no-observer fallback -->
-  <div class="more" bind:this={sentinel}>
+  <div class="more">
     <span class="muted" role="status"
       >{t("library.showing", { n: shown.length, total: visible.length })}</span
     >

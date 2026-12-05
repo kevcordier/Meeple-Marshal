@@ -172,7 +172,7 @@
 		border-color: var(--border);
 	}
 	.danger {
-		color: #a12;
+		color: var(--danger);
 	}
 	.note {
 		margin: 0;

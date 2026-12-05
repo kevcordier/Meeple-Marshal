@@ -124,7 +124,7 @@
 			<!-- Facts (release, credits, tags) only on the game's main page, to keep the other tabs compact -->
 			{#if page.url.pathname === base}<GameFacts {game} />{/if}
 			{#if tabs.length > 1}
-			<nav class="row">
+			<nav class="row" aria-label={game.name}>
 				{#each tabs as tab (tab.href)}
 					<a href={tab.href} aria-current={page.url.pathname === tab.href ? 'page' : undefined}>{tab.label}</a>
 				{/each}

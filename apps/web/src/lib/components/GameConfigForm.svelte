@@ -266,13 +266,17 @@
 		<div class="stack choice">
 			<strong>{c.step.title}</strong>
 			{#if c.pool.length < c.slots}
-				<p class="error">{t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
+				<p class="error" role="alert">{t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
 			{/if}
 			<div class="row">
 				{#each { length: c.slots }, i}
 					<label>
 						{#if slotLabel(c, i)}<span class="muted">{slotLabel(c, i)}</span>{/if}
-						<select value={valueAt(c, i)} onchange={(e) => setChoice(c, i, e.currentTarget.value)}>
+						<select
+							value={valueAt(c, i)}
+							onchange={(e) => setChoice(c, i, e.currentTarget.value)}
+							aria-label={[c.step.title, slotLabel(c, i)].filter(Boolean).join(' — ')}
+						>
 							<option value="">🎲 {t('setup.random')}</option>
 							{#each c.pool as item (item.id)}
 								<option value={item.id} disabled={takenElsewhere(c, i, item.id)}>{item.name}</option>
@@ -325,7 +329,7 @@
 		</div>
 		{#each perPlayerSteps as c (c.step.id)}
 			{#if c.pool.length < c.slots}
-				<p class="error">{c.step.title} — {t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
+				<p class="error" role="alert">{c.step.title} — {t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
 			{/if}
 		{/each}
 		<PlayerOrder bind:players={names} bind:colors bind:bots onreorder={followPlayers} min={game.players.min} max={game.players.max}>

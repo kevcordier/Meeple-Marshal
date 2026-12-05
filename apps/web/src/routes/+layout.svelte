@@ -82,7 +82,7 @@
 	<meta name="description" content={description} />
 	<link rel="canonical" href={canonical} />
 	{#each languages as alt (alt.hreflang)}<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />{/each}
-	<meta property="og:site_name" content="MeepleMarshal" />
+	<meta property="og:site_name" content="Meeple Marshal" />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
@@ -96,7 +96,7 @@
 {#snippet localeSelect(className: string)}
 	<select class={className} aria-label={t('nav.language')} value={i18n.locale} onchange={changeLocale}>
 		{#each LOCALES as locale (locale)}
-			<option value={locale} lang={locale} title={LOCALE_NAMES[locale]} aria-label={LOCALE_NAMES[locale]}>{LOCALE_FLAGS[locale]}</option>
+			<option value={locale} lang={locale}>{LOCALE_FLAGS[locale]} {LOCALE_NAMES[locale]}</option>
 		{/each}
 	</select>
 {/snippet}
@@ -105,11 +105,17 @@
 	<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
 {/snippet}
 
+<ul class="skip-links">
+	<li><a href="#main">{t('nav.skipContent')}</a></li>
+	<li><a href="#nav">{t('nav.skipNav')}</a></li>
+	<li><a href="#search">{t('nav.skipSearch')}</a></li>
+	<li><a href="#footer">{t('nav.skipFooter')}</a></li>
+</ul>
 <LoadingBar />
 
 <header>
-	<a class="brand" href="/" aria-label="MeepleMarshal"><img src={logo} alt="" width="32" height="32" /><span>MeepleMarshal</span></a>
-	<nav>
+	<a class="brand" href="/" aria-label="Meeple Marshal"><img src={logo} alt="" width="32" height="32" /><span>Meeple Marshal</span></a>
+	<nav id="nav" tabindex="-1">
 		{#each links as link (link.href)}
 			<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
 		{/each}
@@ -136,11 +142,11 @@
 	</div>
 {/if}
 
-<main>
+<main id="main" tabindex="-1">
 	{@render children()}
 </main>
 
-<footer>
+<footer id="footer" tabindex="-1">
 	<a class="bgg-badge" href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer">
 		<img src={poweredByBgg} alt={t('footer.poweredBy')} width="150" height="44" />
 	</a>
@@ -153,11 +159,15 @@
 	{#if user.account?.role === 'admin'}<p><a href="/import">{t('nav.import')}</a></p>{/if}
 	<p><a href="https://ko-fi.com/frisoty" target="_blank" rel="noopener noreferrer">{t('footer.support')}</a></p>
 	<p>© {new Date().getFullYear()} {t('app.title')}</p>
-	<!-- The header has no room for the language selector on phones: it moves here -->
+	<!-- The header has no room for the language selector on narrow screens: it moves here -->
 	{@render localeSelect('locale footer-locale')}
 </footer>
 
 <style>
+	.skip-links { position: absolute; left: 0.5rem; top: 0; z-index: 100; margin: 0; padding: 0; list-style: none; }
+	.skip-links a { position: absolute; top: -3rem; white-space: nowrap; padding: 0.5rem 1rem; background: var(--surface); }
+	.skip-links a:focus { top: 0.5rem; }
+	:is(main, nav, footer):focus { outline: none; }
 	header {
 		display: flex;
 		gap: 1.5rem;
@@ -170,7 +180,7 @@
 	nav { display: flex; gap: 1rem; }
 	.locale { width: auto; }
 	header > :global(.trigger) { margin-left: auto; }
-	nav a, .account { text-decoration: none; color: var(--muted); }
+	nav a, .account { text-decoration: none; color: var(--muted); white-space: nowrap; }
 	.account { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	nav a[aria-current='page'] { color: var(--text); font-weight: 600; }
 	.in-progress {
@@ -204,13 +214,18 @@
 	.bgg-badge img { height: 44px; width: auto; }
 	.account svg, .footer-locale { display: none; }
 
-	/* Phones: compact top bar (logo, search, account), main links in a tab bar at the bottom */
-	@media (max-width: 640px) {
-		header { gap: 0.75rem; padding: 0.5rem 1rem; }
+	/* Narrow screens: icons only for brand and account, language selector moves to the footer */
+	@media (max-width: 1100px) {
+		header { gap: 1rem; }
 		.brand span, .account span, .header-locale { display: none; }
 		.account svg { display: block; }
 		.account { display: flex; padding: 0.35rem; }
 		.footer-locale { display: block; }
+	}
+
+	/* Phones: compact top bar (logo, search, account), main links in a tab bar at the bottom */
+	@media (max-width: 640px) {
+		header { gap: 0.75rem; padding: 0.5rem 1rem; }
 		nav {
 			position: fixed;
 			inset: auto 0 0 0;

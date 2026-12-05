@@ -129,7 +129,7 @@
 			{/if}
 		</div>
 		{#if deck.intro}<p class="muted">{deck.intro}</p>{/if}
-		{#if error}<p class="error">{error}</p>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<FlipDeckPanel
 			def={flipDeck}
 			bind:run={
@@ -146,7 +146,7 @@
 		{/if}
 		<button class:ghost={!!progress} onclick={start}>{progress ? t('solo.restart') : t('solo.start')}</button>
 	</div>
-	{#if error}<p class="error">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	{#if deck && progress}
 		<div class="stack">

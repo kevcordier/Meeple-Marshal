@@ -34,11 +34,11 @@
 <h1>{t('auth.title')}</h1>
 
 {#if !token}
-	<p class="error">{t('auth.noToken')} <a href="/login">{t('auth.newLink')}</a></p>
+	<p class="error" role="alert">{t('auth.noToken')} <a href="/login">{t('auth.newLink')}</a></p>
 {:else}
 	<p>{t('auth.confirm')}</p>
 	<button type="button" disabled={busy} onclick={signIn}>{busy ? t('auth.signingIn') : t('auth.signIn')}</button>
 	{#if error}
-		<p class="error">{error} <a href="/login">{t('auth.newLink')}</a></p>
+		<p class="error" role="alert">{error} <a href="/login">{t('auth.newLink')}</a></p>
 	{/if}
 {/if}

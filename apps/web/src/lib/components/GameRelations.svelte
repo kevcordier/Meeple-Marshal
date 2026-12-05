@@ -191,7 +191,7 @@
 					/>
 				</label>
 				{#if loadError}
-					<p class="error">{loadError}</p>
+					<p class="error" role="alert">{loadError}</p>
 				{:else if !games && query.trim()}
 					<p class="muted">{t('search.loading')}</p>
 				{:else if games && query.trim() && !selected && !results.length}
