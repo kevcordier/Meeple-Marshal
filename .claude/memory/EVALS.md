@@ -1292,3 +1292,7 @@
 ### 2026-12-05 — Release v0.1.0
 - `pnpm build`: OK. `pnpm test`: 25 files, 313 tests passed. `pnpm check`: 0 errors, 3 warnings (new: unused CSS
   selectors `fieldset` and `.pills .clear` in GameBrowser.svelte). `pnpm --filter api test:e2e`: 19 passed.
+
+### 2026-12-06 — Release v0.2.0
+- `pnpm build`: OK. `pnpm test`: 25 files, 313 tests passed. `pnpm check`: 0 errors, 3 warnings (unused CSS selectors
+  in GameBrowser.svelte, unchanged). `pnpm --filter api test:e2e`: 19 passed.

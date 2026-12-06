@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.0 - 2026-12-06
+
+### Games
+- Added Gaia Project.
+- Added SETI.
+- Added Twilight Struggle.
+- Added The Lord of the Rings: Duel for Middle-earth.
+- Added The Castles of Burgundy.
+- Added Great Western Trail.
+- Added Frosthaven.
+- Added Gloomhaven: Jaws of the Lion.
+- Added Through the Ages.
+
 ## v0.1.0 - 2026-12-05
 
 ### Features
