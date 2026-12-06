@@ -1,0 +1,133 @@
+# Setup from the "Code of Laws" rulebook. New Leaders and Wonders: its three parts (rebalanced cards, new military
+# decks, new leaders and wonders) can be used independently; the leader/wonder mode is a pool choice.
+pools:
+  leaders-wonders:
+    - { id: base-leaders-wonders, name: Base game leaders and wonders, description: "Keep the base game cards only." }
+    - { id: pure-expansion, name: Pure expansion, description: "Swap all the base game leaders and wonders for the new ones." }
+    - { id: secret-mix, name: Secret mix, description: "Random leaders and wonders from both sets, shuffled unseen into the civil decks." }
+    - { id: public-mix, name: Public mix, description: "Random leaders and wonders from both sets, shown on the leader and wonder boards (recommended for experienced players)." }
+
+steps:
+  - id: leaders-wonders
+    title: Leaders and wonders
+    text: Choose how to use the new leaders and wonders of the expansion.
+    choose: { pool: leaders-wonders, count: 1 }
+    when: { expansion: through-the-ages-new-leaders-and-wonders-2020 }
+
+  - id: boards
+    title: Game boards
+    text: Lay out the game boards (current age board, card row, military board, score tracks) in the middle of the table.
+
+  - id: rebalanced-cards
+    title: Rebalanced cards (expansion)
+    text: >
+      Optional but recommended. Swap each base game leader, wonder and technology for its rebalanced version (same
+      name). Republic and Professional Sports: replace both copies. Military Theory: replace only the copy marked 4 with
+      the new 3+ copy. Add the six new action cards marked 3+ to their civil decks. If you keep some old cards, at least
+      use the new Republic and Professional Sports.
+    when: { expansion: through-the-ages-new-leaders-and-wonders-2020 }
+
+  - id: military-decks
+    title: New military decks (expansion)
+    text: Leave the base game military decks in the box and use the expansion's military decks for Ages A, I, II and III.
+    when: { expansion: through-the-ages-new-leaders-and-wonders-2020 }
+
+  - id: pure-expansion
+    title: New leaders and wonders
+    text: In each civil deck, take out every base game leader and wonder and shuffle in the new ones instead.
+    when: { picked: { leaders-wonders: [pure-expansion] } }
+
+  - id: mix-2p
+    title: Random leaders and wonders
+    text: >
+      Sort all leaders and wonders (base game and expansion) into one leader stack and one wonder stack per age.
+      Shuffle each stack and draw **6 leaders and 4 wonders** per age. Return the others to the box.
+    when: { players: { max: 2 }, picked: { leaders-wonders: [secret-mix, public-mix] } }
+
+  - id: mix
+    title: Random leaders and wonders
+    text: >
+      Sort all leaders and wonders (base game and expansion) into one leader stack and one wonder stack per age.
+      Shuffle each stack and draw **7 leaders and 5 wonders** per age. Return the others to the box.
+    when: { players: { min: 3 }, picked: { leaders-wonders: [secret-mix, public-mix] } }
+
+  - id: secret-mix
+    title: Secret mix
+    text: Without looking at them, shuffle the drawn leaders and wonders into the civil deck of their age.
+    when: { picked: { leaders-wonders: [secret-mix] } }
+
+  - id: public-mix-2p
+    title: Public mix
+    text: >
+      Shuffle the Age A leaders and wonders into the Age A civil deck. In civil decks I, II and III, replace the
+      leaders and wonders by the **proxy cards 1–6 (leaders) and 1–4 (wonders)**: leave out the proxies marked 3+.
+      Put the leader and wonder boards, **2-player side** up, above the card row. Lay the Age I leaders and wonders on
+      their spaces (any order) and keep the Age II and III ones face up nearby for everyone to see.
+    when: { players: { max: 2 }, picked: { leaders-wonders: [public-mix] } }
+
+  - id: public-mix
+    title: Public mix
+    text: >
+      Shuffle the Age A leaders and wonders into the Age A civil deck. In civil decks I, II and III, replace the
+      leaders and wonders by **all the proxy cards** (leaders 1–7, wonders 1–5). Put the leader and wonder boards,
+      **3–4-player side** up, above the card row. Lay the Age I leaders and wonders on their spaces (any order) and
+      keep the Age II and III ones face up nearby for everyone to see.
+    when: { players: { min: 3 }, picked: { leaders-wonders: [public-mix] } }
+
+  - id: decks-2p
+    title: Civil and military decks
+    text: >
+      Each of Ages A, I, II and III has a civil and a military deck (8 decks). For 2 players, remove every civil
+      card marked **3+** or **4** from civil decks I, II and III, and every **pact** from the military decks: there
+      are no pacts in a 2-player game.
+    when: { players: { max: 2 } }
+
+  - id: decks-3p
+    title: Civil and military decks
+    text: >
+      Each of Ages A, I, II and III has a civil and a military deck (8 decks). For 3 players, remove the civil cards
+      marked **4** from civil decks I, II and III.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: decks-4p
+    title: Civil and military decks
+    text: Each of Ages A, I, II and III has a civil and a military deck (8 decks). With 4 players, every card is used.
+    when: { players: { min: 4 } }
+
+  - id: player-boards
+    title: Player boards
+    text: >
+      Each player takes a board and the pieces of one colour. The board shows the 6 starting technologies (Warriors,
+      Agriculture, Bronze, Philosophy, Religion, Despotism). Fill the **16 squares of the blue bank** with blue tokens;
+      put yellow tokens on the **18 squares of the yellow bank**, on the **6 squares of the starting technologies**
+      and on the **worker pool** square. Keep **4 white and 2 red tokens** next to Despotism (not on it).
+  - id: ratings
+    title: Ratings and points
+    text: >
+      Rating markers: science on **1**, culture on **0**, strength on **1**, happiness on **0** (on the player
+      board). Science and culture point counters on **0**. Each tactics standard goes in the common tactics area of
+      the military board (no tactic yet). Leftover tokens stay "in the box".
+
+  - id: events
+    title: Current events deck
+    text: >
+      Shuffle the Age A military deck, deal **one card per player plus 2** face down on the current events space of the
+      military board, and return the rest to the box unseen.
+
+  - id: first-player
+    title: Starting player
+    text: >
+      Pick a starting player; it never changes. Mark it (with the expansion's starting player marker, or an unused
+      Age A military card under their board).
+
+  - id: first-actions
+    title: First-turn civil actions
+    text: >
+      The starting player puts **1 white token** on Despotism; going clockwise, the next players put **2, 3 and 4**.
+      No red token goes on the card: nobody has military actions on the first turn.
+
+  - id: card-row
+    title: Card row
+    text: >
+      Shuffle the Age A civil deck, deal **13 cards** face up on the card row and put the rest on the light half of the
+      current age board. Keep the other decks nearby.

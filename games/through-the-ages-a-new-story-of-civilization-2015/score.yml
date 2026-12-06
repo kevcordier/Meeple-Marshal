@@ -1,0 +1,9 @@
+# No score pad: culture points are counted on the track. The last columns are the final scoring.
+categories:
+  - { id: culture, label: Culture track, hint: "Culture points on the track after the last round" }
+  - { id: final-events, label: Final Age III events, hint: "Culture won or lost when the Age III events left in the current and future events decks are evaluated" }
+  - { id: bonuses, label: End-of-game bonuses, hint: "Culture from end-of-game effects, such as Bill Gates" }
+tiebreakers: []
+tiebreakRule: >
+  There is no tiebreaker: the players tied for the most culture **share the victory**.
+lowestWins: false

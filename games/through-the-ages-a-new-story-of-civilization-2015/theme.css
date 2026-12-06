@@ -1,0 +1,6 @@
+[data-game='through-the-ages-a-new-story-of-civilization-2015'] {
+  --game-accent: #5c2a0e;           /* bronze-age umber of the box */
+  --game-accent-contrast: #fbf1dc;
+  --game-surface: #f6ecd6;          /* old parchment */
+  --game-font-title: 'Trajan Pro', 'Cinzel', 'Palatino Linotype', Palatino, Georgia, serif;
+}

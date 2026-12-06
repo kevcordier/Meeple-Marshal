@@ -1,0 +1,278 @@
+# German translation: texts only, keyed by the ids of the English files. Translated rules: rules/de/*.md.
+
+name: "Through the Ages: Eine neue Geschichte der Zivilisation"
+description: >
+  Führt eine Zivilisation von der Antike bis in die Moderne: Holt Anführer, Wunder und Technologien aus einer
+  gemeinsamen Kartenleiste, lasst eure Bevölkerung wachsen, haltet sie satt und zufrieden und baut eine Armee auf, die
+  stark genug ist, eure Nachbarn abzuschrecken. Die reichste Kultur am Ende von Zeitalter III gewinnt.
+  Von Vlaada Chvátil (Czech Games Edition, 2015).
+expansions:
+  through-the-ages-new-leaders-and-wonders-2020: "Through the Ages: Neue Anführer und Wunder"
+
+setup:
+  pools:
+    leaders-wonders:
+      base-leaders-wonders: { name: Anführer und Wunder des Grundspiels, description: "Nur die Karten des Grundspiels verwenden." }
+      pure-expansion: { name: Reine Erweiterung, description: "Alle Anführer und Wunder des Grundspiels durch die neuen ersetzen." }
+      secret-mix: { name: Geheime Mischung, description: "Zufällige Anführer und Wunder aus beiden Sets, ungesehen in die Zivilstapel gemischt." }
+      public-mix: { name: Offene Mischung, description: "Zufällige Anführer und Wunder aus beiden Sets, sichtbar auf den Anführer- und Wundertafeln (empfohlen für erfahrene Spieler)." }
+  steps:
+    leaders-wonders:
+      title: Anführer und Wunder
+      text: Wählt, wie ihr die neuen Anführer und Wunder der Erweiterung verwendet.
+    boards:
+      title: Spielpläne
+      text: Legt die Spielpläne (Zeitaltertafel, Kartenleiste, Militärtafel, Punkteleisten) in die Tischmitte.
+    rebalanced-cards:
+      title: Überarbeitete Karten (Erweiterung)
+      text: >
+        Optional, aber empfohlen. Ersetzt jeden Anführer, jedes Wunder und jede Technologie des Grundspiels durch die
+        überarbeitete Version (gleicher Name). Republik und Profisport: beide Exemplare ersetzen. Militärtheorie: nur das
+        mit 4 markierte Exemplar durch das neue 3+-Exemplar ersetzen. Mischt die sechs neuen mit 3+ markierten
+        Aktionskarten in ihre Zivilstapel. Behaltet ihr alte Karten, verwendet zumindest die neue Republik und den neuen
+        Profisport.
+    military-decks:
+      title: Neue Militärstapel (Erweiterung)
+      text: Lasst die Militärstapel des Grundspiels in der Schachtel und verwendet die der Erweiterung für die Zeitalter A, I, II und III.
+    pure-expansion:
+      title: Neue Anführer und Wunder
+      text: Entfernt aus jedem Zivilstapel alle Anführer und Wunder des Grundspiels und mischt stattdessen die neuen ein.
+    mix-2p:
+      title: Zufällige Anführer und Wunder
+      text: >
+        Sortiert alle Anführer und Wunder (Grundspiel und Erweiterung) in je einen Anführer- und einen Wunderstapel pro
+        Zeitalter. Mischt jeden Stapel und zieht **6 Anführer und 4 Wunder** pro Zeitalter. Der Rest kommt in die
+        Schachtel.
+    mix:
+      title: Zufällige Anführer und Wunder
+      text: >
+        Sortiert alle Anführer und Wunder (Grundspiel und Erweiterung) in je einen Anführer- und einen Wunderstapel pro
+        Zeitalter. Mischt jeden Stapel und zieht **7 Anführer und 5 Wunder** pro Zeitalter. Der Rest kommt in die
+        Schachtel.
+    secret-mix:
+      title: Geheime Mischung
+      text: Mischt die gezogenen Anführer und Wunder, ohne sie anzusehen, in den Zivilstapel ihres Zeitalters.
+    public-mix-2p:
+      title: Offene Mischung
+      text: >
+        Mischt die Anführer und Wunder von Zeitalter A in den Zivilstapel A. Ersetzt in den Zivilstapeln I, II und III
+        die Anführer und Wunder durch die **Platzhalterkarten 1–6 (Anführer) und 1–4 (Wunder)**: Die mit 3+ markierten
+        Platzhalter bleiben draußen. Legt die Anführer- und Wundertafel mit der **2-Spieler-Seite** über die
+        Kartenleiste. Legt die Anführer und Wunder von Zeitalter I auf ihre Felder (Reihenfolge egal) und haltet die von
+        Zeitalter II und III offen für alle sichtbar bereit.
+    public-mix:
+      title: Offene Mischung
+      text: >
+        Mischt die Anführer und Wunder von Zeitalter A in den Zivilstapel A. Ersetzt in den Zivilstapeln I, II und III
+        die Anführer und Wunder durch **alle Platzhalterkarten** (Anführer 1–7, Wunder 1–5). Legt die Anführer- und
+        Wundertafel mit der **3–4-Spieler-Seite** über die Kartenleiste. Legt die Anführer und Wunder von Zeitalter I
+        auf ihre Felder (Reihenfolge egal) und haltet die von Zeitalter II und III offen für alle sichtbar bereit.
+    decks-2p:
+      title: Zivil- und Militärstapel
+      text: >
+        Jedes der Zeitalter A, I, II und III hat einen Zivil- und einen Militärstapel (8 Stapel). Entfernt zu zweit aus
+        den Zivilstapeln I, II und III alle mit **3+** oder **4** markierten Karten und aus den Militärstapeln alle
+        **Pakte**: Zu zweit gibt es keine Pakte.
+    decks-3p:
+      title: Zivil- und Militärstapel
+      text: >
+        Jedes der Zeitalter A, I, II und III hat einen Zivil- und einen Militärstapel (8 Stapel). Entfernt zu dritt aus
+        den Zivilstapeln I, II und III die mit **4** markierten Karten.
+    decks-4p:
+      title: Zivil- und Militärstapel
+      text: Jedes der Zeitalter A, I, II und III hat einen Zivil- und einen Militärstapel (8 Stapel). Zu viert werden alle Karten verwendet.
+    player-boards:
+      title: Spielertableaus
+      text: >
+        Jeder nimmt ein Tableau und das Material einer Farbe. Das Tableau zeigt die 6 Starttechnologien (Krieger,
+        Ackerbau, Bronze, Philosophie, Religion, Despotismus). Füllt die **16 Felder der blauen Bank** mit blauen Steinen;
+        legt gelbe Steine auf die **18 Felder der gelben Bank**, auf die **6 Felder der Starttechnologien** und auf das
+        Feld des **Arbeiterpools**. Legt **4 weiße und 2 rote Steine** neben den Despotismus (nicht darauf).
+    ratings:
+      title: Werte und Punkte
+      text: >
+        Wertungsmarker: Wissenschaft auf **1**, Kultur auf **0**, Stärke auf **1**, Zufriedenheit auf **0** (auf dem
+        Tableau). Wissenschafts- und Kulturpunktezähler auf **0**. Jede Taktikstandarte kommt in den Bereich der
+        gemeinsamen Taktiken auf der Militärtafel (noch keine Taktik). Übrige Steine sind „in der Schachtel“.
+    events:
+      title: Stapel der aktuellen Ereignisse
+      text: >
+        Mischt den Militärstapel von Zeitalter A, legt **eine Karte pro Spieler plus 2** verdeckt auf das Feld der
+        aktuellen Ereignisse der Militärtafel und legt den Rest ungesehen in die Schachtel.
+    first-player:
+      title: Startspieler
+      text: >
+        Bestimmt einen Startspieler; er wechselt nie. Markiert ihn (mit dem Startspielermarker der Erweiterung oder einer
+        ungenutzten Militärkarte A unter seinem Tableau).
+    first-actions:
+      title: Zivilaktionen im ersten Zug
+      text: >
+        Der Startspieler legt **1 weißen Stein** auf den Despotismus; im Uhrzeigersinn legen die nächsten Spieler **2, 3
+        und 4**. Kein roter Stein kommt auf die Karte: Im ersten Zug hat niemand Militäraktionen.
+    card-row:
+      title: Kartenleiste
+      text: >
+        Mischt den Zivilstapel von Zeitalter A, legt **13 Karten** offen auf die Kartenleiste und den Rest auf die helle
+        Hälfte der Zeitaltertafel. Haltet die anderen Stapel bereit.
+
+score:
+  categories:
+    culture: { label: Kulturleiste, hint: "Kulturpunkte auf der Leiste nach der letzten Runde" }
+    final-events: { label: Letzte Ereignisse aus Zeitalter III, hint: "Kultur, die beim Auswerten der Ereignisse von Zeitalter III in den Stapeln der aktuellen und künftigen Ereignisse gewonnen oder verloren wird" }
+    bonuses: { label: Boni bei Spielende, hint: "Kultur aus Effekten bei Spielende, etwa Bill Gates" }
+  tiebreakRule: >
+    Es gibt keinen Gleichstandsbrecher: Die Spieler mit gleich viel Kultur an der Spitze **teilen sich den Sieg**.
+
+play:
+  turn:
+    first-turn:
+      title: Erste Runde
+      text: >
+        Nur eure Start-Zivilaktionen (1–4). Weder Zugbeginn noch Politik: Nehmt nur Karten aus der Kartenleiste (ein
+        Wunder kommt direkt unfertig ins Spiel). In der ersten Runde wird die Kartenleiste nicht aufgefüllt.
+    replenish:
+      title: Kartenleiste auffüllen
+      text: >
+        Werft die Karten auf den linken Feldern ab (3 Felder zu zweit, 2 zu dritt, 1 zu viert), schiebt den Rest nach
+        links und legt rechts neue Zivilkarten aus. Wird die letzte Karte eines Zivilstapels ausgelegt, endet das Zeitalter.
+    end-of-age:
+      title: Ende eines Zeitalters
+      text: >
+        Zeitalter A endet beim ersten Auffüllen. Danach verschwinden am Ende eines Zeitalters Karten, die **zwei
+        Zeitalter alt** sind: Werft sie von der Hand ab und entfernt Anführer, unfertige Wunder und Pakte dieses
+        Zeitalters. Jeder **verliert 2 gelbe Steine**. Die Zivil- und Militärstapel des neuen Zeitalters kommen ins Spiel.
+        Beginnt Zeitalter IV, ist die laufende Runde (wenn sie mit dem Startspieler begann) oder die nächste die letzte.
+    war:
+      title: Euren Krieg auswerten
+      text: Habt ihr im letzten Zug einen Krieg erklärt, vergleicht jetzt die Stärken; die stärkere Seite wendet die Karte mit dem Unterschied an. Werft den Krieg ab.
+    tactics:
+      title: Taktik freigeben
+      text: Legt eure exklusive Taktik in den Bereich der gemeinsamen Taktiken (eure Standarte bleibt darauf).
+    politics:
+      title: Politikphase
+      text: "Höchstens eine politische Aktion: Ereignis vorbereiten, Aggression, Krieg (nicht in der letzten Runde), Pakt oder Pakt kündigen (nicht zu zweit) oder aufgeben (nicht in Zeitalter IV)."
+    actions:
+      title: Aktionsphase
+      text: Gebt eure Zivil- (weiß) und Militäraktionen (rot) in beliebiger Reihenfolge aus.
+    discard-military:
+      title: Militärkarten abwerfen
+      text: Werft auf eure Gesamtzahl an Militäraktionen ab.
+    production:
+      title: Produktion
+      text: >
+        Entfällt, wenn eure unzufriedenen Arbeiter eure unbeschäftigten Arbeiter übersteigen (Aufstand). Sonst: Wertet
+        Wissenschaft und Kultur gemäß euren Werten, verliert Rohstoffe durch Korruption, Farmen produzieren Nahrung,
+        bezahlt den Verbrauch (4 Kultur pro fehlender Nahrung), Minen produzieren Rohstoffe.
+    draw-military:
+      title: Militärkarten ziehen
+      text: Eine Militärkarte pro nicht ausgegebener Militäraktion, höchstens 3 (keine in Zeitalter IV).
+    reset:
+      title: Aktionen zurücksetzen
+      text: Legt alle weißen und roten Steine zurück auf eure Regierung.
+    game-end:
+      title: Spielende
+      text: >
+        Wertet nach der letzten Runde alle Ereignisse von Zeitalter III in den Stapeln der aktuellen und künftigen
+        Ereignisse aus, dann die Boni bei Spielende. Die meiste Kultur gewinnt; Gleichstand teilt sich den Sieg.
+  actions:
+    take-card:
+      title: Karte aus der Kartenleiste nehmen
+      tag: 1–3 zivil
+      text: >
+        Zahlt die unter ihrem Feld angegebenen Zivilaktionen. Nicht erlaubt, wenn eure Zivilkarten auf der Hand schon
+        eure Zivilaktionen erreichen, für eine Technologie, die ihr schon habt, oder für einen zweiten Anführer desselben
+        Zeitalters.
+    take-wonder:
+      title: Wunder nehmen
+      tag: 1–3 zivil +1 pro Wunder
+      text: >
+        Zahlt die Kosten des Feldes plus 1 pro fertigem Wunder; es kommt unfertig ins Spiel. Immer nur ein unfertiges
+        Wunder (auch mit voller Hand erlaubt).
+    increase-population:
+      title: Bevölkerung vergrößern
+      tag: 1 zivil
+      text: Zahlt die Nahrung unter dem rechtesten belegten Abschnitt eurer gelben Bank und legt diesen Stein in euren Arbeiterpool.
+    build:
+      title: Farm, Mine oder Stadtgebäude bauen
+      tag: 1 zivil
+      text: Zahlt die Rohstoffkosten der Karte und setzt einen unbeschäftigten Arbeiter darauf. Eure Regierung begrenzt Stadtgebäude pro Typ.
+    upgrade:
+      title: Farm, Mine oder Gebäude verbessern
+      tag: 1 zivil
+      text: Zahlt die Kostendifferenz und versetzt den Arbeiter auf eine höherstufige Karte desselben Typs.
+    destroy:
+      title: Farm, Mine oder Gebäude abreißen
+      tag: 1 zivil
+      text: Legt den Arbeiter zurück in euren Arbeiterpool.
+    develop:
+      title: Technologie entwickeln
+      tag: 1 zivil
+      text: >
+        Zahlt ihre Wissenschaftskosten (die höheren bei einer Regierung) und bringt sie ins Spiel. Eine
+        Spezialtechnologie ersetzt eine schwächere ihres Typs; eine Regierung ersetzt die alte.
+    revolution:
+      title: Revolution ausrufen
+      tag: Alle zivil
+      text: Zahlt so viele Zivilaktionen wie eure Gesamtzahl an Zivilaktionen und die **niedrigeren** Wissenschaftskosten einer Regierung auf der Hand.
+    action-card:
+      title: Aktionskarte spielen
+      tag: 1 zivil
+      text: Handelt eine gelbe Karte von der Hand ab (keine in diesem Zug genommene) und werft sie dann ab.
+    leader:
+      title: Anführer ausspielen
+      tag: 1 zivil
+      text: Bringt ihn ins Spiel. Ersetzt er euren Anführer, werft den alten ab und erhaltet 1 Zivilaktion zurück.
+    wonder-stage:
+      title: Wunderstufe bauen
+      tag: 1 zivil
+      text: Zahlt die linkeste unbedeckte Stufe und bedeckt sie mit einem blauen Stein. Sind alle Stufen bedeckt, ist das Wunder fertig.
+    build-unit:
+      title: Militäreinheit bauen
+      tag: 1 militärisch
+      text: Zahlt die Rohstoffkosten der Karte und setzt einen unbeschäftigten Arbeiter darauf.
+    upgrade-unit:
+      title: Militäreinheit verbessern
+      tag: 1 militärisch
+      text: Zahlt die Kostendifferenz und versetzt die Einheit auf eine höherstufige Karte desselben Typs.
+    disband-unit:
+      title: Militäreinheit auflösen
+      tag: 1 militärisch
+      text: Legt den Arbeiter zurück in euren Arbeiterpool.
+    play-tactic:
+      title: Taktik ausspielen
+      tag: 1 militärisch
+      text: Bringt die Taktik als eure exklusive Taktik mit eurer Standarte darauf ins Spiel. Taktik ausspielen oder kopieren einmal pro Zug.
+    copy-tactic:
+      title: Taktik kopieren
+      tag: 2 militärisch
+      text: Stellt eure Standarte auf eine gemeinsame Taktik. Taktik ausspielen oder kopieren einmal pro Zug.
+    prepare-event:
+      title: Ereignis vorbereiten
+      tag: Politik
+      text: >
+        Legt ein Ereignis verdeckt auf den Stapel der künftigen Ereignisse, wertet Kultur in Höhe seiner Stufe, deckt
+        dann das oberste aktuelle Ereignis auf und handelt es ab (Gebote zum Kolonisieren eines Gebiets).
+    aggression:
+      title: Aggression spielen
+      tag: Politik
+      text: >
+        Zahlt ihre Militärkosten und greift einen schwächeren Spieler an. Er kann sich mit Bonuskarten oder +1 pro
+        abgeworfener Militärkarte (bis zu seinen Militäraktionen) verteidigen; erreicht er eure Stärke, scheitert sie.
+    declare-war:
+      title: Krieg erklären
+      tag: Politik
+      text: Zahlt seine Militärkosten und legt ihn zum Gegner gedreht aus; er wird zu Beginn eures nächsten Zuges ausgewertet. Nicht in der letzten Runde.
+    pact:
+      title: Pakt anbieten oder kündigen
+      tag: Politik
+      text: Bietet einen Pakt an (angenommen ersetzt er jeden Pakt in eurem Bereich) oder kündigt einen Pakt, an dem ihr beteiligt seid. Nicht zu zweit.
+    confucius:
+      title: Konfuzius
+      tag: Erweiterung
+      text: Ihr dürft jede Militärkarte als Ereignis vorbereiten; ein als Ereignis aufgedecktes Nicht-Ereignis gibt allen 1 Wissenschaft.
+    production-bonus:
+      title: Produktionsboni
+      tag: Erweiterung
+      text: >
+        Produziert zuerst mit euren Minen, addiert dann alle Rohstoffboni (Karten, Pakte) und erhaltet sie auf einmal.
+        Rohstoffe „für einen Zweck“ sind vorübergehend: Gebt sie zuerst aus, sie verfallen am Ende eures Zuges.

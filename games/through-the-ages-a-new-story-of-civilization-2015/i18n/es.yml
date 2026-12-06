@@ -1,0 +1,276 @@
+# Spanish translation: texts only, keyed by the ids of the English files. Translated rules: rules/es/*.md.
+
+name: "Through the Ages: Una nueva historia de la civilización"
+description: >
+  Guía a una civilización desde la Antigüedad hasta la era moderna: consigue líderes, maravillas y tecnologías de una
+  fila de cartas común, haz crecer tu población, mantenla alimentada y contenta, y forma un ejército lo bastante
+  fuerte para disuadir a tus vecinos. Gana la cultura más rica al final de la Era III.
+  De Vlaada Chvátil (Czech Games Edition, 2015).
+expansions:
+  through-the-ages-new-leaders-and-wonders-2020: "Through the Ages: Nuevos líderes y maravillas"
+
+setup:
+  pools:
+    leaders-wonders:
+      base-leaders-wonders: { name: Líderes y maravillas del juego base, description: "Usar solo las cartas del juego base." }
+      pure-expansion: { name: Expansión pura, description: "Sustituir todos los líderes y maravillas del juego base por los nuevos." }
+      secret-mix: { name: Mezcla secreta, description: "Líderes y maravillas al azar de ambos juegos, mezclados sin mirar en los mazos civiles." }
+      public-mix: { name: Mezcla pública, description: "Líderes y maravillas al azar de ambos juegos, visibles en los tableros de líderes y maravillas (recomendado para jugadores expertos)." }
+  steps:
+    leaders-wonders:
+      title: Líderes y maravillas
+      text: Elegid cómo usar los nuevos líderes y maravillas de la expansión.
+    boards:
+      title: Tableros
+      text: Colocad los tableros (tablero de era actual, fila de cartas, tablero militar, marcadores de puntuación) en el centro de la mesa.
+    rebalanced-cards:
+      title: Cartas reequilibradas (expansión)
+      text: >
+        Opcional pero recomendado. Sustituid cada líder, maravilla y tecnología del juego base por su versión
+        reequilibrada (mismo nombre). República y Deporte profesional: sustituid ambas copias. Teoría militar: sustituid
+        solo la copia marcada con 4 por la nueva copia 3+. Añadid las seis nuevas cartas de acción marcadas 3+ a sus
+        mazos civiles. Si conserváis cartas antiguas, usad al menos la nueva República y el nuevo Deporte profesional.
+    military-decks:
+      title: Nuevos mazos militares (expansión)
+      text: Dejad los mazos militares del juego base en la caja y usad los de la expansión para las Eras A, I, II y III.
+    pure-expansion:
+      title: Nuevos líderes y maravillas
+      text: En cada mazo civil, retirad todos los líderes y maravillas del juego base y mezclad los nuevos en su lugar.
+    mix-2p:
+      title: Líderes y maravillas al azar
+      text: >
+        Separad todos los líderes y maravillas (juego base y expansión) en una pila de líderes y otra de maravillas por
+        era. Barajad cada pila y robad **6 líderes y 4 maravillas** por era. Devolved el resto a la caja.
+    mix:
+      title: Líderes y maravillas al azar
+      text: >
+        Separad todos los líderes y maravillas (juego base y expansión) en una pila de líderes y otra de maravillas por
+        era. Barajad cada pila y robad **7 líderes y 5 maravillas** por era. Devolved el resto a la caja.
+    secret-mix:
+      title: Mezcla secreta
+      text: Sin mirarlos, barajad los líderes y maravillas robados en el mazo civil de su era.
+    public-mix-2p:
+      title: Mezcla pública
+      text: >
+        Barajad los líderes y maravillas de la Era A en el mazo civil A. En los mazos civiles I, II y III, sustituid los
+        líderes y maravillas por las **cartas sustitutas 1–6 (líderes) y 1–4 (maravillas)**: dejad fuera las sustitutas
+        marcadas 3+. Colocad los tableros de líderes y maravillas, **cara de 2 jugadores**, encima de la fila de cartas.
+        Poned los líderes y maravillas de la Era I en sus casillas (en cualquier orden) y dejad los de las Eras II y III
+        boca arriba a la vista de todos.
+    public-mix:
+      title: Mezcla pública
+      text: >
+        Barajad los líderes y maravillas de la Era A en el mazo civil A. En los mazos civiles I, II y III, sustituid los
+        líderes y maravillas por **todas las cartas sustitutas** (líderes 1–7, maravillas 1–5). Colocad los tableros de
+        líderes y maravillas, **cara de 3–4 jugadores**, encima de la fila de cartas. Poned los líderes y maravillas de
+        la Era I en sus casillas (en cualquier orden) y dejad los de las Eras II y III boca arriba a la vista de todos.
+    decks-2p:
+      title: Mazos civiles y militares
+      text: >
+        Cada una de las Eras A, I, II y III tiene un mazo civil y uno militar (8 mazos). Con 2 jugadores, retirad de los
+        mazos civiles I, II y III todas las cartas marcadas **3+** o **4**, y todos los **pactos** de los mazos
+        militares: no hay pactos con 2 jugadores.
+    decks-3p:
+      title: Mazos civiles y militares
+      text: >
+        Cada una de las Eras A, I, II y III tiene un mazo civil y uno militar (8 mazos). Con 3 jugadores, retirad de los
+        mazos civiles I, II y III las cartas marcadas **4**.
+    decks-4p:
+      title: Mazos civiles y militares
+      text: Cada una de las Eras A, I, II y III tiene un mazo civil y uno militar (8 mazos). Con 4 jugadores se usan todas las cartas.
+    player-boards:
+      title: Tableros de jugador
+      text: >
+        Cada jugador toma un tablero y las piezas de un color. El tablero muestra las 6 tecnologías iniciales
+        (Guerreros, Agricultura, Bronce, Filosofía, Religión, Despotismo). Llenad las **16 casillas del banco azul** con
+        fichas azules; poned fichas amarillas en las **18 casillas del banco amarillo**, en las **6 casillas de las
+        tecnologías iniciales** y en la casilla de la **reserva de trabajadores**. Dejad **4 fichas blancas y 2 rojas**
+        junto al Despotismo (no encima).
+    ratings:
+      title: Indicadores y puntos
+      text: >
+        Marcadores de indicador: ciencia en **1**, cultura en **0**, fuerza en **1**, felicidad en **0** (en el tablero
+        de jugador). Contadores de puntos de ciencia y de cultura en **0**. Cada estandarte de táctica va a la zona de
+        tácticas comunes del tablero militar (aún sin táctica). Las fichas sobrantes quedan «en la caja».
+    events:
+      title: Mazo de acontecimientos actuales
+      text: >
+        Barajad el mazo militar de la Era A, repartid **una carta por jugador más 2** boca abajo en la casilla de
+        acontecimientos actuales del tablero militar y devolved el resto a la caja sin mirarlo.
+    first-player:
+      title: Jugador inicial
+      text: >
+        Elegid un jugador inicial; nunca cambia. Marcadlo (con el marcador de jugador inicial de la expansión o con una
+        carta militar A sin usar bajo su tablero).
+    first-actions:
+      title: Acciones civiles del primer turno
+      text: >
+        El jugador inicial pone **1 ficha blanca** sobre el Despotismo; en sentido horario, los siguientes ponen **2, 3 y
+        4**. Ninguna ficha roja va a la carta: nadie tiene acciones militares en el primer turno.
+    card-row:
+      title: Fila de cartas
+      text: >
+        Barajad el mazo civil de la Era A, repartid **13 cartas** boca arriba en la fila de cartas y poned el resto en
+        la mitad clara del tablero de era actual. Tened los demás mazos a mano.
+
+score:
+  categories:
+    culture: { label: Marcador de cultura, hint: "Puntos de cultura en el marcador tras la última ronda" }
+    final-events: { label: Acontecimientos finales de la Era III, hint: "Cultura ganada o perdida al evaluar los acontecimientos de la Era III que quedan en los mazos de acontecimientos actuales y futuros" }
+    bonuses: { label: Bonificaciones de fin de partida, hint: "Cultura de efectos de fin de partida, como Bill Gates" }
+  tiebreakRule: >
+    No hay desempate: los jugadores empatados con más cultura **comparten la victoria**.
+
+play:
+  turn:
+    first-turn:
+      title: Primera ronda
+      text: >
+        Solo tus acciones civiles iniciales (1–4). Sin secuencia de inicio de turno ni política: solo coge cartas de la
+        fila (una maravilla entra directamente en juego, sin terminar). La fila no se repone durante la primera ronda.
+    replenish:
+      title: Reponer la fila de cartas
+      text: >
+        Descarta las cartas que queden en las casillas de la izquierda (3 casillas con 2 jugadores, 2 con 3, 1 con 4),
+        desplaza el resto a la izquierda y reparte nuevas cartas civiles a la derecha. Repartir la última carta de un mazo
+        civil termina la era.
+    end-of-age:
+      title: Fin de una era
+      text: >
+        La Era A termina en la primera reposición. Después, al final de una era, desaparecen las cartas **de dos eras
+        atrás**: descártalas de las manos y retira los líderes, maravillas sin terminar y pactos de esa era. Todos
+        **pierden 2 fichas amarillas**. Entran en juego los mazos civil y militar de la nueva era. Cuando empieza la Era
+        IV, la ronda actual (si empezó con el jugador inicial) o la siguiente es la última.
+    war:
+      title: Resolver tu guerra
+      text: Si declaraste una guerra en tu turno anterior, compara ahora las fuerzas; el bando más fuerte aplica la carta según la diferencia. Descarta la guerra.
+    tactics:
+      title: Liberar tu táctica
+      text: Mueve tu táctica exclusiva a la zona de tácticas comunes (tu estandarte se queda en ella).
+    politics:
+      title: Fase política
+      text: "Como mucho una acción política: preparar un acontecimiento, agresión, guerra (no en la última ronda), pacto o cancelar un pacto (no con 2 jugadores), o rendirse (no en la Era IV)."
+    actions:
+      title: Fase de acciones
+      text: Gasta tus acciones civiles (blancas) y militares (rojas) en el orden que quieras.
+    discard-military:
+      title: Descartar cartas militares
+      text: Descarta hasta tu total de acciones militares.
+    production:
+      title: Producción
+      text: >
+        Se omite si tus trabajadores descontentos superan a tus trabajadores desocupados (revuelta). Si no: puntúa
+        ciencia y cultura según tus indicadores, pierde recursos por corrupción, las granjas producen comida, paga el
+        consumo (4 de cultura por cada comida que falte), las minas producen recursos.
+    draw-military:
+      title: Robar cartas militares
+      text: Una carta militar por cada acción militar sin gastar, 3 como máximo (ninguna en la Era IV).
+    reset:
+      title: Recuperar acciones
+      text: Devuelve todas tus fichas blancas y rojas a tu gobierno.
+    game-end:
+      title: Fin de la partida
+      text: >
+        Tras la última ronda, evalúa todos los acontecimientos de la Era III de los mazos de acontecimientos actuales y
+        futuros, y luego las bonificaciones de fin de partida. Gana quien tenga más cultura; los empates comparten la victoria.
+  actions:
+    take-card:
+      title: Coger una carta de la fila
+      tag: 1–3 civiles
+      text: >
+        Paga las acciones civiles indicadas bajo su casilla. No se puede si tus cartas civiles en mano ya alcanzan tu
+        total de acciones civiles, si ya tienes esa tecnología o si es un segundo líder de la misma era.
+    take-wonder:
+      title: Coger una maravilla
+      tag: 1–3 civiles +1 por maravilla
+      text: >
+        Paga el coste de la casilla más 1 por maravilla terminada; entra en juego sin terminar. Solo una maravilla sin
+        terminar a la vez (se puede con la mano llena).
+    increase-population:
+      title: Aumentar la población
+      tag: 1 civil
+      text: Paga la comida indicada bajo la sección ocupada más a la derecha de tu banco amarillo y pasa esa ficha a tu reserva de trabajadores.
+    build:
+      title: Construir granja, mina o edificio urbano
+      tag: 1 civil
+      text: Paga el coste en recursos de la carta y pon en ella un trabajador desocupado. Tu gobierno limita los edificios urbanos por tipo.
+    upgrade:
+      title: Mejorar granja, mina o edificio
+      tag: 1 civil
+      text: Paga la diferencia de coste y mueve el trabajador a una carta de nivel superior del mismo tipo.
+    destroy:
+      title: Destruir granja, mina o edificio
+      tag: 1 civil
+      text: Devuelve el trabajador a tu reserva de trabajadores.
+    develop:
+      title: Desarrollar una tecnología
+      tag: 1 civil
+      text: >
+        Paga su coste en ciencia (el más alto para un gobierno) y ponla en juego. Una tecnología especial sustituye a
+        otra inferior de su tipo; un gobierno sustituye al anterior.
+    revolution:
+      title: Declarar una revolución
+      tag: Todas las civiles
+      text: Paga tantas acciones civiles como tu total de acciones civiles y el coste en ciencia **más bajo** de un gobierno de tu mano.
+    action-card:
+      title: Jugar una carta de acción
+      tag: 1 civil
+      text: Resuelve una carta amarilla de tu mano (no una cogida este turno) y luego descártala.
+    leader:
+      title: Jugar un líder
+      tag: 1 civil
+      text: Ponlo en juego. Si sustituye a tu líder, descarta el anterior y recupera 1 acción civil.
+    wonder-stage:
+      title: Construir una fase de maravilla
+      tag: 1 civil
+      text: Paga el coste sin cubrir más a la izquierda y cúbrelo con una ficha azul. Cuando todas las fases están cubiertas, la maravilla está terminada.
+    build-unit:
+      title: Construir una unidad militar
+      tag: 1 militar
+      text: Paga el coste en recursos de la carta y pon en ella un trabajador desocupado.
+    upgrade-unit:
+      title: Mejorar una unidad militar
+      tag: 1 militar
+      text: Paga la diferencia de coste y mueve la unidad a una carta de nivel superior del mismo tipo.
+    disband-unit:
+      title: Disolver una unidad militar
+      tag: 1 militar
+      text: Devuelve el trabajador a tu reserva de trabajadores.
+    play-tactic:
+      title: Jugar una táctica
+      tag: 1 militar
+      text: Pon la táctica en juego como tu táctica exclusiva con tu estandarte encima. Jugar o copiar una táctica una vez por turno.
+    copy-tactic:
+      title: Copiar una táctica
+      tag: 2 militares
+      text: Pon tu estandarte en una táctica común. Jugar o copiar una táctica una vez por turno.
+    prepare-event:
+      title: Preparar un acontecimiento
+      tag: Política
+      text: >
+        Pon un acontecimiento boca abajo sobre el mazo de acontecimientos futuros, puntúa tanta cultura como su nivel,
+        y luego revela y resuelve el primer acontecimiento actual (pujas para colonizar un territorio).
+    aggression:
+      title: Jugar una agresión
+      tag: Política
+      text: >
+        Paga su coste militar y elige a un jugador más débil. Puede defenderse con cartas de bonificación o +1 por carta
+        militar descartada (hasta su total de acciones militares); si iguala tu fuerza, fracasa.
+    declare-war:
+      title: Declarar una guerra
+      tag: Política
+      text: Paga su coste militar y ponla en juego orientada hacia el rival; se resuelve al inicio de tu próximo turno. No en la última ronda.
+    pact:
+      title: Ofrecer o cancelar un pacto
+      tag: Política
+      text: Ofrece un pacto (si se acepta, sustituye a cualquier pacto de tu zona) o cancela un pacto del que formes parte. No con 2 jugadores.
+    confucius:
+      title: Confucio
+      tag: Expansión
+      text: Puedes preparar cualquier carta militar como acontecimiento; un no-acontecimiento revelado como acontecimiento da 1 de ciencia a todos.
+    production-bonus:
+      title: Bonificaciones de producción
+      tag: Expansión
+      text: >
+        Produce primero con tus minas, luego suma todas las bonificaciones de recursos (cartas, pactos) y gánalas de una
+        vez. Los recursos «para un fin» son temporales: gástalos primero, desaparecen al final de tu turno.

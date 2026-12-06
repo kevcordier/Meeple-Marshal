@@ -1,0 +1,283 @@
+# French translation: texts only, keyed by the ids of the English files. Translated rules: rules/fr/*.md.
+
+name: "Through the Ages : Une nouvelle histoire de la civilisation"
+description: >
+  Guidez une civilisation de l'Antiquité à l'ère moderne : recrutez dirigeants, merveilles et technologies dans une
+  rangée de cartes commune, faites croître votre population, nourrissez-la et gardez-la heureuse, et bâtissez une
+  armée assez forte pour décourager vos voisins. La culture la plus riche à la fin de l'Âge III l'emporte.
+  De Vlaada Chvátil (Czech Games Edition, 2015).
+expansions:
+  through-the-ages-new-leaders-and-wonders-2020: "Through the Ages : Nouveaux dirigeants et merveilles"
+
+setup:
+  pools:
+    leaders-wonders:
+      base-leaders-wonders: { name: Dirigeants et merveilles du jeu de base, description: "Garder uniquement les cartes du jeu de base." }
+      pure-expansion: { name: Extension pure, description: "Remplacer tous les dirigeants et merveilles du jeu de base par les nouveaux." }
+      secret-mix: { name: Mélange secret, description: "Dirigeants et merveilles tirés au hasard dans les deux jeux, mélangés sans les regarder dans les paquets civils." }
+      public-mix: { name: Mélange public, description: "Dirigeants et merveilles tirés au hasard dans les deux jeux, visibles sur les plateaux des dirigeants et des merveilles (recommandé pour les joueurs expérimentés)." }
+  steps:
+    leaders-wonders:
+      title: Dirigeants et merveilles
+      text: Choisissez comment utiliser les nouveaux dirigeants et merveilles de l'extension.
+    boards:
+      title: Plateaux de jeu
+      text: Disposez les plateaux (plateau de l'âge en cours, rangée de cartes, plateau militaire, pistes de score) au centre de la table.
+    rebalanced-cards:
+      title: Cartes rééquilibrées (extension)
+      text: >
+        Facultatif mais recommandé. Remplacez chaque dirigeant, merveille et technologie du jeu de base par sa version
+        rééquilibrée (même nom). République et Sport professionnel : remplacez les deux exemplaires. Théorie militaire :
+        remplacez seulement l'exemplaire marqué 4 par le nouvel exemplaire 3+. Ajoutez les six nouvelles cartes action
+        marquées 3+ à leurs paquets civils. Si vous gardez d'anciennes cartes, utilisez au moins les nouvelles
+        République et Sport professionnel.
+    military-decks:
+      title: Nouveaux paquets militaires (extension)
+      text: Laissez les paquets militaires du jeu de base dans la boîte et utilisez ceux de l'extension pour les Âges A, I, II et III.
+    pure-expansion:
+      title: Nouveaux dirigeants et merveilles
+      text: Dans chaque paquet civil, retirez tous les dirigeants et merveilles du jeu de base et mélangez les nouveaux à la place.
+    mix-2p:
+      title: Dirigeants et merveilles au hasard
+      text: >
+        Triez tous les dirigeants et merveilles (jeu de base et extension) en une pile de dirigeants et une pile de
+        merveilles par âge. Mélangez chaque pile et tirez **6 dirigeants et 4 merveilles** par âge. Remettez les autres
+        dans la boîte.
+    mix:
+      title: Dirigeants et merveilles au hasard
+      text: >
+        Triez tous les dirigeants et merveilles (jeu de base et extension) en une pile de dirigeants et une pile de
+        merveilles par âge. Mélangez chaque pile et tirez **7 dirigeants et 5 merveilles** par âge. Remettez les autres
+        dans la boîte.
+    secret-mix:
+      title: Mélange secret
+      text: Sans les regarder, mélangez les dirigeants et merveilles tirés dans le paquet civil de leur âge.
+    public-mix-2p:
+      title: Mélange public
+      text: >
+        Mélangez les dirigeants et merveilles de l'Âge A dans le paquet civil A. Dans les paquets civils I, II et III,
+        remplacez les dirigeants et merveilles par les **cartes substituts 1–6 (dirigeants) et 1–4 (merveilles)** :
+        écartez les substituts marqués 3+. Placez les plateaux des dirigeants et des merveilles, **face 2 joueurs**,
+        au-dessus de la rangée de cartes. Posez les dirigeants et merveilles de l'Âge I sur leurs cases (dans
+        n'importe quel ordre) et gardez ceux des Âges II et III face visible à portée de vue de tous.
+    public-mix:
+      title: Mélange public
+      text: >
+        Mélangez les dirigeants et merveilles de l'Âge A dans le paquet civil A. Dans les paquets civils I, II et III,
+        remplacez les dirigeants et merveilles par **toutes les cartes substituts** (dirigeants 1–7, merveilles 1–5).
+        Placez les plateaux des dirigeants et des merveilles, **face 3–4 joueurs**, au-dessus de la rangée de cartes.
+        Posez les dirigeants et merveilles de l'Âge I sur leurs cases (dans n'importe quel ordre) et gardez ceux des
+        Âges II et III face visible à portée de vue de tous.
+    decks-2p:
+      title: Paquets civils et militaires
+      text: >
+        Chacun des Âges A, I, II et III a un paquet civil et un paquet militaire (8 paquets). À 2 joueurs, retirez des
+        paquets civils I, II et III toutes les cartes marquées **3+** ou **4**, et retirez tous les **pactes** des
+        paquets militaires : il n'y a pas de pactes à 2 joueurs.
+    decks-3p:
+      title: Paquets civils et militaires
+      text: >
+        Chacun des Âges A, I, II et III a un paquet civil et un paquet militaire (8 paquets). À 3 joueurs, retirez des
+        paquets civils I, II et III les cartes marquées **4**.
+    decks-4p:
+      title: Paquets civils et militaires
+      text: Chacun des Âges A, I, II et III a un paquet civil et un paquet militaire (8 paquets). À 4 joueurs, toutes les cartes sont utilisées.
+    player-boards:
+      title: Plateaux joueur
+      text: >
+        Chaque joueur prend un plateau et les pions d'une couleur. Le plateau montre les 6 technologies de départ
+        (Guerriers, Agriculture, Bronze, Philosophie, Religion, Despotisme). Remplissez les **16 cases de la réserve
+        bleue** de jetons bleus ; placez des jetons jaunes sur les **18 cases de la réserve jaune**, sur les **6 cases
+        des technologies de départ** et sur la case de la **réserve d'ouvriers**. Gardez **4 jetons blancs et 2
+        rouges** à côté du Despotisme (pas dessus).
+    ratings:
+      title: Indicateurs et points
+      text: >
+        Marqueurs d'indicateur : science sur **1**, culture sur **0**, force sur **1**, bonheur sur **0** (sur le
+        plateau joueur). Compteurs de points de science et de culture sur **0**. Chaque étendard de tactique va dans
+        la zone des tactiques communes du plateau militaire (pas encore de tactique). Les jetons restants sont « dans
+        la boîte ».
+    events:
+      title: Paquet des événements en cours
+      text: >
+        Mélangez le paquet militaire de l'Âge A, distribuez **une carte par joueur plus 2** face cachée sur la case
+        des événements en cours du plateau militaire, et remettez le reste dans la boîte sans le regarder.
+    first-player:
+      title: Premier joueur
+      text: >
+        Désignez un premier joueur ; il ne change jamais. Marquez-le (avec le marqueur de premier joueur de
+        l'extension, ou une carte militaire A inutilisée sous son plateau).
+    first-actions:
+      title: Actions civiles du premier tour
+      text: >
+        Le premier joueur place **1 jeton blanc** sur le Despotisme ; dans le sens horaire, les joueurs suivants en
+        placent **2, 3 et 4**. Aucun jeton rouge sur la carte : personne n'a d'action militaire au premier tour.
+    card-row:
+      title: Rangée de cartes
+      text: >
+        Mélangez le paquet civil de l'Âge A, distribuez **13 cartes** face visible sur la rangée de cartes et posez le
+        reste sur la moitié claire du plateau de l'âge en cours. Gardez les autres paquets à portée.
+
+score:
+  categories:
+    culture: { label: Piste de culture, hint: "Points de culture sur la piste après le dernier tour de table" }
+    final-events: { label: Événements finaux de l'Âge III, hint: "Culture gagnée ou perdue en évaluant les événements de l'Âge III restant dans les paquets d'événements en cours et futurs" }
+    bonuses: { label: Bonus de fin de partie, hint: "Culture des effets de fin de partie, comme Bill Gates" }
+  tiebreakRule: >
+    Il n'y a pas de départage : les joueurs à égalité avec le plus de culture **se partagent la victoire**.
+
+play:
+  turn:
+    first-turn:
+      title: Premier tour de table
+      text: >
+        Uniquement vos actions civiles de départ (1 à 4). Ni séquence de début de tour ni politique : prenez seulement
+        des cartes dans la rangée (une merveille entre directement en jeu, inachevée). La rangée n'est pas réapprovisionnée
+        pendant le premier tour de table.
+    replenish:
+      title: Réapprovisionner la rangée
+      text: >
+        Défaussez les cartes restées sur les cases les plus à gauche (3 cases à 2 joueurs, 2 à 3, 1 à 4), faites glisser
+        les autres vers la gauche et distribuez de nouvelles cartes civiles à droite. Distribuer la dernière carte d'un
+        paquet civil termine l'âge.
+    end-of-age:
+      title: Fin d'un âge
+      text: >
+        L'Âge A se termine au premier réapprovisionnement. Ensuite, à la fin d'un âge, les cartes **vieilles de deux
+        âges** disparaissent : défaussez-les des mains et retirez les dirigeants, merveilles inachevées et pactes de cet
+        âge. Chacun **perd 2 jetons jaunes**. Les paquets civil et militaire du nouvel âge entrent en jeu. Quand l'Âge IV
+        commence, le tour de table en cours (s'il a commencé par le premier joueur) ou le suivant est le dernier.
+    war:
+      title: Résoudre votre guerre
+      text: Si vous avez déclaré une guerre au tour précédent, comparez les forces maintenant ; le plus fort applique la carte selon l'écart. Défaussez la guerre.
+    tactics:
+      title: Libérer votre tactique
+      text: Déplacez votre tactique exclusive dans la zone des tactiques communes (votre étendard reste dessus).
+    politics:
+      title: Phase politique
+      text: "Au plus une action politique : préparer un événement, agression, guerre (pas au dernier tour de table), pacte ou annulation de pacte (pas à 2 joueurs), ou abandon (pas à l'Âge IV)."
+    actions:
+      title: Phase d'actions
+      text: Dépensez vos actions civiles (blanches) et militaires (rouges) dans l'ordre de votre choix.
+    discard-military:
+      title: Défausser des cartes militaires
+      text: Défaussez jusqu'à votre total d'actions militaires.
+    production:
+      title: Production
+      text: >
+        Sautée si vos ouvriers mécontents sont plus nombreux que vos ouvriers inoccupés (révolte). Sinon : marquez
+        science et culture selon vos indicateurs, perdez des ressources à cause de la corruption, les fermes produisent
+        la nourriture, payez la consommation (4 culture par nourriture manquante), les mines produisent les ressources.
+    draw-military:
+      title: Piocher des cartes militaires
+      text: Une carte militaire par action militaire non dépensée, 3 au maximum (aucune à l'Âge IV).
+    reset:
+      title: Récupérer vos actions
+      text: Remettez tous vos jetons blancs et rouges sur votre gouvernement.
+    game-end:
+      title: Fin de la partie
+      text: >
+        Après le dernier tour de table, évaluez tous les événements de l'Âge III des paquets d'événements en cours et
+        futurs, puis marquez les bonus de fin de partie. Le plus de culture l'emporte ; les égalités se partagent la victoire.
+  actions:
+    take-card:
+      title: Prendre une carte dans la rangée
+      tag: 1–3 civiles
+      text: >
+        Payez les actions civiles indiquées sous sa case. Interdit si vos cartes civiles en main atteignent déjà votre
+        total d'actions civiles, pour une technologie que vous avez déjà, ou pour un second dirigeant du même âge.
+    take-wonder:
+      title: Prendre une merveille
+      tag: 1–3 civiles +1 par merveille
+      text: >
+        Payez le coût de la case plus 1 par merveille achevée ; elle entre en jeu inachevée. Une seule merveille
+        inachevée à la fois (possible avec une main pleine).
+    increase-population:
+      title: Augmenter la population
+      tag: 1 civile
+      text: Payez la nourriture indiquée sous la section occupée la plus à droite de votre réserve jaune, puis placez ce jeton dans votre réserve d'ouvriers.
+    build:
+      title: Construire une ferme, une mine ou un bâtiment urbain
+      tag: 1 civile
+      text: Payez le coût en ressources de la carte et placez-y un ouvrier inoccupé. Votre gouvernement limite les bâtiments urbains par type.
+    upgrade:
+      title: Améliorer une ferme, une mine ou un bâtiment
+      tag: 1 civile
+      text: Payez la différence de coût et déplacez l'ouvrier sur une carte de niveau supérieur du même type.
+    destroy:
+      title: Détruire une ferme, une mine ou un bâtiment
+      tag: 1 civile
+      text: Remettez l'ouvrier dans votre réserve d'ouvriers.
+    develop:
+      title: Développer une technologie
+      tag: 1 civile
+      text: >
+        Payez son coût en science (le plus élevé pour un gouvernement) et mettez-la en jeu. Une technologie spéciale
+        remplace une plus faible de son type ; un gouvernement remplace l'ancien.
+    revolution:
+      title: Déclarer une révolution
+      tag: Toutes civiles
+      text: Payez autant d'actions civiles que votre total d'actions civiles et le coût en science **le plus bas** d'un gouvernement en main.
+    action-card:
+      title: Jouer une carte action
+      tag: 1 civile
+      text: Résolvez une carte jaune de votre main (pas une prise ce tour-ci), puis défaussez-la.
+    leader:
+      title: Jouer un dirigeant
+      tag: 1 civile
+      text: Mettez-le en jeu. S'il remplace votre dirigeant, défaussez l'ancien et récupérez 1 action civile.
+    wonder-stage:
+      title: Construire un niveau de merveille
+      tag: 1 civile
+      text: Payez le coût non couvert le plus à gauche et couvrez-le d'un jeton bleu. Quand tous les niveaux sont couverts, la merveille est achevée.
+    build-unit:
+      title: Construire une unité militaire
+      tag: 1 militaire
+      text: Payez le coût en ressources de la carte et placez-y un ouvrier inoccupé.
+    upgrade-unit:
+      title: Améliorer une unité militaire
+      tag: 1 militaire
+      text: Payez la différence de coût et déplacez l'unité sur une carte de niveau supérieur du même type.
+    disband-unit:
+      title: Dissoudre une unité militaire
+      tag: 1 militaire
+      text: Remettez l'ouvrier dans votre réserve d'ouvriers.
+    play-tactic:
+      title: Jouer une tactique
+      tag: 1 militaire
+      text: Mettez la tactique en jeu comme tactique exclusive avec votre étendard dessus. Jouer ou copier une tactique une fois par tour.
+    copy-tactic:
+      title: Copier une tactique
+      tag: 2 militaires
+      text: Placez votre étendard sur une tactique commune. Jouer ou copier une tactique une fois par tour.
+    prepare-event:
+      title: Préparer un événement
+      tag: Politique
+      text: >
+        Placez un événement face cachée sur le paquet des événements futurs, marquez autant de culture que son niveau,
+        puis révélez et résolvez le premier événement en cours (enchères pour coloniser un territoire).
+    aggression:
+      title: Jouer une agression
+      tag: Politique
+      text: >
+        Payez son coût militaire et visez un joueur plus faible. Il peut se défendre avec des cartes bonus ou +1 par
+        carte militaire défaussée (jusqu'à son total d'actions militaires) ; s'il égale votre force, elle échoue.
+    declare-war:
+      title: Déclarer une guerre
+      tag: Politique
+      text: Payez son coût militaire et posez-la en jeu tournée vers l'adversaire ; elle est résolue au début de votre prochain tour. Pas au dernier tour de table.
+    pact:
+      title: Proposer ou annuler un pacte
+      tag: Politique
+      text: Proposez un pacte (s'il est accepté, il remplace tout pacte de votre zone) ou annulez un pacte dont vous faites partie. Pas à 2 joueurs.
+    confucius:
+      title: Confucius
+      tag: Extension
+      text: Vous pouvez préparer n'importe quelle carte militaire comme événement ; un non-événement révélé comme événement donne 1 science à chacun.
+    production-bonus:
+      title: Bonus de production
+      tag: Extension
+      text: >
+        Produisez d'abord avec vos mines, puis additionnez tous les bonus de ressources (cartes, pactes) et gagnez-les
+        en une fois. Les ressources « destinées à un usage » sont temporaires : dépensez-les en premier, elles
+        disparaissent à la fin de votre tour.

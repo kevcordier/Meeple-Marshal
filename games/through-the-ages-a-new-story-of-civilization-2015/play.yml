@@ -1,0 +1,157 @@
+# The number of rounds depends on how fast the civil decks run out. The starting player never changes.
+rotateFirstPlayer: false
+
+turn:
+  - id: first-turn
+    title: First round
+    text: >
+      Only your starting civil actions (1–4). No start-of-turn sequence nor politics: just take cards from the card
+      row (a wonder goes straight into play, unfinished). The card row is not refilled during round 1.
+  - id: replenish
+    title: Refill the card row
+    text: >
+      Discard the cards left on the leftmost spaces (3 spaces with 2 players, 2 with 3, 1 with 4), slide the rest to the
+      left and deal new civil cards on the right. Dealing the last card of a civil deck ends the age.
+  - id: end-of-age
+    title: End of an age
+    text: >
+      Age A ends at the first refill. Later, when an age ends, cards **two ages old** go: discard them from hands, and
+      remove leaders, unfinished wonders and pacts of that age. Everyone **loses 2 yellow tokens**. Start the new
+      age's civil and military decks. When Age IV starts, the current round (if it began with the starting player's
+      turn) or the next one is the last.
+  - id: war
+    title: Resolve your war
+    text: If you declared a war last turn, compare strengths now; the stronger side applies the card by the difference. Discard the war.
+  - id: tactics
+    title: Release your tactic
+    text: Move your exclusive tactic to the common tactics area (your standard stays on it).
+  - id: politics
+    title: Politics phase
+    text: "At most one political action: prepare an event, aggression, war (not in the last round), pact or cancel a pact (not with 2 players), or resign (not in Age IV)."
+  - id: actions
+    title: Action phase
+    text: Spend your civil (white) and military (red) actions in any order.
+  - id: discard-military
+    title: Discard military cards
+    text: Discard down to your military action total.
+  - id: production
+    title: Production
+    text: >
+      Skipped if your discontent workers outnumber your unused workers (uprising). Otherwise: score science and culture
+      equal to your ratings, lose resources to corruption, farms produce food, pay food consumption (4 culture per
+      missing food), mines produce resources.
+  - id: draw-military
+    title: Draw military cards
+    text: One military card per unspent military action, 3 at most (none in Age IV).
+  - id: reset
+    title: Reset actions
+    text: Put all your white and red tokens back on your government.
+  - id: game-end
+    title: End of the game
+    text: >
+      After the last round, evaluate every Age III event in the current and future events decks, then score
+      end-of-game bonuses. Most culture wins; tied players share the victory.
+
+actions:
+  - id: take-card
+    title: Take a card from the card row
+    tag: 1–3 civil
+    text: >
+      Pay the civil actions shown under its space. Not if your civil cards in hand already reach your civil action
+      total, nor a technology you already have, nor a second leader of the same age.
+  - id: take-wonder
+    title: Take a wonder
+    tag: 1–3 civil +1 per wonder
+    text: >
+      Pay the space's cost plus 1 per completed wonder; it goes into play unfinished. Only one unfinished wonder at a
+      time (allowed with a full hand).
+  - id: increase-population
+    title: Increase population
+    tag: 1 civil
+    text: Pay the food shown under the rightmost occupied section of your yellow bank, then move that token to your worker pool.
+  - id: build
+    title: Build a farm, mine or urban building
+    tag: 1 civil
+    text: Pay the card's resource cost and move an unused worker onto it. Urban buildings per type are limited by your government.
+  - id: upgrade
+    title: Upgrade a farm, mine or building
+    tag: 1 civil
+    text: Pay the cost difference and move the worker to a higher-level card of the same type.
+  - id: destroy
+    title: Destroy a farm, mine or building
+    tag: 1 civil
+    text: Move the worker back to your worker pool.
+  - id: develop
+    title: Develop a technology
+    tag: 1 civil
+    text: >
+      Pay its science cost (the higher cost for a government) and put it into play. A special technology replaces
+      a lower one of its type; a government replaces the old one.
+  - id: revolution
+    title: Declare a revolution
+    tag: All civil
+    text: Pay civil actions equal to your civil action total and the **lower** science cost of a government in your hand.
+  - id: action-card
+    title: Play an action card
+    tag: 1 civil
+    text: Resolve a yellow card from your hand (not one taken this turn), then discard it.
+  - id: leader
+    title: Play a leader
+    tag: 1 civil
+    text: Put it into play. If it replaces your leader, discard the old one and get 1 civil action back.
+  - id: wonder-stage
+    title: Build a wonder stage
+    tag: 1 civil
+    text: Pay the leftmost uncovered cost and cover it with a blue token. When all stages are covered, the wonder is completed.
+  - id: build-unit
+    title: Build a military unit
+    tag: 1 military
+    text: Pay the card's resource cost and move an unused worker onto it.
+  - id: upgrade-unit
+    title: Upgrade a military unit
+    tag: 1 military
+    text: Pay the cost difference and move the unit to a higher-level card of the same type.
+  - id: disband-unit
+    title: Disband a military unit
+    tag: 1 military
+    text: Move the worker back to your worker pool.
+  - id: play-tactic
+    title: Play a tactic
+    tag: 1 military
+    text: Put the tactic into play as your exclusive tactic with your standard on it. Play or copy a tactic once per turn.
+  - id: copy-tactic
+    title: Copy a tactic
+    tag: 2 military
+    text: Put your standard on a common tactic. Play or copy a tactic once per turn.
+  - id: prepare-event
+    title: Prepare an event
+    tag: Politics
+    text: >
+      Put an event face down on the future events deck, score culture equal to its level, then reveal and resolve the
+      top current event (bid to colonize a territory).
+  - id: aggression
+    title: Play an aggression
+    tag: Politics
+    text: >
+      Pay its military cost and target a weaker player. They may defend with bonus cards or +1 per discarded military
+      card (up to their military action total); if they match your strength, it fails.
+  - id: declare-war
+    title: Declare a war
+    tag: Politics
+    text: Pay its military cost and put it in play facing the rival; it is resolved at the start of your next turn. Not in the last round.
+  - id: pact
+    title: Offer or cancel a pact
+    tag: Politics
+    text: Offer a pact (it replaces any pact in your area if accepted) or cancel a pact you are part of. Not with 2 players.
+  - id: confucius
+    title: Confucius
+    tag: Expansion
+    text: You may prepare any military card as an event; a non-event revealed as an event gives everyone 1 science.
+    when: { expansion: through-the-ages-new-leaders-and-wonders-2020 }
+  - id: production-bonus
+    title: Production bonuses
+    tag: Expansion
+    text: >
+      Produce from your mines first, then add up every resource bonus (cards, pacts) and gain them all at once.
+      Resources "for a purpose" are temporary: spend them first, they vanish at the end of your turn.
+    when: { expansion: through-the-ages-new-leaders-and-wonders-2020 }

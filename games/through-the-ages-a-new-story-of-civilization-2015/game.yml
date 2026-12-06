@@ -1,0 +1,25 @@
+name: "Through the Ages: A New Story of Civilization"
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 182028
+players: { min: 2, max: 4 }
+duration: { min: 120, max: 240 }   # BGG says 120 min; real games with 3–4 players often run longer
+age: 14
+solo: false          # no official solo mode in the board game (only the digital app has AI opponents)
+complexity: hard     # BGG weight 4.44
+melodiceUrl: https://melodice.org/playlist/through-the-ages-a-new-story-of-civilization-2015/
+website: https://czechgames.com/games/through-the-ages-a-new-story-of-civilization
+description: >
+  Lead a civilization from antiquity to the modern age: draft leaders, wonders and technologies
+  from a shared card row, grow your population, keep your people fed and happy, and build an
+  army strong enough to deter your neighbours. The richest culture at the end of Age III wins.
+  By Vlaada Chvátil (Czech Games Edition, 2015).
+# Facts from the BGG XML API (thing 182028). Publishers: original publisher only.
+released: 2015
+designers: [Vlaada Chvátil]
+artists: [Filip Murmak, Radim Pech, Jakub Politzer, Milan Vavroň]
+publishers: [Czech Games Edition]
+tags: [strategy, historical, economic, engine-building, drafting, hand-management]
+relations: []
+# Rules follow the official "Code of Laws" rulebook (2015) and the New Leaders and Wonders rulebook (2020).
+expansions:
+  - { slug: through-the-ages-new-leaders-and-wonders-2020, name: "Through the Ages: New Leaders and Wonders", bggId: 280833 }
