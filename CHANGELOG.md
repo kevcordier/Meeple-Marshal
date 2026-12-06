@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.0 - 2026-12-06
+
+### Fixes
+- Rules: fixed rule search.
+
+### Games
+- Added Concordia.
+- Added Sky Team, with its Turbulence expansion.
+- Added Great Western Trail (Second Edition), with Rails to the North, the Simmental variant and its solo automa.
+- Added Mage Knight: Ultimate Edition.
+- Added Arkham Horror: The Card Game (Revised Edition).
+- Added Clank! Legacy.
+- Added A Feast for Odin.
+- Added Scythe.
+
 ## v0.3.0 - 2026-12-06
 
 ### Features
