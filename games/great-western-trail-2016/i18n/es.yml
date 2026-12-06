@@ -1,0 +1,223 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Great Western Trail
+description: >
+  Ganaderos del siglo XIX conducen sus rebaños por una ruta con bifurcaciones desde Texas hasta Kansas City,
+  usando edificios, contratando vaqueros, artesanos e ingenieros, y enviando el ganado en tren a ciudades cada
+  vez más lejanas. Forma un buen mazo de ganado y el mejor negocio ferroviario para conseguir el mayor número de
+  puntos de victoria. De Alexander Pfister (eggertspiele, 2016).
+expansions:
+  great-western-trail-rails-to-the-north-2018: "Great Western Trail: Rails to the North"
+  super-power-2019: Super Power
+setup:
+  pools:
+    neutral-buildings:
+      by-letter: { name: Cada loseta en su letra, description: "Recomendado para la primera partida: la loseta A en el espacio A, y así hasta la G." }
+      random-neutral: { name: Espacios al azar, description: "Baraja las 7 losetas y colócalas al azar." }
+    building-sides:
+      a-sides: { name: Todas por la cara a, description: "Recomendado para las primeras partidas." }
+      random-sides: { name: Caras al azar, description: "Un jugador lanza sus losetas para elegir cada cara al azar; todos copian esas caras." }
+  steps:
+    board:
+      title: Tablero
+      text: Coloca el tablero en el centro de la mesa.
+    extension-board:
+      title: Tablero de ampliación
+      text: >
+        Deja espacio por encima del tablero. Dobla el tablero de ampliación y deslízalo sobre el borde superior del
+        tablero, de modo que su nueva franja de ciudades cubra la original. Los postes de las cruces deben quedar
+        alineados con los del tablero.
+    medium-towns:
+      title: Pueblos medianos
+      text: >
+        Baraja boca abajo las 10 losetas de pueblo mediano, coloca 6 de ellas boca arriba al azar en los 6 espacios
+        de pueblo mediano del tablero de ampliación y devuelve las otras 4 a la caja.
+    station-masters:
+      title: Jefes de estación
+      text: Baraja las 5 losetas de jefe de estación y coloca una boca arriba en cada uno de los 5 espacios de jefe de estación.
+    station-masters-rttn:
+      title: Jefes de estación
+      text: >
+        Baraja las 6 nuevas losetas de jefe de estación con las 5 del juego básico. Coloca una boca arriba en cada
+        uno de los 5 espacios de jefe de estación del tablero y luego una en cada uno de los 2 espacios del tablero
+        de ampliación. Las 4 últimas van boca arriba a la derecha de New York City.
+    neutral-buildings:
+      title: Edificios neutrales
+      text: Coloca las 7 losetas de edificio neutral (A a G) boca arriba en los 7 espacios neutrales de la ruta.
+    job-market-token:
+      title: Ficha de mercado de trabajo
+      text: Pon la ficha de mercado de trabajo en el espacio redondo discontinuo superior del mercado de trabajo.
+    kansas-city-supply:
+      title: Reserva de Kansas City
+      text: >
+        Pon boca abajo las 54 losetas de trabajador, las 22 de tipi y las 18 de peligro, y sepáralas según el número
+        de su reverso (1, 2 y 3). Baraja cada montón por separado y coloca los tres montones boca abajo junto a
+        Kansas City (arriba a la izquierda del tablero): es la reserva de Kansas City.
+    first-tiles:
+      title: Tipis y peligros
+      text: >
+        Revela una a una losetas con un **1** en el reverso hasta que haya 7 losetas en el tablero. Un tipi (verde o
+        azul) va a la zona de comercio con los indios, al espacio vacío de menor valor en dinero (empezando por -3).
+        Un peligro va a su propia zona (inundación, sequía o desprendimiento), al espacio vacío de número más bajo
+        (1 a 4). Si su zona está llena, ponlo boca abajo y devuélvelo a la reserva.
+    job-market:
+      title: Mercado de trabajo
+      text: >
+        Revela losetas con un **2** en el reverso (todas son trabajadores) y llena el mercado de trabajo: en la fila
+        superior, empieza en el espacio bajo el cartel de tu número de jugadores y avanza hacia la derecha; luego
+        sigue en la segunda fila, de nuevo desde la columna de tu número de jugadores. La última loseta es la que
+        queda justo a la izquierda de la ficha de mercado de trabajo, así que hay entre 3 y 7 trabajadores.
+    foresight:
+      title: Espacios de previsión
+      text: >
+        Llena boca arriba los 6 espacios de previsión de Kansas City: 2 losetas con un **1** en el reverso en los
+        dos espacios marcados con 1, 2 losetas con un **2** en los espacios marcados con 2 y 2 losetas con un **3**
+        en los espacios marcados con 3.
+    cattle-market:
+      title: Mercado de ganado
+      text: >
+        Baraja las 36 cartas de ganado de mercado en un mazo boca abajo bajo la esquina inferior izquierda del
+        tablero. Roba **7 cartas con 2 jugadores, 10 con 3 y 13 con 4** y colócalas boca arriba bajo el tablero en
+        una fila solapada ordenada por color: amarillo, rojo, azul, marrón, morado.
+    objectives:
+      title: Cartas de objetivo
+      text: >
+        Baraja las 24 cartas de objetivo en un mazo boca abajo a la derecha del tablero y revela 4 de ellas en una
+        columna debajo: es la reserva general de objetivos.
+    bank:
+      title: Banco
+      text: "Deja las monedas al alcance: es el banco."
+    exchange-tokens:
+      title: Fichas de intercambio
+      text: Pon las fichas de intercambio junto al tablero de ampliación como reserva.
+    player-boards:
+      title: Tableros de jugador
+      text: Cada jugador elige un color y toma el tablero de jugador correspondiente.
+    player-count-tiles:
+      title: Losetas de número de jugadores
+      text: >
+        Cada jugador gira su loseta de número de jugadores hacia la cara de vuestro número de jugadores (3 o 4) y
+        cubre con ella la fase A de su tablero de jugador.
+    private-buildings:
+      title: Edificios privados
+      text: >
+        Cada jugador toma sus 10 losetas de edificio privado y las dispone encima de su tablero de jugador en orden
+        ascendente. Todos los jugadores deben usar la misma cara de cada loseta, y nadie puede darle la vuelta a
+        ninguna durante la partida.
+    private-buildings-rttn:
+      title: Nuevos edificios privados
+      text: >
+        Cada jugador añade sus 2 nuevas losetas de edificio privado (11 y 12), con las mismas caras boca arriba para
+        todos. Si tienes la promo de la loseta de edificio 11, usa solo una loseta 11 por jugador.
+    player-pieces:
+      title: Piezas de jugador
+      text: >
+        Cada jugador cubre los 14 espacios de disco de color de su tablero con sus 14 discos (los 2 espacios grises de
+        arriba a la izquierda quedan vacíos), pone su locomotora en el espacio inicial de la vía férrea (el edificio
+        rojo), su marcador de certificados en el espacio superior de su escala de certificados (junto al 0) y deja
+        por ahora su ganadero junto a su tablero.
+    auxiliary-add-on:
+      title: Añadido auxiliar
+      text: >
+        Cada jugador coloca su añadido auxiliar bajo la parte izquierda de su tablero de jugador, pone su disco extra
+        en su espacio de disco de color y 3 ramales en cada uno de sus 5 espacios de campana (15 en total), y luego
+        toma 1 ficha de intercambio.
+    herd:
+      title: Mazo de ganado
+      text: >
+        Cada jugador toma las 14 cartas de ganado de jugador marcadas con la estrella de su color, las baraja en un
+        mazo de robo boca abajo a la izquierda de su tablero y roba 4 cartas.
+    starting-objectives:
+      title: Objetivos iniciales
+      text: >
+        Baraja las 4 cartas de objetivo inicial, reparte una boca arriba a cada jugador bajo su tablero (el comienzo
+        de su zona de objetivos personal) y devuelve las demás a la caja.
+    super-power:
+      title: Carta Super Power
+      text: Da la carta Super Power de Great Western Trail (*Secret Shortcut*, «Atajo secreto») al jugador que la recibió la última vez.
+    start-money:
+      title: Jugador inicial y dinero
+      text: >
+        Elegid un jugador inicial: recibe **6 dólares**. En el sentido de las agujas del reloj, los siguientes
+        jugadores reciben 7, 8 y 9 dólares.
+score:
+  categories:
+    money: { label: Dinero, hint: "1 punto por cada 5 dólares que tengas (redondeando hacia abajo)" }
+    buildings: { label: Edificios privados, hint: "Puntos impresos en tus losetas de edificio privado del tablero" }
+    cities:
+      label: Ciudades
+      hint: >
+        Puntos desbloqueados por tus discos en los escudos de ciudad, menos los negativos (puede ser negativo). Una
+        flecha verde solo cuenta con tus discos en los dos escudos que la rodean. Rails to the North: -8 por disco en
+        Kansas City, -5 por Columbia + St. Louis y por Chicago + Detroit, y cada disco en San Francisco vale 2 puntos
+        por espacio de campana que hayas vaciado por completo.
+    stations: { label: Estaciones de tren, hint: "Puntos impresos junto a cada estación de tren con tu disco" }
+    hazards: { label: Peligros, hint: "Puntos impresos en tus losetas de peligro" }
+    cattle: { label: Cartas de ganado, hint: "Puntos impresos en las cartas de ganado de todo tu mazo (mazo de robo, mano y pila de descartes)" }
+    objectives:
+      label: Cartas de objetivo
+      hint: >
+        Las cartas cumplidas puntúan sus puntos; las no cumplidas de tu zona de objetivos pierden los suyos. Cada
+        tarea cumplida cuenta solo para una carta. Las cartas de objetivo que sigan en tu mazo solo puntúan si así
+        lo eliges.
+    station-masters: { label: Losetas de jefe de estación, hint: "Puntos de las tareas de final de partida de tus losetas de jefe de estación" }
+    workers: { label: Trabajadores, hint: "Número de tus trabajadores en el 5.º o 6.º espacio de una fila: 4 puntos cada uno" }
+    disc-space: { label: Espacio de disco liberado, hint: "1 si liberaste el espacio de disco del límite de pasos que muestra 3 puntos de victoria: 3 puntos" }
+    job-market-token: { label: Ficha de mercado de trabajo, hint: "1 si tienes la ficha de mercado de trabajo (provocaste el final de la partida): 2 puntos" }
+  tiebreakRule: "Las reglas no tienen desempate: los jugadores empatados **comparten la victoria**."
+play:
+  turn:
+    move:
+      title: "A. Mueve a tu ganadero"
+      text: >
+        Mueve de 1 paso hasta tu límite de pasos siguiendo las flechas (cada loseta de la ruta es un paso; los
+        espacios vacíos son gratis). Detente en Kansas City. Paga las tasas de mano de cada lugar por el que pases o
+        al que llegues (al banco o al dueño de un edificio): paga lo que puedas y sigue adelante. Primer turno: empieza
+        en cualquier edificio neutral.
+    fees:
+      title: Tasas de mano
+      text: "Cada mano verde cuesta **2 $**, cada mano negra **2 $**."
+    fees-3p:
+      title: Tasas de mano
+      text: "Cada mano verde cuesta **2 $**, cada mano negra **1 $**."
+    fees-4p:
+      title: Tasas de mano
+      text: "Cada mano verde cuesta **1 $**, cada mano negra **2 $**."
+    use-location:
+      title: "B. Usa el lugar"
+      text: >
+        En un edificio neutral o en uno tuyo: usa cada una de sus acciones locales una vez, en cualquier orden, **o**
+        una única acción auxiliar. En el edificio de otro jugador, un peligro o un tipi: solo una única acción
+        auxiliar. Las cartas de objetivo pueden jugarse antes de la fase A o antes/después de cualquier acción de la
+        fase B.
+    kansas-city:
+      title: Kansas City
+      text: >
+        Por orden: **previsión 1, 2 y 3** (lleva una de las dos losetas de cada pareja a su zona); **ingresos**
+        (revela tu mano, suma los valores de cada raza distinta y añade certificados); **entrega** (coloca un disco
+        en una ciudad de valor no superior a tus ingresos y paga los costes de transporte). Luego descarta tu mano,
+        devuelve tu ganadero al inicio de la ruta y rellena los espacios de previsión.
+    draw:
+      title: "C. Roba hasta tu límite de mano"
+      text: Roba hasta tu límite de mano (4 al principio). Baraja tu pila de descartes solo cuando tu mazo de robo esté vacío y debas robar.
+    game-end:
+      title: Final de la partida
+      text: >
+        Cuando un trabajador llena el último espacio del mercado de trabajo, la ficha sale del mercado: ese jugador
+        se la queda (2 puntos) y termina su turno. Cada uno de los demás jugadores juega un último turno (no se
+        pueden tomar losetas de trabajador en Kansas City) y luego se puntúa.
+  actions:
+    hire: { title: Contratar un trabajador, tag: Edificio, text: "Paga el coste de su fila (no la fila de la ficha de mercado de trabajo), ajustado por el icono. Colócalo en el espacio libre más a la izquierda de su fila; usa la acción inmediata que muestre." }
+    build: { title: Colocar un edificio privado, tag: Edificio, text: "Ten tantos artesanos como pida la loseta y paga 2 $ por artesano (1 $ mediante la fila de artesanos). O sustituye uno de tus edificios: paga solo la diferencia." }
+    buy-cattle: { title: Comprar ganado, tag: Edificio, text: "Gasta vaqueros y dinero según la tabla de precios; las cartas compradas van a tu pila de descartes. Un vaquero no usado puede añadir 2 cartas al mercado." }
+    engine: { title: Mover tu locomotora, tag: Edificio, text: "Hasta tantos espacios como ingenieros tengas (salta los espacios ocupados). Detenerte en un espacio de desvío te permite mejorar su estación de tren una vez: paga, coloca un disco y quizá nombra un jefe de estación." }
+    hazard: { title: Retirar un peligro, tag: Edificio, text: "Toma la loseta de peligro que elijas, pagando el coste indicado en el icono (si lo hay)." }
+    teepee: { title: Comerciar con los indios, tag: Edificio, text: "Toma una loseta de tipi: gana o paga el dinero indicado encima de su espacio." }
+    objective: { title: Conseguir una carta de objetivo, tag: Edificio, text: "Toma una de la reserva (rellénala) o la primera del mazo, y ponla en tu pila de descartes." }
+    aux-money: { title: "Auxiliar: dinero", tag: Auxiliar, text: "Gana 1 $ (doble: 2 $)." }
+    aux-cards: { title: "Auxiliar: renovar cartas", tag: Auxiliar, text: "Roba 1 carta y luego descarta 1 (doble: 2 y 2)." }
+    aux-certificate: { title: "Auxiliar: certificado", tag: Auxiliar, text: "Paga 1 $, locomotora 1 espacio atrás, certificado +1 (doble: 2 $, 2 atrás, hasta +2)." }
+    aux-engine: { title: "Auxiliar: locomotora", tag: Auxiliar, text: "Paga 1 $, locomotora 1 espacio adelante (doble: 2 $, 2 espacios)." }
+    aux-trim: { title: "Auxiliar: retirar cartas", tag: Auxiliar, text: "Locomotora 1 espacio atrás, retira de la partida 1 carta de tu mano (doble: 2 atrás, 2 cartas)." }
+    aux-branchlet: { title: "Auxiliar: ramal", tag: Auxiliar, text: "Descarta una carta de ganado de valor 2 y coloca un ramal (doble: dos cartas, dos ramales)." }
+    exchange-token: { title: Ficha de intercambio, tag: En cualquier momento, text: "Devuélvela a la reserva: roba hasta 2 cartas y luego descarta otras tantas." }
+    secret-shortcut: { title: Secret Shortcut (Atajo secreto), tag: Una vez por partida, text: "Carta Super Power: mueve a tu ganadero a cualquier lugar de la ruta salvo Kansas City y úsalo. Luego pasa la carta a otro jugador." }

@@ -1,0 +1,233 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/fr/*.md.
+
+name: Great Western Trail
+description: >
+  Éleveurs du XIXe siècle, les joueurs conduisent leurs troupeaux le long d'une piste à bifurcations, du Texas
+  jusqu'à Kansas City, en utilisant des bâtiments, en engageant des cow-boys, des artisans et des ingénieurs, et en
+  expédiant le bétail par le train vers des villes toujours plus lointaines. Constituez un troupeau solide et la
+  meilleure entreprise ferroviaire pour marquer le plus de points de victoire. D'Alexander Pfister
+  (eggertspiele, 2016).
+
+expansions:
+  great-western-trail-rails-to-the-north-2018: "Great Western Trail : Ruée vers le Nord"
+  super-power-2019: Super Power
+
+setup:
+  pools:
+    neutral-buildings:
+      by-letter: { name: Chaque tuile sur sa lettre, description: "Recommandé pour une première partie : la tuile A sur la case A, et ainsi de suite jusqu'à G." }
+      random-neutral: { name: Cases aléatoires, description: "Mélangez les 7 tuiles et placez-les au hasard." }
+    building-sides:
+      a-sides: { name: Toutes les faces a, description: "Recommandé pour vos premières parties." }
+      random-sides: { name: Faces aléatoires, description: "Un joueur lance ses tuiles pour tirer chaque face au hasard ; tout le monde reprend ces faces." }
+
+  steps:
+    board:
+      title: Plateau de jeu
+      text: Placez le plateau de jeu au centre de la table.
+    extension-board:
+      title: Plateau d'extension
+      text: >
+        Laissez de la place au-dessus du plateau de jeu. Pliez le plateau d'extension et glissez-le sur le bord
+        supérieur du plateau de jeu, de sorte que sa nouvelle bande de villes recouvre celle d'origine. Les poteaux des
+        croix doivent être alignés avec ceux du plateau de jeu.
+    medium-towns:
+      title: Villes moyennes
+      text: >
+        Mélangez les 10 tuiles ville moyenne face cachée, placez-en 6 face visible au hasard sur les 6 cases ville
+        moyenne du plateau d'extension et remettez les 4 autres dans la boîte.
+    station-masters:
+      title: Chefs de gare
+      text: Mélangez les 5 tuiles chef de gare et placez-en une face visible sur chacune des 5 cases chef de gare.
+    station-masters-rttn:
+      title: Chefs de gare
+      text: >
+        Mélangez les 6 nouvelles tuiles chef de gare avec les 5 du jeu de base. Placez-en une face visible sur chacune
+        des 5 cases chef de gare du plateau de jeu, puis une sur chacune des 2 cases du plateau d'extension. Les 4
+        dernières vont face visible à droite de New York City.
+    neutral-buildings:
+      title: Bâtiments neutres
+      text: Placez les 7 tuiles bâtiment neutre (A à G) face visible sur les 7 cases neutres de la piste.
+    job-market-token:
+      title: Jeton marché du travail
+      text: Placez le jeton marché du travail sur la case ronde en pointillés du haut du marché du travail.
+    kansas-city-supply:
+      title: Réserve de Kansas City
+      text: >
+        Retournez face cachée les 54 tuiles ouvrier, 22 tuiles tipi et 18 tuiles danger et triez-les selon le chiffre
+        de leur dos (1, 2 et 3). Mélangez chaque pile séparément et placez les trois piles face cachée à côté de Kansas
+        City (en haut à gauche du plateau) : c'est la réserve de Kansas City.
+    first-tiles:
+      title: Tipis et dangers
+      text: >
+        Révélez une à une des tuiles portant un **1** au dos jusqu'à ce que 7 tuiles soient sur le plateau. Un tipi
+        (vert ou bleu) va dans la zone de commerce avec les Indiens, sur la case vide de plus faible valeur en argent
+        (en commençant à -3). Un danger va dans sa propre zone (inondation, sécheresse ou éboulement), sur la case vide
+        de plus petit numéro (1 à 4). Si sa zone est pleine, retournez-le face cachée et remettez-le dans la réserve.
+    job-market:
+      title: Marché du travail
+      text: >
+        Révélez des tuiles portant un **2** au dos (uniquement des ouvriers) et remplissez le marché du travail : dans
+        la rangée du haut, commencez sur la case sous le panneau de votre nombre de joueurs et allez vers la droite ;
+        continuez ensuite dans la deuxième rangée, là encore à partir de la colonne de votre nombre de joueurs. La
+        dernière tuile est celle juste à gauche du jeton marché du travail : il y a donc de 3 à 7 ouvriers.
+    foresight:
+      title: Cases prévision
+      text: >
+        Remplissez face visible les 6 cases prévision de Kansas City : 2 tuiles portant un **1** au dos sur les deux
+        cases marquées 1, 2 tuiles portant un **2** sur les cases marquées 2 et 2 tuiles portant un **3** sur les cases
+        marquées 3.
+    cattle-market:
+      title: Marché aux bestiaux
+      text: >
+        Mélangez les 36 cartes bétail du marché en une pioche face cachée sous le coin inférieur gauche du plateau.
+        Piochez **7 cartes à 2 joueurs, 10 à 3, 13 à 4** et étalez-les face visible sous le plateau en une rangée qui se
+        chevauche, triée par couleur : jaune, rouge, bleu, marron, violet.
+    objectives:
+      title: Cartes objectif
+      text: >
+        Mélangez les 24 cartes objectif en une pioche face cachée à droite du plateau et révélez-en 4 en colonne en
+        dessous : c'est l'étalage général des objectifs.
+    bank:
+      title: Banque
+      text: "Placez les pièces à portée de main : c'est la banque."
+    exchange-tokens:
+      title: Jetons échange
+      text: Placez les jetons échange à côté du plateau d'extension pour former une réserve.
+    player-boards:
+      title: Plateaux joueur
+      text: Chaque joueur choisit une couleur et prend le plateau joueur correspondant.
+    player-count-tiles:
+      title: Tuiles nombre de joueurs
+      text: >
+        Chaque joueur tourne sa tuile nombre de joueurs sur la face de votre nombre de joueurs (3 ou 4) et recouvre
+        avec elle la phase A de son plateau joueur.
+    private-buildings:
+      title: Bâtiments privés
+      text: >
+        Chaque joueur prend ses 10 tuiles bâtiment privé et les dispose au-dessus de son plateau joueur, dans l'ordre
+        croissant. Tous les joueurs doivent utiliser la même face pour chaque tuile, et personne ne peut en retourner
+        une en cours de partie.
+    private-buildings-rttn:
+      title: Nouveaux bâtiments privés
+      text: >
+        Chaque joueur ajoute ses 2 nouvelles tuiles bâtiment privé (11 et 12), avec les mêmes faces visibles pour tout
+        le monde. Si vous possédez la promo de la 11e tuile bâtiment, n'utilisez qu'une seule tuile 11 par joueur.
+    player-pieces:
+      title: Pions des joueurs
+      text: >
+        Chaque joueur recouvre les 14 cases disque colorées de son plateau avec ses 14 disques (les 2 cases grises en
+        haut à gauche restent vides), place sa locomotive sur la case de départ de la voie ferrée (le bâtiment rouge),
+        son marqueur certificat sur la case du haut de sa piste de certificats (à côté du 0) et garde pour l'instant son
+        éleveur à côté de son plateau.
+    auxiliary-add-on:
+      title: Extension auxiliaire
+      text: >
+        Chaque joueur place son extension auxiliaire en bas à gauche de son plateau joueur, pose son disque
+        supplémentaire sur sa case disque colorée et 3 embranchements sur chacune de ses 5 cases cloche (15 en tout),
+        puis prend 1 jeton échange.
+    herd:
+      title: Paquet troupeau
+      text: >
+        Chaque joueur prend les 14 cartes bétail de joueur marquées de l'étoile de sa couleur, les mélange en une
+        pioche face cachée à gauche de son plateau et pioche 4 cartes.
+    starting-objectives:
+      title: Objectifs de départ
+      text: >
+        Mélangez les 4 cartes objectif de départ, distribuez-en une face visible à chaque joueur sous son plateau (le
+        début de sa zone d'objectifs personnelle) et remettez les autres dans la boîte.
+    super-power:
+      title: Carte Super Power
+      text: Donnez la carte Super Power de Great Western Trail (*Secret Shortcut*) au joueur qui l'a reçue la dernière fois.
+    start-money:
+      title: Premier joueur et argent
+      text: >
+        Choisissez un premier joueur : il reçoit **6 dollars**. Dans le sens horaire, les joueurs suivants reçoivent 7,
+        8 et 9 dollars.
+
+score:
+  categories:
+    money: { label: Argent, hint: "1 point par tranche de 5 dollars possédés (arrondi à l'inférieur)" }
+    buildings: { label: Bâtiments privés, hint: "Points imprimés sur vos tuiles bâtiment privé présentes sur le plateau" }
+    cities:
+      label: Villes
+      hint: >
+        Points débloqués par vos disques sur les blasons des villes, moins les points négatifs (peut être négatif).
+        Une flèche verte ne compte que si vous avez des disques sur les deux blasons qu'elle relie. Ruée vers le
+        Nord : -8 par disque sur Kansas City, -5 pour Columbia + St. Louis et pour Chicago + Detroit, et chaque disque
+        sur San Francisco vaut 2 points par case cloche entièrement vidée.
+    stations: { label: Gares, hint: "Points imprimés à côté de chaque gare portant votre disque" }
+    hazards: { label: Dangers, hint: "Points imprimés sur vos tuiles danger" }
+    cattle: { label: Cartes bétail, hint: "Points imprimés sur les cartes bétail de tout votre paquet (pioche, main et défausse)" }
+    objectives:
+      label: Cartes objectif
+      hint: >
+        Les cartes remplies rapportent leurs points, celles non remplies de votre zone d'objectifs font perdre les
+        leurs. Chaque tâche remplie ne compte que pour une seule carte. Les cartes objectif encore dans votre paquet ne
+        sont comptées que si vous le choisissez.
+    station-masters: { label: Tuiles chef de gare, hint: "Points des tâches de fin de partie de vos tuiles chef de gare" }
+    workers: { label: Ouvriers, hint: "Nombre de vos ouvriers sur la 5e ou 6e case d'une rangée : 4 points chacun" }
+    disc-space: { label: Case disque libérée, hint: "1 si vous avez libéré la case disque de limite de pas qui montre 3 points de victoire : 3 points" }
+    job-market-token: { label: Jeton marché du travail, hint: "1 si vous détenez le jeton marché du travail (vous avez déclenché la fin de partie) : 2 points" }
+  tiebreakRule: "Les règles ne prévoient aucun départage : les joueurs à égalité **se partagent la victoire**."
+
+play:
+  turn:
+    move:
+      title: "A. Déplacez votre éleveur"
+      text: >
+        Avancez de 1 pas jusqu'à votre limite de pas en suivant les flèches (chaque tuile de la piste compte pour un
+        pas, les cases vides sont gratuites). Arrêtez-vous à Kansas City. Payez les frais de main de chaque lieu que
+        vous traversez ou atteignez (à la banque, ou au propriétaire d'un bâtiment) : payez ce que vous pouvez, puis
+        continuez. Premier tour : commencez sur n'importe quel bâtiment neutre.
+    fees:
+      title: Frais de main
+      text: "Chaque main verte coûte **2 $**, chaque main noire **2 $**."
+    fees-3p:
+      title: Frais de main
+      text: "Chaque main verte coûte **2 $**, chaque main noire **1 $**."
+    fees-4p:
+      title: Frais de main
+      text: "Chaque main verte coûte **1 $**, chaque main noire **2 $**."
+    use-location:
+      title: "B. Utilisez le lieu"
+      text: >
+        Sur un bâtiment neutre ou l'un des vôtres : utilisez chacune de ses actions locales une fois, dans l'ordre de
+        votre choix, **ou** une seule action auxiliaire simple. Sur le bâtiment d'un autre joueur, un danger ou un tipi :
+        une seule action auxiliaire simple uniquement. Les cartes objectif peuvent être jouées avant la phase A ou
+        avant/après n'importe quelle action de la phase B.
+    kansas-city:
+      title: Kansas City
+      text: >
+        Dans l'ordre : **prévision 1, 2 et 3** (déplacez l'une des deux tuiles de chaque paire vers sa zone) ;
+        **revenu** (révélez votre main, additionnez les valeurs de chaque race différente, ajoutez les certificats) ;
+        **livraison** (placez un disque sur une ville de valeur au plus égale à votre revenu, payez les frais de
+        transport). Défaussez ensuite votre main, replacez votre éleveur au début de la piste et remplissez les cases
+        prévision.
+    draw:
+      title: "C. Piochez jusqu'à votre limite de main"
+      text: Piochez jusqu'à votre limite de main (4 au départ). Ne mélangez votre défausse que lorsque votre pioche est vide et que vous devez piocher.
+    game-end:
+      title: Fin de la partie
+      text: >
+        Quand un ouvrier remplit la dernière case du marché du travail, le jeton quitte le marché : ce joueur le garde
+        (2 points) et termine son tour. Chaque autre joueur joue un dernier tour (aucune tuile ouvrier ne peut être prise
+        à Kansas City), puis on compte les points.
+
+  actions:
+    hire: { title: Engager un ouvrier, tag: Bâtiment, text: "Payez le coût de sa rangée (pas la rangée du jeton marché du travail), ajusté par l'icône. Placez-le sur la case libre la plus à gauche de sa rangée ; utilisez l'action immédiate qui y figure." }
+    build: { title: Placer un bâtiment privé, tag: Bâtiment, text: "Ayez autant d'artisans que la tuile l'exige et payez 2 $ par artisan (1 $ via la rangée des artisans). Ou remplacez l'un de vos bâtiments : ne payez que la différence." }
+    buy-cattle: { title: Acheter du bétail, tag: Bâtiment, text: "Dépensez cow-boys et argent selon le tableau des prix ; les cartes achetées vont dans votre défausse. Un cow-boy inutilisé peut ajouter 2 cartes au marché." }
+    engine: { title: Avancer votre locomotive, tag: Bâtiment, text: "Jusqu'à autant de cases que vous avez d'ingénieurs (sautez les cases occupées). S'arrêter sur une case d'aiguillage vous permet d'améliorer sa gare une fois : payez, placez un disque, éventuellement nommez un chef de gare." }
+    hazard: { title: Retirer un danger, tag: Bâtiment, text: "Prenez la tuile danger de votre choix, en payant le coût indiqué sur l'icône (s'il y en a un)." }
+    teepee: { title: Commercer avec les Indiens, tag: Bâtiment, text: "Prenez une tuile tipi : gagnez ou payez l'argent indiqué au-dessus de sa case." }
+    objective: { title: Gagner une carte objectif, tag: Bâtiment, text: "Prenez-en une dans l'étalage (remplissez-le) ou sur le dessus de la pioche, et placez-la sur votre défausse." }
+    aux-money: { title: "Auxiliaire : argent", tag: Auxiliaire, text: "Gagnez 1 $ (double : 2 $)." }
+    aux-cards: { title: "Auxiliaire : renouveler des cartes", tag: Auxiliaire, text: "Piochez 1 carte, puis défaussez-en 1 (double : 2 et 2)." }
+    aux-certificate: { title: "Auxiliaire : certificat", tag: Auxiliaire, text: "Payez 1 $, reculez votre locomotive de 1 case, certificat +1 (double : 2 $, 2 cases en arrière, jusqu'à +2)." }
+    aux-engine: { title: "Auxiliaire : locomotive", tag: Auxiliaire, text: "Payez 1 $, avancez votre locomotive de 1 case (double : 2 $, 2 cases)." }
+    aux-trim: { title: "Auxiliaire : retirer des cartes", tag: Auxiliaire, text: "Reculez votre locomotive de 1 case, retirez du jeu 1 carte de votre main (double : 2 cases en arrière, 2 cartes)." }
+    aux-branchlet: { title: "Auxiliaire : embranchement", tag: Auxiliaire, text: "Défaussez une carte bétail de valeur 2 et placez un embranchement (double : deux cartes, deux embranchements)." }
+    exchange-token: { title: Jeton échange, tag: À tout moment, text: "Remettez-le dans la réserve : piochez jusqu'à 2 cartes, puis défaussez-en autant." }
+    secret-shortcut: { title: Secret Shortcut, tag: Une fois par partie, text: "Carte Super Power : déplacez votre éleveur sur n'importe quel lieu de la piste sauf Kansas City et utilisez-le. Puis passez la carte à un autre joueur." }

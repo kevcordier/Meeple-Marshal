@@ -1,0 +1,225 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Great Western Trail
+description: >
+  Rinderzüchter im 19. Jahrhundert treiben ihre Herden über einen sich verzweigenden Trail von Texas nach
+  Kansas City, nutzen Gebäude, heuern Cowboys, Handwerker und Lokführer an und verschicken das Vieh per Bahn in
+  immer weiter entfernte Städte. Bauen Sie ein starkes Herdendeck und das beste Eisenbahngeschäft auf, um die
+  meisten Siegpunkte zu erzielen. Von Alexander Pfister (eggertspiele, 2016).
+expansions:
+  great-western-trail-rails-to-the-north-2018: "Great Western Trail: Rails to the North"
+  super-power-2019: Super Power
+setup:
+  pools:
+    neutral-buildings:
+      by-letter: { name: Jedes Plättchen auf seinen Buchstaben, description: "Für die erste Partie empfohlen: Plättchen A auf Feld A usw. bis G." }
+      random-neutral: { name: Zufällige Felder, description: "Mischen Sie die 7 Plättchen und legen Sie sie zufällig aus." }
+    building-sides:
+      a-sides: { name: Alle a-Seiten, description: "Für die ersten Partien empfohlen." }
+      random-sides: { name: Zufällige Seiten, description: "Eine Person wirft ihre Plättchen, um jede Seite zufällig zu bestimmen; alle übernehmen diese Seiten." }
+  steps:
+    board:
+      title: Spielplan
+      text: Legen Sie den Spielplan in die Tischmitte.
+    extension-board:
+      title: Erweiterungsplan
+      text: >
+        Lassen Sie oberhalb des Spielplans Platz. Falten Sie den Erweiterungsplan und schieben Sie ihn über die
+        Oberkante des Spielplans, sodass seine neue Städteleiste die ursprüngliche abdeckt. Die Masten der Kreuze
+        müssen mit denen des Spielplans übereinstimmen.
+    medium-towns:
+      title: Mittlere Orte
+      text: >
+        Mischen Sie die 10 Plättchen der mittleren Orte verdeckt, legen Sie 6 davon zufällig offen auf die 6 Felder
+        für mittlere Orte des Erweiterungsplans und legen Sie die übrigen 4 in die Schachtel zurück.
+    station-masters:
+      title: Bahnhofsvorsteher
+      text: Mischen Sie die 5 Bahnhofsvorsteher-Plättchen und legen Sie je eines offen auf die 5 Bahnhofsvorsteher-Felder.
+    station-masters-rttn:
+      title: Bahnhofsvorsteher
+      text: >
+        Mischen Sie die 6 neuen Bahnhofsvorsteher-Plättchen mit den 5 des Grundspiels. Legen Sie je eines offen auf
+        die 5 Bahnhofsvorsteher-Felder des Spielplans, dann je eines auf die 2 Felder des Erweiterungsplans. Die
+        letzten 4 kommen offen rechts neben New York City.
+    neutral-buildings:
+      title: Neutrale Gebäude
+      text: Legen Sie die 7 neutralen Gebäudeplättchen (A bis G) offen auf die 7 neutralen Felder des Trails.
+    job-market-token:
+      title: Arbeitsmarkt-Marker
+      text: Stellen Sie den Arbeitsmarkt-Marker auf das oberste gestrichelte runde Feld des Arbeitsmarkts.
+    kansas-city-supply:
+      title: Vorrat von Kansas City
+      text: >
+        Drehen Sie die 54 Arbeiter-, 22 Tipi- und 18 Gefahren-Plättchen verdeckt um und sortieren Sie sie nach der
+        Zahl auf ihrer Rückseite (1, 2 und 3). Mischen Sie jeden Stapel einzeln und legen Sie die drei verdeckten
+        Stapel neben Kansas City (oben links auf dem Spielplan): Das ist der Vorrat von Kansas City.
+    first-tiles:
+      title: Tipis und Gefahren
+      text: >
+        Decken Sie nacheinander Plättchen mit einer **1** auf der Rückseite auf, bis 7 Plättchen auf dem Spielplan
+        liegen. Ein Tipi (grün oder blau) kommt in den Bereich Indianerhandel, auf das freie Feld mit dem
+        niedrigsten Geldwert (beginnend bei -3). Eine Gefahr kommt in ihren eigenen Bereich (Überschwemmung, Dürre
+        oder Steinschlag), auf das freie Feld mit der niedrigsten Zahl (1 bis 4). Ist ihr Bereich voll, drehen Sie
+        sie verdeckt um und legen Sie sie in den Vorrat zurück.
+    job-market:
+      title: Arbeitsmarkt
+      text: >
+        Decken Sie Plättchen mit einer **2** auf der Rückseite auf (alles Arbeiter) und füllen Sie den
+        Arbeitsmarkt: In der obersten Reihe beginnen Sie auf dem Feld unter dem Schild Ihrer Spielerzahl und gehen
+        nach rechts; dann geht es in der zweiten Reihe weiter, wieder ab der Spalte Ihrer Spielerzahl. Das letzte
+        Plättchen ist das direkt links vom Arbeitsmarkt-Marker, es liegen also 3 bis 7 Arbeiter aus.
+    foresight:
+      title: Vorschaufelder
+      text: >
+        Füllen Sie die 6 Vorschaufelder von Kansas City offen auf: 2 Plättchen mit einer **1** auf der Rückseite
+        auf die beiden mit 1 markierten Felder, 2 Plättchen mit einer **2** auf die mit 2 markierten Felder und 2
+        Plättchen mit einer **3** auf die mit 3 markierten Felder.
+    cattle-market:
+      title: Rindermarkt
+      text: >
+        Mischen Sie die 36 Marktrinderkarten zu einem verdeckten Stapel unterhalb der linken unteren Ecke des
+        Spielplans. Ziehen Sie **7 Karten bei 2 Spielern, 10 bei 3, 13 bei 4** und legen Sie sie offen unterhalb
+        des Spielplans als überlappende Reihe aus, nach Farbe sortiert: gelb, rot, blau, braun, lila.
+    objectives:
+      title: Auftragskarten
+      text: >
+        Mischen Sie die 24 Auftragskarten zu einem verdeckten Stapel rechts neben dem Spielplan und decken Sie 4
+        davon in einer Spalte darunter auf: die allgemeine Auftragsauslage.
+    bank:
+      title: Bank
+      text: "Legen Sie die Münzen in Reichweite: Das ist die Bank."
+    exchange-tokens:
+      title: Tauschplättchen
+      text: Legen Sie die Tauschplättchen als Vorrat neben den Erweiterungsplan.
+    player-boards:
+      title: Spielertableaus
+      text: Alle wählen eine Farbe und nehmen das passende Spielertableau.
+    player-count-tiles:
+      title: Spielerzahl-Plättchen
+      text: >
+        Alle drehen ihr Spielerzahl-Plättchen auf die Seite Ihrer Spielerzahl (3 oder 4) und decken damit Phase A
+        ihres Spielertableaus ab.
+    private-buildings:
+      title: Eigene Gebäude
+      text: >
+        Alle nehmen ihre 10 eigenen Gebäudeplättchen und legen sie in aufsteigender Reihenfolge oberhalb ihres
+        Spielertableaus aus. Alle müssen bei jedem Plättchen dieselbe Seite verwenden, und niemand darf während
+        der Partie eines umdrehen.
+    private-buildings-rttn:
+      title: Neue eigene Gebäude
+      text: >
+        Alle fügen ihre 2 neuen eigenen Gebäudeplättchen (11 und 12) hinzu, bei allen mit denselben Seiten nach
+        oben. Besitzen Sie die Promo „11. Gebäudeplättchen“, verwenden Sie nur ein Plättchen 11 pro Person.
+    player-pieces:
+      title: Spielfiguren
+      text: >
+        Alle bedecken die 14 farbigen Scheibenfelder ihres Tableaus mit ihren 14 Scheiben (die 2 grauen Felder oben
+        links bleiben leer), stellen ihre Lok auf das Startfeld der Eisenbahnstrecke (das rote Gebäude), ihren
+        Zertifikatsmarker auf das oberste Feld ihrer Zertifikatsleiste (neben 0) und behalten ihren Viehtreiber
+        vorerst neben ihrem Tableau.
+    auxiliary-add-on:
+      title: Hilfsaktions-Erweiterungstableau
+      text: >
+        Alle legen ihr Hilfsaktions-Erweiterungstableau unten links an ihr Spielertableau, legen ihre zusätzliche
+        Scheibe auf dessen farbiges Scheibenfeld und je 3 Zweigstrecken auf jedes seiner 5 Glockenfelder
+        (insgesamt 15) und nehmen dann 1 Tauschplättchen.
+    herd:
+      title: Herdendeck
+      text: >
+        Alle nehmen die 14 Spielerrinderkarten mit dem Stern ihrer Farbe, mischen sie zu einem verdeckten
+        Nachziehstapel links neben ihrem Tableau und ziehen 4 Karten.
+    starting-objectives:
+      title: Startaufträge
+      text: >
+        Mischen Sie die 4 Startauftragskarten, geben Sie allen eine offen unter ihr Tableau (der Beginn ihres
+        persönlichen Auftragsbereichs) und legen Sie die übrigen in die Schachtel zurück.
+    super-power:
+      title: Super-Power-Karte
+      text: Geben Sie die Super-Power-Karte von Great Western Trail (*Geheime Abkürzung*) der Person, die sie zuletzt erhalten hat.
+    start-money:
+      title: Startspieler und Geld
+      text: >
+        Bestimmen Sie einen Startspieler: Er erhält **6 Dollar**. Im Uhrzeigersinn erhalten die nächsten 7, 8 und
+        9 Dollar.
+score:
+  categories:
+    money: { label: Geld, hint: "1 Punkt pro 5 Dollar in Ihrem Besitz (abgerundet)" }
+    buildings: { label: Eigene Gebäude, hint: "Aufgedruckte Punkte Ihrer eigenen Gebäudeplättchen auf dem Spielplan" }
+    cities:
+      label: Städte
+      hint: >
+        Durch Ihre Scheiben auf den Stadtwappen freigeschaltete Punkte, abzüglich der negativen (kann negativ
+        sein). Ein grüner Pfeil zählt nur mit Ihren Scheiben auf beiden angrenzenden Wappen. Rails to the North:
+        -8 pro Scheibe auf Kansas City, -5 für Columbia + St. Louis und für Chicago + Detroit, und jede Scheibe auf
+        San Francisco bringt 2 Punkte pro vollständig geräumtem Glockenfeld.
+    stations: { label: Bahnhöfe, hint: "Aufgedruckte Punkte neben jedem Bahnhof mit Ihrer Scheibe" }
+    hazards: { label: Gefahren, hint: "Aufgedruckte Punkte Ihrer Gefahren-Plättchen" }
+    cattle: { label: Rinderkarten, hint: "Aufgedruckte Punkte der Rinderkarten Ihres gesamten Decks (Nachziehstapel, Hand und Ablagestapel)" }
+    objectives:
+      label: Auftragskarten
+      hint: >
+        Erfüllte Karten bringen ihre Punkte, unerfüllte in Ihrem Auftragsbereich kosten ihre Punkte. Jede
+        erfüllte Aufgabe zählt nur für eine Karte. Auftragskarten, die noch in Ihrem Deck sind, werden nur gewertet,
+        wenn Sie es wollen.
+    station-masters: { label: Bahnhofsvorsteher-Plättchen, hint: "Punkte aus den Spielende-Aufgaben Ihrer Bahnhofsvorsteher-Plättchen" }
+    workers: { label: Arbeiter, hint: "Anzahl Ihrer Arbeiter auf dem 5. oder 6. Feld einer Reihe: je 4 Punkte" }
+    disc-space: { label: Geräumtes Scheibenfeld, hint: "1, wenn Sie das Scheibenfeld der Schrittweite mit 3 Siegpunkten geräumt haben: 3 Punkte" }
+    job-market-token: { label: Arbeitsmarkt-Marker, hint: "1, wenn Sie den Arbeitsmarkt-Marker besitzen (Sie haben das Spielende ausgelöst): 2 Punkte" }
+  tiebreakRule: "Die Regeln kennen keinen Gleichstandsbrecher: Gleichstehende **teilen sich den Sieg**."
+play:
+  turn:
+    move:
+      title: "A. Viehtreiber bewegen"
+      text: >
+        Ziehen Sie 1 Schritt bis zu Ihrer Schrittweite entlang der Pfeile (jedes Plättchen auf dem Trail ist ein
+        Schritt, leere Felder sind gratis). In Kansas City halten Sie an. Zahlen Sie die Handgebühren jedes Ortes,
+        den Sie passieren oder erreichen (an die Bank oder an den Besitzer eines Gebäudes): Zahlen Sie, was Sie
+        können, und ziehen Sie dann weiter. Erster Zug: Beginnen Sie auf einem beliebigen neutralen Gebäude.
+    fees:
+      title: Handgebühren
+      text: "Jede grüne Hand kostet **2 $**, jede schwarze Hand **2 $**."
+    fees-3p:
+      title: Handgebühren
+      text: "Jede grüne Hand kostet **2 $**, jede schwarze Hand **1 $**."
+    fees-4p:
+      title: Handgebühren
+      text: "Jede grüne Hand kostet **1 $**, jede schwarze Hand **2 $**."
+    use-location:
+      title: "B. Ort nutzen"
+      text: >
+        Auf einem neutralen Gebäude oder einem eigenen: Nutzen Sie jede seiner lokalen Aktionen einmal, in
+        beliebiger Reihenfolge, **oder** eine einzelne Hilfsaktion. Auf dem Gebäude einer anderen Person, einer
+        Gefahr oder einem Tipi: nur eine einzelne Hilfsaktion. Auftragskarten können vor Phase A oder vor/nach
+        jeder Aktion der Phase B ausgespielt werden.
+    kansas-city:
+      title: Kansas City
+      text: >
+        Der Reihe nach: **Vorschau 1, 2 und 3** (eines der beiden Plättchen jedes Paares in seinen Bereich
+        versetzen); **Einkommen** (Hand aufdecken, die Werte jeder unterschiedlichen Rasse addieren, Zertifikate
+        hinzufügen); **Lieferung** (eine Scheibe auf eine Stadt mit einem Wert bis zu Ihrem Einkommen legen,
+        Transportkosten zahlen). Danach die Hand ablegen, den Viehtreiber zurück an den Anfang des Trails stellen
+        und die Vorschaufelder auffüllen.
+    draw:
+      title: "C. Bis zum Handkartenlimit ziehen"
+      text: Ziehen Sie bis zu Ihrem Handkartenlimit (anfangs 4). Mischen Sie Ihren Ablagestapel nur, wenn Ihr Nachziehstapel leer ist und Sie ziehen müssen.
+    game-end:
+      title: Spielende
+      text: >
+        Füllt ein Arbeiter das letzte Feld des Arbeitsmarkts, verlässt der Marker den Markt: Diese Person behält
+        ihn (2 Punkte) und beendet ihren Zug. Alle anderen spielen einen letzten Zug (in Kansas City dürfen keine
+        Arbeiterplättchen genommen werden), dann wird gewertet.
+  actions:
+    hire: { title: Arbeiter anheuern, tag: Gebäude, text: "Zahlen Sie die Kosten seiner Reihe (nicht der Reihe mit dem Arbeitsmarkt-Marker), angepasst durch das Symbol. Legen Sie ihn auf das am weitesten links liegende freie Feld seiner Reihe; nutzen Sie eine dort abgebildete Sofortaktion." }
+    build: { title: Eigenes Gebäude bauen, tag: Gebäude, text: "Haben Sie so viele Handwerker, wie das Plättchen verlangt, und zahlen Sie 2 $ pro Handwerker (1 $ über die Handwerker-Reihe). Oder ersetzen Sie eines Ihrer Gebäude: Zahlen Sie nur die Differenz." }
+    buy-cattle: { title: Rinder kaufen, tag: Gebäude, text: "Setzen Sie Cowboys und Geld gemäß der Preistabelle ein; gekaufte Karten kommen auf Ihren Ablagestapel. Ein ungenutzter Cowboy kann 2 Karten zum Markt hinzufügen." }
+    engine: { title: Lok bewegen, tag: Gebäude, text: "Bis zu so viele Felder, wie Sie Lokführer haben (besetzte Felder überspringen). Halten Sie auf einem Abzweigfeld, können Sie dessen Bahnhof einmal ausbauen: zahlen, eine Scheibe legen, eventuell einen Bahnhofsvorsteher ernennen." }
+    hazard: { title: Gefahr beseitigen, tag: Gebäude, text: "Nehmen Sie ein Gefahren-Plättchen Ihrer Wahl und zahlen Sie die auf dem Symbol gezeigten Kosten (falls vorhanden)." }
+    teepee: { title: Mit den Indianern handeln, tag: Gebäude, text: "Nehmen Sie ein Tipi-Plättchen: Erhalten oder zahlen Sie das über seinem Feld gezeigte Geld." }
+    objective: { title: Auftragskarte nehmen, tag: Gebäude, text: "Nehmen Sie eine aus der Auslage (auffüllen) oder vom Stapel auf Ihren Ablagestapel." }
+    aux-money: { title: "Hilfsaktion: Geld", tag: Hilfsaktion, text: "Erhalten Sie 1 $ (doppelt: 2 $)." }
+    aux-cards: { title: "Hilfsaktion: Karten tauschen", tag: Hilfsaktion, text: "Ziehen Sie 1 Karte, dann legen Sie 1 ab (doppelt: 2 und 2)." }
+    aux-certificate: { title: "Hilfsaktion: Zertifikat", tag: Hilfsaktion, text: "Zahlen Sie 1 $, Lok 1 Feld zurück, Zertifikat +1 (doppelt: 2 $, 2 zurück, bis zu +2)." }
+    aux-engine: { title: "Hilfsaktion: Lok", tag: Hilfsaktion, text: "Zahlen Sie 1 $, Lok 1 Feld vor (doppelt: 2 $, 2 Felder)." }
+    aux-trim: { title: "Hilfsaktion: Karten entfernen", tag: Hilfsaktion, text: "Lok 1 Feld zurück, 1 Handkarte aus dem Spiel entfernen (doppelt: 2 zurück, 2 Karten)." }
+    aux-branchlet: { title: "Hilfsaktion: Zweigstrecke", tag: Hilfsaktion, text: "Legen Sie eine Rinderkarte mit Wert 2 ab und legen Sie eine Zweigstrecke (doppelt: zwei Karten, zwei Zweigstrecken)." }
+    exchange-token: { title: Tauschplättchen, tag: Jederzeit, text: "Geben Sie es in den Vorrat zurück: Ziehen Sie bis zu 2 Karten, dann legen Sie ebenso viele ab." }
+    secret-shortcut: { title: Geheime Abkürzung, tag: Einmal pro Partie, text: "Super-Power-Karte: Stellen Sie Ihren Viehtreiber auf einen beliebigen Ort des Trails außer Kansas City und nutzen Sie ihn. Geben Sie die Karte danach an eine andere Person weiter." }

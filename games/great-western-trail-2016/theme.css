@@ -1,0 +1,6 @@
+[data-game='great-western-trail-2016'] {
+  --game-accent: #6a2e12;           /* saddle leather */
+  --game-accent-contrast: #fdf4e3;
+  --game-surface: #f7eddc;          /* prairie dust */
+  --game-font-title: 'Rockwell', 'Clarendon', 'Roboto Slab', Georgia, serif;
+}

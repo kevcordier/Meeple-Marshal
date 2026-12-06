@@ -1,0 +1,26 @@
+# The 11 rows of the official score pad, in order.
+categories:
+  - { id: money, label: Money, hint: "1 point per 5 dollars you own (rounded down)" }
+  - { id: buildings, label: Private buildings, hint: "Points printed on your private building tiles on the board" }
+  - id: cities
+    label: Cities
+    hint: >
+      Points unlocked by your discs on the city crests, minus the negative ones (can be negative). A green arrow
+      counts only with your discs on both crests next to it. Rails to the North: -8 per disc on Kansas City, -5 for
+      Columbia + St. Louis and for Chicago + Detroit, and each disc on San Francisco is worth 2 points per bell space
+      you have fully cleared.
+  - { id: stations, label: Train stations, hint: "Points printed next to each train station holding your disc" }
+  - { id: hazards, label: Hazards, hint: "Points printed on your hazard tiles" }
+  - { id: cattle, label: Cattle cards, hint: "Points printed on the cattle cards of your whole deck (draw stack, hand and discard pile)" }
+  - id: objectives
+    label: Objective cards
+    hint: >
+      Fulfilled cards score their points, unfulfilled ones in your objective area lose theirs. Each fulfilled
+      task counts for one card only. Objective cards still in your deck are scored only if you choose to.
+  - { id: station-masters, label: Station master tiles, hint: "Points from the end-of-game tasks of your station master tiles" }
+  - { id: workers, label: Workers, multiplier: 4, hint: "Number of your workers on the 5th or 6th space of a row: 4 points each" }
+  - { id: disc-space, label: Cleared disc space, multiplier: 3, hint: "1 if you cleared the step limit disc space showing 3 victory points: 3 points" }
+  - { id: job-market-token, label: Job market token, multiplier: 2, hint: "1 if you hold the job market token (you triggered the game end): 2 points" }
+tiebreakers: []
+tiebreakRule: "The rules have no tiebreaker: tied players **share the victory**."
+lowestWins: false

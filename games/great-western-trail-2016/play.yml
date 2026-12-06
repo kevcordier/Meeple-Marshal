@@ -1,0 +1,61 @@
+# No rounds: players take turns clockwise until the job market token leaves the job market.
+rotateFirstPlayer: false
+
+turn:
+  - id: move
+    title: "A. Move your cattleman"
+    text: >
+      Move 1 step up to your step limit along the arrows (each tile on the trail is one step, empty spaces are free).
+      Stop at Kansas City. Pay the hand fees of every location you pass or reach (to the bank, or to the owner of
+      a building): pay what you can, then keep going. First turn: start on any neutral building.
+  - id: fees
+    title: Hand fees
+    text: "Each green hand costs **2 $**, each black hand **2 $**."
+    when: { players: { max: 2 } }
+  - id: fees-3p
+    title: Hand fees
+    text: "Each green hand costs **2 $**, each black hand **1 $**."
+    when: { players: { min: 3, max: 3 } }
+  - id: fees-4p
+    title: Hand fees
+    text: "Each green hand costs **1 $**, each black hand **2 $**."
+    when: { players: { min: 4 } }
+  - id: use-location
+    title: "B. Use the location"
+    text: >
+      On a neutral building or one of yours: use each of its local actions once, in any order, **or** one single
+      auxiliary action. On another player's building, a hazard or a teepee: one single auxiliary action only.
+      Objective cards may be played before phase A or before/after any action of phase B.
+  - id: kansas-city
+    title: Kansas City
+    text: >
+      In order: **foresight 1, 2 and 3** (move one of the two tiles of each pair to its section); **income** (reveal
+      your hand, sum the values of each different breed, add certificates); **delivery** (place a disc on a city of
+      value up to your income, pay transport costs). Then discard your hand, put your cattleman back on the start
+      of the trail and refill the foresight spaces.
+  - id: draw
+    title: "C. Draw up to your hand limit"
+    text: Draw up to your hand limit (4 at the start). Shuffle your discard pile only when your draw stack is empty and you must draw.
+  - id: game-end
+    title: End of the game
+    text: >
+      When a worker fills the last job market space, the token leaves the market: that player keeps it (2 points)
+      and finishes their turn. Every other player plays one last turn (no worker tiles may be taken in Kansas
+      City), then score.
+
+actions:
+  - { id: hire, title: Hire a worker, tag: Building, text: "Pay the cost of its row (not the row with the job market token), adjusted by the icon. Place it on the leftmost free space of its row; use any immediate action shown there." }
+  - { id: build, title: Place a private building, tag: Building, text: "Have as many craftsmen as the tile needs and pay 2 $ per craftsman (1 $ via the craftsman row). Or replace one of your buildings: pay only the difference." }
+  - { id: buy-cattle, title: Buy cattle, tag: Building, text: "Spend cowboys and money according to the price chart; bought cards go to your discard pile. An unused cowboy may add 2 cards to the market." }
+  - { id: engine, title: Move your engine, tag: Building, text: "Up to as many spaces as you have engineers (skip occupied spaces). Stopping on a turnout space lets you upgrade its train station once: pay, place a disc, maybe appoint a station master." }
+  - { id: hazard, title: Remove a hazard, tag: Building, text: "Take a hazard tile of your choice, paying the cost shown on the icon (if any)." }
+  - { id: teepee, title: Trade with the Indians, tag: Building, text: "Take a teepee tile: gain or pay the money shown above its space." }
+  - { id: objective, title: Gain an objective card, tag: Building, text: "Take one from the display (refill it) or the top of the stack, onto your discard pile." }
+  - { id: aux-money, title: "Auxiliary: money", tag: Auxiliary, text: "Gain 1 $ (double: 2 $)." }
+  - { id: aux-cards, title: "Auxiliary: cycle cards", tag: Auxiliary, text: "Draw 1 card, then discard 1 (double: 2 and 2)." }
+  - { id: aux-certificate, title: "Auxiliary: certificate", tag: Auxiliary, text: "Pay 1 $, engine 1 space back, certificate +1 (double: 2 $, 2 back, up to +2)." }
+  - { id: aux-engine, title: "Auxiliary: engine", tag: Auxiliary, text: "Pay 1 $, engine 1 space forward (double: 2 $, 2 spaces)." }
+  - { id: aux-trim, title: "Auxiliary: remove cards", tag: Auxiliary, text: "Engine 1 space back, remove 1 hand card from the game (double: 2 back, 2 cards)." }
+  - { id: aux-branchlet, title: "Auxiliary: branchlet", tag: Auxiliary, text: "Discard a cattle card of value 2 and place one branchlet (double: two cards, two branchlets).", when: { expansion: great-western-trail-rails-to-the-north-2018 } }
+  - { id: exchange-token, title: Exchange token, tag: Any time, text: "Return it to the supply: draw up to 2 cards, then discard as many.", when: { expansion: great-western-trail-rails-to-the-north-2018 } }
+  - { id: secret-shortcut, title: Secret Shortcut, tag: Once per game, text: "Super Power card: move your cattleman to any location of the trail except Kansas City and use it. Then pass the card to another player.", when: { expansion: super-power-2019 } }

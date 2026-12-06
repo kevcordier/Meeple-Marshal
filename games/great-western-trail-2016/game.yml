@@ -1,0 +1,29 @@
+name: Great Western Trail
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 193738
+# First edition (2016). The rules follow the English rulebook revised by Plan B Games (2017). The 2021 Second
+# Edition (BGG 341169, with the solo opponent) is a separate game.
+players: { min: 2, max: 4 }
+duration: { min: 75, max: 150 }
+age: 12
+solo: false
+complexity: hard     # BGG weight 3.69
+melodiceUrl: null
+description: >
+  19th-century ranchers drive their herds along a forking trail from Texas to Kansas City, using buildings,
+  hiring cowboys, craftsmen and engineers, and shipping the cattle by rail to ever more distant cities. Build a
+  strong herd deck and the best railroad business to score the most victory points. By Alexander Pfister
+  (eggertspiele, 2016).
+# Facts from the BGG XML API (thing 193738) and the rulebook credits. Publishers: original publisher only.
+released: 2016
+designers: [Alexander Pfister]
+developers: [Viktor Kobilke]
+artists: [Andreas Resch]
+publishers: [eggertspiele]
+tags: [deck-building, hand-management, set-collection, economic, strategy, historical, animals]
+relations: []
+# Rails to the North also contains the earlier promos (the 11th building tile, the 2 promo station master tiles).
+# Super Power is Pegasus Spiele's card set for 30 games: Great Western Trail has one card in it.
+expansions:
+  - { slug: great-western-trail-rails-to-the-north-2018, name: "Great Western Trail: Rails to the North", bggId: 245744 }
+  - { slug: super-power-2019, name: Super Power, bggId: 293240 }

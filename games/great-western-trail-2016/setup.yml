@@ -1,0 +1,163 @@
+# Setup of the first edition. Rails to the North replaces the station master step and adds the extension board,
+# the medium towns, exchange tokens and each player's auxiliary add-on.
+pools:
+  neutral-buildings:
+    - { id: by-letter, name: Each tile on its letter, description: "Recommended for a first game: tile A on space A, and so on up to G." }
+    - { id: random-neutral, name: Random spaces, description: "Shuffle the 7 tiles and place them at random." }
+  building-sides:
+    - { id: a-sides, name: All a-sides, description: "Recommended for your first games." }
+    - { id: random-sides, name: Random sides, description: "One player tosses their tiles to pick each side at random; everyone copies those sides." }
+
+steps:
+  - id: board
+    title: Game board
+    text: Place the game board in the middle of the table.
+
+  - id: extension-board
+    title: Extension board
+    text: >
+      Leave room above the game board. Fold the extension board and slide it over the top edge of the game board,
+      so that its new city strip covers the original one. The poles of the crosses must line up with those of the
+      game board.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: medium-towns
+    title: Medium towns
+    text: >
+      Shuffle the 10 medium town tiles face down, place 6 of them face up at random on the 6 medium town spaces of
+      the extension board and return the other 4 to the box.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: station-masters
+    title: Station masters
+    text: Shuffle the 5 station master tiles and place one face up on each of the 5 station master spaces.
+    when: { withoutExpansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: station-masters-rttn
+    title: Station masters
+    text: >
+      Shuffle the 6 new station master tiles with the 5 of the base game. Place one face up on each of the 5
+      station master spaces of the game board, then one on each of the 2 spaces of the extension board. The last 4
+      go face up to the right of New York City.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: neutral-buildings
+    title: Neutral buildings
+    text: Place the 7 neutral building tiles (A to G) face up on the 7 neutral spaces of the trail.
+    choose: { pool: neutral-buildings, count: 1 }
+
+  - id: job-market-token
+    title: Job market token
+    text: Put the job market token on the top dashed round space of the job market.
+
+  - id: kansas-city-supply
+    title: Kansas City supply
+    text: >
+      Turn the 54 worker, 22 teepee and 18 hazard tiles face down and sort them by the number on their back (1, 2
+      and 3). Shuffle each pile separately and place the three face-down piles next to Kansas City (top left of the
+      board): this is the Kansas City supply.
+
+  - id: first-tiles
+    title: Teepees and hazards
+    text: >
+      Reveal tiles with a **1** on the back one by one until 7 tiles are on the board. A teepee (green or blue)
+      goes to the Indian trade section, on the empty space with the lowest money value (starting at -3). A hazard
+      goes to its own section (flood, drought or rockfall), on the empty space with the lowest number (1 to 4). If
+      its section is full, turn it face down and put it back in the supply.
+
+  - id: job-market
+    title: Job market
+    text: >
+      Reveal tiles with a **2** on the back (all workers) and fill the job market: in the top row, start on the
+      space under the sign of your player count and go right; then go on in the second row, again from your player
+      count column. The last tile is the one just left of the job market token, so there are 3 to 7 workers.
+
+  - id: foresight
+    title: Foresight spaces
+    text: >
+      Fill the 6 foresight spaces of Kansas City face up: 2 tiles with a **1** on the back on the two spaces marked
+      1, 2 tiles with a **2** on the spaces marked 2 and 2 tiles with a **3** on the spaces marked 3.
+
+  - id: cattle-market
+    title: Cattle market
+    text: >
+      Shuffle the 36 market cattle cards into a face-down stack below the lower left of the board. Draw **7 cards
+      with 2 players, 10 with 3, 13 with 4** and lay them face up below the board as an overlapping row sorted by
+      colour: yellow, red, blue, brown, purple.
+
+  - id: objectives
+    title: Objective cards
+    text: >
+      Shuffle the 24 objective cards into a face-down stack to the right of the board and reveal 4 of them in a
+      column below it: the general objective display.
+
+  - id: bank
+    title: Bank
+    text: "Put the coins within reach: this is the bank."
+
+  - id: exchange-tokens
+    title: Exchange tokens
+    text: Put the exchange tokens next to the extension board as a supply.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: player-boards
+    title: Player boards
+    text: Each player picks a colour and takes the matching player board.
+
+  - id: player-count-tiles
+    title: Player count tiles
+    text: >
+      Each player turns their player count tile to the side of your player count (3 or 4) and covers phase A of
+      their player board with it.
+    when: { players: { min: 3 } }
+
+  - id: private-buildings
+    title: Private buildings
+    text: >
+      Each player takes their 10 private building tiles and lays them out above their player board, in ascending
+      order. Every player must use the same side of each tile, and nobody may flip one during the game.
+    choose: { pool: building-sides, count: 1 }
+
+  - id: private-buildings-rttn
+    title: New private buildings
+    text: >
+      Each player adds their 2 new private building tiles (11 and 12), with the same sides face up for everyone.
+      If you own the 11th building tile promo, use only one tile 11 per player.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: player-pieces
+    title: Player pieces
+    text: >
+      Each player covers the 14 coloured disc spaces of their board with their 14 discs (the 2 grey spaces at the top
+      left stay empty), puts their engine on the starting space of the railroad track (the red building), their
+      certificate marker on the top space of their certificate track (next to 0) and keeps their cattleman next to
+      their board for now.
+
+  - id: auxiliary-add-on
+    title: Auxiliary add-on
+    text: >
+      Each player places their auxiliary add-on below the left of their player board, puts their extra disc on its
+      coloured disc space and 3 branchlets on each of its 5 bell spaces (15 in all), then takes 1 exchange token.
+    when: { expansion: great-western-trail-rails-to-the-north-2018 }
+
+  - id: herd
+    title: Herd deck
+    text: >
+      Each player takes the 14 player cattle cards marked with the star of their colour, shuffles them into a face-down
+      draw stack to the left of their board and draws 4 cards.
+
+  - id: starting-objectives
+    title: Starting objectives
+    text: >
+      Shuffle the 4 starting objective cards, deal one face up to each player below their board (the start of
+      their personal objective area) and return the others to the box.
+
+  - id: super-power
+    title: Super Power card
+    text: Give the Great Western Trail Super Power card (*Secret Shortcut*) to the player who received it last time.
+    when: { expansion: super-power-2019 }
+
+  - id: start-money
+    title: Starting player and money
+    text: >
+      Choose a starting player: they get **6 dollars**. Going clockwise, the next players get 7, 8 and 9 dollars.
