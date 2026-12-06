@@ -1,0 +1,223 @@
+# Setup of the Second Edition (rulebook steps 1-17, Simmental variant p. 19, solo booklet p. 1). The pools
+# neutral-buildings and building-sides are inherited from the first edition. Steps are a list: all of them are here.
+# Rails to the North steps follow the first-edition expansion, with 2E-only counts left generic.
+pools:
+  simmental:
+    - { id: no-simmental, name: Without Simmental, description: "Return the 24 orange Simmental cattle cards and the Simmental market tile to the box." }
+    - { id: with-simmental, name: Simmental variant, description: "The orange Simmental cattle join the market and can be upgraded in Kansas City." }
+  sam-difficulty:
+    - { id: easy, name: Easy, description: "Sam's cards #13, #14 and #15 go back to the box. Sam's first delivery: Bloomington." }
+    - { id: medium, name: Medium, description: "No change. Sam's first delivery: Bloomington." }
+    - { id: hard, name: Hard, description: "Sam starts with one extra cowboy, builder and engineer. Sam's first delivery: Peoria." }
+
+steps:
+  - id: board
+    title: Game board
+    text: Place the game board in the middle of the table.
+
+  - id: extension-board
+    title: Extension board
+    text: >
+      Leave room above the game board. Fold the extension board and slide it over the top edge of the game board,
+      so that its new city strip covers the original one. The poles of the crosses must line up with those of the
+      game board.
+    when: { expansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: medium-towns
+    title: Medium towns
+    text: >
+      Shuffle the medium town tiles face down, place one face up at random on each medium town space of the
+      extension board and return the others to the box.
+    when: { expansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: station-masters
+    title: Station masters
+    text: >
+      Shuffle the 9 station master tiles, place one face up at random on each of the 5 station master spaces and
+      return the other 4 to the box.
+    when: { withoutExpansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: station-masters-rttn
+    title: Station masters
+    text: >
+      Shuffle the expansion's station master tiles with the 9 of the base game. Place one face up on each station
+      master space of the game board and of the extension board, then lay the remaining tiles face up to the right
+      of New York City.
+    when: { expansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: neutral-buildings
+    title: Neutral buildings
+    text: Place the 7 neutral building tiles (A to G) face up on the 7 neutral spaces of the trail.
+    choose: { pool: neutral-buildings, count: 1 }
+
+  - id: job-market-token
+    title: Job market token
+    text: Put the job market token on the top dashed round space of the job market.
+
+  - id: kansas-city-supply
+    title: Kansas City supply
+    text: >
+      Turn the 54 worker, 22 outlaw and 18 hazard tiles face down, sort them by the number on their back (1, 2 and
+      3) and put each group in its own bag. Place the 3 bags next to Kansas City: this is the Kansas City supply.
+
+  - id: sam-worker
+    title: "Solo: Sam's extra worker"
+    text: Draw one tile with a **2** on the back at random from its bag and set it aside next to the board, unseen.
+    when: { players: { max: 1 } }
+
+  - id: first-tiles
+    title: Outlaws and hazards
+    text: >
+      Draw tiles with a **1** on the back one by one until 7 tiles are on the board. An outlaw (green or orange)
+      goes to the outlaw section, on the empty space with the lowest number (1 to 9). A hazard goes to its own
+      section (flood, drought or rockfall), on the empty space with the lowest number (1 to 4); if its section is
+      full, put it back in the bag and draw another tile.
+
+  - id: job-market
+    title: Job market
+    text: >
+      Draw tiles with a **2** on the back (all workers) and fill the job market: in the top row, start on the
+      space under the sign of your player count and go right; then go on in the second row, again from your player
+      count column. The last tile is the one just left of the job market token, so there are 3, 5 or 7 workers.
+      Solo: fill it as for 2 players.
+
+  - id: foresight
+    title: Foresight spaces
+    text: >
+      Fill the 6 foresight spaces of Kansas City face up: 2 tiles with a **1** on the back on the two spaces marked
+      1, 2 tiles with a **2** on the spaces marked 2 and 2 tiles with a **3** on the spaces marked 3.
+
+  - id: simmental-choice
+    title: Simmental variant
+    text: Decide whether you play with the orange Simmental cattle cards (rulebook p. 19).
+    choose: { pool: simmental, count: 1 }
+
+  - id: cattle-market
+    title: Cattle market
+    text: >
+      Shuffle the 36 market cattle cards into a face-down stack below the lower left of the board. Draw **7 cards
+      with 1 or 2 players, 10 with 3, 13 with 4** and lay them face up below the board as an overlapping row sorted
+      by colour: yellow, red, blue, brown, purple.
+    when: { picked: { simmental-choice: [no-simmental] } }
+
+  - id: cattle-market-simmental
+    title: Cattle market
+    text: >
+      Shuffle the 8 Simmental Calf cards (stage 1) with the 36 market cattle cards into a face-down stack below the
+      lower left of the board and cover the cattle market area with the Simmental market tile. Draw **9 cards with 1
+      or 2 players, 12 with 3, 15 with 4** and lay them face up below the board as an overlapping row: orange cards
+      first, then yellow, red, blue, brown, purple. Put the Simmental Heifer (stage 2) and Cow (stage 3) cards in two
+      stacks near Kansas City.
+    when: { picked: { simmental-choice: [with-simmental] } }
+
+  - id: objectives
+    title: Objective cards
+    text: >
+      Shuffle the 24 objective cards into a face-down stack to the right of the board and reveal 4 of them in a
+      column below it: the general objective display.
+
+  - id: bank
+    title: Bank
+    text: "Put the coins and the exchange tokens within reach: this is the bank."
+
+  - id: player-boards
+    title: Player boards
+    text: Each player picks a colour and takes the matching player board.
+
+  - id: player-count-tiles
+    title: Player count tiles
+    text: >
+      With 2 or 3 players (and in solo, as for 2 players), each player turns the player count tile of their colour
+      to the side of the player count and covers phase A of their board with it. With 4 players, no tile is used.
+    when: { players: { max: 3 } }
+
+  - id: private-buildings
+    title: Private buildings
+    text: >
+      Each player takes their 12 private building tiles and lays them out above their player board in ascending
+      order of builders. Every player uses the same side of each tile, and nobody may flip one during the game.
+    choose: { pool: building-sides, count: 1 }
+
+  - id: private-buildings-rttn
+    title: New private buildings
+    text: Each player adds the expansion's private building tiles of their colour, with the same sides as everyone.
+    when: { expansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: player-pieces
+    title: Player pieces
+    text: >
+      Each player covers the 14 coloured disc spaces of their board with their 14 discs (the 2 grey spaces at the top
+      left stay empty), puts their engine on the starting space of the railroad track (the red building), their
+      certificate marker on the top space of their certificate track (next to 0) and keeps their herder next to
+      their board for now.
+
+  - id: auxiliary-add-on
+    title: Branchlets
+    text: >
+      Each player places their auxiliary add-on below the left of their player board, puts their extra disc on its
+      coloured disc space and 3 branchlets on each of its 5 bell spaces (15 in all).
+    when: { expansion: great-western-trail-second-edition-rails-to-the-north-2022 }
+
+  - id: herd
+    title: Herd deck
+    text: >
+      Each player shuffles the 14 player cattle cards marked with the star of their colour into a face-down draw
+      stack to the left of their board.
+
+  - id: starting-objectives
+    title: Starting objectives
+    text: >
+      Shuffle the 4 starting objective cards, deal one face up to each player below their board (the start of
+      their personal objective area) and return the others to the box.
+
+  - id: solo-difficulty
+    title: "Solo: difficulty"
+    text: Choose how hard Sam plays (you can also move his first delivery closer to Kansas City or New York).
+    choose: { pool: sam-difficulty, count: 1 }
+    when: { players: { max: 1 } }
+
+  - id: sam-board
+    title: "Solo: Sam's board"
+    text: >
+      Pick a colour for Sam and take **Sam's board** instead of a player board: no player count tile, no cattle
+      cards. Put his 14 discs and 12 private building tiles, **b-side** up whatever side you play, next to it as his
+      supply. Reveal the set-aside worker and put it on the leftmost free space of its row on Sam's board.
+      Place his engine on the starting space of the railroad track and his herder on the horseman space.
+    when: { players: { max: 1 } }
+
+  - id: sam-hard-workers
+    title: "Solo: Sam's extra workers"
+    text: Take one cowboy, one builder and one engineer from the tiles with a **2** on the back and add them to Sam's board.
+    when: { players: { max: 1 }, picked: { solo-difficulty: [hard] } }
+
+  - id: sam-specialization
+    title: "Solo: specialization"
+    text: >
+      Slide the specialization tile on the left of Sam's board, next to the row where he has the most workers: this
+      is his specialization.
+    when: { players: { max: 1 } }
+
+  - id: sam-deck
+    title: "Solo: Sam's deck"
+    text: >
+      Shuffle Sam's 15 cards into a face-down deck next to his board (or use the Solo tab of this app). Deal Sam a
+      starting objective card face down. Sam gets no money, no exchange token and no hand.
+    when: { players: { max: 1 } }
+
+  - id: sam-easy-deck
+    title: "Solo: easy deck"
+    text: Return Sam's cards #13, #14 and #15 to the box. In the app's deck, skip these cards when they come up.
+    when: { players: { max: 1 }, picked: { solo-difficulty: [easy] } }
+
+  - id: start-money
+    title: Starting player, money and cards
+    text: >
+      Choose a starting player; the others follow clockwise. Each player takes 1 exchange token, and: 1st player
+      **6 $ and 4 cards**, 2nd **7 $ and 5 cards**, 3rd **8 $ and 6 cards**, 4th **9 $ and 7 cards**. Solo: you
+      start, with 6 $, 4 cards and 1 exchange token.
+
+  - id: first-turn
+    title: First turn
+    text: >
+      At the start of your first turn, discard down to 4 cards. Then put your herder on any neutral building (other
+      herders may already be there) and go straight to phase B.

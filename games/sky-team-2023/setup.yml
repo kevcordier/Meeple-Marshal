@@ -1,0 +1,46 @@
+# Basic game (YUL Montréal). Flight Log scenarios swap the Approach Track and add modules: see the rules.
+pools: {}
+
+steps:
+  - id: scenario
+    title: Choose the scenario
+    text: >
+      For your first flight, land at **YUL Montréal-Trudeau** with the basic rules below. Once you have landed
+      there, open the **Flight Log** and pick a scenario: it tells you which Approach Track to use, which modules
+      to add and how many Special Ability cards to take (see the rules chapter *Flight Log*).
+  - id: scenario-turbulence
+    title: Turbulence scenarios
+    text: >
+      The Turbulence scenario cards (Cape Town, Sydney, Beijing, Kyiv, Azores, Warsaw, Sint Maarten…) bring their
+      own Approach and Altitude Tracks and may use the Alarms, Altitudes, Total Trust and Altitude 5000 modules
+      (see the rules chapter *Turbulence*).
+    when: { expansion: sky-team-turbulence-2024 }
+  - id: control-panel
+    title: Control Panel
+    text: >
+      Put the Control Panel between you, ideally side by side on the same side of the table. The **Axis arrow**
+      points at the black triangle at the top, and every **Switch** covers its green light.
+  - id: markers
+    title: Speed and brakes
+    text: >
+      On the Speed Gauge, put the **blue Aerodynamics marker** between 4 and 5 and the **orange** one between
+      8 and 9. Put the red **Brake marker** left of the 2 on the Brake track.
+  - id: roles
+    title: Pilot and Co-Pilot
+    text: >
+      The player on the blue side is the **Pilot** and takes the 4 blue dice; the player on the orange side is
+      the **Co-Pilot** and takes the 4 orange dice. Each player takes a screen.
+  - id: altitude
+    title: Altitude Track
+    text: >
+      Slide the Altitude Track (green/yellow side) into the top-right slot until **6000** shows in the window:
+      this is your Current Altitude. Put a **Reroll token** on each Reroll icon of the track.
+  - id: approach
+    title: Approach Track
+    text: >
+      Slide the **YUL Montréal** Approach Track (or your scenario's track) into the top-left slot until the cloud
+      shows in the window: this is your Current Position. On each space, put as many **Airplane tokens** as it
+      shows Traffic icons.
+  - id: coffee
+    title: Coffee reserve
+    text: Put the Coffee tokens next to the board as a reserve (not on the board).

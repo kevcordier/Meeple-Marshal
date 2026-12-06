@@ -1,0 +1,304 @@
+# Spanish translation: texts only, keyed by the ids of the English files. Merged over the first edition's
+# i18n/es.yml: only new or changed texts are here; `null` removes a first-edition id that no longer exists.
+# Translated rules: rules/es/*.md.
+
+name: "Great Western Trail: Segunda Edición"
+description: >
+  El Great Western Trail revisado: lleva tu rebaño hasta Kansas City, contrata vaqueros, constructores e ingenieros,
+  cobra recompensas por forajidos y envía tu ganado en tren hasta Nueva York. Incluye ganado Simmental, fichas de
+  intercambio y un modo en solitario contra Sam. De Alexander Pfister (eggertspiele, 2021).
+
+expansions:
+  great-western-trail-rails-to-the-north-2018: null
+  super-power-2019: null
+  great-western-trail-second-edition-rails-to-the-north-2022: "Great Western Trail Segunda Edición: Rails to the North"
+
+setup:
+  pools:
+    simmental:
+      no-simmental: { name: Sin Simmental, description: "Devuelve a la caja las 24 cartas de ganado Simmental naranjas y la loseta de mercado Simmental." }
+      with-simmental: { name: Variante Simmental, description: "El ganado Simmental naranja entra en el mercado y puede mejorarse en Kansas City." }
+    sam-difficulty:
+      easy: { name: Fácil, description: "Las cartas #13, #14 y #15 de Sam vuelven a la caja. Primera entrega de Sam: Bloomington." }
+      medium: { name: Media, description: "Sin cambios. Primera entrega de Sam: Bloomington." }
+      hard: { name: Difícil, description: "Sam empieza con un vaquero, un constructor y un ingeniero más. Primera entrega de Sam: Peoria." }
+
+  steps:
+    exchange-tokens: null
+    super-power: null
+    medium-towns:
+      title: Pueblos medianos
+      text: >
+        Baraja boca abajo las losetas de pueblo mediano, coloca una boca arriba al azar en cada espacio de pueblo mediano
+        del tablero de expansión y devuelve las demás a la caja.
+    station-masters:
+      title: Jefes de estación
+      text: >
+        Baraja las 9 losetas de jefe de estación, coloca una boca arriba al azar en cada uno de los 5 espacios de jefe de
+        estación y devuelve las otras 4 a la caja.
+    station-masters-rttn:
+      title: Jefes de estación
+      text: >
+        Baraja las losetas de jefe de estación de la expansión con las 9 del juego base. Coloca una boca arriba en cada
+        espacio de jefe de estación del tablero de juego y del tablero de expansión, y deja las restantes boca arriba a
+        la derecha de New York City.
+    kansas-city-supply:
+      title: Reserva de Kansas City
+      text: >
+        Pon boca abajo las 54 losetas de trabajador, 22 de forajido y 18 de peligro, sepáralas según el número de su
+        dorso (1, 2 y 3) y mete cada grupo en su bolsa. Coloca las 3 bolsas junto a Kansas City: es la reserva de Kansas
+        City.
+    sam-worker:
+      title: "Solitario: el trabajador de Sam"
+      text: Saca al azar de su bolsa una loseta con un **2** en el dorso y déjala junto al tablero, sin mirarla.
+    first-tiles:
+      title: Forajidos y peligros
+      text: >
+        Saca una a una losetas con un **1** en el dorso hasta tener 7 en el tablero. Un forajido (verde o naranja) va a
+        la sección de forajidos, en el espacio vacío de número más bajo (1 a 9). Un peligro va a su sección (inundación,
+        sequía o desprendimiento), en el espacio vacío de número más bajo (1 a 4); si su sección está llena, devuélvelo a
+        la bolsa y saca otra loseta.
+    job-market:
+      title: Mercado de trabajo
+      text: >
+        Saca losetas con un **2** en el dorso (solo trabajadores) y llena el mercado de trabajo: en la fila superior,
+        empieza en el espacio bajo el símbolo de tu número de jugadores y sigue hacia la derecha; continúa en la segunda
+        fila, de nuevo desde la columna de tu número de jugadores. La última loseta es la que queda justo a la izquierda
+        de la ficha de mercado de trabajo: hay 3, 5 o 7 trabajadores. En solitario, llénalo como para 2 jugadores.
+    simmental-choice:
+      title: Variante Simmental
+      text: Decide si juegas con las cartas de ganado Simmental naranjas (reglamento p. 19).
+    cattle-market:
+      title: Mercado de ganado
+      text: >
+        Baraja las 36 cartas de ganado de mercado en un mazo boca abajo bajo la esquina inferior izquierda del tablero.
+        Roba **7 cartas con 1 o 2 jugadores, 10 con 3, 13 con 4** y colócalas boca arriba bajo el tablero en una fila
+        solapada, ordenadas por color: amarillo, rojo, azul, marrón, morado.
+    cattle-market-simmental:
+      title: Mercado de ganado
+      text: >
+        Baraja los 8 Terneros Simmental (nivel 1) con las 36 cartas de ganado de mercado en un mazo boca abajo bajo la
+        esquina inferior izquierda del tablero y cubre la zona del mercado de ganado con la loseta de mercado Simmental.
+        Roba **9 cartas con 1 o 2 jugadores, 12 con 3, 15 con 4** y colócalas boca arriba bajo el tablero: primero las
+        naranjas, luego amarillo, rojo, azul, marrón, morado. Deja las Novillas (nivel 2) y las Vacas (nivel 3) Simmental
+        en dos mazos cerca de Kansas City.
+    bank:
+      title: Banco
+      text: "Deja las monedas y las fichas de intercambio al alcance de todos: es el banco."
+    player-count-tiles:
+      title: Losetas de número de jugadores
+      text: >
+        Con 2 o 3 jugadores (y en solitario, como con 2), cada jugador gira la loseta de número de jugadores de su color
+        por la cara del número de jugadores y cubre con ella la fase A de su tablero. Con 4 jugadores no se usa ninguna.
+    private-buildings:
+      title: Edificios privados
+      text: >
+        Cada jugador toma sus 12 losetas de edificio privado y las coloca sobre su tablero por número creciente de
+        constructores. Todos usan la misma cara de cada loseta, y nadie puede girar ninguna durante la partida.
+    private-buildings-rttn:
+      title: Nuevos edificios privados
+      text: Cada jugador añade las losetas de edificio privado de la expansión de su color, con las mismas caras que los demás.
+    player-pieces:
+      title: Piezas de los jugadores
+      text: >
+        Cada jugador cubre los 14 espacios de disco de color de su tablero con sus 14 discos (los 2 espacios grises de
+        arriba a la izquierda quedan vacíos), coloca su locomotora en el espacio inicial de la vía férrea (el edificio
+        rojo), su marcador de certificados en el espacio superior de su track de certificados (junto al 0) y deja por
+        ahora su ganadero junto a su tablero.
+    auxiliary-add-on:
+      title: Ramales
+      text: >
+        Cada jugador coloca su ampliación auxiliar abajo a la izquierda de su tablero, pone su disco adicional en su
+        espacio de disco de color y 3 ramales en cada uno de sus 5 espacios de campana (15 en total).
+    herd:
+      title: Mazo de ganado
+      text: >
+        Cada jugador baraja las 14 cartas de ganado inicial con la estrella de su color en un mazo de robo boca abajo a
+        la izquierda de su tablero.
+    solo-difficulty:
+      title: "Solitario: dificultad"
+      text: Elige con qué fuerza juega Sam (también puedes acercar su primera entrega a Kansas City o a Nueva York).
+    sam-board:
+      title: "Solitario: el tablero de Sam"
+      text: >
+        Elige un color para Sam y toma el **tablero de Sam** en lugar de un tablero de jugador: sin loseta de número de
+        jugadores ni cartas de ganado. Deja a su lado sus 14 discos y sus 12 losetas de edificio privado por la **cara
+        b**, sea cual sea la cara que juegues: es su reserva. Revela el trabajador apartado y colócalo en el espacio
+        libre más a la izquierda de su fila en el tablero de Sam. Coloca su locomotora en el espacio inicial de la vía
+        férrea y su ganadero en el espacio del jinete.
+    sam-hard-workers:
+      title: "Solitario: trabajadores extra de Sam"
+      text: Toma un vaquero, un constructor y un ingeniero de las losetas con un **2** en el dorso y añádelos al tablero de Sam.
+    sam-specialization:
+      title: "Solitario: especialización"
+      text: >
+        Coloca la loseta de especialización a la izquierda del tablero de Sam, junto a la fila con más trabajadores: es
+        su especialización.
+    sam-deck:
+      title: "Solitario: el mazo de Sam"
+      text: >
+        Baraja las 15 cartas de Sam en un mazo boca abajo junto a su tablero (o usa la pestaña Solitario de la app). Da a
+        Sam una carta de objetivo inicial boca abajo. Sam no tiene dinero, ni ficha de intercambio, ni mano.
+    sam-easy-deck:
+      title: "Solitario: mazo fácil"
+      text: Devuelve las cartas #13, #14 y #15 de Sam a la caja. En el mazo de la app, sáltate estas cartas cuando salgan.
+    start-money:
+      title: Jugador inicial, dinero y cartas
+      text: >
+        Elegid un jugador inicial; los demás siguen en el sentido de las agujas del reloj. Cada uno toma 1 ficha de
+        intercambio y: 1.º jugador **6 $ y 4 cartas**, 2.º **7 $ y 5 cartas**, 3.º **8 $ y 6 cartas**, 4.º **9 $ y 7
+        cartas**. En solitario, empiezas tú, con 6 $, 4 cartas y 1 ficha de intercambio.
+    first-turn:
+      title: Primer turno
+      text: >
+        Al empezar tu primer turno, descarta hasta quedarte con 4 cartas. Luego coloca tu ganadero en cualquier edificio
+        neutral (puede haber otros ganaderos) y pasa directamente a la fase B.
+
+score:
+  categories:
+    money: { label: Dinero, hint: "1 punto por cada 5 dólares que tengas (redondeando hacia abajo). Sam no puntúa." }
+    cities:
+      label: Ciudades
+      hint: >
+        Puntos desbloqueados por tus discos en los escudos de ciudad, menos los negativos (puede ser negativo): -6 por
+        disco en Kansas City. Una flecha verde solo cuenta con tus discos en los dos escudos que la rodean.
+    objectives:
+      label: Cartas de objetivo
+      hint: >
+        Las cartas cumplidas puntúan sus puntos; las no cumplidas de tu zona de objetivos pierden los suyos. Cada tarea
+        cumplida cuenta solo para una carta. Las cartas de objetivo que sigan en tu mazo solo puntúan si así lo eliges.
+        Sam puntúa todas las suyas como cumplidas.
+    station-masters: { label: Losetas de jefe de estación, hint: "Puntos de las tareas de final de partida de tus losetas de jefe de estación. Sam no puntúa." }
+    disc-space: { label: Espacio de disco liberado, hint: "1 si liberaste el espacio de disco del límite de pasos que muestra 3 puntos de victoria: 3 puntos. Sam no puntúa." }
+
+play:
+  turn:
+    move:
+      title: "A. Mueve a tu ganadero"
+      text: >
+        Avanza de 1 paso hasta tu límite de pasos siguiendo las flechas (cada loseta de la ruta es un paso, los espacios
+        vacíos son gratis). Detente en Kansas City. Paga las manos de cada lugar que cruces o alcances (al banco o al
+        dueño de un edificio): paga lo que puedas y sigue. Primer turno: descarta hasta 4 cartas, sal de cualquier
+        edificio neutral y pasa a la fase B.
+    fees-solo:
+      title: "Solitario: las manos de Sam"
+      text: >
+        Las manos de los edificios de Sam se pagan al banco. Cuando Sam pasa por uno de tus edificios con manos, tomas
+        el importe del banco.
+    use-location:
+      title: "B. Usa el lugar"
+      text: >
+        En un edificio neutral o uno tuyo: usa cada una de sus acciones locales una vez, en cualquier orden, **o** una
+        sola acción auxiliar simple. En el edificio de otro jugador, un peligro o un forajido: solo una acción auxiliar
+        simple. Las cartas de objetivo se juegan antes de la fase A o antes/después de cualquier acción de la fase B.
+    kansas-city:
+      title: Kansas City
+      text: >
+        En orden: **previsión 1, 2 y 3** (mueve una de las dos losetas de cada pareja a su sección); **ingresos** (revela
+        tu mano, suma los valores de cada raza distinta, añade certificados); **entrega** (coloca un disco en una ciudad
+        de valor no superior a tus ingresos, paga el transporte). Luego descarta tu mano, vuelve tu ganadero al inicio
+        de la ruta y rellena los espacios de previsión.
+    simmental-upgrade:
+      title: "Variante Simmental: mejora"
+      text: >
+        Tras cobrar tus ingresos, antes de descartar: cambia los Terneros Simmental de tu mano por Novillas, y luego las
+        Novillas de tu mano por Vacas (cartas nuevas a tu descarte, las viejas fuera del juego). Solo una carta naranja
+        cuenta en tu valor de cría.
+    kansas-city-solo:
+      title: "Solitario: Kansas City"
+      text: >
+        Desliza las losetas de previsión restantes a los espacios inferiores antes de rellenar los superiores. Sam toma
+        siempre la loseta inferior de cada pareja, se salta los ingresos y entrega en la siguiente ciudad de valor
+        superior (primero Bloomington o Peoria, y al final Nueva York una y otra vez).
+    game-end:
+      title: Final de la partida
+      text: >
+        Cuando un trabajador llena el último espacio del mercado de trabajo, la ficha sale del mercado por la flecha
+        verde: ese jugador se la queda (2 puntos) y termina su turno. Cada uno de los demás juega un último turno (no se
+        pueden tomar trabajadores en Kansas City) y se puntúa.
+
+  actions:
+    teepee: null
+    secret-shortcut: null
+    build: { title: Colocar un edificio privado, tag: Edificio, text: "Ten tantos constructores como pida la loseta y paga 2 $ por constructor (1 $ mediante la fila de constructores). O sustituye uno de tus edificios: paga solo la diferencia." }
+    buy-cattle: { title: Comprar ganado, tag: Edificio, text: "Usa vaqueros y dinero según la tabla de precios; las cartas compradas van a tu descarte. Un vaquero sin usar puede añadir 2 cartas al mercado. Ternero Simmental: 8 $ con 1 vaquero, 5 $ con 2." }
+    bounty: { title: Cobrar recompensa por forajidos, tag: Edificio, text: "Toma la loseta de forajido que elijas y gana su bonificación: dólares o una ficha de intercambio." }
+    aux-engine: { title: "Auxiliar: locomotora", tag: Auxiliar, text: "Paga 1 $, locomotora 1 espacio adelante (doble: 2 $, hasta 2 espacios)." }
+    aux-trim: { title: "Auxiliar: retirar cartas", tag: Auxiliar, text: "Locomotora 1 espacio atrás, gana 1 $, retira del juego 1 carta de tu mano (doble: 2 atrás, 2 $, 2 cartas)." }
+    exchange-token: { title: Ficha de intercambio, tag: En cualquier momento, text: "Devuélvela al banco: roba hasta 2 cartas y luego descarta otras tantas. Se puede usar incluso en mitad de una acción o en el turno de otro jugador." }
+
+automa:
+  name: Sam
+  intro: >
+    Roba una carta en cada turno de Sam. Primero mueve el ganadero de Sam los pasos indicados en la carta física
+    correspondiente (siempre de 1 a 5; el camino más corto, luego el más barato, luego el que menos te pague), y después
+    realiza la acción; dónde se detiene no importa. Si llega a Kansas City, primero la acción y luego su entrega. Sam no
+    tiene dinero, ni mano, ni fichas de intercambio; el ganado y las cartas de objetivo que toma van boca abajo sobre
+    su objetivo inicial. **Fácil**: sáltate las cartas #13, #14 y #15 (roba la siguiente).
+  cards:
+    hire-cheapest:
+      title: "#1 o #2 – Contratar al trabajador más barato"
+      text: >
+        Para la carta cuyo icono de contratación muestra la moneda **<**. Sam contrata gratis al trabajador más barato
+        fuera de la fila de la ficha de mercado de trabajo; empate: su especialización, luego el de más a la izquierda en
+        la fila más alta. Va al espacio libre más a la izquierda de su fila en el tablero de Sam. Si Sam tiene ahora más
+        trabajadores de otro tipo que de su especialización, mueve la loseta de especialización.
+    hire-specialist:
+      title: "#1 o #2 – Contratar a un especialista"
+      text: >
+        Para la carta cuyo icono de contratación muestra la **estrella**. Sam contrata gratis a un trabajador de su
+        especialización (si no, de su siguiente tipo más numeroso), fuera de la fila de la ficha de mercado de trabajo;
+        empate: el más barato, luego el de más a la izquierda en la fila más alta. Si ahora tiene más trabajadores de
+        otro tipo, mueve la loseta de especialización.
+    buy-cattle-3:
+      title: "#3 – Comprar ganado"
+      text: &buy >
+        Con hasta **8 $** y sus vaqueros, Sam compra el ganado que vale más puntos de victoria (empate: la carta que más
+        vale). Nunca compra Simmental. Si no puede comprar nada, usa sus vaqueros uno a uno para añadir 2 cartas del mazo
+        al mercado hasta poder comprar. Cada vaquero sobrante añade 2 cartas al mercado.
+    build-4:
+      title: "#4 – Colocar un edificio"
+      text: &build >
+        Sam coloca un edificio por la cara b en el siguiente espacio de edificio vacío sin acción de riesgo delante de tu
+        ganadero (desde el inicio de la ruta si no hay ninguno): el que usa más constructores de los que tiene, con
+        preferencia por los que tienen manos. Si no le queda ninguno, sustituye uno de sus edificios por otro que use el
+        máximo de constructores (primero el que más pide, manteniendo o ganando manos).
+    engine-5:
+      title: "#5 – Mover la locomotora"
+      text: &engine >
+        Mueve la locomotora de Sam como indica la carta (número fijo de espacios, o 1 espacio por ingeniero). Salta tu
+        locomotora, se detiene en la primera estación que alcanza salvo que pueda llegar a la siguiente, y la mejora
+        gratis con un disco de su reserva. La loseta de jefe de estación de allí vuelve a la caja. Al final de la vía:
+        mejora la última estación y retira la locomotora de la vía.
+    engine-6: { title: "#6 – Mover la locomotora", text: *engine }
+    objective-7:
+      title: "#7 – Carta de objetivo"
+      text: >
+        Sam toma boca abajo la carta de objetivo del despliegue más alejada del mazo; contará como cumplida. Desliza las
+        demás alejándolas del mazo y rellena el hueco junto a él.
+    bounty-8: { title: "#8 – Recompensa por forajidos", text: "Sam toma la loseta de forajido del espacio ocupado de número más alto de la sección de forajidos (sin bonificación)." }
+    hazard-9:
+      title: "#9 – Retirar un peligro"
+      text: >
+        Sam toma un peligro de la sección con más losetas (empate: la de mejor loseta): la loseta que vale más puntos.
+        Puntúa con normalidad.
+    buy-cattle-10: { title: "#10 – Comprar ganado", text: *buy }
+    build-11: { title: "#11 – Colocar un edificio", text: *build }
+    engine-12: { title: "#12 – Mover la locomotora", text: *engine }
+    cattle-13:
+      title: "#13 – Ganado (1 paso por especialista)"
+      text: >
+        El ganadero de Sam avanza 1 paso por trabajador de su especialización (1 a 5). **Especialista en vaqueros**: Sam
+        añade primero gratis 2 cartas del mazo al mercado y luego compra ganado como siempre (hasta 8 $). **Si no**: toma
+        gratis la carta de ganado de valor 3 con más puntos, si la hay.
+    build-14:
+      title: "#14 – Colocar un edificio"
+      text: >
+        **Especialista en constructores**: como la #4. **Si no**: Sam coloca un edificio nuevo que solo pida un
+        constructor; si no le queda ninguno, sustituye uno de sus edificios usando solo 1 constructor, con las
+        prioridades habituales.
+    engine-15:
+      title: "#15 – Mover la locomotora"
+      text: >
+        **Especialista en ingenieros**: la locomotora de Sam va a la siguiente estación que tu locomotora no bloquee y la
+        mejora. **Si no**: muévela como indica la carta, con las reglas de la #5.

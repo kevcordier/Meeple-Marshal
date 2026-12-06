@@ -1,0 +1,26 @@
+name: Concordia
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 124361
+players: { min: 1, max: 6 }   # base game 2-5; solo with Solitaria; 6 in the Venus team play
+duration: { min: 100, max: 100 }
+age: 13
+solo: true                    # with the Solitaria expansion only
+complexity: medium   # BGG weight 2.98
+melodiceUrl: null
+description: >
+  Merchant dynasties spread across the Roman Empire. Play personality cards from
+  your hand to send colonists along land and sea routes, build trading houses,
+  produce goods and buy new cards; each card also honours a god who rewards your
+  achievements at the end. By Mac Gerdts (PD-Verlag, 2013).
+# Facts from the BGG data of the game (boardgamegeek.com/boardgame/124361/concordia).
+released: 2013
+designers: [Mac Gerdts]
+artists: [Marina Fahrenbach, Mac Gerdts, Dominik Mayer]
+publishers: [PD-Verlag]
+tags: [economic, historical, strategy, hand-management, deck-building, route-building, set-collection, solo]
+relations: []
+expansions:
+  - { slug: concordia-britannia-germania-2014, name: "Concordia: Britannia / Germania", bggId: 165023 }
+  - { slug: concordia-salsa-2015, name: "Concordia: Salsa", bggId: 181084 }
+  - { slug: concordia-venus-expansion-2018, name: "Concordia: Venus (Expansion)", bggId: 262711 }
+  - { slug: concordia-solitaria-2021, name: "Concordia: Solitaria", bggId: 325490 }

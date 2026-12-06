@@ -146,6 +146,32 @@ export function translateAutoma(base: AutomaDef, tr: AutomaTexts | undefined, wh
       options: tie.options.map((o) => ({ ...o, label: tr.tiebreaker?.options?.[o.id] ?? o.label })),
     };
   }
+  if (base.dice && tr.dice) {
+    const trDice = tr.dice;
+    checkIds(`${where}.dice`, base.dice.map((d) => d.id), trDice, warnings);
+    automa.dice = base.dice.map((d) => {
+      const t = trDice[d.id];
+      for (const face of Object.keys(t?.labels ?? {})) {
+        if (!d.faces.includes(face)) warnings.push(`${where}.dice.${d.id}.labels.${face}: the die has no such face`);
+      }
+      return { ...d, name: t?.name ?? d.name, ...((d.labels || t?.labels) && { labels: { ...d.labels, ...t?.labels } }) };
+    });
+  }
+  if (base.reactions && tr.reactions) {
+    const trReactions = tr.reactions;
+    checkIds(`${where}.reactions`, base.reactions.map((r) => r.id), trReactions, warnings);
+    automa.reactions = base.reactions.map((r) => {
+      const { options, ...t } = trReactions[r.id] ?? {};
+      if (r.options) checkIds(`${where}.reactions.${r.id}.options`, r.options.map((o) => o.id), options, warnings);
+      else if (options) warnings.push(`${where}.reactions.${r.id}.options: the reaction has no options`);
+      return {
+        ...r,
+        title: t.title ?? r.title,
+        ...(r.text !== undefined && { text: t.text ?? r.text }),
+        ...(r.options && { options: r.options.map((o) => ({ ...o, ...options?.[o.id] })) }),
+      };
+    });
+  }
   const flip = base.flipDeck;
   const trFlip = tr.flipDeck;
   if (flip && trFlip) {

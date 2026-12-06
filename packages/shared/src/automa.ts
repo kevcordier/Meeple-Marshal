@@ -142,3 +142,17 @@ export function flipDeckNewRound(
   const discard = reshuffle ? {} : { ...state.discard };
   return { deck, discard, counters, round: state.round + 1, turn: 0, endAnnounced: false };
 }
+
+/** One roll of a reaction-table automa's die: the face id (labels are resolved by the caller). */
+export interface DieRoll {
+  die: string;
+  face: string;
+}
+
+/** Rolls the dice `ids` (in order) among `dice`; an unknown id is skipped. Injectable random generator. */
+export function rollDice(dice: { id: string; faces: string[] }[], ids: string[], rng: () => number): DieRoll[] {
+  return ids.flatMap((id) => {
+    const die = dice.find((d) => d.id === id);
+    return die ? [{ die: id, face: die.faces[Math.floor(rng() * die.faces.length)] }] : [];
+  });
+}

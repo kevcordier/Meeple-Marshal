@@ -1,0 +1,147 @@
+name: Sky Team
+description: >
+  Un jeu coopératif à deux où un Pilote et un Copilote posent ensemble un avion de ligne. À chaque manche,
+  lancez vos dés en secret puis placez-les sans parler pour garder le cap, gérer la vitesse, dégager le trafic
+  et sortir volets, train d'atterrissage et freins. De Luc Rémond (Le Scorpion Masqué, 2023).
+expansions:
+  sky-team-turbulence-2024: "Sky Team : Turbulences"
+setup:
+  steps:
+    scenario:
+      title: Choisir le scénario
+      text: >
+        Pour votre premier vol, atterrissez à **YUL Montréal-Trudeau** avec les règles de base ci-dessous. Une fois
+        cet atterrissage réussi, ouvrez le **Carnet de vol** et choisissez un scénario : il indique la piste
+        d'approche, les modules à ajouter et le nombre de cartes Capacité spéciale (voir le chapitre *Carnet de vol*).
+    scenario-turbulence:
+      title: Scénarios Turbulences
+      text: >
+        Les cartes scénario de Turbulences (Le Cap, Sydney, Pékin, Kyiv, Açores, Varsovie, Saint-Martin…) ont
+        leurs propres pistes d'approche et d'altitude et peuvent utiliser les modules Alarmes, Altitudes,
+        Confiance totale et Altitude 5000 (voir le chapitre *Turbulences*).
+    control-panel:
+      title: Tableau de bord
+      text: >
+        Placez le tableau de bord entre vous, idéalement côte à côte du même côté de la table. La **flèche de
+        l'Axe** pointe vers le triangle noir en haut et chaque **interrupteur** cache son voyant vert.
+    markers:
+      title: Vitesse et freins
+      text: >
+        Sur le compteur de vitesse, placez le **marqueur d'aérodynamisme bleu** entre 4 et 5 et l'**orange**
+        entre 8 et 9. Placez le **marqueur de freinage** rouge à gauche du 2 de la piste des freins.
+    roles:
+      title: Pilote et Copilote
+      text: >
+        Le joueur côté bleu est le **Pilote** et prend les 4 dés bleus ; le joueur côté orange est le
+        **Copilote** et prend les 4 dés orange. Chacun prend un paravent.
+    altitude:
+      title: Piste d'altitude
+      text: >
+        Glissez la piste d'altitude (face verte/jaune) dans la fente en haut à droite jusqu'à voir **6000** dans
+        la fenêtre : c'est votre altitude actuelle. Placez un **jeton Relance** sur chaque icône Relance.
+    approach:
+      title: Piste d'approche
+      text: >
+        Glissez la piste d'approche **YUL Montréal** (ou celle du scénario) dans la fente en haut à gauche
+        jusqu'à voir le nuage dans la fenêtre : c'est votre position actuelle. Sur chaque case, placez autant de
+        **jetons Avion** qu'elle montre d'icônes Trafic.
+    coffee:
+      title: Réserve de café
+      text: Placez les jetons Café à côté du plateau, en réserve (pas sur le plateau).
+score:
+  categories:
+    landed:
+      label: Atterrissage réussi
+      hint: >
+        1 si vous avez atterri sans encombre (plus de trafic, volets et train tous verts, Axe à l'horizontale,
+        vitesse inférieure au marqueur de freinage), 0 en cas de crash ou de règle qui fait perdre la partie.
+  tiebreakRule: >
+    Sky Team est coopératif : les deux pilotes partagent le même résultat, il n'y a pas d'égalité à départager.
+play:
+  turn:
+    briefing:
+      title: Briefing
+      text: >
+        Parlez stratégie avant de lancer (« il faut dégager cet avion », « avançons de 2 cases »), mais **jamais
+        des valeurs de dés ni de l'endroit où poser tel chiffre**.
+    roll:
+      title: Lancer en secret
+      text: >
+        Chaque pilote lance ses 4 dés derrière son paravent. Dès lors, **silence** jusqu'à ce que les 8 dés
+        soient posés (sauf pour signaler une erreur de règle). Si un jeton Relance est sur l'altitude actuelle,
+        prenez-le dans votre réserve.
+    alarms:
+      title: Alarmes
+      text: >
+        Si un symbole Alarme est dans la fenêtre de position actuelle, retournez face visible un jeton Alarme :
+        son action est désactivée jusqu'à sa réinitialisation.
+    place:
+      title: Placer les dés à tour de rôle
+      text: >
+        En commençant par le joueur désigné par la flèche d'altitude, posez à tour de rôle **un dé** sur une case
+        libre de votre couleur qui accepte sa valeur. Chaque joueur doit poser un dé sur l'**Axe** et un sur les
+        **Moteurs** à chaque manche.
+    descend:
+      title: Fin de manche
+      text: >
+        Une fois les 8 dés posés : avancez la piste d'altitude d'une case (1 000 pieds) et reprenez vos dés.
+        Aéroport en position mais pas encore l'altitude de l'avion : attente, évitez d'avancer. Altitude de
+        l'avion atteinte avant l'aéroport : vous vous écrasez.
+    landing:
+      title: Dernière manche
+      text: >
+        Aéroport en position actuelle **et** icône avion en altitude actuelle : cette manche est l'atterrissage.
+        Comparez la somme des moteurs au **marqueur de freinage** au lieu des marqueurs d'aérodynamisme. Vous
+        gagnez s'il ne reste aucun jeton Avion, si volets et train sont tous verts, si l'Axe est à l'horizontale
+        et si votre vitesse est inférieure au marqueur de freinage.
+  actions:
+    axis:
+      title: Axe
+      tag: Obligatoire
+      text: >
+        Une fois les deux dés posés, inclinez l'avion de leur différence vers le dé le plus fort (pas de remise
+        à zéro entre les manches). Atteindre un ✕ : vrille, vous perdez.
+    engines:
+      title: Moteurs
+      tag: Obligatoire
+      text: >
+        Une fois les deux dés posés, additionnez-les : sous le marqueur bleu, restez ; entre les marqueurs,
+        avancez d'1 case ; au-dessus du marqueur orange, de 2. Avancer depuis une case avec du trafic est une
+        collision ; dépasser l'aéroport, une sortie de piste : défaite.
+    radio:
+      title: Radio
+      text: >
+        Pilote 1 case, Copilote 2. Retirez un jeton Avion de la case située aussi loin que la valeur du dé (un 1
+        vise la position actuelle).
+    landing-gear:
+      title: Train d'atterrissage
+      tag: Pilote
+      text: >
+        Posez la valeur demandée, passez l'interrupteur au vert et avancez le marqueur d'aérodynamisme bleu d'une
+        case. Ordre libre ; une case déjà verte ne fait rien.
+    flaps:
+      title: Volets
+      tag: Copilote
+      text: >
+        Dans l'ordre depuis le haut, posez la valeur demandée, passez l'interrupteur au vert et avancez le
+        marqueur d'aérodynamisme orange d'une case.
+    concentration:
+      title: Concentration
+      text: >
+        N'importe quel dé, n'importe quel joueur : gagnez un jeton Café (3 au plus). En posant un dé, dépensez du
+        café pour modifier sa valeur de ±1 par jeton, entre 1 et 6. Le café est partagé et conservé.
+    brakes:
+      title: Freins
+      tag: Pilote
+      text: >
+        Dans l'ordre 2, 4, 6 : posez la valeur et avancez le marqueur de freinage rouge d'une case. Ne compte qu'à
+        la dernière manche ; le marqueur doit avoir dépassé le 2 pour atterrir.
+    reroll:
+      title: Jeton Relance
+      tag: À tout moment
+      text: Dépensez-le pour que **les deux** pilotes puissent relancer une fois n'importe lesquels de leurs dés cachés.
+    reset-alarm:
+      title: Réinitialiser une alarme
+      text: >
+        Posez un dé de la bonne couleur et de la bonne valeur sur un jeton Alarme visible : retirez le jeton ; le
+        dé reste hors jeu pour cette manche. Les alarmes n'empêchent jamais d'atterrir.

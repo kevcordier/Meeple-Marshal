@@ -1,0 +1,148 @@
+name: Sky Team
+description: >
+  Un juego cooperativo para dos en el que Piloto y Copiloto aterrizan juntos un avión comercial. En cada ronda
+  tiráis los dados en secreto y los colocáis sin hablar para nivelar el avión, controlar la velocidad, despejar
+  el tráfico y desplegar flaps, tren de aterrizaje y frenos. De Luc Rémond (Le Scorpion Masqué, 2023).
+expansions:
+  sky-team-turbulence-2024: "Sky Team: Turbulencias"
+setup:
+  steps:
+    scenario:
+      title: Elegir el escenario
+      text: >
+        En vuestro primer vuelo, aterrizad en **YUL Montréal-Trudeau** con las reglas básicas de abajo. Tras ese
+        aterrizaje, abrid el **Cuaderno de vuelo** y elegid un escenario: indica la pista de aproximación, los
+        módulos y cuántas cartas de Habilidad especial usar (ver el capítulo *Cuaderno de vuelo*).
+    scenario-turbulence:
+      title: Escenarios de Turbulencias
+      text: >
+        Las cartas de escenario de Turbulencias (Ciudad del Cabo, Sídney, Pekín, Kiev, Azores, Varsovia, San
+        Martín…) traen sus propias pistas de aproximación y de altitud y pueden usar los módulos Alarmas,
+        Altitudes, Confianza total y Altitud 5000 (ver el capítulo *Turbulencias*).
+    control-panel:
+      title: Panel de control
+      text: >
+        Colocad el panel de control entre vosotros, idealmente sentados uno al lado del otro. La **flecha del
+        Eje** apunta al triángulo negro de arriba y cada **interruptor** tapa su luz verde.
+    markers:
+      title: Velocidad y frenos
+      text: >
+        En el indicador de velocidad, poned el **marcador de aerodinámica azul** entre 4 y 5 y el **naranja**
+        entre 8 y 9. Poned el **marcador de frenos** rojo a la izquierda del 2 del track de frenos.
+    roles:
+      title: Piloto y Copiloto
+      text: >
+        Quien está en el lado azul es el **Piloto** y toma los 4 dados azules; quien está en el lado naranja es el
+        **Copiloto** y toma los 4 dados naranjas. Cada uno toma una pantalla.
+    altitude:
+      title: Track de altitud
+      text: >
+        Introducid el track de altitud (cara verde/amarilla) en la ranura de arriba a la derecha hasta ver
+        **6000** en la ventana: es vuestra altitud actual. Poned una **ficha de Repetición** en cada icono de
+        Repetición.
+    approach:
+      title: Pista de aproximación
+      text: >
+        Introducid la pista de aproximación **YUL Montréal** (o la del escenario) en la ranura de arriba a la
+        izquierda hasta ver la nube en la ventana: es vuestra posición actual. En cada casilla, poned tantas
+        **fichas de Avión** como iconos de Tráfico muestre.
+    coffee:
+      title: Reserva de café
+      text: Dejad las fichas de Café como reserva junto al tablero (no encima).
+score:
+  categories:
+    landed:
+      label: Aterrizaje seguro
+      hint: >
+        1 si habéis aterrizado sin problemas (sin tráfico, flaps y tren en verde, Eje horizontal, velocidad
+        inferior al marcador de frenos), 0 si os estrellasteis o perdisteis por otra regla.
+  tiebreakRule: >
+    Sky Team es cooperativo: ambos pilotos comparten el mismo resultado, no hay empate que resolver.
+play:
+  turn:
+    briefing:
+      title: Briefing
+      text: >
+        Hablad de estrategia antes de tirar («hay que quitar ese avión», «avancemos 2 casillas»), pero **nunca de
+        valores de dados ni de dónde poner un número concreto**.
+    roll:
+      title: Tirar en secreto
+      text: >
+        Cada piloto tira sus 4 dados tras su pantalla. Desde ahora, **silencio** hasta colocar los 8 dados (salvo
+        para señalar un error de reglas). Si hay una ficha de Repetición en la altitud actual, añadidla a vuestra
+        reserva.
+    alarms:
+      title: Alarmas
+      text: >
+        Si hay un símbolo de Alarma en la ventana de posición actual, revelad una ficha de Alarma: su acción queda
+        desactivada hasta que se reinicie.
+    place:
+      title: Colocar dados por turnos
+      text: >
+        Empezando por el jugador que indica la flecha de altitud, colocad por turnos **un dado** en una casilla
+        libre de vuestro color que admita su valor. Cada jugador debe poner un dado en el **Eje** y otro en los
+        **Motores** cada ronda.
+    descend:
+      title: Fin de ronda
+      text: >
+        Con los 8 dados colocados: avanzad el track de altitud una casilla (1000 pies) y recuperad los dados.
+        Aeropuerto en posición pero sin la altitud del avión: espera, intentad no avanzar. Altitud del avión
+        alcanzada antes del aeropuerto: os estrelláis.
+    landing:
+      title: Ronda final
+      text: >
+        Aeropuerto en la posición actual **y** icono del avión en la altitud actual: esta ronda es el aterrizaje.
+        Comparad la suma de los motores con el **marcador de frenos** en vez de con los de aerodinámica. Ganáis si
+        no queda ninguna ficha de Avión, flaps y tren están en verde, el Eje está horizontal y vuestra velocidad
+        es inferior al marcador de frenos.
+  actions:
+    axis:
+      title: Eje
+      tag: Obligatoria
+      text: >
+        Con ambos dados colocados, inclinad el avión según su diferencia hacia el dado mayor (no se reinicia entre
+        rondas). Llegar a una ✕: barrena, perdéis.
+    engines:
+      title: Motores
+      tag: Obligatoria
+      text: >
+        Con ambos dados colocados, sumadlos: por debajo del marcador azul, no avanzáis; entre los marcadores,
+        avanzad 1 casilla; por encima del naranja, 2. Avanzar desde una casilla con tráfico es una colisión;
+        pasar el aeropuerto, salirse de pista: derrota.
+    radio:
+      title: Radio
+      text: >
+        Piloto 1 casilla, Copiloto 2. Quitad una ficha de Avión de la casilla tan lejana como el valor del dado
+        (un 1 es la posición actual).
+    landing-gear:
+      title: Tren de aterrizaje
+      tag: Piloto
+      text: >
+        Colocad el valor exigido, pasad el interruptor a verde y avanzad una casilla el marcador de aerodinámica
+        azul. En cualquier orden; una casilla ya verde no hace nada.
+    flaps:
+      title: Flaps
+      tag: Copiloto
+      text: >
+        En orden desde arriba, colocad el valor exigido, pasad el interruptor a verde y avanzad una casilla el
+        marcador de aerodinámica naranja.
+    concentration:
+      title: Concentración
+      text: >
+        Cualquier dado, cualquier jugador: ganad una ficha de Café (3 como máximo). Al colocar un dado, gastad
+        café para cambiar su valor en ±1 por ficha, entre 1 y 6. El café es compartido y se conserva.
+    brakes:
+      title: Frenos
+      tag: Piloto
+      text: >
+        En orden 2, 4, 6: colocad el valor y avanzad una casilla el marcador de frenos rojo. Solo cuenta en la
+        ronda final; el marcador debe haber pasado el 2 para aterrizar.
+    reroll:
+      title: Ficha de Repetición
+      tag: En cualquier momento
+      text: Gastadla para que **ambos** pilotos puedan volver a tirar una vez cualquiera de sus dados ocultos.
+    reset-alarm:
+      title: Reiniciar una alarma
+      text: >
+        Colocad un dado del color y valor correctos sobre una ficha de Alarma revelada: quitad la ficha; el dado
+        queda fuera esta ronda. Las alarmas nunca impiden aterrizar.

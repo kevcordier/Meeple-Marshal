@@ -1,0 +1,88 @@
+# Solo opponent Sam ("Lonely Are the Brave" booklet, 2021, based on the Garth variant). Each card number maps to
+# an action described in the booklet. The herder steps of cards #1-#9, and which of the two variable movements cards
+# #10-#15 use, are printed only as icons on the physical cards: the texts refer the player to the card.
+# Easy difficulty removes #13-#15: the deck format cannot drop cards per difficulty, so the intro asks to skip them.
+name: Sam
+players: { max: 1 }
+intro: >
+  Draw one card on each of Sam's turns. First move Sam's herder the number of steps shown on the matching physical
+  card (always 1 to 5; shortest path, then cheapest, then the one paying you least), then carry out the action;
+  where his herder stops does not matter. If he reaches Kansas City, do the action, then his delivery. Sam has no
+  money, no hand and no exchange tokens; cattle and objective cards he takes go face down on his starting
+  objective. **Easy**: skip cards #13, #14 and #15 (draw the next card).
+reshuffle: true
+cards:
+  - id: hire-cheapest
+    title: "#1 or #2 – Hire the cheapest worker"
+    text: >
+      Use this text for the card whose hiring icon shows the **<** coin. Sam hires for free the cheapest worker
+      outside the job market token's row; tie: his specialization, then the leftmost in the highest row. It goes on
+      the leftmost free space of its row on Sam's board. If he now has more workers of another type than of his
+      specialization, move the specialization tile.
+  - id: hire-specialist
+    title: "#1 or #2 – Hire a specialist"
+    text: >
+      Use this text for the card whose hiring icon shows the **star**. Sam hires for free a worker of his
+      specialization (else of his next most numerous type), outside the job market token's row; tie: the cheapest,
+      then the leftmost in the highest row. If he now has more workers of another type, move the specialization tile.
+  - id: buy-cattle-3
+    title: "#3 – Buy cattle"
+    text: &buy >
+      With up to **8 $** and his cowboys, Sam buys the cattle worth the most victory points (tie: the card with the
+      most points). He never buys Simmental cattle. If he cannot buy anything, he uses his cowboys one by one to
+      add 2 cards from the stack to the market until he can. Leftover cowboys each add 2 cards to the market.
+  - id: build-4
+    title: "#4 – Place a building"
+    text: &build >
+      Sam places a b-side building on the next empty building space without a risk action ahead of your herder
+      (from the start of the trail if there is none): the one using the most builders he has, preferring buildings
+      with hands. If none is left, he replaces one of his buildings with one using as many builders as possible
+      (the one with most builders first, keeping or gaining hands).
+  - id: engine-5
+    title: "#5 – Move the engine"
+    text: &engine >
+      Move Sam's engine as shown on the card (fixed spaces, or 1 space per engineer). It jumps your engine, stops
+      at the first train station it reaches unless it can reach the next one, and upgrades it for free with a disc
+      from his supply. The station master tile there goes back to the box. At the end of the track: upgrade the last
+      station and take the engine off the track.
+  - id: engine-6
+    title: "#6 – Move the engine"
+    text: *engine
+  - id: objective-7
+    title: "#7 – Objective card"
+    text: >
+      Sam takes the objective card of the display farthest from the stack, face down; it will score as fulfilled.
+      Slide the other cards away from the stack and refill the space next to it.
+  - id: bounty-8
+    title: "#8 – Outlaw bounty"
+    text: Sam takes the outlaw tile on the highest occupied numbered space of the outlaw section (no bonus).
+  - id: hazard-9
+    title: "#9 – Remove a hazard"
+    text: >
+      Sam takes a hazard from the section holding the most tiles (tie: the one with the best single tile): the tile
+      worth the most points. It scores normally.
+  - id: buy-cattle-10
+    title: "#10 – Buy cattle"
+    text: *buy
+  - id: build-11
+    title: "#11 – Place a building"
+    text: *build
+  - id: engine-12
+    title: "#12 – Move the engine"
+    text: *engine
+  - id: cattle-13
+    title: "#13 – Cattle (1 step per specialist worker)"
+    text: >
+      Sam's herder moves 1 step per worker of his specialization (1 to 5). **Cowboy specialist**: Sam first adds 2
+      cards from the stack to the market for free, then buys cattle as usual (up to 8 $). **Otherwise**: he takes
+      for free the value-3 cattle card with the most victory points, if any.
+  - id: build-14
+    title: "#14 – Place a building"
+    text: >
+      **Builder specialist**: as #4. **Otherwise**: Sam places a new building needing a single builder; if he has
+      none left, he replaces one of his buildings using 1 builder only, with the usual priorities.
+  - id: engine-15
+    title: "#15 – Move the engine"
+    text: >
+      **Engineer specialist**: Sam's engine moves to the next train station not blocked by your engine and upgrades
+      it. **Otherwise**: move Sam's engine as shown on the card, with the rules of #5.

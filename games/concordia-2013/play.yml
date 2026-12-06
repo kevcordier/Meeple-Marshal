@@ -1,0 +1,192 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rotateFirstPlayer: false
+
+turn:
+  - id: play-card
+    title: Your turn
+    text: >
+      Play **one personality card** from your hand face up on your discard pile and carry out its action. Only
+      the top card of your pile stays visible. The Tribune brings every played card back to your hand.
+  - id: team-turn
+    title: Team play
+    text: >
+      Your partner then carries out the same card's action for themselves (without playing a card), and the
+      orange marker passes to the next player on the left.
+    when: { expansion: concordia-venus-expansion-2018, players: { min: 4 } }
+  - id: contrarius
+    title: Contrarius reacts
+    text: >
+      After your action, Contrarius carries out the reaction in the light box marked **C** on the card you
+      played (see the Contrarius aids below).
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: praefectus
+    title: Praefectus Magnus
+    text: >
+      Its holder doubles the province bonus (2 goods) when a Prefect makes a province produce, then passes it to
+      the right. Taking the cash bonus does not use it.
+    when: { players: { min: 2 } }
+  - id: game-end
+    title: End of the game
+    text: >
+      Buying the last card of the display or building your 15th house ends the game: take the Concordia card (7
+      VP). Every other player has one last turn, then score the gods.
+
+actions:
+  - id: tribune
+    title: Tribune
+    tag: Card
+    text: >
+      Take all your played cards back into your hand; +1 sestertius per card beyond 3 (Tribune included). You
+      may also add 1 colonist in the capital for 1 food + 1 tool. First Tribune: intermediate scoring, if used.
+  - id: architect
+    title: Architect
+    tag: Card
+    text: >
+      Move your colonists: as many steps as you have colonists on the board, split as you like. Then build
+      houses in cities next to your colonists. Cost: 1 food + 1 sestertius in a brick city; otherwise 1 brick +
+      the city's goods + 2/3/4/5 sestertii (food/tools/wine/cloth), the coins multiplied by the number of houses
+      there after building. Never two of your houses in one city, none in the capital.
+  - id: prefect
+    title: Prefect
+    tag: Card
+    text: >
+      Either flip an active province's bonus marker to its coin side, take its bonus good and every house there
+      produces one good for its owner; or take 1 sestertius per visible coin and flip all markers back.
+  - id: colonist
+    title: Colonist
+    tag: Card
+    text: >
+      Either place new colonists in the capital or in your own cities (1 food + 1 tool each); or take 5
+      sestertii + 1 per colonist of yours on the board.
+  - id: mercator
+    title: Mercator
+    tag: Card
+    text: >
+      Take 3 sestertii (5 with a bought Mercator), then buy and/or sell up to 2 types of goods at the storehouse
+      prices, as many as your storehouse space allows.
+  - id: diplomat
+    title: Diplomat
+    tag: Card
+    text: >
+      Carry out the action of the top card of an opponent's discard pile, unless that card is a Diplomat or a
+      Tribune.
+  - id: senator
+    title: Senator
+    tag: Card
+    text: >
+      Buy up to 2 cards from the display: the goods on the card plus the goods shown under its slot (? = any
+      goods). Slide the cards left and refill to 7.
+  - id: consul
+    title: Consul
+    tag: Card
+    text: Buy 1 card from the display, paying only the goods printed on the card.
+  - id: specialist
+    title: Specialists
+    tag: Card
+    text: Mason, Farmer, Smith, Vintner, Weaver - each of your houses in cities of that goods produces 1 unit.
+  - id: magister
+    title: Magister
+    tag: Venus
+    text: Carry out once more the action of your own top discarded card (not a Senator). Individual play only.
+    when: { expansion: concordia-venus-expansion-2018 }
+  - id: double-choice
+    title: Double choice cards
+    tag: Venus
+    text: >
+      Prefect/Architect, Architect/Mercator, Prefect/Mercator: pick one of the two. In team play, your partner
+      must use the other one.
+    when: { expansion: concordia-venus-expansion-2018 }
+  - id: praetor
+    title: Praetor
+    tag: Venus team
+    text: Like a Senator, but each partner buys at most 1 card; refill the display after both have bought.
+    when: { expansion: concordia-venus-expansion-2018, players: { min: 4 } }
+  - id: proconsul
+    title: Proconsul
+    tag: Venus team
+    text: >
+      Buy 1 card (not a Proconsul) paying only its printed goods; then your partner plays a card of their own,
+      for themselves only (not a Legatus). Refill the display after both.
+    when: { expansion: concordia-venus-expansion-2018, players: { min: 4 } }
+  - id: legatus
+    title: Legatus
+    tag: Venus team
+    text: >
+      Look at your partner's hand and silently suggest a card; they play a card of their choice, carry it out
+      first, then you carry it out too.
+    when: { expansion: concordia-venus-expansion-2018, players: { min: 4 } }
+  - id: forum
+    title: Forum cards
+    tag: Salsa
+    text: >
+      When you play the Tribune, take 1 forum card for free if you have played enough cards (Tribune included):
+      4-5 the first card, 6-7 one of the first 2, 8-9 one of the first 3, 10+ any of the 4. Blue patricians are
+      kept; green citizens are discarded after use. Use as many as you like on your turn, but never between two
+      builds of the same Architect.
+    when: { expansion: concordia-salsa-2015, players: { min: 2 } }
+  - id: salt
+    title: Salt
+    tag: Salsa
+    text: >
+      Salt replaces any goods at any time, but is never bought or sold. A salt city costs 1 tool + 1 wine + 5
+      sestertii (+5 per house already there); it counts for Jupiter and Saturnus, as one goods type of your
+      choice for Minerva, never for Mercurius.
+    when: { expansion: concordia-salsa-2015 }
+  # Solitaria: Contrarius' reactions to the card you played
+  - id: c-prefect
+    title: "Prefect: Contrarius"
+    tag: Contrarius
+    text: >
+      You produced: Contrarius scores 1 VP per house in that province (at least 1; at least 2 with the Prefect
+      with Praefectus Magnus). You took the cash: it scores 2 VP.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-architect
+    title: "Architect: Contrarius"
+    tag: Contrarius
+    text: Roll the blue die; Contrarius takes that card (positions 1-5) from the display, face up. Refill the display.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-mercator
+    title: "Mercator: Contrarius"
+    tag: Contrarius
+    text: >
+      Roll the black die: Contrarius builds a house in a city of that goods. That province then produces (for
+      you only); if it already has, all markers are reactivated, but only if at least 3 show coins.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-senator
+    title: "Senator / Consul: Contrarius"
+    tag: Contrarius
+    text: Roll the white die; Contrarius builds a house in a city of that goods.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-tribune
+    title: "Tribune: Contrarius"
+    tag: Contrarius
+    text: >
+      Contrarius builds a house in a city of its best specialist's goods (Weaver, Vintner, Smith, Farmer, Mason),
+      then rolls the red die: a new colonist in the capital, or the card in display position 1.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-colonist
+    title: "Colonist: Contrarius"
+    tag: Contrarius
+    text: "You placed colonists: roll the red die (colonist in the capital, or display card 1). You took money: it scores 2 VP."
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-specialist
+    title: "Specialist: Contrarius"
+    tag: Contrarius
+    text: Contrarius scores 3 VP.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-diplomat
+    title: "Diplomat: Contrarius"
+    tag: Contrarius
+    text: >
+      You copy a face-up card of Contrarius, then turn it face down (each only once per game). Contrarius reacts
+      as printed on the copied card.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+  - id: c-build
+    title: Where does Contrarius build?
+    tag: Contrarius
+    text: >
+      Only cities it can reach (steps = its colonists, free final line) and where it has no house. Prefer an
+      empty city, then a new province, then alphabetical order. Move a colonist next to it by the shortest way.
+      No city of that goods: try the next cheaper one (cloth, wine, tools, food, bricks, then cloth). "S" on a
+      die = its best specialist's goods.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }

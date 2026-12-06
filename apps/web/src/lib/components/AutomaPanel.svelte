@@ -2,6 +2,7 @@
 	import { api } from '#lib/api.ts';
 	import AutomaOptionsPicker from '#lib/components/AutomaOptions.svelte';
 	import FlipDeckPanel from '#lib/components/FlipDeckPanel.svelte';
+	import ReactionPanel from '#lib/components/ReactionPanel.svelte';
 	import RoundDrawPanel from '#lib/components/RoundDrawPanel.svelte';
 	import { onLocaleChange, t, tn } from '#lib/i18n/index.svelte.ts';
 	import { md } from '#lib/markdown.ts';
@@ -72,7 +73,7 @@
 		if (untrack(() => progress)) return;
 		untrack(async () => {
 			const d = await load();
-			if (preset && d && !d.flipDeck && !progress) await start();
+			if (preset && d && !d.flipDeck && !d.reactions && !progress) await start();
 		});
 	});
 	const flipDeck = $derived(deck?.flipDeck);
@@ -136,6 +137,25 @@
 			bind:run={
 				() => progress?.flip,
 				(flip) => (progress = { seed: deck!.seed, index: -1, turn: 0, flip })
+			}
+		/>
+	</div>
+{:else if deck?.reactions}
+	<div class="stack automa">
+		<div class="row">
+			<strong class="name">{deck.name}</strong>
+			{#if progress?.reaction}
+				<button class="ghost" onclick={() => (progress = undefined)}>{t('solo.restart')}</button>
+			{/if}
+		</div>
+		{#if deck.intro}<div class="muted md">{@html md(deck.intro)}</div>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
+		<ReactionPanel
+			reactions={deck.reactions}
+			dice={deck.dice ?? []}
+			bind:run={
+				() => progress?.reaction,
+				(reaction) => (progress = { seed: deck!.seed, index: -1, turn: reaction?.turn ?? 0, reaction })
 			}
 		/>
 	</div>

@@ -1,0 +1,6 @@
+[data-game='concordia-2013'] {
+  --game-accent: #6b1d14;           /* Roman red */
+  --game-accent-contrast: #fbf5e6;
+  --game-surface: #f5eddb;          /* marble and parchment */
+  --game-font-title: 'Trajan Pro', 'Georgia', 'Times New Roman', serif;
+}

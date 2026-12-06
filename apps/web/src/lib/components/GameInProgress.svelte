@@ -43,7 +43,7 @@
 		if (session.automaSetup?.on === false) return undefined;
 		const choice =
 			game.automas?.find((a) => a.module && session.modules?.includes(a.module)) ?? game.automas?.find((a) => !a.module);
-		return choice && automaPlays(choice, humanCount(session)) ? choice : undefined;
+		return choice && automaPlays(choice, humanCount(session), session.expansions) ? choice : undefined;
 	});
 
 	// ---- Timer

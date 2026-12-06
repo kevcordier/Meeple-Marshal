@@ -453,3 +453,50 @@
   one game. `choose: { pool, perPlayer }` has no "unique by name/group" option, so a random draw may deal both; the
   `expansion-cards` setup step says so. A generic pool-item `group` (at most one item per group drawn) would fix it
   (orchestrator + ADR).
+
+### BLK-048 — Concordia Solitaria: the solo opponent reacts to the card played, with dice
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: open — format available (ADR-056, `reactions` + `dice`); waiting for the real die faces to write
+  `games/concordia-2013/automa.yml`
+- Symptom: Solitaria's Contrarius has no deck of its own: after each turn it carries out the reaction printed on the
+  card the player just played, often with one of 4 custom dice (Architect, Tribune/Colonist, Mercator,
+  Senator/Consul). `automa.yml` only knows a shuffled card deck or a flip deck, so it cannot model a reaction chosen
+  by the player's card nor a die roll. No `automa.yml` was written: the reactions are `play.yml` actions tagged
+  "Contrarius" (solo + Solitaria only) and a rules chapter. A generic "reaction table" automa (the player picks the
+  card they played; optional dice with labelled faces) would fix it (orchestrator + ADR). The die faces are not in
+  the sources read, so they would need the physical dice or the publisher's component list.
+
+### BLK-049 — A re-edition could not drop inherited rule chapters nor translation keys
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: resolved — [LRN-046](LEARNINGS.md), ADR-057
+- Symptom: Great Western Trail: Second Edition as `reprintOf: great-western-trail-2016` kept the 1E chapters
+  `07-rails-to-the-north.md` / `08-super-power.md` (an empty override still gave an empty section) and the 1E
+  translation keys of removed ids (`super-power`, `teepee`…) raised "id inconnu" warnings, as `key: null` was kept as
+  a null value.
+
+### BLK-050 — Great Western Trail 2E: Sam's card faces are not in the solo booklet
+- Date: 2026-12-06
+- Domain: Catalogue (game content)
+- Status: open — needs photos or a list of the 15 physical cards
+- Symptom: the "Lonely Are the Brave" booklet maps card numbers to actions, but the herder steps of cards #1-#9, which
+  of the two variable movements cards #10-#12, #14, #15 use, which hiring priority is #1 or #2 and which engine
+  movement #5, #6, #12 show are printed only as icons. `automa.yml` describes each action and refers the player to the
+  physical card for the movement (agreed with the user).
+
+### BLK-051 — Automa deck: no way to remove cards per difficulty
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: open — possible generic extension (orchestrator + ADR): cards dropped by a difficulty option
+- Symptom: GWT 2E's easy level removes Sam's cards #13-#15. `difficulty.variants` only swaps card texts and `when`
+  has no difficulty condition, so the intro and a setup step ask the player to skip these cards (the reshuffle comes
+  3 cards later than with the physical deck).
+
+### BLK-052 — Great Western Trail 2E: Rails to the North (Second Edition) rulebook not available
+- Date: 2026-12-06
+- Domain: Catalogue (game content)
+- Status: open — waiting for the 2E expansion rulebook
+- Symptom: only the 2018 first-edition expansion rulebook could be read. As agreed with the user, the 2E expansion
+  content follows it, with 2E-changed counts left generic (medium towns, station masters, new buildings) and a note in
+  the chapter; Sam's expansion cards, building 13 and the new objectives are not described.

@@ -1,0 +1,94 @@
+# One round = one 1,000-foot step down the Altitude Track (7 rounds in the basic game, more in a holding pattern),
+# so no fixed round count. The arrow in the Current Altitude window says who places the first die each round.
+rotateFirstPlayer: false
+
+turn:
+  - id: briefing
+    title: Briefing
+    text: >
+      Talk strategy before rolling ("we must clear that plane", "let's advance 2 spaces"), but **never about
+      dice values or where to put a given number**.
+  - id: roll
+    title: Roll in secret
+    text: >
+      Each pilot rolls their 4 dice behind their screen. From now on, **silence** until all 8 dice are placed
+      (except to point out a rules mistake). If a Reroll token sits on the Current Altitude, take it into your
+      supply.
+  - id: alarms
+    title: Alarms
+    text: >
+      If an Alarm symbol is in the Current Position window, flip one Alarm token face up: its action is
+      disabled until reset.
+    when: { expansion: sky-team-turbulence-2024 }
+  - id: place
+    title: Place dice in turn
+    text: >
+      Starting with the player shown by the altitude arrow, alternate placing **one die** on a free space of
+      your colour that accepts its value. Each player must put one die on the **Axis** and one on the
+      **Engines** every round.
+  - id: descend
+    title: End of round
+    text: >
+      Once all 8 dice are placed: advance the Altitude Track one space (1,000 ft) and take your dice back.
+      Airport in position but not at the airplane altitude: hold, try not to advance. Airplane altitude reached
+      before the airport: you crash.
+  - id: landing
+    title: Final round
+    text: >
+      Airport in Current Position **and** the airplane icon in Current Altitude: this round is the landing.
+      Compare your engine sum with the **Brake marker** instead of the Aerodynamics markers. You win if no
+      Airplane token is left, all Flaps and Landing Gear are green, the Axis is level and your speed is below
+      the Brake marker.
+
+actions:
+  - id: axis
+    title: Axis
+    tag: Mandatory
+    text: >
+      Once both dice are on, tilt the plane by their difference towards the higher die (no reset between rounds).
+      Reaching an ✕ means a spin: you lose.
+  - id: engines
+    title: Engines
+    tag: Mandatory
+    text: >
+      Once both dice are on, add them: below the blue marker, stay; between the markers, advance 1 space; above
+      the orange marker, advance 2. Advancing from a space with traffic is a collision; past the airport is an
+      overshoot: both lose.
+  - id: radio
+    title: Radio
+    text: >
+      Pilot 1 space, Co-Pilot 2. Remove one Airplane token from the space as far ahead as the die value (a 1 is
+      the Current Position).
+  - id: landing-gear
+    title: Landing Gear
+    tag: Pilot
+    text: >
+      Place the required value, switch it green and move the blue Aerodynamics marker up one space. Any order;
+      a space already green does nothing.
+  - id: flaps
+    title: Flaps
+    tag: Co-Pilot
+    text: >
+      In order from the top, place the required value, switch it green and move the orange Aerodynamics marker
+      up one space.
+  - id: concentration
+    title: Concentration
+    text: >
+      Any die, any player: gain a Coffee token (3 at most). When placing any die, spend Coffee to change its value
+      by ±1 per token, within 1–6. Coffee is shared and kept between rounds.
+  - id: brakes
+    title: Brakes
+    tag: Pilot
+    text: >
+      In order 2, 4, 6: place the value and move the red Brake marker one space. Only matters in the final round;
+      the marker must be past the 2 to land.
+  - id: reroll
+    title: Reroll token
+    tag: Any time
+    text: Spend it so that **both** pilots may reroll any of their hidden dice once.
+  - id: reset-alarm
+    title: Reset an alarm
+    text: >
+      Place a die of the right colour and value on a face-up Alarm token: remove the token; the die stays out for
+      this round. Alarms never prevent landing.
+    when: { expansion: sky-team-turbulence-2024 }

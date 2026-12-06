@@ -134,7 +134,7 @@
 	);
 	// ---- Automa: the game's own one, when it can be played with this many players (Arnak: solo, Dune: 1-2)
 	const ownAutoma = $derived(game.automas?.find((a) => !a.module));
-	const automaActive = $derived(!!ownAutoma && automaPlays(ownAutoma, players));
+	const automaActive = $derived(!!ownAutoma && automaPlays(ownAutoma, players, expansions));
 	/** Its definition (options offered depend on the expansions in play) */
 	let automaDeck = $state<AutomaDeck>();
 	async function loadAutoma() {

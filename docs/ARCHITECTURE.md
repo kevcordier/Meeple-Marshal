@@ -72,7 +72,7 @@ and does not read another domain's internals. Allowed dependencies are listed fo
 - **Role**: everything used during a game: timer, turn order, game aids (`play.yml`), live round scores
   (`score.yml` → `rounds`, shown instead of the aids; the totals go to the score sheet of the Scores domain),
   rule search, solo automa, Melodice link.
-- **Files**: `apps/api/src/automa`, `PlayerOrder.svelte`, `AutomaPanel.svelte`, `FlipDeckPanel.svelte`, `RuleSearch.svelte`,
+- **Files**: `apps/api/src/automa`, `PlayerOrder.svelte`, `AutomaPanel.svelte`, `FlipDeckPanel.svelte`, `ReactionPanel.svelte`, `RuleSearch.svelte`,
   `GameInProgress.svelte`, `RoundTracker.svelte`, `apps/web/src/lib/session.ts`, *Play* page `apps/web/src/routes/games/[slug]/play`
   (the game flow: players & choices → setup checklist → game in progress; it also hosts the setup steps of the
   Game preparation domain, the old `/setup` URL redirects to it).

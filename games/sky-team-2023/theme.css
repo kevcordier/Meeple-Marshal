@@ -1,0 +1,6 @@
+[data-game='sky-team-2023'] {
+  --game-accent: #123a63;           /* cockpit navy of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef3f8;          /* pale sky */
+  --game-font-title: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif;
+}

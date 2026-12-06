@@ -1,0 +1,311 @@
+# French translation: texts only, keyed by the ids of the English files. Merged over the first edition's
+# i18n/fr.yml: only new or changed texts are here; `null` removes a first-edition id that no longer exists.
+# Translated rules: rules/fr/*.md.
+
+name: "Great Western Trail : Deuxième Édition"
+description: >
+  La version revue de Great Western Trail : menez votre troupeau jusqu'à Kansas City, engagez cow-boys, bâtisseurs
+  et ingénieurs, touchez les primes des hors-la-loi et expédiez votre bétail par le train jusqu'à New York. Avec le
+  bétail Simmental, les jetons échange et un mode solo contre Sam. D'Alexander Pfister (eggertspiele, 2021).
+
+expansions:
+  great-western-trail-rails-to-the-north-2018: null
+  super-power-2019: null
+  great-western-trail-second-edition-rails-to-the-north-2022: "Great Western Trail Deuxième Édition : Ruée vers le Nord"
+
+setup:
+  pools:
+    simmental:
+      no-simmental: { name: Sans Simmental, description: "Remettez dans la boîte les 24 cartes bétail Simmental orange et la tuile marché Simmental." }
+      with-simmental: { name: Variante Simmental, description: "Le bétail Simmental orange rejoint le marché et peut être amélioré à Kansas City." }
+    sam-difficulty:
+      easy: { name: Facile, description: "Les cartes #13, #14 et #15 de Sam retournent dans la boîte. Première livraison de Sam : Bloomington." }
+      medium: { name: Moyen, description: "Aucun changement. Première livraison de Sam : Bloomington." }
+      hard: { name: Difficile, description: "Sam commence avec un cow-boy, un bâtisseur et un ingénieur en plus. Première livraison de Sam : Peoria." }
+
+  steps:
+    exchange-tokens: null
+    super-power: null
+    medium-towns:
+      title: Villes moyennes
+      text: >
+        Mélangez les tuiles ville moyenne face cachée, placez-en une face visible au hasard sur chaque case ville
+        moyenne du plateau d'extension et remettez les autres dans la boîte.
+    station-masters:
+      title: Chefs de gare
+      text: >
+        Mélangez les 9 tuiles chef de gare, placez-en une face visible au hasard sur chacune des 5 cases chef de gare
+        et remettez les 4 autres dans la boîte.
+    station-masters-rttn:
+      title: Chefs de gare
+      text: >
+        Mélangez les tuiles chef de gare de l'extension avec les 9 du jeu de base. Placez-en une face visible sur
+        chaque case chef de gare du plateau de jeu et du plateau d'extension, puis posez les tuiles restantes face
+        visible à droite de New York City.
+    kansas-city-supply:
+      title: Réserve de Kansas City
+      text: >
+        Retournez face cachée les 54 tuiles ouvrier, 22 tuiles hors-la-loi et 18 tuiles danger, triez-les selon le
+        chiffre de leur dos (1, 2 et 3) et mettez chaque groupe dans son sac. Placez les 3 sacs à côté de Kansas City :
+        c'est la réserve de Kansas City.
+    sam-worker:
+      title: "Solo : l'ouvrier de Sam"
+      text: Piochez au hasard dans son sac une tuile marquée **2** au dos et posez-la à côté du plateau, sans la regarder.
+    first-tiles:
+      title: Hors-la-loi et dangers
+      text: >
+        Piochez une à une des tuiles marquées **1** au dos jusqu'à en avoir 7 sur le plateau. Un hors-la-loi (vert ou
+        orange) va dans la section des hors-la-loi, sur la case vide de plus petit numéro (1 à 9). Un danger va dans sa
+        section (inondation, sécheresse ou éboulement), sur la case vide de plus petit numéro (1 à 4) ; si sa section
+        est pleine, remettez-le dans le sac et piochez une autre tuile.
+    job-market:
+      title: Marché du travail
+      text: >
+        Piochez des tuiles marquées **2** au dos (que des ouvriers) et remplissez le marché du travail : dans la
+        rangée du haut, commencez sur la case sous le symbole de votre nombre de joueurs et allez vers la droite ;
+        continuez dans la deuxième rangée, toujours depuis la colonne de votre nombre de joueurs. La dernière tuile
+        est celle juste à gauche du jeton marché du travail : il y a donc 3, 5 ou 7 ouvriers. En solo, remplissez-le
+        comme à 2 joueurs.
+    simmental-choice:
+      title: Variante Simmental
+      text: Décidez si vous jouez avec les cartes bétail Simmental orange (règles p. 19).
+    cattle-market:
+      title: Marché aux bestiaux
+      text: >
+        Mélangez les 36 cartes bétail du marché en une pile face cachée sous le coin inférieur gauche du plateau.
+        Piochez **7 cartes à 1 ou 2 joueurs, 10 à 3, 13 à 4** et étalez-les face visible sous le plateau en une rangée
+        qui se chevauche, triée par couleur : jaune, rouge, bleu, marron, violet.
+    cattle-market-simmental:
+      title: Marché aux bestiaux
+      text: >
+        Mélangez les 8 cartes Veau Simmental (niveau 1) avec les 36 cartes bétail du marché en une pile face cachée
+        sous le coin inférieur gauche du plateau et couvrez la zone du marché aux bestiaux avec la tuile marché
+        Simmental. Piochez **9 cartes à 1 ou 2 joueurs, 12 à 3, 15 à 4** et étalez-les face visible sous le plateau :
+        les cartes orange d'abord, puis jaune, rouge, bleu, marron, violet. Faites deux piles près de Kansas City avec
+        les Génisses (niveau 2) et les Vaches (niveau 3) Simmental.
+    bank:
+      title: Banque
+      text: "Placez les pièces et les jetons échange à portée de main : c'est la banque."
+    player-count-tiles:
+      title: Tuiles nombre de joueurs
+      text: >
+        À 2 ou 3 joueurs (et en solo, comme à 2), chaque joueur tourne la tuile nombre de joueurs de sa couleur sur la
+        face du nombre de joueurs et en couvre la phase A de son plateau. À 4 joueurs, aucune tuile n'est utilisée.
+    private-buildings:
+      title: Bâtiments privés
+      text: >
+        Chaque joueur prend ses 12 tuiles bâtiment privé et les aligne au-dessus de son plateau joueur, par nombre
+        croissant de bâtisseurs. Tous les joueurs utilisent la même face de chaque tuile, et personne ne peut en
+        retourner une en cours de partie.
+    private-buildings-rttn:
+      title: Nouveaux bâtiments privés
+      text: Chaque joueur ajoute les tuiles bâtiment privé de l'extension à sa couleur, avec les mêmes faces que tout le monde.
+    player-pieces:
+      title: Pions des joueurs
+      text: >
+        Chaque joueur couvre les 14 cases disque colorées de son plateau avec ses 14 disques (les 2 cases grises en
+        haut à gauche restent vides), place sa locomotive sur la case de départ de la voie ferrée (le bâtiment rouge),
+        son marqueur certificat sur la case du haut de sa piste de certificats (à côté du 0) et garde son éleveur à
+        côté de son plateau pour l'instant.
+    auxiliary-add-on:
+      title: Embranchements
+      text: >
+        Chaque joueur place son extension auxiliaire en bas à gauche de son plateau joueur, met son disque
+        supplémentaire sur sa case disque colorée et 3 embranchements sur chacune de ses 5 cases cloche (15 en tout).
+    herd:
+      title: Paquet troupeau
+      text: >
+        Chaque joueur mélange les 14 cartes bétail joueur marquées de l'étoile de sa couleur en une pioche face cachée
+        à gauche de son plateau.
+    solo-difficulty:
+      title: "Solo : difficulté"
+      text: Choisissez la force de Sam (vous pouvez aussi rapprocher sa première livraison de Kansas City ou de New York).
+    sam-board:
+      title: "Solo : le plateau de Sam"
+      text: >
+        Choisissez une couleur pour Sam et prenez le **plateau de Sam** au lieu d'un plateau joueur : ni tuile nombre
+        de joueurs, ni cartes bétail. Posez à côté ses 14 disques et ses 12 tuiles bâtiment privé, **face b** visible
+        quelle que soit la face que vous jouez : c'est sa réserve. Révélez l'ouvrier mis de côté et placez-le sur la
+        case libre la plus à gauche de sa rangée sur le plateau de Sam. Placez sa locomotive sur la case de départ de
+        la voie ferrée et son éleveur sur la case cavalier.
+    sam-hard-workers:
+      title: "Solo : ouvriers supplémentaires de Sam"
+      text: Prenez un cow-boy, un bâtisseur et un ingénieur parmi les tuiles marquées **2** au dos et ajoutez-les au plateau de Sam.
+    sam-specialization:
+      title: "Solo : spécialisation"
+      text: >
+        Glissez la tuile spécialisation à gauche du plateau de Sam, face à la rangée où il a le plus d'ouvriers : c'est
+        sa spécialisation.
+    sam-deck:
+      title: "Solo : le paquet de Sam"
+      text: >
+        Mélangez les 15 cartes de Sam en une pioche face cachée à côté de son plateau (ou utilisez l'onglet Solo de
+        l'application). Donnez à Sam une carte objectif de départ face cachée. Sam n'a ni argent, ni jeton échange, ni
+        main.
+    sam-easy-deck:
+      title: "Solo : paquet facile"
+      text: Remettez les cartes #13, #14 et #15 de Sam dans la boîte. Dans le paquet de l'application, passez ces cartes quand elles sortent.
+    start-money:
+      title: Premier joueur, argent et cartes
+      text: >
+        Choisissez un premier joueur ; les autres suivent dans le sens horaire. Chacun prend 1 jeton échange, et : 1er
+        joueur **6 $ et 4 cartes**, 2e **7 $ et 5 cartes**, 3e **8 $ et 6 cartes**, 4e **9 $ et 7 cartes**. En solo,
+        vous commencez, avec 6 $, 4 cartes et 1 jeton échange.
+    first-turn:
+      title: Premier tour
+      text: >
+        Au début de votre premier tour, défaussez jusqu'à n'avoir que 4 cartes. Puis placez votre éleveur sur
+        n'importe quel bâtiment neutre (d'autres éleveurs peuvent déjà s'y trouver) et passez directement à la phase B.
+
+score:
+  categories:
+    money: { label: Argent, hint: "1 point par tranche de 5 dollars possédés (arrondi à l'inférieur). Sam n'en marque pas." }
+    cities:
+      label: Villes
+      hint: >
+        Points débloqués par vos disques sur les blasons des villes, moins les points négatifs (peut être négatif) :
+        -6 par disque sur Kansas City. Une flèche verte ne compte que si vous avez des disques sur les deux blasons
+        qu'elle relie.
+    objectives:
+      label: Cartes objectif
+      hint: >
+        Les cartes remplies rapportent leurs points, celles non remplies de votre zone d'objectifs font perdre les
+        leurs. Chaque tâche remplie ne compte que pour une seule carte. Les cartes objectif encore dans votre paquet ne
+        sont comptées que si vous le choisissez. Sam compte toutes les siennes comme remplies.
+    station-masters: { label: Tuiles chef de gare, hint: "Points des tâches de fin de partie de vos tuiles chef de gare. Sam n'en marque pas." }
+    disc-space: { label: Case disque libérée, hint: "1 si vous avez libéré la case disque de limite de pas qui montre 3 points de victoire : 3 points. Sam n'en marque pas." }
+
+play:
+  turn:
+    move:
+      title: "A. Déplacez votre éleveur"
+      text: >
+        Avancez de 1 pas jusqu'à votre limite de pas en suivant les flèches (chaque tuile de la piste compte pour un
+        pas, les cases vides sont gratuites). Arrêtez-vous à Kansas City. Payez les mains de chaque lieu traversé ou
+        atteint (à la banque, ou au propriétaire d'un bâtiment) : payez ce que vous pouvez, puis continuez. Premier
+        tour : défaussez jusqu'à 4 cartes, partez de n'importe quel bâtiment neutre et passez à la phase B.
+    fees-solo:
+      title: "Solo : les mains de Sam"
+      text: >
+        Les mains des bâtiments de Sam se paient à la banque. Quand Sam passe sur un de vos bâtiments à mains, vous
+        prenez le montant à la banque.
+    use-location:
+      title: "B. Utilisez le lieu"
+      text: >
+        Sur un bâtiment neutre ou l'un des vôtres : utilisez chacune de ses actions locales une fois, dans l'ordre de
+        votre choix, **ou** une seule action auxiliaire simple. Sur le bâtiment d'un autre joueur, un danger ou un
+        hors-la-loi : une seule action auxiliaire simple. Les cartes objectif se jouent avant la phase A ou avant/après
+        n'importe quelle action de la phase B.
+    kansas-city:
+      title: Kansas City
+      text: >
+        Dans l'ordre : **prévision 1, 2 et 3** (déplacez une des deux tuiles de chaque paire vers sa section) ;
+        **revenu** (révélez votre main, additionnez les valeurs de chaque race différente, ajoutez des certificats) ;
+        **livraison** (placez un disque sur une ville de valeur au plus égale à votre revenu, payez le transport).
+        Puis défaussez votre main, remettez votre éleveur au début de la piste et remplissez les cases prévision.
+    simmental-upgrade:
+      title: "Variante Simmental : amélioration"
+      text: >
+        Après avoir touché votre revenu, avant de défausser : échangez les Veaux Simmental de votre main contre des
+        Génisses, puis les Génisses de votre main contre des Vaches (nouvelles cartes sur votre défausse, anciennes hors
+        du jeu). Une seule carte orange compte dans votre valeur d'élevage.
+    kansas-city-solo:
+      title: "Solo : Kansas City"
+      text: >
+        Faites glisser les tuiles prévision restantes vers les cases du bas avant de remplir celles du haut. Sam prend
+        toujours la tuile du bas de chaque paire, saute le revenu et livre à la ville de valeur supérieure suivante
+        (d'abord Bloomington ou Peoria, puis New York encore et encore à la fin).
+    game-end:
+      title: Fin de la partie
+      text: >
+        Quand un ouvrier remplit la dernière case du marché du travail, le jeton quitte le marché par la flèche verte :
+        ce joueur le garde (2 points) et termine son tour. Chaque autre joueur joue un dernier tour (aucune tuile
+        ouvrier ne peut être prise à Kansas City), puis on compte les points.
+
+  actions:
+    teepee: null
+    secret-shortcut: null
+    build: { title: Placer un bâtiment privé, tag: Bâtiment, text: "Ayez autant de bâtisseurs que la tuile en demande et payez 2 $ par bâtisseur (1 $ via la rangée des bâtisseurs). Ou remplacez un de vos bâtiments : ne payez que la différence." }
+    buy-cattle: { title: Acheter du bétail, tag: Bâtiment, text: "Utilisez cow-boys et argent selon le tableau des prix ; les cartes achetées vont sur votre défausse. Un cow-boy inutilisé peut ajouter 2 cartes au marché. Veau Simmental : 8 $ avec 1 cow-boy, 5 $ avec 2." }
+    bounty: { title: Toucher la prime des hors-la-loi, tag: Bâtiment, text: "Prenez la tuile hors-la-loi de votre choix et gagnez son bonus : des dollars ou un jeton échange." }
+    aux-engine: { title: "Auxiliaire : locomotive", tag: Auxiliaire, text: "Payez 1 $, locomotive 1 case en avant (double : 2 $, jusqu'à 2 cases)." }
+    aux-trim: { title: "Auxiliaire : retirer des cartes", tag: Auxiliaire, text: "Locomotive 1 case en arrière, gagnez 1 $, retirez du jeu 1 carte de votre main (double : 2 cases en arrière, 2 $, 2 cartes)." }
+    exchange-token: { title: Jeton échange, tag: À tout moment, text: "Remettez-le à la banque : piochez jusqu'à 2 cartes, puis défaussez-en autant. Utilisable même au milieu d'une action ou pendant le tour d'un autre joueur." }
+
+automa:
+  name: Sam
+  intro: >
+    Piochez une carte à chaque tour de Sam. Déplacez d'abord l'éleveur de Sam du nombre de pas indiqué sur la carte
+    physique correspondante (toujours de 1 à 5 ; chemin le plus court, puis le moins cher, puis celui qui vous paie le
+    moins), puis effectuez l'action ; l'endroit où il s'arrête n'a pas d'importance. S'il atteint Kansas City, faites
+    l'action, puis sa livraison. Sam n'a ni argent, ni main, ni jeton échange ; le bétail et les cartes objectif qu'il
+    prend vont face cachée sur son objectif de départ. **Facile** : passez les cartes #13, #14 et #15 (piochez la
+    suivante).
+  cards:
+    hire-cheapest:
+      title: "#1 ou #2 – Engager l'ouvrier le moins cher"
+      text: >
+        Pour la carte dont l'icône d'embauche montre la pièce **<**. Sam engage gratuitement l'ouvrier le moins cher
+        hors de la rangée du jeton marché du travail ; égalité : sa spécialisation, puis le plus à gauche dans la rangée
+        la plus haute. Il va sur la case libre la plus à gauche de sa rangée sur le plateau de Sam. Si Sam a désormais
+        plus d'ouvriers d'un autre type que de sa spécialisation, déplacez la tuile spécialisation.
+    hire-specialist:
+      title: "#1 ou #2 – Engager un spécialiste"
+      text: >
+        Pour la carte dont l'icône d'embauche montre l'**étoile**. Sam engage gratuitement un ouvrier de sa
+        spécialisation (sinon de son type suivant le plus nombreux), hors de la rangée du jeton marché du travail ;
+        égalité : le moins cher, puis le plus à gauche dans la rangée la plus haute. S'il a désormais plus d'ouvriers
+        d'un autre type, déplacez la tuile spécialisation.
+    buy-cattle-3:
+      title: "#3 – Acheter du bétail"
+      text: &buy >
+        Avec jusqu'à **8 $** et ses cow-boys, Sam achète le bétail qui vaut le plus de points de victoire (égalité : la
+        carte qui en vaut le plus). Il n'achète jamais de Simmental. S'il ne peut rien acheter, il utilise ses cow-boys
+        un par un pour ajouter 2 cartes de la pioche au marché jusqu'à pouvoir acheter. Chaque cow-boy restant ajoute 2
+        cartes au marché.
+    build-4:
+      title: "#4 – Placer un bâtiment"
+      text: &build >
+        Sam place un bâtiment face b sur la prochaine case bâtiment vide sans action risquée devant votre éleveur
+        (depuis le début de la piste s'il n'y en a pas) : celui qui utilise le plus de bâtisseurs qu'il possède, de
+        préférence avec des mains. S'il n'en reste aucun, il remplace un de ses bâtiments par un autre utilisant le plus
+        de bâtisseurs possible (celui qui en demande le plus d'abord, en gardant ou gagnant des mains).
+    engine-5:
+      title: "#5 – Avancer la locomotive"
+      text: &engine >
+        Avancez la locomotive de Sam comme indiqué sur la carte (nombre fixe de cases, ou 1 case par ingénieur). Elle
+        saute votre locomotive, s'arrête à la première gare atteinte sauf si elle peut atteindre la suivante, et
+        l'améliore gratuitement avec un disque de sa réserve. La tuile chef de gare de cette gare retourne dans la boîte.
+        En fin de voie : améliorez la dernière gare et retirez la locomotive de la voie.
+    engine-6: { title: "#6 – Avancer la locomotive", text: *engine }
+    objective-7:
+      title: "#7 – Carte objectif"
+      text: >
+        Sam prend face cachée la carte objectif de l'étalage la plus éloignée de la pioche ; elle comptera comme
+        remplie. Faites glisser les autres cartes en s'éloignant de la pioche et remplissez la place à côté d'elle.
+    bounty-8: { title: "#8 – Prime des hors-la-loi", text: "Sam prend la tuile hors-la-loi de la case occupée au plus grand numéro de la section des hors-la-loi (sans bonus)." }
+    hazard-9:
+      title: "#9 – Retirer un danger"
+      text: >
+        Sam prend un danger dans la section qui en contient le plus (égalité : celle qui a la meilleure tuile) : la
+        tuile qui vaut le plus de points. Elle compte normalement.
+    buy-cattle-10: { title: "#10 – Acheter du bétail", text: *buy }
+    build-11: { title: "#11 – Placer un bâtiment", text: *build }
+    engine-12: { title: "#12 – Avancer la locomotive", text: *engine }
+    cattle-13:
+      title: "#13 – Bétail (1 pas par ouvrier spécialiste)"
+      text: >
+        L'éleveur de Sam avance de 1 pas par ouvrier de sa spécialisation (1 à 5). **Spécialiste cow-boy** : Sam ajoute
+        d'abord gratuitement 2 cartes de la pioche au marché, puis achète du bétail normalement (jusqu'à 8 $).
+        **Sinon** : il prend gratuitement la carte bétail de valeur 3 qui vaut le plus de points, s'il y en a une.
+    build-14:
+      title: "#14 – Placer un bâtiment"
+      text: >
+        **Spécialiste bâtisseur** : comme la #4. **Sinon** : Sam place un nouveau bâtiment ne demandant qu'un seul
+        bâtisseur ; s'il n'en a plus, il remplace un de ses bâtiments en n'utilisant qu'un bâtisseur, avec les priorités
+        habituelles.
+    engine-15:
+      title: "#15 – Avancer la locomotive"
+      text: >
+        **Spécialiste ingénieur** : la locomotive de Sam va jusqu'à la prochaine gare non bloquée par votre locomotive
+        et l'améliore. **Sinon** : avancez-la comme indiqué sur la carte, avec les règles de la #5.

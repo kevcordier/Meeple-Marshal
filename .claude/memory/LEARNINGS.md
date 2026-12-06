@@ -353,3 +353,12 @@
   `:global(p)` margins (scoped styles do not reach `{@html}` content). Checked in the browser on Wingspan Pocket.
 - Lesson: any new place showing a game-file text should go through `md()`; after swapping a `<p>` for a `<div>`, drop
   the CSS selectors that targeted it (svelte-check reports them as unused).
+
+### LRN-046 — Dropping inherited content in a re-edition ([BLK-049](BLOCKERS.md))
+- Fix (ADR-057): `mergeYml` deletes a key set to `null` when the base has it; a blank rule chapter yields no section,
+  so a blank file of the same name removes the base's chapter (in every `rules/<lang>/`). Tests in `reprint.spec.ts`.
+- Lesson: when a re-edition rewrites most of a file, keep the base's ids where the concept is the same (inherited
+  translations still apply), give new ids for new content, and `null` the translation keys of removed ids in each
+  `i18n/<lang>.yml`. Lists (steps, categories, actions) are replaced whole, so restate them all.
+- Validation trap: a stale API left on port 3999 by an earlier run makes a new one fail with EADDRINUSE while `curl`
+  happily reads the old data; check `lsof -iTCP:3999 -sTCP:LISTEN` (or the new log) before trusting the results.

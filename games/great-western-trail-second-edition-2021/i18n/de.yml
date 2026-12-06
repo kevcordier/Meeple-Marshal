@@ -1,0 +1,305 @@
+# German translation: texts only, keyed by the ids of the English files. Merged over the first edition's
+# i18n/de.yml: only new or changed texts are here; `null` removes a first-edition id that no longer exists.
+# Translated rules: rules/de/*.md.
+
+name: "Great Western Trail: 2. Edition"
+description: >
+  Das überarbeitete Great Western Trail: Treiben Sie Ihre Herde nach Kansas City, stellen Sie Cowboys, Baumeister
+  und Ingenieure ein, kassieren Sie Kopfgeld für Gesetzlose und verschicken Sie Ihr Vieh per Bahn bis nach New York.
+  Mit Simmental-Rindern, Tauschplättchen und einem Solomodus gegen Sam. Von Alexander Pfister (eggertspiele, 2021).
+
+expansions:
+  great-western-trail-rails-to-the-north-2018: null
+  super-power-2019: null
+  great-western-trail-second-edition-rails-to-the-north-2022: "Great Western Trail 2. Edition: Rails to the North"
+
+setup:
+  pools:
+    simmental:
+      no-simmental: { name: Ohne Simmental, description: "Legen Sie die 24 orangefarbenen Simmental-Rinderkarten und das Simmental-Marktplättchen in die Schachtel zurück." }
+      with-simmental: { name: Simmental-Variante, description: "Die orangefarbenen Simmental-Rinder kommen auf den Markt und können in Kansas City aufgewertet werden." }
+    sam-difficulty:
+      easy: { name: Leicht, description: "Sams Karten #13, #14 und #15 kommen in die Schachtel. Sams erste Lieferung: Bloomington." }
+      medium: { name: Mittel, description: "Keine Änderung. Sams erste Lieferung: Bloomington." }
+      hard: { name: Schwer, description: "Sam beginnt mit einem zusätzlichen Cowboy, Baumeister und Ingenieur. Sams erste Lieferung: Peoria." }
+
+  steps:
+    exchange-tokens: null
+    super-power: null
+    medium-towns:
+      title: Mittlere Städte
+      text: >
+        Mischen Sie die Plättchen der mittleren Städte verdeckt, legen Sie je eines zufällig offen auf jedes Feld für
+        mittlere Städte des Erweiterungsplans und legen Sie die übrigen in die Schachtel zurück.
+    station-masters:
+      title: Bahnhofsvorsteher
+      text: >
+        Mischen Sie die 9 Bahnhofsvorsteher-Plättchen, legen Sie je eines zufällig offen auf die 5
+        Bahnhofsvorsteher-Felder und die übrigen 4 in die Schachtel zurück.
+    station-masters-rttn:
+      title: Bahnhofsvorsteher
+      text: >
+        Mischen Sie die Bahnhofsvorsteher-Plättchen der Erweiterung mit den 9 des Grundspiels. Legen Sie je eines offen
+        auf jedes Bahnhofsvorsteher-Feld des Spielplans und des Erweiterungsplans, die übrigen offen rechts neben New
+        York City.
+    kansas-city-supply:
+      title: Vorrat von Kansas City
+      text: >
+        Drehen Sie die 54 Arbeiter-, 22 Gesetzlosen- und 18 Gefahren-Plättchen verdeckt, sortieren Sie sie nach der
+        Zahl auf ihrer Rückseite (1, 2 und 3) und geben Sie jede Gruppe in ihren Beutel. Stellen Sie die 3 Beutel neben
+        Kansas City: Das ist der Vorrat von Kansas City.
+    sam-worker:
+      title: "Solo: Sams Arbeiter"
+      text: Ziehen Sie zufällig ein Plättchen mit einer **2** auf der Rückseite aus seinem Beutel und legen Sie es ungesehen neben den Spielplan.
+    first-tiles:
+      title: Gesetzlose und Gefahren
+      text: >
+        Ziehen Sie nacheinander Plättchen mit einer **1** auf der Rückseite, bis 7 Plättchen auf dem Spielplan liegen.
+        Ein Gesetzloser (grün oder orange) kommt in den Gesetzlosen-Bereich, auf das leere Feld mit der niedrigsten
+        Zahl (1 bis 9). Eine Gefahr kommt in ihren Bereich (Überflutung, Dürre oder Steinschlag), auf das leere Feld mit
+        der niedrigsten Zahl (1 bis 4); ist ihr Bereich voll, kommt sie zurück in den Beutel und Sie ziehen ein anderes
+        Plättchen.
+    job-market:
+      title: Arbeitsmarkt
+      text: >
+        Ziehen Sie Plättchen mit einer **2** auf der Rückseite (nur Arbeiter) und füllen Sie den Arbeitsmarkt: In der
+        oberen Reihe beginnen Sie auf dem Feld unter dem Symbol Ihrer Personenzahl und gehen nach rechts; dann geht es
+        in der zweiten Reihe weiter, wieder ab der Spalte Ihrer Personenzahl. Das letzte Plättchen liegt direkt links
+        vom Arbeitsmarkt-Marker: Es gibt also 3, 5 oder 7 Arbeiter. Solo: wie zu zweit füllen.
+    simmental-choice:
+      title: Simmental-Variante
+      text: Entscheiden Sie, ob Sie mit den orangefarbenen Simmental-Rinderkarten spielen (Regel S. 19).
+    cattle-market:
+      title: Rindermarkt
+      text: >
+        Mischen Sie die 36 Markt-Rinderkarten zu einem verdeckten Stapel unter der linken unteren Ecke des Spielplans.
+        Ziehen Sie **7 Karten bei 1 oder 2 Personen, 10 bei 3, 13 bei 4** und legen Sie sie offen und überlappend nach
+        Farben sortiert unter den Spielplan: gelb, rot, blau, braun, lila.
+    cattle-market-simmental:
+      title: Rindermarkt
+      text: >
+        Mischen Sie die 8 Simmental-Kälber (Stufe 1) mit den 36 Markt-Rinderkarten zu einem verdeckten Stapel unter der
+        linken unteren Ecke des Spielplans und decken Sie den Rindermarkt mit dem Simmental-Marktplättchen ab. Ziehen
+        Sie **9 Karten bei 1 oder 2 Personen, 12 bei 3, 15 bei 4** und legen Sie sie offen unter den Spielplan: zuerst
+        die orangefarbenen, dann gelb, rot, blau, braun, lila. Legen Sie die Simmental-Färsen (Stufe 2) und -Kühe (Stufe
+        3) als zwei Stapel neben Kansas City.
+    bank:
+      title: Bank
+      text: "Legen Sie die Münzen und die Tauschplättchen bereit: Das ist die Bank."
+    player-count-tiles:
+      title: Personenzahl-Plättchen
+      text: >
+        Zu zweit oder zu dritt (und solo wie zu zweit) dreht jede Person das Personenzahl-Plättchen ihrer Farbe auf die
+        Seite der Personenzahl und deckt damit Phase A ihres Tableaus ab. Zu viert wird kein Plättchen verwendet.
+    private-buildings:
+      title: Eigene Gebäude
+      text: >
+        Jede Person nimmt ihre 12 eigenen Gebäudeplättchen und legt sie nach steigender Baumeisterzahl über ihr
+        Tableau. Alle verwenden dieselbe Seite jedes Plättchens, und niemand darf eines während der Partie umdrehen.
+    private-buildings-rttn:
+      title: Neue eigene Gebäude
+      text: Jede Person nimmt die eigenen Gebäudeplättchen der Erweiterung in ihrer Farbe dazu, mit denselben Seiten wie alle.
+    player-pieces:
+      title: Spielfiguren
+      text: >
+        Jede Person deckt die 14 farbigen Scheibenfelder ihres Tableaus mit ihren 14 Scheiben ab (die 2 grauen Felder
+        oben links bleiben frei), stellt ihre Lok auf das Startfeld der Eisenbahnstrecke (das rote Gebäude), ihren
+        Zertifikatsmarker auf das oberste Feld ihrer Zertifikatsleiste (neben die 0) und legt ihren Viehtreiber vorerst
+        neben ihr Tableau.
+    auxiliary-add-on:
+      title: Zweigstrecken
+      text: >
+        Jede Person legt ihre Hilfsaktions-Erweiterung links unter ihr Tableau, legt ihre zusätzliche Scheibe auf deren
+        farbiges Scheibenfeld und je 3 Zweigstrecken auf ihre 5 Glockenfelder (15 insgesamt).
+    herd:
+      title: Herdendeck
+      text: >
+        Jede Person mischt die 14 Start-Rinderkarten mit dem Stern ihrer Farbe zu einem verdeckten Nachziehstapel links
+        neben ihrem Tableau.
+    solo-difficulty:
+      title: "Solo: Schwierigkeit"
+      text: Wählen Sie, wie stark Sam spielt (Sie können seine erste Lieferung auch näher an Kansas City oder New York legen).
+    sam-board:
+      title: "Solo: Sams Tableau"
+      text: >
+        Wählen Sie eine Farbe für Sam und nehmen Sie **Sams Tableau** statt eines Spielertableaus: kein
+        Personenzahl-Plättchen, keine Rinderkarten. Legen Sie seine 14 Scheiben und 12 eigenen Gebäudeplättchen mit der
+        **b-Seite** nach oben (egal, welche Seite Sie spielen) als seinen Vorrat daneben. Decken Sie den beiseitegelegten
+        Arbeiter auf und legen Sie ihn auf das linkeste freie Feld seiner Reihe auf Sams Tableau. Stellen Sie seine Lok
+        auf das Startfeld der Eisenbahnstrecke und seinen Viehtreiber auf das Reiterfeld.
+    sam-hard-workers:
+      title: "Solo: Sams zusätzliche Arbeiter"
+      text: Nehmen Sie einen Cowboy, einen Baumeister und einen Ingenieur aus den Plättchen mit einer **2** auf der Rückseite und legen Sie sie auf Sams Tableau.
+    sam-specialization:
+      title: "Solo: Spezialisierung"
+      text: >
+        Schieben Sie das Spezialisierungsplättchen links an Sams Tableau, neben die Reihe mit den meisten Arbeitern: Das
+        ist seine Spezialisierung.
+    sam-deck:
+      title: "Solo: Sams Deck"
+      text: >
+        Mischen Sie Sams 15 Karten zu einem verdeckten Stapel neben seinem Tableau (oder nutzen Sie den Solo-Reiter der
+        App). Sam erhält eine Start-Auftragskarte verdeckt. Sam hat kein Geld, kein Tauschplättchen und keine Handkarten.
+    sam-easy-deck:
+      title: "Solo: leichtes Deck"
+      text: Legen Sie Sams Karten #13, #14 und #15 in die Schachtel. Im Deck der App überspringen Sie diese Karten, wenn sie kommen.
+    start-money:
+      title: Startperson, Geld und Karten
+      text: >
+        Bestimmen Sie eine Startperson; die anderen folgen im Uhrzeigersinn. Jede Person nimmt 1 Tauschplättchen und:
+        1. Person **6 $ und 4 Karten**, 2. **7 $ und 5 Karten**, 3. **8 $ und 6 Karten**, 4. **9 $ und 7 Karten**. Solo:
+        Sie beginnen mit 6 $, 4 Karten und 1 Tauschplättchen.
+    first-turn:
+      title: Erster Zug
+      text: >
+        Zu Beginn Ihres ersten Zuges werfen Sie bis auf 4 Karten ab. Dann stellen Sie Ihren Viehtreiber auf ein
+        beliebiges neutrales Gebäude (dort dürfen schon andere stehen) und gehen direkt zu Phase B.
+
+score:
+  categories:
+    money: { label: Geld, hint: "1 Punkt pro 5 Dollar in Ihrem Besitz (abgerundet). Sam erhält keine." }
+    cities:
+      label: Städte
+      hint: >
+        Durch Ihre Scheiben auf den Stadtwappen freigeschaltete Punkte, abzüglich der negativen (kann negativ sein):
+        -6 pro Scheibe auf Kansas City. Ein grüner Pfeil zählt nur mit Ihren Scheiben auf beiden angrenzenden Wappen.
+    objectives:
+      label: Auftragskarten
+      hint: >
+        Erfüllte Karten bringen ihre Punkte, unerfüllte in Ihrem Auftragsbereich kosten ihre Punkte. Jede erfüllte
+        Aufgabe zählt nur für eine Karte. Auftragskarten, die noch in Ihrem Deck sind, werden nur gewertet, wenn Sie es
+        wollen. Sam wertet alle seine als erfüllt.
+    station-masters: { label: Bahnhofsvorsteher-Plättchen, hint: "Punkte aus den Spielende-Aufgaben Ihrer Bahnhofsvorsteher-Plättchen. Sam erhält keine." }
+    disc-space: { label: Geräumtes Scheibenfeld, hint: "1, wenn Sie das Scheibenfeld der Schrittweite mit 3 Siegpunkten geräumt haben: 3 Punkte. Sam erhält keine." }
+
+play:
+  turn:
+    move:
+      title: "A. Viehtreiber bewegen"
+      text: >
+        Ziehen Sie 1 Schritt bis zu Ihrer Schrittweite den Pfeilen nach (jedes Plättchen auf dem Trail ist ein Schritt,
+        leere Felder sind gratis). In Kansas City halten Sie an. Zahlen Sie die Hände jedes passierten oder erreichten
+        Ortes (an die Bank oder an den Besitzer eines Gebäudes): so viel Sie können, dann weiter. Erster Zug: auf 4
+        Karten abwerfen, auf einem beliebigen neutralen Gebäude starten und zu Phase B gehen.
+    fees-solo:
+      title: "Solo: Sams Gebühren"
+      text: >
+        Gebühren für Sams Gebäude gehen an die Bank. Passiert Sam eines Ihrer Gebäude mit Händen, nehmen Sie die
+        Gebühr aus der Bank.
+    use-location:
+      title: "B. Ort nutzen"
+      text: >
+        Auf einem neutralen Gebäude oder einem eigenen: jede seiner lokalen Aktionen einmal, in beliebiger Reihenfolge,
+        **oder** eine einfache Hilfsaktion. Auf dem Gebäude einer anderen Person, einer Gefahr oder einem Gesetzlosen:
+        nur eine einfache Hilfsaktion. Auftragskarten spielen Sie vor Phase A oder vor/nach jeder Aktion von Phase B.
+    kansas-city:
+      title: Kansas City
+      text: >
+        Der Reihe nach: **Vorausschau 1, 2 und 3** (je eines der beiden Plättchen eines Paares in seinen Bereich);
+        **Einkommen** (Hand aufdecken, Werte jeder unterschiedlichen Rasse addieren, Zertifikate dazu); **Lieferung**
+        (Scheibe auf eine Stadt mit Wert bis zu Ihrem Einkommen, Transportkosten zahlen). Dann Hand abwerfen,
+        Viehtreiber an den Anfang des Trails, Vorausschau-Felder auffüllen.
+    simmental-upgrade:
+      title: "Simmental-Variante: Aufwerten"
+      text: >
+        Nach dem Einkommen, vor dem Abwerfen: Tauschen Sie Simmental-Kälber auf der Hand gegen Färsen, dann Färsen auf
+        der Hand gegen Kühe (neue Karten auf Ihren Ablagestapel, alte aus dem Spiel). Nur eine orangefarbene Karte zählt
+        zu Ihrem Zuchtwert.
+    kansas-city-solo:
+      title: "Solo: Kansas City"
+      text: >
+        Schieben Sie die übrigen Vorausschau-Plättchen auf die unteren Felder, bevor Sie die oberen auffüllen. Sam nimmt
+        immer das untere Plättchen jedes Paares, überspringt das Einkommen und liefert zur nächsthöheren Stadt (zuerst
+        Bloomington oder Peoria, am Ende immer wieder New York).
+    game-end:
+      title: Spielende
+      text: >
+        Füllt ein Arbeiter das letzte Feld des Arbeitsmarkts, verlässt der Marker den Markt über den grünen Pfeil: Diese
+        Person behält ihn (2 Punkte) und beendet ihren Zug. Alle anderen haben noch einen letzten Zug (in Kansas City
+        dürfen keine Arbeiter genommen werden), dann wird gewertet.
+
+  actions:
+    teepee: null
+    secret-shortcut: null
+    build: { title: Eigenes Gebäude bauen, tag: Gebäude, text: "Haben Sie so viele Baumeister, wie das Plättchen verlangt, und zahlen Sie 2 $ pro Baumeister (1 $ über die Baumeister-Reihe). Oder ersetzen Sie eines Ihrer Gebäude: Zahlen Sie nur die Differenz." }
+    buy-cattle: { title: Rinder kaufen, tag: Gebäude, text: "Setzen Sie Cowboys und Geld laut Preistabelle ein; gekaufte Karten kommen auf Ihren Ablagestapel. Ein ungenutzter Cowboy kann 2 Karten auf den Markt legen. Simmental-Kalb: 8 $ mit 1 Cowboy, 5 $ mit 2." }
+    bounty: { title: Kopfgeld für Gesetzlose, tag: Gebäude, text: "Nehmen Sie ein Gesetzlosen-Plättchen Ihrer Wahl und erhalten Sie seinen Bonus: Dollar oder ein Tauschplättchen." }
+    aux-engine: { title: "Hilfsaktion: Lok", tag: Hilfsaktion, text: "Zahlen Sie 1 $, Lok 1 Feld vor (doppelt: 2 $, bis zu 2 Felder)." }
+    aux-trim: { title: "Hilfsaktion: Karten entfernen", tag: Hilfsaktion, text: "Lok 1 Feld zurück, 1 $ erhalten, 1 Handkarte aus dem Spiel entfernen (doppelt: 2 zurück, 2 $, 2 Karten)." }
+    exchange-token: { title: Tauschplättchen, tag: Jederzeit, text: "Geben Sie es an die Bank zurück: Ziehen Sie bis zu 2 Karten, dann legen Sie ebenso viele ab. Auch mitten in einer Aktion oder im Zug einer anderen Person nutzbar." }
+
+automa:
+  name: Sam
+  intro: >
+    Ziehen Sie in jedem von Sams Zügen eine Karte. Bewegen Sie zuerst Sams Viehtreiber um die Schritte, die auf der
+    passenden echten Karte stehen (immer 1 bis 5; kürzester Weg, dann der billigste, dann der, bei dem er Ihnen am
+    wenigsten zahlt), dann führen Sie die Aktion aus; wo er anhält, spielt keine Rolle. Erreicht er Kansas City, erst
+    die Aktion, dann seine Lieferung. Sam hat kein Geld, keine Hand und keine Tauschplättchen; Rinder- und
+    Auftragskarten, die er nimmt, kommen verdeckt auf seinen Start-Auftrag. **Leicht**: Überspringen Sie die Karten
+    #13, #14 und #15 (ziehen Sie die nächste).
+  cards:
+    hire-cheapest:
+      title: "#1 oder #2 – Billigsten Arbeiter einstellen"
+      text: >
+        Für die Karte, deren Einstellungssymbol die Münze **<** zeigt. Sam stellt kostenlos den billigsten Arbeiter
+        außerhalb der Reihe des Arbeitsmarkt-Markers ein; Gleichstand: seine Spezialisierung, dann der linkeste in der
+        höchsten Reihe. Er kommt auf das linkeste freie Feld seiner Reihe auf Sams Tableau. Hat Sam nun mehr Arbeiter
+        eines anderen Typs als seiner Spezialisierung, versetzen Sie das Spezialisierungsplättchen.
+    hire-specialist:
+      title: "#1 oder #2 – Spezialisten einstellen"
+      text: >
+        Für die Karte, deren Einstellungssymbol den **Stern** zeigt. Sam stellt kostenlos einen Arbeiter seiner
+        Spezialisierung ein (sonst seines nächsthäufigen Typs), außerhalb der Reihe des Arbeitsmarkt-Markers;
+        Gleichstand: der billigste, dann der linkeste in der höchsten Reihe. Hat er nun mehr Arbeiter eines anderen Typs,
+        versetzen Sie das Spezialisierungsplättchen.
+    buy-cattle-3:
+      title: "#3 – Rinder kaufen"
+      text: &buy >
+        Mit bis zu **8 $** und seinen Cowboys kauft Sam die Rinder mit den meisten Siegpunkten (Gleichstand: die Karte
+        mit den meisten Punkten). Simmental kauft er nie. Kann er nichts kaufen, legt er mit seinen Cowboys einzeln je 2
+        Karten vom Stapel auf den Markt, bis er kaufen kann. Übrige Cowboys legen je 2 Karten auf den Markt.
+    build-4:
+      title: "#4 – Gebäude bauen"
+      text: &build >
+        Sam baut ein Gebäude (b-Seite) auf das nächste leere Bauplatzfeld ohne Risikoaktion vor Ihrem Viehtreiber (ab
+        dem Trail-Anfang, wenn es keines gibt): das, das die meisten seiner Baumeister nutzt, bevorzugt mit Händen. Ist
+        keines übrig, ersetzt er eines seiner Gebäude durch eines mit möglichst vielen Baumeistern (zuerst das mit den
+        meisten, Hände behalten oder gewinnen).
+    engine-5:
+      title: "#5 – Lok bewegen"
+      text: &engine >
+        Bewegen Sie Sams Lok wie auf der Karte gezeigt (feste Felderzahl oder 1 Feld pro Ingenieur). Sie überspringt Ihre
+        Lok, hält am ersten erreichten Bahnhof, außer sie kann den nächsten erreichen, und baut ihn kostenlos mit einer
+        Scheibe aus seinem Vorrat aus. Das Bahnhofsvorsteher-Plättchen dort kommt in die Schachtel. Am Ende der Strecke:
+        den letzten Bahnhof ausbauen und die Lok von der Strecke nehmen.
+    engine-6: { title: "#6 – Lok bewegen", text: *engine }
+    objective-7:
+      title: "#7 – Auftragskarte"
+      text: >
+        Sam nimmt verdeckt die Auftragskarte der Auslage, die am weitesten vom Stapel entfernt ist; sie zählt als erfüllt.
+        Schieben Sie die anderen vom Stapel weg und füllen Sie den Platz neben ihm auf.
+    bounty-8: { title: "#8 – Kopfgeld", text: "Sam nimmt das Gesetzlosen-Plättchen vom besetzten Feld mit der höchsten Zahl im Gesetzlosen-Bereich (ohne Bonus)." }
+    hazard-9:
+      title: "#9 – Gefahr beseitigen"
+      text: >
+        Sam nimmt eine Gefahr aus dem Bereich mit den meisten Plättchen (Gleichstand: der mit dem besten Plättchen): das
+        Plättchen mit den meisten Punkten. Es wird normal gewertet.
+    buy-cattle-10: { title: "#10 – Rinder kaufen", text: *buy }
+    build-11: { title: "#11 – Gebäude bauen", text: *build }
+    engine-12: { title: "#12 – Lok bewegen", text: *engine }
+    cattle-13:
+      title: "#13 – Rinder (1 Schritt pro Spezialist)"
+      text: >
+        Sams Viehtreiber zieht 1 Schritt pro Arbeiter seiner Spezialisierung (1 bis 5). **Cowboy-Spezialist**: Sam legt
+        zuerst kostenlos 2 Karten vom Stapel auf den Markt, dann kauft er wie üblich Rinder (bis zu 8 $). **Sonst**: Er
+        nimmt kostenlos die Rinderkarte mit Wert 3 und den meisten Punkten, falls vorhanden.
+    build-14:
+      title: "#14 – Gebäude bauen"
+      text: >
+        **Baumeister-Spezialist**: wie #4. **Sonst**: Sam baut ein neues Gebäude, das nur einen Baumeister braucht; hat
+        er keines mehr, ersetzt er eines seiner Gebäude mit nur 1 Baumeister, mit den üblichen Prioritäten.
+    engine-15:
+      title: "#15 – Lok bewegen"
+      text: >
+        **Ingenieur-Spezialist**: Sams Lok fährt zum nächsten Bahnhof, den Ihre Lok nicht blockiert, und baut ihn aus.
+        **Sonst**: Bewegen Sie sie wie auf der Karte gezeigt, mit den Regeln von #5.

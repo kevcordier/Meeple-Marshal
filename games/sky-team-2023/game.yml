@@ -1,0 +1,28 @@
+name: Sky Team
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 373106
+players: { min: 2, max: 2 }
+duration: { min: 15, max: 20 }
+age: 10
+solo: false          # strictly 2 players (Pilot and Co-Pilot): no solo mode nor automa
+complexity: medium   # BGG weight 2.05 (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://www.scorpionmasque.com/en/sky-team
+description: >
+  A cooperative two-player game in which a Pilot and a Co-Pilot land an airliner together. Each round you roll
+  dice in secret and place them, without talking, to steer, manage speed, clear traffic and deploy flaps,
+  landing gear and brakes. By Luc Rémond (Le Scorpion Masqué, 2023).
+# Facts from the BGG XML API (thing 373106). Publishers: original publisher only.
+# Rules source: English "Landing Procedure" and "Flight Log" booklets (Le Scorpion Masqué, 2023) and the Turbulence
+# rulebook, read through RulesPal (rulespal.com/sky-team/rulebook, its PDFs, rulespal.com/sky-team-turbulence/rulebook).
+# Setup covers the basic game (YUL Montréal); Flight Log scenarios and modules are described in the rules only.
+# The single-airport promos (CDG, TER, DUS, LGA, BUD, BLQ, KBP, NZIR, WAW, MAD, PKX) are left out on purpose.
+# Special Ability cards are not transcribed (their texts are only printed on the cards).
+released: 2023
+designers: [Luc Rémond]
+artists: [Eric Hibbeler, Adrien Rives]
+publishers: [Scorpion Masqué]
+tags: [cooperative, dice, worker-placement, puzzle]
+relations: []
+expansions:
+  - { slug: sky-team-turbulence-2024, name: "Sky Team: Turbulence", bggId: 423177 }

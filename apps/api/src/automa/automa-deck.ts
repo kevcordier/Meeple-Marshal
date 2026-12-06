@@ -73,5 +73,10 @@ export function dealAutoma(automa: AutomaDef, o: DeckOptions): AutomaDeck {
     variants: Object.fromEntries(cards.flatMap((c) => (chosen.has(c.id) ? [[c.id, chosen.get(c.id)!] as const] : []))),
     ...(automa.tiebreaker && { tiebreaker: automa.tiebreaker.label }),
     ...(automa.roundDraw && available(automa.roundDraw, o.expansions) && { roundDraw: automa.roundDraw }),
+    // reaction table: the reactions of the cards the human can play with these players and expansions
+    ...(automa.reactions && {
+      reactions: automa.reactions.filter((r) => available(r, o.expansions) && matches(r.when, o.players ?? 1, o.expansions)),
+      dice: automa.dice ?? [],
+    }),
   };
 }

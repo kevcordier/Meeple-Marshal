@@ -1,0 +1,15 @@
+# Re-edition: every file of the base folder is inherited (game.yml merged key by key); only the differences are here.
+reprintOf: mage-knight-board-game-2011
+name: Mage Knight Ultimate Edition
+description: >
+  The complete Mage Knight in one box: the base game with The Lost Legion, Krang and Shades of Tezla
+  already included. Build your deck, recruit units, conquer keeps and mage towers, raid dungeons and
+  assault the great cities, competitively, cooperatively or solo.
+  By Vlaada Chvátil (WizKids, 2018).
+released: 2018
+bggId: 248562
+# The expansions merged into this box: always in play, no longer offered as optional expansions.
+includedExpansions:
+  - mage-knight-board-game-the-lost-legion-expansion-2012
+  - mage-knight-board-game-krang-character-expansion-2013
+  - mage-knight-board-game-shades-of-tezla-expansion-2015

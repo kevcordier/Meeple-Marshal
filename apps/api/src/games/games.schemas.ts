@@ -59,6 +59,13 @@ export const gameYml = z.object({
     .array(z.object({ slug: id, name: z.string(), bggId: z.number().int().nullish() }))
     .nullish()
     .transform((x) => x ?? []),
+  /** Re-edition of this game folder: its files are inherited, the re-edition's own files override them */
+  reprintOf: id.nullish(),
+  /** Declared expansions that ship in this box: always in play, their conditions are resolved at load time */
+  includedExpansions: z
+    .array(id)
+    .nullish()
+    .transform((x) => x ?? []),
   /**
    * Games this one derives from: it is a `type` (sequel, reimplementation, standalone) of the game with this `slug`
    * (game id of any `games` row) or `bggId`. A game not in the database yet is skipped until the next seed.
@@ -236,6 +243,43 @@ const flipDeck = z
     }
   });
 
+/** `automa.yml` → `dice`: dice of a reaction-table automa; faces are ids (numbers allowed), a face may repeat. */
+const automaDie = z
+  .object({
+    id,
+    name: z.string(),
+    faces: z.array(z.union([z.string(), z.number()]).transform(String)).min(1),
+    labels: z.record(z.string(), z.string()).optional(),
+  })
+  .superRefine((d, ctx) => {
+    for (const face of Object.keys(d.labels ?? {})) {
+      if (!d.faces.includes(face)) ctx.addIssue({ code: 'custom', message: `label of unknown face "${face}"`, path: ['labels', face] });
+    }
+  });
+
+const dieIds = z.array(id).min(1).optional();
+
+/** `automa.yml` → `reactions`: what the automa does after the human played this card. */
+const automaReaction = z
+  .object({
+    id,
+    title: z.string(),
+    text: z.string().optional(),
+    dice: dieIds,
+    options: z.array(z.object({ id, label: z.string(), text: z.string().optional(), dice: dieIds })).optional(),
+    expansion: id.optional(),
+    when: cardCondition.optional(),
+  })
+  .superRefine((r, ctx) => {
+    if ((r.text === undefined) === (r.options === undefined)) {
+      ctx.addIssue({ code: 'custom', message: `reaction "${r.id}" needs either a text or options` });
+    }
+    if (r.options && r.options.length < 2) ctx.addIssue({ code: 'custom', message: `reaction "${r.id}" needs at least 2 options`, path: ['options'] });
+    if (r.options && r.dice) ctx.addIssue({ code: 'custom', message: `reaction "${r.id}": put the dice on its options`, path: ['dice'] });
+    const ids = r.options?.map((o) => o.id) ?? [];
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: `reaction "${r.id}": duplicate option id`, path: ['options'] });
+  });
+
 export const automaYml = z
   .object({
     name: z.string(),
@@ -308,8 +352,13 @@ export const automaYml = z
       .object({ label: z.string(), options: z.array(z.object({ id, label: z.string() })).min(2) })
       .optional(),
     flipDeck: flipDeck.optional(),
+    /** Offered only with this expansion in play */
+    expansion: id.optional(),
+    /** Reaction-table automa: one reaction per card the human can play */
+    reactions: z.array(automaReaction).min(1).optional(),
+    dice: z.array(automaDie).min(1).optional(),
   })
-  .refine((a) => a.cards.length > 0 || a.flipDeck, 'automa.yml needs cards or a flipDeck')
+  .refine((a) => a.cards.length > 0 || a.flipDeck || a.reactions, 'automa.yml needs cards, a flipDeck or reactions')
   .refine((a) => !a.setAside || a.setAside < a.cards.length, 'automa.yml: setAside must leave at least one card')
   .superRefine((a, ctx) => {
     const ids = new Set<string>();
@@ -333,6 +382,23 @@ export const automaYml = z
     if (a.extendsGame && (a.difficulty || a.tiebreaker || a.flipDeck || a.roundDraw)) {
       ctx.addIssue({ code: 'custom', message: '`extendsGame` takes difficulty and tiebreaker from the game automa', path: ['extendsGame'] });
     }
+    if (a.reactions && (a.cards.length || a.flipDeck || a.difficulty || a.tiebreaker || a.roundDraw || a.setAside || a.extendsGame)) {
+      ctx.addIssue({ code: 'custom', message: '`reactions` cannot be combined with cards, flipDeck, difficulty, tiebreaker, roundDraw, setAside or extendsGame', path: ['reactions'] });
+    }
+    if (a.dice && !a.reactions) ctx.addIssue({ code: 'custom', message: '`dice` are only rolled by `reactions`', path: ['dice'] });
+    const dice = new Set<string>();
+    a.dice?.forEach((d, i) => {
+      if (dice.has(d.id)) ctx.addIssue({ code: 'custom', message: `duplicate die id "${d.id}"`, path: ['dice', i, 'id'] });
+      dice.add(d.id);
+    });
+    const reactions = new Set<string>();
+    a.reactions?.forEach((r, i) => {
+      if (reactions.has(r.id)) ctx.addIssue({ code: 'custom', message: `duplicate reaction id "${r.id}"`, path: ['reactions', i, 'id'] });
+      reactions.add(r.id);
+      for (const die of [...(r.dice ?? []), ...(r.options ?? []).flatMap((o) => o.dice ?? [])]) {
+        if (!dice.has(die)) ctx.addIssue({ code: 'custom', message: `reaction "${r.id}": unknown die "${die}"`, path: ['reactions', i] });
+      }
+    });
     const options = a.tiebreaker?.options.map((o) => o.id) ?? [];
     if (new Set(options).size !== options.length) {
       ctx.addIssue({ code: 'custom', message: 'duplicate tiebreaker option id', path: ['tiebreaker', 'options'] });
@@ -382,6 +448,14 @@ const automaTexts = z
     roundDraw: z.object({ label: z.string(), intro: z.string(), cards: texts({ title: z.string(), text: z.string() }) }).partial(),
     /** label, and option id → label */
     tiebreaker: z.object({ label: z.string(), options: z.record(z.string(), z.string()) }).partial(),
+    /** die id → { name, labels: face → label } */
+    dice: texts({ name: z.string(), labels: z.record(z.string(), z.string()) }),
+    /** reaction id → { title, text, options: option id → { label, text } } */
+    reactions: texts({
+      title: z.string(),
+      text: z.string(),
+      options: z.record(z.string(), z.object({ label: z.string(), text: z.string() }).partial()),
+    }),
     flipDeck: z
       .object({
         /** color id → label, or { label, text } */

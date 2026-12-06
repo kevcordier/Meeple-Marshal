@@ -64,9 +64,10 @@ export interface GameRelationDecl {
 
 /** Automas a player can pick: the game's own first, then the ones brought by modules */
 /** Player range and seats of an automa, only the fields it sets */
-const automaSeating = (a: AutomaDef): Pick<AutomaChoice, 'players' | 'seats'> => ({
+const automaSeating = (a: AutomaDef): Pick<AutomaChoice, 'players' | 'seats' | 'expansion'> => ({
   ...(a.players && { players: a.players }),
   ...(a.seats !== undefined && { seats: a.seats }),
+  ...(a.expansion && { expansion: a.expansion }),
 });
 
 export const automaChoices = (g: LoadedGame): AutomaChoice[] => [
@@ -176,43 +177,78 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
 
   private loadGame(slug: string): GameVersions {
     const dir = join(this.dir, slug);
-    const read = (file: string) => {
-      const p = join(dir, file);
-      return existsSync(p) ? readFileSync(p, 'utf8') : undefined;
+    const rawYml = (d: string, file: string): unknown => {
+      const p = join(d, file);
+      return existsSync(p) ? parse(readFileSync(p, 'utf8')) : undefined;
     };
-    const yml = <T>(file: string, schema: z.ZodType<T>): T | undefined => {
-      const raw = read(file);
-      if (raw === undefined) return undefined;
-      const data = parse(raw);
-      if (data == null) return undefined; // empty file, or comments only
+    const validate = <T>(file: string, data: unknown, schema: z.ZodType<T>): T => {
       const result = schema.safeParse(data);
       if (!result.success) throw new Error(`${file} : ${z.prettifyError(result.error)}`);
       return result.data;
     };
+
+    // A re-edition (`reprintOf`) inherits the files of its base folder: base first, its own files win
+    const own = rawYml(dir, 'game.yml');
+    if (own == null) throw new Error('game.yml manquant');
+    const baseSlug = isRecord(own) && typeof own.reprintOf === 'string' ? own.reprintOf : undefined;
+    const baseDir = baseSlug ? join(this.dir, baseSlug) : undefined;
+    const inherited = baseDir ? rawYml(baseDir, 'game.yml') : undefined;
+    if (baseDir && !isRecord(inherited)) throw new Error(`reprintOf: no game folder "${baseSlug}"`);
+    if (isRecord(inherited) && inherited.reprintOf) throw new Error(`reprintOf: "${baseSlug}" is itself a re-edition`);
+    const dirs = baseDir ? [baseDir, dir] : [dir];
+    /** Path of a file: the re-edition's own, else the base's */
+    const pathOf = (file: string) => dirs.map((d) => join(d, file)).findLast((p) => existsSync(p));
+    /** Names in a folder of the re-edition and of its base, sorted */
+    const listDir = (sub: string, dirsOnly = false) =>
+      [
+        ...new Set(
+          dirs.flatMap((d) =>
+            existsSync(join(d, sub))
+              ? readdirSync(join(d, sub), { withFileTypes: true })
+                  .filter((e) => (dirsOnly ? e.isDirectory() : e.isFile()))
+                  .map((e) => e.name)
+              : [],
+          ),
+        ),
+      ].sort();
+    const read = (file: string) => {
+      const p = pathOf(file);
+      return p ? readFileSync(p, 'utf8') : undefined;
+    };
+    /** A yml file, merged key by key over the base's (lists are replaced) */
+    const yml = <T>(file: string, schema: z.ZodType<T>): T | undefined => {
+      const layers = dirs.map((d) => rawYml(d, file)).filter((x) => x != null); // empty file, or comments only
+      return layers.length ? validate(file, layers.reduce<unknown>(mergeYml, undefined), schema) : undefined;
+    };
     /** Rules of a folder; for a module, chapters prefixed by its id and sections marked. */
     const readRules = (sub: string, module?: string): RuleSection[] | undefined => {
-      const rulesDir = join(dir, sub);
-      if (!existsSync(rulesDir)) return undefined;
-      const files = readdirSync(rulesDir)
-        .filter((f) => f.endsWith('.md'))
-        .sort();
+      const files = listDir(sub).filter((f) => f.endsWith('.md'));
       if (!files.length) return undefined;
       return files.flatMap((f) => {
         const chapter = f.replace(/\.md$/, '');
-        const sections = splitSections(module ? `${module}--${chapter}` : chapter, readFileSync(join(rulesDir, f), 'utf8'));
+        const markdown = read(join(sub, f))!;
+        if (!markdown.trim()) return []; // a blank chapter drops the inherited one of the same name
+        const sections = splitSections(module ? `${module}--${chapter}` : chapter, markdown);
         return module ? sections.map((s) => ({ ...s, module })) : sections;
       });
     };
 
-    const meta = yml('game.yml', gameYml);
-    if (!meta) throw new Error('game.yml manquant');
+    // The base's own identity (BGG id, relations) is not inherited
+    const { bggId: _bggId, relations: _relations, ...shared } = isRecord(inherited) ? inherited : {};
+    const meta = validate('game.yml', mergeYml(shared, own), gameYml);
+    const included = new Set(meta.includedExpansions);
+    const notDeclared = meta.includedExpansions.filter((e) => !meta.expansions.some((x) => x.slug === e));
+    if (notDeclared.length) throw new Error(`includedExpansions not declared in expansions: ${notDeclared.join(', ')}`);
+    const relations = baseSlug
+      ? [{ type: 'reimplementation' as const, slug: baseSlug }, ...meta.relations.filter((r) => r.slug !== baseSlug)]
+      : meta.relations;
     const slugError = gameSlugError(slug, meta.released);
     if (slugError) throw new Error(slugError);
     const setup = yml('setup.yml', setupYml);
     const score = yml('score.yml', scoreYml);
     const automa = yml('automa.yml', automaYml);
     const play = yml('play.yml', playYml);
-    const themeCss = read('theme.css');
+    const themeCss = read('theme.css')?.replaceAll(`[data-game='${baseSlug}']`, `[data-game='${slug}']`);
 
     if (setup) {
       const previous = new Map<string, string | undefined>(); // step id → pool drawn
@@ -236,7 +272,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
     }
 
     // Modules: modules/<id>/ for a pool item of the same id
-    const modules = this.loadModules(slug, dir, setup, yml, readRules);
+    const modules = this.loadModules(slug, listDir('modules', true), setup, yml, readRules);
     for (const [id, m] of modules) {
       if (!m.automa?.extendsGame) continue;
       if (!automa) throw new Error(`modules/${id}/automa.yml: extendsGame needs the game's own automa.yml`);
@@ -260,9 +296,15 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
       ...(automa?.cards ?? []).map((c) => [`automa.yml card "${c.id}"`, cardExpansions(c)] as const),
       ...(automa?.difficulty?.variants ?? []).map((v) => [`automa.yml variant "${v.id}"`, v.expansion ? [v.expansion] : []] as const),
       ['automa.yml roundDraw', automa?.roundDraw?.expansion ? [automa.roundDraw.expansion] : []] as const,
+      ['automa.yml', automa?.expansion ? [automa.expansion] : []] as const,
+      ...(automa?.reactions ?? []).map((r) => [`automa.yml reaction "${r.id}"`, cardExpansions(r)] as const),
       ...[...modules].flatMap(([id, m]) =>
         (m.automa?.cards ?? []).map((c) => [`modules/${id}/automa.yml card "${c.id}"`, cardExpansions(c)] as const),
       ),
+      ...[...modules].flatMap(([id, m]) => [
+        [`modules/${id}/automa.yml`, m.automa?.expansion ? [m.automa.expansion] : []] as const,
+        ...(m.automa?.reactions ?? []).map((r) => [`modules/${id}/automa.yml reaction "${r.id}"`, cardExpansions(r)] as const),
+      ]),
     ]);
     const anyAutoma = !!automa || [...modules.values()].some((m) => m.automa);
     if (undeclared.length) throw new Error(`unknown expansion slug(s), not declared in game.yml: ${undeclared.join('; ')}`);
@@ -363,7 +405,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
           return [[id, translated.extendsGame && texts.automa ? extendGameAutoma(texts.automa, translated) : translated] as const];
         }),
       );
-      versions[locale] = {
+      versions[locale] = withIncluded(included, {
         ...texts,
         moduleAutomas,
         rules: [...(rules ?? localizedRules.get(meta.lang) ?? baseRules), ...moduleRules],
@@ -371,8 +413,8 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         themeCss,
         credits,
         lang: meta.lang,
-        relations: meta.relations,
-      };
+        relations,
+      });
     }
     return versions;
   }
@@ -383,7 +425,8 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
    */
   private loadModules(
     slug: string,
-    dir: string,
+    /** Module folder names */
+    ids: string[],
     setup: SetupDef | undefined,
     yml: <T>(file: string, schema: z.ZodType<T>) => T | undefined,
     readRules: (sub: string, module?: string) => RuleSection[] | undefined,
@@ -399,14 +442,10 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         automa?: AutomaDef;
       }
     >();
-    const root = join(dir, 'modules');
-    if (!existsSync(root)) return modules;
-
     const items = new Set(Object.values(setup?.pools ?? {}).flatMap((pool) => pool.map((i) => i.id)));
     const stepIds = new Set(setup?.steps.map((s) => s.id));
-    for (const entry of readdirSync(root, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
-      const id = entry.name;
+    for (const id of ids) {
+      if (id.startsWith('_') || id.startsWith('.')) continue;
       const where = `modules/${id}`;
       if (!items.has(id)) throw new Error(`${where} : aucun élément de réserve "${id}" dans setup.yml`);
 
@@ -458,5 +497,46 @@ export function extendGameAutoma(game: AutomaDef, module: AutomaDef): AutomaDef 
     players: module.players ?? game.players,
     seats: module.seats ?? game.seats,
     cards: [...game.cards, ...module.cards],
+  };
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * `over` merged into `base` key by key: nested objects are merged, lists replace, and `key: null` removes the
+ * base's key (a null with nothing to remove is kept, e.g. `melodiceUrl: null`).
+ */
+export function mergeYml(base: unknown, over: unknown): unknown {
+  if (!isRecord(base) || !isRecord(over)) return over === undefined ? base : over;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(over)) {
+    if (v === null && k in base) delete out[k];
+    else out[k] = mergeYml(base[k], v);
+  }
+  return out;
+}
+
+/**
+ * A game whose box ships some of its expansions (`includedExpansions`): they are always in play, so their conditions
+ * are resolved once: `expansion:` naming one is dropped (always holds), an element whose `when.withoutExpansion`
+ * names one is removed (never holds), and they leave the list of optional expansions.
+ */
+export function withIncluded(included: ReadonlySet<string>, game: LoadedGame): LoadedGame {
+  if (!included.size) return game;
+  const hits = (x: unknown) => [x].flat().some((e) => typeof e === 'string' && included.has(e));
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.filter((x) => !(isRecord(x) && isRecord(x.when) && hits(x.when.withoutExpansion))).map(walk);
+    if (!isRecord(v)) return v;
+    return Object.fromEntries(Object.entries(v).filter(([k, x]) => !(k === 'expansion' && hits(x))).map(([k, x]) => [k, walk(x)]));
+  };
+  const resolve = <T>(x: T): T => walk(x) as T;
+  return {
+    ...game,
+    summary: { ...game.summary, expansions: game.summary.expansions.filter((e) => !included.has(e.id)) },
+    setup: resolve(game.setup),
+    score: resolve(game.score),
+    play: resolve(game.play),
+    automa: resolve(game.automa),
+    moduleAutomas: resolve(game.moduleAutomas),
   };
 }

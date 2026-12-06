@@ -1,0 +1,244 @@
+# Sources: Concordia game setup sheet and rules v1.1 (Rio Grande Games / PD-Verlag), Britannia / Germania rules
+# sheet, Concordia Salsa rules, Concordia Venus rules and setup sheet, Concordia Solitaria rules (2021).
+pools:
+  maps:
+    - { id: imperium, name: Imperium, description: "The whole Empire, 12 provinces. For 3 to 5 players." }
+    - { id: italia, name: Italia, description: "Italy, 11 provinces. For 2 to 4 players." }
+    - { id: britannia, name: Britannia, expansion: concordia-britannia-germania-2014, description: "Roman Britain: no 'A' cities, two starting cities." }
+    - { id: germania, name: Germania, expansion: concordia-britannia-germania-2014, description: "Rhine frontier: Roman castles with bonus goods, sea colonists move on rivers." }
+    - { id: byzantium, name: Byzantium, expansion: concordia-salsa-2015, description: "Eastern Mediterranean, starting city Byzantium. Salt cities." }
+    - { id: hispania, name: Hispania, expansion: concordia-salsa-2015, description: "Western Mediterranean, starting city Saguntum. Salt cities." }
+    - { id: hellas, name: Hellas, expansion: concordia-venus-expansion-2018, description: "Greece, no 'D' cities." }
+    - { id: ionium, name: Ionium, expansion: concordia-venus-expansion-2018, description: "Ionian Sea, with a land crossing between Brundisium and Apollonia. Leave out the 'B' cities for a tighter 2-3 player game." }
+  # Concordia Venus: which set of cards for sale and starting cards to use
+  venus-mode:
+    - { id: classic, name: Classic Concordia, description: "Venus cards set up for a regular game: no Venus goddess, no Magister." }
+    - { id: individual, name: Venus individual play, description: "Each player for themselves, 2 to 5 players: Venus goddess and Magister." }
+    - { id: team, name: Venus team play, description: "Only with 4 or 6 players: 2 or 3 teams of 2 partners who win or lose together." }
+  solo-level:
+    - { id: standard, name: Standard, description: "You start with 20 VP. Recommended first level, and the first game of a campaign." }
+    - { id: veteran, name: Veteran, description: "You start with 10 VP; Contrarius starts with a house." }
+    - { id: expert, name: Expert, description: "You start with 0 VP; Contrarius builds a house each time its score passes one on the VP track." }
+
+steps:
+  - id: map
+    title: Game board
+    text: >
+      Place the game board in the middle of the table, showing this map. Put the goods, coins (sestertii)
+      and the Concordia card next to it.
+    choose: { pool: maps, count: 1 }
+
+  - id: city-tokens
+    title: City tokens
+    text: >
+      Sort the 30 city tokens by the letter on their back and shuffle each group face down. Place them at
+      random on the cities bearing the same letter, then flip them over so the goods each city produces show.
+      No token goes on the capital.
+
+  - id: city-tokens-italia
+    title: City tokens on Italia
+    text: "Italia has no 'D' cities: put the 'D' tokens back in the box."
+    when: { picked: { map: [italia] } }
+
+  - id: city-tokens-britannia
+    title: City tokens on Britannia
+    text: Put the 'A' tokens back in the box; the 23 remaining tokens are placed as usual.
+    when: { picked: { map: [britannia] } }
+
+  - id: city-tokens-hellas
+    title: City tokens on Hellas
+    text: "Hellas has no 'D' cities: put the 'D' tokens back in the box."
+    when: { picked: { map: [hellas] } }
+
+  - id: city-tokens-salt
+    title: Salt cities
+    text: >
+      Byzantium and Hispania are played with the salt city tokens: mix them in as shown on the back of the
+      forum tableau. Put the salt in a supply next to the goods. To play these maps without salt, set up as
+      usual, then swap each salt city for a token from the unused letter group: A becomes a tool city, B a
+      wine city, C a cloth city and D a brick city.
+    when: { picked: { map: [byzantium, hispania] } }
+
+  - id: bonus-markers
+    title: Bonus markers
+    text: >
+      For each province, find the most valuable goods among its cities (cloth 7, wine 6, tools 5, food 4,
+      bricks 3). Place a bonus marker of that goods, goods side up, on the province in the small bonus map of
+      the board.
+
+  - id: bonus-markers-germania
+    title: Roman castles
+    text: >
+      Once every province has its marker, shuffle the remaining bonus markers and place one on each Roman
+      castle, goods side up. The 2 markers left over go back in the box.
+    when: { picked: { map: [germania] } }
+
+  - id: venus-mode
+    title: Venus cards
+    text: >
+      Concordia Venus brings its own personality cards. Pick how to use them; team play needs exactly 4 or 6
+      players.
+    choose: { pool: venus-mode, count: 1 }
+    when: { expansion: concordia-venus-expansion-2018, players: { min: 2 } }
+
+  - id: card-stack
+    title: Cards for sale
+    text: >
+      Sort the 30 cards for sale by the Roman numeral on their back. Remove every card whose numeral is higher
+      than the number of players ({players}). Shuffle each numeral separately, then stack them face down: I on
+      top, then II, and so on. Reveal the top 7 cards in the display of the board, from left to right.
+    when: { players: { min: 2 }, withoutExpansion: concordia-venus-expansion-2018 }
+
+  - id: card-stack-venus-classic
+    title: Cards for sale (classic)
+    text: >
+      Take the cards for sale marked with a column. Replace the 4 cards showing the goddess Venus by the cards
+      marked with neither a column nor a double circle, and shuffle the Mason into stack I instead of stack II.
+      Then remove the numerals higher than the number of players ({players}), shuffle each numeral, stack
+      them with I on top and reveal 7 cards in the display.
+    when: { picked: { venus-mode: [classic] } }
+
+  - id: card-stack-venus-individual
+    title: Cards for sale (individual play)
+    text: >
+      Take the 30 cards for sale marked with a column on their back. Remove the numerals higher than the number
+      of players ({players}), shuffle each numeral, stack them with I on top and reveal 7 cards in the display.
+      Ionium has no display printed on the board: use the separate cardboard display.
+    when: { picked: { venus-mode: [individual] } }
+
+  - id: card-stack-venus-team
+    title: Cards for sale (team play)
+    text: >
+      Take the 30 cards for sale marked with a double circle on their back. Remove the numerals higher than the
+      number of players ({players}), shuffle each numeral, stack them with I on top and reveal 7 cards in the
+      display.
+    when: { picked: { venus-mode: [team] } }
+
+  - id: forum
+    title: Forum (Salsa)
+    text: >
+      Shuffle the 27 forum cards. Give each player one blue patrician card at random, then reveal 4 forum cards
+      on the forum tableau. Expert variant: instead, reveal one blue card more than there are players and
+      auction them for victory points, starting with the first player (a winner moves their marker back by
+      their bid and leaves the auction); the last player takes one of the last 2 cards for free.
+    when: { expansion: concordia-salsa-2015, players: { min: 2 } }
+
+  - id: teams
+    title: Teams
+    text: >
+      Form 2 or 3 teams of 2 partners, seated opposite each other. The first player takes the orange turn order
+      marker. Agree before the game on how much partners may talk to each other.
+    when: { picked: { venus-mode: [team] } }
+
+  - id: player-pieces
+    title: Player components
+    text: >
+      Each player takes a storehouse, 15 houses and 6 colonists (3 land, 3 sea) of their colour, and a player
+      aid. Place 1 land and 1 sea colonist in the capital (Roma on Imperium and Italia) and your scoring marker
+      on 0. Your 4 other colonists and 6 goods (2 food, 1 brick, 1 tool, 1 wine, 1 cloth) go in your
+      storehouse: 10 of its 12 spaces are filled.
+    when: { players: { min: 2 } }
+
+  - id: start-cities
+    title: Starting cities
+    text: |
+      This map has its own starting cities, also used instead of Roma by the Tribune and the Colonist:
+
+      - **Britannia**: land colonist in Londinium, sea colonist in Portus Itius.
+      - **Germania**: land colonist in Basilia, sea colonist in Colonia Agrippina.
+      - **Byzantium**: both colonists in Byzantium.
+      - **Hispania**: both colonists in Saguntum.
+    when: { picked: { map: [britannia, germania, byzantium, hispania] } }
+
+  - id: team-colonists
+    title: Second partner's colonists
+    text: >
+      In each team, the second partner places their 2 starting colonists in a city of their choice that is not
+      next to the capital (if that city has only land or only sea lines, use colonists of that kind).
+    when: { picked: { venus-mode: [team] } }
+
+  - id: starting-cards
+    title: Starting cards
+    text: >
+      Each player takes their 7 starting cards in hand: Tribune, Architect, 2 Prefects, Mercator, Senator and
+      Diplomat.
+    when: { players: { min: 2 }, withoutExpansion: concordia-venus-expansion-2018 }
+
+  - id: starting-cards-venus-classic
+    title: Starting cards
+    text: >
+      Each player takes the starting cards marked with a column, without the Magister (back in the box): 7
+      cards in hand.
+    when: { picked: { venus-mode: [classic] } }
+
+  - id: starting-cards-venus-individual
+    title: Starting cards
+    text: >
+      Each player takes their 8 starting cards marked with a column: Tribune, Architect, 2 Prefects, Mercator,
+      Senator, Diplomat and Magister.
+    when: { picked: { venus-mode: [individual] } }
+
+  - id: starting-cards-venus-team
+    title: Starting cards
+    text: >
+      Each player takes the 7 starting cards marked with a double circle and puts one back in the box: the
+      first partner of each team drops the Diplomat, the second partner the Architect. Everyone starts with 6
+      cards.
+    when: { picked: { venus-mode: [team] } }
+
+  - id: first-player
+    title: First player and money
+    text: >
+      Draw the first player at random. In turn order, players take 5, 6, 7, 8 and 9 sestertii. The last player
+      (to the right of the first player) takes the Praefectus Magnus.
+    when: { players: { min: 2 } }
+
+  - id: first-player-team
+    title: Team money
+    text: >
+      With team play, money goes by team instead: both partners of the first team take 5 sestertii, the second
+      team 6 each, the third team 7 each.
+    when: { picked: { venus-mode: [team] } }
+
+  # --- Solitaria (solo) ---
+  - id: solo-cards
+    title: Solitaria cards
+    text: >
+      Use the Solitaria cards with the winged Concordia on their back. Shuffle stacks I and II separately and put
+      I on top of II; reveal the first 7 cards in the display. Place the Concordia card next to the stack.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+
+  - id: solo-contrarius
+    title: Contrarius
+    text: >
+      Pick a colour for your opponent, Contrarius. Lay its 5 cards with a scarlet back face up next to the
+      board, then move the leftmost specialist of the display (Mason, Farmer or Smith) next to them as its sixth
+      card and refill the display. Contrarius takes 15 houses and 6 colonists, its scoring marker on 0, and the
+      4 Solitaria dice. It has no storehouse, goods nor money.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+
+  - id: solo-player
+    title: Your setup
+    text: >
+      Place 1 land and 1 sea colonist in the capital. Your storehouse gets the 4 other colonists and 6 goods (2
+      food, 1 brick, 1 tool, 1 wine, 1 cloth). Take 6 sestertii and the 7 turquoise Solitaria starting cards.
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+
+  - id: solo-level
+    title: Difficulty
+    text: |
+      - **Standard**: Contrarius puts 1 land and 1 sea colonist in the capital. Your scoring marker starts on 20.
+      - **Veteran**: Contrarius builds a house in the most valuable city next to the capital and puts a colonist
+        on the line between them (you pick land or sea if both exist), and a second colonist next to the next
+        most valuable city it can reach. Your marker starts on 10.
+      - **Expert**: Contrarius puts 1 land and 1 sea colonist in the capital and 1 house on each of the spaces
+        10, 20, 30, 40 and 50 of the VP track. Your marker starts on 0.
+    choose: { pool: solo-level, count: 1 }
+    when: { players: { max: 1 }, expansion: concordia-solitaria-2021 }
+
+  - id: intermediate-scoring
+    title: Intermediate scoring (optional)
+    text: >
+      For a first game, agree to use the intermediate scoring: each player scores their cards the first time
+      they play a Tribune (see the rules).
+    when: { players: { min: 2 } }

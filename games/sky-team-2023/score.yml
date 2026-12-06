@@ -1,0 +1,12 @@
+# Sky Team is cooperative and has no score pad: the crew lands safely or loses together. Record one play per flight
+# and enter the same value for both players.
+categories:
+  - id: landed
+    label: Safe landing
+    hint: >
+      1 if you landed safely (no traffic left, all Flaps and Landing Gear green, Axis level, speed below the
+      Brake marker), 0 if you crashed or broke a rule that loses the game.
+tiebreakers: []
+tiebreakRule: >
+  Sky Team is cooperative: both pilots share the same result, there is no tie to break.
+lowestWins: false

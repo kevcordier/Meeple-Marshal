@@ -1,0 +1,148 @@
+name: Sky Team
+description: >
+  Ein kooperatives Spiel für zwei, in dem Pilot und Co-Pilot gemeinsam ein Verkehrsflugzeug landen. In jeder
+  Runde würfelt ihr verdeckt und setzt eure Würfel wortlos ein, um die Lage zu halten, die Geschwindigkeit zu
+  steuern, den Luftverkehr zu räumen und Landeklappen, Fahrwerk und Bremsen auszufahren. Von Luc Rémond
+  (Le Scorpion Masqué, 2023).
+expansions:
+  sky-team-turbulence-2024: "Sky Team: Turbulenzen"
+setup:
+  steps:
+    scenario:
+      title: Szenario wählen
+      text: >
+        Landet bei eurem ersten Flug in **YUL Montréal-Trudeau** mit den Grundregeln unten. Nach dieser Landung
+        öffnet ihr das **Flugbuch** und wählt ein Szenario: Es nennt die Anflugleiste, die Module und die Anzahl
+        der Sonderfähigkeitskarten (siehe Kapitel *Flugbuch*).
+    scenario-turbulence:
+      title: Turbulenzen-Szenarien
+      text: >
+        Die Szenariokarten von Turbulenzen (Kapstadt, Sydney, Peking, Kyjiw, Azoren, Warschau, Sint Maarten…)
+        bringen eigene Anflug- und Höhenleisten mit und können die Module Alarme, Höhen, Blindes Vertrauen und
+        Höhe 5000 nutzen (siehe Kapitel *Turbulenzen*).
+    control-panel:
+      title: Cockpit
+      text: >
+        Legt das Cockpit zwischen euch, am besten sitzt ihr nebeneinander auf derselben Tischseite. Der **Pfeil
+        der Achse** zeigt auf das schwarze Dreieck oben, und jeder **Schalter** verdeckt sein grünes Licht.
+    markers:
+      title: Geschwindigkeit und Bremsen
+      text: >
+        Legt auf der Geschwindigkeitsanzeige den **blauen Aerodynamik-Marker** zwischen 4 und 5 und den
+        **orangen** zwischen 8 und 9. Legt den roten **Bremsmarker** links neben die 2 der Bremsleiste.
+    roles:
+      title: Pilot und Co-Pilot
+      text: >
+        Wer auf der blauen Seite sitzt, ist der **Pilot** und nimmt die 4 blauen Würfel; wer auf der orangen
+        Seite sitzt, ist der **Co-Pilot** und nimmt die 4 orangen Würfel. Jeder nimmt einen Sichtschirm.
+    altitude:
+      title: Höhenleiste
+      text: >
+        Schiebt die Höhenleiste (grün/gelbe Seite) in den Schlitz oben rechts, bis **6000** im Fenster steht: das
+        ist eure aktuelle Höhe. Legt einen **Neuwurf-Marker** auf jedes Neuwurf-Symbol der Leiste.
+    approach:
+      title: Anflugleiste
+      text: >
+        Schiebt die Anflugleiste **YUL Montréal** (oder die des Szenarios) in den Schlitz oben links, bis die
+        Wolke im Fenster steht: das ist eure aktuelle Position. Legt auf jedes Feld so viele **Flugzeugmarker**,
+        wie es Verkehrssymbole zeigt.
+    coffee:
+      title: Kaffeevorrat
+      text: Legt die Kaffeemarker als Vorrat neben den Spielplan (nicht darauf).
+score:
+  categories:
+    landed:
+      label: Sichere Landung
+      hint: >
+        1, wenn ihr sicher gelandet seid (kein Verkehr mehr, alle Landeklappen und das Fahrwerk grün, Achse
+        waagerecht, Geschwindigkeit unter dem Bremsmarker), 0 bei Absturz oder einem anderen Niederlage-Grund.
+  tiebreakRule: >
+    Sky Team ist kooperativ: Beide Piloten teilen dasselbe Ergebnis, es gibt keinen Gleichstand aufzulösen.
+play:
+  turn:
+    briefing:
+      title: Briefing
+      text: >
+        Sprecht vor dem Würfeln über die Strategie („wir müssen das Flugzeug loswerden", „rücken wir 2 Felder
+        vor"), aber **nie über Würfelwerte oder wohin eine bestimmte Zahl soll**.
+    roll:
+      title: Verdeckt würfeln
+      text: >
+        Jeder würfelt seine 4 Würfel hinter dem Sichtschirm. Ab jetzt herrscht **Schweigen**, bis alle 8 Würfel
+        liegen (außer um einen Regelfehler anzusprechen). Liegt ein Neuwurf-Marker auf der aktuellen Höhe, nehmt
+        ihn in euren Vorrat.
+    alarms:
+      title: Alarme
+      text: >
+        Steht ein Alarmsymbol im Fenster der aktuellen Position, deckt einen Alarmmarker auf: Seine Aktion ist
+        gesperrt, bis er zurückgesetzt wird.
+    place:
+      title: Abwechselnd Würfel einsetzen
+      text: >
+        Beginnend mit dem Spieler, auf den der Höhenpfeil zeigt, setzt ihr abwechselnd **einen Würfel** auf ein
+        freies Feld eurer Farbe, das seinen Wert erlaubt. Jeder muss pro Runde einen Würfel auf die **Achse** und
+        einen auf die **Triebwerke** setzen.
+    descend:
+      title: Rundenende
+      text: >
+        Wenn alle 8 Würfel liegen: Höhenleiste ein Feld (1.000 Fuß) weiterschieben und Würfel zurücknehmen.
+        Flughafen erreicht, aber Flugzeughöhe noch nicht: Warteschleife, möglichst nicht vorrücken. Flugzeughöhe
+        vor dem Flughafen erreicht: Absturz.
+    landing:
+      title: Letzte Runde
+      text: >
+        Flughafen in der aktuellen Position **und** Flugzeugsymbol in der aktuellen Höhe: Diese Runde ist die
+        Landung. Vergleicht die Triebwerkssumme mit dem **Bremsmarker** statt mit den Aerodynamik-Markern. Ihr
+        gewinnt, wenn kein Flugzeugmarker übrig ist, Landeklappen und Fahrwerk grün sind, die Achse waagerecht ist
+        und eure Geschwindigkeit unter dem Bremsmarker liegt.
+  actions:
+    axis:
+      title: Achse
+      tag: Pflicht
+      text: >
+        Liegen beide Würfel, neigt das Flugzeug um ihre Differenz zum höheren Würfel hin (kein Zurücksetzen
+        zwischen den Runden). Erreicht der Pfeil ein ✕: Trudeln, ihr verliert.
+    engines:
+      title: Triebwerke
+      tag: Pflicht
+      text: >
+        Liegen beide Würfel, addiert sie: unter dem blauen Marker stehen bleiben; zwischen den Markern 1 Feld
+        vorrücken; über dem orangen Marker 2. Vorrücken mit Verkehr auf dem Feld ist eine Kollision, über den
+        Flughafen hinaus ein Überschießen: Niederlage.
+    radio:
+      title: Funk
+      text: >
+        Pilot 1 Feld, Co-Pilot 2. Entfernt einen Flugzeugmarker von dem Feld, das so weit voraus liegt wie der
+        Würfelwert (eine 1 ist die aktuelle Position).
+    landing-gear:
+      title: Fahrwerk
+      tag: Pilot
+      text: >
+        Setzt den geforderten Wert, schaltet auf Grün und schiebt den blauen Aerodynamik-Marker ein Feld weiter.
+        Beliebige Reihenfolge; ein bereits grünes Feld bewirkt nichts.
+    flaps:
+      title: Landeklappen
+      tag: Co-Pilot
+      text: >
+        Von oben der Reihe nach den geforderten Wert setzen, auf Grün schalten und den orangen Aerodynamik-Marker
+        ein Feld weiterschieben.
+    concentration:
+      title: Konzentration
+      text: >
+        Beliebiger Würfel, beliebiger Spieler: nehmt einen Kaffeemarker (höchstens 3). Beim Einsetzen eines
+        Würfels ändert jeder ausgegebene Kaffee den Wert um ±1, zwischen 1 und 6. Kaffee ist gemeinsam und bleibt.
+    brakes:
+      title: Bremsen
+      tag: Pilot
+      text: >
+        In der Reihenfolge 2, 4, 6: Wert setzen und den roten Bremsmarker ein Feld weiterschieben. Zählt nur in
+        der letzten Runde; zum Landen muss der Marker über die 2 hinaus sein.
+    reroll:
+      title: Neuwurf-Marker
+      tag: Jederzeit
+      text: Gebt ihn aus, damit **beide** Piloten beliebige ihrer verdeckten Würfel einmal neu würfeln dürfen.
+    reset-alarm:
+      title: Alarm zurücksetzen
+      text: >
+        Setzt einen Würfel der richtigen Farbe und des richtigen Werts auf einen offenen Alarmmarker: Entfernt den
+        Marker; der Würfel bleibt für diese Runde draußen. Alarme verhindern nie die Landung.

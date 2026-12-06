@@ -249,6 +249,38 @@ export interface AutomaCard {
   variants?: Record<string, { title: string; text: string }>;
 }
 
+/** A die a reaction-table automa rolls (Concordia Solitaria's Contrarius); `faces` in order, a face may repeat. */
+export interface AutomaDie {
+  id: string;
+  name: string;
+  faces: string[];
+  /** Face → text shown for it; a face without a label is shown as written (numbered dice) */
+  labels?: Record<string, string>;
+}
+
+/** One choice of a reaction ("You produced" / "You took the cash"). */
+export interface AutomaReactionOption {
+  id: string;
+  label: string;
+  text?: string;
+  /** Die ids rolled, in order */
+  dice?: string[];
+}
+
+/**
+ * What the automa does after the human played this card (`automa.yml` → `reactions`): a `text`, or `options` the
+ * player picks from, each possibly rolling `dice`.
+ */
+export interface AutomaReaction {
+  id: string;
+  title: string;
+  text?: string;
+  dice?: string[];
+  options?: AutomaReactionOption[];
+  expansion?: string;
+  when?: Omit<Condition, 'picked'>;
+}
+
 /** A harder version some cards have (Arnak: red tiles, purple tiles). */
 export interface AutomaVariant {
   id: string;
@@ -309,6 +341,9 @@ export interface AutomaDeck {
   tiebreaker?: string;
   /** Cards dealt at each new round (rival objectives), when its expansion is in play; see round-draw.ts */
   roundDraw?: RoundDrawDef;
+  /** Reaction-table automa: its reactions available with these players and expansions (`cards` is then empty) */
+  reactions?: AutomaReaction[];
+  dice?: AutomaDie[];
 }
 
 export interface AutomaDef {
@@ -332,6 +367,11 @@ export interface AutomaDef {
   reshuffle?: boolean;
   /** Cards set aside unseen at every shuffle, the game's start included (they are not dealt) */
   setAside?: number;
+  /** Offered only with this expansion in play */
+  expansion?: string;
+  /** Reaction-table automa: it reacts to the card the human played (no deck), see `rollDice` */
+  reactions?: AutomaReaction[];
+  dice?: AutomaDie[];
 }
 
 /** Step of the sequence of a turn or a round (`play.yml` → `turn`). */
@@ -381,6 +421,8 @@ export interface AutomaChoice {
   players?: Partial<Range>;
   /** Seats it takes in the turn order (absent = 1), see `automaSeats` */
   seats?: AutomaSeats;
+  /** Offered only with this expansion in play, see `automaPlays` */
+  expansion?: string;
 }
 
 /** Automa seats in the turn order: one number, or a number per human player count (Dune: 2 rivals solo, 1 at 2) */

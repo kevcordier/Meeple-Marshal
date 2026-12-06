@@ -88,7 +88,7 @@
 		// Set up in the game mode step only when the game's automa can be played with this many players
 		const own = game.automas?.find((a) => !a.module);
 		const humans = humanCount({ players, bots: seats });
-		const automaSetup = own && automaPlays(own, humans) ? $state.snapshot(automa) : undefined;
+		const automaSetup = own && automaPlays(own, humans, expansions) ? $state.snapshot(automa) : undefined;
 		session = {
 			slug: game.slug,
 			name: game.name,

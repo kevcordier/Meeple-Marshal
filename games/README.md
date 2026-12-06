@@ -100,6 +100,43 @@ relations:
 - Re-editions are also read from BGG (`boardgameimplementation` links) when a game is synced or imported; a
   `game.yml` relation wins over the BGG one for the same pair of games.
 
+## Re-editions (`reprintOf`, `includedExpansions`)
+
+A re-edition gets its own folder (slug with its own year) holding **only what differs** from the base game:
+
+```yaml
+# games/mage-knight-ultimate-edition-2018/game.yml
+reprintOf: mage-knight-board-game-2011   # base game folder
+name: Mage Knight Ultimate Edition
+released: 2018
+includedExpansions:                      # expansions shipped in this box
+  - mage-knight-board-game-the-lost-legion-expansion-2012
+```
+
+- Every file of the base folder is inherited; a file in the re-edition folder wins. `*.yml` files (`game.yml`,
+  `setup.yml`, `i18n/<lang>.yml`, …) are **merged key by key** over the base's: nested maps merge, lists replace,
+  `key: null` removes the inherited value. Rule chapters (`rules/*.md`, `rules/<lang>/*.md`) and `modules/<id>/` are
+  merged by file / folder name, so overriding one chapter is one file. The base's `theme.css` is retargeted to the new slug.
+- Dropping inherited content:
+  - a rule chapter: add a **blank file of the same name** (empty or whitespace only), in each folder that has it
+    (`rules/`, `rules/<lang>/`, `modules/<id>/rules/…`); a blank chapter yields no section;
+  - a translation whose id no longer exists in the re-edition (e.g. a removed setup step): set it to `null` in
+    `i18n/<lang>.yml`, otherwise the loader warns about an unknown id:
+
+    ```yaml
+    # games/<re-edition>/i18n/fr.yml
+    setup:
+      steps:
+        super-power: null
+    ```
+- Not inherited from the base `game.yml`: `bggId` and `relations`. A `reimplementation` relation to the base is added.
+- Override the base-only facts: `name`, `description`, `released`, and in `i18n/<lang>.yml` the translated `name`
+  and `description` (otherwise the base's translated name shows).
+- One level only: a re-edition of a re-edition fails to load.
+- `includedExpansions` (works in any `game.yml`) lists declared expansions that are always in play: their conditions
+  are resolved at load time (`expansion:` naming one always holds, `withoutExpansion:` naming one never holds) and
+  they are no longer offered as optional expansions. The others (e.g. a later expansion) stay optional.
+
 ## Modules
 
 A pool item (board side, temple, scenario…) becomes a **module** when it has a folder `modules/<id>/`, named after
@@ -263,9 +300,37 @@ under `automa:` in `modules/<id>/i18n/<lang>.yml`. When that module is drawn at 
 instead of the game's own; the *Solo* tab lets the player pick among all of them (`GameDetail.automas`, route
 `GET /api/games/:slug/automa/deck?module=<id>`).
 
-`cards` and `flipDeck` can't both be missing (the game fails to load). Translations go under `automa:` in
-`i18n/<lang>.yml` (`name`, `intro`, `cards.<id>.title/text`, `flipDeck.colors.<id>`, `flipDeck.counters`,
-`flipDeck.addCard`, `flipDeck.addCounter`, `flipDeck.emptyDeck`). The simulation lives in `@meeple-marshal/shared`
+**Reaction table** (`reactions`, e.g. Concordia Solitaria's Contrarius): the automa has no deck; after each human
+turn, the player picks the card they played (and, for a reaction with `options`, what they did with it), and the app
+shows the automa's reaction and rolls the dice it names. Dice are rolled in the browser; the last reaction is kept in
+the game session.
+
+```yaml
+name: Contrarius
+players: { max: 1 }
+expansion: concordia-solitaria-2021     # optional, any automa kind: offered only with this expansion in play
+dice:                                    # optional; faces in roll order (numbers or ids), a face may repeat
+  - { id: blue, name: Blue die, faces: [1, 2, 3, 4, 5, 1] }
+  - { id: red, name: Red die, faces: [land, sea, card], labels: { land: Land colonist, sea: Sea colonist, card: Card 1 } }
+reactions:
+  - id: prefect
+    title: Prefect
+    options:                             # at least 2; each { id, label, text?, dice? }
+      - { id: produce, label: You produced, text: 1 VP per house in that province. }
+      - { id: cash, label: You took the cash, text: Contrarius scores 2 VP. }
+  - { id: architect, title: Architect, text: It takes the rolled display card., dice: [blue] }
+  - { id: magister, title: Magister, text: …, expansion: some-expansion-2018 }   # `expansion` / `when` as for cards
+```
+
+A reaction has either a `text` or `options` (dice then go on the options). A face without a label is shown as written.
+The game fails to load on an unknown die id, a label of a face the die does not have, duplicate die / reaction /
+option ids, `dice` without `reactions`, or `reactions` combined with `cards`, `flipDeck`, `difficulty`, `tiebreaker`,
+`roundDraw`, `setAside` or `extendsGame`. Helper: `rollDice` in `@meeple-marshal/shared`.
+
+An automa needs `cards`, a `flipDeck` or `reactions` (the game fails to load otherwise). Translations go under
+`automa:` in `i18n/<lang>.yml` (`name`, `intro`, `cards.<id>.title/text`, `flipDeck.colors.<id>`, `flipDeck.counters`,
+`flipDeck.addCard`, `flipDeck.addCounter`, `flipDeck.emptyDeck`, `dice.<id>.name`, `dice.<id>.labels.<face>`,
+`reactions.<id>.title/text`, `reactions.<id>.options.<option>.label/text`). The simulation lives in `@meeple-marshal/shared`
 (`flipDeckStart`, `flipDeckTurn`, `flipDeckNewRound`), tested from the API.
 
 ## Game aids (`play.yml`)

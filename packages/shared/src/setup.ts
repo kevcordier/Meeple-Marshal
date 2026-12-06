@@ -58,9 +58,16 @@ export const available = (item: { expansion?: string }, expansions: string[]) =>
 export const choiceSlots = (choose: SetupChoice, players: number) =>
   choose.perPlayer ? choose.perPlayer * players : (choose.count ?? 1);
 
-/** Can this automa be played with `players` human players? (`automa.yml` → `players`, absent = any count) */
-export const automaPlays = (automa: Pick<AutomaChoice, 'players'>, players: number): boolean =>
-  matches(automa.players ? { players: automa.players } : undefined, players, []);
+/**
+ * Can this automa be played with `players` human players and these expansions? (`automa.yml` → `players`, absent = any
+ * count; `expansion`, absent = always offered)
+ */
+export const automaPlays = (
+  automa: Pick<AutomaChoice, 'players' | 'expansion'>,
+  players: number,
+  expansions: string[] = [],
+): boolean =>
+  matches(automa.players ? { players: automa.players } : undefined, players, []) && available(automa, expansions);
 
 /** How many seats the automa takes in the turn order with `players` human players (`automa.yml` → `seats`, default 1) */
 export function automaSeats(automa: Pick<AutomaChoice, 'seats'>, players: number): number {

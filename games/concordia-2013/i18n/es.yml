@@ -1,0 +1,391 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/es/*.md.
+
+name: Concordia
+description: >
+  Dinastías de mercaderes se extienden por el Imperio romano. Juega cartas de Personaje de tu mano para enviar
+  colonos por rutas terrestres y marítimas, construir casas comerciales, producir mercancías y comprar nuevas
+  cartas; cada carta honra además a un dios que premia tus logros al final de la partida. De Mac Gerdts
+  (PD-Verlag, 2013).
+
+expansions:
+  concordia-britannia-germania-2014: "Concordia: Britannia / Germania"
+  concordia-salsa-2015: "Concordia: Salsa"
+  concordia-venus-expansion-2018: "Concordia: Venus (expansión)"
+  concordia-solitaria-2021: "Concordia: Solitaria"
+
+setup:
+  pools:
+    maps:
+      imperium: { name: Imperium, description: "Todo el Imperio, 12 provincias. De 3 a 5 jugadores." }
+      italia: { name: Italia, description: "Italia, 11 provincias. De 2 a 4 jugadores." }
+      britannia: { name: Britannia, description: "La Britania romana: sin ciudades «A», dos ciudades iniciales." }
+      germania: { name: Germania, description: "La frontera del Rin: fuertes romanos con mercancías de bonificación, los colonos marítimos navegan por los ríos." }
+      byzantium: { name: Byzantium, description: "Mediterráneo oriental, ciudad inicial Byzantium. Ciudades de sal." }
+      hispania: { name: Hispania, description: "Mediterráneo occidental, ciudad inicial Saguntum. Ciudades de sal." }
+      hellas: { name: Hellas, description: "Grecia, sin ciudades «D»." }
+      ionium: { name: Ionium, description: "El mar Jónico, con un cruce terrestre entre Brundisium y Apollonia. Sin las ciudades «B» para una partida más ajustada a 2 o 3." }
+    venus-mode:
+      classic: { name: Concordia clásico, description: "Las cartas de Venus preparadas para una partida normal: sin diosa Venus ni Magister." }
+      individual: { name: Venus individual, description: "Cada uno por su cuenta, de 2 a 5 jugadores: diosa Venus y Magister." }
+      team: { name: Venus por equipos, description: "Solo con 4 o 6 jugadores: 2 o 3 equipos de 2 compañeros que ganan o pierden juntos." }
+    solo-level:
+      standard: { name: Estándar, description: "Empiezas con 20 PV. Nivel recomendado para empezar, y primera partida de una campaña." }
+      veteran: { name: Veterano, description: "Empiezas con 10 PV; Contrarius empieza con una casa." }
+      expert: { name: Experto, description: "Empiezas con 0 PV; Contrarius construye una casa cada vez que su marcador alcanza una en el marcador de PV." }
+  steps:
+    map:
+      title: Tablero
+      text: >
+        Coloca el tablero en el centro de la mesa, mostrando este mapa. Pon al lado las mercancías, las monedas
+        (sestercios) y la carta Concordia.
+    city-tokens:
+      title: Fichas de ciudad
+      text: >
+        Ordena las 30 fichas de ciudad según la letra de su reverso y baraja cada grupo boca abajo. Colócalas al
+        azar en las ciudades con la misma letra y luego dales la vuelta para mostrar la mercancía que produce cada
+        ciudad. La capital no recibe ficha.
+    city-tokens-italia:
+      title: Fichas de ciudad en Italia
+      text: "Italia no tiene ciudades «D»: devuelve las fichas «D» a la caja."
+    city-tokens-britannia:
+      title: Fichas de ciudad en Britannia
+      text: Devuelve las fichas «A» a la caja; las 23 restantes se colocan como siempre.
+    city-tokens-hellas:
+      title: Fichas de ciudad en Hellas
+      text: "Hellas no tiene ciudades «D»: devuelve las fichas «D» a la caja."
+    city-tokens-salt:
+      title: Ciudades de sal
+      text: >
+        Byzantium e Hispania se juegan con las fichas de ciudad de sal: añádelas como se indica en el reverso del
+        tablero del Foro. Pon la sal en la reserva junto a las mercancías. Para jugar estos mapas sin sal, prepara
+        la partida como siempre y después cambia cada ciudad de sal por una ficha del grupo de letras sin usar: A
+        pasa a ser ciudad de herramientas, B de vino, C de tela y D de ladrillos.
+    bonus-markers:
+      title: Fichas de bonificación
+      text: >
+        Para cada provincia, busca la mercancía más valiosa de sus ciudades (tela 7, vino 6, herramientas 5,
+        comida 4, ladrillos 3). Coloca una ficha de bonificación de esa mercancía, por su cara de mercancía, en la
+        provincia del pequeño mapa de bonificaciones del tablero.
+    bonus-markers-germania:
+      title: Fuertes romanos
+      text: >
+        Cuando cada provincia tenga su ficha, baraja las fichas de bonificación restantes y coloca una en cada
+        fuerte romano, por su cara de mercancía. Las 2 sobrantes vuelven a la caja.
+    venus-mode:
+      title: Cartas de Venus
+      text: >
+        Concordia Venus trae sus propias cartas de Personaje. Elige cómo usarlas; el juego por equipos requiere
+        exactamente 4 o 6 jugadores.
+    card-stack:
+      title: Cartas en venta
+      text: >
+        Ordena las 30 cartas en venta según el número romano de su reverso. Retira todas las cartas cuyo número
+        supere el número de jugadores ({players}). Baraja cada número por separado y apílalos boca abajo: I arriba,
+        luego II, y así sucesivamente. Revela las 7 primeras cartas en el mercado del tablero, de izquierda a
+        derecha.
+    card-stack-venus-classic:
+      title: Cartas en venta (clásico)
+      text: >
+        Toma las cartas en venta marcadas con una columna. Sustituye las 4 cartas con la diosa Venus por las cartas
+        sin columna ni doble círculo, y baraja el Albañil en el mazo I en lugar del mazo II. Después retira los
+        números superiores al número de jugadores ({players}), baraja cada número, apílalos con I arriba y revela 7
+        cartas en el mercado.
+    card-stack-venus-individual:
+      title: Cartas en venta (individual)
+      text: >
+        Toma las 30 cartas en venta marcadas con una columna en el reverso. Retira los números superiores al número
+        de jugadores ({players}), baraja cada número, apílalos con I arriba y revela 7 cartas en el mercado. Ionium
+        no tiene mercado impreso en el tablero: usa el mercado de cartón aparte.
+    card-stack-venus-team:
+      title: Cartas en venta (equipos)
+      text: >
+        Toma las 30 cartas en venta marcadas con un doble círculo en el reverso. Retira los números superiores al
+        número de jugadores ({players}), baraja cada número, apílalos con I arriba y revela 7 cartas en el mercado.
+    forum:
+      title: Foro (Salsa)
+      text: >
+        Baraja las 27 cartas de Foro. Da a cada jugador una carta de patricio azul al azar y revela 4 cartas de
+        Foro en el tablero del Foro. Variante experta: revela en su lugar una carta azul más que jugadores y
+        subástalas por puntos de victoria, empezando por el jugador inicial (quien gana retrocede su marcador lo que
+        pujó y sale de la subasta); el último jugador toma gratis una de las 2 últimas cartas.
+    teams:
+      title: Equipos
+      text: >
+        Formad 2 o 3 equipos de 2 compañeros, sentados uno frente al otro. El jugador inicial toma el marcador
+        naranja de orden de turno. Acordad antes de la partida cuánto pueden hablar los compañeros.
+    player-pieces:
+      title: Material de los jugadores
+      text: >
+        Cada jugador toma un almacén, 15 casas y 6 colonos (3 terrestres, 3 marítimos) de su color, y una ayuda de
+        juego. Coloca 1 colono terrestre y 1 marítimo en la capital (Roma en Imperium e Italia) y tu marcador de
+        puntuación en 0. Tus otros 4 colonos y 6 mercancías (2 comidas, 1 ladrillo, 1 herramienta, 1 vino, 1 tela)
+        van a tu almacén: 10 de sus 12 espacios quedan ocupados.
+    start-cities:
+      title: Ciudades iniciales
+      text: |
+        Este mapa tiene sus propias ciudades iniciales, que el Tribuno y el Colono también usan en lugar de Roma:
+
+        - **Britannia**: colono terrestre en Londinium, colono marítimo en Portus Itius.
+        - **Germania**: colono terrestre en Basilia, colono marítimo en Colonia Agrippina.
+        - **Byzantium**: ambos colonos en Byzantium.
+        - **Hispania**: ambos colonos en Saguntum.
+    team-colonists:
+      title: Colonos del segundo compañero
+      text: >
+        En cada equipo, el segundo compañero coloca sus 2 colonos iniciales en una ciudad de su elección que no sea
+        adyacente a la capital (si esa ciudad solo tiene rutas terrestres o solo marítimas, usa colonos de ese
+        tipo).
+    starting-cards:
+      title: Cartas iniciales
+      text: >
+        Cada jugador toma en mano sus 7 cartas iniciales: Tribuno, Arquitecto, 2 Prefectos, Mercator, Senador y
+        Diplomático.
+    starting-cards-venus-classic:
+      title: Cartas iniciales
+      text: >
+        Cada jugador toma las cartas iniciales marcadas con una columna, sin el Magister (vuelve a la caja): 7 cartas
+        en mano.
+    starting-cards-venus-individual:
+      title: Cartas iniciales
+      text: >
+        Cada jugador toma sus 8 cartas iniciales marcadas con una columna: Tribuno, Arquitecto, 2 Prefectos,
+        Mercator, Senador, Diplomático y Magister.
+    starting-cards-venus-team:
+      title: Cartas iniciales
+      text: >
+        Cada jugador toma las 7 cartas iniciales marcadas con un doble círculo y devuelve una a la caja: el primer
+        compañero de cada equipo quita el Diplomático, el segundo el Arquitecto. Todos empiezan con 6 cartas.
+    first-player:
+      title: Jugador inicial y dinero
+      text: >
+        Sortead el jugador inicial. En orden de turno, los jugadores toman 5, 6, 7, 8 y 9 sestercios. El último
+        jugador (a la derecha del inicial) toma el Praefectus Magnus.
+    first-player-team:
+      title: Dinero de los equipos
+      text: >
+        Por equipos, el dinero se reparte por equipo: los dos compañeros del primer equipo toman 5 sestercios cada
+        uno, los del segundo 6 y los del tercero 7.
+    solo-cards:
+      title: Cartas de Solitaria
+      text: >
+        Usa las cartas de Solitaria con la Concordia alada en el reverso. Baraja por separado los mazos I y II y
+        pon I sobre II; revela las 7 primeras cartas en el mercado. Coloca la carta Concordia junto al mazo.
+    solo-contrarius:
+      title: Contrarius
+      text: >
+        Elige un color para tu rival, Contrarius. Coloca boca arriba sus 5 cartas de reverso escarlata junto al
+        tablero, añade como sexta carta el especialista situado más a la izquierda del mercado (Albañil, Granjero
+        o Herrero) y repón el mercado. Contrarius recibe 15 casas y 6 colonos, su marcador de puntuación en 0 y los
+        4 dados de Solitaria. No tiene almacén, ni mercancías, ni dinero.
+    solo-player:
+      title: Tu preparación
+      text: >
+        Coloca 1 colono terrestre y 1 marítimo en la capital. Tu almacén recibe los otros 4 colonos y 6 mercancías
+        (2 comidas, 1 ladrillo, 1 herramienta, 1 vino, 1 tela). Toma 6 sestercios y las 7 cartas iniciales
+        turquesa de Solitaria.
+    solo-level:
+      title: Dificultad
+      text: |
+        - **Estándar**: Contrarius coloca 1 colono terrestre y 1 marítimo en la capital. Tu marcador empieza en 20.
+        - **Veterano**: Contrarius construye una casa en la ciudad más valiosa adyacente a la capital y coloca un
+          colono en la ruta entre ambas (tú eliges terrestre o marítimo si existen las dos), y un segundo colono
+          junto a la siguiente ciudad más valiosa que pueda alcanzar. Tu marcador empieza en 10.
+        - **Experto**: Contrarius coloca 1 colono terrestre y 1 marítimo en la capital y 1 casa en cada una de las
+          casillas 10, 20, 30, 40 y 50 del marcador de PV. Tu marcador empieza en 0.
+    intermediate-scoring:
+      title: Puntuación intermedia (opcional)
+      text: >
+        En una primera partida, acordad usar la puntuación intermedia: cada jugador puntúa sus cartas la primera
+        vez que juega un Tribuno (ver las reglas).
+
+score:
+  categories:
+    vesta: { label: Vesta, hint: "Dinero + valor de tus mercancías (precios del almacén): 1 PV por cada 10 sestercios completos" }
+    jupiter: { label: Júpiter, hint: "Por carta de Júpiter: 1 PV por casa en una ciudad que no sea de ladrillos (máx. 15)" }
+    saturnus: { label: Saturno, hint: "Por carta de Saturno: 1 PV por provincia con al menos una casa tuya" }
+    venus: { label: Venus, hint: "Por carta de Venus: 2 PV por provincia con al menos 2 casas tuyas (equipos: 1 PV por provincia donde ambos compañeros tienen una casa)" }
+    mercurius: { label: Mercurio, hint: "Por carta de Mercurio: 2 PV por tipo de mercancía que producen tus casas (máx. 10)" }
+    mars: { label: Marte, hint: "Por carta de Marte: 2 PV por colono tuyo en el tablero (máx. 12)" }
+    minerva: { label: Minerva, hint: "Cada especialista: los PV indicados por cada casa tuya en una ciudad de su mercancía" }
+    concordia: { label: Carta Concordia, hint: "1 si tienes la carta Concordia: 7 PV" }
+    forum: { label: Cartas de Foro, hint: "Victoria: 5 PV" }
+    track: { label: PV en el marcador, hint: "Solitaria: tus PV iniciales y los PV que Contrarius ha sumado durante la partida" }
+  tiebreakRule: >
+    Gana el jugador empatado que tenga el **Praefectus Magnus**; si no, el jugador empatado que lo recibiría antes
+    (pasa hacia la derecha). Por equipos, se aplica igual a los equipos. Solitaria: gana quien tenga la **carta
+    Concordia**.
+
+play:
+  turn:
+    play-card:
+      title: Tu turno
+      text: >
+        Juega **una carta de Personaje** de tu mano, boca arriba sobre tu pila de descarte, y realiza su acción.
+        Solo queda visible la carta superior de tu pila. El Tribuno devuelve a tu mano todas las cartas jugadas.
+    team-turn:
+      title: Juego por equipos
+      text: >
+        Tu compañero realiza después la acción de la misma carta para sí (sin jugar carta), y el marcador naranja
+        pasa al siguiente jugador a la izquierda.
+    contrarius:
+      title: Contrarius reacciona
+      text: >
+        Tras tu acción, Contrarius realiza la reacción del recuadro claro marcado con **C** de la carta jugada (ver
+        las ayudas de Contrarius más abajo).
+    praefectus:
+      title: Praefectus Magnus
+      text: >
+        Quien lo tiene duplica la bonificación de provincia (2 mercancías) cuando un Prefecto hace producir una
+        provincia, y luego lo pasa a su derecha. Cobrar la bonificación en dinero no lo usa.
+    game-end:
+      title: Fin de la partida
+      text: >
+        Comprar la última carta del mercado o construir tu 15.ª casa termina la partida: toma la carta Concordia
+        (7 PV). Cada uno de los demás jugadores juega un último turno y luego se puntúan los dioses.
+  actions:
+    tribune:
+      title: Tribuno
+      tag: Carta
+      text: >
+        Recupera en tu mano todas tus cartas jugadas; +1 sestercio por carta a partir de la 4.ª (Tribuno incluido).
+        Además puedes añadir 1 colono en la capital por 1 comida + 1 herramienta. Primer Tribuno: puntuación
+        intermedia, si se usa.
+    architect:
+      title: Arquitecto
+      tag: Carta
+      text: >
+        Mueve tus colonos: tantos pasos como colonos tuyos en el tablero, repartidos como quieras. Luego construye
+        casas en ciudades adyacentes a tus colonos. Coste: 1 comida + 1 sestercio en una ciudad de ladrillos; si
+        no, 1 ladrillo + la mercancía de la ciudad + 2/3/4/5 sestercios (comida/herramientas/vino/tela), con las
+        monedas multiplicadas por el número de casas tras construir. Nunca dos casas tuyas en una ciudad, ninguna en
+        la capital.
+    prefect:
+      title: Prefecto
+      tag: Carta
+      text: >
+        O bien gira la ficha de bonificación de una provincia activa a su cara de monedas, toma su mercancía y cada
+        casa de la provincia produce una mercancía para su dueño; o bien toma 1 sestercio por moneda visible y gira
+        todas las fichas de nuevo.
+    colonist:
+      title: Colono
+      tag: Carta
+      text: >
+        O bien coloca nuevos colonos en la capital o en tus propias ciudades (1 comida + 1 herramienta cada uno); o
+        bien toma 5 sestercios + 1 por colono tuyo en el tablero.
+    mercator:
+      title: Mercator
+      tag: Carta
+      text: >
+        Toma 3 sestercios (5 con un Mercator comprado) y luego compra y/o vende hasta 2 tipos de mercancías a los
+        precios del almacén, según tu espacio libre.
+    diplomat:
+      title: Diplomático
+      tag: Carta
+      text: >
+        Realiza la acción de la carta superior del descarte de un rival, salvo que sea un Diplomático o un Tribuno.
+    senator:
+      title: Senador
+      tag: Carta
+      text: >
+        Compra hasta 2 cartas del mercado: las mercancías de la carta más las indicadas bajo su posición (? =
+        cualquier mercancía). Desplaza las cartas a la izquierda y repón hasta 7.
+    consul:
+      title: Cónsul
+      tag: Carta
+      text: Compra 1 carta del mercado pagando solo las mercancías impresas en la carta.
+    specialist:
+      title: Especialistas
+      tag: Carta
+      text: Albañil, Granjero, Herrero, Viticultor, Tejedor - cada casa tuya en ciudades de esa mercancía produce 1 unidad.
+    magister:
+      title: Magister
+      tag: Venus
+      text: Realiza de nuevo la acción de tu carta superior descartada (no un Senador). Solo en individual.
+    double-choice:
+      title: Cartas de doble elección
+      tag: Venus
+      text: >
+        Prefecto/Arquitecto, Arquitecto/Mercator, Prefecto/Mercator: elige una de las dos. Por equipos, tu
+        compañero debe usar la otra.
+    praetor:
+      title: Pretor
+      tag: Venus equipos
+      text: Como un Senador, pero cada compañero compra 1 carta como máximo; el mercado se repone tras ambas compras.
+    proconsul:
+      title: Procónsul
+      tag: Venus equipos
+      text: >
+        Compra 1 carta (no un Procónsul) pagando solo sus mercancías impresas; luego tu compañero juega una carta
+        propia solo para sí (no un Legado). El mercado se repone tras ambos.
+    legatus:
+      title: Legado
+      tag: Venus equipos
+      text: >
+        Mira la mano de tu compañero y sugiérele una carta en silencio; él juega la carta que elija, la realiza
+        primero y luego la realizas tú.
+    forum:
+      title: Cartas de Foro
+      tag: Salsa
+      text: >
+        Al jugar el Tribuno, toma gratis 1 carta de Foro si has jugado suficientes cartas (Tribuno incluido): 4-5 la
+        primera, 6-7 una de las 2 primeras, 8-9 una de las 3 primeras, 10+ cualquiera de las 4. Los patricios
+        azules se conservan; los ciudadanos verdes se descartan tras usarlos. Usa tantas como quieras en tu turno,
+        pero nunca entre dos construcciones del mismo Arquitecto.
+    salt:
+      title: Sal
+      tag: Salsa
+      text: >
+        La sal sustituye a cualquier mercancía en cualquier momento, pero nunca se compra ni se vende. Una ciudad de
+        sal cuesta 1 herramienta + 1 vino + 5 sestercios (+5 por casa ya presente); cuenta para Júpiter y Saturno,
+        como un tipo de mercancía a elegir para Minerva, nunca para Mercurio.
+    c-prefect:
+      title: "Prefecto: Contrarius"
+      tag: Contrarius
+      text: >
+        Has producido: Contrarius gana 1 PV por casa en esa provincia (al menos 1; al menos 2 con el Prefecto con
+        Praefectus Magnus). Has cobrado dinero: gana 2 PV.
+    c-architect:
+      title: "Arquitecto: Contrarius"
+      tag: Contrarius
+      text: Tira el dado azul; Contrarius toma esa carta (posiciones 1-5) del mercado, boca arriba. Repón el mercado.
+    c-mercator:
+      title: "Mercator: Contrarius"
+      tag: Contrarius
+      text: >
+        Tira el dado negro: Contrarius construye una casa en una ciudad de esa mercancía. Luego esa provincia
+        produce (solo para ti); si ya ha producido, se reactivan todas las fichas, pero solo si al menos 3 muestran
+        sus monedas.
+    c-senator:
+      title: "Senador / Cónsul: Contrarius"
+      tag: Contrarius
+      text: Tira el dado blanco; Contrarius construye una casa en una ciudad de esa mercancía.
+    c-tribune:
+      title: "Tribuno: Contrarius"
+      tag: Contrarius
+      text: >
+        Contrarius construye una casa en una ciudad de la mercancía de su mejor especialista (Tejedor, Viticultor,
+        Herrero, Granjero, Albañil) y luego tira el dado rojo: un nuevo colono en la capital, o la carta en la
+        posición 1 del mercado.
+    c-colonist:
+      title: "Colono: Contrarius"
+      tag: Contrarius
+      text: "Has colocado colonos: tira el dado rojo (colono en la capital, o carta 1 del mercado). Has cobrado dinero: gana 2 PV."
+    c-specialist:
+      title: "Especialista: Contrarius"
+      tag: Contrarius
+      text: Contrarius gana 3 PV.
+    c-diplomat:
+      title: "Diplomático: Contrarius"
+      tag: Contrarius
+      text: >
+        Copias una carta boca arriba de Contrarius y luego la pones boca abajo (cada una solo una vez por partida).
+        Contrarius reacciona según la carta copiada.
+    c-build:
+      title: ¿Dónde construye Contrarius?
+      tag: Contrarius
+      text: >
+        Solo en ciudades que puede alcanzar (pasos = sus colonos, ruta final libre) y donde no tiene casa. Primero
+        una ciudad vacía, luego una provincia nueva, luego por orden alfabético. Mueve un colono a su lado por el
+        camino más corto. Sin ciudad de esa mercancía: la siguiente más barata (tela, vino, herramientas, comida,
+        ladrillos, y luego tela). «S» en un dado = la mercancía de su mejor especialista.

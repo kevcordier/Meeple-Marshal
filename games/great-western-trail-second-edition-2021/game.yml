@@ -1,0 +1,23 @@
+# Re-edition: every file of the base folder is inherited (yml merged key by key, lists replaced, `key: null`
+# removes an inherited key, a blank rule chapter removes the base's); only the differences are here.
+# Rules: Second Edition rulebook and "Lonely Are the Brave" solo booklet (Plan B Games, 2021). Rails to the North
+# (Second Edition) follows the first-edition expansion rulebook (2018), as its 2E rulebook was not available.
+reprintOf: great-western-trail-2016
+name: "Great Western Trail: Second Edition"
+bggId: 341169
+players: { min: 1, max: 4 }
+solo: true
+description: >
+  The revised Great Western Trail: drive your herd along the trail to Kansas City, hire cowboys, builders and
+  engineers, collect bounties on outlaws and ship your cattle by rail as far as New York. Adds Simmental cattle,
+  exchange tokens and a solo mode against Sam. By Alexander Pfister (eggertspiele, 2021).
+released: 2021
+designers: [Alexander Pfister]
+developers: [Martin Bouchard, Moritz Thiele, Anh Tú Tran, André Bierth]
+artists: [Chris Quilliams]
+publishers: [eggertspiele]
+tags: [deck-building, hand-management, set-collection, economic, strategy, historical, animals, solo]
+# Rails to the North (Second Edition) needs the 2E base game; the first-edition expansion and Super Power are not
+# compatible and are not inherited.
+expansions:
+  - { slug: great-western-trail-second-edition-rails-to-the-north-2022, name: "Great Western Trail: Second Edition – Rails to the North", bggId: 359451 }

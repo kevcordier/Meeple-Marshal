@@ -1,5 +1,5 @@
 import { browser } from '$app/env';
-import { roundScore, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@meeple-marshal/shared';
+import { roundScore, type DieRoll, type FlipDeckState, type RoundDrawState, type RoundInput, type RoundsDef } from '@meeple-marshal/shared';
 
 /** Progress of the automa deck: the same `seed` gives the same deck again. */
 export interface AutomaProgress {
@@ -13,6 +13,16 @@ export interface AutomaProgress {
 	draw?: { count: number; state: RoundDrawState };
 	/** Flip-deck automa (automa.yml → flipDeck): the simulated deck, absent until it is started */
 	flip?: FlipDeckState;
+	/** Reaction-table automa (automa.yml → reactions): the last reaction shown, absent before the first one */
+	reaction?: ReactionRun;
+}
+
+/** Last reaction of a reaction-table automa: the card played (and option), its dice rolls, at turn `turn`. */
+export interface ReactionRun {
+	turn: number;
+	card: string;
+	option?: string;
+	rolls: DieRoll[];
 }
 
 /** Automa options picked before it starts (difficulty, round draw), in the game mode step or the automa panel. */

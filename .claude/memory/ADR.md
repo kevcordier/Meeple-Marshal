@@ -832,3 +832,42 @@
   field in `packages/shared`.
 - Consequences: + generic, data-only, deterministic per seed; − the set-aside card is never shown (as in the rules) and
   a set-aside HARD card lowers the effective difficulty for that deck, as with the physical cards.
+
+### ADR-055 — Re-editions inherit their base folder (`reprintOf`, `includedExpansions`)
+- Context: a re-edition (e.g. Mage Knight Ultimate Edition) shares almost all content with its base game; copying the
+  folder duplicates rules, setup and translations. Some re-editions ship former expansions in the box.
+- Decision: `game.yml` → `reprintOf: <base-slug>`: the loader reads every file from the base folder and the
+  re-edition's folder, the re-edition winning (yml files merged key by key, lists and `null` replace; rule chapters and
+  modules unioned by file/folder name; the base's `theme.css` selector retargeted). `bggId` and `relations` are not
+  inherited; a `reimplementation` relation to the base is added. One level only. `includedExpansions: [<slug>]` (declared
+  expansions) are resolved at load time (`withIncluded`): `expansion:` naming one is dropped, an element whose
+  `when.withoutExpansion` names one is removed, and they leave the optional expansions. All in the Catalogue loader:
+  no shared type, DB or web change.
+- Consequences: + a re-edition is a few lines; + base fixes reach the re-edition. − a change in the base folder changes
+  the re-edition too (override the file when they differ); the re-edition's `game.yml` / i18n must override base-only
+  facts (name, description, credits that differ).
+
+### ADR-056 — Reaction-table automa with labelled dice (`reactions`, `dice`, automa-level `expansion`)
+- Context: some solo opponents have no deck: Concordia Solitaria's Contrarius carries out the reaction printed on the
+  card the human just played, often rolling one of several custom dice (BLK-048). `automa.yml` only knew a shuffled
+  card deck or a flip deck.
+- Decision: a third automa kind, `reactions` (one per playable card: a `text`, or `options` the player picks), with
+  optional `dice` (labelled faces, repeats allowed for weighting). It cannot be combined with the other kinds or
+  options. The deck route serves the reactions filtered by expansion and player count like cards; dice are rolled in
+  the browser with the shared `rollDice` (no server round trip, same as the flip deck); the last reaction is kept in
+  `AutomaProgress.reaction`. Any automa may set `expansion`: `automaPlays(automa, players, expansions)` then offers it
+  only with that expansion in play, and the Solo tab asks to tick it. No VP counter (the board track holds the
+  automa's score, and its main VP reaction depends on the board).
+- Consequences: + reactive automas are data; + reusable for any "the bot reacts to your card" game. − the player must
+  pick the card played every turn; − Concordia's real dice faces are still needed before its `automa.yml` ships.
+
+### ADR-057 — A re-edition drops inherited content with `key: null` and blank rule chapters
+- Context: a re-edition (e.g. Great Western Trail Second Edition) could not get rid of base content: rule chapters are
+  unioned by file name, and `mergeYml` set `key: null` to null instead of removing it, so translations of ids that no
+  longer exist kept raising "id inconnu" warnings (and a null could fail a schema).
+- Decision: in `mergeYml`, an override `null` deletes the key when the base has it; a null with nothing to remove is kept
+  (so `melodiceUrl: null` in a single-folder `game.yml` behaves as before). In `readRules`, a chapter file whose content
+  is blank yields no section, so a blank file of the same name in the re-edition (`rules/`, `rules/<lang>/`, module
+  rules) removes the base chapter. No new syntax, no shared type change.
+- Consequences: + generic, two lines of loader code; − dropping a chapter takes one blank file per language folder
+  that has it.
