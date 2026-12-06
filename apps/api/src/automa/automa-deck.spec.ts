@@ -119,6 +119,17 @@ describe('card-deck automa: difficulty variants and tiebreaker', () => {
     expect(deal()).toEqual(deal());
   });
 
+  it('setAside leaves that many random cards out of every deal, and must leave at least one card', () => {
+    const def = { ...rival(), setAside: 1 };
+    const decks = [1, 2, 3, 4, 5, 6].map((seed) => dealAutoma(def, { seed, expansions: [] }));
+    for (const d of decks) expect(d.cards).toHaveLength(3);
+    // a different card is left out depending on the shuffle
+    const missing = new Set(decks.map((d) => ['dig-a', 'dig-b', 'buy', 'research'].find((id) => !d.cards.some((c) => c.id === id))));
+    expect(missing.size).toBeGreaterThan(1);
+    expect(parseAutoma(`${RIVAL}setAside: 1\n`).success).toBe(true);
+    expect(parseAutoma(`${RIVAL}setAside: 5\n`).success).toBe(false);
+  });
+
   it('translates variants (inherited titles follow the translated card title), difficulty and tiebreaker labels', () => {
     const warnings: string[] = [];
     const fr = translateAutoma(

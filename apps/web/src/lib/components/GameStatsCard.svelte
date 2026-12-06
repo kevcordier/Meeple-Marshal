@@ -18,7 +18,7 @@
 			<div>
 				🏆 {t('history.highScore', {
 					score: stats.highScore.score,
-					name: stats.highScore.name,
+					name: stats.highScore.bot ? t('history.bots') : stats.highScore.name,
 					date: formatDate(stats.highScore.playedAt)
 				})}
 			</div>
@@ -38,9 +38,9 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each stats.players as p (p.name)}
+				{#each stats.players as p (p.bot ? '\0bot' : p.name)}
 					<tr>
-						<td>{p.name}</td>
+						<td>{p.bot ? t('history.bots') : p.name}</td>
 						<td class="num">{p.plays}</td>
 						<td class="num">{p.wins}</td>
 						{#if hasScores}

@@ -268,6 +268,7 @@ const en = {
 	'setup.namePicks': "{name}:",
 
 	'score.playerName': 'Name of player {n}',
+	'score.nameRequired': "Every player needs a name.",
 	'score.category': 'Category',
 	'score.total': 'Total',
 	'score.addPlayer': '+ Player',
@@ -288,6 +289,7 @@ const en = {
 	'history.totalTime': "{time} played",
 	'history.highScore': "High score: {score} pts by {name} on {date}",
 	'history.player': "Player",
+	'history.bots': "Automa (bots)",
 	'history.playsCol': "Plays",
 	'history.wins': "Wins",
 	'history.best': "Best score",
@@ -356,6 +358,7 @@ const en = {
 	'play.automaUse': "Play with the automa: {name}",
 	'play.automaHint': "Its difficulty and options are set now; the deck starts with the game.",
 	'play.automaSeat': "Played by the automa",
+	'play.newPlayerName': "New player…",
 	'play.turnSteps': "How a round goes",
 	'play.actions': "Available actions",
 	'play.noAids': "No game aids for this game yet: add a <code>{path}</code> file.",

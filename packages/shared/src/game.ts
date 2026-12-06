@@ -330,6 +330,8 @@ export interface AutomaDef {
   flipDeck?: FlipDeckDef;
   /** Shuffle again when the draw pile is empty */
   reshuffle?: boolean;
+  /** Cards set aside unseen at every shuffle, the game's start included (they are not dealt) */
+  setAside?: number;
 }
 
 /** Step of the sequence of a turn or a round (`play.yml` → `turn`). */

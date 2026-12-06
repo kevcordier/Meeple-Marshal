@@ -19,6 +19,7 @@ const playRequest = z.object({
         values: z.record(z.string(), z.number()).optional(),
         score: z.number().optional(),
         winner: z.boolean().optional(),
+        bot: z.boolean().optional(),
       }),
     )
     .min(1)
@@ -61,6 +62,12 @@ export class PlaysController {
     @Lang() locale: Locale,
   ) {
     return this.plays.stats(await this.owner(username, token), game || undefined, locale);
+  }
+
+  /** Human player names of the owner's plays, to pick them again on the Play page */
+  @Get('players')
+  async players(@Param('username') username: string, @SessionToken() token: string | undefined) {
+    return this.plays.playerNames(await this.owner(username, token));
   }
 
   @Post()

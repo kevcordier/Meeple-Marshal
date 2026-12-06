@@ -245,6 +245,8 @@ export const automaYml = z
     /** Seats it takes in the turn order: one number, or per human player count (`{ 1: 2, 2: 1 }`) */
     seats: z.union([z.int().nonnegative(), z.record(z.string().regex(/^\d+$/), z.int().nonnegative())]).optional(),
     reshuffle: z.boolean().default(true),
+    /** Cards set aside unseen at every shuffle, the game's start included */
+    setAside: z.int().nonnegative().default(0),
     cards: z
       .array(
         z.object({
@@ -308,6 +310,7 @@ export const automaYml = z
     flipDeck: flipDeck.optional(),
   })
   .refine((a) => a.cards.length > 0 || a.flipDeck, 'automa.yml needs cards or a flipDeck')
+  .refine((a) => !a.setAside || a.setAside < a.cards.length, 'automa.yml: setAside must leave at least one card')
   .superRefine((a, ctx) => {
     const ids = new Set<string>();
     a.cards.forEach((c, i) => {

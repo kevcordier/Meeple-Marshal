@@ -150,8 +150,8 @@ automa:
     commune sont numérotés **de 1 à 4 depuis la gauche**. La nourriture va dans sa Réserve et les oiseaux glissés
     sous son Nid. Pour jouer un oiseau, elle défausse la nourriture et son premier œuf (Nid, puis oiseaux de gauche
     à droite ; elle joue même sans œuf). Elle pond sur son oiseau le plus à droite qui a de la place, sinon sur son
-    Nid. La règle met une carte de côté, face cachée, à chaque mélange : **ignorez la dernière carte** tirée par
-    l'application avant chaque nouveau mélange. Pour le niveau facile (cartes 1 à 6, rien de côté), mélangez plutôt
+    Nid. Au début et à chaque mélange, l'application met une carte de côté sans la montrer : sa
+    pioche compte **7 cartes**. Pour le niveau facile (cartes 1 à 6, rien de côté), mélangez plutôt
     les cartes physiques.
   difficulty:
     label: Difficulté

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { colorStyle, defaultColor, PLAYER_COLORS } from '#lib/colors.ts';
+	import PlayerNameField from '#lib/components/PlayerNameField.svelte';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import type { Snippet } from 'svelte';
 
@@ -15,7 +16,8 @@
 		min,
 		max,
 		onreorder,
-		extra
+		extra,
+		known = []
 	}: {
 		players: string[];
 		colors: string[];
@@ -28,7 +30,10 @@
 		onreorder?: (indices: number[]) => void;
 		/** Per-player fields shown next to the name (e.g. the character chosen by that player) */
 		extra?: Snippet<[number]>;
+		/** Player names already used (the account's): human names are picked in a list, or typed when new */
+		known?: string[];
 	} = $props();
+
 
 	/** Player whose colour palette is open */
 	let picking = $state<number>();
@@ -99,7 +104,13 @@
 					title={colorName(color)}>{i + 1}</button
 				>
 				{#if bots[i]}<span class="bot" title={t('play.automaSeat')} aria-label={t('play.automaSeat')}>🤖</span>{/if}
-				<input bind:value={players[i]} required aria-label={t('score.playerName', { n: i + 1 })} />
+				<PlayerNameField
+					bind:value={players[i]}
+					{known}
+					taken={players.filter((_, k) => k !== i)}
+					free={!!bots[i]}
+					label={t('score.playerName', { n: i + 1 })}
+				/>
 				{#if extra}<span class="extra row">{@render extra(i)}</span>{/if}
 				<button type="button" class="ghost icon" onclick={() => move(i, -1)} disabled={i === 0} aria-label={t('play.moveUp', { name })}>↑</button>
 				<button type="button" class="ghost icon" onclick={() => move(i, 1)} disabled={i === players.length - 1} aria-label={t('play.moveDown', { name })}>↓</button>
@@ -139,7 +150,7 @@
 	.order { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
 	.order li { gap: 0.35rem; }
 	.line { flex-wrap: nowrap; }
-	.order input { flex: 1; min-width: 6rem; }
+	.line > :global(input), .line > :global(select) { flex: 1; min-width: 6rem; }
 	.extra { flex: 1; gap: 0.35rem; min-width: 0; }
 	.extra :global(select) { flex: 1; min-width: 0; }
 	/* Narrow screens: the per-player fields go on their own line, under the name */

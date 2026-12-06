@@ -413,7 +413,7 @@
 ### BLK-044 — Automa cards that are icon-only, with a set-aside card per shuffle
 - Date: 2026-12-06
 - Domain: Catalogue (game format)
-- Status: resolved (→ [LRN-044](LEARNINGS.md)): card data decoded from the user's photos; no format change
+- Status: resolved (→ [LRN-044](LEARNINGS.md)): card data decoded from the user's photos; set-aside card via the new `setAside` option (ADR-054)
 - Symptom: Wingspan Pocket's 11 Automa cards carry only icons (Supply slot, food cost, bird pick, arrow, eggs) that
   no source lists, and the solo rules set one unseen card aside at each shuffle and swap cards 1, then 1–2, then
   1–3 for HARD ones. `automa.yml` needs card text and has no set-aside or ordered-replacement option.

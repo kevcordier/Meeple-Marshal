@@ -34,6 +34,7 @@
 		choices = $bindable(),
 		automa = $bindable(),
 		keepSelection = false,
+		known = [],
 		onsubmit
 	}: {
 		game: GameDetail;
@@ -50,6 +51,8 @@
 		automa: { on: boolean; options: AutomaOptions };
 		/** Do not replace `expansions` with the owned ones (selection restored from a session) */
 		keepSelection?: boolean;
+		/** Player names already used, picked in a list (see PlayerOrder) */
+		known?: string[];
 		/** `skipSetup`: the game is already set up on the table, go straight to the game */
 		onsubmit: (request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) => void;
 	} = $props();
@@ -332,7 +335,7 @@
 				<p class="error" role="alert">{c.step.title} — {t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
 			{/if}
 		{/each}
-		<PlayerOrder bind:players={names} bind:colors bind:bots onreorder={followPlayers} min={game.players.min} max={game.players.max}>
+		<PlayerOrder bind:players={names} bind:colors bind:bots {known} onreorder={followPlayers} min={game.players.min} max={game.players.max}>
 			{#snippet extra(row)}
 				{@const p = humanIndex(row)}
 				{#each bots[row] ? [] : perPlayerSteps as c (c.step.id)}

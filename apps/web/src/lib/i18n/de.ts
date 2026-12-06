@@ -265,6 +265,7 @@ const de: Messages = {
 	'setup.namePicks': "{name}:",
 
 	'score.playerName': 'Name von Spieler {n}',
+	'score.nameRequired': "Jeder Spieler braucht einen Namen.",
 	'score.category': 'Kategorie',
 	'score.total': 'Gesamt',
 	'score.addPlayer': '+ Spieler',
@@ -285,6 +286,7 @@ const de: Messages = {
 	'history.totalTime': "{time} Spielzeit",
 	'history.highScore': "Rekord: {score} Pkt. von {name} am {date}",
 	'history.player': "Spieler",
+	'history.bots': "Automa (Bots)",
 	'history.playsCol': "Partien",
 	'history.wins': "Siege",
 	'history.best': "Bestwert",
@@ -353,6 +355,7 @@ const de: Messages = {
 	'play.automaUse': "Mit dem Automa spielen: {name}",
 	'play.automaHint': "Schwierigkeit und Optionen werden hier eingestellt; das Deck startet mit der Partie.",
 	'play.automaSeat': "Vom Automa gespielt",
+	'play.newPlayerName': "Neuer Spieler…",
 	'play.turnSteps': "Ablauf einer Runde",
 	'play.actions': "Verfügbare Aktionen",
 	'play.noAids': "Noch keine Spielhilfen für dieses Spiel: füge eine Datei <code>{path}</code> hinzu.",

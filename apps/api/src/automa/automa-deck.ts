@@ -19,7 +19,7 @@ export interface DeckOptions {
 
 /**
  * Deals a card-deck automa: picks the cards dealt in a harder variant (explicit `variants`, or `counts` random ones per
- * variant, the variant with the fewest cards first), shuffles the deck and spreads the tiebreaker options evenly over it.
+ * variant, the variant with the fewest cards first), shuffles the deck, leaves out `setAside` cards and spreads the tiebreaker options evenly over it.
  * Variants of expansions not in play are ignored. The same options give back the same deck.
  */
 export function dealAutoma(automa: AutomaDef, o: DeckOptions): AutomaDeck {
@@ -40,7 +40,8 @@ export function dealAutoma(automa: AutomaDef, o: DeckOptions): AutomaDeck {
       for (const id of sample(free, Math.min(o.counts?.[v.id] ?? 0, free.length), rng)) chosen.set(id, v.id);
     }
   }
-  const dealt = shuffle(cards, rng);
+  // the set-aside cards stay unseen: a deal (game start or reshuffle) leaves them out, at least one card is dealt
+  const dealt = shuffle(cards, rng).slice(0, Math.max(1, cards.length - (automa.setAside ?? 0)));
   const options = automa.tiebreaker?.options ?? [];
   const tiebreakers = options.length ? shuffle(dealt.map((_, i) => options[i % options.length].label), rng) : [];
   return {

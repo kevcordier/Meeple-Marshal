@@ -6,6 +6,8 @@ export interface PlayPlayer {
   /** "1, 1, 3" ranking; absent without score or picked winner */
   rank?: number;
   winner: boolean;
+  /** Automa seat: the stats group every bot in one entry */
+  bot?: boolean;
   /** Points per score.yml category, when the play comes from the score sheet */
   breakdown?: Record<string, number>;
   /** Values entered on the score sheet (to open it again as it was) */
@@ -39,12 +41,14 @@ export interface PlayRequest {
    * `values`: entries of the score sheet, the API computes totals and ranking.
    * Else a free `score` and/or `winner` ticked by hand.
    */
-  players: { name: string; values?: Record<string, number>; score?: number; winner?: boolean }[];
+  players: { name: string; values?: Record<string, number>; score?: number; winner?: boolean; bot?: boolean }[];
   notes?: string;
 }
 
 export interface PlayerStats {
   name: string;
+  /** The single entry of all the bots (automa seats): `name` is the last bot name, the web shows a label */
+  bot?: boolean;
   plays: number;
   wins: number;
   bestScore?: number;
@@ -59,7 +63,7 @@ export interface GameStats {
   lastPlayedAt: string;
   /** Sum of the durations entered */
   totalMinutes: number;
-  highScore?: { name: string; score: number; playedAt: string };
+  highScore?: { name: string; score: number; playedAt: string; bot?: boolean };
   /** Sorted by wins, then number of plays */
   players: PlayerStats[];
 }

@@ -74,6 +74,6 @@ hätte er eine.
 ## In der App
 
 Der Automa-Bereich ersetzt ihren Stapel und zeigt jede Karte vollständig. Futterstapel und Vogelplätze im Vorrat sind
-von links 1 bis 4 nummeriert. Überspringe die **letzte Karte**, die die App vor jedem Neumischen zieht: Sie übernimmt
-die Rolle der beiseite gelegten Karte. Wähle vor dem Start die Zahl der HARD-Karten; die leichte Stufe spielst du mit
+von links 1 bis 4 nummeriert. Zu Beginn und bei jedem Neumischen legt die App selbst eine Karte
+ungesehen beiseite: Ihr Stapel hat 7 Karten. Wähle vor dem Start die Zahl der HARD-Karten; die leichte Stufe spielst du mit
 den echten Karten.

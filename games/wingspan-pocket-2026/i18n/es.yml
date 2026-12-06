@@ -145,8 +145,8 @@ automa:
     se juega siempre **con cartas de Objetivo**. Los mazos de comida y los huecos de ave del Suministro se numeran
     **del 1 al 4 desde la izquierda**. La comida va a su Reserva y las aves metidas bajo su Nido. Para jugar un ave
     descarta la comida y su primer huevo (Nido, luego aves de izquierda a derecha; juega aunque no tenga huevos).
-    Pone los huevos en su ave más a la derecha con hueco, si no en su Nido. La regla aparta una carta boca abajo sin
-    mirarla en cada barajado: **ignora la última carta** que roba la aplicación antes de cada nuevo barajado. Para
+    Pone los huevos en su ave más a la derecha con hueco, si no en su Nido. Al empezar y en cada barajado, la aplicación
+    aparta una carta sin mostrarla: su mazo tiene **7 cartas**. Para
     el nivel fácil (cartas 1–6, sin apartar ninguna), baraja mejor las cartas físicas.
   difficulty:
     label: Dificultad

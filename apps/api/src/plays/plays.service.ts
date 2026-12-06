@@ -62,6 +62,7 @@ export function resolvePlayers(
 
   const chosen = input.some((p) => p.winner);
   players.forEach((p, i) => {
+    if (input[i].bot) p.bot = true;
     p.winner = chosen ? !!input[i].winner : players.length > 1 && p.rank === 1;
   });
   if (chosen && players.every((p) => p.rank === undefined)) {
@@ -153,6 +154,19 @@ export class PlaysService {
     return this.store.deleteOwner(normalizeUsername(owner));
   }
 
+  /** Distinct human player names of the owner's plays (case ignored), most recent first */
+  async playerNames(username: string): Promise<string[]> {
+    // shortcut: scans every play of the owner, move to a SQL DISTINCT if histories grow large
+    const names = new Map<string, string>();
+    for (const play of await this.store.list(normalizeUsername(username))) {
+      for (const p of play.players) {
+        const key = p.name.toLocaleLowerCase();
+        if (!p.bot && !names.has(key)) names.set(key, p.name);
+      }
+    }
+    return [...names.values()];
+  }
+
   /** Statistics per game, from the most recently played to the oldest. */
   async stats(username: string, slug?: string, locale: Locale = DEFAULT_LOCALE): Promise<GameStats[]> {
     const rows = await this.store.list(normalizeUsername(username), slug);
@@ -202,9 +216,9 @@ export function gameStats(slug: string, gameName: string, plays: StoredPlay[], l
 
   for (const play of plays) {
     for (const p of play.players) {
-      // Same player whatever the case; the most recent spelling is kept
-      const key = p.name.toLocaleLowerCase();
-      const s = players.get(key) ?? { name: p.name, plays: 0, wins: 0, sum: 0, scored: 0 };
+      // Same player whatever the case; the most recent spelling is kept. All the bots are one entry.
+      const key = p.bot ? '\0bot' : p.name.toLocaleLowerCase();
+      const s = players.get(key) ?? { name: p.name, ...(p.bot && { bot: true }), plays: 0, wins: 0, sum: 0, scored: 0 };
       s.plays++;
       if (p.winner) s.wins++;
       if (typeof p.score === 'number') {
@@ -212,7 +226,7 @@ export function gameStats(slug: string, gameName: string, plays: StoredPlay[], l
         s.scored++;
         if (s.bestScore === undefined || better(p.score, s.bestScore)) s.bestScore = p.score;
         if (!highScore || better(p.score, highScore.score)) {
-          highScore = { name: p.name, score: p.score, playedAt: play.playedAt.toISOString() };
+          highScore = { name: p.name, score: p.score, playedAt: play.playedAt.toISOString(), ...(p.bot && { bot: true }) };
         }
       }
       players.set(key, s);

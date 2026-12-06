@@ -1,8 +1,6 @@
 # Solo Automa (separate "Automa" rulebook, r11, by David Studley and Lines J. Hutter).
 # Card contents decoded from photos of the physical cards (decks and bird slots numbered 1–4 from the left, the
 # card upright). Approximations of the format:
-# - Set-aside card: the rulebook sets one unseen card aside at every shuffle. Shuffling all 8 and ignoring the last
-#   one is equivalent; the intro tells the player to skip the last card of each deck.
 # - Hard: the rulebook replaces card 1, then 1–2, then 1–3 with their HARD versions; the app picks which of cards
 #   1–3 at random when fewer than 3 HARD cards are chosen.
 # - Easy (cards 1–6 only, no set-aside) cannot be expressed: the intro points to the physical cards.
@@ -13,9 +11,10 @@ intro: >
   played **with goal cards**. Food decks and Supply bird slots are numbered **1 to 4 from the left**. Food goes to her
   Reserve and tucked birds under her Nest. To play a bird she discards the food and her first egg (Nest, then birds
   from left to right; she plays even without an egg). She lays eggs on her rightmost bird with room, else on her Nest.
-  The rulebook sets one unseen card aside at every shuffle: **skip the last card** the app draws before each
-  reshuffle. For the easy level (cards 1–6, nothing set aside), shuffle the physical cards instead.
+  At the start and at every shuffle, the app sets one card aside unseen: her deck has **7 cards**. For the easy
+  level (cards 1–6, nothing set aside), shuffle the physical cards instead.
 reshuffle: true
+setAside: 1   # the rulebook sets the top card aside unseen after every shuffle, the first one included
 difficulty:
   label: Difficulty
   variants:

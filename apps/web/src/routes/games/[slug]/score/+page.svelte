@@ -2,8 +2,10 @@
 	import { page } from '$app/state';
 	import { api } from '#lib/api.ts';
 	import ExpansionPicker from '#lib/components/ExpansionPicker.svelte';
+	import PlayerNameField from '#lib/components/PlayerNameField.svelte';
 	import { inputToIso, medal, nowForInput } from '#lib/format.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
+	import { knownPlayers } from '#lib/knownPlayers.svelte.ts';
 	import { md } from '#lib/markdown.ts';
 	import { clearSession, durationMinutes, loadSession, trackerTotals } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
@@ -14,13 +16,14 @@
 	const game = $derived(data.game);
 	const def = $derived(game.score!);
 
-	// Coming from the Play page: players, expansions and duration of the finished game
-	const fromPlay = page.url.searchParams.get('from') === 'play' ? loadSession(page.data.game.slug) : undefined;
+	// A game of this title on the Play page (ended or not, whatever link led here): its players, expansions and duration
+	const fromPlay = loadSession(page.data.game.slug);
 	let expansions = $state<string[]>(fromPlay?.expansions ?? []);
 	// Initial value only: the page is recreated when the game changes
 	const initialPlayers = (n: number) =>
 		Array.from({ length: n }, (_, i) => ({
 			name: t('common.player', { n: i + 1 }),
+			bot: false,
 			values: {} as Record<string, number>
 		}));
 	// Live round scores of the Play page: each player's total goes into the `rounds.category` category
@@ -30,10 +33,12 @@
 		fromPlay
 			? fromPlay.players.map((name, i) => ({
 					name,
+					bot: !!fromPlay.bots?.[i],
 					values: (roundTotals && rounds ? { [rounds.category]: roundTotals[i] } : {}) as Record<string, number>
 				}))
 			: initialPlayers(Math.max(2, page.data.game.players.min))
 	);
+	const known = knownPlayers();
 	let result = $state<ScoreResult>();
 	let error = $state('');
 
@@ -42,6 +47,8 @@
 	// Recomputed on every entry
 	$effect(() => {
 		const body = { players: $state.snapshot(players), expansions: [...expansions] };
+		// Checked here: the API's validation message is not meant for players
+		if (body.players.some((p) => !p.name.trim())) return void (error = t('score.nameRequired'));
 		api()
 			.score(game.slug, body)
 			.then((r) => ((result = r), (error = '')))
@@ -82,12 +89,13 @@
 				players: $state.snapshot(players).map((p) => ({
 					name: p.name,
 					values: p.values,
+					bot: p.bot || undefined,
 					...(winner && { winner: p.name === winner })
 				})),
 				notes: notes || undefined
 			});
 			savedSnapshot = snapshot;
-			if (fromPlay) clearSession(game.slug); // the play is in the history
+			if (fromPlay?.endedAt) clearSession(game.slug); // the play is in the history; a game still running is kept
 		} catch (e) {
 			saveError = (e as Error).message;
 		} finally {
@@ -104,7 +112,15 @@
 				<tr>
 					<th><span class="sr-only">{t('score.category')}</span></th>
 					{#each players as player, i (i)}
-						<th><input bind:value={player.name} aria-label={t('score.playerName', { n: i + 1 })} /></th>
+						<th>
+							<PlayerNameField
+								bind:value={player.name}
+								known={known.names}
+								taken={players.filter((_, k) => k !== i).map((o) => o.name)}
+								free={player.bot}
+								label={t('score.playerName', { n: i + 1 })}
+							/>
+						</th>
 					{/each}
 				</tr>
 			</thead>
@@ -139,7 +155,7 @@
 	</div>
 	<div class="row">
 		{#if players.length < game.players.max}
-			<button class="ghost" onclick={() => players.push({ name: t('common.player', { n: players.length + 1 }), values: {} })}>
+			<button class="ghost" onclick={() => players.push({ name: t('common.player', { n: players.length + 1 }), bot: false, values: {} })}>
 				{t('score.addPlayer')}
 			</button>
 		{/if}
@@ -196,7 +212,7 @@
 	textarea { font: inherit; padding: 0.4rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; }
 	.scroll { overflow-x: auto; }
 	.hint { font-weight: normal; font-size: 0.8rem; }
-	th input { width: 8rem; font-weight: 600; }
+	th :global(input), th :global(select) { width: 8rem; font-weight: 600; }
 	.tie { border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1rem; }
 	.tie h2 { margin: 0; font-size: 1rem; }
 	.sr-only {

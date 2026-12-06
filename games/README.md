@@ -135,6 +135,8 @@ See `lost-ruins-of-arnak-2020/modules/` (one module per temple).
 Shown in the *Solo* tab and on the *Play* page. Two kinds:
 
 **Card deck** (default): cards shuffled and drawn one by one (`reshuffle: false` stops at the end of the deck).
+`setAside: <n>` (default 0) leaves n random cards out, unseen, at the start and at every reshuffle (Wingspan Pocket:
+1 of the 8 Automa cards); at least one card must stay.
 
 ```yaml
 name: The rival

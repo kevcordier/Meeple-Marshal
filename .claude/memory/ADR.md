@@ -813,3 +813,22 @@
   app comes back with the next sync while it is in the BGG collection; a game removed on BGG stays until removed in the
   app; BGG expansions of games the app does not support are no longer in the library listing (nothing used them); an
   expansion owned on BGG counts only from the first sync after its catalogue game is in the library.
+
+### ADR-053 — Bot flag in the play players; player names derived from the play history
+- Context: automa seats were saved like humans (one robot name per play), so the stats split them; the Play page asked
+  for names to be picked again from a list tied to the account.
+- Decision: `PlayPlayer.bot` stored in the existing `plays.players` jsonb (no migration); `gameStats` merges every bot
+  in one entry the web labels. The name list is `GET /api/plays/:username/players` (distinct human names of the owner's
+  plays, most recent first), merged on the web with the browser's last names; no new table or account field.
+- Consequences: + works the same signed in (`@me`) and with a BGG username; + nothing to keep in sync. − a new name joins
+  the account list only once a play with it is saved; plays saved before still hold robot names as separate players
+  (a backfill would be a data migration); names cannot be removed from the list except by deleting their plays.
+
+### ADR-054 — `setAside` option for card-deck automas
+- Context: Wingspan Pocket's solo rules set the top Automa card aside unseen after every shuffle, the first one
+  included, so each deck runs on 7 of the 8 cards; the intro asked the player to skip a card by hand.
+- Decision: `automa.yml` → `setAside: <n>` (default 0, must leave a card): `dealAutoma` drops n cards from every
+  shuffled deal. The web already refetches a new deal on each reshuffle, so no web change; only `AutomaDef` gains the
+  field in `packages/shared`.
+- Consequences: + generic, data-only, deterministic per seed; − the set-aside card is never shown (as in the rules) and
+  a set-aside HARD card lowers the effective difficulty for that deck, as with the physical cards.

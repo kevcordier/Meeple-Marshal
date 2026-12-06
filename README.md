@@ -104,9 +104,10 @@ row is never updated by the API, run `pnpm db:seed` to overwrite it with an edit
 | POST | `/api/picker` | `{ username, players?, minTime?, maxTime?, minWeight?, maxWeight? (light\|medium\|hard), tag?, mechanicId?, count? }` → randomly picked games (absent criterion = no filter) |
 | GET | `/api/picker/options/:username` | Tags and mechanics of the library's games (advanced picker filters) |
 | GET | `/api/plays/:username?game=&limit=` | Play history, most recent first |
-| POST | `/api/plays/:username` | `{ slug, playedAt?, durationMinutes?, expansions?, players: [{ name, values? \| score?, winner? }], notes? }` → saved play (points computed from `score.yml` when `values` are given) |
+| POST | `/api/plays/:username` | `{ slug, playedAt?, durationMinutes?, expansions?, players: [{ name, values? \| score?, winner?, bot? }], notes? }` → saved play (points computed from `score.yml` when `values` are given) |
 | DELETE | `/api/plays/:username/:id` | Delete a play |
-| GET | `/api/plays/:username/stats?game=` | Per-game stats: plays, play time, high score, wins/best/average per player |
+| GET | `/api/plays/:username/stats?game=` | Per-game stats: plays, play time, high score, wins/best/average per player (all the bots in one entry) |
+| GET | `/api/plays/:username/players` | Human player names of the plays, most recent first (name list of the Play page) |
 | GET | `/api/popularity?period=week\|month\|all` | Popularity scores (play ×5, library add ×3, page view ×1) over the last 7 days, 30 days or all time; games with at least one event, highest first |
 | POST | `/api/games/:id/view` | Counts an opening of the page of game `:id` in its popularity (204; 404 when `:id` is not a game) |
 | POST | `/api/games/reload` | Reload `games/` (companion content); inserts the new games into the database; returns the supported games. Changes to an existing game's `game.yml` need `pnpm db:seed`. Admins only |

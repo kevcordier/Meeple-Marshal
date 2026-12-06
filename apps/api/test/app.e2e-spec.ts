@@ -241,18 +241,23 @@ describe('API (e2e)', () => {
         players: [
           { name: 'Kevin', values: { deliveries: 3, coins: 10 } },
           { name: 'Léa', values: { deliveries: 4 } },
+          { name: 'Robo', values: { deliveries: 1 }, bot: true },
         ],
       })
       .expect(201);
-    expect(created.body.players.map((p: { score: number; winner: boolean }) => [p.score, p.winner])).toEqual([
-      [11, true],
-      [8, false],
+    expect(created.body.players.map((p: { score: number; winner: boolean; bot?: boolean }) => [p.score, p.winner, p.bot])).toEqual([
+      [11, true, undefined],
+      [8, false, undefined],
+      [2, false, true],
     ]);
+    const names = await request(server).get('/api/plays/kevin/players').expect(200);
+    expect(names.body).toEqual(['Kevin', 'Léa']);
 
     const list = await request(server).get(`/api/plays/kevin?game=${slug}`).expect(200);
     expect(list.body).toHaveLength(1);
     const stats = await request(server).get('/api/plays/kevin/stats').expect(200);
     expect(stats.body[0]).toMatchObject({ slug, plays: 1, totalMinutes: 90 });
+    expect(stats.body[0].players.filter((p: { bot?: boolean }) => p.bot)).toHaveLength(1);
 
     await request(server).delete(`/api/plays/kevin/${created.body.id}`).expect(204);
     const missing = await request(server).delete(`/api/plays/kevin/${created.body.id}?lang=en`).expect(404);

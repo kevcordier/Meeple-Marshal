@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
 	import ExpansionPicker from '#lib/components/ExpansionPicker.svelte';
+	import PlayerNameField from '#lib/components/PlayerNameField.svelte';
 	import { inputToIso, nowForInput } from '#lib/format.ts';
+	import { knownPlayers } from '#lib/knownPlayers.svelte.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { durationMinutes, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
@@ -14,18 +16,20 @@
 	 */
 	let { game, from, onsaved }: { game: GameDetail; from?: GameSession; onsaved?: (play: Play) => void } = $props();
 
-	const blank = (n: number, name = t('common.player', { n })) => ({
+	const blank = (n: number, name = t('common.player', { n }), bot = false) => ({
 		name,
 		score: undefined as number | undefined,
-		winner: false
+		winner: false,
+		bot
 	});
 	// Initial values only: the parent recreates the form ({#key}) when the game changes
 	const played = untrack(() => from);
 	let players = $state(
 		played
-			? played.players.map((name, i) => blank(i + 1, name))
+			? played.players.map((name, i) => blank(i + 1, name, !!played.bots?.[i]))
 			: Array.from({ length: Math.max(2, untrack(() => game.players.min)) }, (_, i) => blank(i + 1))
 	);
+	const known = knownPlayers();
 	let expansions = $state<string[]>(played ? [...played.expansions] : []);
 	let playedAt = $state(nowForInput());
 	let duration = $state<number | undefined>(played ? durationMinutes(played, Date.now()) : undefined);
@@ -46,7 +50,8 @@
 				players: players.map((p) => ({
 					name: p.name,
 					score: typeof p.score === 'number' ? p.score : undefined,
-					winner: p.winner || undefined
+					winner: p.winner || undefined,
+					bot: p.bot || undefined
 				})),
 				notes: notes || undefined
 			});
@@ -78,7 +83,15 @@
 		<tbody>
 			{#each players as p, i (i)}
 				<tr>
-					<td><input bind:value={p.name} required aria-label={t('score.playerName', { n: i + 1 })} /></td>
+					<td>
+						<PlayerNameField
+							bind:value={p.name}
+							known={known.names}
+							taken={players.filter((_, k) => k !== i).map((o) => o.name)}
+							free={p.bot}
+							label={t('score.playerName', { n: i + 1 })}
+						/>
+					</td>
 					<td><input type="number" bind:value={p.score} aria-label="{t('history.score')}, {p.name}" /></td>
 					<td><input type="checkbox" bind:checked={p.winner} aria-label="{t('history.winner')}, {p.name}" /></td>
 				</tr>

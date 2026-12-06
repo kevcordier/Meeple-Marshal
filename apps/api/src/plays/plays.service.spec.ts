@@ -40,6 +40,13 @@ describe('resolvePlayers', () => {
     expect(players.map((p) => [p.rank, p.winner])).toEqual([[3, false], [1, true], [1, true]]);
   });
 
+  it('keeps the bot flag of the automa seats', () => {
+    const sheet = resolvePlayers({ players: [{ name: 'A', values: { points: 3 } }, { name: 'Robo', values: { points: 5 }, bot: true }] }, score);
+    expect(sheet.map((p) => p.bot)).toEqual([undefined, true]);
+    const free = resolvePlayers({ players: [{ name: 'A', score: 3 }, { name: 'Robo', score: 5, bot: true }] });
+    expect(free.map((p) => p.bot)).toEqual([undefined, true]);
+  });
+
   it('respecte un gagnant coché à la main', () => {
     const players = resolvePlayers({ players: [{ name: 'A', score: 50, winner: false }, { name: 'B', score: 40, winner: true }] });
     expect(players.map((p) => p.winner)).toEqual([false, true]);
@@ -147,6 +154,12 @@ describe('PlaysService', () => {
     ).rejects.toMatchObject({ key: 'unknownExpansions' });
   });
 
+  it('lists the human player names of the owner, most recent first, case ignored', async () => {
+    await plays.add('names', { slug: 'test-game-2020', playedAt: '2026-10-01T20:00:00Z', players: [{ name: 'Léa' }, { name: 'Robo', bot: true }] });
+    await plays.add('names', { slug: 'test-game-2020', playedAt: '2026-10-02T20:00:00Z', players: [{ name: 'Max' }, { name: 'léa' }] });
+    expect(await plays.playerNames('names')).toEqual(['Max', 'léa']);
+  });
+
   it("n'affiche que les parties du joueur demandé", async () => {
     expect(await plays.list('quelquun')).toEqual([]);
     expect(await plays.stats('quelquun')).toEqual([]);
@@ -228,6 +241,18 @@ describe('gameStats', () => {
     const stats = gameStats('golf-2020', 'Golf', plays);
     expect(stats.highScore).toMatchObject({ name: 'Kevin', score: 9 });
     expect(stats.players.map((p) => [p.name, p.bestScore])).toEqual([['Kevin', 9], ['Léa', 7]]);
+  });
+
+  it('groups every bot in one entry, humans stay by name', () => {
+    const withBots = [
+      { ...play(2, [['Léa', 4]]), players: [{ name: 'Léa', score: 4, winner: false }, { name: 'Robo', score: 6, winner: true, bot: true }] },
+      { ...play(1, [['Léa', 7]]), players: [{ name: 'Léa', score: 7, winner: true }, { name: 'Bip', score: 3, winner: false, bot: true }] },
+    ];
+    const stats = gameStats('golf-2020', 'Golf', withBots);
+    expect(stats.players).toEqual([
+      { name: 'Léa', plays: 2, wins: 1, bestScore: 7, averageScore: 5.5 },
+      { name: 'Robo', bot: true, plays: 2, wins: 1, bestScore: 6, averageScore: 4.5 },
+    ]);
   });
 
   it('keeps the lowest scores as the best ones when the lowest score wins', () => {

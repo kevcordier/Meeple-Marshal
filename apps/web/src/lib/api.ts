@@ -147,6 +147,8 @@ export const api = (f: Fetch = fetch) => ({
 	},
 	playStats: (username: string, game?: string) =>
 		call<GameStats[]>(f, `/plays/${u(username)}/stats${game ? `?game=${u(game)}` : ''}`),
+	/** Human player names of the owner's plays, most recent first */
+	playerNames: (username: string) => call<string[]>(f, `/plays/${u(username)}/players`),
 	addPlay: (username: string, body: PlayRequest) =>
 		call<Play>(f, `/plays/${u(username)}`, { method: 'POST', body }),
 	deletePlay: (username: string, id: string) =>

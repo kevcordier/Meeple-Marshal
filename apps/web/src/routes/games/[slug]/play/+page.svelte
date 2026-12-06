@@ -18,6 +18,7 @@
 		type GameSession
 	} from '#lib/session.ts';
 	import { defaultColor } from '#lib/colors.ts';
+	import { knownPlayers } from '#lib/knownPlayers.svelte.ts';
 	import { automaPlays } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 	import type { PageProps } from './$types';
@@ -46,6 +47,7 @@
 		return Array.from({ length: initial.players.max }, (_, i) => previous[i] ?? defaultColor(i));
 	}
 	let names = $state(defaultNames());
+	const known = knownPlayers();
 	let colors = $state(defaultColors());
 	/** Automa seats in the turn order, aligned with `names` (seated by the form when the automa is on) */
 	let bots = $state<boolean[]>([]);
@@ -155,7 +157,7 @@
 </ol>
 
 {#if !session}
-	<GameConfigForm {game} bind:names bind:colors bind:bots bind:expansions bind:choices bind:automa keepSelection={restored} onsubmit={create} />
+	<GameConfigForm {game} known={known.names} bind:names bind:colors bind:bots bind:expansions bind:choices bind:automa keepSelection={restored} onsubmit={create} />
 {:else if phase === 'setup' && game.setup && session.setup}
 	<SetupChecklist
 		{game}

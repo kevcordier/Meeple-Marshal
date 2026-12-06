@@ -265,6 +265,7 @@ const es: Messages = {
 	'setup.namePicks': "{name}:",
 
 	'score.playerName': 'Nombre del jugador {n}',
+	'score.nameRequired': "Cada jugador necesita un nombre.",
 	'score.category': 'Categoría',
 	'score.total': 'Total',
 	'score.addPlayer': '+ Jugador',
@@ -285,6 +286,7 @@ const es: Messages = {
 	'history.totalTime': "{time} de juego",
 	'history.highScore': "Récord: {score} pts de {name} el {date}",
 	'history.player': "Jugador",
+	'history.bots': "Automa (bots)",
 	'history.playsCol': "Partidas",
 	'history.wins': "Victorias",
 	'history.best': "Mejor puntuación",
@@ -353,6 +355,7 @@ const es: Messages = {
 	'play.automaUse': "Jugar con el automa: {name}",
 	'play.automaHint': "Su dificultad y opciones se ajustan aquí; el mazo empieza con la partida.",
 	'play.automaSeat': "Jugado por el automa",
+	'play.newPlayerName': "Nuevo jugador…",
 	'play.turnSteps': "Desarrollo de una ronda",
 	'play.actions': "Acciones disponibles",
 	'play.noAids': "Aún no hay ayudas de juego para este juego: añade un archivo <code>{path}</code>.",

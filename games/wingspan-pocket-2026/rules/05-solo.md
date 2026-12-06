@@ -71,5 +71,5 @@ For the tucked-card goal, every one of her birds whose power can tuck counts as 
 ## In the app
 
 The Automa panel replaces her deck and shows each card in full. Food decks and Supply bird slots are numbered 1 to 4
-from the left. Skip the **last card** the app draws before each reshuffle: it plays the role of the card set aside.
+from the left. At the start and at every reshuffle, the app sets one card aside unseen itself: her deck has 7 cards.
 Choose how many HARD cards to use before starting; the easy level is played with the physical cards.

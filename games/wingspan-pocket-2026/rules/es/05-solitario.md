@@ -74,6 +74,6 @@ Para el objetivo de cartas metidas, cada una de sus aves cuyo poder puede meter 
 ## En la aplicación
 
 El panel del Automa sustituye a su mazo y muestra cada carta completa. Los mazos de comida y los huecos de ave del
-Suministro se numeran del 1 al 4 desde la izquierda. Ignora la **última carta** que roba la aplicación antes de cada
-nuevo barajado: hace el papel de la carta apartada. Elige el número de cartas HARD antes de empezar; el nivel fácil se
+Suministro se numeran del 1 al 4 desde la izquierda. Al empezar y en cada nuevo barajado, la aplicación aparta
+ella misma una carta sin mostrarla: su mazo tiene 7 cartas. Elige el número de cartas HARD antes de empezar; el nivel fácil se
 juega con las cartas físicas.
