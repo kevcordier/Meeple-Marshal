@@ -1,0 +1,46 @@
+name: "Arkham Horror: The Card Game (Revised Core Set)"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 359609
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }   # per scenario
+age: 14
+solo: true           # solo = one investigator (or two, played by the same player); no automa
+complexity: medium
+melodiceUrl: null
+website: https://www.fantasyflightgames.com/product/arkham-horror-the-card-game-revised-core-set/
+description: >
+  One to four investigators explore the haunted corners of Arkham, gathering clues to advance the act deck
+  before the agenda deck brings the forces of the Mythos to bear. Each player builds a deck around their
+  investigator, earns experience and suffers trauma across the three scenarios of the Night of the Zealot
+  campaign. Cooperative. By Nate French and MJ Newman (Fantasy Flight Games, 2021).
+# Rules source: the official Revised Core Set Learn to Play book (Fantasy Flight Games) and the Rules Reference
+# (replica on arkhamdb.com/rules). RulesPal has no page for this game.
+released: 2021
+designers: [Nate French, MJ Newman]
+publishers: [Fantasy Flight Games]
+tags: [cooperative, solo, campaign, card-game, hand-management, adventure, horror]
+relations:
+  - { type: reimplementation, bggId: 205637 }   # Arkham Horror: The Card Game (2016 core set)
+# Investigator expansions and single-investigator decks only (investigators and player cards); campaign expansions
+# are not covered. The 2026 investigator decks are made for Chapter Two (2026 core set).
+expansions:
+  - { slug: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022, name: "The Dunwich Legacy: Investigator Expansion", bggId: 347148 }
+  - { slug: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022, name: "The Path to Carcosa: Investigator Expansion", bggId: 358213 }
+  - { slug: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023, name: "The Forgotten Age: Investigator Expansion", bggId: 377056 }
+  - { slug: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023, name: "The Circle Undone: Investigator Expansion", bggId: 382509 }
+  - { slug: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024, name: "The Dream-Eaters: Investigator Expansion", bggId: 414695 }
+  - { slug: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024, name: "The Innsmouth Conspiracy: Investigator Expansion", bggId: 428491 }
+  - { slug: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021, name: "Edge of the Earth: Investigator Expansion", bggId: 340036 }
+  - { slug: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022, name: "The Scarlet Keys: Investigator Expansion", bggId: 366213 }
+  - { slug: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024, name: "The Feast of Hemlock Vale: Investigator Expansion", bggId: 398891 }
+  - { slug: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025, name: "The Drowned City: Investigator Expansion", bggId: 428880 }
+  - { slug: arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020, name: "Nathaniel Cho: Investigator Starter Deck", bggId: 305509 }
+  - { slug: arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020, name: "Harvey Walters: Investigator Starter Deck", bggId: 305512 }
+  - { slug: arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020, name: "Winifred Habbamock: Investigator Starter Deck", bggId: 305513 }
+  - { slug: arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020, name: "Jacqueline Fine: Investigator Starter Deck", bggId: 305517 }
+  - { slug: arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020, name: "Stella Clark: Investigator Starter Deck", bggId: 305518 }
+  - { slug: arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026, name: "Tommy Muldoon: Investigator Deck", bggId: 467396 }
+  - { slug: arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026, name: "Carolyn Fern: Investigator Deck", bggId: 467397 }
+  - { slug: arkham-horror-the-card-game-andre-patel-investigator-deck-2026, name: "André Patel: Investigator Deck", bggId: 467399 }
+  - { slug: arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026, name: "Marie Lambeau: Investigator Deck", bggId: 467412 }
+  - { slug: arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026, name: "Miguel de la Cruz: Investigator Deck", bggId: 467414 }

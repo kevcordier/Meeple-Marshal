@@ -443,3 +443,13 @@
   entered in coins and the hints give the rates. Also approximated: the Automa's Scheme I → II switch (physical,
   restart the deck) and removing card 4 with both Fenris mod types (setup text says to skip it).
   A generic "rate from another category" option would fix the scoring (orchestrator + ADR).
+
+### BLK-047 — Arkham Horror LCG: a random draw can pick two versions of one investigator
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: open (worked around in data, no code change)
+- Symptom: the investigators pool holds several versions of the same investigator (Tommy Muldoon, Carolyn Fern, Marie
+  Lambeau: expansion version + 2026 Investigator Deck), and the rules forbid two investigators with the same name in
+  one game. `choose: { pool, perPlayer }` has no "unique by name/group" option, so a random draw may deal both; the
+  `expansion-cards` setup step says so. A generic pool-item `group` (at most one item per group drawn) would fix it
+  (orchestrator + ADR).

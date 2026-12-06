@@ -27,7 +27,7 @@ tags: [cooperative, solo, strategy, fantasy, hand-management]
 # /spirit-island-feather-flame, -promo-pack-1, -promo-pack-2 and /spirit-island-nature-incarnate/rulebook).
 # Expansion BGG ids: not verified yet (BGG unreachable), left null.
 expansions:
-  - { slug: spirit-island-branch-claw-2017, name: Branch & Claw, bggId: null }
-  - { slug: spirit-island-jagged-earth-2020, name: Jagged Earth, bggId: null }
-  - { slug: spirit-island-feather-flame-2022, name: Feather & Flame, bggId: null }
-  - { slug: spirit-island-nature-incarnate-2023, name: Nature Incarnate, bggId: null }
+  - { slug: spirit-island-branch-claw-2017, name: Branch & Claw, bggId: 193065 }
+  - { slug: spirit-island-jagged-earth-2020, name: Jagged Earth, bggId: 262722 }
+  - { slug: spirit-island-feather-flame-2022, name: Feather & Flame, bggId: 356510 }
+  - { slug: spirit-island-nature-incarnate-2023, name: Nature Incarnate, bggId: 365137 }

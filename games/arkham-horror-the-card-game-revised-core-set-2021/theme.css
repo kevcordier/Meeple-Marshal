@@ -1,0 +1,6 @@
+[data-game='arkham-horror-the-card-game-revised-core-set-2021'] {
+  --game-accent: #1d3b33;           /* dark eldritch green of the box art */
+  --game-accent-contrast: #f4efe2;
+  --game-surface: #efeadd;          /* aged paper */
+  --game-font-title: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
+}

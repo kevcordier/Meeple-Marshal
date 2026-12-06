@@ -1,0 +1,92 @@
+# Game aids shown on the "Play" page while a scenario is in progress. No fixed number of rounds: the scenario
+# ends when a resolution is reached (act or agenda deck) or when every investigator is eliminated.
+rotateFirstPlayer: false
+
+turn:
+  - id: mythos
+    title: 1. Mythos phase
+    text: |
+      **Skipped in the first round.**
+      - Place **1 doom** on the current agenda.
+      - If the doom in play (agenda and other cards) reaches the agenda's threshold, remove all doom and
+        **advance the agenda**.
+      - In player order, each investigator draws and resolves **1 encounter card**.
+  - id: investigation
+    title: 2. Investigation phase
+    text: >
+      Investigators take their turns in the order the group chooses, each with **3 actions**. Flip your
+      mini-card when your turn ends; unused actions are lost. Clues can be spent as a group, without an action,
+      to **advance the act** at any time during a turn.
+  - id: enemy
+    title: 3. Enemy phase
+    text: |
+      - Each ready **Hunter** enemy not already with an investigator moves one location toward the nearest
+        investigator (and engages if it reaches one).
+      - In player order, each ready engaged enemy **attacks** (damage and horror), then exhausts.
+  - id: upkeep
+    title: 4. Upkeep phase
+    text: |
+      - Flip the mini-cards faceup.
+      - Ready every exhausted card; a ready unengaged enemy with an investigator engages them.
+      - Each investigator **draws 1 card and gains 1 resource**.
+      - Discard down to **8 cards** in hand.
+  - id: scenario-end
+    title: End of scenario
+    text: >
+      A resolution (→R#) sends you to the Campaign Guide. If every investigator is eliminated, use the "no
+      resolution was reached" entry. Then record the campaign log, count experience (victory display + bonus)
+      and buy cards.
+
+actions:
+  - id: draw
+    title: Draw
+    tag: Action
+    text: Draw 1 card.
+  - id: resource
+    title: Resource
+    tag: Action
+    text: Gain 1 resource.
+  - id: play
+    title: Play
+    tag: Action
+    text: >
+      Pay the cost of an asset or event from your hand. Events resolve then go to the discard; assets stay in
+      play (respect the slots: 1 ally, 1 body, 1 accessory, 2 hands, 2 arcane). **Fast** cards cost no action.
+  - id: activate
+    title: Activate
+    tag: Action
+    text: Use an ability with the action icon on a card you control, a card at your location, or the current act or agenda.
+  - id: move
+    title: Move
+    tag: Action
+    text: Go to a connecting location. If it is unrevealed, reveal it and place its clues.
+  - id: investigate
+    title: Investigate
+    tag: Action
+    text: Intellect test against the location's **shroud**. Success = discover 1 clue.
+  - id: fight
+    title: Fight
+    tag: Action
+    text: >
+      Combat test against the fight value of an enemy at your location. Success = 1 damage. Failing against an
+      enemy engaged with someone else deals the damage to that investigator.
+  - id: evade
+    title: Evade
+    tag: Action
+    text: Agility test against the evade value of an enemy engaged with you. Success = it exhausts and disengages.
+  - id: engage
+    title: Engage
+    tag: Action
+    text: Engage an enemy at your location (unengaged or engaged with another investigator).
+  - id: attack-of-opportunity
+    title: Attack of opportunity
+    tag: Reminder
+    text: >
+      Any action other than Fight, Evade, Parley or Resign while engaged with ready enemies makes each of them
+      attack you first.
+  - id: skill-test
+    title: Skill test
+    tag: Reminder
+    text: >
+      Commit cards with matching icons (yours: any number; each other investigator at your location: 1), reveal
+      a chaos token, apply it. Skill ≥ difficulty = success. Discard the committed cards.

@@ -1,0 +1,268 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Horreur à Arkham : Le Jeu de Cartes (Boîte de base révisée)"
+description: >
+  D'un à quatre investigateurs explorent les recoins hantés d'Arkham et rassemblent des indices pour faire
+  avancer le paquet Acte avant que le paquet Intrigue ne déchaîne les forces du Mythe. Chaque joueur construit
+  un deck autour de son investigateur, gagne de l'expérience et subit des traumatismes au fil des trois
+  scénarios de la campagne La Nuit de la Zélatrice. Coopératif. De Nate French et MJ Newman (Fantasy Flight
+  Games, 2021).
+
+expansions:
+  arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022: "L'Héritage de Dunwich : Extension Investigateurs"
+  arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022: "Le Chemin de Carcosa : Extension Investigateurs"
+  arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023: "L'Âge Oublié : Extension Investigateurs"
+  arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023: "Le Cercle Brisé : Extension Investigateurs"
+  arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024: "Les Dévoreurs de Rêves : Extension Investigateurs"
+  arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024: "La Conspiration d'Innsmouth : Extension Investigateurs"
+  arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021: "Aux Confins de la Terre : Extension Investigateurs"
+  arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022: "Les Clés Écarlates : Extension Investigateurs"
+  arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024: "Le Festin de Hemlock Vale : Extension Investigateurs"
+  arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025: "La Cité Engloutie : Extension Investigateurs"
+  arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020: "Nathaniel Cho : Deck de démarrage Investigateur"
+  arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020: "Harvey Walters : Deck de démarrage Investigateur"
+  arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020: "Winifred Habbamock : Deck de démarrage Investigateur"
+  arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020: "Jacqueline Fine : Deck de démarrage Investigateur"
+  arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020: "Stella Clark : Deck de démarrage Investigateur"
+  arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026: "Tommy Muldoon : Deck Investigateur"
+  arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026: "Carolyn Fern : Deck Investigateur"
+  arkham-horror-the-card-game-andre-patel-investigator-deck-2026: "André Patel : Deck Investigateur"
+  arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026: "Marie Lambeau : Deck Investigateur"
+  arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026: "Miguel de la Cruz : Deck Investigateur"
+
+setup:
+  pools:
+    investigators:
+      roland-banks: { name: Roland Banks, description: "Gardien. Agent fédéral : bon combattant, il découvre des indices en battant des ennemis. Faible santé mentale. Conseillé pour une première partie solo." }
+      daisy-walker: { name: Daisy Walker, description: "Chercheuse. Bibliothécaire : grande intelligence, récolte les indices et soutient l'équipe avec ses Tomes et Sortilèges. Faible en combat et en agilité." }
+      skids-otoole: { name: "« Skids » O'Toole", description: "Truand. Ancien taulard : génère des ressources et les dépense pour des actions supplémentaires. Peut combattre ou esquiver." }
+      agnes-baker: { name: Agnes Baker, description: "Mystique. Serveuse et sorcière en devenir : grande volonté, transforme l'horreur subie en dégâts." }
+      wendy-adams: { name: Wendy Adams, description: "Survivante. Orpheline : excellente pour échapper aux ennemis, peut annuler et repiocher un jeton Chaos en défaussant une carte." }
+      zoey-samaras: { name: "Zoey Samaras", description: "Gardien. La Cuisinière. Volonté 4 · Intelligence 2 · Combat 4 · Agilité 2 · Santé 9 · Santé mentale 6" }
+      rex-murphy: { name: "Rex Murphy", description: "Chercheur. Le Reporter. Volonté 3 · Intelligence 4 · Combat 2 · Agilité 3 · Santé 6 · Santé mentale 9" }
+      jenny-barnes: { name: "Jenny Barnes", description: "Truand. La Dilettante. Volonté 3 · Intelligence 3 · Combat 3 · Agilité 3 · Santé 8 · Santé mentale 7" }
+      jim-culver: { name: "Jim Culver", description: "Mystique. Le Musicien. Volonté 4 · Intelligence 3 · Combat 3 · Agilité 2 · Santé 7 · Santé mentale 8" }
+      ashcan-pete: { name: "\"Ashcan\" Pete", description: "Survivant. Le Vagabond. Volonté 4 · Intelligence 2 · Combat 2 · Agilité 3 · Santé 6 · Santé mentale 5" }
+      mark-harrigan: { name: "Mark Harrigan", description: "Gardien. Le Soldat. Volonté 3 · Intelligence 2 · Combat 5 · Agilité 3 · Santé 9 · Santé mentale 5" }
+      minh-thi-phan: { name: "Minh Thi Phan", description: "Chercheur. La Secrétaire. Volonté 4 · Intelligence 4 · Combat 2 · Agilité 2 · Santé 7 · Santé mentale 7" }
+      sefina-rousseau: { name: "Sefina Rousseau", description: "Truand. La Peintre. Volonté 4 · Intelligence 2 · Combat 2 · Agilité 4 · Santé 5 · Santé mentale 9" }
+      akachi-onyele: { name: "Akachi Onyele", description: "Mystique. La Chamane. Volonté 5 · Intelligence 2 · Combat 3 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      william-yorick: { name: "William Yorick", description: "Survivant. Le Fossoyeur. Volonté 3 · Intelligence 2 · Combat 4 · Agilité 3 · Santé 8 · Santé mentale 6" }
+      lola-hayes: { name: "Lola Hayes", description: "Neutre. L'Actrice. Volonté 3 · Intelligence 3 · Combat 3 · Agilité 3 · Santé 6 · Santé mentale 6" }
+      leo-anderson: { name: "Leo Anderson", description: "Gardien. Le Chef d'expédition. Volonté 4 · Intelligence 3 · Combat 4 · Agilité 1 · Santé 8 · Santé mentale 6" }
+      ursula-downs: { name: "Ursula Downs", description: "Chercheur. L'Exploratrice. Volonté 3 · Intelligence 4 · Combat 1 · Agilité 4 · Santé 7 · Santé mentale 7" }
+      finn-edwards: { name: "Finn Edwards", description: "Truand. Le Contrebandier. Volonté 1 · Intelligence 4 · Combat 3 · Agilité 4 · Santé 7 · Santé mentale 7" }
+      father-mateo: { name: "Father Mateo", description: "Mystique. Le Prêtre. Volonté 4 · Intelligence 3 · Combat 2 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      calvin-wright: { name: "Calvin Wright", description: "Survivant. Le Hanté. Volonté 0 · Intelligence 0 · Combat 0 · Agilité 0 · Santé 6 · Santé mentale 6" }
+      carolyn-fern: { name: "Carolyn Fern", description: "Gardien. La Psychologue. Volonté 3 · Intelligence 4 · Combat 2 · Agilité 2 · Santé 6 · Santé mentale 9" }
+      joe-diamond: { name: "Joe Diamond", description: "Chercheur. Le Détective privé. Volonté 2 · Intelligence 4 · Combat 4 · Agilité 2 · Santé 8 · Santé mentale 6" }
+      preston-fairmont: { name: "Preston Fairmont", description: "Truand. Le Millionnaire. Volonté 1 · Intelligence 1 · Combat 1 · Agilité 1 · Santé 7 · Santé mentale 7" }
+      diana-stanley: { name: "Diana Stanley", description: "Mystique. La Cultiste repentie. Volonté 1 · Intelligence 3 · Combat 3 · Agilité 3 · Santé 7 · Santé mentale 7" }
+      rita-young: { name: "Rita Young", description: "Survivant. L'Athlète. Volonté 3 · Intelligence 2 · Combat 3 · Agilité 5 · Santé 9 · Santé mentale 5" }
+      marie-lambeau: { name: "Marie Lambeau", description: "Mystique. L'Artiste de cabaret. Volonté 4 · Intelligence 4 · Combat 1 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      tommy-muldoon: { name: "Tommy Muldoon", description: "Gardien. Le Jeune Flic. Volonté 3 · Intelligence 3 · Combat 4 · Agilité 2 · Santé 8 · Santé mentale 6" }
+      mandy-thompson: { name: "Mandy Thompson", description: "Chercheur. La Chercheuse. Volonté 3 · Intelligence 5 · Combat 1 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      tony-morgan: { name: "Tony Morgan", description: "Truand. Le Chasseur de primes. Volonté 2 · Intelligence 3 · Combat 5 · Agilité 2 · Santé 9 · Santé mentale 5" }
+      luke-robinson: { name: "Luke Robinson", description: "Mystique. Le Rêveur. Volonté 4 · Intelligence 3 · Combat 2 · Agilité 3 · Santé 5 · Santé mentale 9" }
+      patrice-hathaway: { name: "Patrice Hathaway", description: "Survivant. La Violoniste. Volonté 4 · Intelligence 2 · Combat 2 · Agilité 2 · Santé 7 · Santé mentale 7" }
+      sister-mary: { name: "Sister Mary", description: "Gardien. La Religieuse. Volonté 4 · Intelligence 2 · Combat 3 · Agilité 3 · Santé 5 · Santé mentale 9" }
+      amanda-sharpe: { name: "Amanda Sharpe", description: "Chercheur. L'Étudiante. Volonté 2 · Intelligence 2 · Combat 2 · Agilité 2 · Santé 7 · Santé mentale 7" }
+      trish-scarborough: { name: "Trish Scarborough", description: "Truand. L'Espionne. Volonté 2 · Intelligence 4 · Combat 2 · Agilité 4 · Santé 8 · Santé mentale 6" }
+      dexter-drake: { name: "Dexter Drake", description: "Mystique. Le Magicien. Volonté 5 · Intelligence 2 · Combat 3 · Agilité 2 · Santé 6 · Santé mentale 8" }
+      silas-marsh: { name: "Silas Marsh", description: "Survivant. Le Marin. Volonté 2 · Intelligence 2 · Combat 4 · Agilité 4 · Santé 9 · Santé mentale 5" }
+      daniela-reyes: { name: "Daniela Reyes", description: "Gardien. La Mécanicienne. Volonté 4 · Intelligence 1 · Combat 5 · Agilité 2 · Santé 8 · Santé mentale 6" }
+      norman-withers: { name: "Norman Withers", description: "Chercheur. L'Astronome. Volonté 4 · Intelligence 5 · Combat 2 · Agilité 1 · Santé 6 · Santé mentale 8" }
+      monterey-jack: { name: "Monterey Jack", description: "Truand. L'Archéologue. Volonté 1 · Intelligence 4 · Combat 2 · Agilité 5 · Santé 8 · Santé mentale 6" }
+      lily-chen: { name: "Lily Chen", description: "Mystique. La Pratiquante d'arts martiaux. Volonté 3 · Intelligence 2 · Combat 4 · Agilité 3 · Santé 7 · Santé mentale 7" }
+      bob-jenkins: { name: "Bob Jenkins", description: "Survivant. Le Représentant. Volonté 2 · Intelligence 4 · Combat 3 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      carson-sinclair: { name: "Carson Sinclair", description: "Gardien. Le Majordome. Volonté 2 · Intelligence 2 · Combat 2 · Agilité 2 · Santé 6 · Santé mentale 6" }
+      vincent-lee: { name: "Vincent Lee", description: "Chercheur. Le Médecin. Volonté 3 · Intelligence 4 · Combat 3 · Agilité 1 · Santé 9 · Santé mentale 6" }
+      kymani-jones: { name: "Kymani Jones", description: "Truand. La Consultante en sécurité. Volonté 3 · Intelligence 2 · Combat 2 · Agilité 5 · Santé 8 · Santé mentale 6" }
+      amina-zidane: { name: "Amina Zidane", description: "Mystique. L'Opératrice. Volonté 3 · Intelligence 3 · Combat 3 · Agilité 3 · Santé 5 · Santé mentale 9" }
+      darrell-simmons: { name: "Darrell Simmons", description: "Survivant. Le Photographe. Volonté 2 · Intelligence 5 · Combat 2 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      charlie-kane: { name: "Charlie Kane", description: "Neutre. Le Politicien. Volonté 1 · Intelligence 1 · Combat 1 · Agilité 1 · Santé 6 · Santé mentale 6" }
+      wilson-richards: { name: "Wilson Richards", description: "Gardien. L'Homme à tout faire. Volonté 3 · Intelligence 3 · Combat 3 · Agilité 3 · Santé 8 · Santé mentale 6" }
+      kate-winthrop: { name: "Kate Winthrop", description: "Chercheur. La Scientifique. Volonté 2 · Intelligence 4 · Combat 2 · Agilité 4 · Santé 6 · Santé mentale 8" }
+      alessandra-zorzi: { name: "Alessandra Zorzi", description: "Truand. La Comtesse. Volonté 3 · Intelligence 4 · Combat 2 · Agilité 4 · Santé 7 · Santé mentale 7" }
+      kohaku-narukami: { name: "Kōhaku Narukami", description: "Mystique. Le Folkloriste. Volonté 4 · Intelligence 4 · Combat 3 · Agilité 1 · Santé 6 · Santé mentale 8" }
+      hank-samson: { name: "Hank Samson", description: "Survivant. L'Ouvrier agricole. Volonté 3 · Intelligence 1 · Combat 5 · Agilité 3 · Santé 5 · Santé mentale 5" }
+      marion-tavares: { name: "Marion Tavares", description: "Gardien. La Pêcheuse. Volonté 2 · Intelligence 3 · Combat 4 · Agilité 3 · Santé 8 · Santé mentale 6" }
+      lucius-galloway: { name: "Lucius Galloway", description: "Chercheur. Le Poète. Volonté 2 · Intelligence 4 · Combat 1 · Agilité 5 · Santé 8 · Santé mentale 6" }
+      agatha-crane: { name: "Agatha Crane", description: "Chercheur ou Mystique. La Parapsychologue. Volonté 4 · Intelligence 4 · Combat 1 · Agilité 3 · Santé 6 · Santé mentale 8" }
+      michael-mcglen: { name: "Michael McGlen", description: "Truand. Le Gangster. Volonté 3 · Intelligence 1 · Combat 5 · Agilité 3 · Santé 9 · Santé mentale 5" }
+      gloria-goldberg: { name: "Gloria Goldberg", description: "Mystique. L'Écrivaine. Volonté 5 · Intelligence 4 · Combat 2 · Agilité 1 · Santé 5 · Santé mentale 9" }
+      george-barnaby: { name: "George Barnaby", description: "Survivant. L'Avocat. Volonté 2 · Intelligence 4 · Combat 3 · Agilité 3 · Santé 7 · Santé mentale 7" }
+      nathaniel-cho: { name: "Nathaniel Cho", description: "Gardien. Le Boxeur. Volonté 3 · Intelligence 2 · Combat 5 · Agilité 2 · Santé 9 · Santé mentale 6" }
+      harvey-walters: { name: "Harvey Walters", description: "Chercheur. Le Professeur. Volonté 4 · Intelligence 5 · Combat 1 · Agilité 2 · Santé 7 · Santé mentale 8" }
+      winifred-habbamock: { name: "Winifred Habbamock", description: "Truand. L'Aviatrice. Volonté 1 · Intelligence 3 · Combat 3 · Agilité 5 · Santé 8 · Santé mentale 7" }
+      jacqueline-fine: { name: "Jacqueline Fine", description: "Mystique. La Médium. Volonté 5 · Intelligence 3 · Combat 2 · Agilité 2 · Santé 6 · Santé mentale 9" }
+      stella-clark: { name: "Stella Clark", description: "Survivant. La Factrice. Volonté 3 · Intelligence 2 · Combat 3 · Agilité 4 · Santé 8 · Santé mentale 8" }
+      tommy-muldoon-2026: { name: "Tommy Muldoon", description: "Deck du Chapitre Deux (2026). Gardien. L'Officier de police. Volonté 3 · Intelligence 3 · Combat 4 · Agilité 2 · Santé 9 · Santé mentale 6" }
+      carolyn-fern-2026: { name: "Carolyn Fern", description: "Deck du Chapitre Deux (2026). Chercheur. La Psychologue. Volonté 3 · Intelligence 5 · Combat 1 · Agilité 3 · Santé 6 · Santé mentale 9" }
+      andre-patel-2026: { name: "André Patel", description: "Deck du Chapitre Deux (2026). Truand. La Star de cinéma. Volonté 2 · Intelligence 3 · Combat 2 · Agilité 5 · Santé 7 · Santé mentale 8" }
+      marie-lambeau-2026: { name: "Marie Lambeau", description: "Deck du Chapitre Deux (2026). Mystique. L'Artiste de cabaret. Volonté 4 · Intelligence 4 · Combat 1 · Agilité 3 · Santé 8 · Santé mentale 7" }
+      miguel-de-la-cruz-2026: { name: "Miguel de la Cruz", description: "Deck du Chapitre Deux (2026). Survivant. L'Éleveur. Volonté 3 · Intelligence 2 · Combat 3 · Agilité 4 · Santé 8 · Santé mentale 8" }
+    scenarios:
+      the-gathering: { name: "1. Le Rassemblement", description: "Premier scénario de La Nuit de la Zélatrice, pour apprendre le jeu. Départ dans le Bureau." }
+      the-midnight-masks: { name: "2. Les Masques de Minuit", description: "Deuxième scénario : traquez les cultistes cachés dans Arkham avant minuit." }
+      the-devourer-below: { name: "3. Le Dévoreur des Profondeurs", description: "Scénario final : arrêtez le rituel dans les bois avant que quelque chose d'ancien ne s'éveille." }
+    difficulty:
+      easy: { name: Facile }
+      standard: { name: Standard }
+      hard: { name: Difficile }
+      expert: { name: Expert }
+  steps:
+    scenario:
+      title: Scénario
+      text: >
+        Jouez la campagne **La Nuit de la Zélatrice** dans l'ordre, ou l'un de ses scénarios en partie
+        indépendante. Nouveau groupe ? Commencez par **Le Rassemblement**, avec le livret Apprendre à jouer et le
+        Guide de campagne. Avant le deuxième scénario, lisez les règles de campagne complètes du Guide de
+        campagne.
+    difficulty:
+      title: Difficulté
+      text: >
+        Au début d'une campagne (ou d'un scénario indépendant), choisissez un niveau de difficulté. Il fixe les
+        jetons Chaos placés dans le sac (voir la mise en place de la campagne dans le Guide de campagne).
+        Première partie : utilisez les 16 jetons montrés dans le livret Apprendre à jouer.
+    investigators:
+      title: Investigateurs
+      text: >
+        Chaque joueur choisit un investigateur **différent** et place sa carte dans sa zone de jeu. Première
+        partie : prenez le paquet de l'investigateur et son **deck de démarrage** (listes dans le livret
+        Apprendre à jouer, chacune avec sa faiblesse de base). Decks personnalisés : 30 cartes, uniquement de
+        niveau 0 au début d'une campagne, 2 exemplaires maximum par titre, plus les cartes obligatoires de
+        l'investigateur et une faiblesse de base aléatoire.
+    expansion-cards:
+      title: Extensions Investigateurs
+      text: >
+        Les investigateurs d'une extension Investigateurs suivent les mêmes règles. Ajoutez les cartes Joueur de chaque extension Investigateurs que vous possédez à celles qui servent à construire les decks (leurs options de construction sont au dos de chaque carte Investigateur). Deux versions du même investigateur (même nom) ne peuvent pas jouer dans la même partie.
+    solo:
+      title: Partie solo
+      text: >
+        Jouez un seul investigateur (Roland Banks est conseillé pour apprendre), ou contrôlez **deux
+        investigateurs** : la partie se joue alors comme à deux investigateurs.
+    trauma:
+      title: Traumatismes
+      text: >
+        En campagne : chaque investigateur commence avec **1 dégât par traumatisme physique** et **1 horreur par
+        traumatisme mental** notés dans le journal de campagne.
+    lead:
+      title: Investigateur principal
+      text: >
+        Choisissez l'investigateur principal et donnez-lui le jeton correspondant et le Guide de campagne. Il
+        tranche les égalités et règle les doutes de règles de la pire manière pour le groupe (la Règle Sinistre).
+    decks:
+      title: Decks des investigateurs
+      text: Chaque joueur mélange son deck.
+    tokens:
+      title: Réserve de jetons
+      text: Placez les jetons dégât, horreur, indice/fatalité et ressource à portée de tous.
+    chaos-bag:
+      title: Sac du chaos
+      text: >
+        Placez les jetons Chaos de la difficulté choisie dans le sac et remettez les autres dans la boîte. Les
+        scénarios suivants d'une campagne gardent le sac tel qu'il était à la fin du précédent (avec les jetons
+        ajoutés ou retirés par les résolutions).
+    resources:
+      title: Ressources de départ
+      text: Chaque investigateur prend **5 ressources**.
+    opening-hand:
+      title: Main de départ
+      text: >
+        Chaque investigateur pioche **5 cartes**. Une faiblesse piochée maintenant est mise de côté et remplacée.
+        Dans l'ordre des joueurs, chacun peut faire **un mulligan** : mettre de côté autant de ces cartes qu'il
+        veut et en piocher autant. Mélangez ensuite chaque carte mise de côté dans son deck.
+    scenario-setup:
+      title: Mise en place du scénario
+      text: >
+        Lisez l'introduction du scénario dans le Guide de campagne, puis suivez sa mise en place : réunissez les
+        sets de rencontre indiqués, mettez en jeu les lieux de départ (face non révélée), mettez de côté les
+        cartes indiquées, placez les mini-cartes sur le lieu de départ (il est révélé et reçoit ses indices) et
+        mélangez les cartes Rencontre restantes pour former le deck Rencontre.
+    act-agenda:
+      title: Intrigue, acte et carte Référence
+      text: >
+        Empilez les cartes Intrigue dans l'ordre (1a dessus) et les cartes Acte dans l'ordre (1a dessus), puis
+        lisez leur texte d'ambiance. Placez la carte Référence du scénario à côté du paquet Intrigue.
+    first-round:
+      title: Premier round
+      text: Sautez la **phase Mythe** du premier round et commencez par la phase d'Enquête.
+
+score:
+  categories:
+    victory: { label: Pile de victoire, hint: "Valeur de Victoire totale des cartes de la pile de victoire commune (chaque investigateur la gagne)" }
+    resolution-bonus: { label: Bonus de résolution, hint: "Bonus ou pénalité d'expérience donné par le Guide de campagne pour la résolution atteinte (peut être négatif)" }
+  tiebreakRule: >
+    Horreur à Arkham : Le Jeu de Cartes est coopératif : les investigateurs gagnent ou perdent ensemble, il n'y
+    a pas d'égalité à départager.
+
+play:
+  turn:
+    mythos:
+      title: 1. Phase Mythe
+      text: |
+        **Sautée au premier round.**
+        - Placez **1 fatalité** sur l'intrigue en cours.
+        - Si la fatalité en jeu (intrigue et autres cartes) atteint le seuil de l'intrigue, retirez toute la
+          fatalité et **faites avancer l'intrigue**.
+        - Dans l'ordre des joueurs, chaque investigateur pioche et résout **1 carte Rencontre**.
+    investigation:
+      title: 2. Phase d'Enquête
+      text: >
+        Les investigateurs jouent leur tour dans l'ordre choisi par le groupe, avec **3 actions** chacun.
+        Retournez votre mini-carte à la fin de votre tour ; les actions inutilisées sont perdues. Les indices
+        peuvent être dépensés en groupe, sans action, pour **faire avancer l'acte** à tout moment pendant un
+        tour.
+    enemy:
+      title: 3. Phase Ennemi
+      text: |
+        - Chaque ennemi **Chasseur** prêt qui n'est pas déjà avec un investigateur se déplace d'un lieu vers
+          l'investigateur le plus proche (et l'engage s'il l'atteint).
+        - Dans l'ordre des joueurs, chaque ennemi engagé prêt **attaque** (dégâts et horreur), puis s'épuise.
+    upkeep:
+      title: 4. Phase d'Entretien
+      text: |
+        - Retournez les mini-cartes face visible.
+        - Redressez toutes les cartes épuisées ; un ennemi prêt non engagé avec un investigateur l'engage.
+        - Chaque investigateur **pioche 1 carte et gagne 1 ressource**.
+        - Défaussez jusqu'à **8 cartes** en main.
+    scenario-end:
+      title: Fin du scénario
+      text: >
+        Une résolution (→R#) renvoie au Guide de campagne. Si tous les investigateurs sont éliminés, lisez
+        l'entrée « aucune résolution n'a été atteinte ». Remplissez ensuite le journal de campagne, comptez
+        l'expérience (pile de victoire + bonus) et achetez des cartes.
+  actions:
+    draw: { title: Piocher, tag: Action, text: Piochez 1 carte. }
+    resource: { title: Ressource, tag: Action, text: Gagnez 1 ressource. }
+    play:
+      title: Jouer
+      tag: Action
+      text: >
+        Payez le coût d'un soutien ou d'un événement de votre main. Les événements se résolvent puis vont à la
+        défausse ; les soutiens restent en jeu (respectez les emplacements : 1 allié, 1 corps, 1 accessoire,
+        2 mains, 2 arcanes). Les cartes **Rapide** ne coûtent pas d'action.
+    activate: { title: Activer, tag: Action, text: "Utilisez une capacité avec l'icône action sur une carte que vous contrôlez, une carte de votre lieu, ou l'acte ou l'intrigue en cours." }
+    move: { title: Se déplacer, tag: Action, text: "Allez dans un lieu relié. S'il n'est pas révélé, révélez-le et placez ses indices." }
+    investigate: { title: Enquêter, tag: Action, text: "Test d'intelligence contre le **voile** du lieu. Réussite = découvrez 1 indice." }
+    fight:
+      title: Combattre
+      tag: Action
+      text: >
+        Test de combat contre la valeur de combat d'un ennemi de votre lieu. Réussite = 1 dégât. Un échec contre
+        un ennemi engagé avec un autre investigateur inflige les dégâts à cet investigateur.
+    evade: { title: Échapper, tag: Action, text: "Test d'agilité contre la valeur d'évasion d'un ennemi engagé avec vous. Réussite = il s'épuise et se désengage." }
+    engage: { title: Engager, tag: Action, text: "Engagez un ennemi de votre lieu (non engagé ou engagé avec un autre investigateur)." }
+    attack-of-opportunity:
+      title: Attaque d'opportunité
+      tag: Rappel
+      text: >
+        Toute action autre que Combattre, Échapper, Parlementer ou Abandonner alors que vous êtes engagé avec des
+        ennemis prêts fait d'abord attaquer chacun d'eux.
+    skill-test:
+      title: Test de compétence
+      tag: Rappel
+      text: >
+        Engagez des cartes aux icônes correspondantes (vous : autant que voulu ; chaque autre investigateur de
+        votre lieu : 1), révélez un jeton Chaos, appliquez-le. Compétence ≥ difficulté = réussite. Défaussez les
+        cartes engagées.

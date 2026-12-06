@@ -24,4 +24,4 @@ tags: [worker-placement, tile-placement, puzzle, resource-management, solo, stra
 relations: []
 expansions:
   # bggId to fill in from BoardGameGeek.
-  - { slug: a-feast-for-odin-the-norwegians-2018, name: "A Feast for Odin: The Norwegians", bggId: null }
+  - { slug: a-feast-for-odin-the-norwegians-2018, name: "A Feast for Odin: The Norwegians", bggId: 216788 }
