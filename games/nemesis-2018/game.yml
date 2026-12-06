@@ -1,0 +1,28 @@
+name: Nemesis
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 167355
+players: { min: 1, max: 5 }
+duration: { min: 90, max: 180 }
+age: 12
+solo: true           # official solo and fully cooperative modes; the Intruders are run by the game's own decks (no automa)
+complexity: medium   # BGG weight 3.49
+melodiceUrl: null
+description: >
+  A semi-cooperative sci-fi horror game: the crew wakes up from hibernation on a damaged ship crawling with
+  hostile Intruders. Explore, fight, scan for infection and race to Earth or an Escape Pod, while each player
+  pursues a secret Objective that may betray the others. By Adam Kwapiński (Awaken Realms, 2018).
+# Facts from the BGG XML API (thing 167355). Publishers: original publisher only.
+# Rules source: official base rulebook (Awaken Realms "game manual", 2018) via rulespal.com/rulebooks/nemesis.pdf;
+# expansion rules read on rulespal.com/nemesis-aftermath, -void-seeders and -carnomorphs (rulebook pages).
+# Expansions left out on purpose: Untold Stories, Medic, Crawl deck, Blood Tests, Achievement cards, story dice,
+# Feat promos, and the 2019 combined box "Aftermath & Void Seeders" (BGG 256377: same content as the two below).
+released: 2018
+designers: [Adam Kwapiński]
+artists: [Piotr Foksowicz, Patryk Jędraszek, Ewa Labak, Andrzej Półtoranos]
+publishers: [Awaken Realms]
+tags: [sci-fi, horror, cooperative, solo, hidden-roles, exploration, hand-management, dice, adventure]
+relations: []
+expansions:
+  - { slug: nemesis-aftermath-2021, name: "Nemesis: Aftermath", bggId: 318351 }
+  - { slug: nemesis-void-seeders-2021, name: "Nemesis: Void Seeders", bggId: 313790 }
+  - { slug: nemesis-carnomorphs-2019, name: "Nemesis: Carnomorphs", bggId: 245845 }

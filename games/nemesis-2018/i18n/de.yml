@@ -1,0 +1,276 @@
+# Deutsche Übersetzung. Nur Texte, nach den IDs der (englischen) Originaldateien.
+name: Nemesis
+description: >
+  Ein semi-kooperatives Sci-Fi-Horrorspiel: Die Crew erwacht aus dem Kälteschlaf auf einem beschädigten Schiff voller
+  feindseliger Eindringlinge. Erkundet, kämpft, scannt euch auf Kontamination und flieht zur Erde oder in eine
+  Rettungskapsel, während jede Person ein geheimes Ziel verfolgt, das die anderen verraten kann. Von Adam Kwapiński
+  (Awaken Realms, 2018).
+expansions:
+  nemesis-aftermath-2021: "Nemesis: Nachspiel"
+  nemesis-void-seeders-2021: "Nemesis: Hirngespenster"
+  nemesis-carnomorphs-2019: "Nemesis: Karnomorphs"
+
+setup:
+  pools:
+    species:
+      intruders: { name: Eindringlinge (Grundspiel), description: "Larven, Kriecher, Erwachsene, Brüter und die Königin." }
+      void-seeders: { name: Hirngespenster, description: "Albtraumwesen, die sich vom Wahnsinn nähren und in Nestern lauern. Kein Schleim, keine Larven." }
+      carnomorphs: { name: Karnomorphs, description: "Fleischfressende Wesen, die fressen und sich weiterentwickeln; die Crew erleidet Mutationen statt Larven." }
+    game-mode:
+      semi-cooperative: { name: Semi-kooperativ (Standard), description: "Jede Person erhält ein geheimes Konzern- und ein persönliches Ziel." }
+      cooperative: { name: Voll kooperativ, description: "Offene Solo-/Koop-Ziele, eines pro Person: Alle müssen erfüllt werden. Tote können auf der Krankenstation wiederbelebt werden." }
+  steps:
+    species: { title: Art der Eindringlinge, text: "Wählt, welche außerirdische Art das Schiff befällt. Pro Partie wird nur eine Art genutzt." }
+    game-mode: { title: Spielmodus, text: "Das semi-kooperative Standardspiel oder den voll kooperativen Modus spielen?" }
+    board:
+      title: Spielplan
+      text: >
+        Legt den Spielplan mit der **Grundseite** nach oben aus (roter Pfeil oben links). Die andere Seite ist ein
+        schwierigeres Schiff mit zwei getrennten Wartungsschacht-Netzen; dort sind die Evakuierungsbereiche A und B
+        offene Raumplättchen, die ebenfalls einen Erkundungsmarker bekommen.
+    rooms-2:
+      title: Räume „2“
+      text: >
+        Mischt die Raumplättchen „2“ verdeckt und legt je eines verdeckt auf jedes mit **2** markierte Feld (5 der 9
+        Plättchen werden genutzt). Den Rest ungesehen zurück in die Schachtel.
+    rooms-2-void-seeders:
+      title: Räume „2“
+      text: >
+        Entfernt den **schleimbedeckten Raum** (mit den Hirngespenstern gibt es keinen Schleim). Mischt die übrigen
+        Plättchen „2“ verdeckt und legt je eines verdeckt auf jedes Feld **2**. Den Rest ungesehen zurück.
+    aftermath-rooms:
+      title: Räume aus Nachspiel (optional)
+      text: >
+        Vor dem Ziehen der Räume „2“ könnt ihr die 4 neuen Räume aus Nachspiel einmischen: **Werkstatt**,
+        **Serverraum**, **Alarmsteuerung** und **Geschützsteuerung**.
+    rooms-1: { title: Räume „1“, text: "Mischt die 11 Raumplättchen „1“ verdeckt und legt je eines verdeckt auf jedes mit **1** markierte Feld." }
+    exploration:
+      title: Erkundungsmarker
+      text: >
+        Mischt die Erkundungsmarker verdeckt und legt je einen zufällig auf jedes Raumplättchen. Den Rest ungesehen
+        zurück.
+    exploration-void-seeders:
+      title: Erkundungsmarker
+      text: >
+        Entfernt 2 **Schleim**- und 2 **Stille**-Marker und fügt die 3 **Nest**-Marker hinzu. Verdeckt mischen und je
+        einen zufällig auf jedes Raumplättchen und jeden Triebwerksraum legen (Triebwerke enthalten keine Gegenstände).
+        Den Rest ungesehen zurück.
+    aftermath-turrets:
+      title: Geschütze (optional)
+      text: >
+        Um mit Geschützen zu spielen, mischt vorher die 3 Geschütz-Erkundungsmarker ein und legt die Geschützfiguren
+        und ihre 3 Statusmarker (verdeckt) neben den Spielplan.
+    coordinates:
+      title: Koordinaten und Ziel
+      text: >
+        Legt eine zufällige Koordinatenkarte verdeckt auf ihr Feld neben dem Cockpit (die anderen ungesehen zurück).
+        Legt einen Statusmarker auf Feld **B** der Zielleiste: Das ist der Zielmarker.
+    escape-pods-2:
+      title: Rettungskapseln
+      text: >
+        Nehmt **2** zufällige Rettungskapseln mit der Seite **Verriegelt** nach oben. Die niedrigste Nummer kommt in
+        Bereich A, die andere in Bereich B.
+    escape-pods-3:
+      title: Rettungskapseln
+      text: >
+        Nehmt **3** zufällige Rettungskapseln mit der Seite **Verriegelt** nach oben. Die niedrigste Nummer kommt in
+        Bereich A, die nächste in Bereich B, die letzte in Bereich A.
+    escape-pods-4:
+      title: Rettungskapseln
+      text: >
+        Nehmt **4** zufällige Rettungskapseln mit der Seite **Verriegelt** nach oben und legt sie der Nummer nach
+        abwechselnd in Bereich A und B (beginnend mit A).
+    engines:
+      title: Triebwerke
+      text: >
+        Mischt für jedes Triebwerk (1, 2, 3) seine beiden Marker (einer intakt, einer beschädigt) verdeckt und stapelt
+        sie auf sein Feld. Der **obere** Marker zeigt den wahren Zustand. Niemand darf sie sehen.
+    intruder-board:
+      title: Eindringlingstableau
+      text: >
+        Legt das Eindringlingstableau neben den Spielplan, mit **5 Eimarkern** und **3 zufälligen Schwächekarten**
+        verdeckt auf ihren Feldern. Die übrigen Schwächen ungesehen zurück.
+    void-seeder-board:
+      title: Tableau der Hirngespenster
+      text: >
+        Legt das Tableau der Hirngespenster neben den Spielplan, mit **5 Eimarkern** und **3 zufälligen
+        Schwächekarten der Hirngespenster** verdeckt. Haltet die Nestfiguren und die Hirngespenster (Lauerer, Flüsterer,
+        Pirscher, Verwüster) bereit.
+    carnomorph-board:
+      title: Karnomorph-Tableau
+      text: >
+        Legt das Karnomorph-Tableau neben den Spielplan, mit **8 Eimarkern** und **3 zufälligen Anpassungskarten**
+        verdeckt. Stellt einen Schlurfer, eine Fleischbestie und den Schlächter auf ihre Anpassungskarte: Jeder kommt
+        ins Spiel, sobald sein Typ zum ersten Mal auftaucht.
+    intruder-bag:
+      title: Eindringlingsbeutel
+      text: >
+        Legt in den Beutel: 1 Leermarker, 4 Larven, 1 Kriecher, 1 Königin und 3 Erwachsene, dazu **1 Erwachsenen pro
+        Person**. Die übrigen Eindringlingsmarker und die Kadavermarker kommen neben den Spielplan.
+    intruder-bag-void-seeders:
+      title: Eindringlingsbeutel
+      text: >
+        Legt in den Beutel: 1 Leermarker und 2 zufällige Hirngespenst-Marker, dazu **1 zufälligen Hirngespenst-Marker
+        pro Person**. Die übrigen Marker neben den Spielplan.
+    intruder-bag-carnomorphs:
+      title: Eindringlingsbeutel
+      text: >
+        Legt in den Beutel: 1 Leermarker, 2 blaue und 2 rote Metagorger, dazu **1 roten Metagorger pro Person**. Die
+        übrigen Marker und die Kadavermarker neben den Spielplan.
+    decks:
+      title: Kartenstapel
+      text: >
+        Mischt verdeckt neben dem Spielplan: die 3 Gegenstandsstapel (rot, gelb, grün), Ereignis, Eindringlingsangriff,
+        Kontamination und schwere Verletzung. Legt den Stapel hergestellter Gegenstände neben die Gegenstände und den
+        Scanner neben die Kontamination. Eindringlings-Aktionskarten und Solo-/Koop-Ziele bleiben in der Schachtel,
+        außer ein Spielmodus nutzt sie.
+    decks-void-seeders:
+      title: Kartenstapel
+      text: >
+        Nutzt die Ereignis- und Angriffsstapel der **Hirngespenster** statt der Grundstapel. Verdeckt mischen: die 3
+        Gegenstandsstapel, Ereignis, Angriff, Kontamination, **Panik** und schwere Verletzung. Hergestellte Gegenstände
+        neben die Gegenstände, Scanner neben die Kontamination.
+    decks-carnomorphs:
+      title: Kartenstapel
+      text: >
+        Nutzt die Ereignis- und Angriffsstapel der **Karnomorphs** statt der Grundstapel. Verdeckt mischen: die 3
+        Gegenstandsstapel, Ereignis, Angriff, Kontamination, **Mutation** und schwere Verletzung. Hergestellte
+        Gegenstände neben die Gegenstände, Scanner neben die Kontamination.
+    aftermath-wounds: { title: Schwere Verletzungen aus Nachspiel (optional), text: "Ihr könnt die neuen schweren Verletzungen aus Nachspiel in ihren Stapel mischen." }
+    supply:
+      title: Marker und Würfel
+      text: >
+        Legt neben den Spielplan: Feuer-, Fehlfunktions-, Geräusch-, Munitions-/Verletzungs- und Statusmarker,
+        Türmarker, rote Leichenmarker, die 2 Kampfwürfel, die 2 Geräuschwürfel und den Startspielermarker. Legt einen
+        Statusmarker auf das **grüne Feld** der Zeitleiste.
+    help-cards:
+      title: Spielernummern
+      text: >
+        Verteilt zufällig eine Übersichtskarte pro Person, nummeriert von 1 bis zur Personenzahl. Sie gibt eure
+        **Spielernummer** an (Auswahlreihenfolge, manche Ziele). Jede Person nimmt den Inventarhalter mit derselben
+        Nummer.
+    species-help-cards: { title: Übersichtskarten der Art, text: "Tauscht danach die Grund-Übersichtskarten gegen die der gespielten Art." }
+    objectives:
+      title: Ziele
+      text: >
+        Entfernt aus den Stapeln Konzernziel und persönliches Ziel alle Karten mit mehr Personen als mitspielen. Jede
+        Person erhält geheim **1 Konzernziel und 1 persönliches Ziel**. Bei der ersten Begegnung behält jede eines und
+        wirft das andere verdeckt ab.
+    objectives-cooperative:
+      title: Kooperative Ziele
+      text: >
+        Zieht **1 Solo-/Koop-Ziel pro Person** offen: Sie sind öffentlich und müssen alle erfüllt werden, wobei
+        mindestens ein Charakter überlebt.
+    objectives-solo:
+      title: Solo-Ziele
+      text: >
+        Zieht **2 Solo-/Koop-Ziele**; bei der ersten Begegnung behaltet eines. Solo wird die Zahl der Gegenstände jedes
+        Raums halbiert, aufgerundet: Ein Marker mit 1–2 setzt den Zähler auf 1, mit 3–4 auf 2.
+    draft:
+      title: Charakterwahl
+      text: >
+        Mischt die Charakter-Auswahlkarten. In Reihenfolge der Spielernummern zieht jede Person 2, behält 1 und mischt
+        die andere zurück. Wählt mit Blick auf eure Ziele.
+    draft-aftermath:
+      title: Charakterwahl
+      text: >
+        Mischt die Charakter-Auswahlkarten. In Reihenfolge der Spielernummern zieht jede Person 2, behält 1 und mischt
+        die andere zurück. Mit der Charakterwahl-Karte nehmt ihr die Grund- oder die Nachspiel-Version dieser Farbe
+        (Kapitän oder Direktor, Pilotin oder Android …): Zwei Charaktere derselben Farbe spielen nie zusammen. Jeder
+        Charakter erhält auch seine **Eigenschaftskarte**, offen.
+    characters:
+      title: Charaktermaterial
+      text: >
+        Jede Person nimmt Charaktertableau und Figur (in einem Farbring, im **Kälteschlafraum**), mischt ihre 10
+        Aktionskarten verdeckt links vom Tableau, legt ihre Startwaffe in eine Hand mit so viel Munition wie ihre
+        Kapazität und legt ihre 2 Questgegenstände quer (inaktiv) neben das Tableau. Lasst Platz für den
+        Aktions-Ablagestapel.
+    insanity:
+      title: Wahnsinn
+      text: >
+        Jede Person legt eine Wahnsinnsleisten-Karte auf ihr Charaktertableau (über Porträt und Schleimfeld) mit einem
+        Statusmarker auf **Feld 1** und legt den **Wahnsinnsmarker** ihrer Farbe in den Eindringlingsbeutel.
+    start:
+      title: Los geht's
+      text: >
+        Person 1 nimmt den Startspielermarker. Legt den blauen Leichenmarker in den Kälteschlafraum: Er ist ein
+        Leichen-Objekt. Die erste Runde beginnt.
+
+play:
+  turn:
+    draw: { title: Ziehen, text: "Alle ziehen Aktionskarten auf **5** nach (mischt den Ablagestapel, wenn der Stapel leer ist)." }
+    first-player: { title: Startspieler, text: "Der Startspielermarker geht nach links (nicht in der ersten Runde)." }
+    hourglass:
+      title: Sanduhr (optional)
+      text: >
+        Dreht die Sanduhr um. Wer sie greift, wenn sie abgelaufen ist, wählt einen Raum und würfelt dort auf Geräusch
+        (ein Überraschungsangriff trifft den Charakter mit den wenigsten Karten).
+    player-turns:
+      title: Spielerzüge
+      text: >
+        Reihum macht jede Person **2 Aktionen**, oder 1 Aktion und passt, oder passt. Wiederholt, bis alle gepasst
+        haben. Wer passt, darf Karten abwerfen und spielt diese Runde nicht mehr. Wer einen Zug in einem brennenden Raum
+        beendet, erleidet 1 leichte Verletzung.
+    time: { title: Zeitleiste, text: "Der Zeitmarker rückt 1 Feld vor (der Selbstzerstörungsmarker auch, falls die Sequenz läuft)." }
+    intruder-attack: { title: Eindringlingsangriff, text: "Jeder Eindringling in einem Raum mit einem Charakter greift an (Ziel: wenigste Handkarten, bei Gleichstand Zugreihenfolge)." }
+    feeding:
+      title: Fressen (Karnomorphs)
+      text: >
+        Mit den Karnomorphs **frisst** ein Karnomorph außerhalb des Kampfes, der einen Raum mit einem schweren Objekt
+        oder einem Metagorger teilt: Er heilt, entwickelt sich eine Stufe weiter und frisst das Objekt. Jeder
+        Karnomorph im Nest frisst ein Ei.
+    fire-damage: { title: Feuerschaden, text: "Jeder Eindringling in einem brennenden Raum erleidet 1 Verletzung; Feuer zerstört auch 1 nicht getragenes Ei im Raum." }
+    event:
+      title: Ereigniskarte
+      text: >
+        Zieht eine Ereigniskarte: Eindringlinge mit ihrem Symbol, die nicht kämpfen, bewegen sich durch den Korridor
+        ihrer Nummer (in einen Wartungsschacht = zurück in den Beutel; eine geschlossene Tür wird stattdessen
+        zerstört). Dann ihren Effekt abhandeln.
+    lurking:
+      title: Lauern (Hirngespenster)
+      text: >
+        Mit den Hirngespenstern verschwindet jedes Hirngespenst außerhalb des Kampfes ohne Charakter in einem
+        Nachbarraum: Geräusch in seinen Korridoren, ein zufälliger Hirngespenst-Marker in den Beutel.
+    bag-development:
+      title: Beutelentwicklung
+      text: >
+        Zieht 1 Marker aus dem Beutel. Larve → gegen einen Erwachsenen tauschen. Kriecher → gegen einen Brüter.
+        Erwachsener oder Brüter → alle außerhalb des Kampfes würfeln auf Geräusch, dann zurücklegen. Königin → mit
+        einem Charakter im Nest erscheint sie dort, sonst ein Ei hinzufügen; zurücklegen. Leer → einen Erwachsenen
+        hinzufügen, zurücklegen. (Grund-Eindringlinge; andere Arten unten.)
+    bag-development-void-seeders:
+      title: Beutelentwicklung (Hirngespenster)
+      text: >
+        Hirngespenst → zurücklegen, alle außerhalb des Kampfes würfeln auf Geräusch. Wahnsinnsmarker → dieser
+        Charakter handelt eine Panikkarte ab (neu ziehen, wenn er nicht mehr da ist), zurücklegen. Leer → zufälligen
+        Hirngespenst-Marker hinzufügen, zurücklegen.
+    bag-development-carnomorphs:
+      title: Beutelentwicklung (Karnomorphs)
+      text: >
+        Blauer Metagorger → Geräuschwürfe für alle außerhalb des Kampfes; gegen einen Metagorger-Marker tauschen.
+        Roter Metagorger → in jedem Raum mit einem Metagorger oder schweren Objekt (und im erkundeten Nest) erscheint
+        ein Metagorger; zurücklegen. Schlurfer oder Fleischbestie → Geräuschwürfe, zurücklegen. Schlächter → erscheint
+        mit Begegnung bei einem verschleimten Charakter (sonst beim Startspieler); Marker entfernen. Leer → Schlurfer
+        fern von Charakteren zurück in den Beutel, einen Metagorger hinzufügen, Geräuschwürfe, zurücklegen.
+  actions:
+    move:
+      title: Bewegung
+      tag: "Kosten 1"
+      text: >
+        Geht in einen Nachbarraum (erkundet ihn, falls verdeckt), dann Geräuschwurf, wenn er leer ist. Im Kampf ist es
+        eine **Flucht**: Jeder Eindringling im Raum greift euch zuerst an.
+    careful-move: { title: Vorsichtige Bewegung, tag: "Kosten 2", text: "Außerhalb des Kampfes. Bewegt euch, legt aber statt des Geräuschwurfs einen Geräuschmarker in einen Korridor eurer Wahl des neuen Raums." }
+    shoot: { title: Schießen, tag: "Kosten 1", text: "Gebt 1 Munition einer Waffe in der Hand aus und werft den Kampfwürfel gegen einen Eindringling (oder nicht getragene Eier) im Raum." }
+    melee:
+      title: Nahkampf
+      tag: "Kosten 1"
+      text: >
+        Nehmt eine Kontaminationskarte, dann werft den Kampfwürfel (2 Treffer zählen als 1). Ein Fehlschlag bringt eine
+        **schwere Verletzung** (nicht gegen Eier).
+    pick-up: { title: Schweres Objekt aufnehmen, tag: "Kosten 1", text: "Außerhalb des Kampfes. Nehmt eine Leiche, einen Kadaver oder ein Ei aus dem Raum in eine freie Hand." }
+    trade: { title: Tauschen, tag: "Kosten 1", text: "Außerhalb des Kampfes. Tauscht oder verschenkt Gegenstände und Objekte mit Charakteren im Raum." }
+    craft: { title: Herstellen, tag: "Kosten 1", text: "Außerhalb des Kampfes. Werft 2 Gegenstände mit passenden blauen Bauteilsymbolen ab und nehmt den hergestellten Gegenstand." }
+    room-action: { title: Raumaktion, tag: "Kosten 2", text: "Außerhalb des Kampfes und nicht in einem Raum mit Fehlfunktionsmarker." }
+    action-card: { title: Aktionskarte, tag: Karte, text: "Spielt die Karte und werft so viele weitere Aktionskarten ab wie ihre Kosten (Kontaminationskarten bezahlen nie)." }
+    activation: { title: Aktivierung (Bedrohung), tag: "Kosten 1", text: "Nur in dem Raum, den die aktuelle Bedrohungskarte nennt, im Kampf oder nicht." }
+    drop: { title: Ablegen, tag: Frei, text: "Während eures Zuges legt ihr einen Gegenstand (unter seinen Stapel) oder ein Objekt (bleibt im Raum) ab." }

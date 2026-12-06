@@ -1,0 +1,6 @@
+[data-game='nemesis-2018'] {
+  --game-accent: #8a1414;           /* emergency-light red of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef2f3;          /* cold steel-grey hull */
+  --game-font-title: 'Eurostile', 'Bank Gothic', 'Arial Narrow', sans-serif;
+}

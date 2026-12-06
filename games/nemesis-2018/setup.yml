@@ -1,0 +1,260 @@
+# Rules source: base game manual (2018) and the Aftermath, Void Seeders and Carnomorphs rulebooks.
+# Void Seeders and Carnomorphs replace the base Intruders: one species per game, chosen in the first step.
+# Aftermath's Epilogue and Research Mission modes are described in the rules only (rules/11-aftermath.md).
+pools:
+  species:
+    - { id: intruders, name: Intruders (base game), description: "Larvae, Creepers, Adults, Breeders and the Queen." }
+    - { id: void-seeders, name: Void Seeders, expansion: nemesis-void-seeders-2021, description: "Nightmare creatures that feed on Insanity and hide in Lairs. No Slime, no Larvae." }
+    - { id: carnomorphs, name: Carnomorphs, expansion: nemesis-carnomorphs-2019, description: "Flesh-eating creatures that feed and evolve; the crew suffers Mutations instead of Larvae." }
+  game-mode:
+    - { id: semi-cooperative, name: Semi-cooperative (standard), description: "Each player gets a Corporate and a Personal Objective and keeps them secret." }
+    - { id: cooperative, name: Fully cooperative, description: "Public Solo / Coop Objectives, one per player: all must be met. Dead Characters can be revived in the Emergency Room." }
+
+steps:
+  - id: species
+    title: Intruder species
+    text: Choose which alien species infests the ship. Only one species is used per game.
+    choose: { pool: species, count: 1 }
+
+  - id: game-mode
+    title: Game mode
+    text: Play the standard semi-cooperative game or the fully cooperative mode?
+    choose: { pool: game-mode, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: board
+    title: Board
+    text: >
+      Put the board on the table, **basic side** up (red arrow in the upper left corner). The other side is a harder
+      layout with two separate Technical Corridor networks; on it, the Evacuation Sections A and B are face-up Room
+      tiles that also get an Exploration token.
+
+  - id: rooms-2
+    title: Rooms "2"
+    text: >
+      Shuffle the Room "2" tiles face down and put one, face down, on each Room slot marked **2** (5 of the 9 tiles
+      are used). Return the rest to the box unseen.
+    when: { picked: { species: [intruders, carnomorphs] } }
+
+  - id: rooms-2-void-seeders
+    title: Rooms "2"
+    text: >
+      Remove the **Room Covered with Slime** (there is no Slime with the Void Seeders). Shuffle the other Room "2"
+      tiles face down and put one, face down, on each slot marked **2**. Return the rest to the box unseen.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: aftermath-rooms
+    title: Aftermath rooms (optional)
+    text: >
+      Before drawing the Room "2" tiles, you may shuffle in the 4 new Aftermath rooms: **Workshop**, **Server Room**,
+      **Alarm Control Room** and **Turret Control Room**.
+    when: { expansion: nemesis-aftermath-2021 }
+
+  - id: rooms-1
+    title: Rooms "1"
+    text: Shuffle the 11 Room "1" tiles face down and put one, face down, on each slot marked **1**.
+
+  - id: exploration
+    title: Exploration tokens
+    text: >
+      Shuffle the Exploration tokens face down and put one at random on each Room tile. Return the rest to the box
+      unseen.
+    when: { picked: { species: [intruders, carnomorphs] } }
+
+  - id: exploration-void-seeders
+    title: Exploration tokens
+    text: >
+      Remove 2 **Slime** and 2 **Silence** tokens and add the 3 **Lair** tokens. Shuffle face down and put one at
+      random on each Room tile and on each Engine Room (Engines hold no Items). Return the rest to the box unseen.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: aftermath-turrets
+    title: Turrets (optional)
+    text: >
+      To play with Turrets, add the 3 Turret Exploration tokens before shuffling, and keep the Turret miniatures and
+      their 3 Status tokens (face down) next to the board.
+    when: { expansion: nemesis-aftermath-2021 }
+
+  - id: coordinates
+    title: Coordinates and destination
+    text: >
+      Put one random Coordinates card face down on its space next to the Cockpit (the others go back unseen). Put a
+      Status marker on space **B** of the Destination track: it is the Destination marker.
+
+  - id: escape-pods-2
+    title: Escape Pods
+    text: >
+      Take **2** random Escape Pod tokens, **Locked** side up. Put the lowest number in Section A and the other in
+      Section B.
+    when: { players: { max: 2 } }
+
+  - id: escape-pods-3
+    title: Escape Pods
+    text: >
+      Take **3** random Escape Pod tokens, **Locked** side up. Put the lowest number in Section A, the next in
+      Section B, the last in Section A.
+    when: { players: { min: 3, max: 4 } }
+
+  - id: escape-pods-4
+    title: Escape Pods
+    text: >
+      Take **4** random Escape Pod tokens, **Locked** side up, and place them in number order, alternating between
+      Section A and Section B (starting with A).
+    when: { players: { min: 5 } }
+
+  - id: engines
+    title: Engines
+    text: >
+      For each Engine (1, 2, 3), shuffle its two tokens (one Working, one Damaged) face down and stack them on that
+      Engine's slot. The **top** token is the Engine's real status. Nobody may see them.
+
+  - id: intruder-board
+    title: Intruder board
+    text: >
+      Put the Intruder board next to the board with **5 Egg tokens** and **3 random Weakness cards** face down on
+      their slots. Return the other Weakness cards unseen.
+    when: { picked: { species: [intruders] } }
+
+  - id: void-seeder-board
+    title: Void Seeder board
+    text: >
+      Put the Void Seeder board next to the board with **5 Egg tokens** and **3 random Void Seeder Weakness cards**
+      face down. Keep the Lair miniatures and the Void Seeder miniatures (Lurkers, Whisperers, Stalker, Despoiler)
+      nearby.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: carnomorph-board
+    title: Carnomorph board
+    text: >
+      Put the Carnomorph board next to the board with **8 Egg tokens** and **3 random Adaptation cards** face down.
+      Put one Shambler, one Fleshbeast and the Butcher miniature on their Adaptation cards: each enters play the first
+      time that type appears.
+    when: { picked: { species: [carnomorphs] } }
+
+  - id: intruder-bag
+    title: Intruder bag
+    text: >
+      Put into the bag: 1 Blank, 4 Larvae, 1 Creeper, 1 Queen and 3 Adults, plus **1 Adult per player**. Keep the
+      other Intruder tokens and the Intruder Carcass tokens next to the board.
+    when: { picked: { species: [intruders] } }
+
+  - id: intruder-bag-void-seeders
+    title: Intruder bag
+    text: >
+      Put into the bag: 1 Blank and 2 random Void Seeder tokens, plus **1 random Void Seeder token per player**.
+      Keep the other tokens next to the board.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: intruder-bag-carnomorphs
+    title: Intruder bag
+    text: >
+      Put into the bag: 1 Blank, 2 blue Metagorgers and 2 red Metagorgers, plus **1 red Metagorger per player**.
+      Keep the other tokens and the Intruder Carcass tokens next to the board.
+    when: { picked: { species: [carnomorphs] } }
+
+  - id: decks
+    title: Decks
+    text: >
+      Shuffle face down next to the board: the 3 Item decks (red, yellow, green), Event, Intruder Attack,
+      Contamination and Serious Wound. Put the Crafted Item deck next to the Items and the Scanner next to the
+      Contamination deck. The Intruder Action and Solo / Coop Objective cards stay in the box unless a game mode
+      uses them.
+    when: { picked: { species: [intruders] } }
+
+  - id: decks-void-seeders
+    title: Decks
+    text: >
+      Use the **Void Seeders** Event and Attack decks instead of the base ones. Shuffle face down: the 3 Item decks,
+      Event, Attack, Contamination, **Panic** and Serious Wound. Crafted Items next to the Items, Scanner next to the
+      Contamination deck.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: decks-carnomorphs
+    title: Decks
+    text: >
+      Use the **Carnomorph** Event and Attack decks instead of the base ones. Shuffle face down: the 3 Item decks,
+      Event, Attack, Contamination, **Character Mutation** and Serious Wound. Crafted Items next to the Items,
+      Scanner next to the Contamination deck.
+    when: { picked: { species: [carnomorphs] } }
+
+  - id: aftermath-wounds
+    title: Aftermath Serious Wounds (optional)
+    text: You may shuffle the new Aftermath Serious Wound cards into the Serious Wound deck.
+    when: { expansion: nemesis-aftermath-2021 }
+
+  - id: supply
+    title: Markers and dice
+    text: >
+      Put next to the board: Fire, Malfunction, Noise, Ammo / Injury and Status markers, Door tokens, red Character
+      Corpse tokens, the 2 Combat dice, the 2 Noise dice and the First Player token. Put a Status marker on the
+      **green space** of the Time track.
+
+  - id: help-cards
+    title: Player numbers
+    text: >
+      Deal one random Help card per player, using numbers 1 up to the player count. It sets your **player number**
+      (draft order, some Objectives). Each player takes the Inventory card holder with the same number.
+
+  - id: species-help-cards
+    title: Species Help cards
+    text: Then swap the base Help cards for the Help cards of the species in play.
+    when: { picked: { species: [void-seeders, carnomorphs] } }
+
+  - id: objectives
+    title: Objectives
+    text: >
+      Remove from the Corporate and Personal Objective decks every card showing more players than are playing.
+      Deal each player **1 Corporate and 1 Personal** Objective, kept secret. At the First Encounter, each player
+      keeps one and discards the other face down.
+    when: { picked: { game-mode: [semi-cooperative] } }
+
+  - id: objectives-cooperative
+    title: Cooperative Objectives
+    text: >
+      Draw **1 Solo / Coop Objective per player**, face up: they are public, and all of them must be met with at
+      least one Character surviving.
+    when: { picked: { game-mode: [cooperative] } }
+
+  - id: objectives-solo
+    title: Solo Objectives
+    text: >
+      Draw **2 Solo / Coop Objective** cards; at the First Encounter, keep one. In solo, halve the Items of every
+      Room, rounded up: a token showing 1–2 Items sets the counter to 1, 3–4 sets it to 2.
+    when: { players: { max: 1 } }
+
+  - id: draft
+    title: Character draft
+    text: >
+      Shuffle the Character draft cards. In player-number order, each player draws 2, keeps 1 and shuffles the other
+      back. Pick with your Objectives in mind.
+    when: { withoutExpansion: nemesis-aftermath-2021 }
+
+  - id: draft-aftermath
+    title: Character draft
+    text: >
+      Shuffle the Character draft cards. In player-number order, each player draws 2, keeps 1 and shuffles the other
+      back. With the Character Choice card, take either the base or the Aftermath Character of that colour (Captain or
+      Director, Pilot or Android…): two Characters of the same colour never play together. Each Character also takes
+      its **Feature** card, face up.
+    when: { expansion: nemesis-aftermath-2021 }
+
+  - id: characters
+    title: Character components
+    text: >
+      Each player takes their Character board and miniature (in a coloured ring, in the **Hibernatorium**), shuffles
+      their 10 Action cards face down to the left of the board, puts their Starting Weapon in a Hand slot with as many
+      Ammo as its capacity, and lays their 2 Quest Items sideways (inactive) next to the board. Keep room for the
+      Action discard pile.
+
+  - id: insanity
+    title: Insanity
+    text: >
+      Each player puts an Insanity Track card on their Character board (over the portrait and the Slime slot) with a
+      Status marker on **space 1**, and adds the **Insanity token** of their colour to the Intruder bag.
+    when: { picked: { species: [void-seeders] } }
+
+  - id: start
+    title: Ready
+    text: >
+      Player 1 takes the First Player token. Put the blue Character Corpse token in the Hibernatorium: it is a
+      Character Corpse Object. The first round starts.

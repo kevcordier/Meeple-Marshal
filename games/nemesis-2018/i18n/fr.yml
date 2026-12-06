@@ -1,0 +1,276 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: Nemesis
+description: >
+  Un jeu semi-coopératif d'horreur et de science-fiction : l'équipage sort d'hibernation dans un vaisseau endommagé
+  infesté d'Intrus hostiles. Explorez, combattez, scannez vos contaminations et filez vers la Terre ou une capsule de
+  sauvetage, alors que chaque joueur poursuit un Objectif secret qui peut trahir les autres. D'Adam Kwapiński
+  (Awaken Realms, 2018).
+expansions:
+  nemesis-aftermath-2021: "Nemesis : Aftermath"
+  nemesis-void-seeders-2021: "Nemesis : Semeurs du Vide"
+  nemesis-carnomorphs-2019: "Nemesis : Carnomorphes"
+
+setup:
+  pools:
+    species:
+      intruders: { name: Intrus (jeu de base), description: "Larves, Rampants, Adultes, Reproducteurs et la Reine." }
+      void-seeders: { name: Semeurs du Vide, description: "Créatures de cauchemar qui se nourrissent de la Folie et se cachent dans des Repaires. Ni Mucus ni Larves." }
+      carnomorphs: { name: Carnomorphes, description: "Créatures carnivores qui se nourrissent et évoluent ; l'équipage subit des Mutations au lieu des Larves." }
+    game-mode:
+      semi-cooperative: { name: Semi-coopératif (standard), description: "Chaque joueur reçoit un Objectif d'entreprise et un Objectif personnel, gardés secrets." }
+      cooperative: { name: Entièrement coopératif, description: "Objectifs Solo / Coop publics, un par joueur : tous doivent être remplis. Les morts peuvent être ranimés à l'infirmerie." }
+  steps:
+    species: { title: Espèce d'Intrus, text: "Choisissez l'espèce extraterrestre qui infeste le vaisseau. Une seule espèce par partie." }
+    game-mode: { title: Mode de jeu, text: "Jouer la partie semi-coopérative standard ou le mode entièrement coopératif ?" }
+    board:
+      title: Plateau
+      text: >
+        Posez le plateau, **face de base** visible (flèche rouge en haut à gauche). L'autre face est un vaisseau plus
+        difficile avec deux réseaux de conduits techniques séparés ; les Sections d'évacuation A et B y sont des tuiles
+        Salle face visible, qui reçoivent elles aussi un jeton Exploration.
+    rooms-2:
+      title: Salles « 2 »
+      text: >
+        Mélangez les tuiles Salle « 2 » face cachée et posez-en une, face cachée, sur chaque emplacement marqué **2**
+        (5 des 9 tuiles servent). Rangez les autres sans les regarder.
+    rooms-2-void-seeders:
+      title: Salles « 2 »
+      text: >
+        Retirez la **Salle couverte de Mucus** (pas de Mucus avec les Semeurs du Vide). Mélangez les autres tuiles
+        « 2 » face cachée et posez-en une, face cachée, sur chaque emplacement **2**. Rangez le reste sans le regarder.
+    aftermath-rooms:
+      title: Salles d'Aftermath (optionnel)
+      text: >
+        Avant de tirer les Salles « 2 », vous pouvez y mélanger les 4 nouvelles salles d'Aftermath : **Atelier**,
+        **Salle des serveurs**, **Contrôle des alarmes** et **Contrôle des tourelles**.
+    rooms-1: { title: Salles « 1 », text: "Mélangez les 11 tuiles Salle « 1 » face cachée et posez-en une, face cachée, sur chaque emplacement marqué **1**." }
+    exploration:
+      title: Jetons Exploration
+      text: >
+        Mélangez les jetons Exploration face cachée et posez-en un au hasard sur chaque tuile Salle. Rangez le reste
+        sans le regarder.
+    exploration-void-seeders:
+      title: Jetons Exploration
+      text: >
+        Retirez 2 jetons **Mucus** et 2 **Silence**, ajoutez les 3 jetons **Repaire**. Mélangez face cachée et posez-en
+        un au hasard sur chaque tuile Salle et sur chaque salle des Moteurs (les Moteurs ne contiennent pas d'objets).
+        Rangez le reste sans le regarder.
+    aftermath-turrets:
+      title: Tourelles (optionnel)
+      text: >
+        Pour jouer avec les Tourelles, ajoutez les 3 jetons Exploration Tourelle avant de mélanger, et gardez près du
+        plateau les figurines Tourelle et leurs 3 jetons d'état (face cachée).
+    coordinates:
+      title: Coordonnées et destination
+      text: >
+        Posez une carte Coordonnées au hasard face cachée sur son emplacement près du Cockpit (les autres retournent
+        dans la boîte sans être vues). Posez un marqueur d'état sur la case **B** de la piste de Destination : c'est le
+        marqueur Destination.
+    escape-pods-2:
+      title: Capsules de sauvetage
+      text: >
+        Prenez **2** jetons Capsule au hasard, face **Verrouillée** visible. Le plus petit numéro va en Section A,
+        l'autre en Section B.
+    escape-pods-3:
+      title: Capsules de sauvetage
+      text: >
+        Prenez **3** jetons Capsule au hasard, face **Verrouillée** visible. Le plus petit numéro va en Section A, le
+        suivant en Section B, le dernier en Section A.
+    escape-pods-4:
+      title: Capsules de sauvetage
+      text: >
+        Prenez **4** jetons Capsule au hasard, face **Verrouillée** visible, et placez-les dans l'ordre des numéros en
+        alternant Section A et Section B (en commençant par A).
+    engines:
+      title: Moteurs
+      text: >
+        Pour chaque Moteur (1, 2, 3), mélangez ses deux jetons (un En marche, un Endommagé) face cachée et empilez-les
+        sur son emplacement. Le jeton **du dessus** donne l'état réel du Moteur. Personne ne doit les voir.
+    intruder-board:
+      title: Plateau Intrus
+      text: >
+        Posez le plateau Intrus près du plateau avec **5 jetons Œuf** et **3 cartes Faiblesse au hasard** face cachée
+        sur leurs emplacements. Rangez les autres Faiblesses sans les regarder.
+    void-seeder-board:
+      title: Plateau Semeurs du Vide
+      text: >
+        Posez le plateau Semeurs du Vide près du plateau avec **5 jetons Œuf** et **3 cartes Faiblesse des Semeurs du
+        Vide au hasard** face cachée. Gardez à portée les figurines Repaire et les Semeurs du Vide (Rôdeurs,
+        Chuchoteurs, Traqueur, Profanateur).
+    carnomorph-board:
+      title: Plateau Carnomorphes
+      text: >
+        Posez le plateau Carnomorphes près du plateau avec **8 jetons Œuf** et **3 cartes Adaptation au hasard** face
+        cachée. Posez un Titubant, une Bête de chair et le Boucher sur leur carte Adaptation : chacun entre en jeu la
+        première fois que ce type apparaît.
+    intruder-bag:
+      title: Sac Intrus
+      text: >
+        Mettez dans le sac : 1 jeton Vide, 4 Larves, 1 Rampant, 1 Reine et 3 Adultes, plus **1 Adulte par joueur**.
+        Gardez les autres jetons Intrus et les jetons Carcasse d'Intrus près du plateau.
+    intruder-bag-void-seeders:
+      title: Sac Intrus
+      text: >
+        Mettez dans le sac : 1 jeton Vide et 2 jetons Semeur du Vide au hasard, plus **1 jeton Semeur du Vide au hasard
+        par joueur**. Gardez les autres jetons près du plateau.
+    intruder-bag-carnomorphs:
+      title: Sac Intrus
+      text: >
+        Mettez dans le sac : 1 jeton Vide, 2 Métagorgeurs bleus et 2 Métagorgeurs rouges, plus **1 Métagorgeur rouge
+        par joueur**. Gardez les autres jetons et les Carcasses d'Intrus près du plateau.
+    decks:
+      title: Paquets
+      text: >
+        Mélangez face cachée près du plateau : les 3 paquets Objet (rouge, jaune, vert), Événement, Attaque d'Intrus,
+        Contamination et Blessure grave. Posez le paquet Objets fabriqués près des Objets et le Scanner près de la
+        Contamination. Les cartes Action d'Intrus et Objectif Solo / Coop restent dans la boîte sauf si un mode de jeu
+        les utilise.
+    decks-void-seeders:
+      title: Paquets
+      text: >
+        Utilisez les paquets Événement et Attaque des **Semeurs du Vide** à la place de ceux de base. Mélangez face
+        cachée : les 3 paquets Objet, Événement, Attaque, Contamination, **Panique** et Blessure grave. Objets
+        fabriqués près des Objets, Scanner près de la Contamination.
+    decks-carnomorphs:
+      title: Paquets
+      text: >
+        Utilisez les paquets Événement et Attaque des **Carnomorphes** à la place de ceux de base. Mélangez face
+        cachée : les 3 paquets Objet, Événement, Attaque, Contamination, **Mutation** et Blessure grave. Objets
+        fabriqués près des Objets, Scanner près de la Contamination.
+    aftermath-wounds: { title: Blessures graves d'Aftermath (optionnel), text: "Vous pouvez mélanger les nouvelles Blessures graves d'Aftermath dans leur paquet." }
+    supply:
+      title: Marqueurs et dés
+      text: >
+        Posez près du plateau : marqueurs Feu, Panne, Bruit, Munition / Blessure et État, jetons Porte, jetons Cadavre
+        rouges, les 2 dés de Combat, les 2 dés de Bruit et le jeton Premier joueur. Posez un marqueur d'état sur la
+        **case verte** de la piste du Temps.
+    help-cards:
+      title: Numéros des joueurs
+      text: >
+        Distribuez une carte Aide au hasard par joueur, numérotées de 1 au nombre de joueurs. Elle donne votre
+        **numéro de joueur** (ordre de sélection, certains Objectifs). Chacun prend le porte-cartes Inventaire du même
+        numéro.
+    species-help-cards: { title: Cartes Aide de l'espèce, text: "Remplacez ensuite les cartes Aide de base par celles de l'espèce en jeu." }
+    objectives:
+      title: Objectifs
+      text: >
+        Retirez des paquets Objectif d'entreprise et Objectif personnel les cartes indiquant plus de joueurs que la
+        partie. Donnez à chacun **1 Objectif d'entreprise et 1 Objectif personnel**, secrets. À la première Rencontre,
+        chacun en garde un et défausse l'autre face cachée.
+    objectives-cooperative:
+      title: Objectifs coopératifs
+      text: >
+        Piochez **1 Objectif Solo / Coop par joueur**, face visible : ils sont publics et tous doivent être remplis,
+        avec au moins un Personnage survivant.
+    objectives-solo:
+      title: Objectifs solo
+      text: >
+        Piochez **2 Objectifs Solo / Coop** ; à la première Rencontre, gardez-en un. En solo, divisez par deux les
+        objets de chaque Salle, arrondi au supérieur : un jeton indiquant 1–2 objets règle le compteur sur 1, 3–4 sur 2.
+    draft:
+      title: Choix des Personnages
+      text: >
+        Mélangez les cartes de sélection des Personnages. Dans l'ordre des numéros, chaque joueur en pioche 2, en garde
+        1 et remélange l'autre. Choisissez en pensant à vos Objectifs.
+    draft-aftermath:
+      title: Choix des Personnages
+      text: >
+        Mélangez les cartes de sélection des Personnages. Dans l'ordre des numéros, chaque joueur en pioche 2, en garde
+        1 et remélange l'autre. Avec la carte Choix de Personnage, prenez la version de base ou celle d'Aftermath de
+        cette couleur (Capitaine ou Directeur, Pilote ou Androïde…) : deux Personnages de même couleur ne jouent jamais
+        ensemble. Chaque Personnage prend aussi sa carte **Trait**, face visible.
+    characters:
+      title: Matériel des Personnages
+      text: >
+        Chaque joueur prend son plateau et sa figurine de Personnage (dans un anneau de couleur, dans
+        l'**Hibernatorium**), mélange ses 10 cartes Action face cachée à gauche du plateau, place son Arme de départ
+        dans une Main avec autant de munitions que sa capacité, et pose ses 2 Objets de quête de côté (inactifs) près du
+        plateau. Gardez la place de la défausse d'Actions.
+    insanity:
+      title: Folie
+      text: >
+        Chaque joueur pose une carte Piste de Folie sur son plateau de Personnage (sur le portrait et la case Mucus),
+        avec un marqueur d'état sur la **case 1**, et ajoute au sac Intrus le **jeton Folie** de sa couleur.
+    start:
+      title: C'est parti
+      text: >
+        Le joueur 1 prend le jeton Premier joueur. Posez le jeton Cadavre bleu dans l'Hibernatorium : c'est un Objet
+        Cadavre de Personnage. Le premier tour commence.
+
+play:
+  turn:
+    draw: { title: Pioche, text: "Chacun complète sa main à **5** cartes Action (remélangez la défausse quand le paquet est vide)." }
+    first-player: { title: Premier joueur, text: "Le jeton Premier joueur passe à gauche (pas au premier tour)." }
+    hourglass:
+      title: Sablier (optionnel)
+      text: >
+        Retournez le Sablier. Celui qui le saisit une fois écoulé choisit une Salle et y fait un jet de Bruit (une
+        Attaque surprise touche le Personnage qui a le moins de cartes).
+    player-turns:
+      title: Tours des joueurs
+      text: >
+        Dans l'ordre, chaque joueur fait **2 Actions**, ou 1 Action et passe, ou passe. On recommence jusqu'à ce que
+        tous aient passé. Qui passe peut défausser des cartes et ne joue plus ce tour. Un Personnage qui finit son tour
+        dans une Salle en Feu subit 1 Blessure légère.
+    time: { title: Piste du Temps, text: "Le marqueur Temps avance d'une case (et celui d'Autodestruction aussi, si la séquence est lancée)." }
+    intruder-attack: { title: Attaque des Intrus, text: "Chaque Intrus dans une Salle avec un Personnage attaque (cible : le moins de cartes en main, égalité selon l'ordre du tour)." }
+    feeding:
+      title: Festin (Carnomorphes)
+      text: >
+        Avec les Carnomorphes, un Carnomorphe hors combat dans une Salle avec un Objet lourd ou un Métagorgeur se
+        **nourrit** : il guérit, évolue d'un cran et dévore l'objet. Chaque Carnomorphe du Nid mange un Œuf.
+    fire-damage: { title: Dégâts du feu, text: "Chaque Intrus dans une Salle en Feu subit 1 Blessure ; le Feu détruit aussi 1 Œuf non porté de sa Salle." }
+    event:
+      title: Carte Événement
+      text: >
+        Piochez une carte Événement : les Intrus portant son symbole et hors combat se déplacent par le Couloir de son
+        numéro (dans un conduit technique = retour au sac ; une Porte fermée est détruite à la place). Appliquez ensuite
+        son effet.
+    lurking:
+      title: Tapis (Semeurs du Vide)
+      text: >
+        Avec les Semeurs du Vide, chaque Semeur hors combat sans Personnage dans une Salle voisine disparaît : Bruit
+        dans ses Couloirs, un jeton Semeur au hasard dans le sac.
+    bag-development:
+      title: Évolution du sac Intrus
+      text: >
+        Tirez 1 jeton du sac. Larve → remplacez-la par un Adulte. Rampant → par un Reproducteur. Adulte ou
+        Reproducteur → tous ceux hors combat font un jet de Bruit, puis remettez-le. Reine → avec un Personnage dans le
+        Nid elle y apparaît, sinon ajoutez un Œuf ; remettez-la. Vide → ajoutez un Adulte, remettez-le. (Intrus de
+        base ; autres espèces ci-dessous.)
+    bag-development-void-seeders:
+      title: Évolution du sac (Semeurs du Vide)
+      text: >
+        Semeur → remettez-le, tous ceux hors combat font un jet de Bruit. Jeton Folie → ce Personnage résout une carte
+        Panique (retirez à nouveau s'il n'est plus là), remettez-le. Vide → ajoutez un jeton Semeur au hasard,
+        remettez-le.
+    bag-development-carnomorphs:
+      title: Évolution du sac (Carnomorphes)
+      text: >
+        Métagorgeur bleu → jets de Bruit pour tous hors combat ; remplacez-le par un Métagorgeur. Métagorgeur rouge →
+        un Métagorgeur apparaît dans chaque Salle contenant un Métagorgeur ou un Objet lourd (et dans le Nid exploré) ;
+        remettez-le. Titubant ou Bête de chair → jets de Bruit, remettez-le. Boucher → il apparaît auprès d'un
+        Personnage couvert de Mucus (sinon du premier joueur) avec une Rencontre ; retirez le jeton. Vide → les
+        Titubants loin des Personnages retournent au sac, ajoutez un Métagorgeur, jets de Bruit, remettez-le.
+  actions:
+    move:
+      title: Déplacement
+      tag: "Coût 1"
+      text: >
+        Allez dans une Salle voisine (explorez-la si elle est cachée), puis faites un jet de Bruit si elle est vide. En
+        combat, c'est une **Fuite** : chaque Intrus de la Salle vous attaque d'abord.
+    careful-move: { title: Déplacement prudent, tag: "Coût 2", text: "Hors combat. Déplacez-vous, mais au lieu du jet de Bruit posez un marqueur Bruit dans un Couloir de votre choix de la nouvelle Salle." }
+    shoot: { title: Tir, tag: "Coût 1", text: "Dépensez 1 munition d'une Arme en main et lancez le dé de Combat contre un Intrus (ou des Œufs non portés) de votre Salle." }
+    melee:
+      title: Corps à corps
+      tag: "Coût 1"
+      text: >
+        Prenez une carte Contamination, puis lancez le dé de Combat (2 touches comptent pour 1). Un échec vous inflige
+        une **Blessure grave** (pas contre des Œufs).
+    pick-up: { title: Ramasser un Objet lourd, tag: "Coût 1", text: "Hors combat. Prenez un Cadavre, une Carcasse ou un Œuf de votre Salle dans une Main libre." }
+    trade: { title: Échange, tag: "Coût 1", text: "Hors combat. Échangez ou donnez Objets et objets lourds avec les Personnages de votre Salle." }
+    craft: { title: Fabrication, tag: "Coût 1", text: "Hors combat. Défaussez 2 Objets aux symboles de composant bleus correspondants pour prendre l'Objet fabriqué." }
+    room-action: { title: Action de Salle, tag: "Coût 2", text: "Hors combat, et pas dans une Salle avec un marqueur Panne." }
+    action-card: { title: Carte Action, tag: Carte, text: "Jouez la carte et défaussez autant d'autres cartes Action que son coût (les cartes Contamination ne paient jamais)." }
+    activation: { title: Activation (Menace), tag: "Coût 1", text: "Seulement dans la Salle nommée par la carte Menace en cours, en combat ou non." }
+    drop: { title: Lâcher, tag: Libre, text: "Pendant votre tour, lâchez un Objet (sous son paquet) ou un objet lourd (il reste dans la Salle)." }

@@ -1,0 +1,121 @@
+# Game aids shown on the "Play" page. No fixed number of rounds: the game ends with the Time track,
+# the ship's destruction or when no Character is left awake on board.
+rotateFirstPlayer: true   # the First Player token passes left at the start of every round except the first
+
+turn:
+  - id: draw
+    title: Draw
+    text: Everyone draws Action cards up to **5** in hand (reshuffle your discard pile when your deck is empty).
+  - id: first-player
+    title: First player
+    text: The First Player token passes to the left (not in the first round).
+  - id: hourglass
+    title: Hourglass (optional)
+    text: >
+      Flip the Hourglass. Whoever grabs it once it runs out picks a Room and makes a Noise roll there (a Surprise
+      Attack hits the Character with the fewest cards).
+    when: { expansion: nemesis-aftermath-2021 }
+  - id: player-turns
+    title: Player turns
+    text: >
+      In turn order, each player takes **2 Actions**, or 1 Action and passes, or passes. Repeat until everyone has
+      passed. A player who passes may discard any cards and plays no more this round. A Character ending their turn
+      in a Room on Fire suffers 1 Light Wound.
+  - id: time
+    title: Time track
+    text: Move the Time marker 1 space right (and the Self-Destruct marker too, if the sequence is running).
+  - id: intruder-attack
+    title: Intruder Attack
+    text: Each Intruder in a Room with a Character attacks (target = fewest cards in hand, ties go to turn order).
+  - id: feeding
+    title: Feeding (Carnomorphs)
+    text: >
+      With the Carnomorphs, a Carnomorph out of Combat that shares a Room with a Heavy Object or a Metagorger
+      **feeds**: it heals, evolves one step and eats the object. Carnomorphs in the Nest each eat one Egg.
+    when: { expansion: nemesis-carnomorphs-2019 }
+  - id: fire-damage
+    title: Fire damage
+    text: Each Intruder in a Room with a Fire marker suffers 1 Injury; Fire also destroys 1 uncarried Egg in its Room.
+  - id: event
+    title: Event card
+    text: >
+      Draw an Event card: Intruders showing its symbol and not in Combat move through the Corridor of its number
+      (into a Technical Corridor = back into the bag; a Closed Door is destroyed instead). Then resolve its effect.
+  - id: lurking
+    title: Lurking (Void Seeders)
+    text: >
+      With the Void Seeders, each Void Seeder out of Combat with no Character in any neighbouring Room vanishes: Noise
+      markers in its Corridors, a random Void Seeder token into the bag.
+    when: { expansion: nemesis-void-seeders-2021 }
+  - id: bag-development
+    title: Intruder bag development
+    text: >
+      Draw 1 token from the bag. Larva → swap for an Adult. Creeper → swap for a Breeder. Adult or Breeder → everyone
+      not in Combat makes a Noise roll, then return it. Queen → with a Character in the Nest she appears there,
+      otherwise add an Egg; return it. Blank → add an Adult, return it. (Base Intruders; other species below.)
+  - id: bag-development-void-seeders
+    title: Bag development (Void Seeders)
+    text: >
+      Void Seeder → return it, everyone not in Combat makes a Noise roll. Insanity token → that Character resolves a
+      Panic card (draw again if they are gone), return it. Blank → add a random Void Seeder token, return it.
+    when: { expansion: nemesis-void-seeders-2021 }
+  - id: bag-development-carnomorphs
+    title: Bag development (Carnomorphs)
+    text: >
+      Blue Metagorger → everyone not in Combat makes a Noise roll; swap it for a Metagorger token. Red Metagorger →
+      a Metagorger appears in each Room holding a Metagorger or a Heavy Object (and in the explored Nest); return it.
+      Shambler or Fleshbeast → Noise rolls, return it. Butcher → it appears by a Slimed Character (else the first
+      player) with an Encounter; remove the token. Blank → Shamblers away from Characters go back to the bag, add a
+      Metagorger, Noise rolls, return it.
+    when: { expansion: nemesis-carnomorphs-2019 }
+
+actions:
+  - id: move
+    title: Movement
+    tag: "Cost 1"
+    text: >
+      Move to a neighbouring Room (explore it if face down), then make a Noise roll if nobody is there. In Combat it is
+      an **Escape**: every Intruder in the Room attacks you first.
+  - id: careful-move
+    title: Careful Movement
+    tag: "Cost 2"
+    text: Out of Combat. Move, but instead of a Noise roll place a Noise marker in a Corridor of your choice of the new Room.
+  - id: shoot
+    title: Shoot
+    tag: "Cost 1"
+    text: Spend 1 Ammo of a Weapon in your Hand and roll the Combat die against an Intruder (or uncarried Eggs) in your Room.
+  - id: melee
+    title: Melee Attack
+    tag: "Cost 1"
+    text: >
+      Take a Contamination card, then roll the Combat die (2 hits count as 1). A miss gives you a **Serious Wound**
+      (not when attacking Eggs).
+  - id: pick-up
+    title: Pick up a Heavy Object
+    tag: "Cost 1"
+    text: Out of Combat. Take a Corpse, Carcass or Egg in your Room into a free Hand slot.
+  - id: trade
+    title: Trade
+    tag: "Cost 1"
+    text: Out of Combat. Swap or give Items and Objects with Characters in your Room.
+  - id: craft
+    title: Craft
+    tag: "Cost 1"
+    text: Out of Combat. Discard 2 Items with the matching blue Component symbols to take the Crafted Item.
+  - id: room-action
+    title: Room Action
+    tag: "Cost 2"
+    text: Out of Combat, and not in a Room with a Malfunction marker.
+  - id: action-card
+    title: Action card
+    tag: Card
+    text: Play the card and discard as many other Action cards as its cost (Contamination cards never pay costs).
+  - id: activation
+    title: Activation (Threat)
+    tag: "Cost 1"
+    text: Only in the Room named on the current Threat card, in or out of Combat.
+    when: { expansion: nemesis-aftermath-2021 }
+  - id: drop
+    title: Drop
+    tag: Free
+    text: During your turn, drop any Item (back under its deck) or Object (stays in the Room).

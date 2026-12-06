@@ -1,0 +1,274 @@
+# Traducción al español. Solo textos, por id de los archivos originales (en inglés).
+name: Nemesis
+description: >
+  Un juego semicooperativo de terror y ciencia ficción: la tripulación despierta de la hibernación en una nave dañada
+  infestada de Intrusos hostiles. Explorad, luchad, escanead la contaminación y huid a la Tierra o en una cápsula de
+  escape, mientras cada jugador persigue un Objetivo secreto que puede traicionar a los demás. De Adam Kwapiński
+  (Awaken Realms, 2018).
+expansions:
+  nemesis-aftermath-2021: "Nemesis: Aftermath"
+  nemesis-void-seeders-2021: "Nemesis: Sembradores del Vacío"
+  nemesis-carnomorphs-2019: "Nemesis: Carnomorfos"
+
+setup:
+  pools:
+    species:
+      intruders: { name: Intrusos (juego base), description: "Larvas, Reptantes, Adultos, Reproductores y la Reina." }
+      void-seeders: { name: Sembradores del Vacío, description: "Criaturas de pesadilla que se alimentan de la Locura y se esconden en Guaridas. Sin Mucosidad ni Larvas." }
+      carnomorphs: { name: Carnomorfos, description: "Criaturas carnívoras que se alimentan y evolucionan; la tripulación sufre Mutaciones en vez de Larvas." }
+    game-mode:
+      semi-cooperative: { name: Semicooperativo (estándar), description: "Cada jugador recibe un Objetivo corporativo y uno personal, secretos." }
+      cooperative: { name: Totalmente cooperativo, description: "Objetivos Solitario / Coop públicos, uno por jugador: hay que cumplirlos todos. Los muertos pueden revivir en la Sala de urgencias." }
+  steps:
+    species: { title: Especie de Intrusos, text: "Elegid qué especie alienígena infesta la nave. Solo se usa una especie por partida." }
+    game-mode: { title: Modo de juego, text: "¿Jugar la partida semicooperativa estándar o el modo totalmente cooperativo?" }
+    board:
+      title: Tablero
+      text: >
+        Colocad el tablero con la **cara básica** hacia arriba (flecha roja arriba a la izquierda). La otra cara es una
+        nave más difícil con dos redes de conductos técnicos separadas; en ella, las Secciones de evacuación A y B son
+        losetas de Sala boca arriba que también reciben una ficha de Exploración.
+    rooms-2:
+      title: Salas «2»
+      text: >
+        Barajad las losetas de Sala «2» boca abajo y poned una, boca abajo, en cada espacio marcado con **2** (se usan 5
+        de las 9). Devolved el resto a la caja sin mirarlas.
+    rooms-2-void-seeders:
+      title: Salas «2»
+      text: >
+        Retirad la **Sala cubierta de Mucosidad** (no hay Mucosidad con los Sembradores del Vacío). Barajad las demás
+        losetas «2» boca abajo y poned una, boca abajo, en cada espacio **2**. Devolved el resto sin mirarlo.
+    aftermath-rooms:
+      title: Salas de Aftermath (opcional)
+      text: >
+        Antes de robar las Salas «2», podéis mezclar las 4 nuevas salas de Aftermath: **Taller**, **Sala de
+        servidores**, **Control de alarmas** y **Control de torretas**.
+    rooms-1: { title: Salas «1», text: "Barajad las 11 losetas de Sala «1» boca abajo y poned una, boca abajo, en cada espacio marcado con **1**." }
+    exploration:
+      title: Fichas de Exploración
+      text: >
+        Barajad las fichas de Exploración boca abajo y poned una al azar en cada loseta de Sala. Devolved el resto sin
+        mirarlo.
+    exploration-void-seeders:
+      title: Fichas de Exploración
+      text: >
+        Retirad 2 fichas de **Mucosidad** y 2 de **Silencio** y añadid las 3 fichas de **Guarida**. Barajad boca abajo
+        y poned una al azar en cada loseta de Sala y en cada sala de Motor (los Motores no contienen objetos). Devolved
+        el resto sin mirarlo.
+    aftermath-turrets:
+      title: Torretas (opcional)
+      text: >
+        Para jugar con Torretas, añadid antes de barajar las 3 fichas de Exploración de Torreta y dejad junto al
+        tablero las miniaturas de Torreta y sus 3 fichas de estado (boca abajo).
+    coordinates:
+      title: Coordenadas y destino
+      text: >
+        Poned una carta de Coordenadas al azar boca abajo en su espacio junto a la Cabina (las demás vuelven a la caja
+        sin verse). Poned un marcador de estado en la casilla **B** del track de Destino: es el marcador de Destino.
+    escape-pods-2:
+      title: Cápsulas de escape
+      text: >
+        Tomad **2** fichas de Cápsula al azar con la cara **Bloqueada** hacia arriba. El número más bajo va a la
+        Sección A y la otra a la Sección B.
+    escape-pods-3:
+      title: Cápsulas de escape
+      text: >
+        Tomad **3** fichas de Cápsula al azar con la cara **Bloqueada** hacia arriba. El número más bajo va a la
+        Sección A, el siguiente a la B y el último a la A.
+    escape-pods-4:
+      title: Cápsulas de escape
+      text: >
+        Tomad **4** fichas de Cápsula al azar con la cara **Bloqueada** hacia arriba y colocadlas por orden de número,
+        alternando Sección A y Sección B (empezando por A).
+    engines:
+      title: Motores
+      text: >
+        Para cada Motor (1, 2, 3), barajad sus dos fichas (una En marcha, una Dañada) boca abajo y apiladlas en su
+        espacio. La ficha **de arriba** indica el estado real. Nadie debe verlas.
+    intruder-board:
+      title: Tablero de Intrusos
+      text: >
+        Poned el tablero de Intrusos junto al tablero con **5 fichas de Huevo** y **3 cartas de Debilidad al azar** boca
+        abajo en sus espacios. Devolved las demás Debilidades sin mirarlas.
+    void-seeder-board:
+      title: Tablero de los Sembradores
+      text: >
+        Poned el tablero de los Sembradores del Vacío junto al tablero con **5 fichas de Huevo** y **3 cartas de
+        Debilidad de los Sembradores al azar** boca abajo. Tened a mano las miniaturas de Guarida y los Sembradores
+        (Acechadores, Susurradores, Rastreador, Devastador).
+    carnomorph-board:
+      title: Tablero de Carnomorfos
+      text: >
+        Poned el tablero de Carnomorfos junto al tablero con **8 fichas de Huevo** y **3 cartas de Adaptación al azar**
+        boca abajo. Poned un Tambaleante, una Bestia de carne y el Carnicero sobre su carta de Adaptación: cada uno
+        entra en juego la primera vez que aparece su tipo.
+    intruder-bag:
+      title: Bolsa de Intrusos
+      text: >
+        Meted en la bolsa: 1 ficha Vacía, 4 Larvas, 1 Reptante, 1 Reina y 3 Adultos, más **1 Adulto por jugador**.
+        Dejad las demás fichas de Intruso y las fichas de Cadáver de Intruso junto al tablero.
+    intruder-bag-void-seeders:
+      title: Bolsa de Intrusos
+      text: >
+        Meted en la bolsa: 1 ficha Vacía y 2 fichas de Sembrador al azar, más **1 ficha de Sembrador al azar por
+        jugador**. Dejad las demás fichas junto al tablero.
+    intruder-bag-carnomorphs:
+      title: Bolsa de Intrusos
+      text: >
+        Meted en la bolsa: 1 ficha Vacía, 2 Metagorgos azules y 2 Metagorgos rojos, más **1 Metagorgo rojo por
+        jugador**. Dejad las demás fichas y los Cadáveres de Intruso junto al tablero.
+    decks:
+      title: Mazos
+      text: >
+        Barajad boca abajo junto al tablero: los 3 mazos de Objeto (rojo, amarillo, verde), Evento, Ataque de Intruso,
+        Contaminación y Herida grave. Poned el mazo de Objetos fabricados junto a los Objetos y el Escáner junto a la
+        Contaminación. Las cartas de Acción de Intruso y de Objetivo Solitario / Coop se quedan en la caja salvo que un
+        modo de juego las use.
+    decks-void-seeders:
+      title: Mazos
+      text: >
+        Usad los mazos de Evento y Ataque de los **Sembradores del Vacío** en lugar de los básicos. Barajad boca abajo:
+        los 3 mazos de Objeto, Evento, Ataque, Contaminación, **Pánico** y Herida grave. Objetos fabricados junto a los
+        Objetos, Escáner junto a la Contaminación.
+    decks-carnomorphs:
+      title: Mazos
+      text: >
+        Usad los mazos de Evento y Ataque de los **Carnomorfos** en lugar de los básicos. Barajad boca abajo: los 3
+        mazos de Objeto, Evento, Ataque, Contaminación, **Mutación** y Herida grave. Objetos fabricados junto a los
+        Objetos, Escáner junto a la Contaminación.
+    aftermath-wounds: { title: Heridas graves de Aftermath (opcional), text: "Podéis mezclar las nuevas Heridas graves de Aftermath en su mazo." }
+    supply:
+      title: Marcadores y dados
+      text: >
+        Dejad junto al tablero: marcadores de Fuego, Avería, Ruido, Munición / Herida y Estado, fichas de Puerta,
+        fichas de Cadáver rojas, los 2 dados de Combate, los 2 dados de Ruido y la ficha de Jugador inicial. Poned un
+        marcador de estado en la **casilla verde** del track de Tiempo.
+    help-cards:
+      title: Números de jugador
+      text: >
+        Repartid al azar una carta de Ayuda por jugador, numeradas del 1 al número de jugadores. Indica vuestro
+        **número de jugador** (orden de elección, algunos Objetivos). Cada uno toma el soporte de Inventario del mismo
+        número.
+    species-help-cards: { title: Cartas de Ayuda de la especie, text: "Después cambiad las cartas de Ayuda básicas por las de la especie en juego." }
+    objectives:
+      title: Objetivos
+      text: >
+        Retirad de los mazos de Objetivo corporativo y personal las cartas que indiquen más jugadores que los de la
+        partida. Dad a cada uno **1 Objetivo corporativo y 1 personal**, secretos. En el primer Encuentro, cada uno
+        conserva uno y descarta el otro boca abajo.
+    objectives-cooperative:
+      title: Objetivos cooperativos
+      text: >
+        Robad **1 Objetivo Solitario / Coop por jugador**, boca arriba: son públicos y hay que cumplirlos todos, con al
+        menos un Personaje superviviente.
+    objectives-solo:
+      title: Objetivos en solitario
+      text: >
+        Robad **2 Objetivos Solitario / Coop**; en el primer Encuentro, conservad uno. En solitario, reducid a la mitad
+        los objetos de cada Sala, redondeando hacia arriba: una ficha con 1–2 objetos pone el contador a 1, con 3–4 a 2.
+    draft:
+      title: Elección de Personajes
+      text: >
+        Barajad las cartas de selección de Personaje. Por orden de número, cada jugador roba 2, se queda 1 y vuelve a
+        barajar la otra. Elegid pensando en vuestros Objetivos.
+    draft-aftermath:
+      title: Elección de Personajes
+      text: >
+        Barajad las cartas de selección de Personaje. Por orden de número, cada jugador roba 2, se queda 1 y vuelve a
+        barajar la otra. Con la carta de Elección de Personaje, tomad la versión básica o la de Aftermath de ese color
+        (Capitán o Director, Piloto o Androide…): dos Personajes del mismo color nunca juegan juntos. Cada Personaje
+        recibe además su carta de **Rasgo**, boca arriba.
+    characters:
+      title: Material de los Personajes
+      text: >
+        Cada jugador toma su tablero y su miniatura de Personaje (en un anillo de color, en el **Hibernatorio**),
+        baraja sus 10 cartas de Acción boca abajo a la izquierda del tablero, pone su Arma inicial en una Mano con
+        tanta munición como su capacidad y deja sus 2 Objetos de misión de lado (inactivos) junto al tablero. Dejad
+        sitio para la pila de descarte de Acción.
+    insanity:
+      title: Locura
+      text: >
+        Cada jugador pone una carta de Track de Locura sobre su tablero de Personaje (encima del retrato y la casilla de
+        Mucosidad) con un marcador de estado en la **casilla 1**, y mete en la bolsa la **ficha de Locura** de su color.
+    start:
+      title: ¡Adelante!
+      text: >
+        El jugador 1 toma la ficha de Jugador inicial. Poned la ficha de Cadáver azul en el Hibernatorio: es un Objeto
+        Cadáver de Personaje. Empieza la primera ronda.
+
+play:
+  turn:
+    draw: { title: Robar, text: "Todos roban cartas de Acción hasta tener **5** (barajad el descarte cuando el mazo se vacíe)." }
+    first-player: { title: Jugador inicial, text: "La ficha de Jugador inicial pasa a la izquierda (no en la primera ronda)." }
+    hourglass:
+      title: Reloj de arena (opcional)
+      text: >
+        Dad la vuelta al reloj de arena. Quien lo coja cuando se acabe elige una Sala y hace allí una tirada de Ruido
+        (un Ataque sorpresa golpea al Personaje con menos cartas).
+    player-turns:
+      title: Turnos de los jugadores
+      text: >
+        Por orden, cada jugador hace **2 Acciones**, o 1 Acción y pasa, o pasa. Se repite hasta que todos hayan pasado.
+        Quien pasa puede descartar cartas y no juega más esta ronda. Un Personaje que acaba su turno en una Sala en
+        llamas sufre 1 Herida leve.
+    time: { title: Track de Tiempo, text: "El marcador de Tiempo avanza 1 casilla (y el de Autodestrucción también, si la secuencia está activa)." }
+    intruder-attack: { title: Ataque de los Intrusos, text: "Cada Intruso en una Sala con un Personaje ataca (objetivo: menos cartas en mano; empate, orden de turno)." }
+    feeding:
+      title: Festín (Carnomorfos)
+      text: >
+        Con los Carnomorfos, un Carnomorfo fuera de combate en una Sala con un Objeto pesado o un Metagorgo se
+        **alimenta**: se cura, evoluciona un nivel y se come el objeto. Cada Carnomorfo del Nido se come un Huevo.
+    fire-damage: { title: Daño por fuego, text: "Cada Intruso en una Sala en llamas sufre 1 Herida; el Fuego también destruye 1 Huevo no transportado de su Sala." }
+    event:
+      title: Carta de Evento
+      text: >
+        Robad una carta de Evento: los Intrusos con su símbolo y fuera de combate se mueven por el Pasillo de su número
+        (a un conducto técnico = vuelven a la bolsa; una Puerta cerrada queda destruida en su lugar). Después aplicad
+        su efecto.
+    lurking:
+      title: Acecho (Sembradores)
+      text: >
+        Con los Sembradores del Vacío, cada Sembrador fuera de combate sin Personajes en una Sala vecina desaparece:
+        Ruido en sus Pasillos, una ficha de Sembrador al azar en la bolsa.
+    bag-development:
+      title: Desarrollo de la bolsa
+      text: >
+        Sacad 1 ficha de la bolsa. Larva → cambiadla por un Adulto. Reptante → por un Reproductor. Adulto o Reproductor
+        → todos los que no estén en combate tiran Ruido; devolvedla. Reina → con un Personaje en el Nido aparece allí,
+        si no añadid un Huevo; devolvedla. Vacía → añadid un Adulto, devolvedla. (Intrusos básicos; otras especies
+        abajo.)
+    bag-development-void-seeders:
+      title: Desarrollo de la bolsa (Sembradores)
+      text: >
+        Sembrador → devolvedla, todos fuera de combate tiran Ruido. Ficha de Locura → ese Personaje resuelve una carta
+        de Pánico (sacad otra si ya no está), devolvedla. Vacía → añadid una ficha de Sembrador al azar, devolvedla.
+    bag-development-carnomorphs:
+      title: Desarrollo de la bolsa (Carnomorfos)
+      text: >
+        Metagorgo azul → tiradas de Ruido para todos fuera de combate; cambiadla por una ficha de Metagorgo. Metagorgo
+        rojo → aparece un Metagorgo en cada Sala con un Metagorgo o un Objeto pesado (y en el Nido explorado);
+        devolvedla. Tambaleante o Bestia de carne → tiradas de Ruido, devolvedla. Carnicero → aparece con Encuentro
+        junto a un Personaje con Mucosidad (si no, el jugador inicial); retirad la ficha. Vacía → los Tambaleantes
+        lejos de Personajes vuelven a la bolsa, añadid un Metagorgo, tiradas de Ruido, devolvedla.
+  actions:
+    move:
+      title: Movimiento
+      tag: "Coste 1"
+      text: >
+        Id a una Sala vecina (exploradla si está boca abajo) y tirad Ruido si está vacía. En combate es una **Huida**:
+        cada Intruso de la Sala os ataca antes.
+    careful-move: { title: Movimiento cauteloso, tag: "Coste 2", text: "Fuera de combate. Moveos, pero en vez de tirar Ruido poned un marcador de Ruido en un Pasillo a elegir de la nueva Sala." }
+    shoot: { title: Disparar, tag: "Coste 1", text: "Gastad 1 munición de un Arma en la mano y tirad el dado de Combate contra un Intruso (o Huevos no transportados) de vuestra Sala." }
+    melee:
+      title: Cuerpo a cuerpo
+      tag: "Coste 1"
+      text: >
+        Tomad una carta de Contaminación y tirad el dado de Combate (2 impactos cuentan como 1). Fallar os causa una
+        **Herida grave** (no contra Huevos).
+    pick-up: { title: Recoger un Objeto pesado, tag: "Coste 1", text: "Fuera de combate. Tomad un Cadáver, un Cadáver de Intruso o un Huevo de la Sala en una Mano libre." }
+    trade: { title: Intercambiar, tag: "Coste 1", text: "Fuera de combate. Intercambiad o regalad Objetos con los Personajes de vuestra Sala." }
+    craft: { title: Fabricar, tag: "Coste 1", text: "Fuera de combate. Descartad 2 Objetos con los símbolos de componente azules adecuados y tomad el Objeto fabricado." }
+    room-action: { title: Acción de Sala, tag: "Coste 2", text: "Fuera de combate y no en una Sala con un marcador de Avería." }
+    action-card: { title: Carta de Acción, tag: Carta, text: "Jugad la carta y descartad tantas otras cartas de Acción como su coste (las de Contaminación nunca pagan)." }
+    activation: { title: Activación (Amenaza), tag: "Coste 1", text: "Solo en la Sala que indica la carta de Amenaza en curso, en combate o no." }
+    drop: { title: Soltar, tag: Libre, text: "Durante vuestro turno, soltad un Objeto (bajo su mazo) o un Objeto pesado (se queda en la Sala)." }
