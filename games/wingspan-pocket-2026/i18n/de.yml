@@ -1,0 +1,162 @@
+# German translation: texts only, keyed by the ids of the English files.
+# No verified German edition name: the English title is kept.
+name: Wingspan Pocket
+description: >
+  Eine kompakte, reine Kartenversion von Wingspan: Jede Karte zeigt auf einer Seite einen Vogel, auf der anderen
+  Futter. Baue eine einzige Vogelreihe hinter deinem Nest auf und löse in jedem Zug ihre Fähigkeiten von links nach
+  rechts aus, bis jemand sechs Vögel hat. Ein eigenständiges Spiel für 1 bis 5 Personen.
+  Von Elizabeth Hargrave (Stonemaier Games, 2026).
+setup:
+  pools:
+    goals-choice:
+      no-goals: { name: Standardspiel, description: "Ohne Zielkarten. Pflicht, wenn jemand zum ersten Mal spielt." }
+      goals: { name: Fortgeschrittenes Spiel, description: "Zwei Zielkarten bringen Punkte für Eier auf bestimmten Vögeln, und alle wählen ihre Startkarten selbst." }
+  steps:
+    goals-choice:
+      title: Standard oder fortgeschritten
+      text: Lasst alle fortgeschrittenen Regeln weg, wenn jemand zum ersten Mal spielt.
+    deal:
+      title: Startkarten austeilen
+      text: >
+        Mischt alle doppelseitigen Vogel-/Futterkarten **mit der Futterseite nach oben**. Teilt jeder Person einen
+        Stapel aus **6 Karten** aus und legt diese Stapel vorerst beiseite.
+    supply:
+      title: Vorrat bilden
+      text: >
+        Teilt die übrigen Karten in **4 Futterstapel** von etwa gleicher Größe, Futterseite oben, in Reichweite aller.
+        Dreht die oberste Karte jedes Stapels um und legt sie **mit der Vogelseite nach oben** daneben: das sind die
+        4 offenen Vögel des Vorrats. Lasst Platz für einen gemeinsamen Ablagestapel und legt die Eier bereit.
+    goals:
+      title: Zielkarten (fortgeschritten)
+      text: >
+        Legt die Zielleiste gut sichtbar aus. Zieht **2 Zielkarten** zufällig und legt sie mit einer beliebigen Seite
+        darauf. Die übrigen kommen zurück in die Schachtel.
+    goals-solo:
+      title: Zielkarten (solo)
+      text: >
+        Gegen den Automa sind Zielkarten Pflicht. Entferne die **2 Zielkarten**, die als nicht kompatibel markiert
+        sind, lege dann die Zielleiste aus und darauf **2 zufällige Zielkarten** mit beliebiger Seite. Die übrigen
+        kommen zurück in die Schachtel.
+    players:
+      title: Jede Person
+      text: >
+        Nimm eine **Nestkarte**: Sie beginnt deinen Schwarm, die einzige Reihe, der sich deine Vögel anschließen.
+        Nimm **1 Spielerfigur** und lege **1 Ei** auf dein Nest.
+    reserve:
+      title: Startreserve
+      text: >
+        Drehe die **obersten 2** Karten deines 6er-Stapels auf die Vogelseite und lass die anderen 4 auf der
+        Futterseite. Lege alle 6 unter deinen Schwarm: das ist deine Reserve, in beliebiger Reihenfolge.
+        *Fortgeschrittenes Spiel:* Du darfst wählen, welche 2 Karten Vögel und welche 4 Futter sind.
+    solo:
+      title: Solospiel
+      text: >
+        Lege die Automa-Nestkarte mit **1 Ei** aus, mit Platz rechts für ihren Schwarm und etwas Platz für ihre
+        Reserve; sie erhält weder eine normale Nestkarte noch Startkarten. Wähle die Schwierigkeit im Automa-Bereich
+        (normal: Karten 1–8), bestimme die Startperson zufällig und wechselt euch ab.
+    first-player:
+      title: Startperson
+      text: Bestimmt die Startperson zufällig. Sie nimmt die Startspielerkarte und beginnt; gespielt wird im Uhrzeigersinn.
+score:
+  categories:
+    birds: { label: Vögel, hint: "Summe der aufgedruckten Punkte der Vögel in deinem Schwarm (Automa: 3 Punkte pro Vogel)" }
+    eggs: { label: Eier, hint: "1 Punkt pro Ei auf deinem Nest und deinen Vögeln (Automa: 3 pro Ei auf ihrem Nest, 1 pro Ei auf ihren Vögeln)" }
+    tucked: { label: Untergeschobene Karten, hint: "1 Punkt pro Karte unter deinen Vögeln (Automa: unter ihrem Nest)" }
+    goals: { label: Ziele (fortgeschritten), hint: "Jede Zielkarte: 1 Punkt pro Ei auf der gezeigten Vogelart. Ein Ei kann für beide Ziele zählen" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die meisten Karten in der **Reserve** übrig hat. Herrscht weiterhin Gleichstand,
+    teilen sich die Beteiligten den Sieg.
+play:
+  turn:
+    nest-action:
+      title: 1. Eine Nestaktion
+      text: Einen Vogel ausspielen, 2 Karten ziehen oder 3 Eier legen.
+    brown-powers:
+      title: 2. Braune Fähigkeiten, von links nach rechts
+      text: >
+        Ziehe deine Figur von deinem Nest an deinem Schwarm entlang und nutze jede **braune** Fähigkeit, die du
+        möchtest, auch die des neuen Vogels. Grüne Fähigkeiten wirken dauerhaft und werden hier übersprungen.
+    refill:
+      title: 3. Vögel auffüllen
+      text: >
+        Stelle deine Figur zurück auf dein Nest. Jeder leere Vogelplatz im Vorrat erhält die oberste Karte des
+        benachbarten Futterstapels, auf die Vogelseite gedreht.
+    automa-turn:
+      title: Zug des Automa (solo)
+      text: >
+        Ziehe eine Automa-Karte: Sie erhält ihr Futter und schiebt ihre Vögel unter, spielt dann einen Vogel aus,
+        wenn ihre Reserve die Kosten deckt (sie zahlt Futter und ihr Ei ganz links), und legt dann ihre Eier ab
+        ihrem Vogel ganz rechts. Ihre Fähigkeiten lösen nie aus; gibt eine deiner Fähigkeiten allen etwas, schiebt
+        sie stattdessen 1 Karte vom Ablagestapel unter ihr Nest.
+    end-check:
+      title: 4. Spielende?
+      text: >
+        Sobald jemand **6 Vögel** im Schwarm hat, wird die Runde beendet, damit alle gleich viele Züge hatten. Dann
+        dreht ihr eure Nestkarte um und wertet.
+  actions:
+    play-bird:
+      title: Vogel ausspielen
+      tag: Nestaktion
+      text: >
+        Bezahle die Kosten eines Vogels aus deiner Reserve und lege ihn **ganz rechts** an deinen Schwarm. Futter:
+        Wirf Futterkarten ab (das Beliebiges-Futter-Symbol nimmt 1 beliebige Karte; **2 beliebige Futterkarten**
+        ersetzen 1 Futter). Eier: Nimm sie von deinem Nest oder deinen Vögeln (nie mit Futter bezahlt).
+    draw-cards:
+      title: 2 Karten ziehen
+      tag: Nestaktion
+      text: >
+        Nimm 2 Karten aus dem Vorrat in deine Reserve: offene Vögel, oberste Karten der Futterstapel oder je eine.
+        Eine Karte behält die Seite, mit der du sie genommen hast. Kein Handkartenlimit. Optional: Liegen oben auf
+        den Stapeln 3 oder mehr identische Futterkarten, darfst du sie alle abwerfen.
+    lay-eggs:
+      title: 3 Eier legen
+      tag: Nestaktion
+      text: >
+        Lege bis zu 3 Eier, jedes auf eine **andere** Karte (Nest oder Vogel), deren Eierlimit nicht erreicht ist.
+        Das Nest fasst 3 Eier. Gelegte Eier werden nie verschoben.
+    hunt:
+      title: Jagen
+      tag: Braune Fähigkeit
+      text: >
+        Sieh dir die oberste Karte eines Futterstapels an. Ist die Flügelspannweite ihres Vogels **kleiner** als die
+        Zahl der Fähigkeit, schiebe sie unter den Jäger; sonst wirf sie ab.
+    empty-deck:
+      title: Ein Futterstapel ist leer
+      tag: Erinnerung
+      text: >
+        Mische sofort die untere Hälfte des Ablagestapels (oder des größten Futterstapels, wenn es keinen
+        Ablagestapel gibt) zu einem neuen Stapel. Gibt es keinen Ablagestapel mehr und hat jeder andere Stapel nur
+        noch 1 oder 2 Karten, wird das Spielende ausgelöst.
+automa:
+  name: Automa
+  intro: >
+    Lege die Automa-Nestkarte mit 1 Ei aus; sie erhält weder eine normale Nestkarte noch Startkarten. Solo wird immer
+    **mit Zielkarten** gespielt, ohne die beiden als nicht kompatibel markierten Ziele. Ziehe in jedem Automa-Zug hier
+    eine Karte und handle die genannte physische Automa-Karte ab: **1.** Sie erhält das Futter und schiebt die Vögel
+    unter, die ihre Symbole zeigen (unter ihr Nest); **2.** enthält ihre Reserve mindestens die Futterkosten, wirft
+    sie so viele Futterkarten und ihr Ei ganz links ab und legt einen Vogel an ihren Schwarm (Auswahl nach Zielen oder
+    nach Position); **3.** sie legt ihre Eier auf ihre Vögel ganz rechts mit freiem Platz, sonst auf ihr Nest. Die
+    Regel legt bei jedem Mischen eine Karte ungesehen beiseite: **überspringe die letzte Karte**, die die App vor
+    jedem Neumischen zieht. Für die leichte Stufe (Karten 1–6, nichts beiseite) mischt lieber die echten Karten.
+  difficulty:
+    label: HARD-Karten
+    variants:
+      hard: { label: HARD-Karten (ersetzen die Karten 1 bis 3), tag: HARD }
+  cards:
+    card-1:
+      title: Automa-Karte 1
+      text: Handle die Automa-Karte **1** Phase für Phase ab.
+      variants: { hard: { title: Automa-Karte 1 HARD, text: Handle die Automa-Karte **1 HARD** Phase für Phase ab. } }
+    card-2:
+      title: Automa-Karte 2
+      text: Handle die Automa-Karte **2** Phase für Phase ab.
+      variants: { hard: { title: Automa-Karte 2 HARD, text: Handle die Automa-Karte **2 HARD** Phase für Phase ab. } }
+    card-3:
+      title: Automa-Karte 3
+      text: Handle die Automa-Karte **3** Phase für Phase ab.
+      variants: { hard: { title: Automa-Karte 3 HARD, text: Handle die Automa-Karte **3 HARD** Phase für Phase ab. } }
+    card-4: { title: Automa-Karte 4, text: "Handle die Automa-Karte **4** Phase für Phase ab." }
+    card-5: { title: Automa-Karte 5, text: "Handle die Automa-Karte **5** Phase für Phase ab." }
+    card-6: { title: Automa-Karte 6, text: "Handle die Automa-Karte **6** Phase für Phase ab." }
+    card-7: { title: Automa-Karte 7, text: "Handle die Automa-Karte **7** Phase für Phase ab." }
+    card-8: { title: Automa-Karte 8, text: "Handle die Automa-Karte **8** Phase für Phase ab." }

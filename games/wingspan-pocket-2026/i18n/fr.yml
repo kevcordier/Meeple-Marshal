@@ -1,0 +1,166 @@
+# French translation: texts only, keyed by the ids of the English files.
+# No verified French edition name: the English title is kept.
+name: Wingspan Pocket
+description: >
+  Une version compacte de Wingspan, uniquement en cartes : chaque carte est un oiseau d'un côté et de la
+  nourriture de l'autre. Agrandissez une seule rangée d'oiseaux derrière votre Nid et déclenchez leurs pouvoirs
+  de gauche à droite à chaque tour, jusqu'à ce qu'un joueur ait six oiseaux. Un jeu autonome pour 1 à 5 joueurs.
+  D'Elizabeth Hargrave (Stonemaier Games, 2026).
+setup:
+  pools:
+    goals-choice:
+      no-goals: { name: Partie standard, description: "Sans cartes Objectif. La règle l'exige si quelqu'un joue pour la première fois." }
+      goals: { name: Partie avancée, description: "Deux cartes Objectif rapportent des points pour les œufs sur certains oiseaux, et chacun choisit ses cartes de départ." }
+  steps:
+    goals-choice:
+      title: Standard ou avancée
+      text: Ignorez toutes les règles avancées si c'est la première partie de quelqu'un.
+    deal:
+      title: Distribuer les cartes de départ
+      text: >
+        Mélangez toutes les cartes oiseau/nourriture recto-verso, **côté nourriture visible**. Distribuez une pile de
+        **6 cartes** à chaque joueur et laissez ces piles de côté pour l'instant.
+    supply:
+      title: Former la Réserve commune
+      text: >
+        Répartissez les cartes restantes en **4 pioches de nourriture** de taille à peu près égale, côté nourriture
+        visible, à portée de tous. Retournez la carte du dessus de chaque pioche et posez-la **côté oiseau** à côté :
+        ce sont les 4 oiseaux visibles de la Réserve commune. Prévoyez la place d'une défausse commune et laissez les
+        œufs à portée de main.
+    goals:
+      title: Cartes Objectif (avancé)
+      text: >
+        Placez le présentoir d'objectifs bien en vue. Tirez **2 cartes Objectif** au hasard et posez-les dessus, sur
+        la face de votre choix. Les autres retournent dans la boîte.
+    goals-solo:
+      title: Cartes Objectif (solo)
+      text: >
+        Les cartes Objectif sont obligatoires contre l'Automa. Retirez les **2 cartes Objectif** marquées comme
+        incompatibles avec elle, puis installez le présentoir d'objectifs et posez-y **2 cartes Objectif au hasard**,
+        sur la face de votre choix. Les autres retournent dans la boîte.
+    players:
+      title: Chaque joueur
+      text: >
+        Prenez une **carte Nid** : elle commence votre Volée, la rangée unique que rejoindront vos oiseaux. Prenez
+        **1 pion joueur** et posez **1 œuf** sur votre Nid.
+    reserve:
+      title: Réserve de départ
+      text: >
+        Retournez les **2 premières** cartes de votre pile de 6 côté oiseau et gardez les 4 autres côté nourriture.
+        Posez les 6 sous votre Volée : c'est votre Réserve, dans l'ordre que vous voulez. *Partie avancée :* vous
+        pouvez choisir les 2 cartes qui seront des oiseaux et les 4 qui seront de la nourriture.
+    solo:
+      title: Partie solo
+      text: >
+        Posez la carte Nid de l'Automa avec **1 œuf**, de la place à sa droite pour sa Volée et un petit espace pour
+        sa Réserve ; elle ne reçoit ni carte Nid normale ni cartes de départ. Choisissez la difficulté dans le panneau
+        de l'Automa (normal : cartes 1 à 8), puis tirez le premier joueur au hasard et alternez les tours.
+    first-player:
+      title: Premier joueur
+      text: Tirez le premier joueur au hasard. Il prend la carte Premier joueur et commence ; on joue dans le sens horaire.
+score:
+  categories:
+    birds: { label: Oiseaux, hint: "Somme des points imprimés sur les oiseaux de votre Volée (Automa : 3 points par oiseau)" }
+    eggs: { label: Œufs, hint: "1 point par œuf sur votre Nid et vos oiseaux (Automa : 3 par œuf sur son Nid, 1 par œuf sur ses oiseaux)" }
+    tucked: { label: Cartes glissées, hint: "1 point par carte glissée sous vos oiseaux (Automa : sous son Nid)" }
+    goals: { label: Objectifs (avancé), hint: "Chaque carte Objectif : 1 point par œuf sur le type d'oiseau indiqué. Un même œuf peut compter pour les deux objectifs" }
+  tiebreakRule: >
+    Le joueur à égalité qui a le plus de cartes restantes dans sa **Réserve** l'emporte. Nouvelle égalité : les
+    joueurs se partagent la victoire.
+play:
+  turn:
+    nest-action:
+      title: 1. Une action Nid
+      text: Jouer un oiseau, piocher 2 cartes ou pondre 3 œufs.
+    brown-powers:
+      title: 2. Pouvoirs marron, de gauche à droite
+      text: >
+        Avancez votre pion de votre Nid le long de votre Volée et utilisez chaque pouvoir **marron** que vous
+        voulez, y compris celui du nouvel oiseau. Les pouvoirs verts sont toujours actifs et sont ignorés ici.
+    refill:
+      title: 3. Compléter les oiseaux
+      text: >
+        Ramenez votre pion sur votre Nid. Chaque emplacement d'oiseau vide de la Réserve commune reçoit la carte du
+        dessus de la pioche de nourriture voisine, retournée côté oiseau.
+    automa-turn:
+      title: Tour de l'Automa (solo)
+      text: >
+        Tirez une carte Automa : elle gagne sa nourriture et glisse ses oiseaux, puis joue un oiseau si sa Réserve
+        couvre le coût (en payant la nourriture et son œuf le plus à gauche), puis pond ses œufs en partant de son
+        oiseau le plus à droite. Ses pouvoirs ne se déclenchent jamais ; quand l'un de vos pouvoirs donne quelque
+        chose à tous les joueurs, elle glisse à la place 1 carte de la défausse sous son Nid.
+    end-check:
+      title: 4. Fin de partie ?
+      text: >
+        Dès qu'un joueur a **6 oiseaux** dans sa Volée, terminez le tour de table pour que chacun ait joué autant de
+        tours, puis retournez votre carte Nid et comptez les points.
+  actions:
+    play-bird:
+      title: Jouer un oiseau
+      tag: Action Nid
+      text: >
+        Payez le coût d'un oiseau de votre Réserve et ajoutez-le à l'**extrémité droite** de votre Volée.
+        Nourriture : défaussez des cartes nourriture (l'icône « n'importe quelle nourriture » accepte 1 carte au
+        choix ; **2 cartes nourriture** au choix peuvent remplacer 1 nourriture). Œufs : retirez-les de votre Nid ou
+        de vos oiseaux (jamais payés avec de la nourriture).
+    draw-cards:
+      title: Piocher 2 cartes
+      tag: Action Nid
+      text: >
+        Prenez 2 cartes de la Réserve commune dans votre Réserve : oiseaux visibles, cartes du dessus des pioches de
+        nourriture, ou une de chaque. Une carte garde le côté sous lequel vous l'avez prise. Pas de limite de main.
+        Facultatif : si au moins 3 cartes nourriture visibles sur les pioches sont identiques, vous pouvez toutes les
+        défausser.
+    lay-eggs:
+      title: Pondre 3 œufs
+      tag: Action Nid
+      text: >
+        Pondez jusqu'à 3 œufs, chacun sur une carte **différente** (Nid ou oiseau) qui n'a pas atteint sa limite. Le
+        Nid contient 3 œufs. Un œuf pondu ne se déplace jamais.
+    hunt:
+      title: Chasser
+      tag: Pouvoir marron
+      text: >
+        Regardez la carte du dessus d'une pioche de nourriture. Si l'envergure de son oiseau est **inférieure** au
+        nombre du pouvoir, glissez-la sous le chasseur ; sinon, défaussez-la.
+    empty-deck:
+      title: Une pioche de nourriture est vide
+      tag: Rappel
+      text: >
+        Aussitôt, mélangez la moitié inférieure de la défausse (ou de la plus grosse pioche s'il n'y a pas de
+        défausse) pour former une nouvelle pioche. S'il n'y a plus de défausse et que chaque autre pioche n'a que 1
+        ou 2 cartes, la fin de partie est déclenchée.
+automa:
+  name: Automa
+  intro: >
+    Posez la carte Nid de l'Automa avec 1 œuf ; elle ne reçoit ni carte Nid normale ni cartes de départ. Le solo se
+    joue toujours **avec les cartes Objectif**, moins les deux objectifs marqués comme incompatibles. À chaque tour
+    de l'Automa, tirez une carte ici et résolvez la carte Automa physique qu'elle désigne : **1.** elle gagne la
+    nourriture et glisse les oiseaux indiqués par ses icônes (sous son Nid) ; **2.** si sa Réserve contient au moins
+    le coût en nourriture, elle défausse autant de cartes nourriture et son œuf le plus à gauche, puis ajoute un
+    oiseau à sa Volée (choix selon les objectifs ou selon la position) ; **3.** elle pond ses œufs sur ses oiseaux
+    les plus à droite qui ont de la place, sinon sur son Nid. La règle met une carte de côté, face cachée, à chaque
+    mélange : **ignorez la dernière carte** tirée par l'application avant chaque nouveau mélange. Pour le niveau
+    facile (cartes 1 à 6, rien de côté), mélangez plutôt les cartes physiques.
+  difficulty:
+    label: Cartes DIFFICILE
+    variants:
+      hard: { label: Cartes DIFFICILE (remplacent les cartes 1 à 3), tag: DIFFICILE }
+  cards:
+    card-1:
+      title: Carte Automa 1
+      text: Résolvez la carte Automa **1**, phase par phase.
+      variants: { hard: { title: Carte Automa 1 DIFFICILE, text: Résolvez la carte Automa **1 HARD**, phase par phase. } }
+    card-2:
+      title: Carte Automa 2
+      text: Résolvez la carte Automa **2**, phase par phase.
+      variants: { hard: { title: Carte Automa 2 DIFFICILE, text: Résolvez la carte Automa **2 HARD**, phase par phase. } }
+    card-3:
+      title: Carte Automa 3
+      text: Résolvez la carte Automa **3**, phase par phase.
+      variants: { hard: { title: Carte Automa 3 DIFFICILE, text: Résolvez la carte Automa **3 HARD**, phase par phase. } }
+    card-4: { title: Carte Automa 4, text: "Résolvez la carte Automa **4**, phase par phase." }
+    card-5: { title: Carte Automa 5, text: "Résolvez la carte Automa **5**, phase par phase." }
+    card-6: { title: Carte Automa 6, text: "Résolvez la carte Automa **6**, phase par phase." }
+    card-7: { title: Carte Automa 7, text: "Résolvez la carte Automa **7**, phase par phase." }
+    card-8: { title: Carte Automa 8, text: "Résolvez la carte Automa **8**, phase par phase." }

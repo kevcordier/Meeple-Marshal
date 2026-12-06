@@ -1,0 +1,161 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# No verified Spanish edition name: the English title is kept.
+name: Wingspan Pocket
+description: >
+  Una versión compacta de Wingspan, solo con cartas: cada carta es un ave por un lado y comida por el otro.
+  Haz crecer una única fila de aves detrás de tu Nido y activa sus poderes de izquierda a derecha en cada turno,
+  hasta que alguien tenga seis aves. Un juego independiente para 1 a 5 jugadores.
+  De Elizabeth Hargrave (Stonemaier Games, 2026).
+setup:
+  pools:
+    goals-choice:
+      no-goals: { name: Partida estándar, description: "Sin cartas de Objetivo. Obligatoria si alguien juega por primera vez." }
+      goals: { name: Partida avanzada, description: "Dos cartas de Objetivo dan puntos por los huevos sobre ciertas aves, y cada uno elige sus cartas iniciales." }
+  steps:
+    goals-choice:
+      title: Estándar o avanzada
+      text: Omitid todas las reglas avanzadas si es la primera partida de alguien.
+    deal:
+      title: Repartir las cartas iniciales
+      text: >
+        Barajad todas las cartas de ave/comida de doble cara **con la comida a la vista**. Repartid un montón de
+        **6 cartas** a cada jugador y dejad esos montones a un lado por ahora.
+    supply:
+      title: Formar el Suministro
+      text: >
+        Dividid las cartas restantes en **4 mazos de comida** de tamaño parecido, con la comida a la vista y al
+        alcance de todos. Girad la carta superior de cada mazo y dejadla **con el ave a la vista** a su lado: son las
+        4 aves visibles del Suministro. Dejad sitio para una pila de descarte común y los huevos al alcance.
+    goals:
+      title: Cartas de Objetivo (avanzada)
+      text: >
+        Colocad el expositor de objetivos a la vista de todos. Robad **2 cartas de Objetivo** al azar y ponedlas
+        encima, por la cara que queráis. Las demás vuelven a la caja.
+    goals-solo:
+      title: Cartas de Objetivo (solitario)
+      text: >
+        Contra el Automa las cartas de Objetivo son obligatorias. Retira las **2 cartas de Objetivo** marcadas como
+        no compatibles, luego coloca el expositor de objetivos con **2 cartas de Objetivo al azar**, por la cara que
+        quieras. Las demás vuelven a la caja.
+    players:
+      title: Cada jugador
+      text: >
+        Toma una **carta de Nido**: es el inicio de tu Bandada, la única fila a la que se unirán tus aves. Toma
+        **1 ficha de jugador** y pon **1 huevo** en tu Nido.
+    reserve:
+      title: Reserva inicial
+      text: >
+        Gira las **2 primeras** cartas de tu montón de 6 por el lado del ave y deja las otras 4 por el lado de la
+        comida. Coloca las 6 debajo de tu Bandada: es tu Reserva, en el orden que quieras. *Partida avanzada:*
+        puedes elegir cuáles 2 cartas serán aves y cuáles 4 serán comida.
+    solo:
+      title: Partida en solitario
+      text: >
+        Coloca la carta de Nido del Automa con **1 huevo**, con espacio a su derecha para su Bandada y un pequeño
+        hueco para su Reserva; no recibe carta de Nido normal ni cartas iniciales. Elige la dificultad en el panel del
+        Automa (normal: cartas 1–8), sortea quién empieza y alternad los turnos.
+    first-player:
+      title: Jugador inicial
+      text: Sortead el jugador inicial. Toma la carta de jugador inicial y empieza; se juega en el sentido de las agujas del reloj.
+score:
+  categories:
+    birds: { label: Aves, hint: "Suma de los puntos impresos en las aves de tu Bandada (Automa: 3 puntos por ave)" }
+    eggs: { label: Huevos, hint: "1 punto por huevo en tu Nido y tus aves (Automa: 3 por huevo en su Nido, 1 por huevo en sus aves)" }
+    tucked: { label: Cartas metidas, hint: "1 punto por carta metida bajo tus aves (Automa: bajo su Nido)" }
+    goals: { label: Objetivos (avanzada), hint: "Cada carta de Objetivo: 1 punto por huevo sobre el tipo de ave que muestra. Un mismo huevo puede contar para ambos objetivos" }
+  tiebreakRule: >
+    En caso de empate gana quien tenga más cartas en su **Reserva**. Si persiste el empate, se comparte la victoria.
+play:
+  turn:
+    nest-action:
+      title: 1. Una acción de Nido
+      text: Jugar un ave, robar 2 cartas o poner 3 huevos.
+    brown-powers:
+      title: 2. Poderes marrones, de izquierda a derecha
+      text: >
+        Avanza tu ficha desde tu Nido a lo largo de tu Bandada y usa cada poder **marrón** que quieras, incluido el
+        del ave nueva. Los poderes verdes están siempre activos y se saltan aquí.
+    refill:
+      title: 3. Reponer las aves
+      text: >
+        Devuelve tu ficha a tu Nido. Cada hueco de ave vacío del Suministro recibe la carta superior del mazo de
+        comida contiguo, girada por el lado del ave.
+    automa-turn:
+      title: Turno del Automa (solitario)
+      text: >
+        Roba una carta del Automa: gana su comida y mete sus aves, luego juega un ave si su Reserva cubre el coste
+        (pagando comida y su huevo más a la izquierda) y después pone sus huevos empezando por su ave más a la
+        derecha. Sus poderes nunca se activan; cuando uno de tus poderes da algo a todos los jugadores, en su lugar
+        mete 1 carta de la pila de descarte bajo su Nido.
+    end-check:
+      title: 4. ¿Fin de la partida?
+      text: >
+        En cuanto alguien tenga **6 aves** en su Bandada, terminad la ronda para que todos hayan jugado los mismos
+        turnos; luego girad vuestra carta de Nido y puntuad.
+  actions:
+    play-bird:
+      title: Jugar un ave
+      tag: Acción de Nido
+      text: >
+        Paga el coste de un ave de tu Reserva y colócala en el **extremo derecho** de tu Bandada. Comida: descarta
+        cartas de comida (el icono de cualquier comida acepta 1 carta cualquiera; **2 cartas de comida** cualesquiera
+        sustituyen a 1 comida). Huevos: quítalos de tu Nido o de tus aves (nunca se pagan con comida).
+    draw-cards:
+      title: Robar 2 cartas
+      tag: Acción de Nido
+      text: >
+        Toma 2 cartas del Suministro para tu Reserva: aves visibles, cartas superiores de los mazos de comida o una
+        de cada. Cada carta conserva el lado con el que la tomaste. Sin límite de mano. Opcional: si hay 3 o más
+        cartas de comida idénticas en lo alto de los mazos, puedes descartarlas todas.
+    lay-eggs:
+      title: Poner 3 huevos
+      tag: Acción de Nido
+      text: >
+        Pon hasta 3 huevos, cada uno en una carta **distinta** (Nido o ave) que no haya alcanzado su límite. El Nido
+        admite 3 huevos. Un huevo puesto nunca se mueve.
+    hunt:
+      title: Cazar
+      tag: Poder marrón
+      text: >
+        Mira la carta superior de cualquier mazo de comida. Si la envergadura de su ave es **menor** que el número
+        del poder, métela bajo el cazador; si no, descártala.
+    empty-deck:
+      title: Se agota un mazo de comida
+      tag: Recordatorio
+      text: >
+        Baraja de inmediato la mitad inferior de la pila de descarte (o del mazo de comida más grande si no hay
+        descarte) para formar un mazo nuevo. Si no queda descarte y cada uno de los otros mazos tiene solo 1 o 2
+        cartas, se desencadena el final de la partida.
+automa:
+  name: Automa
+  intro: >
+    Coloca la carta de Nido del Automa con 1 huevo; no recibe carta de Nido normal ni cartas iniciales. El solitario
+    se juega siempre **con cartas de Objetivo**, sin los dos objetivos marcados como no compatibles. En cada turno
+    del Automa, roba aquí una carta y resuelve la carta física del Automa que indica: **1.** gana la comida y mete
+    las aves que muestran sus iconos (bajo su Nido); **2.** si su Reserva tiene al menos el coste en comida, descarta
+    esas cartas de comida y su huevo más a la izquierda, y añade un ave a su Bandada (elección por objetivos o por
+    posición); **3.** pone sus huevos en sus aves más a la derecha con hueco libre, si no en su Nido. La regla aparta
+    una carta boca abajo sin mirarla en cada barajado: **ignora la última carta** que roba la aplicación antes de
+    cada nuevo barajado. Para el nivel fácil (cartas 1–6, sin apartar ninguna), baraja mejor las cartas físicas.
+  difficulty:
+    label: Cartas HARD
+    variants:
+      hard: { label: Cartas HARD (sustituyen a las cartas 1 a 3), tag: HARD }
+  cards:
+    card-1:
+      title: Carta del Automa 1
+      text: Resuelve la carta del Automa **1**, fase por fase.
+      variants: { hard: { title: Carta del Automa 1 HARD, text: Resuelve la carta del Automa **1 HARD**, fase por fase. } }
+    card-2:
+      title: Carta del Automa 2
+      text: Resuelve la carta del Automa **2**, fase por fase.
+      variants: { hard: { title: Carta del Automa 2 HARD, text: Resuelve la carta del Automa **2 HARD**, fase por fase. } }
+    card-3:
+      title: Carta del Automa 3
+      text: Resuelve la carta del Automa **3**, fase por fase.
+      variants: { hard: { title: Carta del Automa 3 HARD, text: Resuelve la carta del Automa **3 HARD**, fase por fase. } }
+    card-4: { title: Carta del Automa 4, text: "Resuelve la carta del Automa **4**, fase por fase." }
+    card-5: { title: Carta del Automa 5, text: "Resuelve la carta del Automa **5**, fase por fase." }
+    card-6: { title: Carta del Automa 6, text: "Resuelve la carta del Automa **6**, fase por fase." }
+    card-7: { title: Carta del Automa 7, text: "Resuelve la carta del Automa **7**, fase por fase." }
+    card-8: { title: Carta del Automa 8, text: "Resuelve la carta del Automa **8**, fase por fase." }

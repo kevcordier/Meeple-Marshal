@@ -1,0 +1,6 @@
+[data-game='wingspan-pocket-2026'] {
+  --game-accent: #1f4e46;           /* deep teal of the box's foliage */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f7f1e3;          /* cream card stock */
+  --game-font-title: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}

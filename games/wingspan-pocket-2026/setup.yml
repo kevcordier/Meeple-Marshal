@@ -1,0 +1,65 @@
+pools:
+  # The goal display and goal cards are in the base box: an optional "advanced" choice, not an expansion.
+  goals-choice:
+    - { id: no-goals, name: Standard game, description: "No goal cards. The rulebook asks for it if anyone is playing for the first time." }
+    - { id: goals, name: Advanced game, description: "Two goal cards score points for eggs on some kinds of birds, and everyone picks their own starting cards." }
+
+steps:
+  - id: goals-choice
+    title: Standard or advanced
+    text: Skip every advanced rule if this is someone's first game.
+    choose: { pool: goals-choice, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: deal
+    title: Deal the starting cards
+    text: >
+      Shuffle all the double-sided bird/food cards with the **food side up**. Deal a pile of **6 cards** to each
+      player and leave these piles aside for now.
+
+  - id: supply
+    title: Build the Supply
+    text: >
+      Split the remaining cards into **4 food decks** of about the same size, food side up, within everyone's
+      reach. Turn the top card of each deck over and lay it **bird side up** next to its deck: these 4 birds are
+      the face-up birds of the Supply. Keep space for one shared discard pile and put the egg tokens within reach.
+
+  - id: goals
+    title: Goal cards (advanced)
+    text: >
+      Place the goal display where everyone can see it. Draw **2 goal cards** at random and put them on the display,
+      either side up. The other goal cards go back to the box.
+    when: { picked: { goals-choice: [goals] } }
+
+  - id: goals-solo
+    title: Goal cards (solo)
+    text: >
+      Goal cards are mandatory against the Automa. Remove the **2 goal cards** marked as not compatible with her,
+      then place the goal display and put **2 random goal cards** on it, either side up. The others go back to the box.
+    when: { players: { max: 1 } }
+
+  - id: players
+    title: Each player
+    text: >
+      Take a **Nest card**: it starts your Flock, the single row your birds will join. Take **1 player token**
+      and put **1 egg** on your Nest.
+
+  - id: reserve
+    title: Starting Reserve
+    text: >
+      Turn the **top 2** cards of your pile of 6 to their bird side and keep the other 4 food side up. Lay all 6
+      below your Flock: this is your Reserve, in any order you like. *Advanced game:* you may choose which 2 cards
+      are birds and which 4 are food.
+
+  - id: solo
+    title: Solo game
+    text: >
+      Place the Automa Nest card with **1 egg**, room to its right for her Flock and a small space for her Reserve;
+      she gets no regular Nest card and no starting cards. Choose the difficulty in the Automa panel (normal: cards
+      1–8), then pick the first player at random and alternate turns.
+    when: { players: { max: 1 } }
+
+  - id: first-player
+    title: First player
+    text: Pick the first player at random. They take the first player card and start; play goes clockwise.
+    when: { players: { min: 2 } }

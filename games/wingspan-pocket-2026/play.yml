@@ -1,0 +1,64 @@
+# Game aids shown on the "Play" page. No fixed number of rounds: the game ends once someone has 6 birds.
+rotateFirstPlayer: false
+
+turn:
+  - id: nest-action
+    title: 1. One Nest action
+    text: Play a bird, draw 2 cards or lay up to 3 eggs.
+  - id: brown-powers
+    title: 2. Brown powers, left to right
+    text: >
+      Move your player token from your Nest along your Flock and use each **brown** power you want, the new bird
+      included. Green powers are always on and are skipped here.
+  - id: refill
+    title: 3. Refill the birds
+    text: >
+      Bring your token back to your Nest. Any empty bird space of the Supply gets the top card of the food deck
+      next to it, turned bird side up.
+  - id: automa-turn
+    title: Automa's turn (solo)
+    text: >
+      Draw an Automa card: gain its food and tuck its birds, then play a bird if her Reserve covers the cost (paying
+      food and her leftmost egg), then lay its eggs from her rightmost bird. Her powers never trigger; when one of
+      your powers gives all players something, she instead tucks 1 card from the discard pile under her Nest.
+    when: { players: { max: 1 } }
+  - id: end-check
+    title: 4. End of the game?
+    text: >
+      Once a player has **6 birds** in their Flock, finish the round so everyone has had as many turns, then turn
+      your Nest card over and score.
+
+actions:
+  - id: play-bird
+    title: Play a bird
+    tag: Nest action
+    text: >
+      Pay the cost of a bird from your Reserve and add it at the **right end** of your Flock. Food: discard food
+      cards (the any-food icon takes any 1 card; any **2 food cards** can stand in for 1 food). Eggs: discard
+      them from your Nest or your birds (never paid with food).
+  - id: draw-cards
+    title: Draw 2 cards
+    tag: Nest action
+    text: >
+      Take 2 cards from the Supply into your Reserve: face-up birds, tops of food decks, or one of each. A card
+      stays on the side you took it. No hand limit. Optional: if 3+ food cards on top of the decks are identical,
+      you may discard them all.
+  - id: lay-eggs
+    title: Lay 3 eggs
+    tag: Nest action
+    text: >
+      Lay up to 3 eggs, each on a **different** card (Nest or bird) under its egg limit. The Nest holds 3 eggs.
+      Eggs never move once laid.
+  - id: hunt
+    title: Hunt
+    tag: Brown power
+    text: >
+      Look at the top card of any food deck. If its bird's wingspan is **smaller** than the power's number, tuck it
+      behind the hunter; otherwise discard it.
+  - id: empty-deck
+    title: A food deck runs out
+    tag: Reminder
+    text: >
+      At once, shuffle the bottom half of the discard pile (or of the biggest food deck if there is no discard
+      pile) into a new deck. If no discard pile is left and every other deck has only 1 or 2 cards, the game end
+      is triggered.

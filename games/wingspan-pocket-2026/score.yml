@@ -1,0 +1,10 @@
+# Scoring is on the back of each Nest card ("End of Game and Scoring", p. 12).
+categories:
+  - { id: birds, label: Birds, hint: "Sum of the points printed on the birds in your Flock (Automa: 3 points per bird)" }
+  - { id: eggs, label: Eggs, hint: "1 point per egg on your Nest and your birds (Automa: 3 per egg on her Nest, 1 per egg on her birds)" }
+  - { id: tucked, label: Tucked cards, hint: "1 point per card tucked behind your birds (Automa: under her Nest)" }
+  - { id: goals, label: Goals (advanced), hint: "Each goal card: 1 point per egg on the kind of bird it shows. One egg may count for both goals" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the most cards left in their **Reserve** wins. Still tied: the players share the victory.
+lowestWins: false

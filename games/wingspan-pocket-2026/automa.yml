@@ -1,0 +1,42 @@
+# Solo Automa (separate "Automa" rulebook, r11, by David Studley and Lines J. Hutter).
+# The 11 physical Automa cards are icons only (Supply slots, food cost, bird pick, arrow, eggs) and no source lists
+# them, so this is a *pointer* deck: the app shuffles and draws, each card names the physical card to resolve.
+# Approximations of the format:
+# - Set-aside card: the rulebook sets one unseen card aside at every shuffle. Shuffling all 8 and ignoring the last
+#   one is equivalent; the intro tells the player to skip the last card of each deck.
+# - Hard: the rulebook replaces card 1, then 1–2, then 1–3 with their HARD versions; the app picks which of cards
+#   1–3 at random when fewer than 3 HARD cards are chosen.
+# - Easy (cards 1–6 only, no set-aside) cannot be expressed: the intro points to the physical cards.
+name: Automa
+players: { max: 1 }
+intro: >
+  Lay out the Automa Nest card with 1 egg on it; she gets no regular Nest card and no starting cards. Solo is always
+  played **with goal cards**, minus the two goals marked as not compatible. On each Automa turn, draw a card here and
+  resolve the physical Automa card it names: **1.** gain the food and tuck the birds its icons show (tucked under her
+  Nest); **2.** if her Reserve holds at least the food cost, discard that many food cards and her leftmost egg, then
+  add a bird to her Flock (goal-based or position-based pick); **3.** lay its eggs on her rightmost birds with room,
+  else on her Nest. The rulebook sets one unseen card aside at every shuffle: **skip the last card** the app draws
+  before each reshuffle. For the easy level (cards 1–6, nothing set aside), shuffle the physical cards instead.
+reshuffle: true
+difficulty:
+  label: HARD cards
+  variants:
+    - { id: hard, label: HARD cards (replace cards 1 to 3), tag: HARD, color: "#8a1c1c", points: 1 }
+cards:
+  - id: card-1
+    title: Automa card 1
+    text: Resolve Automa card **1**, phase by phase.
+    variants: { hard: { title: Automa card 1 HARD, text: Resolve Automa card **1 HARD**, phase by phase. } }
+  - id: card-2
+    title: Automa card 2
+    text: Resolve Automa card **2**, phase by phase.
+    variants: { hard: { title: Automa card 2 HARD, text: Resolve Automa card **2 HARD**, phase by phase. } }
+  - id: card-3
+    title: Automa card 3
+    text: Resolve Automa card **3**, phase by phase.
+    variants: { hard: { title: Automa card 3 HARD, text: Resolve Automa card **3 HARD**, phase by phase. } }
+  - { id: card-4, title: Automa card 4, text: "Resolve Automa card **4**, phase by phase." }
+  - { id: card-5, title: Automa card 5, text: "Resolve Automa card **5**, phase by phase." }
+  - { id: card-6, title: Automa card 6, text: "Resolve Automa card **6**, phase by phase." }
+  - { id: card-7, title: Automa card 7, text: "Resolve Automa card **7**, phase by phase." }
+  - { id: card-8, title: Automa card 8, text: "Resolve Automa card **8**, phase by phase." }

@@ -1,0 +1,26 @@
+name: Wingspan Pocket
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 473508
+players: { min: 1, max: 5 }
+duration: { min: 25, max: 35 }
+age: 8
+solo: true           # official solo mode against the Automa (separate solo rulebook)
+complexity: light    # lighter, shorter take on Wingspan; BGG weight not verified (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://stonemaiergames.com/games/wingspan/wingspan-pocket/
+description: >
+  A compact, card-only take on Wingspan: every card is a bird on one side and food on the other.
+  Grow a single row of birds behind your Nest and set off their powers from left to right each turn,
+  until someone has six birds. A standalone game for 1 to 5 players.
+  By Elizabeth Hargrave (Stonemaier Games, 2026).
+# Facts from the rulebook credits and the publisher's product page (BGG credits not checked: developers left out).
+released: "2026-07-15"   # Stonemaier webstore release; wider retail release in late August 2026
+designers: [Elizabeth Hargrave]
+artists: [Natalia Rojas, Ana Maria Martinez Jaramillo]
+publishers: [Stonemaier Games]
+tags: [card-game, engine-building, hand-management, animals, family, solo]
+# Rules source: Stonemaier rulebook (2026, EN, r14), via rulespal.com/wingspan-pocket/rulebook and its linked PDF;
+# solo rules from the separate Automa rulebook. The goal cards ship in the box: an "advanced" setup choice.
+# Standalone game, not compatible with Wingspan: no relation declared.
+relations: []
+expansions: []
