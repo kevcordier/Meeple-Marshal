@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.3.0 - 2026-12-06
+
+### Features
+- Plays: pick known players from a list and add bot players; improved automa for Wingspan Pocket.
+
+### Games
+- Added Wingspan Pocket, with its automa.
+- Added Brass: Lancashire.
+- Added 7 Wonders Duel.
+- Added Eclipse: Second Dawn for the Galaxy.
+- Added Nemesis.
+- Fixed markdown display in the round draw panel.
+
+### Other
+- Deployment: added an Artifact Registry cleanup policy.
+- Tooling: orchestrator results are no longer tracked in git.
+
 ## v0.2.0 - 2026-12-06
 
 ### Games
