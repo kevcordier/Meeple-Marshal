@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { api } from '#lib/api.ts';
 	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
 	import type { RuleSearchHit } from '@meeple-marshal/shared';
@@ -36,9 +37,12 @@
 	// The results shown are in the old language: start again from an empty search
 	onLocaleChange(() => (query = ''));
 
-	function select(hit: RuleSearchHit) {
-		onselect(hit);
+	// Close the results first: they shift the page, so a scroll computed while they are open lands too low
+	async function select(hit: RuleSearchHit) {
 		query = '';
+		hits = [];
+		await tick();
+		onselect(hit);
 	}
 </script>
 
