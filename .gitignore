@@ -10,3 +10,5 @@ coverage
 Claude outputs/
 /assets/
 *.log
+EVALS.md
+ITERATION_LOG.md

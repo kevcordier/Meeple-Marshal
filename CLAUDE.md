@@ -63,7 +63,6 @@ Keep the registers in [.claude/memory/](.claude/memory/) up to date:
 - [ADR.md](.claude/memory/ADR.md) — every architecture or dependency decision.
 - [BLOCKERS.md](.claude/memory/BLOCKERS.md) — every bug or blocker, as soon as it shows up.
 - [LEARNINGS.md](.claude/memory/LEARNINGS.md) — the fix for a blocker and the lesson to keep.
-- [EVALS.md](.claude/memory/EVALS.md) — verification results (build, tests, manual checks).
 - [ITERATION_LOG.md](.claude/memory/ITERATION_LOG.md) — one short entry at the end of each session.
 
 Loop: bug found → entry in BLOCKERS → fixed → solution in LEARNINGS (cross-linked, BLOCKERS status set to
