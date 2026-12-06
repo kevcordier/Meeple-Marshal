@@ -1,0 +1,29 @@
+name: 7 Wonders Duel
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 173346
+players: { min: 2, max: 2 }
+duration: { min: 30, max: 30 }
+age: 10
+solo: false          # strictly two players: no official solo mode nor automa
+complexity: medium   # BGG weight ~2.2
+melodiceUrl: null    # no verified playlist
+description: >
+  Two rival civilizations race through three Ages of Antiquity. Draft cards from a shared layout to raise
+  buildings and Wonders, and win by crushing your opponent's capital, by mastering six sciences, or by holding
+  the most victory points at the end of Age III.
+  By Antoine Bauza and Bruno Cathala (Repos Production, 2015).
+# Rules sources: official Repos Production rulebooks (base game en/fr/de/es PDFs; Agora EN rulebook © 2020;
+# Pantheon DE rulebook © 2016) plus rulespal.com/7-wonders-duel-pantheon/rulebook.
+# Values printed only on components (Pantheon space costs, Offering values, Senate chamber points) are not
+# reproduced: no text source states them; the rules point players to the board instead.
+# Credits from the rulebooks; publishers: original publisher only.
+released: 2015
+designers: [Antoine Bauza, Bruno Cathala]
+developers: [Cédrick Caumont, Thomas Provoost]
+artists: [Miguel Coimbra]
+publishers: [Repos Production]
+tags: [card-game, drafting, set-collection, historical, strategy]
+relations: []
+expansions:
+  - { slug: 7-wonders-duel-pantheon-2016, name: Pantheon, bggId: 202976 }
+  - { slug: 7-wonders-duel-agora-2020, name: Agora, bggId: 309116 }

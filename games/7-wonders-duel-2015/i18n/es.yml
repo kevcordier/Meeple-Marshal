@@ -1,0 +1,196 @@
+name: 7 Wonders Duel
+description: >
+  Dos civilizaciones rivales atraviesan las tres Eras de la Antigüedad. Toma cartas de una estructura común para
+  levantar Estructuras y Maravillas, y gana arrasando la capital rival, dominando seis ciencias o con más puntos
+  de victoria al final de la Era III.
+  De Antoine Bauza y Bruno Cathala (Repos Production, 2015).
+expansions:
+  7-wonders-duel-pantheon-2016: Panteón
+  7-wonders-duel-agora-2020: Agora
+setup:
+  steps:
+    board:
+      title: Tablero y medidor de Conflicto
+      text: >
+        Coloca el tablero a un lado de la mesa, entre los dos jugadores. Pon el medidor de Conflicto en la casilla
+        neutral del centro y las 4 fichas Militares bocarriba en sus espacios.
+    agora-military:
+      title: Fichas Militares de Agora
+      text: Usa las 4 fichas Militares de Agora en lugar de las del juego básico.
+    progress:
+      title: Fichas de Progreso
+      text: >
+        Baraja las fichas de Progreso (con las de las expansiones en juego) y coloca **5** al azar, bocarriba, en
+        el tablero. Devuelve las demás a la caja sin mirarlas.
+    coins:
+      title: Tesoro
+      text: Cada jugador coge **7 monedas** del banco.
+    senate:
+      title: Senado (Agora)
+      text: |
+        - Encaja el tablero del Senado debajo del tablero principal.
+        - Baraja las 16 fichas de Decreto bocabajo, roba 6 y coloca una en cada zona de Decreto con el símbolo
+          correspondiente (bocarriba o bocabajo según se indique). Devuelve las otras 10 sin mirarlas.
+        - Baraja las 16 cartas de Conspiración en un mazo bocabajo.
+        - Cada jugador coge los **12 cubos de Influencia** de un color.
+    wonders:
+      title: Selección de Maravillas
+      text: |
+        Baraja las Maravillas (añade el Santuario y el Teatro Divino con Panteón, Curia Julia y Knossos con Agora).
+        Elige un jugador inicial y luego:
+
+        1. Revela 4 Maravillas: el jugador inicial coge 1, el segundo coge 2 y el inicial se queda la última.
+        2. Revela otras 4: esta vez el **segundo** jugador coge 1, el inicial coge 2 y el segundo se queda la última.
+
+        Cada jugador coloca sus 4 Maravillas en columna, a la izquierda de su zona de juego.
+
+        **Primera partida:** sáltate la selección. El jugador 1 coge las Pirámides, el Gran Faro, el Templo de
+        Artemisa y la Estatua de Zeus; el jugador 2 coge el Circo Máximo, el Pireo, la Via Apia y el Coloso.
+    agora-wonders:
+      title: Maravillas de Agora al elegirlas
+      text: >
+        Curia Julia y Knossos actúan en cuanto se eligen: Curia Julia roba 2 Conspiraciones (quédate 1 y pon la
+        otra encima o debajo del mazo); Knossos coloca 1 cubo de Influencia en la Cámara que elijas.
+    decks:
+      title: Mazos de las Eras
+      text: >
+        Separa las cartas en los mazos de las Eras I, II y III. Devuelve **3 cartas de cada uno** a la caja sin
+        mirarlas. Roba **3 Gremios** al azar y barájalos en el mazo de la Era III; devuelve los demás sin mirarlos.
+    decks-pantheon:
+      title: Mazos de las Eras (Panteón)
+      text: >
+        Separa las cartas en los mazos de las Eras I, II y III y devuelve **3 cartas de cada uno** a la caja sin
+        mirarlas. Los Gremios no se usan: roba en su lugar **3 Grandes Templos** al azar y barájalos en el mazo de
+        la Era III (devuelve los otros 2 sin mirarlos).
+    senators:
+      title: Senadores (Agora)
+      text: >
+        Baraja las 13 cartas de Senador y añádelas al azar a los mazos: **5** a la Era I, **5** a la Era II y
+        **3** a la Era III. Baraja cada mazo.
+    pantheon:
+      title: Panteón
+      text: >
+        Coloca el tablero del Panteón encima del tablero principal. Separa las 15 Divinidades por Mitología,
+        baraja cada grupo y forma 5 mazos bocabajo sobre el Panteón. Deja al lado las 3 fichas de Ofrenda, la carta
+        de la Puerta, la ficha de Serpiente y el peón de Minerva.
+    structure:
+      title: Estructura de la Era I
+      text: |
+        Baraja el mazo de la Era I y coloca **20 cartas** en pirámide, de la fila superior hacia abajo: 2 bocarriba,
+        3 bocabajo, 4 bocarriba, 5 bocabajo, 6 bocarriba. Cada fila se superpone a la de encima. El jugador inicial
+        empieza la Era I.
+    structure-expansions:
+      title: Estructura de la Era I (expansiones)
+      text: >
+        Baraja el mazo de la Era I y coloca la estructura como muestra la carta de ayuda de la expansión (también
+        da la disposición al combinar Agora y Panteón). El jugador inicial empieza la Era I.
+    mythology:
+      title: Fichas de Mitología
+      text: >
+        Baraja las 10 fichas de Mitología bocabajo, coloca **5** sobre las cartas bocabajo marcadas de la
+        estructura de la Era I y dales la vuelta. Devuelve las otras 5 a la caja.
+score:
+  categories:
+    civilian: { label: Estructuras civiles, hint: "Puntos de tus cartas azules" }
+    scientific: { label: Estructuras científicas, hint: "Puntos de tus cartas verdes" }
+    commercial: { label: Estructuras comerciales, hint: "Puntos de tus cartas amarillas" }
+    guilds: { label: Gremios, hint: "Puntos de tus cartas moradas, cada una contada sobre la ciudad que elija" }
+    wonders: { label: Maravillas, hint: "Puntos de las Maravillas que has construido" }
+    progress: { label: Fichas de Progreso, hint: "Agricultura 4, Filosofía 7, Matemáticas 3 por ficha (y Misticismo con Panteón)" }
+    treasury: { label: Tesoro, hint: "1 punto por cada grupo completo de 3 monedas" }
+    military: { label: Militar, hint: "0, 2, 5 o 10 puntos según la zona del medidor de Conflicto en el lado rival" }
+    divinities: { label: Divinidades, hint: "Afrodita 9, 1 por moneda que quede sobre Astarté" }
+    grand-temples: { label: Grandes Templos, hint: "Número de Grandes Templos construidos: 1 = 5, 2 = 12, 3 = 21 puntos" }
+    senate: { label: Senado, hint: "Puntos impresos en las Cámaras que controlas (de 1 a 3 cada una)" }
+  tiebreakRule: >
+    Gana el jugador con más puntos de **Estructuras civiles** (cartas azules). Si persiste el empate, comparten
+    la victoria.
+play:
+  turn:
+    conspiracy:
+      title: Activar una Conspiración (opcional)
+      text: Al comienzo de tu turno puedes revelar **una** Conspiración preparada y aplicarla; después juegas tu turno con normalidad.
+    take-card:
+      title: Coger una carta accesible
+      text: >
+        Elige una carta que ninguna otra cubra, ni siquiera en parte, y juégala de una de las formas siguientes.
+        Desde la Era II con Panteón, puedes activar una carta del Panteón en su lugar.
+    reveal:
+      title: Revelar cartas nuevas
+      text: Da la vuelta a toda carta bocabajo que ya no esté cubierta. Un efecto de «juega de nuevo» empieza tu nuevo turno después.
+    reveal-tokens:
+      title: Fichas sobre las cartas reveladas
+      text: >
+        Si revelas una carta con una ficha de Mitología: cógela, roba las 2 primeras Divinidades de esa Mitología,
+        coloca una bocabajo en un espacio libre del Panteón y la otra encima de su mazo. Una ficha de Ofrenda
+        simplemente te la quedas.
+    end-of-age:
+      title: Fin de una Era
+      text: >
+        Cuando se han cogido las 20 cartas, prepara la Era siguiente. El jugador en cuyo lado está el medidor de
+        Conflicto (o, si está en el centro, quien cogió la última carta) elige quién empieza. Un turno extra
+        obtenido con la última carta se pierde.
+    pantheon-age-two:
+      title: Era II con Panteón
+      text: Coloca la Puerta en el espacio libre del Panteón, revela las Divinidades y coloca las 3 fichas de Ofrenda sobre las cartas marcadas de la estructura.
+    supremacy:
+      title: Victoria inmediata
+      text: >
+        Ganas al instante si el medidor de Conflicto llega a la capital rival (**supremacía militar**) o si reúnes
+        6 símbolos científicos distintos (**supremacía científica**).
+    political-supremacy:
+      title: Supremacía política
+      text: También ganas al instante si controlas **las 6 Cámaras** del Senado.
+    final-scoring:
+      title: Tras la Era III
+      text: Sin supremacía, pasad a la hoja de puntuación; gana quien tenga más puntos.
+  actions:
+    construct:
+      title: Construir la Estructura
+      tag: Carta
+      text: >
+        Paga su coste y añádela a tu ciudad. Los recursos que falten se compran al banco por **2 + el número de ese
+        recurso que producen las cartas marrones y grises rivales**. Un símbolo de cadena que poseas la hace gratis.
+    discard:
+      title: Descartar por monedas
+      tag: Carta
+      text: Descarta la carta bocabajo y coge **2 monedas + 1 por carta amarilla** de tu ciudad.
+    wonder:
+      title: Construir una Maravilla
+      tag: Carta
+      text: >
+        Paga el coste de la Maravilla y coloca la carta bocabajo debajo. Solo se construyen 7 Maravillas por
+        partida: con la 7.ª, la última sin construir vuelve a la caja.
+    recruit:
+      title: Reclutar un Senador
+      tag: Carta
+      text: >
+        Paga 1 moneda por Senador que ya tengas. Político: 1 / 2 / 3 acciones de Senado (colocar o mover un cubo)
+        con 0–1 / 2–3 / 4+ cartas azules, colocando en su sección. Conspirador: coloca 1 cubo donde quieras **o**
+        conspira (roba 2 Conspiraciones y quédate 1).
+    prepare-conspiracy:
+      title: Preparar una Conspiración
+      tag: Carta
+      text: Coloca la carta bocabajo, medio cubierta, bajo una de tus Conspiraciones. Gratis; tu turno termina.
+    activate-divinity:
+      title: Activar una carta del Panteón
+      tag: Panteón
+      text: >
+        Desde la Era II, en lugar de coger una carta: paga el coste de tu lado de su espacio (las Ofrendas lo
+        reducen, sin cambio), coge la carta y aplícala. La Puerta cuesta el doble.
+    military:
+      title: Escudos
+      tag: Efecto
+      text: >
+        Cada Escudo mueve el medidor de Conflicto una casilla hacia la capital rival. Al entrar en una zona con
+        ficha Militar, se aplica (el rival pierde monedas) y la ficha sale del juego.
+    science:
+      title: Parejas científicas
+      tag: Efecto
+      text: Cada pareja de símbolos científicos idénticos te da una ficha de Progreso del tablero.
+    chamber:
+      title: Controlar una Cámara
+      tag: Agora
+      text: >
+        Con estrictamente más cubos que tu rival en una Cámara, coloca uno en su zona de control y aprovecha su
+        Decreto. Con empate, nadie la controla.

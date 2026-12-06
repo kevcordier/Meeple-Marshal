@@ -1,0 +1,198 @@
+name: 7 Wonders Duel
+description: >
+  Zwei rivalisierende Zivilisationen durchschreiten drei Zeitalter der Antike. Nehmt Karten aus einer gemeinsamen
+  Auslage, um Gebäude und Weltwunder zu errichten, und gewinnt, indem ihr die gegnerische Hauptstadt erobert,
+  sechs Wissenschaften meistert oder nach dem dritten Zeitalter die meisten Siegpunkte habt.
+  Von Antoine Bauza und Bruno Cathala (Repos Production, 2015).
+expansions:
+  7-wonders-duel-pantheon-2016: Pantheon
+  7-wonders-duel-agora-2020: Agora
+setup:
+  steps:
+    board:
+      title: Spielplan und Konflikt-Spielfigur
+      text: >
+        Legt den Spielplan an eine Seite des Tisches, zwischen die beiden Spieler. Stellt die Konflikt-Spielfigur
+        auf das neutrale Feld in der Mitte und legt die 4 Militär-Plättchen offen auf ihre Felder.
+    agora-military:
+      title: Militär-Plättchen aus Agora
+      text: Verwendet die 4 Militär-Plättchen aus Agora statt jener des Grundspiels.
+    progress:
+      title: Fortschritts-Plättchen
+      text: >
+        Mischt die Fortschritts-Plättchen (mit denen der verwendeten Erweiterungen) und legt **5** davon zufällig
+        und offen auf den Spielplan. Die übrigen kommen unbesehen zurück in die Schachtel.
+    coins:
+      title: Schatzkammer
+      text: Jeder Spieler nimmt **7 Münzen** aus der Bank.
+    senate:
+      title: Senat (Agora)
+      text: |
+        - Legt den Senat-Spielplan unten an den Hauptspielplan an.
+        - Mischt die 16 Dekret-Plättchen verdeckt, zieht 6 und legt je eines auf jede Dekret-Zone mit passendem
+          Symbol (offen oder verdeckt wie angegeben). Die anderen 10 kommen unbesehen zurück.
+        - Mischt die 16 Verschwörungskarten zu einem verdeckten Stapel.
+        - Jeder Spieler nimmt die **12 Einflusssteine** einer Farbe.
+    wonders:
+      title: Auswahl der Weltwunder
+      text: |
+        Mischt die Weltwunder (mit Pantheon kommen das Heiligtum und das göttliche Theater hinzu, mit Agora Curia
+        Julia und Knossos). Bestimmt einen Startspieler, dann:
+
+        1. Deckt 4 Weltwunder auf: der Startspieler nimmt 1, der zweite Spieler 2, der Startspieler das letzte.
+        2. Deckt 4 weitere auf: diesmal nimmt der **zweite** Spieler 1, der Startspieler 2, der zweite das letzte.
+
+        Jeder Spieler legt seine 4 Weltwunder links neben seinen Spielbereich.
+
+        **Erste Partie:** Überspringt die Auswahl. Spieler 1 nimmt die Pyramiden, den Großen Leuchtturm, den Tempel
+        der Artemis und die Statue des Zeus; Spieler 2 nimmt Circus Maximus, Piräus, Via Appia und den Koloss.
+    agora-wonders:
+      title: Agora-Weltwunder bei der Auswahl
+      text: >
+        Curia Julia und Knossos wirken schon bei der Auswahl: Curia Julia zieht 2 Verschwörungen (1 behalten, die
+        andere oben oder unter den Stapel); Knossos setzt 1 Einflussstein in eine beliebige Kammer.
+    decks:
+      title: Zeitalter-Stapel
+      text: >
+        Sortiert die Karten in die Stapel der Zeitalter I, II und III. Legt von **jedem 3 Karten** unbesehen in
+        die Schachtel. Zieht **3 Gilden** zufällig und mischt sie in den Stapel des dritten Zeitalters; die
+        übrigen Gilden kommen unbesehen zurück.
+    decks-pantheon:
+      title: Zeitalter-Stapel (Pantheon)
+      text: >
+        Sortiert die Karten in die Stapel der Zeitalter I, II und III und legt von **jedem 3 Karten** unbesehen in
+        die Schachtel. Die Gilden werden nicht verwendet: zieht stattdessen **3 Großtempel** zufällig und mischt
+        sie in den Stapel des dritten Zeitalters (die anderen 2 kommen unbesehen zurück).
+    senators:
+      title: Senatoren (Agora)
+      text: >
+        Mischt die 13 Senatorkarten und verteilt sie zufällig auf die Stapel: **5** ins erste, **5** ins zweite
+        und **3** ins dritte Zeitalter. Mischt jeden Stapel.
+    pantheon:
+      title: Pantheon
+      text: >
+        Legt den Pantheon-Spielplan oberhalb des Hauptspielplans aus. Sortiert die 15 Götter nach Mythologien,
+        mischt jede und legt 5 verdeckte Stapel über das Pantheon. Legt die 3 Opfergaben-Plättchen, die Tor-Karte,
+        das Schlangen-Plättchen und die Minerva-Spielfigur daneben.
+    structure:
+      title: Auslage des ersten Zeitalters
+      text: |
+        Mischt den Stapel des ersten Zeitalters und legt **20 Karten** als Pyramide aus, von oben nach unten:
+        2 offen, 3 verdeckt, 4 offen, 5 verdeckt, 6 offen. Jede Reihe überlappt die darüber. Der Startspieler
+        beginnt das erste Zeitalter.
+    structure-expansions:
+      title: Auslage des ersten Zeitalters (Erweiterungen)
+      text: >
+        Mischt den Stapel des ersten Zeitalters und legt die Auslage wie auf der Spielhilfe-Karte der Erweiterung
+        gezeigt (sie zeigt auch die Auslage, wenn Agora und Pantheon kombiniert werden). Der Startspieler beginnt
+        das erste Zeitalter.
+    mythology:
+      title: Mythologie-Plättchen
+      text: >
+        Mischt die 10 Mythologie-Plättchen verdeckt, legt **5** auf die markierten verdeckten Karten der Auslage
+        des ersten Zeitalters und deckt sie dann auf. Die anderen 5 kommen zurück in die Schachtel.
+score:
+  categories:
+    civilian: { label: Profanbauten, hint: "Punkte eurer blauen Karten" }
+    scientific: { label: Forschungsgebäude, hint: "Punkte eurer grünen Karten" }
+    commercial: { label: Handelsgebäude, hint: "Punkte eurer gelben Karten" }
+    guilds: { label: Gilden, hint: "Punkte eurer lila Karten, jede für die Stadt ihrer Wahl gewertet" }
+    wonders: { label: Weltwunder, hint: "Punkte der errichteten Weltwunder" }
+    progress: { label: Fortschritts-Plättchen, hint: "Landwirtschaft 4, Philosophie 7, Mathematik 3 je Plättchen (und Mystik mit Pantheon)" }
+    treasury: { label: Schatzkammer, hint: "1 Punkt je vollständige 3 Münzen" }
+    military: { label: Militär, hint: "0, 2, 5 oder 10 Punkte je nach Zone der Konflikt-Spielfigur auf der gegnerischen Seite" }
+    divinities: { label: Götter, hint: "Aphrodite 9, 1 je Münze, die noch auf Astarte liegt" }
+    grand-temples: { label: Großtempel, hint: "Anzahl errichteter Großtempel: 1 = 5, 2 = 12, 3 = 21 Punkte" }
+    senate: { label: Senat, hint: "Aufgedruckte Punkte der kontrollierten Kammern (je 1 bis 3)" }
+  tiebreakRule: >
+    Es gewinnt, wer mehr Punkte durch **Profanbauten** (blaue Karten) hat. Herrscht weiter Gleichstand, teilen
+    sich beide den Sieg.
+play:
+  turn:
+    conspiracy:
+      title: Verschwörung auslösen (optional)
+      text: Zu Beginn deines Zuges darfst du **eine** vorbereitete Verschwörung aufdecken und ausführen, dann spielst du normal weiter.
+    take-card:
+      title: Eine zugängliche Karte nehmen
+      text: >
+        Wähle eine Karte, die von keiner anderen, auch nicht teilweise, verdeckt wird, und spiele sie auf eine der
+        unten genannten Arten. Ab dem zweiten Zeitalter mit Pantheon darfst du stattdessen eine Karte des Pantheons
+        aktivieren.
+    reveal:
+      title: Neue Karten aufdecken
+      text: Decke jede verdeckte Karte auf, die nicht mehr überdeckt ist. Ein „Mache noch 1 Zug“-Effekt beginnt danach.
+    reveal-tokens:
+      title: Plättchen auf aufgedeckten Karten
+      text: >
+        Liegt ein Mythologie-Plättchen auf der aufgedeckten Karte: nimm es, ziehe die obersten 2 Götter dieser
+        Mythologie, lege einen verdeckt auf eine freie Fläche des Pantheons und den anderen zurück auf seinen
+        Stapel. Ein Opfergaben-Plättchen wird einfach behalten.
+    end-of-age:
+      title: Ende eines Zeitalters
+      text: >
+        Sind alle 20 Karten genommen, legt das nächste Zeitalter aus. Der Spieler, auf dessen Seite die
+        Konflikt-Spielfigur steht (steht sie in der Mitte: wer die letzte Karte nahm), bestimmt, wer beginnt. Ein
+        Extra-Zug durch die letzte Karte verfällt.
+    pantheon-age-two:
+      title: Zweites Zeitalter mit Pantheon
+      text: Legt das Tor auf die freie Fläche des Pantheons, deckt die Götter auf und legt die 3 Opfergaben-Plättchen auf die markierten Karten der Auslage.
+    supremacy:
+      title: Sofortiger Sieg
+      text: >
+        Du gewinnst sofort, wenn die Konflikt-Spielfigur die gegnerische Hauptstadt erreicht (**militärische
+        Überlegenheit**) oder du 6 verschiedene Forschungssymbole besitzt (**wissenschaftliche Überlegenheit**).
+    political-supremacy:
+      title: Politische Überlegenheit
+      text: Du gewinnst auch sofort, wenn du **alle 6 Kammern** des Senats kontrollierst.
+    final-scoring:
+      title: Nach dem dritten Zeitalter
+      text: Ohne Überlegenheitssieg geht es zum Wertungsblatt; die meisten Punkte gewinnen.
+  actions:
+    construct:
+      title: Gebäude errichten
+      tag: Karte
+      text: >
+        Bezahle die Kosten und lege es in deine Stadt. Fehlende Ressourcen kaufst du von der Bank für **2 + Anzahl
+        dieser Ressource, die die braunen und grauen Karten des Gegners produzieren**. Ein passendes Ketten-Symbol
+        macht es kostenlos.
+    discard:
+      title: Für Münzen abwerfen
+      tag: Karte
+      text: Wirf die Karte verdeckt ab und nimm **2 Münzen + 1 je gelber Karte** in deiner Stadt.
+    wonder:
+      title: Weltwunder errichten
+      tag: Karte
+      text: >
+        Bezahle die Kosten des Weltwunders und schiebe die Karte verdeckt darunter. Nur 7 Weltwunder werden pro
+        Partie errichtet: beim 7. kommt das letzte unerrichtete zurück in die Schachtel.
+    recruit:
+      title: Senator rekrutieren
+      tag: Karte
+      text: >
+        Zahle 1 Münze je Senator, den du schon besitzt. Politiker: 1 / 2 / 3 Senatsaktionen (Stein setzen oder
+        bewegen) bei 0–1 / 2–3 / 4+ blauen Karten, gesetzt in seinem Abschnitt. Verschwörer: setze 1 Stein
+        beliebig **oder** verschwöre dich (2 Verschwörungen ziehen, 1 behalten).
+    prepare-conspiracy:
+      title: Verschwörung vorbereiten
+      tag: Karte
+      text: Schiebe die Karte verdeckt halb unter eine deiner Verschwörungen. Kostenlos; dein Zug endet.
+    activate-divinity:
+      title: Karte des Pantheons aktivieren
+      tag: Pantheon
+      text: >
+        Ab dem zweiten Zeitalter, statt eine Karte zu nehmen: zahle die Kosten auf deiner Seite der Fläche
+        (Opfergaben senken sie, ohne Wechselgeld), nimm die Karte und führe sie aus. Das Tor kostet doppelt.
+    military:
+      title: Schilde
+      tag: Effekt
+      text: >
+        Jedes Schild bewegt die Konflikt-Spielfigur ein Feld Richtung gegnerischer Hauptstadt. Betritt sie eine
+        Zone mit Militär-Plättchen, wird es ausgeführt (der Gegner verliert Münzen) und verlässt das Spiel.
+    science:
+      title: Forschungspaare
+      tag: Effekt
+      text: Für jedes Paar gleicher Forschungssymbole nimmst du ein Fortschritts-Plättchen vom Spielplan.
+    chamber:
+      title: Kammer kontrollieren
+      tag: Agora
+      text: "Mehr Steine als der Gegner in einer Kammer: setze einen davon in ihre Kontrollzone und nutze ihr Dekret. Bei Gleichstand kontrolliert sie niemand."

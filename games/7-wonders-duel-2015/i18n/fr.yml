@@ -1,0 +1,197 @@
+name: 7 Wonders Duel
+description: >
+  Deux civilisations rivales traversent les trois Âges de l'Antiquité. Prenez des cartes dans une structure
+  commune pour bâtir vos Bâtiments et vos Merveilles, et l'emportez en écrasant la capitale adverse, en maîtrisant
+  six sciences, ou avec le plus de points de victoire à la fin de l'Âge III.
+  Par Antoine Bauza et Bruno Cathala (Repos Production, 2015).
+expansions:
+  7-wonders-duel-pantheon-2016: Pantheon
+  7-wonders-duel-agora-2020: Agora
+setup:
+  steps:
+    board:
+      title: Plateau et pion Conflit
+      text: >
+        Placez le plateau d'un côté de la table, entre les deux joueurs. Posez le pion Conflit sur la case neutre
+        centrale et les 4 jetons Militaire face visible sur leurs emplacements.
+    agora-military:
+      title: Jetons Militaire d'Agora
+      text: Utilisez les 4 jetons Militaire d'Agora à la place de ceux du jeu de base.
+    progress:
+      title: Jetons Progrès
+      text: >
+        Mélangez les jetons Progrès (avec ceux des extensions en jeu) et placez-en **5** au hasard, face visible,
+        sur le plateau. Remettez les autres dans la boîte sans les regarder.
+    coins:
+      title: Trésor
+      text: Chaque joueur prend **7 pièces** à la banque.
+    senate:
+      title: Sénat (Agora)
+      text: |
+        - Accolez le plateau Sénat sous le plateau principal.
+        - Mélangez les 16 jetons Décret face cachée, piochez-en 6 et placez-en un sur chaque zone Décret portant le
+          symbole correspondant (face visible ou cachée selon l'indication). Remettez les 10 autres sans les regarder.
+        - Mélangez les 16 cartes Complot en une pioche face cachée.
+        - Chaque joueur prend les **12 cubes Influence** d'une couleur.
+    wonders:
+      title: Sélection des Merveilles
+      text: |
+        Mélangez les Merveilles (ajoutez le Sanctuaire et le Théâtre Divin avec Pantheon, Curia Julia et Knossos avec
+        Agora). Désignez un premier joueur, puis :
+
+        1. Révélez 4 Merveilles : le premier joueur en prend 1, le second en prend 2, le premier prend la dernière.
+        2. Révélez-en 4 autres : cette fois le **second** joueur en prend 1, le premier en prend 2, le second prend
+           la dernière.
+
+        Chaque joueur aligne ses 4 Merveilles à gauche de son espace de jeu.
+
+        **Première partie :** passez la sélection. Le joueur 1 prend les Pyramides, le Grand Phare, le Temple
+        d'Artémis et la Statue de Zeus ; le joueur 2 prend le Circus Maximus, le Pirée, la Via Appia et le Colosse.
+    agora-wonders:
+      title: Merveilles d'Agora à la sélection
+      text: >
+        Curia Julia et Knossos agissent dès qu'elles sont choisies : Curia Julia pioche 2 Complots (gardez-en 1,
+        remettez l'autre sur ou sous la pioche) ; Knossos place 1 cube Influence dans la Chambre de votre choix.
+    decks:
+      title: Paquets des Âges
+      text: >
+        Triez les cartes en paquets d'Âge I, II et III. Remettez **3 cartes de chaque** dans la boîte sans les
+        regarder. Piochez **3 Guildes** au hasard et mélangez-les dans le paquet de l'Âge III ; remettez les autres
+        sans les regarder.
+    decks-pantheon:
+      title: Paquets des Âges (Pantheon)
+      text: >
+        Triez les cartes en paquets d'Âge I, II et III et remettez **3 cartes de chaque** dans la boîte sans les
+        regarder. Les Guildes ne sont pas utilisées : piochez à la place **3 Grands Temples** au hasard et
+        mélangez-les dans le paquet de l'Âge III (remettez les 2 autres sans les regarder).
+    senators:
+      title: Sénateurs (Agora)
+      text: >
+        Mélangez les 13 cartes Sénateur et ajoutez-les au hasard aux paquets : **5** à l'Âge I, **5** à l'Âge II et
+        **3** à l'Âge III. Mélangez chaque paquet.
+    pantheon:
+      title: Panthéon
+      text: >
+        Placez le plateau Panthéon au-dessus du plateau principal. Triez les 15 Divinités par Mythologie, mélangez
+        chaque groupe et formez 5 pioches face cachée au-dessus du Panthéon. Posez à côté les 3 jetons Offrande, la
+        carte Porte, le jeton Serpent et le pion Minerve.
+    structure:
+      title: Structure de l'Âge I
+      text: |
+        Mélangez le paquet de l'Âge I et disposez **20 cartes** en pyramide, de la rangée du haut vers le bas :
+        2 face visible, 3 face cachée, 4 face visible, 5 face cachée, 6 face visible. Chaque rangée chevauche celle
+        du dessus. Le premier joueur commence l'Âge I.
+    structure-expansions:
+      title: Structure de l'Âge I (extensions)
+      text: >
+        Mélangez le paquet de l'Âge I et disposez la structure comme indiqué sur l'aide de jeu de l'extension (elle
+        donne aussi la disposition quand Agora et Pantheon sont combinées). Le premier joueur commence l'Âge I.
+    mythology:
+      title: Jetons Mythologie
+      text: >
+        Mélangez les 10 jetons Mythologie face cachée, placez-en **5** sur les cartes face cachée marquées de la
+        structure de l'Âge I, puis retournez-les. Remettez les 5 autres dans la boîte.
+score:
+  categories:
+    civilian: { label: Bâtiments civils, hint: "Points de vos cartes bleues" }
+    scientific: { label: Bâtiments scientifiques, hint: "Points de vos cartes vertes" }
+    commercial: { label: Bâtiments commerciaux, hint: "Points de vos cartes jaunes" }
+    guilds: { label: Guildes, hint: "Points de vos cartes violettes, chacune comptée sur la cité de son choix" }
+    wonders: { label: Merveilles, hint: "Points des Merveilles que vous avez construites" }
+    progress: { label: Jetons Progrès, hint: "Agriculture 4, Philosophie 7, Mathématiques 3 par jeton (et Mysticisme avec Pantheon)" }
+    treasury: { label: Trésor, hint: "1 point par lot complet de 3 pièces" }
+    military: { label: Militaire, hint: "0, 2, 5 ou 10 points selon la zone où se trouve le pion Conflit, du côté adverse" }
+    divinities: { label: Divinités, hint: "Aphrodite 9, 1 par pièce restée sur Astarté" }
+    grand-temples: { label: Grands Temples, hint: "Nombre de Grands Temples construits : 1 = 5, 2 = 12, 3 = 21 points" }
+    senate: { label: Sénat, hint: "Points imprimés sur les Chambres que vous contrôlez (1 à 3 chacune)" }
+  tiebreakRule: >
+    Le joueur qui a le plus de points de **Bâtiments civils** (cartes bleues) l'emporte. En cas de nouvelle
+    égalité, la victoire est partagée.
+play:
+  turn:
+    conspiracy:
+      title: Déclencher un Complot (facultatif)
+      text: Au début de votre tour, vous pouvez révéler **un** Complot préparé et l'appliquer, puis jouer votre tour normalement.
+    take-card:
+      title: Prendre une carte accessible
+      text: >
+        Choisissez une carte qu'aucune autre ne recouvre, même partiellement, et jouez-la de l'une des façons
+        ci-dessous. À partir de l'Âge II avec Pantheon, vous pouvez activer une carte du Panthéon à la place.
+    reveal:
+      title: Révéler les nouvelles cartes
+      text: Retournez toute carte face cachée qui n'est plus recouverte. Un effet « Rejouer » commence votre nouveau tour après cela.
+    reveal-tokens:
+      title: Jetons sur les cartes révélées
+      text: >
+        Révéler une carte portant un jeton Mythologie : prenez-le, piochez les 2 premières Divinités de cette
+        Mythologie, placez-en une face cachée sur un emplacement libre du Panthéon et l'autre sur sa pioche. Un
+        jeton Offrande est simplement conservé.
+    end-of-age:
+      title: Fin d'un Âge
+      text: >
+        Une fois les 20 cartes prises, disposez l'Âge suivant. Le joueur du côté duquel se trouve le pion Conflit
+        (ou, s'il est au centre, celui qui a pris la dernière carte) choisit qui commence l'Âge suivant. Un effet
+        « Rejouer » obtenu sur la dernière carte est perdu.
+    pantheon-age-two:
+      title: Âge II avec Pantheon
+      text: Placez la Porte sur l'emplacement libre du Panthéon, révélez les Divinités, puis placez les 3 jetons Offrande sur les cartes marquées de la structure de l'Âge II.
+    supremacy:
+      title: Victoire immédiate
+      text: >
+        Vous gagnez aussitôt si le pion Conflit atteint la capitale adverse (**suprématie militaire**) ou si vous
+        réunissez 6 symboles scientifiques différents (**suprématie scientifique**).
+    political-supremacy:
+      title: Suprématie politique
+      text: Vous gagnez aussi aussitôt si vous contrôlez **les 6 Chambres** du Sénat.
+    final-scoring:
+      title: Après l'Âge III
+      text: Sans suprématie, passez à la feuille de score ; le plus de points l'emporte.
+  actions:
+    construct:
+      title: Construire le Bâtiment
+      tag: Carte
+      text: >
+        Payez son coût et ajoutez-le à votre cité. Les ressources manquantes s'achètent à la banque **2 + le nombre
+        de cette ressource produite par les cartes marron et grises adverses**. Un symbole de chaînage possédé la
+        rend gratuite.
+    discard:
+      title: Défausser pour des pièces
+      tag: Carte
+      text: Défaussez la carte face cachée et prenez **2 pièces + 1 par carte jaune** de votre cité.
+    wonder:
+      title: Construire une Merveille
+      tag: Carte
+      text: >
+        Payez le coût de la Merveille et glissez la carte face cachée dessous. Seules 7 Merveilles sont construites
+        par partie : à la 7e, la dernière non construite retourne dans la boîte.
+    recruit:
+      title: Recruter un Sénateur
+      tag: Carte
+      text: >
+        Payez 1 pièce par Sénateur déjà possédé. Politicien : 1 / 2 / 3 actions Sénat (placer ou déplacer un cube)
+        avec 0–1 / 2–3 / 4+ cartes bleues, en plaçant dans sa section. Conspirateur : placez 1 cube n'importe où
+        **ou** conspirez (piochez 2 Complots, gardez-en 1).
+    prepare-conspiracy:
+      title: Préparer un Complot
+      tag: Carte
+      text: Glissez la carte, face cachée, à moitié sous l'un de vos Complots. Gratuit ; votre tour se termine.
+    activate-divinity:
+      title: Activer une carte du Panthéon
+      tag: Panthéon
+      text: >
+        À partir de l'Âge II, au lieu de prendre une carte : payez le coût de votre côté de son emplacement (les
+        Offrandes le réduisent, sans rendu de monnaie), prenez la carte et appliquez-la. La Porte coûte le double.
+    military:
+      title: Boucliers
+      tag: Effet
+      text: >
+        Chaque bouclier avance le pion Conflit d'une case vers la capitale adverse. Entrer dans une zone portant un
+        jeton Militaire l'applique (l'adversaire perd des pièces) et le jeton quitte la partie.
+    science:
+      title: Paires scientifiques
+      tag: Effet
+      text: Chaque paire de symboles scientifiques identiques vous fait prendre un jeton Progrès sur le plateau.
+    chamber:
+      title: Contrôler une Chambre
+      tag: Agora
+      text: "Strictement plus de cubes que votre adversaire dans une Chambre : placez-en un dans sa zone de contrôle et profitez de son Décret. En cas d'égalité, personne ne la contrôle."

@@ -1,0 +1,98 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 3                  # three Ages
+rotateFirstPlayer: false   # the player with the weaker military picks who starts the next Age
+
+turn:
+  - id: conspiracy
+    title: Trigger a Conspiracy (optional)
+    text: At the start of your turn, you may reveal **one** prepared Conspiracy and apply it, then play your turn as usual.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+  - id: take-card
+    title: Take an accessible card
+    text: >
+      Pick a card that no other card covers, even partly, and play it in one of the ways listed below.
+      From Age II with Pantheon, you may activate a Pantheon card instead of taking a card.
+  - id: reveal
+    title: Reveal new cards
+    text: Turn face up any face-down card that is no longer covered. A "play again" effect starts your new turn after this.
+  - id: reveal-tokens
+    title: Tokens on revealed cards
+    text: >
+      Revealing a card carrying a Mythology token: take it, draw the top 2 Divinities of that Mythology, place one
+      face down on a free Pantheon space and the other back on top of its deck. An Offering token is simply kept.
+    when: { expansion: 7-wonders-duel-pantheon-2016 }
+  - id: end-of-age
+    title: End of an Age
+    text: >
+      Once all 20 cards are taken, lay out the next Age. The player whose side the Conflict pawn is on (or, if it
+      is in the middle, the player who took the last card) chooses who starts the next Age. A replay effect earned
+      on the last card is lost.
+  - id: pantheon-age-two
+    title: Age II with Pantheon
+    text: Put the Gate on the empty Pantheon space, reveal the Divinities, then place the 3 Offering tokens on the marked cards of the Age II structure.
+    when: { expansion: 7-wonders-duel-pantheon-2016 }
+  - id: supremacy
+    title: Instant victory
+    text: >
+      You win at once if the Conflict pawn reaches your opponent's capital (**Military Supremacy**) or if you own
+      6 different scientific symbols (**Scientific Supremacy**).
+  - id: political-supremacy
+    title: Political Supremacy
+    text: You also win at once if you control **all 6 Chambers** of the Senate.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+  - id: final-scoring
+    title: After Age III
+    text: Without a supremacy, move on to the score sheet; the most points wins.
+
+actions:
+  - id: construct
+    title: Construct the Building
+    tag: Card
+    text: >
+      Pay its cost and add it to your city. Missing resources are bought from the bank at **2 + the number of that
+      resource produced by your opponent's brown and grey cards**. A chain symbol you own makes it free.
+  - id: discard
+    title: Discard for coins
+    tag: Card
+    text: Discard the card face down and take **2 coins + 1 per yellow card** in your city.
+  - id: wonder
+    title: Construct a Wonder
+    tag: Card
+    text: >
+      Pay the Wonder's cost and tuck the card face down under it. Only 7 Wonders are built per game: when the 7th
+      is built, the last unbuilt one goes back to the box.
+  - id: recruit
+    title: Recruit a Senator
+    tag: Card
+    when: { expansion: 7-wonders-duel-agora-2020 }
+    text: >
+      Pay 1 coin per Senator you already own. Politician: 1 / 2 / 3 Senate actions (place or move a cube) with
+      0–1 / 2–3 / 4+ blue cards, placing in its section. Conspirator: place 1 cube anywhere **or** conspire (draw 2
+      Conspiracies, keep 1).
+  - id: prepare-conspiracy
+    title: Prepare a Conspiracy
+    tag: Card
+    when: { expansion: 7-wonders-duel-agora-2020 }
+    text: Tuck the card, face down, half under one of your Conspiracies. Free; your turn ends.
+  - id: activate-divinity
+    title: Activate a Pantheon card
+    tag: Pantheon
+    when: { expansion: 7-wonders-duel-pantheon-2016 }
+    text: >
+      From Age II, instead of taking a card: pay the cost on your side of its space (Offerings reduce it, no
+      change given), take the card and apply it. The Gate costs double.
+  - id: military
+    title: Shields
+    tag: Effect
+    text: >
+      Each shield moves the Conflict pawn one space toward the enemy capital. Entering a zone with a Military
+      token applies it (the opponent loses coins) and the token leaves the game.
+  - id: science
+    title: Science pairs
+    tag: Effect
+    text: Each pair of identical scientific symbols lets you take one Progress token from the board.
+  - id: chamber
+    title: Control a Chamber
+    tag: Agora
+    when: { expansion: 7-wonders-duel-agora-2020 }
+    text: "Strictly more cubes than your opponent in a Chamber: move one to its Control zone and enjoy its Decree. A tie means no control."

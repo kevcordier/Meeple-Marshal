@@ -1,0 +1,6 @@
+[data-game='7-wonders-duel-2015'] {
+  --game-accent: #5c2a0e;           /* dark bronze of the box art */
+  --game-accent-contrast: #fdf3d8;
+  --game-surface: #f7efdc;          /* sun-bleached papyrus */
+  --game-font-title: 'Trajan Pro', 'Cinzel', 'Georgia', 'Times New Roman', serif;
+}

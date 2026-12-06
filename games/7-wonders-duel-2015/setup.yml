@@ -1,0 +1,103 @@
+steps:
+  - id: board
+    title: Board and Conflict pawn
+    text: >
+      Place the board on one side of the table, between the two players. Put the Conflict pawn on the neutral
+      space in the middle and the 4 Military tokens face up on their spaces.
+
+  - id: agora-military
+    title: Agora Military tokens
+    text: Use the 4 Military tokens from Agora instead of the base game ones.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+
+  - id: progress
+    title: Progress tokens
+    text: >
+      Shuffle the Progress tokens (with those of the expansions in play) and place **5** of them at random, face
+      up, on the board. Return the others to the box without looking at them.
+
+  - id: coins
+    title: Treasury
+    text: Each player takes **7 coins** from the bank.
+
+  - id: senate
+    title: Senate (Agora)
+    text: |
+      - Fit the Senate board under the main board.
+      - Shuffle the 16 Decree tokens face down, draw 6 and place one on each Decree zone with the matching symbol
+        (face up or face down as marked). Return the other 10 unseen.
+      - Shuffle the 16 Conspiracy cards into a face-down deck.
+      - Each player takes the **12 Influence cubes** of one colour.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+
+  - id: wonders
+    title: Wonders draft
+    text: |
+      Shuffle the Wonders (add Sanctuary and Divine Theater with Pantheon, Curia Julia and Knossos with Agora).
+      Choose a first player, then:
+
+      1. Reveal 4 Wonders: the first player takes 1, the second player takes 2, the first player takes the last.
+      2. Reveal 4 more: this time the **second** player takes 1, the first takes 2, the second takes the last.
+
+      Each player lines up their 4 Wonders to the left of their play area.
+
+      **First game:** skip the draft. Player 1 takes the Pyramids, the Great Lighthouse, the Temple of Artemis and
+      the Statue of Zeus; player 2 takes the Circus Maximus, Piraeus, the Appian Way and the Colossus.
+
+  - id: agora-wonders
+    title: Agora Wonders when chosen
+    text: >
+      Curia Julia and Knossos act as soon as they are chosen: Curia Julia draws 2 Conspiracies (keep 1, put the
+      other on top or bottom of the deck); Knossos places 1 Influence cube in any Chamber.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+
+  - id: decks
+    title: Age decks
+    text: >
+      Sort the cards into the Age I, II and III decks. Return **3 cards from each** to the box unseen. Draw
+      **3 Guild cards** at random and shuffle them into the Age III deck; return the other Guilds unseen.
+    when: { withoutExpansion: 7-wonders-duel-pantheon-2016 }
+
+  - id: decks-pantheon
+    title: Age decks (Pantheon)
+    text: >
+      Sort the cards into the Age I, II and III decks and return **3 cards from each** to the box unseen. The
+      Guilds are not used: instead, draw **3 Grand Temples** at random and shuffle them into the Age III deck
+      (return the other 2 unseen). Keep the Age III deck aside until Age III.
+    when: { expansion: 7-wonders-duel-pantheon-2016 }
+
+  - id: senators
+    title: Senators (Agora)
+    text: >
+      Shuffle the 13 Senator cards and add them at random to the Age decks: **5** to Age I, **5** to Age II and
+      **3** to Age III. Shuffle each deck.
+    when: { expansion: 7-wonders-duel-agora-2020 }
+
+  - id: pantheon
+    title: Pantheon
+    text: >
+      Place the Pantheon board above the main board. Sort the 15 Divinities by Mythology, shuffle each set and
+      lay out 5 face-down decks above the Pantheon. Put the 3 Offering tokens, the Gate card, the Snake token and
+      the Minerva pawn next to it.
+    when: { expansion: 7-wonders-duel-pantheon-2016 }
+
+  - id: structure
+    title: Age I card structure
+    text: |
+      Shuffle the Age I deck and lay out **20 cards** as a pyramid, from the top row down: 2 face up, 3 face down,
+      4 face up, 5 face down, 6 face up. Each row overlaps the one above it. The first player starts Age I.
+    when: { withoutExpansion: [7-wonders-duel-pantheon-2016, 7-wonders-duel-agora-2020] }
+
+  - id: structure-expansions
+    title: Age I card structure (expansions)
+    text: >
+      Shuffle the Age I deck and lay out the structure as shown on the expansion's Player Aid card (it also gives
+      the layout when Agora and Pantheon are combined). The first player starts Age I.
+    when: { expansion: [7-wonders-duel-pantheon-2016, 7-wonders-duel-agora-2020] }
+
+  - id: mythology
+    title: Mythology tokens
+    text: >
+      Shuffle the 10 Mythology tokens face down, place **5** on the marked face-down cards of the Age I structure,
+      then turn them face up. Return the other 5 to the box.
+    when: { expansion: 7-wonders-duel-pantheon-2016 }

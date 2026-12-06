@@ -1,0 +1,23 @@
+# Follows the rows of the official score pad (civilian victory only: a Military, Scientific or Political
+# Supremacy ends the game at once and wins it whatever the score).
+categories:
+  - { id: civilian, label: Civilian buildings, hint: "Points on your blue cards" }
+  - { id: scientific, label: Scientific buildings, hint: "Points on your green cards" }
+  - { id: commercial, label: Commercial buildings, hint: "Points on your yellow cards" }
+  - { id: guilds, label: Guilds, hint: "Points from your purple cards, each scored on the city of its choice" }
+  - { id: wonders, label: Wonders, hint: "Points on the Wonders you built" }
+  - { id: progress, label: Progress tokens, hint: "Agriculture 4, Philosophy 7, Mathematics 3 per token (and Mysticism with Pantheon)" }
+  - { id: treasury, label: Treasury, hint: "1 point per full set of 3 coins" }
+  - { id: military, label: Military, hint: "0, 2, 5 or 10 points depending on the zone of the Conflict pawn on your opponent's side" }
+  - { id: divinities, label: Divinities, expansion: 7-wonders-duel-pantheon-2016, hint: "Aphrodite 9, 1 per coin left on Astarte" }
+  - id: grand-temples
+    label: Grand Temples
+    expansion: 7-wonders-duel-pantheon-2016
+    hint: "Number of Grand Temples you built: 1 = 5, 2 = 12, 3 = 21 points"
+    table: { "0": 0, "1": 5, "2": 12, "3": 21 }
+  - { id: senate, label: Senate, expansion: 7-wonders-duel-agora-2020, hint: "Points printed on the Chambers you control (1 to 3 each)" }
+tiebreakers: [civilian]
+tiebreakRule: >
+  The player with the most points from **Civilian buildings** (blue cards) wins. If that is also tied, the
+  victory is shared.
+lowestWins: false
