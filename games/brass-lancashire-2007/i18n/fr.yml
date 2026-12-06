@@ -1,0 +1,141 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Terminology from the official French rulebook (Roxley, 2018-07-11).
+name: "Brass: Lancashire"
+description: >
+  Bâtissez un empire industriel dans le Lancashire pendant la révolution
+  industrielle. Au fil de la Période des canaux puis de la Période des chemins
+  de fer, étendez canaux et voies ferrées, construisez filatures de coton,
+  mines de charbon, usines sidérurgiques, chantiers navals et ports, et vendez
+  votre coton ici ou outre-mer. Un jeu de stratégie économique pour 2 à 4
+  joueurs. De Martin Wallace (première édition 2007 ; édition Roxley 2018).
+setup:
+  steps:
+    board:
+      title: Plateau central
+      text: >
+        Placez le plateau au centre de la table, côté **carte complète** visible (utilisé quel que soit le nombre de
+        joueurs). L'autre côté ne sert qu'à la variante de la communauté pour 2 joueurs.
+    cards-2p:
+      title: Retirer des cartes et des tuiles (2 joueurs)
+      text: >
+        Remettez dans la boîte toutes les cartes et toutes les tuiles Marché extérieur du coton qui n'indiquent pas
+        le nombre **2 joueurs** (coin inférieur droit des cartes, partie gauche des tuiles), ainsi que les 2 cartes
+        portant une icône spéciale. Les cartes Lieu bleues et turquoise ne sont pas dans la pioche, mais on peut
+        toujours construire dans ces lieux.
+    cards-3p:
+      title: Retirer des cartes et des tuiles (3 joueurs)
+      text: >
+        Remettez dans la boîte toutes les cartes et toutes les tuiles Marché extérieur du coton qui n'indiquent pas
+        le nombre **3 joueurs** (coin inférieur droit des cartes, partie gauche des tuiles), ainsi que les 2 cartes
+        portant une icône spéciale. Les cartes Lieu turquoise ne sont pas dans la pioche, mais on peut toujours
+        construire dans ces lieux.
+    cards-4p:
+      title: Retirer des cartes et des tuiles (4 joueurs)
+      text: >
+        Remettez dans la boîte toutes les cartes et toutes les tuiles Marché extérieur du coton qui n'indiquent pas
+        le nombre **4 joueurs**, ainsi que les 2 cartes portant une icône spéciale. Toutes les cartes Lieu sont dans
+        la pioche.
+    draw-deck:
+      title: Pioche et tuile Stephenson/Rothschild
+      text: >
+        Mélangez les cartes restantes, face cachée, sur l'emplacement de la pioche. Glissez la tuile
+        Stephenson/Rothschild, face **Fusée de Stephenson** visible, près du bas de la pioche de sorte qu'il reste
+        **1 carte par joueur** dessous. Ces cartes ne servent pas pendant la Période des canaux.
+    cotton-market:
+      title: Marché extérieur du coton
+      text: >
+        Mélangez les tuiles Marché extérieur du coton restantes, face cachée, sur leur emplacement, et placez le
+        marqueur du Marché extérieur du coton sur la **case supérieure** de sa piste.
+    markets:
+      title: Marchés du charbon et du fer
+      text: >
+        Placez **1 cube noir sur chaque case** du Marché du charbon et **1 cube orange sur chaque case** du Marché du
+        fer. Les autres cubes forment la réserve (illimitée) et l'argent forme la banque.
+    player-mats:
+      title: Joueurs
+      text: >
+        Chaque joueur prend un plateau de joueur, **30 £**, une tuile Personnage ainsi que les 14 tuiles Liaison et
+        les tuiles Industrie de sa couleur. Empilez filatures de coton, ports, chantiers navals, usines sidérurgiques
+        et mines de charbon sur leurs emplacements, niveau le plus bas au-dessus, la face à moitié noire cachée.
+        Placez votre marqueur de PV sur **0** et votre marqueur de Revenu sur la case **10** de la piste Progression.
+    hands:
+      title: Mains de départ
+      text: >
+        Chaque joueur pioche **8 cartes**, qu'il garde secrètes en main, et garde de la place pour sa défausse.
+    turn-order:
+      title: Ordre du tour
+      text: >
+        Mélangez les tuiles Personnage et placez-les dans un ordre aléatoire sur la piste Ordre de la manche. La
+        Période des canaux commence.
+score:
+  categories:
+    victory-points: { label: Points de victoire, hint: "Position finale de votre marqueur sur la piste Progression (ajoutez 100 par tour complet)" }
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui a le **niveau de revenu** le plus élevé l'emporte. Toujours à égalité :
+    celui qui a le plus d'**argent** restant l'emporte. Toujours à égalité : match nul entre ces joueurs.
+play:
+  turn:
+    actions:
+      title: 1. Effectuez vos actions
+      text: >
+        Dans l'ordre du tour, effectuez **2 actions** (seulement **1** lors de la toute première manche de la
+        Période des canaux). Défaussez 1 carte par action ; la même action peut être effectuée deux fois. Placez
+        l'argent dépensé sur votre tuile Personnage, puis repiochez jusqu'à 8 cartes. Une fois la pioche épuisée,
+        les mains diminuent à chaque manche.
+    turn-order:
+      title: 2. Nouvel ordre du tour
+      text: >
+        Le joueur qui a le moins dépensé joue en premier à la manche suivante, celui qui a le plus dépensé joue en
+        dernier (en cas d'égalité, l'ordre relatif est conservé). Remettez l'argent des tuiles Personnage à la
+        banque.
+    income:
+      title: 3. Revenu
+      text: >
+        Chacun touche son niveau de revenu (s'il est négatif, payez-le). Si vous ne pouvez pas payer, retirez du
+        plateau des tuiles Industrie à vous pour la moitié de leur coût (arrondie à l'inférieur), puis perdez 1 PV
+        par livre encore manquante. Pas de revenu après la dernière manche de la partie.
+    loans-end:
+      title: Derniers emprunts (Période des chemins de fer)
+      text: >
+        Quand la tuile Stephenson/Rothschild apparaît (face Nathan Rothschild), la manche suivante est la dernière
+        où l'on peut emprunter. Ensuite, retournez la tuile côté Fusée de Stephenson : plus aucun emprunt jusqu'à la
+        fin de la partie.
+    era-end:
+      title: Fin d'une Période
+      text: >
+        Quand toutes les mains sont vides : comptez les liaisons (1 PV par icône de liaison des lieux adjacents),
+        puis les tuiles Industrie retournées. Après la Période des canaux, retirez du plateau les tuiles de niveau 1,
+        réinitialisez le Marché extérieur du coton, mélangez les cartes sous la tuile et toutes les défausses en une
+        nouvelle pioche, piochez 8 cartes chacun et replacez la tuile avec 2 cartes par joueur dessous. Après la
+        Période des chemins de fer, gagnez 1 PV par tranche de 10 £.
+  actions:
+    build:
+      title: Construction
+      text: >
+        Carte Lieu : construisez dans ce lieu. Carte Industrie : construisez cette industrie dans votre réseau.
+        Payez le coût indiqué sur votre plateau, consommez charbon et fer, prenez la tuile la plus basse. Défausser
+        2 cartes quelconques (vos deux actions) vaut n'importe quelle carte Lieu. Période des canaux : une tuile par
+        lieu et par joueur.
+    network:
+      title: Réseau
+      text: >
+        Placez une liaison adjacente à votre réseau. Période des canaux : 1 canal pour 3 £. Période des chemins de
+        fer : 1 voie ferrée pour 5 £, ou 2 pour 15 £ ; chaque voie ferrée consomme 1 charbon.
+    develop:
+      title: Développement
+      text: Retirez de votre plateau 1 ou 2 tuiles de plus bas niveau, en consommant 1 fer pour chacune.
+    sell:
+      title: Vente
+      text: >
+        Pour chaque filature de coton non retournée choisie, retournez un port non retourné relié à elle, ou vendez
+        sur le Marché extérieur du coton via une icône commerce reliée (retournez la tuile suivante et déplacez le
+        marqueur). Retournez ensuite la filature et faites progresser votre revenu. La vente s'arrête si le marqueur
+        atteint le X.
+    loan:
+      title: Emprunt
+      text: >
+        Prenez 10 £, 20 £ ou 30 £ et reculez votre marqueur de Revenu de 1, 2 ou 3 niveaux de revenu (pas en
+        dessous du niveau −10). Interdit une fois la pioche épuisée en Période des chemins de fer.
+    pass:
+      title: Passer
+      text: Défaussez une carte et ne faites rien.

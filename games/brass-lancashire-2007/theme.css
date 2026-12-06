@@ -1,0 +1,6 @@
+[data-game='brass-lancashire-2007'] {
+  --game-accent: #1f3f5b;           /* Lancashire mill-town slate blue */
+  --game-accent-contrast: #f6efe1;
+  --game-surface: #ede6d8;          /* worn rulebook paper */
+  --game-font-title: 'Baskerville', 'Georgia', 'Times New Roman', serif;
+}

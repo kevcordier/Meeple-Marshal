@@ -1,0 +1,26 @@
+name: "Brass: Lancashire"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 28720
+players: { min: 2, max: 4 }   # no official solo mode
+duration: { min: 60, max: 120 }
+age: 14
+solo: false
+complexity: hard   # light | medium | hard (rule of thumb in games/README.md)
+melodiceUrl: null
+website: https://roxley.com/products/brass-lancashire
+description: >
+  Grow an industrial empire in Lancashire during the Industrial Revolution.
+  Across the Canal Era and the Rail Era, extend your canals and railways,
+  build cotton mills, coal mines, iron works, shipyards and ports, and sell
+  cotton at home and abroad. An economic strategy game for 2 to 4 players.
+  By Martin Wallace (first published 2007; Roxley edition 2018).
+# Facts from the Roxley rulebook credits (v2018.11); the BGG credits page was not checked.
+# Publishers left out: the original 2007 publisher could not be verified from the rulebooks.
+released: 2007
+designers: [Martin Wallace]
+developers: [Gavan Brown, Matt Tolman]
+artists: [David Forest, Lina Cossette, Damien Mammoliti, Gavan Brown, Gui Landgraf]
+tags: [economic, strategy, historical, hand-management, route-building, tile-placement]
+relations: []
+# No published expansion. Rules source: Roxley rulebook v2018.11 (EN) and its French translation (2018-07-11).
+expansions: []

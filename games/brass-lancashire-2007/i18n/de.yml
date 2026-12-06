@@ -1,0 +1,134 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Brass: Lancashire"
+description: >
+  Baue während der Industriellen Revolution ein Industrieimperium in Lancashire
+  auf. Erweitere in der Kanal-Ära und der Eisenbahn-Ära Kanäle und Schienen,
+  baue Baumwollspinnereien, Kohleminen, Eisenhütten, Werften und Häfen und
+  verkaufe Baumwolle im In- und Ausland. Ein Wirtschaftsstrategiespiel für
+  2 bis 4 Personen. Von Martin Wallace (Erstausgabe 2007; Roxley-Ausgabe 2018).
+setup:
+  steps:
+    board:
+      title: Spielplan
+      text: >
+        Lege den Spielplan mit der Seite **vollständige Karte** nach oben in die Tischmitte (für jede Personenzahl).
+        Die Alternativkarte dient nur der 2-Personen-Variante der Community.
+    cards-2p:
+      title: Karten und Plättchen entfernen (2 Personen)
+      text: >
+        Lege alle Karten und alle Plättchen des Baumwoll-Überseemarkts, die nicht die Personenzahl **2** zeigen
+        (rechte untere Ecke der Karten, linke Seite der Plättchen), sowie die 2 Karten mit einem Sondersymbol in die
+        Schachtel zurück. Die blauen und türkisen Ortskarten sind nicht im Stapel, an diesen Orten darf aber
+        trotzdem gebaut werden.
+    cards-3p:
+      title: Karten und Plättchen entfernen (3 Personen)
+      text: >
+        Lege alle Karten und alle Plättchen des Baumwoll-Überseemarkts, die nicht die Personenzahl **3** zeigen
+        (rechte untere Ecke der Karten, linke Seite der Plättchen), sowie die 2 Karten mit einem Sondersymbol in die
+        Schachtel zurück. Die türkisen Ortskarten sind nicht im Stapel, an diesen Orten darf aber trotzdem gebaut
+        werden.
+    cards-4p:
+      title: Karten und Plättchen entfernen (4 Personen)
+      text: >
+        Lege alle Karten und alle Plättchen des Baumwoll-Überseemarkts, die nicht die Personenzahl **4** zeigen,
+        sowie die 2 Karten mit einem Sondersymbol in die Schachtel zurück. Alle Ortskarten sind im Stapel.
+    draw-deck:
+      title: Nachziehstapel und Stapelplättchen
+      text: >
+        Mische die übrigen Karten verdeckt auf den Kartenbereich. Schiebe das Stapelplättchen mit der Seite
+        **Stephensons Rocket** nach oben so weit unten in den Stapel, dass **1 Karte pro Person** darunter liegt.
+        Diese Karten werden in der Kanal-Ära nicht benutzt.
+    cotton-market:
+      title: Baumwoll-Überseemarkt
+      text: >
+        Mische die übrigen Plättchen des Baumwoll-Überseemarkts verdeckt auf ihren Bereich und setze den Marker des
+        Baumwoll-Überseemarkts auf das **oberste Feld** seiner Leiste.
+    markets:
+      title: Kohle- und Eisenmarkt
+      text: >
+        Lege **1 schwarzen Würfel auf jedes Feld** des Kohlemarkts und **1 orangen Würfel auf jedes Feld** des
+        Eisenmarkts. Die übrigen Würfel bilden den (unbegrenzten) allgemeinen Vorrat, das Geld bildet die Bank.
+    player-mats:
+      title: Mitspielende
+      text: >
+        Alle nehmen ein Spielertableau, **£30**, ein Charakterplättchen sowie die 14 Verbindungsplättchen und die
+        Industrieplättchen ihrer Farbe. Staple Spinnereien, Häfen, Werften, Eisenhütten und Kohleminen auf ihre
+        Felder, niedrigste Stufe oben, die halb schwarze Seite nach unten. Setze deinen Siegpunktmarker auf **0** und
+        deinen Einkommensmarker auf Feld **10** der Fortschrittsleiste.
+    hands:
+      title: Starthand
+      text: >
+        Alle ziehen **8 Karten** als geheime Hand und lassen Platz für einen Ablagestapel.
+    turn-order:
+      title: Spielreihenfolge
+      text: >
+        Mische die Charakterplättchen und lege sie in zufälliger Reihenfolge auf die Reihenfolgeleiste. Die
+        Kanal-Ära beginnt.
+score:
+  categories:
+    victory-points: { label: Siegpunkte, hint: "Endposition deines Markers auf der Fortschrittsleiste (plus 100 pro vollständiger Runde)" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die höchste **Einkommensstufe** hat. Weiterhin Gleichstand: Es gewinnt, wer am meisten
+    **Geld** übrig hat. Weiterhin Gleichstand: Unentschieden zwischen diesen Personen.
+play:
+  turn:
+    actions:
+      title: 1. Aktionen ausführen
+      text: >
+        In Spielreihenfolge führst du **2 Aktionen** aus (nur **1** in der allerersten Runde der Kanal-Ära). Wirf pro
+        Aktion 1 Karte ab; dieselbe Aktion darf zweimal gewählt werden. Lege ausgegebenes Geld auf dein
+        Charakterplättchen und ziehe danach auf 8 Karten nach. Ist der Stapel leer, schrumpfen die Hände jede Runde.
+    turn-order:
+      title: 2. Neue Spielreihenfolge
+      text: >
+        Wer am wenigsten ausgegeben hat, beginnt die nächste Runde, wer am meisten ausgegeben hat, ist zuletzt dran
+        (bei Gleichstand bleibt die Reihenfolge). Lege das Geld von den Charakterplättchen zurück in die Bank.
+    income:
+      title: 3. Einkommen
+      text: >
+        Alle erhalten ihre Einkommensstufe (bei negativer Stufe zahlst du sie). Kannst du nicht zahlen, entferne
+        eigene Industrieplättchen vom Plan für die Hälfte ihrer Kosten (abgerundet), danach verlierst du 1 SP pro
+        fehlendem £1. Nach der letzten Runde des Spiels gibt es kein Einkommen.
+    loans-end:
+      title: Letzte Kredite (Eisenbahn-Ära)
+      text: >
+        Taucht das Stapelplättchen auf (Seite Nathan Rothschild), ist die nächste Runde die letzte, in der Kredite
+        erlaubt sind. Danach drehst du es auf Stephensons Rocket: bis Spielende keine Kredite mehr.
+    era-end:
+      title: Ende einer Ära
+      text: >
+        Wenn alle Hände leer sind: Werte Verbindungen (1 SP pro Verbindungssymbol in den angrenzenden Orten), dann
+        umgedrehte Industrieplättchen. Nach der Kanal-Ära: Entferne Stufe-1-Plättchen vom Plan, setze den
+        Baumwoll-Überseemarkt zurück, mische die Karten unter dem Plättchen mit allen Ablagestapeln zu einem neuen
+        Stapel, alle ziehen 8 Karten, und lege das Plättchen mit 2 Karten pro Person darunter zurück. Nach der
+        Eisenbahn-Ära: 1 SP pro £10.
+  actions:
+    build:
+      title: Bauen
+      text: >
+        Ortskarte: Baue an diesem Ort. Industriekarte: Baue diese Industrie in deinem Netzwerk. Zahle die Kosten vom
+        Tableau, verbrauche Kohle und Eisen, nimm das niedrigste Plättchen. 2 beliebige Karten (beide Aktionen)
+        gelten als beliebige Ortskarte. Kanal-Ära: ein Plättchen pro Ort und Person.
+    network:
+      title: Netzwerk
+      text: >
+        Lege eine Verbindung angrenzend an dein Netzwerk. Kanal-Ära: 1 Kanal für £3. Eisenbahn-Ära: 1 Schiene für
+        £5 oder 2 für £15; jede Schiene verbraucht 1 Kohle.
+    develop:
+      title: Entwickeln
+      text: Entferne 1 oder 2 Plättchen der niedrigsten Stufe von deinem Tableau und verbrauche je 1 Eisen.
+    sell:
+      title: Verkaufen
+      text: >
+        Für jede gewählte nicht umgedrehte Spinnerei: Drehe einen damit verbundenen, nicht umgedrehten Hafen um,
+        oder verkaufe über ein verbundenes Handelssymbol an den Baumwoll-Überseemarkt (nächstes Plättchen aufdecken,
+        Marker bewegen). Drehe dann die Spinnerei um und erhöhe dein Einkommen. Erreicht der Marker das X, endet
+        der Verkauf.
+    loan:
+      title: Kredit aufnehmen
+      text: >
+        Nimm £10, £20 oder £30 und setze deinen Einkommensmarker 1, 2 oder 3 Einkommensstufen zurück (nicht unter
+        Stufe −10). Nicht mehr erlaubt, sobald der Stapel in der Eisenbahn-Ära leer ist.
+    pass:
+      title: Passen
+      text: Wirf eine Karte ab und tue nichts.

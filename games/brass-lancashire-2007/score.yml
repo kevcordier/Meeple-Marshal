@@ -1,0 +1,8 @@
+# Brass: Lancashire has no score pad: Victory Points are tracked on the Progress track.
+# Only the final Victory Points are recorded at the end of the game.
+categories:
+  - { id: victory-points, label: Victory Points, hint: "Final position of your marker on the Progress track (add 100 per full lap)" }
+tiebreakRule: >
+  The tied player with the highest **income level** wins. Still tied: the one with the most **money** left wins.
+  Still tied: the players draw.
+lowestWins: false

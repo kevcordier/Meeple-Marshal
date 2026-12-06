@@ -1,0 +1,65 @@
+# Game aids shown on the "Play" page while a game is in progress.
+# Each era lasts 10 rounds with 2 players, 9 with 3 and 8 with 4: the number depends on the player count,
+# so `rounds` is left out.
+rotateFirstPlayer: false   # turn order is set each round by the money spent (least spent plays first)
+
+turn:
+  - id: actions
+    title: 1. Take your actions
+    text: >
+      In turn order, take **2 actions** (only **1** in the very first round of the Canal Era). Discard 1 card per
+      action; the same action may be taken twice. Put the money you spend on your Character tile, then draw back up
+      to 8 cards. Once the deck is empty, hands shrink each round.
+  - id: turn-order
+    title: 2. New turn order
+    text: >
+      The player who spent the least goes first next round, the biggest spender last (ties keep their order).
+      Return the money on the Character tiles to the bank.
+  - id: income
+    title: 3. Income
+    text: >
+      Everyone collects their income level (negative: pay it). If you cannot pay, remove your industry tiles from
+      the board for half their cost (rounded down), then lose 1 VP per £1 still missing. No income after the last
+      round of the game.
+  - id: loans-end
+    title: Last chance for loans (Rail Era)
+    text: >
+      When the Deck tile shows up (Nathan Rothschild side), the next round is the last one in which loans are
+      allowed. After it, flip the tile to Stephenson's Rocket: no more loans for the rest of the game.
+  - id: era-end
+    title: End of an era
+    text: >
+      When all hands are empty: score links (1 VP per link icon in the adjacent locations), then flipped industry
+      tiles. After the Canal Era, remove level 1 tiles from the board, reset the Distant Cotton Market, shuffle the
+      cards under the Deck tile and every discard into a new deck, draw 8 cards each and put the Deck tile back with
+      2 cards per player under it. After the Rail Era, score 1 VP per £10.
+
+actions:
+  - id: build
+    title: Build
+    text: >
+      Location card: build in that location. Industry card: build that industry in your network. Pay the mat cost,
+      consume coal and iron, take the lowest tile. Discarding any 2 cards (both actions) counts as any Location card.
+      Canal Era: one tile per location per player.
+  - id: network
+    title: Network
+    text: >
+      Place a link next to your network. Canal Era: 1 canal for £3. Rail Era: 1 rail for £5, or 2 rails for £15;
+      each rail consumes 1 coal.
+  - id: develop
+    title: Develop
+    text: Remove 1 or 2 lowest-level tiles from your mat, consuming 1 iron each.
+  - id: sell
+    title: Sell
+    text: >
+      For each unflipped cotton mill you choose, either flip an unflipped port connected to it, or sell to the
+      Distant Cotton Market through a connected trade icon (flip the next tile and move the marker). Then flip the
+      mill and advance your income. Selling stops if the marker reaches the X.
+  - id: loan
+    title: Loan
+    text: >
+      Take £10, £20 or £30 and move your income marker back 1, 2 or 3 income levels (not below level −10). Not
+      allowed once the Rail Era deck is empty.
+  - id: pass
+    title: Pass
+    text: Discard a card and do nothing.

@@ -1,0 +1,67 @@
+pools: {}
+
+steps:
+  - id: board
+    title: Game board
+    text: >
+      Place the board in the middle of the table, **Full Map** side up (used at every player count). The Alternate
+      Map side is only for the community 2-player variant.
+
+  - id: cards-2p
+    title: Remove cards and tiles (2 players)
+    text: >
+      Return to the box every card and every Distant Cotton Market tile that does not show the **2-player** count
+      (bottom right corner of cards, left side of tiles), plus the 2 cards bearing a special icon. The blue and teal
+      Location cards are not in the deck, but those locations can still be built in.
+    when: { players: { max: 2 } }
+
+  - id: cards-3p
+    title: Remove cards and tiles (3 players)
+    text: >
+      Return to the box every card and every Distant Cotton Market tile that does not show the **3-player** count
+      (bottom right corner of cards, left side of tiles), plus the 2 cards bearing a special icon. The teal Location
+      cards are not in the deck, but those locations can still be built in.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: cards-4p
+    title: Remove cards and tiles (4 players)
+    text: >
+      Return to the box every card and every Distant Cotton Market tile that does not show the **4-player** count,
+      plus the 2 cards bearing a special icon. All Location cards are in the deck.
+    when: { players: { min: 4 } }
+
+  - id: draw-deck
+    title: Draw deck and Deck tile
+    text: >
+      Shuffle the remaining cards face down onto the card draw area. Slide the Deck tile, **Stephenson's Rocket**
+      side up, near the bottom of the deck so that **1 card per player** lies under it. Those cards are not used in
+      the Canal Era.
+
+  - id: cotton-market
+    title: Distant Cotton Market
+    text: >
+      Shuffle the remaining Distant Cotton Market tiles face down onto the tile draw area, and put the Distant Cotton
+      Market marker on the **top space** of its track.
+
+  - id: markets
+    title: Coal and iron markets
+    text: >
+      Put **1 black cube on every space** of the Coal Market and **1 orange cube on every space** of the Iron Market.
+      The other cubes form the general supply (unlimited) and the money forms the bank.
+
+  - id: player-mats
+    title: Players
+    text: >
+      Each player takes a Player Mat, **£30**, a Character tile and the 14 Link tiles and industry tiles of their
+      colour. Stack the cotton mills, ports, shipyards, iron works and coal mines on their slots, lowest level on top,
+      with the black-topped side face down. Put your VP marker on **0** and your income marker on space **10** of the
+      Progress track.
+
+  - id: hands
+    title: Starting hands
+    text: >
+      Each player draws **8 cards** as a hidden hand and keeps room for a discard pile.
+
+  - id: turn-order
+    title: Turn order
+    text: Shuffle the Character tiles and place them in random order on the Turn Order track. The Canal Era begins.
