@@ -1,0 +1,303 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/fr/*.md.
+
+name: Un festin pour Odin
+description: >
+  Chefs vikings, les joueurs pillent, commercent, chassent, explorent des îles lointaines et émigrent pendant 6 ou
+  7 manches, en plaçant des groupes de Vikings toujours plus grands sur un immense plateau d'actions. Remplissez
+  votre plateau personnel et les terres découvertes de marchandises, comme un puzzle, pour augmenter vos revenus et
+  éviter les points négatifs ; les possessions les plus précieuses l'emportent. D'Uwe Rosenberg (Feuerland
+  Spiele, 2016).
+
+expansions:
+  a-feast-for-odin-the-norwegians-2018: "Un festin pour Odin : Les Norvégiens"
+
+setup:
+  pools:
+    game-length:
+      long: { name: Partie longue (7 manches), description: "La version principale du jeu." }
+      short: { name: Partie courte (6 manches), description: "Conseillée pour apprendre ; les vétérans peuvent la trouver plus exigeante." }
+    occupation-decks:
+      deck-a: { name: Paquet A seul, description: "Conseillé aux débutants." }
+      decks-b-c: { name: Paquets B et C, description: "Pour joueurs expérimentés." }
+      all-decks: { name: Les trois paquets, description: "Mélangez ensemble les paquets A, B et C." }
+  steps:
+    game-length:
+      title: Durée de la partie
+      text: Choisissez la partie longue ou courte. Elle détermine la face des plateaux personnels.
+    goods-boxes:
+      title: Boîtes de marchandises
+      text: >
+        Ouvrez les deux boîtes de marchandises et placez-les côte à côte à portée de tous. Les tuiles marchandise
+        sont considérées comme illimitées (les tuiles en trop restent dans les sachets en réserve).
+    new-goods-box:
+      title: Nouvelle boîte de marchandises
+      text: Placez la boîte de marchandises de l'extension (herbes, cochons, bois de cerf, outils, chevaux, cuir, bure) à côté des deux autres.
+    action-board:
+      title: Plateau d'actions
+      text: Placez le grand plateau d'actions au centre de la table.
+    extension-tiles:
+      title: Tuiles d'extension
+      text: >
+        Accrochez les deux tuiles d'extension au plateau d'actions, chacune sur une face tirée au hasard. Leurs
+        cases grises permettent d'imiter une case action de la même colonne occupée par un autre joueur : une des
+        colonnes 1–2 et une des colonnes 3–4 reçoivent cette option.
+    action-boards-norwegians:
+      title: Plateaux d'actions
+      text: >
+        Utilisez les trois plateaux d'actions séparés des Norvégiens, chacun sur la face indiquant votre nombre de
+        joueurs. Rangez le grand plateau du jeu de base et ses deux tuiles d'extension dans la boîte.
+    special-tiles:
+      title: Tuiles spéciales
+      text: >
+        Posez les 15 tuiles spéciales sur le plateau ovale. Chacune est unique ; elles comptent comme des
+        marchandises bleues.
+    special-tiles-norwegians:
+      title: Tuiles spéciales
+      text: >
+        Placez toutes les tuiles spéciales portant des tenailles **et** une valeur d'épée de 8 ou moins (y compris
+        celles du jeu de base, comme le crucifix) sur le nouveau petit plateau de réserve. Retournez le plateau ovale
+        et posez les autres tuiles spéciales sur son verso.
+    ships:
+      title: Navires
+      text: >
+        Triez les baleinières, knörrs et drakkars par type et empilez-les face visible sur le plateau des navires.
+    ships-norwegians:
+      title: Navires et petites émigrations
+      text: >
+        Utilisez le plateau des navires de l'extension (celui du jeu de base retourne dans la boîte) : empilez-y
+        les trois types de navires et placez les tuiles petite émigration sur leur emplacement.
+    occupation-decks:
+      title: Paquets de métiers
+      text: >
+        La lettre A, B ou C en bas à droite de chaque carte métier indique son paquet. Choisissez les paquets
+        utilisés, puis triez ces cartes selon la couleur du dos : une pile marron clair (métiers de départ) et une
+        pile marron foncé.
+    starting-items:
+      title: Cartes et marchandises de départ
+      text: >
+        Chaque joueur pioche 1 métier marron clair (gardé secret en main), puis les autres cartes marron clair
+        retournent dans la boîte. Chaque joueur prend aussi 1 carte arme **arc et flèches**, 1 **collet** et
+        1 **lance**, ainsi qu'1 tuile **hydromel**, posées face visible devant lui.
+    decks:
+      title: Pioches
+      text: >
+        Mélangez les cartes arme restantes en une pioche face cachée, et les métiers marron foncé en une autre pioche
+        face cachée.
+    home-boards:
+      title: Plateaux personnels et Vikings
+      text: >
+        Chaque joueur prend un plateau personnel, sur la face correspondant à la durée choisie, choisit une couleur
+        et prend ses 12 Vikings.
+    vikings-long:
+      title: Table du banquet (partie longue)
+      text: >
+        Placez un Viking sur chacune des 7 cases numérotées de la table du banquet (en haut à droite de votre
+        plateau) et les **5** autres sur votre place du Thing : ce sont vos Vikings de départ.
+    vikings-short:
+      title: Table du banquet (partie courte)
+      text: >
+        Placez un Viking sur chacune des 6 cases numérotées de la table du banquet (en haut à droite de votre
+        plateau) et les **6** autres sur votre place du Thing : ce sont vos Vikings de départ.
+    solo-vikings-long:
+      title: Vikings en solo (partie longue)
+      text: >
+        Prenez un plateau personnel (l'une ou l'autre face) et des Vikings de **deux** couleurs. Couleur 1 :
+        1 Viking sur la case de manche 1, 2 sur chacune des cases 3, 5 et 7, et 5 sur la place du Thing.
+        Couleur 2 : 2 sur chacune des cases 2, 4 et 6 et 5 sur la case d'attente de votre plateau ; le dernier Viking
+        de la couleur 2 retourne dans la boîte.
+    solo-vikings-short:
+      title: Vikings en solo (partie courte)
+      text: >
+        Prenez un plateau personnel et des Vikings de **deux** couleurs. Couleur 1 : 2 Vikings sur la case de
+        manche 1, 2 sur chacune des cases 3 et 5, et 5 sur la place du Thing ; le dernier Viking de la couleur 1
+        retourne dans la boîte. Couleur 2 : 2 sur chacune des cases 2, 4 et 6 et 6 sur la case d'attente.
+    solo-start-card:
+      title: Métier de départ en solo
+      text: Vous pouvez choisir votre métier de départ parmi les cartes marron clair au lieu de le piocher au hasard.
+    mountains-norwegians:
+      title: Nouvelle bande de montagne
+      text: Mélangez la bande de montagne de l'extension avec les autres avant d'en révéler.
+    mountains:
+      title: Bandes de montagne
+      text: >
+        Mélangez les 8 bandes de montagne et révélez-en **2** ; les autres forment une pile face cachée. Posez les
+        marchandises illustrées sur chaque bande révélée. Triez le bois, la pierre, le minerai et l'argent restants
+        en réserve générale.
+    mountains-4p:
+      title: Bandes de montagne
+      text: >
+        Mélangez les 8 bandes de montagne et révélez-en **3** ; les autres forment une pile face cachée. Posez les
+        marchandises illustrées sur chaque bande révélée. Triez le bois, la pierre, le minerai et l'argent restants
+        en réserve générale.
+    exploration:
+      title: Plateaux d'exploration
+      text: >
+        Disposez les 4 plateaux d'exploration dans cet ordre et sur ces faces : **Shetland**, **Îles Féroé**,
+        **Islande**, **Groenland** (les recto portent les lettres A à D en bas à droite).
+    exploration-norwegians:
+      title: Plateaux d'exploration
+      text: >
+        Disposez les 4 nouveaux plateaux d'exploration côté recto (la face avec une lettre en bas à droite) près des
+        plateaux d'actions. Les plateaux du jeu de base retournent dans la boîte, sauf le jeu révisé : à 3 joueurs,
+        ajoutez-en deux (A ou B, et C ou D), à 4 joueurs les quatre, chacun sous le nouveau plateau correspondant.
+        Vous pouvez utiliser tous les plateaux quel que soit le nombre de joueurs, ainsi que Lofoten/Orcades et Terre
+        de Feu de la Mini-extension n° 1.
+    buildings:
+      title: Tuiles bâtiment
+      text: Empilez séparément les cabanes, les maisons en pierre et les maisons longues. Leur nombre est limité.
+    artisan-sheds:
+      title: Ateliers d'artisan
+      text: >
+        Mélangez les ateliers d'artisan et distribuez-en un au hasard à chaque joueur ; remettez les autres dans la
+        boîte. Gardez le vôtre de côté : vous devez le construire avant de l'utiliser.
+    vp-tokens:
+      title: Jetons de points de victoire
+      text: Placez les jetons de points de victoire (4, 3 et 2 PV) près des plateaux d'actions.
+    round-tile:
+      title: Tuile de manches
+      text: Placez la tuile de suivi des manches sur la table et le cube blanc sur la case 1.
+    start-player:
+      title: Premier joueur
+      text: Désignez un premier joueur au hasard et donnez-lui l'élan premier joueur.
+
+score:
+  categories:
+    whaling-boats: { label: Baleinières, hint: "Nombre de baleinières possédées : 3 points chacune" }
+    knarrs: { label: Knörrs, hint: "Nombre de knörrs possédés : 5 points chacun" }
+    longships: { label: Drakkars, hint: "Nombre de drakkars possédés : 8 points chacun" }
+    emigrated-knarrs: { label: Knörrs émigrés, hint: "Knörrs retournés pour l'émigration : 18 points chacun" }
+    emigrated-longships: { label: Drakkars émigrés, hint: "Drakkars retournés pour l'émigration : 21 points chacun" }
+    small-emigrations: { label: Petites émigrations, hint: "Points imprimés sur vos tuiles petite émigration" }
+    exploration: { label: Plateaux d'exploration, hint: "Valeur imprimée en haut à droite de chaque plateau d'exploration possédé (4 à 38 points)" }
+    buildings:
+      label: Cabanes et maisons
+      hint: >
+        Valeur imprimée en haut à droite : cabane 8, maison en pierre 10, maison longue 17. Les Norvégiens : votre
+        atelier d'artisan compte ici aussi.
+    sheep: { label: Moutons, hint: "Moutons non gravides : 2 points chacun" }
+    pregnant-sheep: { label: Brebis gravides, hint: "Brebis gravides : 3 points chacune" }
+    cattle: { label: Bovins, hint: "Bovins non gravides : 3 points chacun" }
+    pregnant-cattle: { label: Vaches gravides, hint: "Vaches gravides : 4 points chacune" }
+    horses-pigs: { label: Chevaux et cochons, hint: "Points imprimés sur vos tuiles cheval et cochon (pas celles posées sur un atelier d'artisan)" }
+    occupations:
+      label: Métiers
+      hint: >
+        Points imprimés sur vos métiers joués (les cartes en main ne comptent pas ; certaines sont négatives). Les
+        Norvégiens : ajoutez ici vos jetons de points de victoire.
+    english-crown: { label: Couronne d'Angleterre, hint: "1 si vous possédez la tuile spéciale Couronne d'Angleterre, où qu'elle soit : 2 points" }
+    silver: { label: Argent, hint: "Argent restant dans votre réserve (l'argent posé sur vos plateaux ne vaut rien)" }
+    final-income: { label: Revenu final, hint: "Revenu de la dernière manche, noté ici au lieu d'être perçu" }
+    negative-spaces:
+      label: Cases non couvertes
+      hint: >
+        Somme des points négatifs encore visibles sur votre plateau personnel, vos plateaux d'exploration, cabanes et
+        maisons (saisissez-la en positif ; elle est soustraite)
+    thing-penalties: { label: Pénalités du Thing, hint: "Nombre de tuiles Pénalité du Thing (y compris pour tuiles mal placées) : -3 points chacune" }
+  tiebreakRule: "Les règles ne prévoient pas de départage : tous les joueurs à égalité **gagnent ensemble**."
+
+play:
+  turn:
+    new-viking: { title: "1. Un nouveau Viking", text: "Déplacez le Viking le plus à gauche de votre table du banquet sur votre place du Thing. La case libérée indique la manche en cours." }
+    harvest:
+      title: "2. Récolte"
+      text: >
+        Prenez les cultures orange indiquées sous le numéro de manche de votre plateau (davantage à chaque manche ;
+        certaines manches n'ont pas de récolte).
+    exploration-turn:
+      title: "3. Plateaux d'exploration et argent"
+      text: >
+        Retournez sur son verso le plateau d'exploration non pris prévu pour cette manche (l'argent qui s'y trouve
+        retourne en réserve) et posez **2 argent** sur chaque autre plateau d'exploration non pris. Partie longue :
+        manches 3–6 ; partie courte : manches 2–5. Aucune action à la première et à la dernière manche.
+    exploration-turn-solo:
+      title: "3. Plateaux d'exploration et argent"
+      text: >
+        Comme en multijoueur (partie longue : manches 3–6 ; courte : manches 2–5). Une fois le jeu connu, vous
+        pouvez sauter cette phase et consulter l'annexe pour les plateaux disponibles.
+    weapon: { title: "4. Piocher une arme", text: Chacun pioche 1 carte arme et la pose face visible. }
+    actions:
+      title: "5. Actions"
+      text: >
+        À partir du premier joueur, en sens horaire : placez 1 à 4 Vikings (selon la colonne) sur **une** case
+        action libre et utilisez-la aussitôt, ou passez. Chaque case sert une fois par manche. La colonne 3 donne
+        d'abord un métier ; la colonne 4 permet d'en jouer un. Continuez jusqu'à ce que tous aient passé.
+    start-player: { title: "6. Premier joueur", text: "Celui qui a placé des Vikings en dernier prend l'élan premier joueur." }
+    income: { title: "7. Revenu", text: "Prenez autant d'argent que le plus petit nombre non couvert sur la diagonale de revenu de chacun de vos plateaux." }
+    breeding:
+      title: "8. Reproduction des animaux"
+      text: >
+        Par type d'animal : s'il y a des femelles gravides, retournez-les et prenez 1 petit par tuile retournée ;
+        sinon, avec au moins 2 animaux, retournez-en un sur sa face gravide.
+    breeding-norwegians: { title: Cochons et chevaux, text: "Les chevaux se reproduisent comme les moutons et les bovins. Les cochons n'ont pas de face gravide : avec au moins 2 cochons, prenez 1 cochon à chaque phase de reproduction." }
+    feast:
+      title: "9. Festin"
+      text: >
+        Remplissez chaque case vide de la table du banquet avec de la nourriture orange ou rouge ou des pièces de
+        1 argent : jamais deux tuiles orange côte à côte, ni deux rouges, une seule tuile de chaque sorte posée en
+        longueur. Prenez une **Pénalité du Thing** par case laissée vide, puis rendez la nourriture.
+    bonus: { title: "10. Bonus", text: "Prenez les marchandises de chaque case marchandise entièrement entourée mais non couverte. Pas de bonus à la dernière manche." }
+    mountains:
+      title: "11. Bandes de montagne"
+      text: >
+        Retirez l'élément le plus à gauche de chaque bande révélée (une bande vide quitte le jeu), puis révélez une
+        nouvelle bande et garnissez-la. Partie longue à 4 : pas de nouvelle bande à la manche 7.
+    return-vikings: { title: "12. Retour des Vikings", text: Reprenez vos Vikings du plateau d'actions sur votre place du Thing. }
+    return-vikings-solo:
+      title: "12. Retour des Vikings (solo)"
+      text: >
+        Laissez les Vikings de cette manche sur le plateau d'actions pour le bloquer. Manche 1 : amenez les
+        5 Vikings de la case d'attente sur la place du Thing. Manches suivantes : reprenez les Vikings placés à la
+        manche précédente (la table du banquet indique quelle couleur).
+    game-end:
+      title: Fin de la partie
+      text: >
+        La partie s'arrête juste après le festin de la dernière manche. Posez le bois et la pierre restants sur les
+        cabanes et maisons en pierre, et les marchandises encore plaçables, puis comptez les points.
+  actions:
+    anytime-place:
+      title: Placer des marchandises
+      tag: À tout moment
+      text: >
+        Placez marchandises vertes et bleues, minerai et argent sur vos plateaux personnel et d'exploration (jamais
+        deux tuiles vertes orthogonalement adjacentes ; nombres de revenu dans l'ordre). Les maisons acceptent aussi
+        la nourriture orange et rouge, mais pas le minerai. Une tuile posée ne revient jamais.
+    anytime-ships: { title: Acheter un navire, tag: À tout moment, text: "Baleinière **3**, knörr **5**, drakkar **8** argent. Jusqu'à 3 baleinières et 4 grands navires." }
+    anytime-arm: { title: Armer les navires, tag: À tout moment, text: "Placez du minerai de votre réserve sur baleinières et drakkars (pas pendant une action). Il ne peut pas être repris." }
+    raiding:
+      title: Raid
+      tag: Drakkar
+      text: >
+        Lancez le dé à 8 faces jusqu'à 3 fois, ajoutez pierres et épées longues : prenez une tuile bleue de valeur
+        d'épée inférieure ou égale. 5 ou moins échoue : prenez 1 pierre et 1 épée longue.
+    pillaging:
+      title: Pillage
+      tag: Drakkar
+      text: >
+        Comme le raid avec le dé à 12 faces, en ajoutant le minerai de votre drakkar le plus armé. En cas d'échec,
+        vous récupérez aussi 1 Viking.
+    hunting:
+      title: Chasse / Pose de collets
+      tag: Dés
+      text: >
+        Lancez le dé à 8 faces en visant bas, puis payez bois et/ou armes adaptées égal au résultat pour réussir. En
+        cas d'échec, prenez 1 bois et 1 arme adaptée (les collets rendent aussi 1 Viking).
+    whaling:
+      title: Chasse à la baleine
+      tag: Baleinière
+      text: >
+        Lancez le dé à 12 faces, moins le minerai des baleinières utilisées ; payez bois/lances égal au résultat. Un
+        résultat de 0 doit être accepté. En cas d'échec, prenez 1 bois, 1 lance et récupérez 2 Vikings.
+    emigration: { title: Émigration, tag: Grand navire, text: "Payez autant d'argent que le numéro de manche, retournez un knörr ou un drakkar et posez-le sur la case libre la plus à gauche de la table du banquet." }
+    overseas-trading: { title: Commerce outre-mer, tag: Knörr, text: "Payez 1 argent pour retourner côté bleu autant de marchandises vertes **différentes** de votre réserve que vous voulez." }
+    exploring:
+      title: Exploration
+      tag: Navire
+      text: >
+        Shetland / Îles Féroé : n'importe quel navire, 1 Viking. Islande, Groenland, Île aux Ours : knörr ou drakkar,
+        2 Vikings. Terre de Baffin, Labrador, Terre-Neuve : drakkar, 3 Vikings. Vous gardez le navire et l'argent du
+        plateau.
+    exploring-norwegians: { title: Exploration, tag: Navire, text: "L'icône en haut à droite de chaque plateau d'exploration indique la case action et le navire nécessaires." }
+    fifth-column: { title: Cinquième colonne, tag: Les Norvégiens, text: "Placez 1 ou 2 Vikings ; vous devez ensuite passer pour la manche. Avec 2 Vikings, vous pouvez aussi jouer un métier." }
+    theft: { title: Vol, tag: Knörr, text: "Comme le pillage, mais seules les armes illustrées augmentent le résultat (pas de pierre). En cas d'échec, prenez une de chaque arme illustrée." }
+    vp-token: { title: Défausser pour un jeton PV, tag: Les Norvégiens, text: "Chaque fois que vous pourriez jouer un métier, vous pouvez le défausser pour prendre le jeton de PV restant de plus forte valeur." }

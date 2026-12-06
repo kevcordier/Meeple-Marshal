@@ -1,0 +1,298 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/es/*.md.
+
+name: Festín para Odín
+description: >
+  Como caudillos vikingos, los jugadores saquean, comercian, cazan, exploran islas lejanas y emigran durante 6 o
+  7 rondas, colocando grupos de vikingos cada vez mayores en un enorme tablero de acciones. Llena tu tablero
+  personal y las tierras descubiertas con mercancías, como un puzle, para subir tus ingresos y evitar puntos
+  negativos; ganan las posesiones más valiosas. De Uwe Rosenberg (Feuerland Spiele, 2016).
+
+expansions:
+  a-feast-for-odin-the-norwegians-2018: "Festín para Odín: Los noruegos"
+
+setup:
+  pools:
+    game-length:
+      long: { name: Partida larga (7 rondas), description: "La versión principal del juego." }
+      short: { name: Partida corta (6 rondas), description: "Recomendada para aprender; los veteranos pueden encontrarla más exigente." }
+    occupation-decks:
+      deck-a: { name: Solo mazo A, description: "Recomendado para principiantes." }
+      decks-b-c: { name: Mazos B y C, description: "Para jugadores con experiencia." }
+      all-decks: { name: Los tres mazos, description: "Baraja juntos los mazos A, B y C." }
+  steps:
+    game-length:
+      title: Duración de la partida
+      text: Elegid la partida larga o la corta. Determina la cara de los tableros personales.
+    goods-boxes:
+      title: Cajas de mercancías
+      text: >
+        Abrid las dos cajas de mercancías y colocadlas una junto a otra al alcance de todos. Las losetas de mercancía
+        se consideran ilimitadas (las sobrantes se quedan en las bolsas como reserva).
+    new-goods-box:
+      title: Nueva caja de mercancías
+      text: Colocad la caja de mercancías de la expansión (hierbas, cerdos, astas, herramientas, caballos, cuero, sayal) junto a las otras dos.
+    action-board:
+      title: Tablero de acciones
+      text: Colocad el gran tablero de acciones en el centro de la mesa.
+    extension-tiles:
+      title: Piezas de ampliación
+      text: >
+        Unid las dos piezas de ampliación al tablero de acciones, cada una con una cara al azar. Sus casillas grises
+        permiten imitar una casilla de acción de la misma columna ocupada por otro jugador: una de las columnas 1–2 y
+        una de las columnas 3–4 tienen esta opción.
+    action-boards-norwegians:
+      title: Tableros de acciones
+      text: >
+        Usad los tres tableros de acciones separados de Los noruegos, cada uno por la cara marcada para vuestro
+        número de jugadores. El gran tablero del juego base y sus dos piezas de ampliación vuelven a la caja.
+    special-tiles:
+      title: Losetas especiales
+      text: >
+        Poned las 15 losetas especiales en el tablero ovalado. Solo hay una de cada; cuentan como mercancías azules.
+    special-tiles-norwegians:
+      title: Losetas especiales
+      text: >
+        Poned todas las losetas especiales con tenazas **y** un valor de espada de 8 o menos (también las del juego
+        base, como el crucifijo) en el nuevo tablero de reserva pequeño. Dad la vuelta al tablero ovalado y poned las
+        demás losetas especiales en su reverso.
+    ships:
+      title: Barcos
+      text: >
+        Separad balleneros, knarrs y drakkares por tipo y apiladlos boca arriba en el tablero de barcos.
+    ships-norwegians:
+      title: Barcos y pequeñas emigraciones
+      text: >
+        Usad el tablero de barcos de la expansión (el del juego base vuelve a la caja): apilad en él los tres tipos de
+        barco y poned las losetas de pequeña emigración en su espacio.
+    occupation-decks:
+      title: Mazos de ocupaciones
+      text: >
+        La letra A, B o C abajo a la derecha de cada carta de ocupación indica su mazo. Elegid los mazos con los que
+        jugáis y separad esas cartas por el color del dorso: un montón marrón claro (ocupaciones iniciales) y otro
+        marrón oscuro.
+    starting-items:
+      title: Cartas y mercancías iniciales
+      text: >
+        Cada jugador roba 1 ocupación marrón claro a su mano (en secreto) y luego el resto de cartas marrón claro
+        vuelven a la caja. Cada jugador toma además 1 carta de arma **arco y flechas**, 1 **trampa** y 1 **lanza**, y
+        1 loseta de **hidromiel**, boca arriba ante sí.
+    decks:
+      title: Mazos de robo
+      text: >
+        Barajad las cartas de arma restantes en un mazo boca abajo y las ocupaciones marrón oscuro en otro mazo boca
+        abajo.
+    home-boards:
+      title: Tableros personales y vikingos
+      text: >
+        Cada jugador toma un tablero personal por la cara de la duración elegida, escoge un color y toma sus
+        12 vikingos.
+    vikings-long:
+      title: Mesa del banquete (partida larga)
+      text: >
+        Poned un vikingo en cada una de las 7 casillas numeradas de la mesa del banquete (arriba a la derecha de
+        vuestro tablero) y los otros **5** en vuestra plaza del Thing: son vuestros vikingos iniciales.
+    vikings-short:
+      title: Mesa del banquete (partida corta)
+      text: >
+        Poned un vikingo en cada una de las 6 casillas numeradas de la mesa del banquete (arriba a la derecha de
+        vuestro tablero) y los otros **6** en vuestra plaza del Thing: son vuestros vikingos iniciales.
+    solo-vikings-long:
+      title: Vikingos en solitario (partida larga)
+      text: >
+        Toma un tablero personal (cualquier cara) y vikingos de **dos** colores. Color 1: 1 vikingo en la casilla de
+        ronda 1, 2 en cada una de las casillas 3, 5 y 7, y 5 en la plaza del Thing. Color 2: 2 en cada una de las
+        casillas 2, 4 y 6 y 5 en la casilla de espera de tu tablero; el último vikingo del color 2 vuelve a la caja.
+    solo-vikings-short:
+      title: Vikingos en solitario (partida corta)
+      text: >
+        Toma un tablero personal y vikingos de **dos** colores. Color 1: 2 vikingos en la casilla de ronda 1, 2 en
+        cada una de las casillas 3 y 5, y 5 en la plaza del Thing; el último vikingo del color 1 vuelve a la caja.
+        Color 2: 2 en cada una de las casillas 2, 4 y 6 y 6 en la casilla de espera.
+    solo-start-card:
+      title: Ocupación inicial en solitario
+      text: Puedes elegir tu ocupación inicial entre las cartas marrón claro en lugar de robarla al azar.
+    mountains-norwegians:
+      title: Nueva franja de montaña
+      text: Barajad la franja de montaña de la expansión con las demás antes de revelar franjas.
+    mountains:
+      title: Franjas de montaña
+      text: >
+        Barajad las 8 franjas de montaña y revelad **2**; el resto forma un montón boca abajo. Poned las mercancías
+        indicadas en cada franja revelada. Separad la madera, piedra, mineral y plata restantes en la reserva general.
+    mountains-4p:
+      title: Franjas de montaña
+      text: >
+        Barajad las 8 franjas de montaña y revelad **3**; el resto forma un montón boca abajo. Poned las mercancías
+        indicadas en cada franja revelada. Separad la madera, piedra, mineral y plata restantes en la reserva general.
+    exploration:
+      title: Tableros de exploración
+      text: >
+        Colocad los 4 tableros de exploración en este orden y por estas caras: **Shetland**, **Islas Feroe**,
+        **Islandia**, **Groenlandia** (las caras frontales llevan las letras A a D abajo a la derecha).
+    exploration-norwegians:
+      title: Tableros de exploración
+      text: >
+        Colocad los 4 nuevos tableros de exploración por su cara frontal (la de la letra abajo a la derecha) junto a
+        los tableros de acciones. Los del juego base vuelven a la caja, salvo el juego revisado: con 3 jugadores
+        añadid dos (A o B, y C o D), con 4 los cuatro, cada uno bajo su nuevo tablero equivalente. Podéis usar todos
+        los tableros con cualquier número de jugadores, también Lofoten/Orcadas y Tierra del Fuego de la
+        Miniexpansión n.º 1.
+    buildings:
+      title: Losetas de edificio
+      text: Apilad por separado los cobertizos, las casas de piedra y las casas largas. Su número es limitado.
+    artisan-sheds:
+      title: Talleres artesanos
+      text: >
+        Barajad los talleres artesanos y repartid uno al azar a cada jugador; el resto vuelve a la caja. Guardad el
+        vuestro aparte: hay que construirlo antes de usarlo.
+    vp-tokens:
+      title: Fichas de puntos de victoria
+      text: Poned las fichas de puntos de victoria (4, 3 y 2 PV) junto a los tableros de acciones.
+    round-tile:
+      title: Resumen de rondas
+      text: Poned la loseta de resumen de rondas en la mesa y el cubo blanco en la casilla 1.
+    start-player:
+      title: Jugador inicial
+      text: Elegid un jugador inicial al azar y dadle el alce de jugador inicial.
+
+score:
+  categories:
+    whaling-boats: { label: Balleneros, hint: "Número de balleneros que tienes: 3 puntos cada uno" }
+    knarrs: { label: Knarrs, hint: "Número de knarrs que tienes: 5 puntos cada uno" }
+    longships: { label: Drakkares, hint: "Número de drakkares que tienes: 8 puntos cada uno" }
+    emigrated-knarrs: { label: Knarrs emigrados, hint: "Knarrs volteados al emigrar: 18 puntos cada uno" }
+    emigrated-longships: { label: Drakkares emigrados, hint: "Drakkares volteados al emigrar: 21 puntos cada uno" }
+    small-emigrations: { label: Pequeñas emigraciones, hint: "Puntos impresos en tus losetas de pequeña emigración" }
+    exploration: { label: Tableros de exploración, hint: "Valor impreso arriba a la derecha de cada tablero de exploración que tienes (4 a 38 puntos)" }
+    buildings:
+      label: Cobertizos y casas
+      hint: >
+        Valor impreso arriba a la derecha: cobertizo 8, casa de piedra 10, casa larga 17. Los noruegos: tu taller
+        artesano también cuenta aquí.
+    sheep: { label: Ovejas, hint: "Ovejas no preñadas: 2 puntos cada una" }
+    pregnant-sheep: { label: Ovejas preñadas, hint: "Ovejas preñadas: 3 puntos cada una" }
+    cattle: { label: Vacas, hint: "Vacas no preñadas: 3 puntos cada una" }
+    pregnant-cattle: { label: Vacas preñadas, hint: "Vacas preñadas: 4 puntos cada una" }
+    horses-pigs: { label: Caballos y cerdos, hint: "Puntos impresos en tus losetas de caballo y cerdo (no las colocadas en un taller artesano)" }
+    occupations:
+      label: Ocupaciones
+      hint: >
+        Puntos impresos en tus ocupaciones jugadas (las cartas en mano no cuentan; algunas son negativas). Los
+        noruegos: suma aquí tus fichas de puntos de victoria.
+    english-crown: { label: Corona inglesa, hint: "1 si tienes la loseta especial Corona inglesa, esté donde esté: 2 puntos" }
+    silver: { label: Plata, hint: "Plata que queda en tu reserva (la plata sobre tus tableros no vale nada)" }
+    final-income: { label: Ingreso final, hint: "Ingreso de la última ronda, anotado aquí en lugar de cobrarlo" }
+    negative-spaces:
+      label: Casillas sin cubrir
+      hint: >
+        Suma de los puntos negativos aún visibles en tu tablero personal, tableros de exploración, cobertizos y casas
+        (introdúcela en positivo; se resta)
+    thing-penalties: { label: Penalizaciones del Thing, hint: "Número de losetas de Penalización del Thing (incluidas las de losetas mal colocadas): -3 puntos cada una" }
+  tiebreakRule: "Las reglas no prevén desempate: todos los jugadores empatados **ganan juntos**."
+
+play:
+  turn:
+    new-viking: { title: "1. Un nuevo vikingo", text: "Mueve el vikingo más a la izquierda de tu mesa del banquete a tu plaza del Thing. La casilla libre indica la ronda actual." }
+    harvest:
+      title: "2. Cosecha"
+      text: >
+        Toma los cultivos naranjas indicados bajo el número de ronda de tu tablero (más cada ronda; algunas rondas no
+        tienen cosecha).
+    exploration-turn:
+      title: "3. Tableros de exploración y plata"
+      text: >
+        Da la vuelta al tablero de exploración no tomado previsto para esta ronda (su plata vuelve a la reserva) y pon
+        **2 platas** en cada otro tablero de exploración no tomado. Partida larga: rondas 3–6; partida corta: rondas
+        2–5. No se hace en la primera ni en la última ronda.
+    exploration-turn-solo:
+      title: "3. Tableros de exploración y plata"
+      text: >
+        Como en multijugador (larga: rondas 3–6; corta: rondas 2–5). Cuando conozcas el juego, puedes saltarte esta
+        fase y consultar el apéndice para ver qué tableros hay disponibles.
+    weapon: { title: "4. Robar un arma", text: Cada jugador roba 1 carta de arma y la pone boca arriba. }
+    actions:
+      title: "5. Acciones"
+      text: >
+        Desde el jugador inicial, en sentido horario: coloca 1–4 vikingos (según la columna) en **una** casilla de
+        acción libre y úsala al instante, o pasa. Cada casilla se usa una vez por ronda. La columna 3 da primero una
+        ocupación; la columna 4 permite jugar una. Seguid hasta que todos hayan pasado.
+    start-player: { title: "6. Jugador inicial", text: "Quien colocó vikingos en último lugar toma el alce de jugador inicial." }
+    income: { title: "7. Ingresos", text: "Toma tanta plata como el número más bajo sin cubrir de la diagonal de ingresos de cada uno de tus tableros." }
+    breeding:
+      title: "8. Cría de animales"
+      text: >
+        Por tipo de animal: si hay hembras preñadas, dales la vuelta y toma 1 cría por loseta volteada; si no, con al
+        menos 2 animales, voltea uno a su cara preñada.
+    breeding-norwegians: { title: Cerdos y caballos, text: "Los caballos crían como ovejas y vacas. Los cerdos no tienen cara preñada: con al menos 2 cerdos, toma 1 cerdo en cada fase de cría." }
+    feast:
+      title: "9. Festín"
+      text: >
+        Llena cada casilla vacía de la mesa del banquete con comida naranja o roja o monedas de 1 plata: nunca dos
+        losetas naranjas juntas ni dos rojas, solo una loseta de cada tipo a lo largo. Toma una **Penalización del
+        Thing** por casilla vacía y devuelve la comida.
+    bonus: { title: "10. Bonificación", text: "Toma la mercancía de cada casilla de mercancía totalmente rodeada pero no cubierta. Sin bonificación en la última ronda." }
+    mountains:
+      title: "11. Franjas de montaña"
+      text: >
+        Retira el elemento más a la izquierda de cada franja revelada (una franja vacía sale del juego), luego revela
+        una franja nueva y rellénala. Partida larga a 4: ninguna franja nueva en la ronda 7.
+    return-vikings: { title: "12. Recuperar vikingos", text: Devuelve tus vikingos del tablero de acciones a tu plaza del Thing. }
+    return-vikings-solo:
+      title: "12. Recuperar vikingos (solitario)"
+      text: >
+        Deja los vikingos de esta ronda en el tablero de acciones para bloquearlo. Ronda 1: lleva los 5 vikingos de
+        la casilla de espera a la plaza del Thing. Rondas siguientes: recupera los vikingos colocados en la ronda
+        anterior (la mesa del banquete indica el color).
+    game-end:
+      title: Fin de la partida
+      text: >
+        La partida termina justo después del festín de la última ronda. Pon la madera y piedra restantes en
+        cobertizos y casas de piedra y las mercancías que aún quepan, y puntuad.
+  actions:
+    anytime-place:
+      title: Colocar mercancías
+      tag: En cualquier momento
+      text: >
+        Coloca mercancías verdes y azules, mineral y plata en tus tableros personal y de exploración (nunca dos
+        losetas verdes adyacentes ortogonalmente; números de ingreso en orden). Las casas aceptan también comida
+        naranja y roja, pero no mineral. Una loseta colocada no se recupera.
+    anytime-ships: { title: Comprar un barco, tag: En cualquier momento, text: "Ballenero **3**, knarr **5**, drakkar **8** platas. Hasta 3 balleneros y 4 barcos grandes." }
+    anytime-arm: { title: Armar barcos, tag: En cualquier momento, text: "Pon mineral de tu reserva en balleneros y drakkares (no durante una acción). No se puede recuperar." }
+    raiding:
+      title: Incursión
+      tag: Drakkar
+      text: >
+        Tira el dado de 8 caras hasta 3 veces, suma piedras y espadas largas: toma una loseta azul con ese valor de
+        espada o menos. 5 o menos fracasa: toma 1 piedra y 1 espada larga.
+    pillaging:
+      title: Saqueo
+      tag: Drakkar
+      text: >
+        Como la incursión con el dado de 12 caras, sumando el mineral de tu drakkar más armado. Si fracasas, además
+        recuperas 1 vikingo.
+    hunting:
+      title: Caza / Poner trampas
+      tag: Dados
+      text: >
+        Tira el dado de 8 caras buscando un resultado bajo y paga madera y/o armas adecuadas igual al resultado para
+        tener éxito. Si fracasas, toma 1 madera y 1 arma adecuada (las trampas devuelven además 1 vikingo).
+    whaling:
+      title: Caza de ballenas
+      tag: Ballenero
+      text: >
+        Tira el dado de 12 caras, menos el mineral de los balleneros usados; paga madera/lanzas igual al resultado.
+        Un resultado de 0 debe aceptarse. Si fracasas, toma 1 madera, 1 lanza y recupera 2 vikingos.
+    emigration: { title: Emigración, tag: Barco grande, text: "Paga tanta plata como el número de ronda, voltea un knarr o drakkar y ponlo en la casilla libre más a la izquierda de la mesa del banquete." }
+    overseas-trading: { title: Comercio de ultramar, tag: Knarr, text: "Paga 1 plata para voltear a azul cuantas mercancías verdes **diferentes** de tu reserva quieras." }
+    exploring:
+      title: Exploración
+      tag: Barco
+      text: >
+        Shetland / Islas Feroe: cualquier barco, 1 vikingo. Islandia, Groenlandia, Isla del Oso: knarr o drakkar,
+        2 vikingos. Isla de Baffin, Labrador, Terranova: drakkar, 3 vikingos. Conservas el barco y la plata del
+        tablero.
+    exploring-norwegians: { title: Exploración, tag: Barco, text: "El icono arriba a la derecha de cada tablero de exploración indica la casilla de acción y el barco necesarios." }
+    fifth-column: { title: Quinta columna, tag: Los noruegos, text: "Coloca 1 o 2 vikingos; después debes pasar en esta ronda. Con 2 vikingos puedes además jugar una ocupación." }
+    theft: { title: Robo, tag: Knarr, text: "Como el saqueo, pero solo las armas representadas aumentan el resultado (sin piedra). Si fracasas, toma una de cada arma representada." }
+    vp-token: { title: Descartar por una ficha de PV, tag: Los noruegos, text: "Siempre que puedas jugar una ocupación, puedes descartarla para tomar la ficha de PV restante de mayor valor." }

@@ -1,0 +1,37 @@
+# Scoring as in the base rulebook ("End of the Game and Scoring"); enter counts where a multiplier applies.
+categories:
+  - { id: whaling-boats, label: Whaling boats, multiplier: 3, hint: "Number of whaling boats you own: 3 points each" }
+  - { id: knarrs, label: Knarrs, multiplier: 5, hint: "Number of knarrs you own: 5 points each" }
+  - { id: longships, label: Longships, multiplier: 8, hint: "Number of longships you own: 8 points each" }
+  - { id: emigrated-knarrs, label: Emigrated knarrs, multiplier: 18, hint: "Knarrs turned over for emigration: 18 points each" }
+  - { id: emigrated-longships, label: Emigrated longships, multiplier: 21, hint: "Longships turned over for emigration: 21 points each" }
+  - { id: small-emigrations, label: Small emigrations, hint: "Points printed on your small emigration tiles", expansion: a-feast-for-odin-the-norwegians-2018 }
+  - { id: exploration, label: Exploration boards, hint: "Value printed top right of each exploration board you own (4 to 38 points)" }
+  - id: buildings
+    label: Sheds and houses
+    hint: >
+      Value printed top right: shed 8, stone house 10, long house 17. The Norwegians: your artisan shed counts
+      here too.
+  - { id: sheep, label: Sheep, multiplier: 2, hint: "Non-pregnant sheep: 2 points each" }
+  - { id: pregnant-sheep, label: Pregnant sheep, multiplier: 3, hint: "Pregnant sheep: 3 points each" }
+  - { id: cattle, label: Cattle, multiplier: 3, hint: "Non-pregnant cattle: 3 points each" }
+  - { id: pregnant-cattle, label: Pregnant cattle, multiplier: 4, hint: "Pregnant cattle: 4 points each" }
+  - { id: horses-pigs, label: Horses and pigs, hint: "Points printed on your horse and pig tiles (not those placed on an artisan shed)", expansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: occupations
+    label: Occupations
+    hint: >
+      Points printed on your played occupation cards (cards still in hand do not count; some are negative). The
+      Norwegians: add your victory point tokens here.
+  - { id: english-crown, label: English Crown, multiplier: 2, hint: "1 if you own the English Crown special tile, wherever it is: 2 points" }
+  - { id: silver, label: Silver, hint: "Silver left in your supply (silver on your boards is worth nothing)" }
+  - { id: final-income, label: Final income, hint: "Income of the last round, written here instead of being paid out" }
+  - id: negative-spaces
+    label: Uncovered spaces
+    multiplier: -1
+    hint: >
+      Sum of the negative points still visible on your home board, exploration boards, sheds and houses (enter it
+      as a positive number; it is subtracted)
+  - { id: thing-penalties, label: Thing penalties, multiplier: -3, hint: "Number of Thing Penalty tiles (including those for wrongly placed tiles): -3 points each" }
+tiebreakers: []
+tiebreakRule: "The rules have no tiebreaker: all tied players **win together**."
+lowestWins: false

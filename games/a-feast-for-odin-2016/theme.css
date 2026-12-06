@@ -1,0 +1,6 @@
+[data-game='a-feast-for-odin-2016'] {
+  --game-accent: #6b1d14;           /* deep Viking red of the box */
+  --game-accent-contrast: #fbf3e4;
+  --game-surface: #f6efe2;          /* parchment */
+  --game-font-title: 'Trajan Pro', 'Cinzel', 'Palatino Linotype', Georgia, serif;
+}

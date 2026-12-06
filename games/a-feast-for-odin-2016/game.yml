@@ -1,0 +1,27 @@
+name: A Feast for Odin
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 177736
+# Rules follow the 2nd English edition of the rulebook (Feuerland, ODIN_EN_rules_2nd_Web.pdf) and, for
+# The Norwegians, the expansion rulebook. The official solo mode has no automa: you play alone and block spaces
+# with Vikings of a second colour.
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 120 }
+age: 12
+solo: true
+complexity: hard     # BGG weight about 3.9
+melodiceUrl: null
+description: >
+  Viking chieftains raid, trade, hunt, explore far-off islands and emigrate over 6 or 7 rounds, placing ever
+  larger groups of Vikings on a huge action board. Fill your home board and the lands you discover with goods,
+  like a puzzle, to raise your income and avoid negative points; the most valuable possessions win. By Uwe
+  Rosenberg (Feuerland Spiele, 2016).
+# Release month, designer, artist and publisher from the rulebook credits (to cross-check with the BGG credits).
+released: "2016-06"
+designers: [Uwe Rosenberg]
+artists: [Dennis Lohausen]
+publishers: [Feuerland Spiele]
+tags: [worker-placement, tile-placement, puzzle, resource-management, solo, strategy, historical]
+relations: []
+expansions:
+  # bggId to fill in from BoardGameGeek.
+  - { slug: a-feast-for-odin-the-norwegians-2018, name: "A Feast for Odin: The Norwegians", bggId: null }

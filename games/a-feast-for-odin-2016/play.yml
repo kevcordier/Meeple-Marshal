@@ -1,0 +1,160 @@
+# A round has 12 phases. Rounds: 7 in the long game, 6 in the short one, so no fixed `rounds` here.
+# The start player is whoever placed Vikings last (phase 6), not a rotation.
+rotateFirstPlayer: false
+
+turn:
+  - id: new-viking
+    title: "1. A new Viking"
+    text: Move the leftmost Viking of your banquet table to your Thing Square. The empty space shows the current round.
+  - id: harvest
+    title: "2. Harvest"
+    text: >
+      Take the orange crops shown below the round number on your home board (more crops each round; some rounds
+      have no harvest).
+  - id: exploration-turn
+    title: "3. Exploration boards and silver"
+    text: >
+      Turn the unclaimed exploration board shown for this round to its back side (returning any silver on it) and
+      put **2 silver** on every other unclaimed exploration board. Long game: rounds 3–6; short game: rounds 2–5.
+      Skipped in the first and last round.
+    when: { players: { min: 2 } }
+  - id: exploration-turn-solo
+    title: "3. Exploration boards and silver"
+    text: >
+      As in the multiplayer game (long game: rounds 3–6; short game: rounds 2–5). Once you know the game, you may
+      skip this phase and check the appendix for which boards are available.
+    when: { players: { max: 1 } }
+  - id: weapon
+    title: "4. Draw a weapon"
+    text: Everyone draws 1 weapon card and lays it face up.
+  - id: actions
+    title: "5. Actions"
+    text: >
+      From the start player, clockwise: place 1–4 Vikings (as the column requires) on **one** free action space and
+      use it at once, or pass. Each space is used once per round. Column 3 gives an occupation card first; column 4
+      lets you play an occupation. Continue until everyone has passed.
+  - id: start-player
+    title: "6. Start player"
+    text: Whoever placed Vikings last takes the start player moose.
+    when: { players: { min: 2 } }
+  - id: income
+    title: "7. Income"
+    text: Take silver equal to the smallest uncovered number on the income diagonal of each of your boards.
+  - id: breeding
+    title: "8. Animal breeding"
+    text: >
+      Per animal type: if any are pregnant, flip them back and take 1 newborn per pregnant tile; otherwise, with at
+      least 2 of them, flip one to pregnant.
+  - id: breeding-norwegians
+    title: Pigs and horses
+    text: "Horses breed like sheep and cattle. Pigs have no pregnant side: with at least 2 pigs, take 1 new pig every breeding phase."
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: feast
+    title: "9. Feast"
+    text: >
+      Fill each empty banquet table space with orange or red food or 1-silver coins: no two orange tiles side by
+      side, no two red tiles side by side, only one tile of each kind laid lengthwise. Take a **Thing Penalty** for
+      each space left empty, then return the food.
+  - id: bonus
+    title: "10. Bonus"
+    text: Take the goods of every goods space you have fully surrounded but not covered. No bonus in the final round.
+  - id: mountains
+    title: "11. Mountain strips"
+    text: >
+      Remove the leftmost item from each face-up mountain strip (an empty strip leaves the game), then reveal a new
+      strip and fill it. 4-player long game: no new strip in round 7.
+  - id: return-vikings
+    title: "12. Return Vikings"
+    text: Take your Vikings back from the action board to your Thing Square.
+    when: { players: { min: 2 } }
+  - id: return-vikings-solo
+    title: "12. Return Vikings (solo)"
+    text: >
+      Leave this round's Vikings on the action board to block it. Round 1: bring the 5 Vikings from the waiting
+      space to the Thing Square. Later rounds: take back the Vikings placed in the previous round (the banquet
+      table shows which colour).
+    when: { players: { max: 1 } }
+  - id: game-end
+    title: End of the game
+    text: >
+      The game ends right after the feast of the last round. Place remaining wood and stone on sheds and stone
+      houses and any goods you still can, then score.
+
+actions:
+  - id: anytime-place
+    title: Place goods
+    tag: Anytime
+    text: >
+      Place green and blue goods, ore and silver on your home and exploration boards (no two green tiles
+      orthogonally adjacent; income numbers in order). Houses also take orange and red food, but no ore. Placed
+      tiles never come back.
+  - id: anytime-ships
+    title: Buy a ship
+    tag: Anytime
+    text: "Whaling boat **3**, knarr **5**, longship **8** silver. Up to 3 whaling boats and 4 large ships."
+  - id: anytime-arm
+    title: Arm ships
+    tag: Anytime
+    text: Put ore from your supply on whaling boats and longships (not during an action). It cannot be taken back.
+  - id: raiding
+    title: Raiding
+    tag: Longship
+    text: >
+      Roll the 8-sided die up to 3 times, add stone and long swords: take one blue tile with that sword value or
+      less. 5 or less fails: take 1 stone and 1 long sword.
+  - id: pillaging
+    title: Pillaging
+    tag: Longship
+    text: >
+      As raiding with the 12-sided die, adding the ore on your most-armed longship. On failure you also get 1
+      Viking back.
+  - id: hunting
+    title: Hunting game / Laying a snare
+    tag: Dice
+    text: >
+      Roll the 8-sided die low, then pay wood and/or matching weapons equal to the roll to succeed. On failure take
+      1 wood and 1 matching weapon (laying a snare also returns 1 Viking).
+  - id: whaling
+    title: Whaling
+    tag: Whaling boat
+    text: >
+      Roll the 12-sided die, minus the ore on the boats used; pay wood/spears equal to the result. A result of 0
+      must be accepted. On failure take 1 wood, 1 spear and get 2 Vikings back.
+  - id: emigration
+    title: Emigration
+    tag: Large ship
+    text: Pay silver equal to the round number, flip a knarr or longship and put it on the leftmost banquet table space.
+  - id: overseas-trading
+    title: Overseas trading
+    tag: Knarr
+    text: Pay 1 silver to flip any number of **different** green goods in your supply to blue.
+  - id: exploring
+    title: Exploring
+    tag: Ship
+    text: >
+      Shetland / Faroe Islands: any ship, 1 Viking. Iceland, Greenland, Bear Island: knarr or longship, 2 Vikings.
+      Baffin Island, Labrador, Newfoundland: longship, 3 Vikings. Keep the ship and the board's silver.
+    when: { withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: exploring-norwegians
+    title: Exploring
+    tag: Ship
+    text: The icon at the top right of each exploration board shows the action space and ship you need to take it.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: fifth-column
+    title: Fifth column
+    tag: The Norwegians
+    text: >
+      Place 1 or 2 Vikings; afterwards you must pass for the round. With 2 Vikings you may also play an occupation.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: theft
+    title: Theft
+    tag: Knarr
+    text: >
+      Like pillaging, but only the pictured weapons raise the roll (no stone). On failure take one of each pictured
+      weapon.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+  - id: vp-token
+    title: Discard for a VP token
+    tag: The Norwegians
+    text: Whenever you could play an occupation, you may discard it instead to take the highest victory point token left.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }

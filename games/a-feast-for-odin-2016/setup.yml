@@ -1,0 +1,197 @@
+# Setup of the base game (2nd English edition). The Norwegians swaps the large action board for three
+# player-count boards, replaces the exploration boards and adds artisan sheds, a goods box and VP tokens.
+pools:
+  game-length:
+    - { id: long, name: Long game (7 rounds), description: "The main version of the game." }
+    - { id: short, name: Short game (6 rounds), description: "Recommended to learn the game; veterans may find it a tougher challenge." }
+  occupation-decks:
+    - { id: deck-a, name: Deck A only, description: "Recommended for beginners." }
+    - { id: decks-b-c, name: Decks B and C, description: "For experienced players." }
+    - { id: all-decks, name: All three decks, description: "Shuffle decks A, B and C together." }
+
+steps:
+  - id: game-length
+    title: Game length
+    text: Choose the long or the short game. It decides which side of the home boards you use.
+    choose: { pool: game-length, count: 1 }
+
+  - id: goods-boxes
+    title: Goods boxes
+    text: >
+      Open the two goods boxes and set them side by side within everyone's reach. Goods tiles are treated as an
+      unlimited supply (extra tiles stay in the bags as a reserve).
+
+  - id: new-goods-box
+    title: New goods box
+    text: Place the expansion's goods box (herbs, pigs, antlers, tools, horses, leather, wadmal) next to the other two.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: action-board
+    title: Action board
+    text: Place the large action board in the middle of the table.
+    when: { withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: extension-tiles
+    title: Extension tiles
+    text: >
+      Attach the two extension tiles to the action board, each with a random side face up. Their grey spaces let
+      a player imitate an action space of the same column occupied by another player: one of columns 1–2 and one
+      of columns 3–4 get this option.
+    when: { players: { min: 4 }, withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: action-boards-norwegians
+    title: Action boards
+    text: >
+      Use the three separate action boards of The Norwegians, each with the side marked for your player count face
+      up. Put the large base game board and its two extension tiles back in the box.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: special-tiles
+    title: Special tiles
+    text: >
+      Put the 15 special tiles on the oval supply board. There is only one of each; they count as blue goods.
+    when: { withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: special-tiles-norwegians
+    title: Special tiles
+    text: >
+      Place every special tile showing forge tongs **and** a sword value of 8 or less (base game ones included,
+      such as the crucifix) on the new small supply board. Flip the oval supply board and put the other special
+      tiles on its back side.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: ships
+    title: Ships
+    text: >
+      Sort the whaling boats, knarrs and longships by type and stack them face up on the ship supply board.
+    when: { withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: ships-norwegians
+    title: Ships and small emigrations
+    text: >
+      Use the expansion's ship supply board (the base one goes back in the box): stack the three ship types on it
+      and place the small emigration tiles on their space.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: occupation-decks
+    title: Occupation decks
+    text: >
+      The letter A, B or C at the bottom right of each occupation card tells its deck. Pick the decks you play
+      with, then sort those cards by back colour into a light brown stack (starting occupations) and a dark brown
+      stack.
+    choose: { pool: occupation-decks, count: 1 }
+
+  - id: starting-items
+    title: Starting cards and goods
+    text: >
+      Each player draws 1 light brown occupation card into their hand (keep it secret), then the rest of the light
+      brown cards go back in the box. Each player also takes 1 **bow and arrow**, 1 **snare** and 1 **spear**
+      weapon card and 1 **mead** tile, laid face up in front of them.
+
+  - id: decks
+    title: Draw piles
+    text: >
+      Shuffle the remaining weapon cards into a face-down pile, and the dark brown occupation cards into another
+      face-down pile.
+
+  - id: home-boards
+    title: Home boards and Vikings
+    text: >
+      Each player takes a home board, with the side matching the chosen game length face up, picks a colour and
+      takes its 12 Vikings.
+    when: { players: { min: 2 } }
+
+  - id: vikings-long
+    title: Banquet table (long game)
+    text: >
+      Put one Viking on each of the 7 numbered spaces of the banquet table track (top right of your home board)
+      and the other **5** on your Thing Square: these are your starting Vikings.
+    when: { players: { min: 2 }, picked: { game-length: [long] } }
+
+  - id: vikings-short
+    title: Banquet table (short game)
+    text: >
+      Put one Viking on each of the 6 numbered spaces of the banquet table track (top right of your home board)
+      and the other **6** on your Thing Square: these are your starting Vikings.
+    when: { players: { min: 2 }, picked: { game-length: [short] } }
+
+  - id: solo-vikings-long
+    title: Solo Vikings (long game)
+    text: >
+      Take a home board (either side is fine) and Vikings of **two** colours. Colour 1: 1 Viking on round space 1,
+      2 each on spaces 3, 5 and 7, and 5 on the Thing Square. Colour 2: 2 each on spaces 2, 4 and 6 and 5 on the
+      waiting space of your home board; the last Viking of colour 2 goes back in the box.
+    when: { players: { max: 1 }, picked: { game-length: [long] } }
+
+  - id: solo-vikings-short
+    title: Solo Vikings (short game)
+    text: >
+      Take a home board and Vikings of **two** colours. Colour 1: 2 Vikings on round space 1, 2 each on spaces 3
+      and 5, and 5 on the Thing Square; the last Viking of colour 1 goes back in the box. Colour 2: 2 each on
+      spaces 2, 4 and 6 and 6 on the waiting space of your home board.
+    when: { players: { max: 1 }, picked: { game-length: [short] } }
+
+  - id: solo-start-card
+    title: Solo starting occupation
+    text: You may pick your starting occupation from the light brown cards instead of drawing it at random.
+    when: { players: { max: 1 } }
+
+  - id: mountains-norwegians
+    title: New mountain strip
+    text: Shuffle the expansion's mountain strip in with the others before turning strips face up.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: mountains
+    title: Mountain strips
+    text: >
+      Shuffle the 8 mountain strips and turn **2** face up; the rest form a face-down pile. Put the pictured goods
+      on each face-up strip. Sort the remaining wood, stone, ore and silver into a general supply.
+    when: { players: { max: 3 } }
+
+  - id: mountains-4p
+    title: Mountain strips
+    text: >
+      Shuffle the 8 mountain strips and turn **3** face up; the rest form a face-down pile. Put the pictured goods
+      on each face-up strip. Sort the remaining wood, stone, ore and silver into a general supply.
+    when: { players: { min: 4 } }
+
+  - id: exploration
+    title: Exploration boards
+    text: >
+      Lay out the 4 exploration boards in this order with these sides up: **Shetland**, **Faroe Islands**,
+      **Iceland**, **Greenland** (the front sides carry the letters A to D at the bottom right).
+    when: { withoutExpansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: exploration-norwegians
+    title: Exploration boards
+    text: >
+      Lay out the 4 new exploration boards front side up (the side with a letter at the bottom right) next to the
+      action boards. The base game boards go back in the box, except the revised set: with 3 players add two of
+      them (A or B, and C or D), with 4 players add all four, each under its matching new board. You may use all
+      boards at any player count, and the Lofoten/Orkney and Tierra del Fuego boards of Mini Expansion #1 too.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: buildings
+    title: Building tiles
+    text: Stack the sheds, the stone houses and the long houses separately. Their number is limited.
+
+  - id: artisan-sheds
+    title: Artisan sheds
+    text: >
+      Shuffle the artisan sheds and deal one at random to each player; return the others to the box. Keep yours
+      aside: you must build it before using it.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: vp-tokens
+    title: Victory point tokens
+    text: Place the victory point tokens (4, 3 and 2 VP) near the action boards.
+    when: { expansion: a-feast-for-odin-the-norwegians-2018 }
+
+  - id: round-tile
+    title: Round overview
+    text: Place the round overview tile on the table and the white tracking cube on space 1.
+
+  - id: start-player
+    title: Start player
+    text: Pick a start player at random and give them the start player moose.
+    when: { players: { min: 2 } }

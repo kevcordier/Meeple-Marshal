@@ -1,0 +1,299 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/de/*.md.
+
+name: Ein Fest für Odin
+description: >
+  Als Wikingerhäuptlinge plündert, handelt, jagt, erkundet und wandert ihr über 6 oder 7 Runden aus und setzt immer
+  größere Gruppen von Wikingern auf einen riesigen Aktionsplan. Füllt euren Heimatplan und entdeckte Länder wie ein
+  Puzzle mit Waren, um euer Einkommen zu steigern und Minuspunkte zu vermeiden; der wertvollste Besitz gewinnt. Von
+  Uwe Rosenberg (Feuerland Spiele, 2016).
+
+expansions:
+  a-feast-for-odin-the-norwegians-2018: "Ein Fest für Odin: Die Norweger"
+
+setup:
+  pools:
+    game-length:
+      long: { name: Lange Partie (7 Runden), description: "Die Hauptversion des Spiels." }
+      short: { name: Kurze Partie (6 Runden), description: "Zum Kennenlernen empfohlen; Profis finden sie oft herausfordernder." }
+    occupation-decks:
+      deck-a: { name: Nur Stapel A, description: "Für Einsteiger empfohlen." }
+      decks-b-c: { name: Stapel B und C, description: "Für erfahrene Spieler." }
+      all-decks: { name: Alle drei Stapel, description: "Mischt die Stapel A, B und C zusammen." }
+  steps:
+    game-length:
+      title: Spieldauer
+      text: Wählt die lange oder die kurze Partie. Sie bestimmt die Seite der Heimatpläne.
+    goods-boxes:
+      title: Warenboxen
+      text: >
+        Öffnet die beiden Warenboxen und stellt sie nebeneinander in Reichweite aller. Warenplättchen gelten als
+        unbegrenzt (überzählige Plättchen bleiben als Reserve in den Beuteln).
+    new-goods-box:
+      title: Neue Warenbox
+      text: Stellt die Warenbox der Erweiterung (Kräuter, Schweine, Geweihe, Werkzeug, Pferde, Leder, Loden) neben die beiden anderen.
+    action-board:
+      title: Aktionsplan
+      text: Legt den großen Aktionsplan in die Tischmitte.
+    extension-tiles:
+      title: Erweiterungsteile
+      text: >
+        Legt die beiden Erweiterungsteile an den Aktionsplan, jeweils mit zufälliger Seite nach oben. Ihre grauen
+        Felder erlauben es, ein von einem Mitspieler besetztes Aktionsfeld derselben Spalte zu imitieren: eine der
+        Spalten 1–2 und eine der Spalten 3–4 erhalten diese Möglichkeit.
+    action-boards-norwegians:
+      title: Aktionspläne
+      text: >
+        Verwendet die drei einzelnen Aktionspläne der Norweger, jeweils mit der Seite für eure Spielerzahl nach oben.
+        Der große Plan des Grundspiels und seine beiden Erweiterungsteile kommen zurück in die Schachtel.
+    special-tiles:
+      title: Sonderplättchen
+      text: >
+        Legt die 15 Sonderplättchen auf den ovalen Vorratsplan. Jedes gibt es nur einmal; sie gelten als blaue Waren.
+    special-tiles-norwegians:
+      title: Sonderplättchen
+      text: >
+        Legt alle Sonderplättchen mit Zange **und** einem Schwertwert von 8 oder weniger (auch die des Grundspiels,
+        etwa das Kruzifix) auf den neuen kleinen Vorratsplan. Dreht den ovalen Vorratsplan um und legt die übrigen
+        Sonderplättchen auf seine Rückseite.
+    ships:
+      title: Schiffe
+      text: >
+        Sortiert Walfangboote, Knorrs und Langschiffe nach Art und stapelt sie offen auf dem Schiffsvorratsplan.
+    ships-norwegians:
+      title: Schiffe und kleine Auswanderungen
+      text: >
+        Verwendet den Schiffsvorratsplan der Erweiterung (der des Grundspiels kommt in die Schachtel): stapelt die
+        drei Schiffsarten darauf und legt die kleinen Auswanderungsplättchen auf ihr Feld.
+    occupation-decks:
+      title: Berufsstapel
+      text: >
+        Der Buchstabe A, B oder C unten rechts auf jeder Berufskarte zeigt ihren Stapel. Wählt die Stapel, mit denen
+        ihr spielt, und sortiert diese Karten nach Rückseite in einen hellbraunen Stapel (Startberufe) und einen
+        dunkelbraunen Stapel.
+    starting-items:
+      title: Startkarten und Startwaren
+      text: >
+        Jeder zieht 1 hellbraunen Beruf auf die Hand (geheim), danach kommen die übrigen hellbraunen Karten in die
+        Schachtel. Außerdem nimmt jeder je 1 Waffenkarte **Pfeil und Bogen**, **Falle** und **Speer** sowie
+        1 **Met**-Plättchen und legt alles offen vor sich.
+    decks:
+      title: Nachziehstapel
+      text: >
+        Mischt die übrigen Waffenkarten zu einem verdeckten Stapel und die dunkelbraunen Berufe zu einem weiteren
+        verdeckten Stapel.
+    home-boards:
+      title: Heimatpläne und Wikinger
+      text: >
+        Jeder nimmt einen Heimatplan mit der Seite der gewählten Spieldauer nach oben, wählt eine Farbe und nimmt
+        deren 12 Wikinger.
+    vikings-long:
+      title: Festtafel (lange Partie)
+      text: >
+        Stellt je einen Wikinger auf die 7 nummerierten Felder der Festtafel (oben rechts auf dem Heimatplan) und die
+        übrigen **5** auf euren Thingplatz: das sind eure Startwikinger.
+    vikings-short:
+      title: Festtafel (kurze Partie)
+      text: >
+        Stellt je einen Wikinger auf die 6 nummerierten Felder der Festtafel (oben rechts auf dem Heimatplan) und die
+        übrigen **6** auf euren Thingplatz: das sind eure Startwikinger.
+    solo-vikings-long:
+      title: Solo-Wikinger (lange Partie)
+      text: >
+        Nimm einen Heimatplan (beliebige Seite) und Wikinger in **zwei** Farben. Farbe 1: 1 Wikinger auf Rundenfeld 1,
+        je 2 auf die Felder 3, 5 und 7 und 5 auf den Thingplatz. Farbe 2: je 2 auf die Felder 2, 4 und 6 und 5 auf das
+        Wartefeld des Heimatplans; der letzte Wikinger der Farbe 2 kommt in die Schachtel.
+    solo-vikings-short:
+      title: Solo-Wikinger (kurze Partie)
+      text: >
+        Nimm einen Heimatplan und Wikinger in **zwei** Farben. Farbe 1: 2 Wikinger auf Rundenfeld 1, je 2 auf die
+        Felder 3 und 5 und 5 auf den Thingplatz; der letzte Wikinger der Farbe 1 kommt in die Schachtel. Farbe 2: je 2
+        auf die Felder 2, 4 und 6 und 6 auf das Wartefeld.
+    solo-start-card:
+      title: Solo-Startberuf
+      text: Du darfst deinen Startberuf aus den hellbraunen Karten aussuchen, statt ihn zufällig zu ziehen.
+    mountains-norwegians:
+      title: Neuer Gebirgsstreifen
+      text: Mischt den Gebirgsstreifen der Erweiterung unter die anderen, bevor ihr Streifen aufdeckt.
+    mountains:
+      title: Gebirgsstreifen
+      text: >
+        Mischt die 8 Gebirgsstreifen und deckt **2** auf; der Rest bildet einen verdeckten Stapel. Legt die
+        abgebildeten Waren auf jeden offenen Streifen. Sortiert übriges Holz, Stein, Erz und Silber in den allgemeinen
+        Vorrat.
+    mountains-4p:
+      title: Gebirgsstreifen
+      text: >
+        Mischt die 8 Gebirgsstreifen und deckt **3** auf; der Rest bildet einen verdeckten Stapel. Legt die
+        abgebildeten Waren auf jeden offenen Streifen. Sortiert übriges Holz, Stein, Erz und Silber in den allgemeinen
+        Vorrat.
+    exploration:
+      title: Erkundungspläne
+      text: >
+        Legt die 4 Erkundungspläne in dieser Reihenfolge und mit diesen Seiten aus: **Shetland**, **Färöer**,
+        **Island**, **Grönland** (die Vorderseiten tragen unten rechts die Buchstaben A bis D).
+    exploration-norwegians:
+      title: Erkundungspläne
+      text: >
+        Legt die 4 neuen Erkundungspläne mit der Vorderseite (Buchstabe unten rechts) neben die Aktionspläne. Die
+        Pläne des Grundspiels kommen in die Schachtel, außer dem überarbeiteten Satz: zu dritt kommen zwei davon dazu
+        (A oder B sowie C oder D), zu viert alle vier, jeweils unter den passenden neuen Plan. Ihr dürft bei jeder
+        Spielerzahl alle Pläne verwenden, auch Lofoten/Orkney und Feuerland aus der Mini-Erweiterung 1.
+    buildings:
+      title: Gebäudeplättchen
+      text: Stapelt Schuppen, Steinhäuser und Langhäuser getrennt. Ihre Anzahl ist begrenzt.
+    artisan-sheds:
+      title: Handwerkerschuppen
+      text: >
+        Mischt die Handwerkerschuppen und gebt jedem zufällig einen; die übrigen kommen in die Schachtel. Legt euren
+        beiseite: ihr müsst ihn erst bauen, bevor ihr ihn nutzt.
+    vp-tokens:
+      title: Siegpunktplättchen
+      text: Legt die Siegpunktplättchen (4, 3 und 2 SP) neben die Aktionspläne.
+    round-tile:
+      title: Rundenübersicht
+      text: Legt das Rundenübersichtsplättchen auf den Tisch und den weißen Würfel auf Feld 1.
+    start-player:
+      title: Startspieler
+      text: Bestimmt zufällig einen Startspieler und gebt ihm den Startspieler-Elch.
+
+score:
+  categories:
+    whaling-boats: { label: Walfangboote, hint: "Anzahl eurer Walfangboote: je 3 Punkte" }
+    knarrs: { label: Knorrs, hint: "Anzahl eurer Knorrs: je 5 Punkte" }
+    longships: { label: Langschiffe, hint: "Anzahl eurer Langschiffe: je 8 Punkte" }
+    emigrated-knarrs: { label: Ausgewanderte Knorrs, hint: "Zur Auswanderung umgedrehte Knorrs: je 18 Punkte" }
+    emigrated-longships: { label: Ausgewanderte Langschiffe, hint: "Zur Auswanderung umgedrehte Langschiffe: je 21 Punkte" }
+    small-emigrations: { label: Kleine Auswanderungen, hint: "Aufgedruckte Punkte eurer kleinen Auswanderungsplättchen" }
+    exploration: { label: Erkundungspläne, hint: "Wert oben rechts auf jedem eurer Erkundungspläne (4 bis 38 Punkte)" }
+    buildings:
+      label: Schuppen und Häuser
+      hint: >
+        Wert oben rechts: Schuppen 8, Steinhaus 10, Langhaus 17. Die Norweger: euer Handwerkerschuppen zählt ebenfalls
+        hier.
+    sheep: { label: Schafe, hint: "Nicht trächtige Schafe: je 2 Punkte" }
+    pregnant-sheep: { label: Trächtige Schafe, hint: "Trächtige Schafe: je 3 Punkte" }
+    cattle: { label: Rinder, hint: "Nicht trächtige Rinder: je 3 Punkte" }
+    pregnant-cattle: { label: Trächtige Rinder, hint: "Trächtige Rinder: je 4 Punkte" }
+    horses-pigs: { label: Pferde und Schweine, hint: "Aufgedruckte Punkte eurer Pferde- und Schweineplättchen (nicht die auf einem Handwerkerschuppen)" }
+    occupations:
+      label: Berufe
+      hint: >
+        Aufgedruckte Punkte eurer ausgespielten Berufe (Karten auf der Hand zählen nicht; manche sind negativ). Die
+        Norweger: zählt hier auch eure Siegpunktplättchen.
+    english-crown: { label: Englische Krone, hint: "1, wenn ihr das Sonderplättchen Englische Krone besitzt, egal wo es liegt: 2 Punkte" }
+    silver: { label: Silber, hint: "Silber in eurem Vorrat (Silber auf euren Plänen ist wertlos)" }
+    final-income: { label: Schlusseinkommen, hint: "Einkommen der letzten Runde, hier notiert statt ausgezahlt" }
+    negative-spaces:
+      label: Unbedeckte Felder
+      hint: >
+        Summe der noch sichtbaren Minuspunkte auf Heimatplan, Erkundungsplänen, Schuppen und Häusern (positiv
+        eingeben; sie wird abgezogen)
+    thing-penalties: { label: Thingstrafen, hint: "Anzahl der Thingstrafen-Plättchen (auch für falsch gelegte Plättchen): je -3 Punkte" }
+  tiebreakRule: "Die Regeln sehen keinen Gleichstandsbrecher vor: alle Gleichplatzierten **gewinnen gemeinsam**."
+
+play:
+  turn:
+    new-viking: { title: "1. Ein neuer Wikinger", text: "Stellt den linken Wikinger eurer Festtafel auf euren Thingplatz. Das frei gewordene Feld zeigt die aktuelle Runde." }
+    harvest:
+      title: "2. Ernte"
+      text: >
+        Nehmt die orangen Feldfrüchte, die unter der Rundennummer eures Heimatplans abgebildet sind (jede Runde mehr;
+        manche Runden haben keine Ernte).
+    exploration-turn:
+      title: "3. Erkundungspläne und Silber"
+      text: >
+        Dreht den für diese Runde vorgesehenen, nicht genommenen Erkundungsplan um (Silber darauf geht zurück) und
+        legt **2 Silber** auf jeden anderen nicht genommenen Erkundungsplan. Lange Partie: Runden 3–6; kurze Partie:
+        Runden 2–5. Entfällt in der ersten und letzten Runde.
+    exploration-turn-solo:
+      title: "3. Erkundungspläne und Silber"
+      text: >
+        Wie im Mehrpersonenspiel (lang: Runden 3–6; kurz: Runden 2–5). Wenn du das Spiel kennst, darfst du die Phase
+        überspringen und im Anhang nachsehen, welche Pläne verfügbar sind.
+    weapon: { title: "4. Waffe ziehen", text: Jeder zieht 1 Waffenkarte und legt sie offen aus. }
+    actions:
+      title: "5. Aktionen"
+      text: >
+        Ab dem Startspieler im Uhrzeigersinn: setzt 1–4 Wikinger (je nach Spalte) auf **ein** freies Aktionsfeld und
+        nutzt es sofort, oder passt. Jedes Feld wird einmal pro Runde genutzt. Spalte 3 gibt zuerst einen Beruf,
+        Spalte 4 erlaubt, einen auszuspielen. Weiter, bis alle gepasst haben.
+    start-player: { title: "6. Startspieler", text: "Wer zuletzt Wikinger eingesetzt hat, nimmt den Startspieler-Elch." }
+    income: { title: "7. Einkommen", text: "Nehmt so viel Silber wie die kleinste unbedeckte Zahl auf der Einkommensdiagonale jedes eurer Pläne." }
+    breeding:
+      title: "8. Tiervermehrung"
+      text: >
+        Je Tierart: sind trächtige Tiere da, dreht sie zurück und nehmt 1 Jungtier je umgedrehtem Plättchen; sonst
+        dreht ihr bei mindestens 2 Tieren eines auf die trächtige Seite.
+    breeding-norwegians: { title: Schweine und Pferde, text: "Pferde vermehren sich wie Schafe und Rinder. Schweine haben keine trächtige Seite: mit mindestens 2 Schweinen nehmt ihr in jeder Vermehrungsphase 1 Schwein." }
+    feast:
+      title: "9. Festmahl"
+      text: >
+        Füllt jedes leere Feld der Festtafel mit oranger oder roter Nahrung oder 1-Silber-Münzen: nie zwei orange und
+        nie zwei rote Plättchen nebeneinander, nur ein Plättchen jeder Sorte quer. Nehmt eine **Thingstrafe** je leer
+        gebliebenem Feld, dann kommt die Nahrung zurück.
+    bonus: { title: "10. Bonus", text: "Nehmt die Ware jedes Warenfelds, das ihr vollständig umbaut, aber nicht bedeckt habt. Kein Bonus in der letzten Runde." }
+    mountains:
+      title: "11. Gebirgsstreifen"
+      text: >
+        Entfernt das linke Teil jedes offenen Gebirgsstreifens (ein leerer Streifen verlässt das Spiel), dann deckt
+        einen neuen Streifen auf und bestückt ihn. Lange Partie zu viert: kein neuer Streifen in Runde 7.
+    return-vikings: { title: "12. Wikinger zurück", text: Holt eure Wikinger vom Aktionsplan auf euren Thingplatz zurück. }
+    return-vikings-solo:
+      title: "12. Wikinger zurück (Solo)"
+      text: >
+        Lass die Wikinger dieser Runde als Blockade auf dem Aktionsplan. Runde 1: stelle die 5 Wikinger vom Wartefeld
+        auf den Thingplatz. Spätere Runden: hole die in der Vorrunde eingesetzten Wikinger zurück (die Festtafel zeigt
+        die Farbe).
+    game-end:
+      title: Spielende
+      text: >
+        Das Spiel endet direkt nach dem Festmahl der letzten Runde. Legt übriges Holz und Stein auf Schuppen und
+        Steinhäuser sowie noch platzierbare Waren, dann wird gewertet.
+  actions:
+    anytime-place:
+      title: Waren platzieren
+      tag: Jederzeit
+      text: >
+        Legt grüne und blaue Waren, Erz und Silber auf Heimat- und Erkundungspläne (nie zwei grüne Plättchen
+        orthogonal benachbart; Einkommenszahlen der Reihe nach). Häuser nehmen auch orange und rote Nahrung, aber
+        kein Erz. Gelegte Plättchen bleiben liegen.
+    anytime-ships: { title: Schiff kaufen, tag: Jederzeit, text: "Walfangboot **3**, Knorr **5**, Langschiff **8** Silber. Bis zu 3 Walfangboote und 4 große Schiffe." }
+    anytime-arm: { title: Schiffe bewaffnen, tag: Jederzeit, text: "Legt Erz aus eurem Vorrat auf Walfangboote und Langschiffe (nicht während einer Aktion). Es kann nicht zurückgenommen werden." }
+    raiding:
+      title: Überfall
+      tag: Langschiff
+      text: >
+        Würfelt den W8 bis zu 3-mal, addiert Steine und Langschwerter: nehmt ein blaues Plättchen mit höchstens diesem
+        Schwertwert. 5 oder weniger scheitert: nehmt 1 Stein und 1 Langschwert.
+    pillaging:
+      title: Plünderung
+      tag: Langschiff
+      text: >
+        Wie der Überfall mit dem W12, plus Erz auf eurem stärkst bewaffneten Langschiff. Beim Scheitern erhaltet ihr
+        zusätzlich 1 Wikinger zurück.
+    hunting:
+      title: Jagd / Fallen stellen
+      tag: Würfel
+      text: >
+        Würfelt den W8 möglichst niedrig und zahlt Holz und/oder passende Waffen in Höhe des Ergebnisses für den
+        Erfolg. Beim Scheitern nehmt 1 Holz und 1 passende Waffe (Fallenstellen gibt zudem 1 Wikinger zurück).
+    whaling:
+      title: Walfang
+      tag: Walfangboot
+      text: >
+        Würfelt den W12, minus Erz auf den genutzten Booten; zahlt Holz/Speere in Höhe des Ergebnisses. Ein Ergebnis
+        von 0 muss angenommen werden. Beim Scheitern nehmt 1 Holz, 1 Speer und erhaltet 2 Wikinger zurück.
+    emigration: { title: Auswanderung, tag: Großes Schiff, text: "Zahlt Silber in Höhe der Rundenzahl, dreht ein Knorr oder Langschiff um und legt es auf das linke freie Feld der Festtafel." }
+    overseas-trading: { title: Überseehandel, tag: Knorr, text: "Zahlt 1 Silber, um beliebig viele **verschiedene** grüne Waren eures Vorrats auf Blau zu drehen." }
+    exploring:
+      title: Erkundung
+      tag: Schiff
+      text: >
+        Shetland / Färöer: beliebiges Schiff, 1 Wikinger. Island, Grönland, Bäreninsel: Knorr oder Langschiff,
+        2 Wikinger. Baffininsel, Labrador, Neufundland: Langschiff, 3 Wikinger. Ihr behaltet das Schiff und das
+        Silber des Plans.
+    exploring-norwegians: { title: Erkundung, tag: Schiff, text: "Das Symbol oben rechts auf jedem Erkundungsplan zeigt Aktionsfeld und benötigtes Schiff." }
+    fifth-column: { title: Fünfte Spalte, tag: Die Norweger, text: "Setzt 1 oder 2 Wikinger; danach müsst ihr für die Runde passen. Mit 2 Wikingern dürft ihr zusätzlich einen Beruf ausspielen." }
+    theft: { title: Diebstahl, tag: Knorr, text: "Wie die Plünderung, aber nur die abgebildeten Waffen erhöhen das Ergebnis (kein Stein). Beim Scheitern nehmt je eine der abgebildeten Waffen." }
+    vp-token: { title: Für Siegpunkte abwerfen, tag: Die Norweger, text: "Wann immer ihr einen Beruf ausspielen dürftet, könnt ihr ihn stattdessen abwerfen und das höchste verbliebene Siegpunktplättchen nehmen." }
