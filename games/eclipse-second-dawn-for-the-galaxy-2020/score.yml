@@ -1,0 +1,18 @@
+# Follows the game end scoring of the rulebook (VP sources listed on the Info Tiles).
+categories:
+  - { id: reputation, label: Reputation Tiles, hint: "Total of the Reputation Tiles on your track (1–4 VP each)" }
+  - { id: ambassadors, label: Ambassador Tiles, multiplier: 1, hint: "Number of other players' Ambassador Tiles on your track: 1 VP each (4+ players)" }
+  - { id: sectors, label: Controlled sectors, hint: "VP printed on each sector you control (1–4), plus Warp Portal tiles (1 VP) and Ancient Warp Portal discoveries (2 VP) in controlled sectors" }
+  - { id: monoliths, label: Monoliths, multiplier: 3, hint: "Number of Monoliths in sectors you control: 3 VP each" }
+  - { id: discoveries, label: Discovery Tiles kept for VP, multiplier: 2, hint: "Number of Discovery Tiles kept VP side up: 2 VP each" }
+  - { id: tech-tracks, label: Tech tracks, hint: "For each Tech Track: 1 VP for 4 techs, 2 VP for 5, 3 VP for 6, 5 VP for 7" }
+  - { id: traitor, label: Traitor Tile, multiplier: -2, hint: "1 if you hold the Traitor Tile: -2 VP (not for the Rho Indi Syndicate)" }
+  - { id: species, label: Species abilities, hint: "Planta: 1 VP per controlled sector. Descendants: 1 VP per Ancient on the board. Exiles: 1 VP per populated Orbital. Magellan: 1 VP per Discovery Tile used as a ship part. Lyra: 1 VP per Shrine controlled" }
+  - { id: minor-species, label: Minor Species, expansion: eclipse-second-dawn-for-the-galaxy-minor-species-2020, hint: "VP of your Minor Species Ambassador tokens" }
+  - { id: alliance, label: Alliance Tile, expansion: eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023, hint: "Alliances variant: +2 VP face up, -3 VP if you betrayed (Betrayer side)" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the **most resources in storage** (Materials + Science + Money) wins.
+  Alliances variant: allied players add up their VP and divide by the number of allies (rounded down); the
+  alliance shares the win if that score beats every other player, and ties compare resources the same way.
+lowestWins: false

@@ -1,0 +1,270 @@
+name: "Eclipse: El Segundo Amanecer de la Galaxia"
+description: >
+  Dirige una de las grandes especies espaciales durante ocho rondas de exploración,
+  investigación, diseño de naves y guerra. Explora nuevos sectores, coloniza planetas,
+  mejora tus planos de naves y combate a rivales, Ancestrales y el Centro Galáctico
+  para lograr más puntos de victoria. De Touko Tahkokallio (Lautapelit.fi, 2020).
+expansions:
+  eclipse-second-dawn-for-the-galaxy-galactic-events-2020: Eventos Galácticos
+  eclipse-second-dawn-for-the-galaxy-supernova-2019: Supernova
+  eclipse-second-dawn-for-the-galaxy-minor-species-2020: Especies Menores
+  eclipse-second-dawn-for-the-galaxy-rift-cannon-2020: Cañón de Fisura
+  eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022: Variante de orden de turno
+  eclipse-second-dawn-for-the-galaxy-remnants-of-worlds-afar-2022: Remnants of Worlds Afar
+  eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023: Expanded Galaxy
+  eclipse-second-dawn-for-the-galaxy-seekers-2024: Buscadores
+  eclipse-second-dawn-for-the-galaxy-outcasts-2024: Proscriptos
+  eclipse-second-dawn-for-the-galaxy-warped-universe-2024: Warped Universe
+setup:
+  pools:
+    blueprints:
+      standard: { name: Planos estándar, description: "Las losetas de plano de Ancestrales, Guardianes y SDCG sin muescas. Recomendadas para la mayoría de partidas." }
+      advanced: { name: Planos avanzados, description: "Las losetas de plano con dos muescas en el borde: naves no jugadoras más duras, para jugadores expertos." }
+    species:
+      terrans: { name: Terráqueos, description: "El reverso de cualquier tablero de especie: facción inicial equilibrada, sin reglas especiales." }
+      eridani-empire: { name: Imperio Eridani, description: "Inicio rico: 2 losetas de Reputación y planos iniciales más fuertes, pero 2 discos de Influencia menos." }
+      hydran-progress: { name: Progreso Hydrano, description: "Orientados a la ciencia: 2 activaciones de Investigar y Laboratorios avanzados desde el inicio." }
+      planta: { name: Planta, description: "Exploradores rápidos (2 activaciones de Explorar), +1 PV por sector controlado, pero población frágil." }
+      descendants-of-draco: { name: Descendientes de Draco, description: "Conviven con los Ancestrales: roban 2 sectores por Explorar y ganan 1 PV por Ancestral en el tablero." }
+      mechanema: { name: Mechanema, description: "Ingenieros: construcción más barata y 3 activaciones de Mejorar." }
+      orion-hegemony: { name: Hegemonía de Orión, description: "Guerreros: empiezan con un Crucero y planos de nave más potentes." }
+      wardens-of-magellan: { name: Guardianes de Magallanes, description: "Cazadores de reliquias: una loseta de Descubrimiento en su track de tecnología y naves colonia convertibles en recursos." }
+      enlightened-of-lyra: { name: Iluminados de Lyra, description: "Constructores de santuarios: colocan Santuarios con la acción Investigar para PV y bonificaciones, y repiten dados con naves colonia." }
+      exiles: { name: Los Exiliados, description: "Habitantes de Orbitales: sus Orbitales poblados son naves con plano propio; 1 PV por cada uno." }
+      rho-indi-syndicate: { name: Sindicato de Rho Indi, description: "Saqueadores: sin Acorazados, 4 activaciones de Mover, naves con escudos y sin penalización por la loseta de Traidor." }
+  steps:
+    tech-tray:
+      title: Tablero de tecnologías y marcador de ronda
+      text: |
+        Pon el marcador de ronda en la casilla 1 del tablero de tecnologías. Mezcla las losetas de tecnología en la bolsa
+        blanca y roba hasta tener este número de tecnologías **normales** (Militar, Red, Nano); colócalas en sus
+        casillas, apilando las repetidas:
+
+        - 2 jugadores: 12 · 3 jugadores: 14 · 4 jugadores: 16 · 5 jugadores: 18 · 6 jugadores: 20
+        - 7 jugadores: 22 · 8 jugadores: 24 · 9 jugadores: 26 (Expanded Galaxy)
+
+        Las tecnologías raras robadas van a la fila inferior (o al lado si está llena) y no cuentan.
+    expanded-galaxy-components:
+      title: Componentes de Expanded Galaxy
+      text: >
+        Antes de nada, añade las losetas de tecnología y de reputación adicionales (marcadas con una muesca y un símbolo
+        de persona), las piezas de nave adicionales y los sectores exteriores 320–325 al juego base. Los sectores
+        320–325 también pueden usarse con 2–6 jugadores.
+    rift-cannon:
+      title: Cañón de Fisura
+      text: >
+        Añade la tecnología rara Cañón de Fisura a la bolsa (antes de robar), las piezas Cañón de Fisura al tablero de
+        mejoras, la loseta de Descubrimiento Conductor de Fisura a los descubrimientos y ten a mano los 4 dados de Fisura.
+    remnants:
+      title: Remnants of Worlds Afar
+      text: >
+        Mezcla las 6 losetas de Descubrimiento adicionales con las demás. Sus versiones alternativas de Ancestrales,
+        Guardianes y SDCG pueden sustituir a las del juego base.
+    supply:
+      title: Reputación, descubrimientos y planos
+      text: >
+        Mezcla las losetas de Reputación en la bolsa negra y las de Descubrimiento boca abajo junto a los tableros. Toma
+        una loseta de plano de cada tipo (Ancestral, Guardián, SDCG) de este nivel y colócalas con los cubos de daño y la
+        loseta de Traidor junto a los tableros. Ordena las piezas de nave por tipo en el tablero de mejoras.
+    minor-species:
+      title: Especies Menores
+      text: >
+        Roba **4** fichas de Embajador de especie menor al azar y ponlas boca arriba en la reserva; devuelve el resto a la
+        caja. Se pueden usar con cualquier número de jugadores, incluso 2–3.
+    galaxy:
+      title: Centro Galáctico y pilas de sectores
+      text: |
+        Coloca el sector del Centro Galáctico (001) en el centro de la mesa, una loseta de Descubrimiento boca abajo
+        sobre su símbolo y la miniatura del SDCG encima. Mezcla los sectores Interiores (I), Medios (II) y Exteriores
+        (III) en tres pilas boca abajo. La pila Exterior solo tiene este número de sectores:
+
+        - 2 jugadores: 5 · 3 jugadores: 8 · 4 jugadores: 14 · 5 jugadores: 16 · 6 jugadores: 18
+        - 7 jugadores: 22 · 8 jugadores: 24 · 9 jugadores: 24 (Expanded Galaxy)
+
+        **Portales de curvatura** (módulo opcional): para jugar sin ellos, retira los sectores 281, 381 y 382 antes de mezclar.
+    galactic-events:
+      title: Sectores de Eventos Galácticos
+      text: >
+        Elegid qué tipos de sector especial usar (Púlsar, Agujero negro, Supernova, Nebulosa) y mezclad sus losetas en
+        las pilas del anillo correspondiente (número romano en el dorso) **antes** de contar la pila Exterior. Solo **un**
+        Agujero negro por partida. El número de sectores Exteriores no cambia.
+    start-player:
+      title: Jugador inicial
+      text: >
+        El jugador que haya pasado menos tiempo en Terra (en el sistema Sol) toma la loseta de jugador inicial.
+    turn-order:
+      title: Variante de orden de turno
+      text: >
+        Colocad el track de orden de turno y el marcador de cada jugador en el orden actual, y tened a mano las losetas
+        de próximo orden. Desde la ronda 2 se juega en el orden en que se pasó en la ronda anterior.
+    species:
+      title: Especies
+      text: >
+        Empezando por el jugador a la derecha del jugador inicial y en sentido antihorario, cada uno elige un tablero de
+        especie (sugerencia abajo) y la bandeja de su color. Los tableros son de doble cara: jugar con los Terráqueos del
+        reverso retira esa especie alienígena de la partida. Con 7–9 jugadores no se recomiendan Planta ni Descendientes
+        de Draco.
+    seven-to-nine:
+      title: Disposición para 7–9 jugadores
+      text: >
+        Llena cada zona Interior (I) y Media (II) con un sector al azar boca abajo y coloca los sectores iniciales en las
+        zonas iniciales para 7–9 jugadores; cada uno puede girarse libremente mientras al menos un agujero de gusano mire
+        a una zona Media. Orienta los sectores Guardián (si los hay) según la disposición para 7–9 jugadores. Cada jugador
+        retira de la partida un cubo de Población del track que elija.
+    warped-universe:
+      title: Disposición de Warped Universe
+      text: >
+        Monta el sector de curvatura para vuestro número de jugadores: las caras negras forman un gran sector de curvatura
+        (cada loseta en la posición de su diagrama, diagramas hacia el SDCG), las caras rojas son sectores de curvatura
+        pequeños. Colócalo como en las disposiciones iniciales de Warped Universe. No se usan sectores Guardián.
+    starting-sectors:
+      title: Sectores iniciales y Guardianes
+      text: >
+        Cada jugador coloca su sector inicial en la zona inicial más cercana, flecha hacia el SDCG. Llena cada zona
+        inicial vacía con un sector Guardián al azar (flecha hacia el SDCG), una loseta de Descubrimiento boca abajo y una
+        miniatura de Guardián encima. Sin sectores Guardián con 6 jugadores ni con Warped Universe. Devuelve a la caja los
+        sectores iniciales, sectores Guardián y tableros de especie sin usar.
+    player-components:
+      title: Componentes de los jugadores
+      text: |
+        Monta tu tablero de control sobre la tapa de tu bandeja y luego:
+
+        - Junto a tu tablero: las naves colonia indicadas en tu tablero de especie y tu loseta de resumen (cara de fase de Acción arriba).
+        - En tu track de Influencia: tus discos de Influencia (los 3 que no caben se quedan en la bandeja; llegan con Robótica avanzada y Red cuántica).
+        - En tu tablero de control: un cubo de Población en cada casilla de 3 a 28 de los tres tracks de Población, y un marcador de almacén por recurso en los valores iniciales de tu tablero de especie.
+        - En tu sector inicial: 1 Interceptor, 1 cubo de Población en cada casilla sin estrella (tomado de la casilla «3» del track correspondiente) y 1 disco de Influencia de la casilla más a la izquierda de tu track.
+        - Las naves y las losetas de Embajador se quedan en tu bandeja.
+    species-setup:
+      title: Preparación propia de cada especie
+      text: |
+        - **Imperio Eridani**: roba 2 losetas de Reputación al azar a tu track; deja vacías tus 2 casillas de Influencia de más a la izquierda.
+        - **Progreso Hydrano**: pon un cubo de Población en la casilla de Ciencia avanzada de tu sector inicial.
+        - **Hegemonía de Orión**: empieza con un Crucero en lugar de un Interceptor.
+    seekers-setup:
+      title: Preparación de las especies de Buscadores
+      text: |
+        - **Guardianes de Magallanes**: coloca una loseta de Descubrimiento boca abajo en el símbolo de tu track de tecnología superior.
+        - **Iluminados de Lyra**: pon tus 9 Santuarios en sus casillas del tablero de Santuarios (tienes 4 discos de Influencia de reserva en vez de 3).
+    outcasts-setup:
+      title: Preparación de las especies de Proscriptos
+      text: |
+        - **Los Exiliados**: empieza con un Orbital en tu sector inicial.
+        - **Sindicato de Rho Indi**: empieza con 2 Interceptores; solo tienes 2 losetas de Embajador.
+score:
+  categories:
+    reputation: { label: Losetas de Reputación, hint: "Total de las losetas de Reputación de tu track (1–4 PV cada una)" }
+    ambassadors: { label: Losetas de Embajador, hint: "Número de Embajadores de otros jugadores en tu track: 1 PV cada uno (4+ jugadores)" }
+    sectors: { label: Sectores controlados, hint: "PV impresos en cada sector controlado (1–4), más loseta de Portal de curvatura (1 PV) y descubrimiento Portal Ancestral (2 PV) en tus sectores" }
+    monoliths: { label: Monolitos, hint: "Número de Monolitos en tus sectores: 3 PV cada uno" }
+    discoveries: { label: Descubrimientos como PV, hint: "Número de losetas de Descubrimiento guardadas por la cara de PV: 2 PV cada una" }
+    tech-tracks: { label: Tracks de tecnología, hint: "Por track: 1 PV con 4 tecnologías, 2 PV con 5, 3 PV con 6, 5 PV con 7" }
+    traitor: { label: Loseta de Traidor, hint: "1 si tienes la loseta de Traidor: -2 PV (no para el Sindicato de Rho Indi)" }
+    species: { label: Habilidades de especie, hint: "Planta: 1 PV por sector controlado. Descendientes: 1 PV por Ancestral en el tablero. Exiliados: 1 PV por Orbital poblado. Magallanes: 1 PV por Descubrimiento usado como pieza. Lyra: 1 PV por Santuario controlado" }
+    minor-species: { label: Especies Menores, hint: "PV de tus fichas de Embajador de especie menor" }
+    alliance: { label: Loseta de Alianza, hint: "Variante de Alianzas: +2 PV boca arriba, -3 PV si traicionaste (cara de Traidor)" }
+  tiebreakRule: >
+    Gana el jugador empatado con **más recursos en el almacén** (Materiales + Ciencia + Dinero).
+    Variante de Alianzas: los aliados suman sus PV y los dividen entre su número (redondeando hacia abajo); la alianza
+    gana junta si ese valor supera al de todos los demás, y los empates comparan los recursos del mismo modo.
+play:
+  turn:
+    action-phase:
+      title: Fase de Acción
+      text: >
+        Desde el jugador inicial, en sentido horario: realiza **una Acción**, una Reacción (si has pasado) o **pasa**.
+        Cada Acción pone tu disco de Influencia de más a la izquierda en su casilla. La fase termina en cuanto todas las
+        losetas de resumen muestran su cara de Reacción.
+    turn-order-variant:
+      title: Orden de turno (variante)
+      text: Al pasar, toma la loseta de próximo orden más baja; la siguiente ronda se juega en el orden de paso.
+    combat-phase:
+      title: Fase de Combate
+      text: >
+        Resuelve las batallas por **número de sector descendente**, primero misiles y luego rondas de enfrentamiento por
+        iniciativa. Roba Reputación tras cada sector. Después: atacar población, tomar el control de sectores, reclamar
+        Descubrimientos y reparar todo el daño.
+    upkeep-phase:
+      title: Fase de Mantenimiento
+      text: >
+        Usa las naves colonia restantes (no en sectores con naves enemigas). Compara tus ingresos de Dinero con el coste de
+        mantenimiento de tu track de Influencia y luego produce Materiales y Ciencia.
+    supernova:
+      title: Prueba de Supernova
+      text: Al inicio del mantenimiento, tira 2 dados amarillos por Supernova; si el total del controlador es menor que el número de ronda, explota.
+    cleanup-phase:
+      title: Fase de Limpieza
+      text: >
+        Recupera los discos del track de Acción y los cubos de los cementerios. Roba nuevas tecnologías (2j: 5, 3j: 6,
+        4j: 7, 5j: 8, 6j: 9, 7j: 10, 8–9j: 11; las raras no cuentan). Gira boca arriba naves colonia y losetas de resumen
+        y avanza el marcador de ronda.
+    game-end:
+      title: Tras la ronda 8
+      text: La partida termina; pasa a la hoja de puntuación.
+  actions:
+    explore:
+      title: Explorar
+      tag: Acción
+      text: >
+        Por activación: revela un sector de la pila de una zona inexplorada junto a un sector que controles o donde tengas
+        una nave no bloqueada. Colócalo con una conexión de agujero de gusano (toma su Descubrimiento si no hay
+        Ancestrales y, si quieres, pon un disco) o descártalo.
+    research:
+      title: Investigar
+      tag: Acción
+      text: Por activación, compra una tecnología con Ciencia (descuento por las tecnologías de la misma categoría, respetando el coste mínimo).
+    upgrade:
+      title: Mejorar
+      tag: Acción
+      text: >
+        Por activación: devuelve las piezas que quieras y coloca una pieza en un plano. El consumo de energía no puede
+        superar la producción; las naves (salvo bases estelares) necesitan un propulsor. Requiere la tecnología.
+    build:
+      title: Construir
+      tag: Acción
+      text: Por activación, construye una nave o estructura en un sector controlado pagando Materiales. Máx. un Orbital y un Monolito por sector.
+    move:
+      title: Mover
+      tag: Acción
+      text: Por activación, mueve una nave hasta su valor de propulsión por agujeros de gusano. Cada nave enemiga bloquea una tuya; el SDCG bloquea todo.
+    influence:
+      title: Influir
+      tag: Acción
+      text: >
+        Por activación, mueve un disco a un sector adyacente no controlado (sin naves enemigas) o devuélvelo a tu track,
+        una vez por sector. Además gira boca arriba hasta 2 naves colonia usadas.
+    pass:
+      title: Pasar
+      tag: Acción
+      text: Gira tu loseta de resumen. El primero en pasar gana 2 de Dinero y la loseta de jugador inicial para la siguiente ronda.
+    reaction:
+      title: Reacción
+      tag: Tras pasar
+      text: Una activación de Mejorar, Construir o Mover por un disco en tu loseta de resumen; las bonificaciones de tecnología no se aplican.
+    colony-ships:
+      title: Naves colonia
+      tag: Libre
+      text: En cualquier momento de tu turno, gira una nave colonia para poner un cubo del track correspondiente en una casilla libre de un sector controlado.
+    trade:
+      title: Comerciar
+      tag: Libre
+      text: En cualquier momento, paga recursos según el valor de comercio de tu especie para ganar 1 recurso de otro tipo.
+    diplomacy:
+      title: Relaciones diplomáticas
+      tag: Libre
+      text: >
+        En tu turno, propón relaciones a un jugador conectado por agujero de gusano, sin naves en los sectores del otro y
+        con una casilla de Embajador libre; intercambiad una loseta de Embajador con un cubo cada uno.
+    minor-species:
+      title: Embajador de especie menor
+      tag: Libre
+      text: En tu turno, paga el Dinero impreso en una ficha de especie menor para ponerla en tu track de Reputación; su efecto se aplica al instante.
+    pulsar:
+      title: Activar un Púlsar
+      tag: Acción
+      text: En lugar de una Acción (antes de pasar), mueve el disco de un Púlsar que controles a otra casilla y realiza 1 activación de esa acción.
+    alliance:
+      title: Fundar o abandonar una Alianza
+      tag: Libre
+      text: >
+        Los jugadores con relaciones diplomáticas pueden fundar una Alianza (4+ jugadores; máx. 2 aliados con 4–5, 3 con
+        6+). Abandónala al inicio de un turno antes de la última ronda girando tu loseta a la cara de Traidor.

@@ -1,0 +1,6 @@
+[data-game='eclipse-second-dawn-for-the-galaxy-2020'] {
+  --game-accent: #1d2a52;           /* deep space blue */
+  --game-accent-contrast: #f6f1e4;
+  --game-surface: #eef0f6;          /* pale starlight */
+  --game-font-title: 'Futura', 'Trebuchet MS', sans-serif;
+}

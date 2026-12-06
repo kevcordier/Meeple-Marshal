@@ -1,0 +1,165 @@
+pools:
+  blueprints:
+    - { id: standard, name: Standard blueprints, description: "The Ancient, Guardian and GCDS Blueprint Tiles without notches. Recommended for most games." }
+    - { id: advanced, name: Advanced blueprints, description: "The Blueprint Tiles with two notches on their border: tougher non-player ships, for experienced players." }
+  # Suggested species, one per player. Players may also choose freely (reverse turn order, see the step).
+  species:
+    - { id: terrans, name: Terrans, description: "The back of any species board: balanced starting faction, no special rules." }
+    - { id: eridani-empire, name: Eridani Empire, description: "Rich start: 2 Reputation Tiles, stronger starting blueprints, but 2 fewer Influence Discs." }
+    - { id: hydran-progress, name: Hydran Progress, description: "Science focus: 2 Research activations and Advanced Labs from the start." }
+    - { id: planta, name: Planta, description: "Fast explorers (2 Explore activations), +1 VP per controlled sector, but fragile population." }
+    - { id: descendants-of-draco, name: Descendants of Draco, description: "Live alongside the Ancients: draw 2 sectors per Explore and score 1 VP per Ancient left on the board." }
+    - { id: mechanema, name: Mechanema, description: "Engineers: cheaper building and 3 Upgrade activations." }
+    - { id: orion-hegemony, name: Orion Hegemony, description: "Warriors: start with a Cruiser and stronger ship blueprints." }
+    - { id: wardens-of-magellan, name: Wardens of Magellan, expansion: eclipse-second-dawn-for-the-galaxy-seekers-2024, description: "Relic hunters: a Discovery Tile on their Tech Track and Colony Ships that can be turned into resources." }
+    - { id: enlightened-of-lyra, name: Enlightened of Lyra, expansion: eclipse-second-dawn-for-the-galaxy-seekers-2024, description: "Shrine builders: place Shrines with the Research Action for VP and bonuses, reroll dice with Colony Ships." }
+    - { id: exiles, name: The Exiles, expansion: eclipse-second-dawn-for-the-galaxy-outcasts-2024, description: "Orbital dwellers: their populated Orbitals are ships with their own blueprint; 1 VP per such Orbital." }
+    - { id: rho-indi-syndicate, name: Rho Indi Syndicate, expansion: eclipse-second-dawn-for-the-galaxy-outcasts-2024, description: "Raiders: no Dreadnoughts, 4 Move activations, shielded ships and no penalty for the Traitor Tile." }
+
+steps:
+  - id: tech-tray
+    title: Tech Tray and round marker
+    text: |
+      Put the Round Marker on space 1 of the Tech Tray. Shuffle the Tech Tiles in the white bag and draw until you
+      have this many **regular** Tech Tiles (Military, Grid, Nano); place them on their matching slots, stacking
+      duplicates:
+
+      - 2 players: 12 · 3 players: 14 · 4 players: 16 · 5 players: 18 · 6 players: 20
+      - 7 players: 22 · 8 players: 24 · 9 players: 26 (Expanded Galaxy)
+
+      Rare Tech Tiles drawn go on the bottom row (or beside the tray if it is full) and do not count.
+
+  - id: expanded-galaxy-components
+    title: Expanded Galaxy components
+    text: >
+      Before anything else, add the Extra Tech Tiles and Extra Reputation Tiles (marked with a notch and a person
+      symbol), the extra Ship Part Tiles and Outer Sectors 320–325 to the base game components.
+      Sectors 320–325 may also be used with 2–6 players.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023 }
+
+  - id: rift-cannon
+    title: Rift Cannon
+    text: >
+      Add the Rift Cannon Rare Tech Tile to the Tech Tile bag (before drawing), the Rift Cannon Ship Parts to the
+      Upgrade Tray, the Rift Conductor Discovery Tile to the Discovery Tiles, and keep the 4 Rift Cannon dice nearby.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-rift-cannon-2020 }
+
+  - id: remnants
+    title: Remnants of Worlds Afar
+    text: >
+      Shuffle the 6 extra Discovery Tiles in with the others. Its alternative Ancient, Guardian and GCDS designs may
+      replace the base ones.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-remnants-of-worlds-afar-2022 }
+
+  - id: supply
+    title: Reputation, discoveries and blueprints
+    text: >
+      Shuffle the Reputation Tiles in the black bag. Shuffle the Discovery Tiles face down near the trays. Take one
+      Blueprint Tile of each type (Ancient, Guardian, GCDS) at this level and place them with the Damage Cubes and the
+      Traitor Tile beside the trays. Sort the Ship Part Tiles by type in the Upgrade Tray.
+    choose: { pool: blueprints, count: 1 }
+
+  - id: minor-species
+    title: Minor Species
+    text: >
+      Draw **4 random** Minor Species Ambassador tokens and place them face up in the supply; return the others to
+      the box. They can be used at any player count, even 2–3 players.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-minor-species-2020 }
+
+  - id: galaxy
+    title: Galactic Center and sector stacks
+    text: |
+      Place the Galactic Center Sector (001) in the middle of the table, a face-down Discovery Tile on its symbol and
+      the GCDS miniature on top. Shuffle the Inner (I), Middle (II) and Outer (III) sectors into three face-down
+      stacks. The Outer stack only holds this many sectors:
+
+      - 2 players: 5 · 3 players: 8 · 4 players: 14 · 5 players: 16 · 6 players: 18
+      - 7 players: 22 · 8 players: 24 · 9 players: 24 (Expanded Galaxy)
+
+      **Warp Portals** (optional module): to play without it, remove sectors 281, 381 and 382 before shuffling.
+
+  - id: galactic-events
+    title: Galactic Events sectors
+    text: >
+      Choose which special sector types to use (Pulsar, Black Hole, Supernova, Nebula) and shuffle their tiles into
+      the stacks of the matching ring (Roman numeral on the back) **before** counting out the Outer stack. Use only
+      **one** Black Hole per game. The number of Outer sectors does not change.
+    when: { expansion: [eclipse-second-dawn-for-the-galaxy-galactic-events-2020, eclipse-second-dawn-for-the-galaxy-supernova-2019] }
+
+  - id: start-player
+    title: Start player
+    text: >
+      The player who has spent the least time on Terra (in the Sol system) takes the Start Player Tile.
+
+  - id: turn-order
+    title: Turn Order Variant
+    text: >
+      Place the Turn Order Track and each player's Turn Order Marker in the current seating order, and keep the Next
+      Turn Order Tiles nearby. From round 2, players act in the order in which they passed the round before.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022 }
+
+  - id: species
+    title: Species
+    text: >
+      Starting with the player to the right of the Start Player and going counterclockwise, each player picks a
+      Species Board (suggestion below) and the tray of their colour. Boards are double-sided: playing the Terrans
+      on the back of a board removes that alien species from the game. With 7–9 players, Planta and Descendants of
+      Draco are not recommended.
+    choose: { pool: species, perPlayer: 1 }
+
+  - id: seven-to-nine
+    title: 7–9 players layout
+    text: >
+      Fill every Inner (I) and Middle (II) zone with a random face-down sector, then place the Starting Sectors on the
+      7–9 player Starting Zones; each may be turned freely as long as at least one wormhole faces a Middle zone.
+      Orient Guardian Sectors (if any) as in the 7–9 player layout. Each player removes one Population Cube from the
+      track of their choice from the game.
+    when: { players: { min: 7 } }
+
+  - id: warped-universe
+    title: Warped Universe layout
+    text: >
+      Assemble the Warp Sector for your player count: black sides form one Large Warp Sector (each tile on the
+      position of its diagram, diagrams towards the GCDS), red sides are Small Warp Sectors. Place it as shown in
+      the Warped Universe starting layouts. Guardian Sectors are not used.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-warped-universe-2024 }
+
+  - id: starting-sectors
+    title: Starting sectors and Guardians
+    text: >
+      Each player places their Starting Sector in the Starting Zone closest to them, arrow towards the GCDS. Fill
+      every empty Starting Zone with a random Guardian Sector (arrow towards the GCDS), a face-down Discovery Tile and
+      a Guardian miniature on top. No Guardian Sectors with 6 players or with Warped Universe. Return unused starting
+      sectors, guardian sectors and species boards to the box.
+
+  - id: player-components
+    title: Player components
+    text: |
+      Assemble your Control Board on your tray lid, then:
+
+      - Next to your board: the Colony Ships shown on your Species Board and your Summary Tile (Action Phase side up).
+      - On your Influence Track: your Influence Discs (the 3 that do not fit stay in the tray; they come with Advanced Robotics and Quantum Grid).
+      - On your Control Board: a Population Cube on each square from 3 to 28 of the three Population Tracks, and one Storage Marker per resource at the starting values of your Species Board.
+      - On your Starting Sector: 1 Interceptor, 1 Population Cube on each square without a star (taken from the "3" space of the matching track) and 1 Influence Disc from the leftmost space of your track.
+      - Ships and Ambassador Tiles stay in your tray.
+
+  - id: species-setup
+    title: Species-specific setup
+    text: |
+      - **Eridani Empire**: draw 2 random Reputation Tiles onto your track; leave your 2 leftmost Influence spaces empty.
+      - **Hydran Progress**: put a Population Cube on the Advanced Science square of your Starting Sector.
+      - **Orion Hegemony**: start with a Cruiser instead of an Interceptor.
+
+  - id: seekers-setup
+    title: Seekers species setup
+    text: |
+      - **Wardens of Magellan**: place a face-down Discovery Tile on the symbol of your top Tech Track.
+      - **Enlightened of Lyra**: put your 9 Shrines on their spaces of the Shrine Board (you have 4 spare Influence Discs instead of 3).
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-seekers-2024 }
+
+  - id: outcasts-setup
+    title: Outcasts species setup
+    text: |
+      - **The Exiles**: start with an Orbital in your Starting Sector.
+      - **Rho Indi Syndicate**: start with 2 Interceptors; you only have 2 Ambassador Tiles.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-outcasts-2024 }

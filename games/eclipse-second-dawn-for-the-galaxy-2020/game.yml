@@ -1,0 +1,36 @@
+name: "Eclipse: Second Dawn for the Galaxy"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 246900
+players: { min: 2, max: 9 }   # base game 2–6; 7–9 players need Expanded Galaxy (and extra species from Seekers / Outcasts)
+duration: { min: 60, max: 200 }
+age: 14
+solo: false
+complexity: hard     # BGG weight 3.67
+melodiceUrl: null
+description: >
+  Lead one of the great spacefaring species over eight rounds of exploration,
+  research, ship design and war. Explore new sectors, colonize planets, upgrade
+  your ship blueprints and battle rivals, Ancients and the Galactic Center for
+  the most victory points. By Touko Tahkokallio (Lautapelit.fi, 2020).
+# Facts from the BGG credits (boardgamegeek.com/boardgame/246900/eclipse-second-dawn-for-the-galaxy/credits).
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2020
+designers: [Touko Tahkokallio]
+artists: [Kory Lynn Hubbel, Jere Kasanen, Jukka Rajaniemi, Sampo Sikiö]
+publishers: [Lautapelit.fi]
+tags: [sci-fi, strategy, exploration, area-control, dice, wargame, negotiation]
+relations: []
+# "Rise of the Ancients" is an expansion of the first Eclipse (2011), not of Second Dawn. BGG 356743
+# ("Neue Gefahren") is a German bundle of Galactic Events, Minor Species, Turn Order Variant and Rift Cannon,
+# all declared below. Supernova is also part of Galactic Events: content for it accepts either expansion.
+expansions:
+  - { slug: eclipse-second-dawn-for-the-galaxy-galactic-events-2020, name: Galactic Events, bggId: 305954 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-supernova-2019, name: Supernova, bggId: 294546 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-minor-species-2020, name: Minor Species, bggId: 305950 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-rift-cannon-2020, name: Rift Cannon, bggId: 305955 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022, name: Turn Order Variant, bggId: 350921 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-remnants-of-worlds-afar-2022, name: Remnants of Worlds Afar, bggId: 366202 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023, name: Expanded Galaxy, bggId: 381603 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-seekers-2024, name: Seekers, bggId: 368377 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-outcasts-2024, name: Outcasts, bggId: 368378 }
+  - { slug: eclipse-second-dawn-for-the-galaxy-warped-universe-2024, name: Warped Universe, bggId: 381605 }

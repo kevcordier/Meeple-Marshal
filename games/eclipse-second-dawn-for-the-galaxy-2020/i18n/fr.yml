@@ -1,0 +1,272 @@
+# French edition (Matagot) keeps the English title.
+name: "Eclipse : Second Dawn for the Galaxy"
+description: >
+  Menez l'une des grandes espèces spatiales pendant huit manches d'exploration,
+  de recherche, de conception de vaisseaux et de guerre. Explorez de nouveaux secteurs,
+  colonisez des planètes, améliorez vos plans de vaisseaux et affrontez rivaux, Anciens
+  et Centre galactique pour obtenir le plus de points de victoire. De Touko Tahkokallio (Lautapelit.fi, 2020).
+expansions:
+  eclipse-second-dawn-for-the-galaxy-galactic-events-2020: Événements galactiques
+  eclipse-second-dawn-for-the-galaxy-supernova-2019: Supernova
+  eclipse-second-dawn-for-the-galaxy-minor-species-2020: Espèces mineures
+  eclipse-second-dawn-for-the-galaxy-rift-cannon-2020: Canon à faille
+  eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022: Variante d'ordre du tour
+  eclipse-second-dawn-for-the-galaxy-remnants-of-worlds-afar-2022: Remnants of Worlds Afar
+  eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023: Expanded Galaxy
+  eclipse-second-dawn-for-the-galaxy-seekers-2024: Seekers
+  eclipse-second-dawn-for-the-galaxy-outcasts-2024: Outcasts
+  eclipse-second-dawn-for-the-galaxy-warped-universe-2024: Warped Universe
+setup:
+  pools:
+    blueprints:
+      standard: { name: Plans standard, description: "Les tuiles Plan des Anciens, Gardiens et du SDCG sans encoches. Conseillées pour la plupart des parties." }
+      advanced: { name: Plans avancés, description: "Les tuiles Plan avec deux encoches sur le bord : vaisseaux non-joueurs plus coriaces, pour joueurs expérimentés." }
+    species:
+      terrans: { name: Terriens, description: "Le verso de n'importe quel plateau d'espèce : faction de départ équilibrée, sans règle spéciale." }
+      eridani-empire: { name: Empire d'Eridani, description: "Départ riche : 2 tuiles Réputation et des plans de départ plus solides, mais 2 disques d'Influence de moins." }
+      hydran-progress: { name: Progrès Hydran, description: "Orienté science : 2 activations de Recherche et Laboratoires avancés dès le départ." }
+      planta: { name: Planta, description: "Explorateurs rapides (2 activations d'Exploration), +1 PV par secteur contrôlé, mais population fragile." }
+      descendants-of-draco: { name: Descendants de Draco, description: "Cohabitent avec les Anciens : piochent 2 secteurs par Exploration et marquent 1 PV par Ancien resté en jeu." }
+      mechanema: { name: Mechanema, description: "Ingénieurs : construction moins chère et 3 activations d'Amélioration." }
+      orion-hegemony: { name: Hégémonie d'Orion, description: "Guerriers : commencent avec un Croiseur et des plans de vaisseaux plus puissants." }
+      wardens-of-magellan: { name: Gardiens de Magellan, description: "Chasseurs de reliques : une tuile Découverte sur leur piste de technologie et des vaisseaux coloniaux convertibles en ressources." }
+      enlightened-of-lyra: { name: Éclairés de Lyra, description: "Bâtisseurs de sanctuaires : posent des Sanctuaires avec l'action Recherche pour des PV et des bonus, relancent des dés avec leurs vaisseaux coloniaux." }
+      exiles: { name: Les Exilés, description: "Habitants des Orbitales : leurs Orbitales peuplées sont des vaisseaux avec leur propre plan ; 1 PV par Orbitale de ce type." }
+      rho-indi-syndicate: { name: Syndicat de Rho Indi, description: "Pillards : pas de Dreadnoughts, 4 activations de Déplacement, vaisseaux blindés et aucune pénalité pour la tuile Traître." }
+  steps:
+    tech-tray:
+      title: Plateau Technologies et marqueur de manche
+      text: |
+        Placez le marqueur de manche sur la case 1 du plateau Technologies. Mélangez les tuiles Technologie dans le sac
+        blanc et piochez jusqu'à obtenir ce nombre de technologies **ordinaires** (Militaire, Réseau, Nano) ; placez-les
+        sur leurs cases, en empilant les doublons :
+
+        - 2 joueurs : 12 · 3 joueurs : 14 · 4 joueurs : 16 · 5 joueurs : 18 · 6 joueurs : 20
+        - 7 joueurs : 22 · 8 joueurs : 24 · 9 joueurs : 26 (Expanded Galaxy)
+
+        Les technologies rares piochées vont sur la rangée du bas (ou à côté si elle est pleine) et ne comptent pas.
+    expanded-galaxy-components:
+      title: Matériel d'Expanded Galaxy
+      text: >
+        Avant tout, ajoutez les tuiles Technologie et Réputation supplémentaires (marquées d'une encoche et d'un
+        symbole de personnage), les tuiles Pièce de vaisseau supplémentaires et les secteurs extérieurs 320–325 au
+        matériel de base. Les secteurs 320–325 peuvent aussi servir à 2–6 joueurs.
+    rift-cannon:
+      title: Canon à faille
+      text: >
+        Ajoutez la technologie rare Canon à faille dans le sac (avant de piocher), les pièces Canon à faille au plateau
+        Améliorations, la tuile Découverte Conducteur de faille aux tuiles Découverte, et gardez les 4 dés Faille à portée.
+    remnants:
+      title: Remnants of Worlds Afar
+      text: >
+        Mélangez les 6 tuiles Découverte supplémentaires avec les autres. Ses versions alternatives des Anciens, des
+        Gardiens et du SDCG peuvent remplacer celles de base.
+    supply:
+      title: Réputation, découvertes et plans
+      text: >
+        Mélangez les tuiles Réputation dans le sac noir et les tuiles Découverte face cachée près des plateaux. Prenez
+        une tuile Plan de chaque type (Ancien, Gardien, SDCG) de ce niveau et placez-les avec les cubes de dégâts et
+        la tuile Traître près des plateaux. Triez les pièces de vaisseau par type sur le plateau Améliorations.
+    minor-species:
+      title: Espèces mineures
+      text: >
+        Piochez **4** jetons Ambassadeur d'espèce mineure au hasard et placez-les face visible dans la réserve ; rangez
+        les autres. Ils s'utilisent à tout nombre de joueurs, même à 2–3.
+    galaxy:
+      title: Centre galactique et piles de secteurs
+      text: |
+        Placez le secteur du Centre galactique (001) au milieu de la table, une tuile Découverte face cachée sur son
+        symbole et la figurine du SDCG par-dessus. Mélangez les secteurs Intérieurs (I), Médians (II) et Extérieurs (III)
+        en trois piles face cachée. La pile Extérieure ne contient que ce nombre de secteurs :
+
+        - 2 joueurs : 5 · 3 joueurs : 8 · 4 joueurs : 14 · 5 joueurs : 16 · 6 joueurs : 18
+        - 7 joueurs : 22 · 8 joueurs : 24 · 9 joueurs : 24 (Expanded Galaxy)
+
+        **Portails de distorsion** (module optionnel) : pour jouer sans, retirez les secteurs 281, 381 et 382 avant de mélanger.
+    galactic-events:
+      title: Secteurs des Événements galactiques
+      text: >
+        Choisissez les types de secteurs spéciaux utilisés (Pulsar, Trou noir, Supernova, Nébuleuse) et mélangez leurs
+        tuiles dans les piles de l'anneau correspondant (chiffre romain au dos) **avant** de compter la pile Extérieure.
+        Un **seul** Trou noir par partie. Le nombre de secteurs Extérieurs ne change pas.
+    start-player:
+      title: Premier joueur
+      text: >
+        Le joueur qui a passé le moins de temps sur Terra (dans le système Sol) prend la tuile Premier joueur.
+    turn-order:
+      title: Variante d'ordre du tour
+      text: >
+        Placez la piste d'ordre du tour et le marqueur de chaque joueur dans l'ordre actuel, et gardez les tuiles
+        Prochain ordre à portée. À partir de la manche 2, on joue dans l'ordre où l'on a passé à la manche précédente.
+    species:
+      title: Espèces
+      text: >
+        En commençant par le joueur à droite du premier joueur, puis dans le sens antihoraire, chacun choisit un plateau
+        d'espèce (suggestion ci-dessous) et le plateau-casier de sa couleur. Les plateaux sont recto verso : jouer les
+        Terriens au dos d'un plateau retire cette espèce extraterrestre de la partie. À 7–9 joueurs, Planta et
+        Descendants de Draco sont déconseillés.
+    seven-to-nine:
+      title: Disposition à 7–9 joueurs
+      text: >
+        Remplissez chaque zone Intérieure (I) et Médiane (II) avec un secteur aléatoire face cachée, puis placez les
+        secteurs de départ sur les zones de départ à 7–9 joueurs ; chacun peut être tourné librement tant qu'au moins un
+        vortex fait face à une zone Médiane. Orientez les secteurs Gardiens (s'il y en a) selon la disposition à 7–9
+        joueurs. Chaque joueur retire de la partie un cube Population de la piste de son choix.
+    warped-universe:
+      title: Disposition Warped Universe
+      text: >
+        Assemblez le secteur de distorsion pour votre nombre de joueurs : les faces noires forment un grand secteur de
+        distorsion (chaque tuile à la position de son schéma, schémas vers le SDCG), les faces rouges sont de petits
+        secteurs de distorsion. Placez-le comme dans les dispositions de départ de Warped Universe. Les secteurs Gardiens
+        ne sont pas utilisés.
+    starting-sectors:
+      title: Secteurs de départ et Gardiens
+      text: >
+        Chaque joueur place son secteur de départ sur la zone de départ la plus proche, flèche vers le SDCG. Remplissez
+        chaque zone de départ vide avec un secteur Gardien aléatoire (flèche vers le SDCG), une tuile Découverte face
+        cachée et une figurine Gardien par-dessus. Pas de secteurs Gardiens à 6 joueurs ni avec Warped Universe. Rangez
+        les secteurs de départ, secteurs Gardiens et plateaux d'espèce inutilisés.
+    player-components:
+      title: Matériel des joueurs
+      text: |
+        Assemblez votre plateau de contrôle sur le couvercle de votre casier, puis :
+
+        - À côté de votre plateau : les vaisseaux coloniaux indiqués sur votre plateau d'espèce et votre tuile Résumé (face phase d'Action).
+        - Sur votre piste d'Influence : vos disques d'Influence (les 3 qui ne tiennent pas restent dans le casier ; ils viennent avec Robotique avancée et Réseau quantique).
+        - Sur votre plateau de contrôle : un cube Population sur chaque case de 3 à 28 des trois pistes de Population, et un marqueur de réserve par ressource aux valeurs de départ de votre plateau d'espèce.
+        - Sur votre secteur de départ : 1 Intercepteur, 1 cube Population sur chaque case sans étoile (pris sur la case « 3 » de la piste correspondante) et 1 disque d'Influence pris sur la case la plus à gauche de votre piste.
+        - Les vaisseaux et tuiles Ambassadeur restent dans votre casier.
+    species-setup:
+      title: Mise en place propre aux espèces
+      text: |
+        - **Empire d'Eridani** : piochez 2 tuiles Réputation au hasard sur votre piste ; laissez vides vos 2 cases d'Influence les plus à gauche.
+        - **Progrès Hydran** : mettez un cube Population sur la case Science avancée de votre secteur de départ.
+        - **Hégémonie d'Orion** : commencez avec un Croiseur au lieu d'un Intercepteur.
+    seekers-setup:
+      title: Mise en place des espèces de Seekers
+      text: |
+        - **Gardiens de Magellan** : placez une tuile Découverte face cachée sur le symbole de votre piste de technologie du haut.
+        - **Éclairés de Lyra** : posez vos 9 Sanctuaires sur leurs cases du plateau Sanctuaires (vous avez 4 disques d'Influence en réserve au lieu de 3).
+    outcasts-setup:
+      title: Mise en place des espèces d'Outcasts
+      text: |
+        - **Les Exilés** : commencez avec une Orbitale dans votre secteur de départ.
+        - **Syndicat de Rho Indi** : commencez avec 2 Intercepteurs ; vous n'avez que 2 tuiles Ambassadeur.
+score:
+  categories:
+    reputation: { label: Tuiles Réputation, hint: "Total des tuiles Réputation sur votre piste (1–4 PV chacune)" }
+    ambassadors: { label: Tuiles Ambassadeur, hint: "Nombre de tuiles Ambassadeur d'autres joueurs sur votre piste : 1 PV chacune (4+ joueurs)" }
+    sectors: { label: Secteurs contrôlés, hint: "PV imprimés sur chaque secteur contrôlé (1–4), plus tuile Portail de distorsion (1 PV) et découverte Portail des Anciens (2 PV) dans vos secteurs" }
+    monoliths: { label: Monolithes, hint: "Nombre de Monolithes dans vos secteurs : 3 PV chacun" }
+    discoveries: { label: Découvertes gardées en PV, hint: "Nombre de tuiles Découverte gardées face PV : 2 PV chacune" }
+    tech-tracks: { label: Pistes de technologie, hint: "Par piste : 1 PV pour 4 technologies, 2 PV pour 5, 3 PV pour 6, 5 PV pour 7" }
+    traitor: { label: Tuile Traître, hint: "1 si vous avez la tuile Traître : -2 PV (sauf Syndicat de Rho Indi)" }
+    species: { label: Capacités d'espèce, hint: "Planta : 1 PV par secteur contrôlé. Descendants : 1 PV par Ancien en jeu. Exilés : 1 PV par Orbitale peuplée. Magellan : 1 PV par Découverte utilisée comme pièce. Lyra : 1 PV par Sanctuaire contrôlé" }
+    minor-species: { label: Espèces mineures, hint: "PV de vos jetons Ambassadeur d'espèce mineure" }
+    alliance: { label: Tuile Alliance, hint: "Variante Alliances : +2 PV face visible, -3 PV si vous avez trahi (face Traître)" }
+  tiebreakRule: >
+    Le joueur à égalité qui a **le plus de ressources en réserve** (Matériaux + Science + Argent) l'emporte.
+    Variante Alliances : les alliés additionnent leurs PV et divisent par leur nombre (arrondi à l'inférieur) ;
+    l'alliance gagne ensemble si ce score dépasse celui de tous les autres, et les égalités comparent les ressources de la même façon.
+play:
+  turn:
+    action-phase:
+      title: Phase d'Action
+      text: >
+        À partir du premier joueur, en sens horaire : faites **une Action**, une Réaction (si vous avez passé) ou
+        **passez**. Chaque Action place votre disque d'Influence le plus à gauche sur sa case. La phase s'arrête dès que
+        toutes les tuiles Résumé montrent leur face Réaction.
+    turn-order-variant:
+      title: Ordre du tour (variante)
+      text: En passant, prenez la plus petite tuile Prochain ordre ; la manche suivante se joue dans l'ordre de passe.
+    combat-phase:
+      title: Phase de Combat
+      text: >
+        Résolvez les batailles par **numéro de secteur décroissant**, missiles d'abord, puis rounds d'engagement par
+        initiative. Piochez la Réputation après chaque secteur. Ensuite : attaque de la population, prise de contrôle des
+        secteurs, récupération des Découvertes, réparation de tous les dégâts.
+    upkeep-phase:
+      title: Phase d'Entretien
+      text: >
+        Utilisez les vaisseaux coloniaux restants (pas dans un secteur avec des vaisseaux ennemis). Comparez vos revenus en
+        Argent au coût d'entretien de votre piste d'Influence, puis produisez Matériaux et Science.
+    supernova:
+      title: Test des Supernovas
+      text: Au début de l'entretien, lancez 2 dés jaunes par Supernova ; si le total du contrôleur est inférieur au numéro de manche, elle explose.
+    cleanup-phase:
+      title: Phase de Nettoyage
+      text: >
+        Reprenez les disques de la piste d'Action et les cubes des cimetières. Piochez de nouvelles technologies (2j : 5,
+        3j : 6, 4j : 7, 5j : 8, 6j : 9, 7j : 10, 8–9j : 11 ; les rares ne comptent pas). Retournez vaisseaux coloniaux et
+        tuiles Résumé face visible, avancez le marqueur de manche.
+    game-end:
+      title: Après la manche 8
+      text: La partie est finie ; passez à la feuille de score.
+  actions:
+    explore:
+      title: Explorer
+      tag: Action
+      text: >
+        Par activation : révélez un secteur de la pile d'une zone inexplorée voisine d'un secteur que vous contrôlez ou
+        où vous avez un vaisseau non bloqué. Placez-le avec une connexion de vortex (prenez sa Découverte s'il n'y a pas
+        d'Anciens, posez éventuellement un disque) ou défaussez-le.
+    research:
+      title: Rechercher
+      tag: Action
+      text: Par activation, achetez une technologie en Science (réduction selon les technologies déjà dans la catégorie, coût minimum respecté).
+    upgrade:
+      title: Améliorer
+      tag: Action
+      text: >
+        Par activation : rendez des pièces, puis placez une pièce sur un plan. L'énergie consommée ne doit pas dépasser la
+        production ; les vaisseaux (hors bases stellaires) ont besoin d'un propulseur. Exige la technologie correspondante.
+    build:
+      title: Construire
+      tag: Action
+      text: Par activation, construisez un vaisseau ou une structure dans un secteur contrôlé en payant des Matériaux. Max une Orbitale et un Monolithe par secteur.
+    move:
+      title: Déplacer
+      tag: Action
+      text: Par activation, déplacez un vaisseau jusqu'à sa valeur de propulsion via les vortex. Chaque vaisseau ennemi bloque un des vôtres ; le SDCG bloque tout.
+    influence:
+      title: Influencer
+      tag: Action
+      text: >
+        Par activation, déplacez un disque vers un secteur adjacent non contrôlé (sans vaisseaux ennemis) ou ramenez-le sur
+        votre piste, une fois par secteur. Retournez aussi jusqu'à 2 vaisseaux coloniaux utilisés.
+    pass:
+      title: Passer
+      tag: Action
+      text: Retournez votre tuile Résumé. Le premier à passer gagne 2 Argent et la tuile Premier joueur pour la manche suivante.
+    reaction:
+      title: Réaction
+      tag: Après avoir passé
+      text: Une activation d'Amélioration, de Construction ou de Déplacement pour un disque sur votre tuile Résumé ; les bonus de technologie ne s'appliquent pas.
+    colony-ships:
+      title: Vaisseaux coloniaux
+      tag: Gratuite
+      text: À tout moment pendant votre tour, retournez un vaisseau colonial pour placer un cube de la piste correspondante sur une case libre d'un secteur contrôlé.
+    trade:
+      title: Commerce
+      tag: Gratuite
+      text: À tout moment, payez des ressources selon la valeur d'échange de votre espèce pour gagner 1 ressource d'un autre type.
+    diplomacy:
+      title: Relations diplomatiques
+      tag: Gratuite
+      text: >
+        Pendant votre tour, proposez des relations à un joueur relié par vortex, sans vaisseaux dans les secteurs de
+        l'autre et avec une case Ambassadeur libre ; échangez une tuile Ambassadeur avec un cube chacun.
+    minor-species:
+      title: Ambassadeur d'espèce mineure
+      tag: Gratuite
+      text: Pendant votre tour, payez l'Argent indiqué sur un jeton d'espèce mineure pour le placer sur votre piste de Réputation ; son effet s'applique aussitôt.
+    pulsar:
+      title: Activer un Pulsar
+      tag: Action
+      text: Au lieu d'une Action (avant de passer), déplacez le disque d'un Pulsar contrôlé vers une autre case et effectuez 1 activation de cette action.
+    alliance:
+      title: Fonder ou quitter une Alliance
+      tag: Gratuite
+      text: >
+        Des joueurs en relations diplomatiques peuvent fonder une Alliance (4+ joueurs ; 2 alliés max à 4–5, 3 à 6+).
+        Quittez-la au début d'un tour avant la dernière manche en retournant votre tuile face Traître.

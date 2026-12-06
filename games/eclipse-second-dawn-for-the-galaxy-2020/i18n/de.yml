@@ -1,0 +1,271 @@
+name: "Eclipse: Das zweite galaktische Zeitalter"
+description: >
+  Führe eine der großen raumfahrenden Spezies durch acht Runden voller Erkundung,
+  Forschung, Schiffsentwicklung und Krieg. Erkunde neue Sektoren, besiedle Planeten,
+  verbessere deine Schiffsbaupläne und kämpfe gegen Rivalen, Uralte und das galaktische
+  Zentrum um die meisten Siegpunkte. Von Touko Tahkokallio (Lautapelit.fi, 2020).
+expansions:
+  eclipse-second-dawn-for-the-galaxy-galactic-events-2020: Galaktische Ereignisse
+  eclipse-second-dawn-for-the-galaxy-supernova-2019: Supernova
+  eclipse-second-dawn-for-the-galaxy-minor-species-2020: Aufstrebende Spezies
+  eclipse-second-dawn-for-the-galaxy-rift-cannon-2020: Risskanone
+  eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022: Neue Ordnung
+  eclipse-second-dawn-for-the-galaxy-remnants-of-worlds-afar-2022: Remnants of Worlds Afar
+  eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023: Expanded Galaxy
+  eclipse-second-dawn-for-the-galaxy-seekers-2024: Gelehrte
+  eclipse-second-dawn-for-the-galaxy-outcasts-2024: Verbannte
+  eclipse-second-dawn-for-the-galaxy-warped-universe-2024: Warped Universe
+setup:
+  pools:
+    blueprints:
+      standard: { name: Standard-Baupläne, description: "Die Bauplanplättchen der Uralten, Wächter und des GZVS ohne Kerben. Für die meisten Partien empfohlen." }
+      advanced: { name: Fortgeschrittene Baupläne, description: "Die Bauplanplättchen mit zwei Kerben am Rand: zähere Nicht-Spieler-Schiffe, für erfahrene Spieler." }
+    species:
+      terrans: { name: Terraner, description: "Die Rückseite jedes Speziestableaus: ausgewogene Startfraktion ohne Sonderregeln." }
+      eridani-empire: { name: Eridani-Imperium, description: "Reicher Start: 2 Ansehensplättchen und stärkere Start-Baupläne, aber 2 Einflussscheiben weniger." }
+      hydran-progress: { name: Hydranischer Fortschritt, description: "Wissenschaftlich: 2 Forschungsaktivierungen und Fortschrittliche Labore von Beginn an." }
+      planta: { name: Planta, description: "Schnelle Erkunder (2 Erkundungsaktivierungen), +1 SP je kontrolliertem Sektor, aber anfällige Bevölkerung." }
+      descendants-of-draco: { name: Nachfahren von Draco, description: "Leben neben den Uralten: ziehen 2 Sektoren pro Erkundung und erhalten 1 SP je Uraltem auf dem Spielplan." }
+      mechanema: { name: Mechanema, description: "Ingenieure: günstigeres Bauen und 3 Verbesserungsaktivierungen." }
+      orion-hegemony: { name: Orion-Hegemonie, description: "Krieger: beginnen mit einem Kreuzer und stärkeren Schiffsbauplänen." }
+      wardens-of-magellan: { name: Hüter von Magellan, description: "Reliktjäger: ein Entdeckungsplättchen auf ihrer Technologieleiste und Kolonieschiffe, die sich in Ressourcen umwandeln lassen." }
+      enlightened-of-lyra: { name: Erleuchtete von Lyra, description: "Schreinbauer: setzen mit der Forschungsaktion Schreine für SP und Boni, würfeln mit Kolonieschiffen neu." }
+      exiles: { name: Die Verbannten, description: "Orbitalbewohner: ihre besiedelten Orbitale sind Schiffe mit eigenem Bauplan; 1 SP je solchem Orbital." }
+      rho-indi-syndicate: { name: Rho-Indi-Syndikat, description: "Plünderer: keine Dreadnoughts, 4 Bewegungsaktivierungen, geschirmte Schiffe und keine Strafe für das Verräterplättchen." }
+  steps:
+    tech-tray:
+      title: Technologietableau und Rundenmarker
+      text: |
+        Lege den Rundenmarker auf Feld 1 des Technologietableaus. Mische die Technologieplättchen im weißen Beutel und
+        ziehe, bis du so viele **reguläre** Technologien (Militär, Netz, Nano) hast; lege sie auf ihre Felder und staple
+        Doppelte:
+
+        - 2 Spieler: 12 · 3 Spieler: 14 · 4 Spieler: 16 · 5 Spieler: 18 · 6 Spieler: 20
+        - 7 Spieler: 22 · 8 Spieler: 24 · 9 Spieler: 26 (Expanded Galaxy)
+
+        Gezogene seltene Technologien kommen in die unterste Reihe (oder daneben, wenn sie voll ist) und zählen nicht.
+    expanded-galaxy-components:
+      title: Material von Expanded Galaxy
+      text: >
+        Füge zuerst die zusätzlichen Technologie- und Ansehensplättchen (mit Kerbe und Personensymbol), die zusätzlichen
+        Schiffsteilplättchen und die äußeren Sektoren 320–325 dem Grundspiel hinzu. Die Sektoren 320–325 können auch mit
+        2–6 Spielern genutzt werden.
+    rift-cannon:
+      title: Risskanone
+      text: >
+        Lege die seltene Technologie Risskanone in den Beutel (vor dem Ziehen), die Risskanonen-Teile ins
+        Verbesserungstableau, das Entdeckungsplättchen Rissleiter zu den Entdeckungen und halte die 4 Risswürfel bereit.
+    remnants:
+      title: Remnants of Worlds Afar
+      text: >
+        Mische die 6 zusätzlichen Entdeckungsplättchen unter die übrigen. Ihre alternativen Versionen der Uralten, Wächter
+        und des GZVS können die des Grundspiels ersetzen.
+    supply:
+      title: Ansehen, Entdeckungen und Baupläne
+      text: >
+        Mische die Ansehensplättchen im schwarzen Beutel und die Entdeckungsplättchen verdeckt neben den Tableaus. Nimm je
+        ein Bauplanplättchen jeder Art (Uralte, Wächter, GZVS) dieser Stufe und lege sie mit den Schadenswürfeln und dem
+        Verräterplättchen neben die Tableaus. Sortiere die Schiffsteile nach Art ins Verbesserungstableau.
+    minor-species:
+      title: Aufstrebende Spezies
+      text: >
+        Ziehe **4** zufällige Botschafterplättchen aufstrebender Spezies und lege sie offen in den Vorrat; der Rest kommt
+        in die Schachtel. Sie sind mit jeder Spielerzahl nutzbar, auch zu 2–3.
+    galaxy:
+      title: Galaktisches Zentrum und Sektorstapel
+      text: |
+        Lege den Sektor des galaktischen Zentrums (001) in die Tischmitte, ein verdecktes Entdeckungsplättchen auf sein
+        Symbol und die GZVS-Miniatur darauf. Mische die inneren (I), mittleren (II) und äußeren (III) Sektoren zu drei
+        verdeckten Stapeln. Der äußere Stapel enthält nur so viele Sektoren:
+
+        - 2 Spieler: 5 · 3 Spieler: 8 · 4 Spieler: 14 · 5 Spieler: 16 · 6 Spieler: 18
+        - 7 Spieler: 22 · 8 Spieler: 24 · 9 Spieler: 24 (Expanded Galaxy)
+
+        **Warp-Portale** (optionales Modul): um ohne zu spielen, entferne vor dem Mischen die Sektoren 281, 381 und 382.
+    galactic-events:
+      title: Sektoren der Galaktischen Ereignisse
+      text: >
+        Wählt die verwendeten Spezialsektoren (Pulsar, Schwarzes Loch, Supernova, Nebel) und mischt ihre Plättchen in die
+        Stapel des passenden Rings (römische Zahl auf der Rückseite), **bevor** der äußere Stapel abgezählt wird. Nur
+        **ein** Schwarzes Loch pro Partie. Die Zahl der äußeren Sektoren ändert sich nicht.
+    start-player:
+      title: Startspieler
+      text: >
+        Wer am wenigsten Zeit auf Terra (im Sol-System) verbracht hat, erhält das Startspielerplättchen.
+    turn-order:
+      title: Neue Ordnung (Zugreihenfolge)
+      text: >
+        Legt die Zugreihenfolgeleiste und die Marker aller Spieler in der aktuellen Sitzreihenfolge aus und haltet die
+        Plättchen für die nächste Reihenfolge bereit. Ab Runde 2 wird in der Reihenfolge gespielt, in der in der
+        Vorrunde gepasst wurde.
+    species:
+      title: Spezies
+      text: >
+        Beginnend mit dem Spieler rechts vom Startspieler und gegen den Uhrzeigersinn wählt jeder ein Speziestableau
+        (Vorschlag unten) und das Fach seiner Farbe. Tableaus sind doppelseitig: Wer die Terraner auf der Rückseite
+        spielt, entfernt diese Alien-Spezies aus der Partie. Mit 7–9 Spielern werden Planta und Nachfahren von Draco
+        nicht empfohlen.
+    seven-to-nine:
+      title: Aufbau für 7–9 Spieler
+      text: >
+        Fülle jede innere (I) und mittlere (II) Zone mit einem zufälligen verdeckten Sektor und lege dann die
+        Startsektoren auf die Startzonen für 7–9 Spieler; sie dürfen frei gedreht werden, solange mindestens ein
+        Wurmloch zu einer mittleren Zone zeigt. Richte Wächtersektoren (falls vorhanden) wie im Aufbau für 7–9 Spieler
+        aus. Jeder Spieler entfernt einen Bevölkerungswürfel einer Leiste seiner Wahl aus dem Spiel.
+    warped-universe:
+      title: Aufbau mit Warped Universe
+      text: >
+        Baue den Warp-Sektor für eure Spielerzahl: die schwarzen Seiten bilden einen großen Warp-Sektor (jedes Plättchen
+        an der Position seines Diagramms, Diagramme zum GZVS), die roten Seiten sind kleine Warp-Sektoren. Lege ihn wie in
+        den Startaufbauten von Warped Universe aus. Wächtersektoren werden nicht verwendet.
+    starting-sectors:
+      title: Startsektoren und Wächter
+      text: >
+        Jeder legt seinen Startsektor in die nächstgelegene Startzone, Pfeil zum GZVS. Fülle jede leere Startzone mit
+        einem zufälligen Wächtersektor (Pfeil zum GZVS), einem verdeckten Entdeckungsplättchen und einer Wächter-Miniatur
+        darauf. Keine Wächtersektoren mit 6 Spielern oder mit Warped Universe. Ungenutzte Startsektoren, Wächtersektoren
+        und Speziestableaus kommen in die Schachtel.
+    player-components:
+      title: Spielermaterial
+      text: |
+        Baue dein Kontrolltableau auf dem Deckel deines Fachs zusammen, dann:
+
+        - Neben dein Tableau: die auf deinem Speziestableau angegebenen Kolonieschiffe und dein Übersichtsplättchen (Seite Aktionsphase oben).
+        - Auf deine Einflussleiste: deine Einflussscheiben (die 3, die nicht passen, bleiben im Fach; sie kommen mit Fortschrittlicher Robotik und Quantennetz).
+        - Auf dein Kontrolltableau: einen Bevölkerungswürfel auf jedes Feld von 3 bis 28 der drei Bevölkerungsleisten und je einen Lagermarker pro Ressource auf die Startwerte deines Speziestableaus.
+        - Auf deinen Startsektor: 1 Abfangjäger, 1 Bevölkerungswürfel auf jedes Feld ohne Stern (vom Feld „3“ der passenden Leiste) und 1 Einflussscheibe vom linken Feld deiner Leiste.
+        - Schiffe und Botschafterplättchen bleiben in deinem Fach.
+    species-setup:
+      title: Spezies-Aufbau
+      text: |
+        - **Eridani-Imperium**: ziehe 2 zufällige Ansehensplättchen auf deine Leiste; lass deine 2 linken Einflussfelder leer.
+        - **Hydranischer Fortschritt**: lege einen Bevölkerungswürfel auf das Feld Fortschrittliche Wissenschaft deines Startsektors.
+        - **Orion-Hegemonie**: beginne mit einem Kreuzer statt einem Abfangjäger.
+    seekers-setup:
+      title: Aufbau der Gelehrten-Spezies
+      text: |
+        - **Hüter von Magellan**: lege ein verdecktes Entdeckungsplättchen auf das Symbol deiner obersten Technologieleiste.
+        - **Erleuchtete von Lyra**: stelle deine 9 Schreine auf ihre Felder des Schreintableaus (du hast 4 Ersatz-Einflussscheiben statt 3).
+    outcasts-setup:
+      title: Aufbau der Verbannten-Spezies
+      text: |
+        - **Die Verbannten**: beginne mit einem Orbital in deinem Startsektor.
+        - **Rho-Indi-Syndikat**: beginne mit 2 Abfangjägern; du hast nur 2 Botschafterplättchen.
+score:
+  categories:
+    reputation: { label: Ansehensplättchen, hint: "Summe der Ansehensplättchen auf deiner Leiste (je 1–4 SP)" }
+    ambassadors: { label: Botschafterplättchen, hint: "Anzahl der Botschafter anderer Spieler auf deiner Leiste: je 1 SP (ab 4 Spielern)" }
+    sectors: { label: Kontrollierte Sektoren, hint: "SP auf jedem kontrollierten Sektor (1–4), plus Warp-Portal-Plättchen (1 SP) und Entdeckung Uraltes Warp-Portal (2 SP) in deinen Sektoren" }
+    monoliths: { label: Monolithen, hint: "Anzahl der Monolithen in deinen Sektoren: je 3 SP" }
+    discoveries: { label: Entdeckungen als SP, hint: "Anzahl der mit SP-Seite behaltenen Entdeckungsplättchen: je 2 SP" }
+    tech-tracks: { label: Technologieleisten, hint: "Pro Leiste: 1 SP für 4 Technologien, 2 SP für 5, 3 SP für 6, 5 SP für 7" }
+    traitor: { label: Verräterplättchen, hint: "1, wenn du das Verräterplättchen hast: -2 SP (nicht für das Rho-Indi-Syndikat)" }
+    species: { label: Spezies-Fähigkeiten, hint: "Planta: 1 SP je kontrolliertem Sektor. Nachfahren: 1 SP je Uraltem auf dem Plan. Verbannte: 1 SP je besiedeltem Orbital. Magellan: 1 SP je als Schiffsteil genutzter Entdeckung. Lyra: 1 SP je kontrolliertem Schrein" }
+    minor-species: { label: Aufstrebende Spezies, hint: "SP deiner Botschafterplättchen aufstrebender Spezies" }
+    alliance: { label: Allianzplättchen, hint: "Allianzvariante: +2 SP offen, -3 SP bei Verrat (Verräterseite)" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer **die meisten Ressourcen im Lager** hat (Material + Wissenschaft + Geld).
+    Allianzvariante: Verbündete addieren ihre SP und teilen durch ihre Anzahl (abgerundet); die Allianz gewinnt
+    gemeinsam, wenn dieser Wert alle anderen übertrifft, und bei Gleichstand werden die Ressourcen ebenso verglichen.
+play:
+  turn:
+    action-phase:
+      title: Aktionsphase
+      text: >
+        Ab dem Startspieler im Uhrzeigersinn: **eine Aktion**, eine Reaktion (wenn du gepasst hast) oder **passen**. Jede
+        Aktion setzt deine linke Einflussscheibe auf ihr Aktionsfeld. Die Phase endet sofort, wenn alle
+        Übersichtsplättchen ihre Reaktionsseite zeigen.
+    turn-order-variant:
+      title: Zugreihenfolge (Variante)
+      text: Wer passt, nimmt das niedrigste Plättchen für die nächste Reihenfolge; die nächste Runde folgt der Pass-Reihenfolge.
+    combat-phase:
+      title: Kampfphase
+      text: >
+        Kämpfe nach **absteigender Sektornummer** abwickeln, erst Raketen, dann Gefechtsrunden nach Initiative. Nach jedem
+        Sektor Ansehen ziehen. Danach: Bevölkerung angreifen, Sektoren übernehmen, Entdeckungen nehmen, alle Schäden
+        reparieren.
+    upkeep-phase:
+      title: Unterhaltsphase
+      text: >
+        Restliche Kolonieschiffe nutzen (nicht in Sektoren mit feindlichen Schiffen). Geldeinkommen mit den
+        Unterhaltskosten der Einflussleiste vergleichen, dann Material und Wissenschaft produzieren.
+    supernova:
+      title: Supernova-Probe
+      text: Zu Beginn des Unterhalts 2 gelbe Würfel pro Supernova werfen; liegt das Ergebnis des Kontrolleurs unter der Rundenzahl, explodiert sie.
+    cleanup-phase:
+      title: Aufräumphase
+      text: >
+        Scheiben von der Aktionsleiste und Würfel von den Friedhöfen zurücknehmen. Neue Technologien ziehen (2 Sp.: 5,
+        3 Sp.: 6, 4 Sp.: 7, 5 Sp.: 8, 6 Sp.: 9, 7 Sp.: 10, 8–9 Sp.: 11; seltene zählen nicht). Kolonieschiffe und
+        Übersichtsplättchen umdrehen, Rundenmarker vorrücken.
+    game-end:
+      title: Nach Runde 8
+      text: Das Spiel endet; weiter zum Wertungsblatt.
+  actions:
+    explore:
+      title: Erkunden
+      tag: Aktion
+      text: >
+        Pro Aktivierung: einen Sektor vom Stapel einer unerkundeten Zone neben einem kontrollierten Sektor oder einem
+        Sektor mit deinem nicht gebundenen Schiff aufdecken. Mit Wurmlochverbindung anlegen (Entdeckung nehmen, wenn keine
+        Uralten da sind, ggf. Scheibe setzen) oder abwerfen.
+    research:
+      title: Forschen
+      tag: Aktion
+      text: Pro Aktivierung eine Technologie mit Wissenschaft kaufen (Rabatt durch Technologien derselben Kategorie, Mindestkosten beachten).
+    upgrade:
+      title: Verbessern
+      tag: Aktion
+      text: >
+        Pro Aktivierung: beliebige Teile zurückgeben, dann ein Teil auf einen Bauplan legen. Der Energieverbrauch darf die
+        Produktion nicht übersteigen; Schiffe (außer Sternenbasen) brauchen einen Antrieb. Passende Technologie nötig.
+    build:
+      title: Bauen
+      tag: Aktion
+      text: Pro Aktivierung ein Schiff oder Bauwerk in einem kontrollierten Sektor gegen Material bauen. Höchstens ein Orbital und ein Monolith pro Sektor.
+    move:
+      title: Bewegen
+      tag: Aktion
+      text: Pro Aktivierung ein Schiff bis zu seinem Antriebswert über Wurmlöcher bewegen. Jedes feindliche Schiff bindet eines deiner Schiffe; das GZVS bindet alle.
+    influence:
+      title: Einfluss
+      tag: Aktion
+      text: >
+        Pro Aktivierung eine Scheibe in einen angrenzenden unkontrollierten Sektor (ohne feindliche Schiffe) setzen oder
+        auf die Leiste zurücknehmen, je Sektor einmal. Außerdem bis zu 2 benutzte Kolonieschiffe umdrehen.
+    pass:
+      title: Passen
+      tag: Aktion
+      text: Übersichtsplättchen umdrehen. Wer zuerst passt, erhält 2 Geld und das Startspielerplättchen für die nächste Runde.
+    reaction:
+      title: Reaktion
+      tag: Nach dem Passen
+      text: Eine Verbesserungs-, Bau- oder Bewegungsaktivierung für eine Scheibe auf dem Übersichtsplättchen; Technologieboni gelten nicht.
+    colony-ships:
+      title: Kolonieschiffe
+      tag: Frei
+      text: Jederzeit im eigenen Zug ein Kolonieschiff umdrehen, um einen Würfel der passenden Leiste auf ein freies Feld eines kontrollierten Sektors zu setzen.
+    trade:
+      title: Handeln
+      tag: Frei
+      text: Jederzeit Ressourcen zum Handelswert deiner Spezies abgeben, um 1 Ressource einer anderen Art zu erhalten.
+    diplomacy:
+      title: Diplomatische Beziehungen
+      tag: Frei
+      text: >
+        Im eigenen Zug einem per Wurmloch verbundenen Spieler Beziehungen anbieten, ohne Schiffe in Sektoren des anderen
+        und mit freiem Botschafterfeld; je ein Botschafterplättchen mit einem Würfel tauschen.
+    minor-species:
+      title: Botschafter aufstrebender Spezies
+      tag: Frei
+      text: Im eigenen Zug das aufgedruckte Geld eines Plättchens zahlen und es auf deine Ansehensleiste legen; seine Wirkung gilt sofort.
+    pulsar:
+      title: Pulsar aktivieren
+      tag: Aktion
+      text: Statt einer Aktion (vor dem Passen) die Scheibe eines kontrollierten Pulsars auf ein anderes Feld setzen und 1 Aktivierung dieser Aktion ausführen.
+    alliance:
+      title: Allianz gründen oder verlassen
+      tag: Frei
+      text: >
+        Spieler mit diplomatischen Beziehungen können eine Allianz gründen (ab 4 Spielern; max. 2 Verbündete bei 4–5, 3
+        ab 6). Verlassen zu Beginn eines Zuges vor der letzten Runde durch Umdrehen auf die Verräterseite.

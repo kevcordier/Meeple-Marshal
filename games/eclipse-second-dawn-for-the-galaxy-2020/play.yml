@@ -1,0 +1,111 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 8
+rotateFirstPlayer: false   # the first player to pass takes the Start Player Tile for the next round
+
+turn:
+  - id: action-phase
+    title: Action phase
+    text: >
+      From the Start Player, clockwise: take **one Action**, one Reaction (if you have passed) or **Pass**. Each Action
+      moves your leftmost Influence Disc onto its Action Space. The phase ends at once when every Summary Tile shows
+      its Reaction side.
+  - id: turn-order-variant
+    title: Turn order (variant)
+    text: When you pass, take the lowest Next Turn Order Tile; next round is played in passing order.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-turn-order-variant-2022 }
+  - id: combat-phase
+    title: Combat phase
+    text: >
+      Resolve battles in **descending sector number**, missiles first, then engagement rounds in initiative order.
+      Draw Reputation Tiles after each sector. Then: attack population, take control of sectors, claim Discovery Tiles,
+      repair all damage.
+  - id: upkeep-phase
+    title: Upkeep phase
+    text: >
+      Use remaining Colony Ships (not in sectors with enemy ships). Compare Money income with the upkeep cost shown on
+      your Influence Track, then produce Materials and Science.
+  - id: supernova
+    title: Supernova check
+    text: At the start of upkeep, roll 2 yellow dice per Supernova; if the controller's total is below the round number, it explodes.
+    when: { expansion: [eclipse-second-dawn-for-the-galaxy-galactic-events-2020, eclipse-second-dawn-for-the-galaxy-supernova-2019] }
+  - id: cleanup-phase
+    title: Cleanup phase
+    text: >
+      Return discs from the Action Track and cubes from the Graveyards. Draw new Tech Tiles (2p: 5, 3p: 6, 4p: 7, 5p: 8,
+      6p: 9, 7p: 10, 8–9p: 11; rare techs don't count). Flip Colony Ships and Summary Tiles face up, advance the Round Marker.
+  - id: game-end
+    title: After round 8
+    text: The game ends; move on to the score sheet.
+
+actions:
+  - id: explore
+    title: Explore
+    tag: Action
+    text: >
+      Per activation: flip a sector from the stack of an unexplored zone next to a sector you control or where you
+      have an unpinned ship. Place it with a wormhole connection (take its Discovery Tile if no Ancients, may place an
+      Influence Disc) or discard it.
+  - id: research
+    title: Research
+    tag: Action
+    text: Per activation, buy a Tech Tile with Science (discount from techs already in that category, minimum cost applies).
+  - id: upgrade
+    title: Upgrade
+    tag: Action
+    text: >
+      Per activation: return any ship parts, then place one part on a blueprint. Energy use may not exceed production;
+      ships (not Starbases) need a drive. Needs the matching tech.
+  - id: build
+    title: Build
+    tag: Action
+    text: Per activation, build one ship or structure in a sector you control, paying Materials. Max one Orbital and one Monolith per sector.
+  - id: move
+    title: Move
+    tag: Action
+    text: Per activation, move one ship up to its drive value through wormhole connections. Each enemy ship pins one of yours; the GCDS pins all.
+  - id: influence
+    title: Influence
+    tag: Action
+    text: >
+      Per activation, move a disc to an uncontrolled adjacent sector (no enemy ships) or back to your track, once per
+      sector. Also flip up to 2 used Colony Ships face up.
+  - id: pass
+    title: Pass
+    tag: Action
+    text: Flip your Summary Tile. The first to pass gains 2 Money and the Start Player Tile for the next round.
+  - id: reaction
+    title: Reaction
+    tag: After passing
+    text: One Upgrade, Build or Move activation for an Influence Disc on your Summary Tile; tech bonuses do not apply.
+  - id: colony-ships
+    title: Colony Ships
+    tag: Free
+    text: Anytime on your turn, flip a Colony Ship to move a cube from the matching track to an empty square in a sector you control.
+  - id: trade
+    title: Trade
+    tag: Free
+    text: Anytime, pay resources at your species' Trade Value to gain 1 resource of another kind.
+  - id: diplomacy
+    title: Diplomatic Relations
+    tag: Free
+    text: >
+      On your turn, propose relations to a player connected by wormhole, without ships in each other's sectors and with
+      a free Ambassador space; exchange Ambassador Tiles with a cube each.
+    when: { players: { min: 4 } }
+  - id: minor-species
+    title: Minor Species ambassador
+    tag: Free
+    text: On your turn, pay the Money shown on a Minor Species token to put it on your Reputation Track; its effect applies at once.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-minor-species-2020 }
+  - id: pulsar
+    title: Activate a Pulsar
+    tag: Action
+    text: Instead of an Action (before passing), move the disc of a Pulsar you control to another space and take 1 activation of that action.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-galactic-events-2020 }
+  - id: alliance
+    title: Found or leave an Alliance
+    tag: Free
+    text: >
+      Players with Diplomatic Relations may found an Alliance (4+ players; max 2 allies at 4–5, 3 at 6+). Leave it at
+      the start of a turn before the last round by flipping your tile to the Betrayer side.
+    when: { expansion: eclipse-second-dawn-for-the-galaxy-expanded-galaxy-2023, players: { min: 4 } }
