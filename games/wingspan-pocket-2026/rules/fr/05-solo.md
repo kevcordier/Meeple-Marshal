@@ -74,6 +74,7 @@ ayant une.
 
 ## Dans l'application
 
-Le panneau de l'Automa remplace sa pioche : chaque carte tirée indique quelle carte Automa physique résoudre. Ignorez
-la **dernière carte** tirée par l'application avant chaque nouveau mélange : elle joue le rôle de la carte mise de
-côté. Choisissez le nombre de cartes HARD avant de commencer ; le niveau facile se joue avec les cartes physiques.
+Le panneau de l'Automa remplace sa pioche et affiche chaque carte en entier. Les pioches de nourriture et les
+emplacements d'oiseau de la Réserve commune sont numérotés de 1 à 4 depuis la gauche. Ignorez la **dernière carte**
+tirée par l'application avant chaque nouveau mélange : elle joue le rôle de la carte mise de côté. Choisissez le
+nombre de cartes HARD avant de commencer ; le niveau facile se joue avec les cartes physiques.

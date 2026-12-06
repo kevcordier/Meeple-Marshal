@@ -9,12 +9,30 @@ description: >
 setup:
   pools:
     goals-choice:
-      no-goals: { name: Partida estándar, description: "Sin cartas de Objetivo. Obligatoria si alguien juega por primera vez." }
-      goals: { name: Partida avanzada, description: "Dos cartas de Objetivo dan puntos por los huevos sobre ciertas aves, y cada uno elige sus cartas iniciales." }
+      no-goals: { name: Sin cartas de Objetivo, description: "Obligatorio si alguien juega por primera vez." }
+      goals: { name: Con cartas de Objetivo, description: "Partida avanzada: dos cartas de Objetivo dan puntos por los huevos sobre ciertas aves, y cada uno elige sus cartas iniciales." }
+    goals:
+      points-low-high: { name: "Valor en puntos bajo o alto", description: "Una cara: aves que valen 3 puntos o menos (49 % de las aves). La otra: 4 puntos o más (51 %)." }
+      rodent-fish: { name: "Roedor o pescado en el coste", description: "Una cara: un roedor o el icono de cualquier comida en su coste (30 %). La otra: un pescado o ese icono (31 %)." }
+      egg-limit: { name: "Límite de huevos", description: "Una cara: huevos por debajo de su límite (el 47 % de las aves admite 2 huevos o más). La otra: un límite de exactamente 1 huevo (52 %). No se usa contra el Automa." }
+      best-to-the-left: { name: "La mejor de su fila", description: "Una cara: más puntos que todas las aves a su izquierda en su Bandada. La otra: mayor envergadura que todas las aves a su izquierda. No se usa contra el Automa." }
+      invertebrate-tucked: { name: "Invertebrado o carta metida", description: "Una cara: un invertebrado en su coste; el icono de cualquier comida no cuenta (59 %). La otra: al menos 1 carta metida debajo (el 30 % de las aves puede meter cartas)." }
+      wingspan: { name: "Envergadura grande o pequeña", description: "Una cara: una envergadura de 66 cm o más (42 %). La otra: 50 cm o menos (41 %)." }
+      beak: { name: "Dirección del pico", description: "Una cara: pico hacia la izquierda (50 %). La otra: pico hacia la derecha (50 %)." }
+      odd-even: { name: "Valor en puntos impar o par", description: "Una cara: un valor impar, 1, 3, 5 o 7 (49 %). La otra: un valor par, 0, 2, 4 o 6 (51 %)." }
+      fruit-seed: { name: "Fruta o semilla en el coste", description: "Una cara: una fruta o el icono de cualquier comida en su coste (37 %). La otra: una semilla o ese icono (36 %)." }
+    solo-goals:
+      points-low-high: { name: "Valor en puntos bajo o alto", description: "Una cara: aves que valen 3 puntos o menos (49 % de las aves). La otra: 4 puntos o más (51 %)." }
+      rodent-fish: { name: "Roedor o pescado en el coste", description: "Una cara: un roedor o el icono de cualquier comida en su coste (30 %). La otra: un pescado o ese icono (31 %)." }
+      invertebrate-tucked: { name: "Invertebrado o carta metida", description: "Una cara: un invertebrado en su coste; el icono de cualquier comida no cuenta (59 %). La otra: al menos 1 carta metida debajo (el 30 % de las aves puede meter cartas)." }
+      wingspan: { name: "Envergadura grande o pequeña", description: "Una cara: una envergadura de 66 cm o más (42 %). La otra: 50 cm o menos (41 %)." }
+      beak: { name: "Dirección del pico", description: "Una cara: pico hacia la izquierda (50 %). La otra: pico hacia la derecha (50 %)." }
+      odd-even: { name: "Valor en puntos impar o par", description: "Una cara: un valor impar, 1, 3, 5 o 7 (49 %). La otra: un valor par, 0, 2, 4 o 6 (51 %)." }
+      fruit-seed: { name: "Fruta o semilla en el coste", description: "Una cara: una fruta o el icono de cualquier comida en su coste (37 %). La otra: una semilla o ese icono (36 %)." }
   steps:
     goals-choice:
-      title: Estándar o avanzada
-      text: Omitid todas las reglas avanzadas si es la primera partida de alguien.
+      title: Cartas de Objetivo
+      text: Opcionales (la partida avanzada del reglamento). Omitidlas si es la primera partida de alguien.
     deal:
       title: Repartir las cartas iniciales
       text: >
@@ -26,17 +44,12 @@ setup:
         Dividid las cartas restantes en **4 mazos de comida** de tamaño parecido, con la comida a la vista y al
         alcance de todos. Girad la carta superior de cada mazo y dejadla **con el ave a la vista** a su lado: son las
         4 aves visibles del Suministro. Dejad sitio para una pila de descarte común y los huevos al alcance.
-    goals:
-      title: Cartas de Objetivo (avanzada)
-      text: >
-        Colocad el expositor de objetivos a la vista de todos. Robad **2 cartas de Objetivo** al azar y ponedlas
-        encima, por la cara que queráis. Las demás vuelven a la caja.
     goals-solo:
       title: Cartas de Objetivo (solitario)
       text: >
-        Contra el Automa las cartas de Objetivo son obligatorias. Retira las **2 cartas de Objetivo** marcadas como
-        no compatibles, luego coloca el expositor de objetivos con **2 cartas de Objetivo al azar**, por la cara que
-        quieras. Las demás vuelven a la caja.
+        Contra el Automa las cartas de Objetivo son obligatorias. Las 2 cartas marcadas como no compatibles quedan
+        fuera; coloca el expositor de objetivos con estas **2 cartas de Objetivo**, por la cara que quieras. Las demás
+        vuelven a la caja.
     players:
       title: Cada jugador
       text: >
@@ -46,8 +59,7 @@ setup:
       title: Reserva inicial
       text: >
         Gira las **2 primeras** cartas de tu montón de 6 por el lado del ave y deja las otras 4 por el lado de la
-        comida. Coloca las 6 debajo de tu Bandada: es tu Reserva, en el orden que quieras. *Partida avanzada:*
-        puedes elegir cuáles 2 cartas serán aves y cuáles 4 serán comida.
+        comida. Coloca las 6 debajo de tu Bandada: es tu Reserva, en el orden que quieras.
     solo:
       title: Partida en solitario
       text: >
@@ -130,32 +142,105 @@ automa:
   name: Automa
   intro: >
     Coloca la carta de Nido del Automa con 1 huevo; no recibe carta de Nido normal ni cartas iniciales. El solitario
-    se juega siempre **con cartas de Objetivo**, sin los dos objetivos marcados como no compatibles. En cada turno
-    del Automa, roba aquí una carta y resuelve la carta física del Automa que indica: **1.** gana la comida y mete
-    las aves que muestran sus iconos (bajo su Nido); **2.** si su Reserva tiene al menos el coste en comida, descarta
-    esas cartas de comida y su huevo más a la izquierda, y añade un ave a su Bandada (elección por objetivos o por
-    posición); **3.** pone sus huevos en sus aves más a la derecha con hueco libre, si no en su Nido. La regla aparta
-    una carta boca abajo sin mirarla en cada barajado: **ignora la última carta** que roba la aplicación antes de
-    cada nuevo barajado. Para el nivel fácil (cartas 1–6, sin apartar ninguna), baraja mejor las cartas físicas.
+    se juega siempre **con cartas de Objetivo**. Los mazos de comida y los huecos de ave del Suministro se numeran
+    **del 1 al 4 desde la izquierda**. La comida va a su Reserva y las aves metidas bajo su Nido. Para jugar un ave
+    descarta la comida y su primer huevo (Nido, luego aves de izquierda a derecha; juega aunque no tenga huevos).
+    Pone los huevos en su ave más a la derecha con hueco, si no en su Nido. La regla aparta una carta boca abajo sin
+    mirarla en cada barajado: **ignora la última carta** que roba la aplicación antes de cada nuevo barajado. Para
+    el nivel fácil (cartas 1–6, sin apartar ninguna), baraja mejor las cartas físicas.
   difficulty:
-    label: Cartas HARD
+    label: Dificultad
     variants:
-      hard: { label: Cartas HARD (sustituyen a las cartas 1 a 3), tag: HARD }
+      hard: { label: Cartas HARD, tag: HARD }
   cards:
     card-1:
       title: Carta del Automa 1
-      text: Resuelve la carta del Automa **1**, fase por fase.
-      variants: { hard: { title: Carta del Automa 1 HARD, text: Resuelve la carta del Automa **1 HARD**, fase por fase. } }
+      text: |
+        **1.** Comida de el mazo 2; mete el ave del hueco 2.
+
+        **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de izquierda a derecha).
+
+        **3.** Sin huevos.
+      variants:
+        hard:
+          title: Carta del Automa 1 HARD
+          text: |
+            **1.** Comida de los mazos 2 y 3; mete el ave del hueco 2.
+
+            **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de izquierda a derecha).
+
+            **3.** Pone 1 huevo.
     card-2:
       title: Carta del Automa 2
-      text: Resuelve la carta del Automa **2**, fase por fase.
-      variants: { hard: { title: Carta del Automa 2 HARD, text: Resuelve la carta del Automa **2 HARD**, fase por fase. } }
+      text: |
+        **1.** Comida de el mazo 3; mete el ave del hueco 3.
+
+        **2.** Con **4+** cartas de comida: descarta 4 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de derecha a izquierda).
+
+        **3.** Pone 1 huevo.
+      variants:
+        hard:
+          title: Carta del Automa 2 HARD
+          text: |
+            **1.** Comida de los mazos 3 y 4; mete el ave del hueco 3.
+
+            **2.** Con **4+** cartas de comida: descarta 4 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de derecha a izquierda).
+
+            **3.** Pone 2 huevos.
     card-3:
       title: Carta del Automa 3
-      text: Resuelve la carta del Automa **3**, fase por fase.
-      variants: { hard: { title: Carta del Automa 3 HARD, text: Resuelve la carta del Automa **3 HARD**, fase por fase. } }
-    card-4: { title: Carta del Automa 4, text: "Resuelve la carta del Automa **4**, fase por fase." }
-    card-5: { title: Carta del Automa 5, text: "Resuelve la carta del Automa **5**, fase por fase." }
-    card-6: { title: Carta del Automa 6, text: "Resuelve la carta del Automa **6**, fase por fase." }
-    card-7: { title: Carta del Automa 7, text: "Resuelve la carta del Automa **7**, fase por fase." }
-    card-8: { title: Carta del Automa 8, text: "Resuelve la carta del Automa **8**, fase por fase." }
+      text: |
+        **1.** Comida de el mazo 1; mete el ave del hueco 1.
+
+        **2.** Con **4+** cartas de comida: descarta 4 comidas y su primer huevo, y luego toma el ave del hueco 2.
+
+        **3.** Pone 1 huevo.
+      variants:
+        hard:
+          title: Carta del Automa 3 HARD
+          text: |
+            **1.** Comida de los mazos 1 y 2; mete el ave del hueco 1.
+
+            **2.** Con **4+** cartas de comida: descarta 4 comidas y su primer huevo, y luego toma el ave del hueco 2.
+
+            **3.** Pone 2 huevos.
+    card-4:
+      title: Carta del Automa 4
+      text: |
+        **1.** Comida de los mazos 1 y 2.
+
+        **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de izquierda a derecha).
+
+        **3.** Pone 2 huevos.
+    card-5:
+      title: Carta del Automa 5
+      text: |
+        **1.** Comida de el mazo 1; mete el ave del hueco 1.
+
+        **2.** Con **2+** cartas de comida: descarta 2 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de derecha a izquierda).
+
+        **3.** Sin huevos.
+    card-6:
+      title: Carta del Automa 6
+      text: |
+        **1.** Comida de el mazo 4; mete el ave del hueco 4.
+
+        **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave del hueco 3.
+
+        **3.** Pone 1 huevo.
+    card-7:
+      title: Carta del Automa 7
+      text: |
+        **1.** Comida de los mazos 3 y 4.
+
+        **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de izquierda a derecha).
+
+        **3.** Pone 1 huevo.
+    card-8:
+      title: Carta del Automa 8
+      text: |
+        **1.** Comida de los mazos 2 y 4.
+
+        **2.** Con **3+** cartas de comida: descarta 3 comidas y su primer huevo, y luego toma el ave que cumpla más objetivos (empate: mayor límite de huevos, luego la primera de derecha a izquierda).
+
+        **3.** Pone 2 huevos.

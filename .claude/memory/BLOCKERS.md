@@ -402,3 +402,34 @@
 - Status: resolved ([LRN-042](LEARNINGS.md))
 - Symptom: during /add-game, `node apps/api/dist/main` on port 3999 failed with EADDRINUSE (a running
   `nest start --watch` API held it), then failed with "Cannot find module dist/main" while that watcher rebuilt `dist`.
+
+### BLK-043 — Wingspan Pocket solo setup could draw the standard game (no goal cards)
+- Date: 2026-12-06
+- Domain: Preparation (game data)
+- Status: resolved ([LRN-043](LEARNINGS.md))
+- Symptom: during /add-game, `POST /setup` with 1 player and seed 1 drew `no-goals` from the standard/advanced pool:
+  the goal step vanished while the solo step said goal cards are mandatory against the Automa.
+
+### BLK-044 — Automa cards that are icon-only, with a set-aside card per shuffle
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: resolved (→ [LRN-044](LEARNINGS.md)): card data decoded from the user's photos; no format change
+- Symptom: Wingspan Pocket's 11 Automa cards carry only icons (Supply slot, food cost, bird pick, arrow, eggs) that
+  no source lists, and the solo rules set one unseen card aside at each shuffle and swap cards 1, then 1–2, then
+  1–3 for HARD ones. `automa.yml` needs card text and has no set-aside or ordered-replacement option.
+
+### BLK-045 — Game validation queried another session's API (silent 404)
+- Date: 2026-12-06
+- Domain: Tooling
+- Status: resolved ([LRN-045](LEARNINGS.md))
+- Symptom: during /add-game (7 Wonders Duel), `GET /api/games/7-wonders-duel-2015` returned `gameNotFound` and the
+  listing had 36 games, although the log said 37 loaded. Another session's validation API (started earlier) held port
+  3999, so the new server died with EADDRINUSE and curl hit the older process.
+
+### BLK-045 — Automa intro and card texts shown as raw markdown
+- Date: 2026-12-06
+- Domain: Web (Companion)
+- Status: resolved ([LRN-045](LEARNINGS.md))
+- Symptom: in the Automa panel, `**bold**` shows with its asterisks (Wingspan Pocket intro, reported by the user with a
+  screenshot; also Arnak, Dune, Mage Knight texts). `AutomaPanel.svelte` and `RoundDrawPanel.svelte` print `intro` and
+  card `text` as plain text with `white-space: pre-line`, so wrapped YAML lines also break mid-sentence.

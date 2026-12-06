@@ -21,15 +21,13 @@ lassen sich nicht mit dem ursprünglichen Wingspan mischen.
 2. Bildet den **Vorrat**: Teilt die übrigen Karten in **4 Futterstapel** von etwa gleicher Größe, dreht dann die
    oberste Karte jedes Stapels auf die Vogelseite und legt sie daneben (4 offene Vögel). Lasst Platz für einen
    gemeinsamen Ablagestapel und legt die Eier bereit.
-3. *Fortgeschritten:* Legt die Zielleiste aus und darauf **2 zufällige Zielkarten** mit beliebiger Seite. Die übrigen
-   kommen zurück in die Schachtel.
+3. *Optional:* Die Zielkarten (fortgeschrittenes Spiel) haben einen eigenen Aufbau, siehe Kapitel Zielkarten.
 4. Alle nehmen eine Nestkarte (den Anfang ihres Schwarms), 1 Spielerfigur und **1 Ei** für ihr Nest. Sie drehen die
    **obersten 2** Karten ihres Stapels auf die Vogelseite und behalten die anderen **4** als Futter: Diese 6 Karten,
-   unter den Schwarm gelegt, bilden ihre **Reserve** (in beliebiger Reihenfolge). *Fortgeschritten:* Alle wählen
-   selbst, welche 2 Karten Vögel und welche 4 Futter sind.
+   unter den Schwarm gelegt, bilden ihre **Reserve** (in beliebiger Reihenfolge).
 5. Bestimmt die Startperson zufällig; sie nimmt die Startspielerkarte und beginnt. Gespielt wird im Uhrzeigersinn.
 
-Lasst alle fortgeschrittenen Regeln weg, wenn jemand am Tisch zum ersten Mal spielt.
+Die Zielkarten (fortgeschrittenes Spiel) sind optional: Lasst sie weg, wenn jemand am Tisch zum ersten Mal spielt.
 
 ## Deine Karten
 

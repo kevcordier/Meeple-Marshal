@@ -1,0 +1,16 @@
+# Goal cards (the rulebook's advanced game, in the base box): steps grafted into the setup when chosen.
+steps:
+  - id: goals
+    title: Goal cards
+    text: >
+      Place the goal display where everyone can see it, with these **2 goal cards** on it, the side of your choice
+      up. The other goal cards go back to the box.
+    choose: { pool: goals, count: 2 }
+    after: supply
+
+  - id: pick-reserve
+    title: Choose your starting cards
+    text: >
+      Advanced game: instead of turning the top 2 cards, each player looks at their 6 cards and chooses which **2**
+      are birds and which **4** are food.
+    after: reserve

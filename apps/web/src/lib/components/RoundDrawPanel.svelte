@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t, tn } from '#lib/i18n/index.svelte.ts';
+	import { md } from '#lib/markdown.ts';
 	import { roundDrawReplace, roundDrawResolve, type RoundDrawDef, type RoundDrawState } from '@meeple-marshal/shared';
 
 	/**
@@ -17,13 +18,13 @@
 		<span class="muted">{t('solo.draw.round', { n: state.round })}</span>
 		<span class="points">{tn('solo.draw.points', state.points)}</span>
 	</div>
-	{#if def.intro}<p class="muted">{def.intro}</p>{/if}
+	{#if def.intro}<div class="muted md">{@html md(def.intro)}</div>{/if}
 	<div class="grid">
 		{#each state.dealt as d (d.id)}
 			{@const c = cardOf(d.id)}
 			<article class="card" class:done={d.status !== 'open'}>
 				<h4>{c?.title}</h4>
-				<p>{c?.text}</p>
+				<div class="md">{@html md(c?.text ?? '')}</div>
 				{#if d.status === 'open'}
 					<div class="row">
 						<button onclick={() => (state = roundDrawResolve(def, state, d.id, 'automa'))}>
@@ -49,7 +50,7 @@
 
 <style>
 	.round-draw h4 { margin: 0 0 0.25rem; }
-	.round-draw p { margin: 0 0 0.5rem; }
+	.md :global(p) { margin: 0 0 0.5rem; }
 	.points { font-weight: 600; }
 	.done { opacity: 0.6; }
 </style>

@@ -20,7 +20,8 @@ artists: [Natalia Rojas, Ana Maria Martinez Jaramillo]
 publishers: [Stonemaier Games]
 tags: [card-game, engine-building, hand-management, animals, family, solo]
 # Rules source: Stonemaier rulebook (2026, EN, r14), via rulespal.com/wingspan-pocket/rulebook and its linked PDF;
-# solo rules from the separate Automa rulebook. The goal cards ship in the box: an "advanced" setup choice.
+# solo rules from the separate Automa rulebook. The goal cards ship in the box: an optional yes/no module
+# (modules/goals/), the rulebook's advanced game.
 # Standalone game, not compatible with Wingspan: no relation declared.
 relations: []
 expansions: []

@@ -1,0 +1,12 @@
+# French translation of the goal cards module steps.
+steps:
+  goals:
+    title: Cartes Objectif
+    text: >
+      Placez le présentoir d'objectifs bien en vue avec ces **2 cartes Objectif**, sur la face de votre
+      choix. Les autres retournent dans la boîte.
+  pick-reserve:
+    title: Choisir ses cartes de départ
+    text: >
+      Partie avancée : au lieu de retourner les 2 premières cartes, chaque joueur regarde ses 6 cartes et choisit
+      les **2** qui seront des oiseaux et les **4** qui seront de la nourriture.

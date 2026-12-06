@@ -326,3 +326,30 @@
   background task (a server started with `&` inside a one-shot shell call dies with that call).
 - Lesson: before the /add-game load check, `lsof -iTCP:<port> -sTCP:LISTEN`; when `pnpm dev` is running, its
   `nest start --watch` rewrites `dist` after any build, so retry once the file exists rather than killing the dev server.
+
+### LRN-043 — Condition a setup choice on player count when one mode forces it ([BLK-043](BLOCKERS.md))
+- Root cause: a yes/no pool drawn at random ignores that solo requires one item; `when` fields are ANDed, so a step
+  cannot be "picked X OR solo".
+- Fix: the choice step got `when: { players: { min: 2 } }`, plus a solo-only goal step. The goal cards then became a
+  yes/no module (`modules/goals/`: goal setup after the Supply, starting-card choice after the Reserve, own rules
+  chapter), so the base steps no longer depend on the pick.
+- Lesson: in /add-game, POST `/setup` with 1 player and no `choices` to see what a random draw gives solo.
+
+### LRN-044 — Automa cards and goal cards decoded from photos ([BLK-044](BLOCKERS.md))
+- First a pointer deck (cards named after the physical ones); then the user sent photos of the 11 Automa cards and
+  the 9 goal cards. Card texts are generated in all 4 languages from one data table, so the numbers cannot drift
+  between translations.
+- Reading rotated card photos: find the card's "up" from the printed digits (a 3 turned clockwise looks like "ω"),
+  then map image axes to card axes before numbering decks/slots. The HARD cards (+1 food, +1 egg each) and the solo
+  rulebook's named goal pairs confirmed the reading and the front/back pairing.
+- Still approximated: set-aside card (skip the last card of each app deck: exact), HARD replacement order (random
+  among 1–3), easy level (physical cards). Pool items have no `when`, so solo uses a second goal pool without the 2
+  incompatible cards. A generic `setAside` option or pool-item `when` would remove these (orchestrator + ADR).
+
+### LRN-045 — Render every game-file text through `md()` ([BLK-045](BLOCKERS.md))
+- Root cause: the Automa and round-draw panels printed `intro` and card `text` as plain text (`pre-line`), while setup
+  steps, rules and the tie rule already used `{@html md(...)}`; game files use markdown everywhere.
+- Fix: `AutomaPanel.svelte` and `RoundDrawPanel.svelte` render them with `md()` in a `.md` block with
+  `:global(p)` margins (scoped styles do not reach `{@html}` content). Checked in the browser on Wingspan Pocket.
+- Lesson: any new place showing a game-file text should go through `md()`; after swapping a `<p>` for a `<div>`, drop
+  the CSS selectors that targeted it (svelte-check reports them as unused).

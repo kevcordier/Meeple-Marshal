@@ -19,15 +19,13 @@ has 6 birds, the game ends and the most points wins. Its birds do not mix with t
 2. Build the **Supply**: split the other cards into **4 food decks** of roughly equal size, then turn the top card of
    each deck bird side up and lay it beside its deck (4 face-up birds). Leave room for one shared discard pile and put
    the eggs within reach.
-3. *Advanced:* set up the goal display and put **2 random goal cards** on it, either side up. The rest go back to
-   the box.
+3. *Optional:* the goal cards (advanced game) add their own setup, see the Goal cards chapter.
 4. Each player takes a Nest card (the start of their Flock), 1 player token and **1 egg** for their Nest. They turn
    the top **2** cards of their pile to the bird side and keep the other **4** as food: these 6 cards, laid out below
-   the Flock, form their **Reserve** (in any order). *Advanced:* each player picks which 2 cards are birds and which 4
-   are food.
+   the Flock, form their **Reserve** (in any order).
 5. Pick the first player at random; they take the first player card and begin. Play goes clockwise.
 
-Skip every advanced rule if anyone at the table is playing for the first time.
+The goal cards (advanced game) are optional: leave them out if anyone at the table is playing for the first time.
 
 ## Your cards
 

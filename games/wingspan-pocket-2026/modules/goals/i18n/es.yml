@@ -1,0 +1,12 @@
+# Spanish translation of the goal cards module steps.
+steps:
+  goals:
+    title: Cartas de Objetivo
+    text: >
+      Colocad el expositor de objetivos a la vista de todos con estas **2 cartas de Objetivo**, por la cara que
+      queráis. Las demás vuelven a la caja.
+  pick-reserve:
+    title: Elegir las cartas iniciales
+    text: >
+      Partida avanzada: en lugar de girar las 2 primeras cartas, cada jugador mira sus 6 cartas y elige cuáles **2**
+      serán aves y cuáles **4** serán comida.

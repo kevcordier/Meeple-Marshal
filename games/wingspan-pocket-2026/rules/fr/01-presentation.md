@@ -21,15 +21,15 @@ oiseaux ne se mélangent pas avec ceux du Wingspan original.
 2. Formez la **Réserve commune** : répartissez les autres cartes en **4 pioches de nourriture** de taille à peu près
    égale, puis retournez la carte du dessus de chaque pioche côté oiseau et posez-la à côté (4 oiseaux visibles).
    Prévoyez la place d'une défausse commune et laissez les œufs à portée de main.
-3. *Avancé :* installez le présentoir d'objectifs et posez-y **2 cartes Objectif au hasard**, sur la face de votre
-   choix. Les autres retournent dans la boîte.
+3. *Facultatif :* les cartes Objectif (partie avancée) ont leur propre mise en place, voir le chapitre Cartes
+   Objectif.
 4. Chaque joueur prend une carte Nid (le début de sa Volée), 1 pion joueur et **1 œuf** pour son Nid. Il retourne
    les **2 premières** cartes de sa pile côté oiseau et garde les **4** autres côté nourriture : ces 6 cartes,
-   posées sous la Volée, forment sa **Réserve** (dans n'importe quel ordre). *Avancé :* chaque joueur choisit
-   quelles 2 cartes sont des oiseaux et quelles 4 sont de la nourriture.
+   posées sous la Volée, forment sa **Réserve** (dans n'importe quel ordre).
 5. Tirez le premier joueur au hasard ; il prend la carte Premier joueur et commence. On joue dans le sens horaire.
 
-Ignorez toutes les règles avancées si quelqu'un à la table joue pour la première fois.
+Les cartes Objectif (partie avancée) sont facultatives : laissez-les de côté si quelqu'un à la table joue pour la
+première fois.
 
 ## Vos cartes
 

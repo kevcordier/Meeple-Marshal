@@ -4,6 +4,7 @@
 	import FlipDeckPanel from '#lib/components/FlipDeckPanel.svelte';
 	import RoundDrawPanel from '#lib/components/RoundDrawPanel.svelte';
 	import { onLocaleChange, t, tn } from '#lib/i18n/index.svelte.ts';
+	import { md } from '#lib/markdown.ts';
 	import type { AutomaOptions, AutomaProgress } from '#lib/session.ts';
 	import { roundDrawDeal } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
@@ -128,7 +129,7 @@
 				<button class="ghost" onclick={() => (progress = undefined)}>{t('solo.restart')}</button>
 			{/if}
 		</div>
-		{#if deck.intro}<p class="muted">{deck.intro}</p>{/if}
+		{#if deck.intro}<div class="muted md">{@html md(deck.intro)}</div>{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 		<FlipDeckPanel
 			def={flipDeck}
@@ -151,7 +152,7 @@
 	{#if deck && progress}
 		<div class="stack">
 			<strong class="name">{deck.name}</strong>
-			{#if deck.intro}<p class="muted">{deck.intro}</p>{/if}
+			{#if deck.intro}<div class="muted md">{@html md(deck.intro)}</div>{/if}
 			{#if deck.difficulty}
 				<p class="muted">
 					{t('solo.level', { label: deck.difficulty.label, n: level(dealtCounts) })} ·
@@ -165,7 +166,7 @@
 						{card.title}
 						{#if variantOf(card.variant)?.tag}<span class="tag">{variantOf(card.variant)?.tag}</span>{/if}
 					</h3>
-					<p class="text">{card.text}</p>
+					<div class="text md">{@html md(card.text)}</div>
 					{#if card.tiebreaker}<p class="tiebreaker"><strong>{deck.tiebreaker}</strong> {card.tiebreaker}</p>{/if}
 					{#if card.reshuffle}<p class="muted reshuffle">{t('solo.reshuffleCard')}</p>{/if}
 				</article>
@@ -187,7 +188,8 @@
 	.automa-card { border: 2px solid var(--accent); max-width: 360px; }
 	.automa-card h3 { margin: 0.25rem 0; }
 	.automa-card.variant { border-color: var(--variant, #a12); }
-	.automa-card .text { white-space: pre-line; }
+	.md :global(p) { margin: 0 0 0.5rem; }
+	.md :global(p:last-child) { margin-bottom: 0; }
 	.automa-card .tiebreaker { margin-top: 0.5rem; }
 	.automa-card .reshuffle { margin-top: 0.5rem; font-style: italic; }
 	.tag { font-size: 0.75rem; padding: 0.1rem 0.4rem; border-radius: 999px; background: var(--variant, #a12); color: #fff; vertical-align: middle; }

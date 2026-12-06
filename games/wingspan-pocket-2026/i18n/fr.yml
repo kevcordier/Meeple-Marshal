@@ -9,12 +9,30 @@ description: >
 setup:
   pools:
     goals-choice:
-      no-goals: { name: Partie standard, description: "Sans cartes Objectif. La règle l'exige si quelqu'un joue pour la première fois." }
-      goals: { name: Partie avancée, description: "Deux cartes Objectif rapportent des points pour les œufs sur certains oiseaux, et chacun choisit ses cartes de départ." }
+      no-goals: { name: Sans cartes Objectif, description: "La règle l'exige si quelqu'un joue pour la première fois." }
+      goals: { name: Avec cartes Objectif, description: "Partie avancée : deux cartes Objectif rapportent des points pour les œufs sur certains oiseaux, et chacun choisit ses cartes de départ." }
+    goals:
+      points-low-high: { name: "Valeur en points faible ou élevée", description: "Une face : oiseaux valant 3 points ou moins (49 % des oiseaux). L'autre : 4 points ou plus (51 %)." }
+      rodent-fish: { name: "Rongeur ou poisson dans le coût", description: "Une face : un rongeur ou l'icône « n'importe quelle nourriture » dans son coût (30 %). L'autre : un poisson ou cette icône (31 %)." }
+      egg-limit: { name: "Limite d'œufs", description: "Une face : des œufs sous sa limite d'œufs (47 % des oiseaux portent 2 œufs ou plus). L'autre : une limite d'exactement 1 œuf (52 %). Non utilisée contre l'Automa." }
+      best-to-the-left: { name: "Le meilleur de sa rangée", description: "Une face : plus de points que tous les oiseaux à sa gauche dans sa Volée. L'autre : une plus grande envergure que tous les oiseaux à sa gauche. Non utilisée contre l'Automa." }
+      invertebrate-tucked: { name: "Invertébré ou carte glissée", description: "Une face : un invertébré dans son coût ; l'icône « n'importe quelle nourriture » ne compte pas (59 %). L'autre : au moins 1 carte glissée dessous (30 % des oiseaux peuvent glisser)." }
+      wingspan: { name: "Grande ou petite envergure", description: "Une face : une envergure de 66 cm ou plus (42 %). L'autre : 50 cm ou moins (41 %)." }
+      beak: { name: "Sens du bec", description: "Une face : bec tourné vers la gauche (50 %). L'autre : bec tourné vers la droite (50 %)." }
+      odd-even: { name: "Valeur en points impaire ou paire", description: "Une face : une valeur impaire, 1, 3, 5 ou 7 (49 %). L'autre : une valeur paire, 0, 2, 4 ou 6 (51 %)." }
+      fruit-seed: { name: "Fruit ou graine dans le coût", description: "Une face : un fruit ou l'icône « n'importe quelle nourriture » dans son coût (37 %). L'autre : une graine ou cette icône (36 %)." }
+    solo-goals:
+      points-low-high: { name: "Valeur en points faible ou élevée", description: "Une face : oiseaux valant 3 points ou moins (49 % des oiseaux). L'autre : 4 points ou plus (51 %)." }
+      rodent-fish: { name: "Rongeur ou poisson dans le coût", description: "Une face : un rongeur ou l'icône « n'importe quelle nourriture » dans son coût (30 %). L'autre : un poisson ou cette icône (31 %)." }
+      invertebrate-tucked: { name: "Invertébré ou carte glissée", description: "Une face : un invertébré dans son coût ; l'icône « n'importe quelle nourriture » ne compte pas (59 %). L'autre : au moins 1 carte glissée dessous (30 % des oiseaux peuvent glisser)." }
+      wingspan: { name: "Grande ou petite envergure", description: "Une face : une envergure de 66 cm ou plus (42 %). L'autre : 50 cm ou moins (41 %)." }
+      beak: { name: "Sens du bec", description: "Une face : bec tourné vers la gauche (50 %). L'autre : bec tourné vers la droite (50 %)." }
+      odd-even: { name: "Valeur en points impaire ou paire", description: "Une face : une valeur impaire, 1, 3, 5 ou 7 (49 %). L'autre : une valeur paire, 0, 2, 4 ou 6 (51 %)." }
+      fruit-seed: { name: "Fruit ou graine dans le coût", description: "Une face : un fruit ou l'icône « n'importe quelle nourriture » dans son coût (37 %). L'autre : une graine ou cette icône (36 %)." }
   steps:
     goals-choice:
-      title: Standard ou avancée
-      text: Ignorez toutes les règles avancées si c'est la première partie de quelqu'un.
+      title: Cartes Objectif
+      text: Facultatives (la partie avancée de la règle). Laissez-les de côté si c'est la première partie de quelqu'un.
     deal:
       title: Distribuer les cartes de départ
       text: >
@@ -27,17 +45,12 @@ setup:
         visible, à portée de tous. Retournez la carte du dessus de chaque pioche et posez-la **côté oiseau** à côté :
         ce sont les 4 oiseaux visibles de la Réserve commune. Prévoyez la place d'une défausse commune et laissez les
         œufs à portée de main.
-    goals:
-      title: Cartes Objectif (avancé)
-      text: >
-        Placez le présentoir d'objectifs bien en vue. Tirez **2 cartes Objectif** au hasard et posez-les dessus, sur
-        la face de votre choix. Les autres retournent dans la boîte.
     goals-solo:
       title: Cartes Objectif (solo)
       text: >
-        Les cartes Objectif sont obligatoires contre l'Automa. Retirez les **2 cartes Objectif** marquées comme
-        incompatibles avec elle, puis installez le présentoir d'objectifs et posez-y **2 cartes Objectif au hasard**,
-        sur la face de votre choix. Les autres retournent dans la boîte.
+        Les cartes Objectif sont obligatoires contre l'Automa. Les 2 cartes marquées comme incompatibles avec elle
+        sont écartées ; installez le présentoir d'objectifs avec ces **2 cartes Objectif**, sur la face de votre choix.
+        Les autres retournent dans la boîte.
     players:
       title: Chaque joueur
       text: >
@@ -47,8 +60,7 @@ setup:
       title: Réserve de départ
       text: >
         Retournez les **2 premières** cartes de votre pile de 6 côté oiseau et gardez les 4 autres côté nourriture.
-        Posez les 6 sous votre Volée : c'est votre Réserve, dans l'ordre que vous voulez. *Partie avancée :* vous
-        pouvez choisir les 2 cartes qui seront des oiseaux et les 4 qui seront de la nourriture.
+        Posez les 6 sous votre Volée : c'est votre Réserve, dans l'ordre que vous voulez.
     solo:
       title: Partie solo
       text: >
@@ -134,33 +146,106 @@ automa:
   name: Automa
   intro: >
     Posez la carte Nid de l'Automa avec 1 œuf ; elle ne reçoit ni carte Nid normale ni cartes de départ. Le solo se
-    joue toujours **avec les cartes Objectif**, moins les deux objectifs marqués comme incompatibles. À chaque tour
-    de l'Automa, tirez une carte ici et résolvez la carte Automa physique qu'elle désigne : **1.** elle gagne la
-    nourriture et glisse les oiseaux indiqués par ses icônes (sous son Nid) ; **2.** si sa Réserve contient au moins
-    le coût en nourriture, elle défausse autant de cartes nourriture et son œuf le plus à gauche, puis ajoute un
-    oiseau à sa Volée (choix selon les objectifs ou selon la position) ; **3.** elle pond ses œufs sur ses oiseaux
-    les plus à droite qui ont de la place, sinon sur son Nid. La règle met une carte de côté, face cachée, à chaque
-    mélange : **ignorez la dernière carte** tirée par l'application avant chaque nouveau mélange. Pour le niveau
-    facile (cartes 1 à 6, rien de côté), mélangez plutôt les cartes physiques.
+    joue toujours **avec les cartes Objectif**. Les pioches de nourriture et les emplacements d'oiseau de la Réserve
+    commune sont numérotés **de 1 à 4 depuis la gauche**. La nourriture va dans sa Réserve et les oiseaux glissés
+    sous son Nid. Pour jouer un oiseau, elle défausse la nourriture et son premier œuf (Nid, puis oiseaux de gauche
+    à droite ; elle joue même sans œuf). Elle pond sur son oiseau le plus à droite qui a de la place, sinon sur son
+    Nid. La règle met une carte de côté, face cachée, à chaque mélange : **ignorez la dernière carte** tirée par
+    l'application avant chaque nouveau mélange. Pour le niveau facile (cartes 1 à 6, rien de côté), mélangez plutôt
+    les cartes physiques.
   difficulty:
-    label: Cartes DIFFICILE
+    label: Difficulté
     variants:
-      hard: { label: Cartes DIFFICILE (remplacent les cartes 1 à 3), tag: DIFFICILE }
+      hard: { label: Cartes DIFFICILE, tag: DIFFICILE }
   cards:
     card-1:
       title: Carte Automa 1
-      text: Résolvez la carte Automa **1**, phase par phase.
-      variants: { hard: { title: Carte Automa 1 DIFFICILE, text: Résolvez la carte Automa **1 HARD**, phase par phase. } }
+      text: |
+        **1.** Nourriture de la pioche 2 ; glissez l'oiseau de l'emplacement 2.
+
+        **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de gauche à droite).
+
+        **3.** Aucun œuf.
+      variants:
+        hard:
+          title: Carte Automa 1 DIFFICILE
+          text: |
+            **1.** Nourriture de les pioches 2 et 3 ; glissez l'oiseau de l'emplacement 2.
+
+            **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de gauche à droite).
+
+            **3.** Pond 1 œuf.
     card-2:
       title: Carte Automa 2
-      text: Résolvez la carte Automa **2**, phase par phase.
-      variants: { hard: { title: Carte Automa 2 DIFFICILE, text: Résolvez la carte Automa **2 HARD**, phase par phase. } }
+      text: |
+        **1.** Nourriture de la pioche 3 ; glissez l'oiseau de l'emplacement 3.
+
+        **2.** Avec **4+** cartes nourriture : défaussez 4 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de droite à gauche).
+
+        **3.** Pond 1 œuf.
+      variants:
+        hard:
+          title: Carte Automa 2 DIFFICILE
+          text: |
+            **1.** Nourriture de les pioches 3 et 4 ; glissez l'oiseau de l'emplacement 3.
+
+            **2.** Avec **4+** cartes nourriture : défaussez 4 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de droite à gauche).
+
+            **3.** Pond 2 œufs.
     card-3:
       title: Carte Automa 3
-      text: Résolvez la carte Automa **3**, phase par phase.
-      variants: { hard: { title: Carte Automa 3 DIFFICILE, text: Résolvez la carte Automa **3 HARD**, phase par phase. } }
-    card-4: { title: Carte Automa 4, text: "Résolvez la carte Automa **4**, phase par phase." }
-    card-5: { title: Carte Automa 5, text: "Résolvez la carte Automa **5**, phase par phase." }
-    card-6: { title: Carte Automa 6, text: "Résolvez la carte Automa **6**, phase par phase." }
-    card-7: { title: Carte Automa 7, text: "Résolvez la carte Automa **7**, phase par phase." }
-    card-8: { title: Carte Automa 8, text: "Résolvez la carte Automa **8**, phase par phase." }
+      text: |
+        **1.** Nourriture de la pioche 1 ; glissez l'oiseau de l'emplacement 1.
+
+        **2.** Avec **4+** cartes nourriture : défaussez 4 nourritures et son premier œuf, puis elle prend l'oiseau de l'emplacement 2.
+
+        **3.** Pond 1 œuf.
+      variants:
+        hard:
+          title: Carte Automa 3 DIFFICILE
+          text: |
+            **1.** Nourriture de les pioches 1 et 2 ; glissez l'oiseau de l'emplacement 1.
+
+            **2.** Avec **4+** cartes nourriture : défaussez 4 nourritures et son premier œuf, puis elle prend l'oiseau de l'emplacement 2.
+
+            **3.** Pond 2 œufs.
+    card-4:
+      title: Carte Automa 4
+      text: |
+        **1.** Nourriture de les pioches 1 et 2.
+
+        **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de gauche à droite).
+
+        **3.** Pond 2 œufs.
+    card-5:
+      title: Carte Automa 5
+      text: |
+        **1.** Nourriture de la pioche 1 ; glissez l'oiseau de l'emplacement 1.
+
+        **2.** Avec **2+** cartes nourriture : défaussez 2 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de droite à gauche).
+
+        **3.** Aucun œuf.
+    card-6:
+      title: Carte Automa 6
+      text: |
+        **1.** Nourriture de la pioche 4 ; glissez l'oiseau de l'emplacement 4.
+
+        **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau de l'emplacement 3.
+
+        **3.** Pond 1 œuf.
+    card-7:
+      title: Carte Automa 7
+      text: |
+        **1.** Nourriture de les pioches 3 et 4.
+
+        **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de gauche à droite).
+
+        **3.** Pond 1 œuf.
+    card-8:
+      title: Carte Automa 8
+      text: |
+        **1.** Nourriture de les pioches 2 et 4.
+
+        **2.** Avec **3+** cartes nourriture : défaussez 3 nourritures et son premier œuf, puis elle prend l'oiseau qui remplit le plus d'objectifs (égalité : plus grande limite d'œufs, puis le premier de droite à gauche).
+
+        **3.** Pond 2 œufs.

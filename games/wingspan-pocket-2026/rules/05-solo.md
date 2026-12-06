@@ -70,6 +70,6 @@ For the tucked-card goal, every one of her birds whose power can tuck counts as 
 
 ## In the app
 
-The Automa panel replaces her deck: each drawn card tells you which physical Automa card to resolve. Skip the
-**last card** the app draws before each reshuffle: it plays the role of the card set aside. Choose how many HARD
-cards to use before starting; the easy level is played with the physical cards.
+The Automa panel replaces her deck and shows each card in full. Food decks and Supply bird slots are numbered 1 to 4
+from the left. Skip the **last card** the app draws before each reshuffle: it plays the role of the card set aside.
+Choose how many HARD cards to use before starting; the easy level is played with the physical cards.

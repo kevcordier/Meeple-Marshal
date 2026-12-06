@@ -21,16 +21,15 @@ con las del Wingspan original.
 2. Formad el **Suministro**: dividid las demás cartas en **4 mazos de comida** de tamaño parecido, luego girad la
    carta superior de cada mazo por el lado del ave y dejadla junto a él (4 aves visibles). Dejad sitio para una pila
    de descarte común y los huevos al alcance.
-3. *Avanzada:* colocad el expositor de objetivos con **2 cartas de Objetivo al azar**, por la cara que queráis. Las
-   demás vuelven a la caja.
+3. *Opcional:* las cartas de Objetivo (partida avanzada) tienen su propia preparación, ver el capítulo Cartas de
+   Objetivo.
 4. Cada jugador toma una carta de Nido (el inicio de su Bandada), 1 ficha de jugador y **1 huevo** para su Nido.
    Gira las **2 primeras** cartas de su montón por el lado del ave y guarda las otras **4** como comida: esas 6
-   cartas, debajo de la Bandada, forman su **Reserva** (en cualquier orden). *Avanzada:* cada jugador elige qué 2
-   cartas son aves y qué 4 son comida.
+   cartas, debajo de la Bandada, forman su **Reserva** (en cualquier orden).
 5. Sortead el jugador inicial; toma la carta de jugador inicial y empieza. Se juega en el sentido de las agujas del
    reloj.
 
-Omitid todas las reglas avanzadas si alguien en la mesa juega por primera vez.
+Las cartas de Objetivo (partida avanzada) son opcionales: omitidlas si alguien en la mesa juega por primera vez.
 
 ## Tus cartas
 

@@ -1,13 +1,31 @@
 pools:
-  # The goal display and goal cards are in the base box: an optional "advanced" choice, not an expansion.
+  # The goal cards are in the base box: an optional yes/no module (modules/goals/), the rulebook's "advanced" game.
   goals-choice:
-    - { id: no-goals, name: Standard game, description: "No goal cards. The rulebook asks for it if anyone is playing for the first time." }
-    - { id: goals, name: Advanced game, description: "Two goal cards score points for eggs on some kinds of birds, and everyone picks their own starting cards." }
+    - { id: no-goals, name: Without goal cards, description: "The rulebook asks for it if anyone is playing for the first time." }
+    - { id: goals, name: With goal cards, description: "Advanced game: two goal cards score points for eggs on some kinds of birds, and everyone picks their own starting cards." }
+  goals:
+    - { id: points-low-high, name: "Low or high point value", description: "One side: birds worth 3 points or less (49% of birds). Other side: 4 points or more (51%)." }
+    - { id: rodent-fish, name: "Rodent or fish in the cost", description: "One side: a rodent or the any-food icon in its cost (30%). Other side: a fish or the any-food icon (31%)." }
+    - { id: egg-limit, name: "Egg limit", description: "One side: eggs below its egg limit (47% of birds hold 2 eggs or more). Other side: an egg limit of exactly 1 (52%). Not used against the Automa." }
+    - { id: best-to-the-left, name: "Best of its row", description: "One side: more points than every bird to its left in its Flock. Other side: a larger wingspan than every bird to its left. Not used against the Automa." }
+    - { id: invertebrate-tucked, name: "Invertebrate or tucked card", description: "One side: an invertebrate in its cost; the any-food icon does not count (59%). Other side: at least 1 card tucked under it (30% of birds can tuck)." }
+    - { id: wingspan, name: "Large or small wingspan", description: "One side: a wingspan of 66 cm or more (42%). Other side: 50 cm or less (41%)." }
+    - { id: beak, name: "Beak direction", description: "One side: beak pointing left (50%). Other side: beak pointing right (50%)." }
+    - { id: odd-even, name: "Odd or even point value", description: "One side: an odd point value, 1, 3, 5 or 7 (49%). Other side: an even one, 0, 2, 4 or 6 (51%)." }
+    - { id: fruit-seed, name: "Fruit or seed in the cost", description: "One side: a fruit or the any-food icon in its cost (37%). Other side: a seed or the any-food icon (36%)." }
+  solo-goals:
+    - { id: points-low-high, name: "Low or high point value", description: "One side: birds worth 3 points or less (49% of birds). Other side: 4 points or more (51%)." }
+    - { id: rodent-fish, name: "Rodent or fish in the cost", description: "One side: a rodent or the any-food icon in its cost (30%). Other side: a fish or the any-food icon (31%)." }
+    - { id: invertebrate-tucked, name: "Invertebrate or tucked card", description: "One side: an invertebrate in its cost; the any-food icon does not count (59%). Other side: at least 1 card tucked under it (30% of birds can tuck)." }
+    - { id: wingspan, name: "Large or small wingspan", description: "One side: a wingspan of 66 cm or more (42%). Other side: 50 cm or less (41%)." }
+    - { id: beak, name: "Beak direction", description: "One side: beak pointing left (50%). Other side: beak pointing right (50%)." }
+    - { id: odd-even, name: "Odd or even point value", description: "One side: an odd point value, 1, 3, 5 or 7 (49%). Other side: an even one, 0, 2, 4 or 6 (51%)." }
+    - { id: fruit-seed, name: "Fruit or seed in the cost", description: "One side: a fruit or the any-food icon in its cost (37%). Other side: a seed or the any-food icon (36%)." }
 
 steps:
   - id: goals-choice
-    title: Standard or advanced
-    text: Skip every advanced rule if this is someone's first game.
+    title: Goal cards
+    text: Optional (the rulebook's advanced game). Leave the goal cards out if this is someone's first game.
     choose: { pool: goals-choice, count: 1 }
     when: { players: { min: 2 } }
 
@@ -24,18 +42,12 @@ steps:
       reach. Turn the top card of each deck over and lay it **bird side up** next to its deck: these 4 birds are
       the face-up birds of the Supply. Keep space for one shared discard pile and put the egg tokens within reach.
 
-  - id: goals
-    title: Goal cards (advanced)
-    text: >
-      Place the goal display where everyone can see it. Draw **2 goal cards** at random and put them on the display,
-      either side up. The other goal cards go back to the box.
-    when: { picked: { goals-choice: [goals] } }
-
   - id: goals-solo
     title: Goal cards (solo)
     text: >
-      Goal cards are mandatory against the Automa. Remove the **2 goal cards** marked as not compatible with her,
-      then place the goal display and put **2 random goal cards** on it, either side up. The others go back to the box.
+      Goal cards are mandatory against the Automa. The 2 cards marked as not compatible with her are left out; place
+      the goal display with these **2 goal cards**, the side of your choice up. The others go back to the box.
+    choose: { pool: solo-goals, count: 2 }
     when: { players: { max: 1 } }
 
   - id: players
@@ -48,8 +60,7 @@ steps:
     title: Starting Reserve
     text: >
       Turn the **top 2** cards of your pile of 6 to their bird side and keep the other 4 food side up. Lay all 6
-      below your Flock: this is your Reserve, in any order you like. *Advanced game:* you may choose which 2 cards
-      are birds and which 4 are food.
+      below your Flock: this is your Reserve, in any order you like.
 
   - id: solo
     title: Solo game

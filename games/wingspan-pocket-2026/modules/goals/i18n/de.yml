@@ -1,0 +1,12 @@
+# German translation of the goal cards module steps.
+steps:
+  goals:
+    title: Zielkarten
+    text: >
+      Legt die Zielleiste gut sichtbar aus und darauf diese **2 Zielkarten**, mit der Seite eurer Wahl nach oben.
+      Die übrigen kommen zurück in die Schachtel.
+  pick-reserve:
+    title: Startkarten wählen
+    text: >
+      Fortgeschrittenes Spiel: Statt die obersten 2 Karten umzudrehen, sehen sich alle ihre 6 Karten an und wählen,
+      welche **2** Vögel und welche **4** Futter sind.

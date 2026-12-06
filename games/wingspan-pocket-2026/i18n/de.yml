@@ -9,12 +9,30 @@ description: >
 setup:
   pools:
     goals-choice:
-      no-goals: { name: Standardspiel, description: "Ohne Zielkarten. Pflicht, wenn jemand zum ersten Mal spielt." }
-      goals: { name: Fortgeschrittenes Spiel, description: "Zwei Zielkarten bringen Punkte für Eier auf bestimmten Vögeln, und alle wählen ihre Startkarten selbst." }
+      no-goals: { name: Ohne Zielkarten, description: "Pflicht, wenn jemand zum ersten Mal spielt." }
+      goals: { name: Mit Zielkarten, description: "Fortgeschrittenes Spiel: Zwei Zielkarten bringen Punkte für Eier auf bestimmten Vögeln, und alle wählen ihre Startkarten selbst." }
+    goals:
+      points-low-high: { name: "Niedriger oder hoher Punktwert", description: "Eine Seite: Vögel mit 3 Punkten oder weniger (49 % der Vögel). Andere Seite: 4 Punkte oder mehr (51 %)." }
+      rodent-fish: { name: "Nagetier oder Fisch in den Kosten", description: "Eine Seite: ein Nagetier oder das Beliebiges-Futter-Symbol in den Kosten (30 %). Andere Seite: ein Fisch oder dieses Symbol (31 %)." }
+      egg-limit: { name: "Eierlimit", description: "Eine Seite: Eier unter seinem Eierlimit (47 % der Vögel tragen 2 Eier oder mehr). Andere Seite: ein Eierlimit von genau 1 (52 %). Nicht gegen den Automa." }
+      best-to-the-left: { name: "Bester seiner Reihe", description: "Eine Seite: mehr Punkte als alle Vögel links davon im Schwarm. Andere Seite: größere Spannweite als alle Vögel links davon. Nicht gegen den Automa." }
+      invertebrate-tucked: { name: "Wirbellose oder untergeschobene Karte", description: "Eine Seite: Wirbellose in den Kosten; das Beliebiges-Futter-Symbol zählt nicht (59 %). Andere Seite: mindestens 1 Karte darunter (30 % der Vögel können unterschieben)." }
+      wingspan: { name: "Große oder kleine Spannweite", description: "Eine Seite: Spannweite von 66 cm oder mehr (42 %). Andere Seite: 50 cm oder weniger (41 %)." }
+      beak: { name: "Schnabelrichtung", description: "Eine Seite: Schnabel nach links (50 %). Andere Seite: Schnabel nach rechts (50 %)." }
+      odd-even: { name: "Ungerader oder gerader Punktwert", description: "Eine Seite: ungerader Punktwert, 1, 3, 5 oder 7 (49 %). Andere Seite: gerader, 0, 2, 4 oder 6 (51 %)." }
+      fruit-seed: { name: "Frucht oder Samen in den Kosten", description: "Eine Seite: eine Frucht oder das Beliebiges-Futter-Symbol in den Kosten (37 %). Andere Seite: ein Samen oder dieses Symbol (36 %)." }
+    solo-goals:
+      points-low-high: { name: "Niedriger oder hoher Punktwert", description: "Eine Seite: Vögel mit 3 Punkten oder weniger (49 % der Vögel). Andere Seite: 4 Punkte oder mehr (51 %)." }
+      rodent-fish: { name: "Nagetier oder Fisch in den Kosten", description: "Eine Seite: ein Nagetier oder das Beliebiges-Futter-Symbol in den Kosten (30 %). Andere Seite: ein Fisch oder dieses Symbol (31 %)." }
+      invertebrate-tucked: { name: "Wirbellose oder untergeschobene Karte", description: "Eine Seite: Wirbellose in den Kosten; das Beliebiges-Futter-Symbol zählt nicht (59 %). Andere Seite: mindestens 1 Karte darunter (30 % der Vögel können unterschieben)." }
+      wingspan: { name: "Große oder kleine Spannweite", description: "Eine Seite: Spannweite von 66 cm oder mehr (42 %). Andere Seite: 50 cm oder weniger (41 %)." }
+      beak: { name: "Schnabelrichtung", description: "Eine Seite: Schnabel nach links (50 %). Andere Seite: Schnabel nach rechts (50 %)." }
+      odd-even: { name: "Ungerader oder gerader Punktwert", description: "Eine Seite: ungerader Punktwert, 1, 3, 5 oder 7 (49 %). Andere Seite: gerader, 0, 2, 4 oder 6 (51 %)." }
+      fruit-seed: { name: "Frucht oder Samen in den Kosten", description: "Eine Seite: eine Frucht oder das Beliebiges-Futter-Symbol in den Kosten (37 %). Andere Seite: ein Samen oder dieses Symbol (36 %)." }
   steps:
     goals-choice:
-      title: Standard oder fortgeschritten
-      text: Lasst alle fortgeschrittenen Regeln weg, wenn jemand zum ersten Mal spielt.
+      title: Zielkarten
+      text: Optional (das fortgeschrittene Spiel der Regel). Lasst sie weg, wenn jemand zum ersten Mal spielt.
     deal:
       title: Startkarten austeilen
       text: >
@@ -26,17 +44,12 @@ setup:
         Teilt die übrigen Karten in **4 Futterstapel** von etwa gleicher Größe, Futterseite oben, in Reichweite aller.
         Dreht die oberste Karte jedes Stapels um und legt sie **mit der Vogelseite nach oben** daneben: das sind die
         4 offenen Vögel des Vorrats. Lasst Platz für einen gemeinsamen Ablagestapel und legt die Eier bereit.
-    goals:
-      title: Zielkarten (fortgeschritten)
-      text: >
-        Legt die Zielleiste gut sichtbar aus. Zieht **2 Zielkarten** zufällig und legt sie mit einer beliebigen Seite
-        darauf. Die übrigen kommen zurück in die Schachtel.
     goals-solo:
       title: Zielkarten (solo)
       text: >
-        Gegen den Automa sind Zielkarten Pflicht. Entferne die **2 Zielkarten**, die als nicht kompatibel markiert
-        sind, lege dann die Zielleiste aus und darauf **2 zufällige Zielkarten** mit beliebiger Seite. Die übrigen
-        kommen zurück in die Schachtel.
+        Gegen den Automa sind Zielkarten Pflicht. Die 2 als nicht kompatibel markierten Karten bleiben weg; legt die
+        Zielleiste mit diesen **2 Zielkarten** aus, mit der Seite eurer Wahl nach oben. Die übrigen kommen zurück in
+        die Schachtel.
     players:
       title: Jede Person
       text: >
@@ -47,7 +60,6 @@ setup:
       text: >
         Drehe die **obersten 2** Karten deines 6er-Stapels auf die Vogelseite und lass die anderen 4 auf der
         Futterseite. Lege alle 6 unter deinen Schwarm: das ist deine Reserve, in beliebiger Reihenfolge.
-        *Fortgeschrittenes Spiel:* Du darfst wählen, welche 2 Karten Vögel und welche 4 Futter sind.
     solo:
       title: Solospiel
       text: >
@@ -131,32 +143,105 @@ automa:
   name: Automa
   intro: >
     Lege die Automa-Nestkarte mit 1 Ei aus; sie erhält weder eine normale Nestkarte noch Startkarten. Solo wird immer
-    **mit Zielkarten** gespielt, ohne die beiden als nicht kompatibel markierten Ziele. Ziehe in jedem Automa-Zug hier
-    eine Karte und handle die genannte physische Automa-Karte ab: **1.** Sie erhält das Futter und schiebt die Vögel
-    unter, die ihre Symbole zeigen (unter ihr Nest); **2.** enthält ihre Reserve mindestens die Futterkosten, wirft
-    sie so viele Futterkarten und ihr Ei ganz links ab und legt einen Vogel an ihren Schwarm (Auswahl nach Zielen oder
-    nach Position); **3.** sie legt ihre Eier auf ihre Vögel ganz rechts mit freiem Platz, sonst auf ihr Nest. Die
-    Regel legt bei jedem Mischen eine Karte ungesehen beiseite: **überspringe die letzte Karte**, die die App vor
-    jedem Neumischen zieht. Für die leichte Stufe (Karten 1–6, nichts beiseite) mischt lieber die echten Karten.
+    **mit Zielkarten** gespielt. Futterstapel und Vogelplätze im Vorrat sind **von links 1 bis 4** nummeriert. Futter
+    kommt in ihre Reserve, untergeschobene Vögel unter ihr Nest. Um einen Vogel auszuspielen, wirft sie das Futter
+    und ihr erstes Ei ab (Nest, dann Vögel von links nach rechts; sie spielt auch ohne Ei aus). Eier legt sie auf
+    ihren Vogel ganz rechts mit freiem Platz, sonst auf ihr Nest. Die Regel legt bei jedem Mischen eine Karte
+    ungesehen beiseite: **überspringe die letzte Karte**, die die App vor jedem Neumischen zieht. Für die leichte
+    Stufe (Karten 1–6, nichts beiseite) mischt lieber die echten Karten.
   difficulty:
-    label: HARD-Karten
+    label: Schwierigkeit
     variants:
-      hard: { label: HARD-Karten (ersetzen die Karten 1 bis 3), tag: HARD }
+      hard: { label: HARD-Karten, tag: HARD }
   cards:
     card-1:
       title: Automa-Karte 1
-      text: Handle die Automa-Karte **1** Phase für Phase ab.
-      variants: { hard: { title: Automa-Karte 1 HARD, text: Handle die Automa-Karte **1 HARD** Phase für Phase ab. } }
+      text: |
+        **1.** Futter von Stapel 2; schiebe den Vogel auf Platz 2 unter.
+
+        **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von links nach rechts).
+
+        **3.** Keine Eier.
+      variants:
+        hard:
+          title: Automa-Karte 1 HARD
+          text: |
+            **1.** Futter von den Stapeln 2 und 3; schiebe den Vogel auf Platz 2 unter.
+
+            **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von links nach rechts).
+
+            **3.** Legt 1 Ei.
     card-2:
       title: Automa-Karte 2
-      text: Handle die Automa-Karte **2** Phase für Phase ab.
-      variants: { hard: { title: Automa-Karte 2 HARD, text: Handle die Automa-Karte **2 HARD** Phase für Phase ab. } }
+      text: |
+        **1.** Futter von Stapel 3; schiebe den Vogel auf Platz 3 unter.
+
+        **2.** Mit **4+** Futterkarten: Wirf 4 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von rechts nach links).
+
+        **3.** Legt 1 Ei.
+      variants:
+        hard:
+          title: Automa-Karte 2 HARD
+          text: |
+            **1.** Futter von den Stapeln 3 und 4; schiebe den Vogel auf Platz 3 unter.
+
+            **2.** Mit **4+** Futterkarten: Wirf 4 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von rechts nach links).
+
+            **3.** Legt 2 Eier.
     card-3:
       title: Automa-Karte 3
-      text: Handle die Automa-Karte **3** Phase für Phase ab.
-      variants: { hard: { title: Automa-Karte 3 HARD, text: Handle die Automa-Karte **3 HARD** Phase für Phase ab. } }
-    card-4: { title: Automa-Karte 4, text: "Handle die Automa-Karte **4** Phase für Phase ab." }
-    card-5: { title: Automa-Karte 5, text: "Handle die Automa-Karte **5** Phase für Phase ab." }
-    card-6: { title: Automa-Karte 6, text: "Handle die Automa-Karte **6** Phase für Phase ab." }
-    card-7: { title: Automa-Karte 7, text: "Handle die Automa-Karte **7** Phase für Phase ab." }
-    card-8: { title: Automa-Karte 8, text: "Handle die Automa-Karte **8** Phase für Phase ab." }
+      text: |
+        **1.** Futter von Stapel 1; schiebe den Vogel auf Platz 1 unter.
+
+        **2.** Mit **4+** Futterkarten: Wirf 4 Futter und ihr erstes Ei ab, dann erhält sie den Vogel auf Platz 2.
+
+        **3.** Legt 1 Ei.
+      variants:
+        hard:
+          title: Automa-Karte 3 HARD
+          text: |
+            **1.** Futter von den Stapeln 1 und 2; schiebe den Vogel auf Platz 1 unter.
+
+            **2.** Mit **4+** Futterkarten: Wirf 4 Futter und ihr erstes Ei ab, dann erhält sie den Vogel auf Platz 2.
+
+            **3.** Legt 2 Eier.
+    card-4:
+      title: Automa-Karte 4
+      text: |
+        **1.** Futter von den Stapeln 1 und 2.
+
+        **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von links nach rechts).
+
+        **3.** Legt 2 Eier.
+    card-5:
+      title: Automa-Karte 5
+      text: |
+        **1.** Futter von Stapel 1; schiebe den Vogel auf Platz 1 unter.
+
+        **2.** Mit **2+** Futterkarten: Wirf 2 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von rechts nach links).
+
+        **3.** Keine Eier.
+    card-6:
+      title: Automa-Karte 6
+      text: |
+        **1.** Futter von Stapel 4; schiebe den Vogel auf Platz 4 unter.
+
+        **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel auf Platz 3.
+
+        **3.** Legt 1 Ei.
+    card-7:
+      title: Automa-Karte 7
+      text: |
+        **1.** Futter von den Stapeln 3 und 4.
+
+        **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von links nach rechts).
+
+        **3.** Legt 1 Ei.
+    card-8:
+      title: Automa-Karte 8
+      text: |
+        **1.** Futter von den Stapeln 2 und 4.
+
+        **2.** Mit **3+** Futterkarten: Wirf 3 Futter und ihr erstes Ei ab, dann erhält sie den Vogel, der die meisten Ziele erfüllt (Gleichstand: höchstes Eierlimit, dann der erste von rechts nach links).
+
+        **3.** Legt 2 Eier.
