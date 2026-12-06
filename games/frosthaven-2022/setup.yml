@@ -1,0 +1,88 @@
+pools:
+  classes:
+    - { id: banner-spear, name: Banner Spear, description: "Low complexity. A protective leader whose strong attacks reward good positioning." }
+    - { id: drifter, name: Drifter, description: "Low complexity. A tough all-rounder who can fill whatever role the party lacks." }
+    - { id: boneshaper, name: Boneshaper, description: "Medium complexity. Raises undead allies, paying for them with their own health." }
+    - { id: deathwalker, name: Deathwalker, description: "Medium complexity. Feeds their abilities with the spirits of the dead." }
+    - { id: blinkblade, name: Blinkblade, description: "High complexity. A fast melee fighter who darts in and out of combat." }
+    - { id: geminate, name: Geminate, description: "High complexity. An insect swarm switching between a melee form and a ranged form." }
+
+steps:
+  - id: scenario
+    title: Choose the scenario
+    text: >
+      Open the scenario book at an **unlocked** scenario whose requirements you meet (completed scenarios can be
+      replayed) and keep the section book at hand. In casual mode, any unlocked scenario can be played.
+  - id: solo-scenario
+    title: Solo scenario
+    text: >
+      Instead of a campaign scenario, you may play one of the **17 solo scenarios**: it needs a single character
+      of **level 5 or higher** of the class shown on the scenario. Its item reward is gained once.
+    when: { players: { max: 1 }, expansion: frosthaven-solo-scenarios-2022 }
+  - id: road-event
+    title: Road event
+    text: >
+      Draw and resolve a road event from the deck of the current season (summer or winter, see the calendar).
+      **No road event** for scenarios 0 and 1, scenarios inside Frosthaven, a linked scenario played straight
+      away, a lost scenario replayed without returning to town, or casual mode.
+  - id: classes
+    title: Characters
+    text: >
+      Each player brings their character (a new character picks a class and starts at level 1 with 30 gold to
+      spend on items 120–128): character mat, miniature or standee, tokens, character sheet and a standard
+      20-card attack modifier deck (plus perks). One character per class at a time.
+    choose: { pool: classes, perPlayer: 1 }
+  - id: solo-characters
+    title: Solo play
+    text: >
+      Play **two or more characters** yourself, each with its own hand, attack modifier deck and battle goals.
+    when: { players: { max: 1 } }
+  - id: level
+    title: Scenario level
+    text: >
+      Recommended level: average character level ÷ 2, **rounded up**. You may set any level from 0 to 7 instead.
+      It sets monster level, trap and hazardous terrain damage, gold conversion and bonus experience.
+  - id: solo-level
+    title: Solo difficulty
+    text: >
+      Solo: add **1** to the average character level **before** dividing by 2 (then round up). Example: three
+      level 4 characters give level 3 instead of 2.
+    when: { players: { max: 1 } }
+  - id: map
+    title: Map tiles
+    text: >
+      Lay out every map tile shown in the scenario's map layout. Gather all the overlay tiles listed in the
+      scenario key.
+  - id: monsters
+    title: Monsters
+    text: >
+      For each monster in the scenario key, take its stat card (in its sleeve, showing the scenario level),
+      standees, initiative token and ability deck, and shuffle the ability deck.
+  - id: first-room
+    title: First room
+    text: >
+      Set up **only the first room** from the scenario's main map. Monster bars by player count (top 2, middle 3,
+      bottom 4 characters): black none, white normal, yellow elite. Randomize standee numbers. Place each
+      character in a starting hex.
+  - id: modifier-decks
+    title: Attack modifier decks
+    text: >
+      Shuffle every attack modifier deck needed (one per character, the monster deck, the ally deck if allies
+      are present) and keep the bless, curse and other extra modifier cards nearby.
+  - id: loot-deck
+    title: Loot deck
+    text: >
+      Build the loot deck from the scenario's loot table, drawing each card type at random from its own deck,
+      then shuffle them together.
+  - id: introduction
+    title: Goals, introduction and special rules
+    text: Read the scenario goal, introduction and special rules, and apply road event and scenario effects.
+  - id: battle-goals
+    title: Battle goals
+    text: Deal **three** battle goals to each character; each keeps one in secret and discards the others.
+  - id: hands
+    title: Items, hands and dials
+    text: >
+      Each character picks the items to bring from their pool (apply their start-of-scenario and negative
+      effects) and as many ability cards as their **hand size**. Set the red dial to maximum hit points for
+      their level and the blue experience dial to 0.

@@ -1,0 +1,72 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Frosthaven
+description: >
+  Söldner verteidigen den eingeschneiten Außenposten Frosthaven und ziehen in die Wildnis hinaus, um taktische
+  Szenarien zu bestreiten, in denen sie pro Zug zwei Fähigkeitenkarten spielen. Zwischen den Szenarien stellen sie
+  sich Außenpostenereignissen, sammeln Ressourcen und bauen die Stadt aus, in einer verzweigten Kampagne mit
+  Jahreszeiten und Freischaltungen.
+  Ein kooperatives Taktik-Kampagnenspiel für 1 bis 4 Personen.
+  Von Isaac Childres (Cephalofair Games, 2022).
+
+expansions:
+  frosthaven-solo-scenarios-2022: "Frosthaven: Solo-Szenarien"
+
+setup:
+  pools:
+    classes:
+      banner-spear: { name: Banner Spear, description: "Geringe Komplexität. Ein schützender Anführer, dessen starke Angriffe gute Positionierung belohnen." }
+      drifter: { name: Drifter, description: "Geringe Komplexität. Ein zäher Allrounder, der jede Rolle übernehmen kann, die der Gruppe fehlt." }
+      boneshaper: { name: Boneshaper, description: "Mittlere Komplexität. Erweckt untote Verbündete und bezahlt sie mit den eigenen Lebenspunkten." }
+      deathwalker: { name: Deathwalker, description: "Mittlere Komplexität. Speist die eigenen Fähigkeiten mit den Geistern der Toten." }
+      blinkblade: { name: Blinkblade, description: "Hohe Komplexität. Ein schneller Nahkämpfer, der blitzartig in den Kampf hinein- und wieder herausspringt." }
+      geminate: { name: Geminate, description: "Hohe Komplexität. Ein Insektenschwarm, der zwischen einer Nahkampfform und einer Fernkampfform wechselt." }
+  steps:
+    scenario: { title: Szenario wählen, text: "Schlagt im Szenariobuch ein **freigeschaltetes** Szenario auf, dessen Voraussetzungen ihr erfüllt (abgeschlossene Szenarien dürfen wiederholt werden), und haltet das Abschnittsbuch bereit. Im freien Modus ist jedes freigeschaltete Szenario spielbar." }
+    solo-scenario: { title: Solo-Szenario, text: "Statt eines Kampagnenszenarios dürft ihr eines der **17 Solo-Szenarien** spielen: Es braucht einen einzigen Charakter **ab Stufe 5** der auf dem Szenario gezeigten Klasse. Die Gegenstandsbelohnung gibt es nur einmal." }
+    road-event: { title: Reiseereignis, text: "Zieht ein Reiseereignis aus dem Stapel der aktuellen Jahreszeit (Sommer oder Winter, siehe Kalender) und handelt es ab. **Kein Reiseereignis** bei den Szenarien 0 und 1, bei Szenarien innerhalb von Frosthaven, bei einem direkt gespielten verknüpften Szenario, beim Wiederholen eines verlorenen Szenarios ohne Rückkehr in die Stadt und im freien Modus." }
+    classes: { title: Charaktere, text: "Jede Person nimmt ihren Charakter (ein neuer Charakter wählt eine Klasse und beginnt auf Stufe 1 mit 30 Gold für die Gegenstände 120–128): Charaktertableau, Figur oder Aufsteller, Marker, Charakterbogen und den Standard-Angriffsmodifikatorstapel mit 20 Karten (plus Vorteile). Jede Klasse nur einmal gleichzeitig." }
+    solo-characters: { title: Solospiel, text: "Spiel **zwei oder mehr Charaktere** selbst, jeden mit eigener Hand, eigenem Angriffsmodifikatorstapel und eigenen Kampfzielen." }
+    level: { title: Szenariostufe, text: "Empfohlene Stufe: Durchschnittsstufe der Charaktere ÷ 2, **aufgerundet**. Stattdessen darf jede Stufe von 0 bis 7 gewählt werden. Sie bestimmt die Monsterstufe, den Schaden von Fallen und gefährlichem Gelände, die Goldumrechnung und die Bonuserfahrung." }
+    solo-level: { title: Solo-Schwierigkeit, text: "Solo: **1** zur Durchschnittsstufe der Charaktere addieren, **bevor** durch 2 geteilt wird (dann aufrunden). Beispiel: Drei Charaktere der Stufe 4 ergeben Stufe 3 statt 2." }
+    map: { title: Kartenteile, text: "Legt alle Kartenteile aus, die der Kartenaufbau des Szenarios zeigt. Sucht alle Overlay-Plättchen heraus, die in der Szenariolegende aufgeführt sind." }
+    monsters: { title: Monster, text: "Nehmt für jedes Monster der Szenariolegende seine Werte-Karte (in der Hülle, auf die Szenariostufe eingestellt), Aufsteller, Initiativmarker und Fähigkeitenstapel, und mischt den Fähigkeitenstapel." }
+    first-room: { title: Erster Raum, text: "Baut **nur den ersten Raum** der Hauptkarte des Szenarios auf. Monsterleisten nach Anzahl der Charaktere (oben 2, Mitte 3, unten 4): schwarz keines, weiß normal, gelb Elite. Zieht die Aufstellernummern zufällig. Stellt jeden Charakter auf ein Startfeld." }
+    modifier-decks: { title: Angriffsmodifikatorstapel, text: "Mischt jeden benötigten Angriffsmodifikatorstapel (einen pro Charakter, den Monsterstapel, den Verbündetenstapel, falls Verbündete vorkommen) und legt Segen-, Fluch- und andere Zusatz-Modifikatorkarten bereit." }
+    loot-deck: { title: Beutestapel, text: "Stellt den Beutestapel nach der Beutetabelle des Szenarios zusammen, wobei jede Kartenart zufällig aus ihrem eigenen Stapel gezogen wird, und mischt dann alles zusammen." }
+    introduction: { title: Ziele, Einleitung und Sonderregeln, text: "Lest das Szenarioziel, die Einleitung und die Sonderregeln und wendet die Effekte von Reiseereignis und Szenario an." }
+    battle-goals: { title: Kampfziele, text: "Teilt jedem Charakter **drei** Kampfziele aus; jeder behält geheim eines und wirft die anderen ab." }
+    hands: { title: Gegenstände, Handkarten und Räder, text: "Jeder Charakter wählt aus seinem Vorrat die mitgenommenen Gegenstände (ihre Effekte zu Szenariobeginn und negativen Effekte anwenden) und so viele Fähigkeitenkarten wie sein **Handkartenlimit**. Das rote Rad auf die maximalen Lebenspunkte seiner Stufe und das blaue Erfahrungsrad auf 0 stellen." }
+
+score:
+  categories:
+    experience: { label: Erfahrung, hint: "Erfahrung auf dem blauen Rad am Ende des Szenarios" }
+    bonus-experience: { label: Bonuserfahrung, hint: "Nur bei Erfolg: 4 + 2 × Szenariostufe, für jeden Charakter (auch erschöpfte)" }
+    gold: { label: Gold, hint: "Münzen auf den Geld-Beutekarten × Goldumrechnung der Szenariostufe (2/2/3/3/4/4/5/6 für Stufe 0–7), bei Erfolg oder Niederlage" }
+    checkmarks: { label: Kampfziel-Häkchen, hint: "Nur bei Erfolg: Häkchen des erfüllten Kampfziels; je 3 Häkchen ergeben eine Vorteilsmarkierung" }
+    masteries: { label: Meisterschaften, hint: "Nur bei Erfolg: eine Vorteilsmarkierung pro neu erreichter Meisterschaft (jede Meisterschaft einmal pro Charakter)" }
+  tiebreakRule: >
+    Frosthaven ist kooperativ: Die Gruppe schafft oder verliert das Szenario gemeinsam, es gibt keinen Gleichstand aufzulösen.
+
+play:
+  turn:
+    start-of-round: { title: 0. Rundenbeginn, text: "Effekte zu Rundenbeginn aus den Szenarioregeln anwenden (alle Monster gleichzeitig erscheinen lassen)." }
+    card-selection: { title: 1. Kartenwahl, text: "Jeder Charakter wählt geheim **zwei Fähigkeitenkarten** und bestimmt eine als **Initiativkarte**, oder kündigt eine **lange Rast** an (2+ Karten in der Ablage). Strategie darf frei besprochen werden, aber nie genaue Zahlen oder Kartennamen." }
+    initiative: { title: 2. Initiativreihenfolge, text: "Karten aufdecken und eine Fähigkeitenkarte pro Monstergruppe auf der Karte; gehandelt wird ab der **niedrigsten** Initiative. Gleichstand: Charaktere vergleichen ihre zweite Karte, dann entscheidet die Gruppe; ein Charakter handelt vor einer Monstergruppe; bei jedem anderen Gleichstand entscheidet die Gruppe. Lange Rast = Initiative 99." }
+    character-turn: { title: 3. Zug eines Charakters, text: "Führe die **obere** Aktion einer Karte und die **untere** Aktion der anderen aus, in beliebiger Reihenfolge. Jede Karte kann stattdessen einen einfachen **Angriff 2** (oben) oder eine **Bewegung 2** (unten) geben und wird dann abgelegt. Beschwörungen handeln direkt vor ihrem Charakter." }
+    monster-turn: { title: 3. Zug der Monster, text: "Zuerst Eliten, dann normale Monster, jeweils nach aufsteigender Aufstellernummer. Jedes Monster bestimmt sein **Fokusziel** und führt dann seine Fähigkeitenkarte aus (Werte werden zur Werte-Karte addiert)." }
+    end-of-round: { title: 4. Rundenende, text: "- Effekte zum Rundenende auslösen; Karten mit Rundenbonus auf den Ablage- oder Verloren-Stapel legen.\n- Charaktere mit 2+ abgelegten Karten dürfen eine **kurze Rast** machen.\n- Jeden Angriffsmodifikator- oder Monster-Fähigkeitenstapel mischen, dessen gezogene Karte das **Mischsymbol** zeigt.\n- Jedes erzeugte Element sinkt eine Stufe (Stark → Schwindend → Inaktiv).\n" }
+    scenario-end: { title: Szenarioende, text: "Ist das Ziel erreicht, die Runde zu Ende spielen: **Erfolg**. Alle Charaktere erschöpft (oder eine Niederlagebedingung): **Niederlage**. Beides in derselben Runde: Niederlage.\n\nImmer: Erfahrung behalten, Münzen in Gold umrechnen. Bei Erfolg: Bonuserfahrung, Beute-Ressourcen, Kampfziel-Häkchen, Meisterschaften, Abschluss und Belohnungen, Inspiration (4 − Charaktere).\n" }
+  actions:
+    long-rest: { title: Lange Rast, tag: Rast, text: "Dein ganzer Zug, auf Initiative 99. **Eine Ablagekarte deiner Wahl verlieren** und die übrigen auf die Hand nehmen (Pflicht), dann optional Heilung 2 auf dich selbst und alle verbrauchten Gegenstände auffrischen." }
+    short-rest: { title: Kurze Rast, tag: Rast, text: "Am Ende einer Runde: **eine zufällige Karte** aus deiner Ablage verlieren und die übrigen auf die Hand nehmen. Einmal pro kurzer Rast darfst du 1 Schaden erleiden, um stattdessen eine andere zufällige Karte zu verlieren." }
+    negate-damage: { title: Schaden verhindern, tag: Rast, text: "Statt Schaden zu erleiden: 1 Karte von der Hand oder 2 Karten aus der Ablage verlieren (nicht die beiden in dieser Runde gespielten Karten). Effekte und Zustände der Quelle gelten trotzdem." }
+    exhaustion: { title: Erschöpfung, tag: Rast, text: "Bei 0 Lebenspunkten oder wenn zu Rundenbeginn weder 2 Karten auf der Hand noch 2 in der Ablage sind. Alle deine Karten sind verloren und deine Figur verlässt die Karte für den Rest des Szenarios." }
+    focus: { title: Fokus der Monster, tag: Monster, text: "Der Feind, den es mit den **wenigsten Bewegungspunkten** angreifen kann (keine Sichtlinie nötig); Gleichstand → der nächste nach Reichweite; Gleichstand → der früheste in der Initiative. Wege meiden Fallen und gefährliches Gelände, wann immer möglich. Kein Fokus: keine Bewegung, kein Angriff." }
+    attack: { title: Angriff, tag: Kampf, text: "**Ein Modifikator pro Ziel** ziehen. Reihenfolge: Angriffsboni und -mali, dann der Modifikator (×2 verdoppelt, Null setzt auf 0), dann der Schild des Ziels, dann Schutz / Brüchig. Fortlaufende Modifikatoren: weiterziehen und addieren." }
+    advantage: { title: Vorteil / Nachteil, tag: Kampf, text: "2 Modifikatoren ziehen. Vorteil: Ein Monster nimmt den besseren, ein Charakter einen beliebigen. Nachteil: den schlechteren nehmen. Beide heben sich auf. Ein Fernangriff auf einen benachbarten Feind hat Nachteil." }
+    elements: { title: Elemente, tag: Kampf, text: "Eine erzeugende Aktion macht das Element am Ende des Zuges **Stark**. Ein Element verbrauchen (Stark oder Schwindend, zu Beginn des Zuges) setzt es für den Bonus auf Inaktiv. Ein Element kann nicht zweimal in einem Zug verbraucht werden." }
+    loot: { title: Plündern, tag: Kampf, text: "Wer eine Bewegung auf einem Beutemarker beendet, zieht eine Karte vom Beutestapel (eine Plündern-Fähigkeit nimmt alle Marker in Reichweite). Geld und Ressourcen gibt es erst am Szenarioende, zufällige Gegenstände sofort." }
+    positive-conditions: { title: Positive Zustände, tag: Zustände, text: "- **Regeneration**: Heilung 1 auf sich selbst zu Beginn jedes Zuges; entfernt, wenn Schaden erlitten wird.\n- **Schutz**: Der nächste Schaden wird halbiert (abgerundet), dann entfernt.\n- **Unsichtbar**: Feinde können die Figur weder fokussieren noch anvisieren; bis zum Ende ihres nächsten Zuges.\n- **Gestärkt**: Vorteil bei allen Angriffen; bis zum Ende ihres nächsten Zuges.\n- **Segen**: eine ×2-Segenkarte in den Stapel mischen, nach dem Ziehen entfernt (10 verfügbar).\n" }
+    negative-conditions: { title: Negative Zustände, tag: Zustände, text: "- **Wunde**: 1 Schaden zu Beginn jedes Zuges; durch Heilung entfernt.\n- **Brüchig**: Der nächste Schaden wird verdoppelt, dann entfernt (oder durch Heilung entfernt).\n- **Verderben**: 10 Schaden am Ende ihres nächsten Zuges (oder durch Heilung entfernt).\n- **Gift**: +1 auf Angriffe gegen die Figur; eine Heilung entfernt es, stellt aber keine Lebenspunkte wieder her.\n- **Bewegungsunfähig / Entwaffnet / Verwirrt / Beeinträchtigt / Betäubt**: keine Bewegung / kein Angriff / Nachteil / keine Gegenstände / weder Fähigkeiten noch Gegenstände; bis zum Ende ihres nächsten Zuges.\n- **Fluch**: eine Null-Fluchkarte in den Stapel mischen, nach dem Ziehen entfernt.\n" }
+    scenario-level: { title: Tabelle der Szenariostufen, tag: Referenz, text: "| Stufe | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monster | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Gold / Münze | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Fallenschaden | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| Gefährliches Gelände | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 4 |\n| Bonus-EP | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }
+    outpost-phase: { title: Außenpostenphase, tag: Referenz, text: "Nach der Rückkehr nach Frosthaven:\n1. **Zeit vergeht**: die nächste Kalenderwoche ankreuzen, jeden dort eingetragenen Abschnitt lesen.\n2. **Außenpostenereignis** der aktuellen Jahreszeit (Angriffsereignisse: Verteidigungsprobe pro angegriffenem Gebäude).\n3. **Gebäudebetrieb**: den Effekt jedes Gebäudes in Stapelreihenfolge abhandeln.\n4. **Freizeit**: aufsteigen, in den Ruhestand gehen, Charaktere erstellen, Gegenstände herstellen, Tränke brauen, Gegenstände verkaufen.\n5. **Bauen**: ein Gebäude bauen oder ausbauen (2 Moral verlieren für ein zweites), dann zerstörte Gebäude wieder aufbauen.\n" }

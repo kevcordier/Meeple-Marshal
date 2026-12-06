@@ -1,0 +1,71 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Frosthaven
+description: >
+  Mercenarios defienden el puesto avanzado nevado de Frosthaven y se aventuran en las tierras salvajes
+  para jugar escenarios tácticos con dos cartas de habilidad por turno. Entre escenarios afrontan eventos
+  del puesto avanzado, reúnen recursos y desarrollan la ciudad, a lo largo de una campaña ramificada de
+  estaciones y desbloqueos.
+  Un juego táctico cooperativo de campaña para 1 a 4 jugadores.
+  De Isaac Childres (Cephalofair Games, 2022).
+expansions:
+  frosthaven-solo-scenarios-2022: "Frosthaven: Escenarios en solitario"
+
+setup:
+  pools:
+    classes:
+      banner-spear: { name: Banner Spear, description: "Complejidad baja. Un líder protector cuyos fuertes ataques recompensan una buena colocación." }
+      drifter: { name: Drifter, description: "Complejidad baja. Un todoterreno resistente que puede cubrir el papel que le falte al grupo." }
+      boneshaper: { name: Boneshaper, description: "Complejidad media. Levanta aliados no muertos y los paga con su propia salud." }
+      deathwalker: { name: Deathwalker, description: "Complejidad media. Alimenta sus habilidades con los espíritus de los muertos." }
+      blinkblade: { name: Blinkblade, description: "Complejidad alta. Un luchador cuerpo a cuerpo rápido que entra y sale del combate." }
+      geminate: { name: Geminate, description: "Complejidad alta. Un enjambre de insectos que alterna entre una forma cuerpo a cuerpo y una forma a distancia." }
+  steps:
+    scenario: { title: Elegir el escenario, text: "Abrid el libro de escenarios en un escenario **desbloqueado** cuyos requisitos cumpláis (los escenarios completados pueden volver a jugarse) y tened a mano el libro de secciones. En modo libre puede jugarse cualquier escenario desbloqueado." }
+    solo-scenario: { title: Escenario en solitario, text: "En vez de un escenario de campaña, puedes jugar uno de los **17 escenarios en solitario**: requiere un único personaje de **nivel 5 o superior** de la clase indicada en el escenario. Su objeto de recompensa se obtiene una sola vez." }
+    road-event: { title: Evento de camino, text: "Robad y resolved un evento de camino del mazo de la estación actual (verano o invierno, ver el calendario). **Sin evento de camino** para los escenarios 0 y 1, los escenarios dentro de Frosthaven, un escenario enlazado jugado a continuación, un escenario perdido que se vuelve a jugar sin regresar a la ciudad, o en modo libre." }
+    classes: { title: Personajes, text: "Cada jugador trae su personaje (un personaje nuevo elige una clase y empieza en nivel 1 con 30 de oro para gastar en los objetos 120–128): tablero de personaje, miniatura o peana, fichas, hoja de personaje y un mazo estándar de 20 modificadores de ataque (más las ventajas). Un solo personaje de cada clase a la vez." }
+    solo-characters: { title: Partida en solitario, text: "Juega **dos o más personajes** tú mismo, cada uno con su mano, su mazo de modificadores de ataque y sus objetivos de batalla." }
+    level: { title: Nivel del escenario, text: "Nivel recomendado: nivel medio de los personajes ÷ 2, **redondeado hacia arriba**. También podéis fijar cualquier nivel de 0 a 7. Fija el nivel de los monstruos, el daño de las trampas y del terreno peligroso, la conversión en oro y la experiencia adicional." }
+    solo-level: { title: Dificultad en solitario, text: "En solitario: suma **1** al nivel medio de los personajes **antes** de dividir entre 2 (luego redondea hacia arriba). Ejemplo: tres personajes de nivel 4 dan nivel 3 en vez de 2." }
+    map: { title: Losetas de mapa, text: "Colocad todas las losetas de mapa que muestra la disposición del mapa del escenario. Reunid todas las losetas superpuestas indicadas en la leyenda del escenario." }
+    monsters: { title: Monstruos, text: "Para cada monstruo de la leyenda del escenario, tomad su carta de estadísticas (en su funda, mostrando el nivel del escenario), sus peanas, su ficha de iniciativa y su mazo de habilidades, y barajad el mazo de habilidades." }
+    first-room: { title: Primera sala, text: "Preparad **solo la primera sala** del mapa principal del escenario. Barras de monstruos según el número de personajes (arriba 2, en medio 3, abajo 4 personajes): negro ninguno, blanco normal, amarillo élite. Sacad al azar los números de las peanas. Colocad cada personaje en un hexágono inicial." }
+    modifier-decks: { title: Mazos de modificadores de ataque, text: "Barajad todos los mazos de modificadores de ataque necesarios (uno por personaje, el mazo de los monstruos, el mazo de aliados si hay aliados) y tened cerca las cartas de bendición, maldición y demás modificadores adicionales." }
+    loot-deck: { title: Mazo de botín, text: "Formad el mazo de botín según la tabla de botín del escenario, robando al azar cada tipo de carta de su propio mazo, y luego barajadlas juntas." }
+    introduction: { title: Objetivos, introducción y reglas especiales, text: "Leed el objetivo, la introducción y las reglas especiales del escenario, y aplicad los efectos del evento de camino y del escenario." }
+    battle-goals: { title: Objetivos de batalla, text: "Repartid **tres** objetivos de batalla a cada personaje; cada uno se queda uno en secreto y descarta los demás." }
+    hands: { title: Objetos, manos y diales, text: "Cada personaje elige los objetos que lleva de su reserva (aplica sus efectos de inicio de escenario y negativos) y tantas cartas de habilidad como su **tamaño de mano**. Pon el dial rojo al máximo de puntos de vida de su nivel y el dial azul de experiencia a 0." }
+
+score:
+  categories:
+    experience: { label: Experiencia, hint: "Experiencia en el dial azul al final del escenario" }
+    bonus-experience: { label: Experiencia adicional, hint: "Solo si se completa: 4 + 2 × nivel del escenario, para cada personaje (incluso los agotados)" }
+    gold: { label: Oro, hint: "Monedas de las cartas de botín de dinero × conversión en oro del nivel del escenario (2/2/3/3/4/4/5/6 para los niveles 0–7), completado o perdido" }
+    checkmarks: { label: Marcas de objetivo de batalla, hint: "Solo si se completa: marcas del objetivo de batalla cumplido; cada 3 marcas dan una marca de ventaja" }
+    masteries: { label: Maestrías, hint: "Solo si se completa: una marca de ventaja por cada nueva maestría lograda (cada maestría una vez por personaje)" }
+  tiebreakRule: >
+    Frosthaven es cooperativo: el grupo completa o pierde el escenario junto, no hay empate que resolver.
+
+play:
+  turn:
+    start-of-round: { title: 0. Inicio de la ronda, text: "Aplicad los efectos de inicio de ronda de las reglas del escenario (todos los monstruos aparecen a la vez)." }
+    card-selection: { title: 1. Selección de cartas, text: "Cada personaje elige en secreto **dos cartas de habilidad** y escoge una como **carta de iniciativa**, o declara un **descanso largo** (2+ cartas en el descarte). Podéis hablar de estrategia libremente, pero nunca dar cifras exactas ni nombres de cartas." }
+    initiative: { title: 2. Orden de iniciativa, text: "Revelad las cartas y una carta de habilidad por cada grupo de monstruos en el mapa; se actúa desde la iniciativa **más baja**. Empates: los personajes comparan su segunda carta, luego decide el grupo; un personaje va antes que un grupo de monstruos; cualquier otro empate, decide el grupo. Descanso largo = iniciativa 99." }
+    character-turn: { title: 3. Turno de un personaje, text: "Realiza la acción **superior** de una carta y la acción **inferior** de la otra, en el orden que quieras. Cualquier carta puede dar en su lugar un **Ataque 2** básico (arriba) o un **Movimiento 2** básico (abajo) y luego se descarta. Las invocaciones actúan justo antes de su personaje." }
+    monster-turn: { title: 3. Turno de los monstruos, text: "Primero las élites, luego los monstruos normales, cada grupo por número de peana ascendente. Cada monstruo determina su **foco** y luego realiza su carta de habilidad (valores sumados a su carta de estadísticas)." }
+    end-of-round: { title: 4. Fin de la ronda, text: "- Activad los efectos de fin de ronda; pasad las cartas con bonus de ronda al descarte o a la pila de perdidas.\n- Los personajes con 2+ cartas en el descarte pueden hacer un **descanso corto**.\n- Barajad cada mazo de modificadores de ataque o de habilidades de monstruo cuya carta robada muestre el icono de **barajar**.\n- Cada elemento infundido baja un nivel (Fuerte → Menguante → Inerte).\n" }
+    scenario-end: { title: Fin del escenario, text: "Cuando se cumple el objetivo, terminad la ronda: **completado**. Todos los personajes agotados (o una condición de derrota): **perdido**. Ambos en la misma ronda: perdido.\n\nSiempre: conservad la experiencia, convertid las monedas en oro. Completado: experiencia adicional, recursos del botín, marcas de objetivo de batalla, maestrías, conclusión y recompensas, inspiración (4 − personajes).\n" }
+  actions:
+    long-rest: { title: Descanso largo, tag: Descanso, text: "Todo tu turno, con iniciativa 99. **Pierde una carta del descarte a tu elección** y recupera las demás en la mano (obligatorio); luego, si quieres, Curar 2 a ti mismo y recupera todos tus objetos gastados." }
+    short-rest: { title: Descanso corto, tag: Descanso, text: "Al final de una ronda: **pierde una carta al azar** de tu descarte y recupera las demás en la mano. Una vez por descanso corto, puedes sufrir 1 daño para perder otra carta al azar en su lugar." }
+    negate-damage: { title: Anular daño, tag: Descanso, text: "En vez de sufrir daño, pierde 1 carta de la mano o 2 cartas del descarte (no las dos cartas jugadas esta ronda). Los efectos y estados de la fuente se aplican igualmente." }
+    exhaustion: { title: Agotamiento, tag: Descanso, text: "Con 0 puntos de vida, o al inicio de una ronda sin 2 cartas en la mano ni 2 en el descarte. Todas tus cartas se pierden y tu figura sale del mapa hasta el final del escenario." }
+    focus: { title: Foco de los monstruos, tag: Monstruos, text: "El enemigo al que puede atacar con **menos puntos de movimiento** (no hace falta línea de visión); empate → el más cercano por alcance; empate → el primero en iniciativa. Los caminos evitan trampas y terreno peligroso siempre que sea posible. Sin foco: ni movimiento ni ataque." }
+    attack: { title: Ataque, tag: Combate, text: "Roba **un modificador por objetivo**. Orden: bonus y penalizaciones de ataque, luego el modificador (×2 duplica, Nulo deja a cero), luego el escudo del objetivo, luego custodia / fragilidad. Modificadores encadenados: sigue robando y súmalos." }
+    advantage: { title: Ventaja / desventaja, tag: Combate, text: "Roba 2 modificadores. Ventaja: un monstruo usa el mejor, un personaje cualquiera de los dos. Desventaja: usa el peor. Ambas se anulan. Un ataque a distancia contra un enemigo adyacente tiene desventaja." }
+    elements: { title: Elementos, tag: Combate, text: "Una acción que infunde deja el elemento **Fuerte** al final del turno. Consumir uno (Fuerte o Menguante, al inicio del turno) lo devuelve a Inerte a cambio del bonus. Un elemento no puede consumirse dos veces en un turno." }
+    loot: { title: Saqueo, tag: Combate, text: "Terminar un movimiento sobre una ficha de botín roba una carta del mazo de botín (una habilidad de saqueo toma todas las fichas a su alcance). El dinero y los recursos solo se obtienen al final del escenario; los objetos aleatorios, al momento." }
+    positive-conditions: { title: Estados positivos, tag: Estados, text: "- **Regenerar**: Curar 1 a sí misma al inicio de cada turno; se elimina al sufrir daño.\n- **Custodia**: el siguiente daño se reduce a la mitad (redondeando hacia abajo) y luego se elimina.\n- **Invisible**: los enemigos no pueden enfocarla ni elegirla como objetivo; hasta el final de su siguiente turno.\n- **Fortalecer**: ventaja en todos los ataques; hasta el final de su siguiente turno.\n- **Bendición**: baraja una carta de bendición ×2 en el mazo, se retira al robarla (10 disponibles).\n" }
+    negative-conditions: { title: Estados negativos, tag: Estados, text: "- **Herida**: 1 daño al inicio de cada turno; se elimina con una curación.\n- **Fragilidad**: el siguiente daño se duplica y luego se elimina (o se elimina con una curación).\n- **Perdición**: 10 daño al final de su siguiente turno (o se elimina con una curación).\n- **Veneno**: +1 a los ataques contra la figura; una curación lo elimina pero no recupera puntos de vida.\n- **Inmovilizar / Desarmar / Confusión / Entorpecer / Aturdir**: sin movimiento / sin ataque / desventaja / sin objetos / ni habilidades ni objetos; hasta el final de su siguiente turno.\n- **Maldición**: baraja una carta de maldición Nulo en el mazo, se retira al robarla.\n" }
+    scenario-level: { title: Tabla de niveles de escenario, tag: Referencia, text: "| Nivel | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monstruos | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Oro / moneda | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Daño de trampas | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| Terreno peligroso | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 4 |\n| PX adicional | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }
+    outpost-phase: { title: Fase de puesto avanzado, tag: Referencia, text: "Tras regresar a Frosthaven:\n1. **Paso del tiempo**: marca la siguiente semana del calendario y lee cualquier sección escrita en ella.\n2. **Evento del puesto avanzado** de la estación actual (eventos de ataque: pruebas de defensa por cada edificio atacado).\n3. **Operaciones de los edificios**: resuelve el efecto de cada edificio en el orden del mazo.\n4. **Tiempo libre**: subir de nivel, retirarse, crear personajes, fabricar objetos, preparar pociones, vender objetos.\n5. **Construcción**: construye o mejora un edificio (pierde 2 de moral por un segundo) y luego reconstruye los destruidos.\n" }

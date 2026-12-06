@@ -1,0 +1,6 @@
+[data-game='frosthaven-2022'] {
+  --game-accent: #1b4466;           /* deep glacier blue of the box art */
+  --game-accent-contrast: #f4f9fc;
+  --game-surface: #eaf2f7;          /* frost */
+  --game-font-title: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
+}

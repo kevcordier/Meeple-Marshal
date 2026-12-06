@@ -1,0 +1,11 @@
+# Frosthaven is cooperative: there is no winner. The score sheet records what each character earned in the
+# scenario (useful for the character sheets). Values are entered already computed.
+categories:
+  - { id: experience, label: Experience, hint: "Experience on the blue dial at the end of the scenario" }
+  - { id: bonus-experience, label: Bonus experience, hint: "Completed only: 4 + 2 × scenario level, for every character (exhausted ones too)" }
+  - { id: gold, label: Gold, hint: "Coins on money loot cards × gold conversion of the scenario level (2/2/3/3/4/4/5/6 for levels 0–7), completed or lost" }
+  - { id: checkmarks, label: Battle goal checkmarks, hint: "Completed only: checkmarks of the achieved battle goal; every 3 checkmarks give a perk mark" }
+  - { id: masteries, label: Masteries, hint: "Completed only: one perk mark per new mastery achieved (each mastery once per character)" }
+tiebreakRule: >
+  Frosthaven is cooperative: the party completes or loses the scenario together, there is no tie to break.
+lowestWins: false

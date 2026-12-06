@@ -1,0 +1,144 @@
+# Game aids shown on the "Play" page while a scenario is in progress.
+# No fixed number of rounds: the scenario ends on its goal or when every character is exhausted.
+rotateFirstPlayer: false
+
+turn:
+  - id: start-of-round
+    title: 0. Start of round
+    text: Apply start-of-round effects from the scenario rules (spawn every monster at the same time).
+  - id: card-selection
+    title: 1. Card selection
+    text: >
+      Each character secretly picks **two ability cards** and chooses one as the **initiative card**, or declares
+      a **long rest** (2+ cards in the discard). Discuss strategy freely, but never give exact numbers or card
+      titles.
+  - id: initiative
+    title: 2. Ordering of initiative
+    text: >
+      Reveal the cards and one ability card per monster set on the map; act from the **lowest** initiative.
+      Ties: characters compare their second card, then the party decides; a character goes before a monster set;
+      any other tie, the party decides. Long rest = initiative 99.
+  - id: character-turn
+    title: 3. Character turn
+    text: >
+      Perform the **top** action of one card and the **bottom** action of the other, in either order. Any card can
+      instead give a basic **Attack 2** (top) or **Move 2** (bottom) and is then discarded. Summons act just
+      before their character.
+  - id: monster-turn
+    title: 3. Monster turn
+    text: >
+      Elites first, then normal monsters, each in ascending standee number. Each monster finds its **focus**, then
+      performs its ability card (values added to its stat card).
+  - id: end-of-round
+    title: 4. End of round
+    text: |
+      - Trigger end-of-round effects; move cards with a round bonus to the discard or lost pile.
+      - Characters with 2+ discarded cards may **short rest**.
+      - Shuffle every attack modifier or monster ability deck whose drawn card shows the **shuffle** icon.
+      - Every infused element wanes one step (Strong → Waning → Inert).
+  - id: scenario-end
+    title: End of scenario
+    text: |
+      Once the goal is met, finish the round: **completed**. All characters exhausted (or a loss condition):
+      **lost**. Both in the same round: lost.
+
+      Always: keep experience, convert coins to gold. Completed: bonus experience, loot resources, battle goal
+      checkmarks, masteries, conclusion and rewards, inspiration (4 − characters).
+
+actions:
+  - id: long-rest
+    title: Long rest
+    tag: Rest
+    text: >
+      Your whole turn, on initiative 99. **Lose one discarded card of your choice** and return the rest to your
+      hand (mandatory), then optionally Heal 2 self and recover all your spent items.
+  - id: short-rest
+    title: Short rest
+    tag: Rest
+    text: >
+      At the end of a round: **lose one random card** from your discard and return the rest to your hand. Once per
+      short rest, you may suffer 1 damage to lose a different random card instead.
+  - id: negate-damage
+    title: Negate damage
+    tag: Rest
+    text: >
+      Instead of suffering damage, lose 1 card from your hand or 2 cards from your discard (not the two cards
+      played this round). Effects and conditions of the source still apply.
+  - id: exhaustion
+    title: Exhaustion
+    tag: Rest
+    text: >
+      At 0 hit points, or at the start of a round without 2 cards in hand nor 2 in the discard. All your cards
+      are lost and your figure leaves the map for the rest of the scenario.
+  - id: focus
+    title: Monster focus
+    tag: Monsters
+    text: >
+      The enemy it can attack using the **fewest movement points** (no line-of-sight needed); tie → the closest
+      by range; tie → the earliest in initiative. Paths avoid traps and hazardous terrain whenever possible.
+      No focus: no move, no attack.
+  - id: attack
+    title: Attack
+    tag: Combat
+    text: >
+      Draw **one modifier per target**. Order: attack bonuses and penalties, then the modifier (×2 doubles, Null
+      zeroes), then the target's shield, then ward / brittle. Rolling modifiers: keep drawing and add them.
+  - id: advantage
+    title: Advantage / disadvantage
+    tag: Combat
+    text: >
+      Draw 2 modifiers. Advantage: a monster uses the better one, a character either one. Disadvantage: use the
+      worse one. Both cancel out. A ranged attack on an adjacent enemy has disadvantage.
+  - id: elements
+    title: Elements
+    tag: Combat
+    text: >
+      An infusing action makes the element **Strong** at the end of the turn. Consuming one (Strong or Waning,
+      at the start of the turn) sets it to Inert for the bonus. One element can't be consumed twice in a turn.
+  - id: loot
+    title: Loot
+    tag: Combat
+    text: >
+      Ending a move on a loot token draws a card from the loot deck (a loot ability takes all tokens in range).
+      Money and resources are only gained at the end of the scenario; random items at once.
+  - id: positive-conditions
+    title: Positive conditions
+    tag: Conditions
+    text: |
+      - **Regenerate**: Heal 1 self at the start of each turn; removed on suffering damage.
+      - **Ward**: the next damage is halved (rounded down), then removed.
+      - **Invisible**: can't be focused on or targeted by enemies; until the end of its next turn.
+      - **Strengthen**: advantage on all attacks; until the end of its next turn.
+      - **Bless**: shuffle a ×2 bless card into the deck, removed once drawn (10 available).
+  - id: negative-conditions
+    title: Negative conditions
+    tag: Conditions
+    text: |
+      - **Wound**: 1 damage at the start of each turn; removed by a heal.
+      - **Brittle**: the next damage is doubled, then removed (or removed by a heal).
+      - **Bane**: 10 damage at the end of its next turn (or removed by a heal).
+      - **Poison**: +1 to attacks against it; a heal removes it but restores no hit points.
+      - **Immobilize / Disarm / Muddle / Impair / Stun**: no move / no attack / disadvantage / no items / no
+        abilities nor items; until the end of its next turn.
+      - **Curse**: shuffle a Null curse card into the deck, removed once drawn.
+  - id: scenario-level
+    title: Scenario level table
+    tag: Reference
+    text: |
+      | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+      | Monsters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      | Gold / coin | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |
+      | Trap damage | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+      | Hazardous terrain | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 4 |
+      | Bonus XP | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
+  - id: outpost-phase
+    title: Outpost Phase
+    tag: Reference
+    text: |
+      After returning to Frosthaven:
+      1. **Passage of time**: mark the next calendar week, read any section written in it.
+      2. **Outpost event** of the current season (attack events: defense checks per targeted building).
+      3. **Building operations**: resolve every building's effect in deck order.
+      4. **Downtime**: level up, retire, create characters, craft items, brew potions, sell items.
+      5. **Construction**: build or upgrade one building (lose 2 morale for a second), then rebuild wrecked ones.

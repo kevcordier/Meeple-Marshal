@@ -1,0 +1,72 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Frosthaven
+description: >
+  Des mercenaires défendent l'avant-poste enneigé de Frosthaven et s'aventurent dans les terres sauvages pour des
+  scénarios tactiques joués avec deux cartes capacité par tour. Entre deux scénarios, ils affrontent des événements
+  d'avant-poste, récoltent des ressources et développent la ville, au fil d'une campagne à embranchements rythmée
+  par les saisons et les déblocages.
+  Un jeu tactique coopératif en campagne pour 1 à 4 joueurs.
+  D'Isaac Childres (Cephalofair Games, 2022).
+
+expansions:
+  frosthaven-solo-scenarios-2022: "Frosthaven : Scénarios solo"
+
+setup:
+  pools:
+    classes:
+      banner-spear: { name: Banner Spear, description: "Complexité faible. Un meneur protecteur dont les attaques puissantes récompensent un bon placement." }
+      drifter: { name: Drifter, description: "Complexité faible. Un polyvalent robuste qui peut tenir le rôle qui manque au groupe." }
+      boneshaper: { name: Boneshaper, description: "Complexité moyenne. Relève des alliés morts-vivants et les paie de sa propre santé." }
+      deathwalker: { name: Deathwalker, description: "Complexité moyenne. Alimente ses capacités avec les esprits des morts." }
+      blinkblade: { name: Blinkblade, description: "Complexité élevée. Un combattant au corps à corps rapide qui entre et sort de la mêlée en un éclair." }
+      geminate: { name: Geminate, description: "Complexité élevée. Un essaim d'insectes qui alterne entre une forme au corps à corps et une forme à distance." }
+  steps:
+    scenario: { title: Choisir le scénario, text: "Ouvrez le livre de scénarios à un scénario **débloqué** dont vous remplissez les conditions (les scénarios réussis peuvent être rejoués) et gardez le livre de sections à portée de main. En mode libre, n'importe quel scénario débloqué peut être joué." }
+    solo-scenario: { title: Scénario solo, text: "Au lieu d'un scénario de campagne, vous pouvez jouer l'un des **17 scénarios solo** : il demande un seul personnage de **niveau 5 ou plus** de la classe indiquée sur le scénario. Sa récompense en objet n'est gagnée qu'une fois." }
+    road-event: { title: Événement de route, text: "Tirez et résolvez un événement de route du paquet de la saison en cours (été ou hiver, voir le calendrier). **Pas d'événement de route** pour les scénarios 0 et 1, les scénarios dans Frosthaven, un scénario lié joué dans la foulée, un scénario perdu rejoué sans revenir en ville, ou en mode libre." }
+    classes: { title: Personnages, text: "Chaque joueur prend son personnage (un nouveau personnage choisit une classe et commence au niveau 1 avec 30 or à dépenser en objets 120–128) : plateau de personnage, figurine ou standee, jetons, feuille de personnage et paquet standard de 20 modificateurs d'attaque (plus les atouts). Un seul personnage par classe à la fois." }
+    solo-characters: { title: Partie solo, text: "Jouez **deux personnages ou plus**, chacun avec sa main, son paquet de modificateurs d'attaque et ses objectifs de combat." }
+    level: { title: Niveau du scénario, text: "Niveau recommandé : niveau moyen des personnages ÷ 2, **arrondi au supérieur**. Vous pouvez à la place choisir n'importe quel niveau de 0 à 7. Il fixe le niveau des monstres, les dégâts des pièges et des terrains dangereux, la conversion en or et l'expérience bonus." }
+    solo-level: { title: Difficulté solo, text: "En solo : ajoutez **1** au niveau moyen des personnages **avant** de diviser par 2 (puis arrondissez au supérieur). Exemple : trois personnages de niveau 4 donnent le niveau 3 au lieu de 2." }
+    map: { title: Tuiles de carte, text: "Disposez toutes les tuiles de carte indiquées sur le plan du scénario. Rassemblez toutes les tuiles de superposition listées dans la légende du scénario." }
+    monsters: { title: Monstres, text: "Pour chaque monstre de la légende du scénario, prenez sa carte de statistiques (dans sa pochette, au niveau du scénario), ses standees, son jeton d'initiative et son paquet de capacités, puis mélangez le paquet de capacités." }
+    first-room: { title: Première salle, text: "Ne mettez en place que **la première salle** de la carte principale du scénario. Barres de monstres selon le nombre de joueurs (haut 2, milieu 3, bas 4 personnages) : noir aucun, blanc normal, jaune élite. Tirez les numéros des standees au hasard. Placez chaque personnage sur une case de départ." }
+    modifier-decks: { title: Paquets de modificateurs d'attaque, text: "Mélangez chaque paquet de modificateurs d'attaque nécessaire (un par personnage, celui des monstres, celui des alliés s'il y a des alliés) et gardez à portée les cartes Bénédiction, Malédiction et autres modificateurs supplémentaires." }
+    loot-deck: { title: Paquet de butin, text: "Constituez le paquet de butin à partir de la table de butin du scénario, en tirant chaque type de carte au hasard dans son propre paquet, puis mélangez-les ensemble." }
+    introduction: { title: Objectifs, introduction et règles spéciales, text: "Lisez l'objectif, l'introduction et les règles spéciales du scénario, et appliquez les effets de l'événement de route et du scénario." }
+    battle-goals: { title: Objectifs de combat, text: "Distribuez **trois** objectifs de combat à chaque personnage ; chacun en garde un secrètement et défausse les autres." }
+    hands: { title: Objets, mains et cadrans, text: "Chaque personnage choisit les objets à emporter parmi les siens (appliquez leurs effets de début de scénario et négatifs) et autant de cartes capacité que sa **taille de main**. Réglez le cadran rouge au maximum de points de vie de son niveau et le cadran bleu d'expérience à 0." }
+
+score:
+  categories:
+    experience: { label: Expérience, hint: "Expérience sur le cadran bleu à la fin du scénario" }
+    bonus-experience: { label: Expérience bonus, hint: "Réussite uniquement : 4 + 2 × niveau du scénario, pour chaque personnage (même épuisé)" }
+    gold: { label: Or, hint: "Pièces des cartes butin argent × conversion en or du niveau du scénario (2/2/3/3/4/4/5/6 pour les niveaux 0–7), réussite ou échec" }
+    checkmarks: { label: Coches d'objectif de combat, hint: "Réussite uniquement : coches de l'objectif de combat réussi ; toutes les 3 coches donnent une marque d'atout" }
+    masteries: { label: Maîtrises, hint: "Réussite uniquement : une marque d'atout par nouvelle maîtrise accomplie (chaque maîtrise une fois par personnage)" }
+  tiebreakRule: >
+    Frosthaven est coopératif : le groupe réussit ou perd le scénario ensemble, il n'y a pas d'égalité à départager.
+
+play:
+  turn:
+    start-of-round: { title: 0. Début du round, text: "Appliquez les effets de début de round des règles du scénario (tous les monstres apparaissent en même temps)." }
+    card-selection: { title: 1. Choix des cartes, text: "Chaque personnage choisit secrètement **deux cartes capacité** et en désigne une comme **carte d'initiative**, ou annonce un **repos long** (2 cartes ou plus dans la défausse). Parlez stratégie librement, mais sans jamais donner de chiffres exacts ni de noms de cartes." }
+    initiative: { title: 2. Ordre d'initiative, text: "Révélez les cartes et une carte capacité par groupe de monstres présent sur la carte ; agissez de l'initiative la **plus basse** à la plus haute. Égalités : les personnages comparent leur seconde carte, puis le groupe décide ; un personnage passe avant un groupe de monstres ; toute autre égalité, le groupe décide. Repos long = initiative 99." }
+    character-turn: { title: 3. Tour d'un personnage, text: "Effectuez l'action **du haut** d'une carte et l'action **du bas** de l'autre, dans l'ordre de votre choix. Toute carte peut à la place servir d'**Attaque 2** (haut) ou de **Mouvement 2** (bas) de base, puis elle est défaussée. Les invocations agissent juste avant leur personnage." }
+    monster-turn: { title: 3. Tour des monstres, text: "Les élites d'abord, puis les monstres normaux, chacun par numéro de standee croissant. Chaque monstre détermine sa **cible prioritaire**, puis effectue sa carte capacité (valeurs ajoutées à sa carte de statistiques)." }
+    end-of-round: { title: 4. Fin du round, text: "- Déclenchez les effets de fin de round ; placez les cartes à bonus de round dans la défausse ou la pile des cartes perdues.\n- Les personnages ayant 2 cartes défaussées ou plus peuvent faire un **repos court**.\n- Mélangez chaque paquet de modificateurs d'attaque ou de capacités de monstre dont la carte tirée porte l'icône de **mélange**.\n- Chaque élément créé décline d'un cran (Intense → Déclinant → Inerte).\n" }
+    scenario-end: { title: Fin du scénario, text: "Quand l'objectif est atteint, terminez le round : **réussite**. Tous les personnages épuisés (ou une condition de défaite) : **échec**. Les deux dans le même round : échec.\n\nToujours : gardez l'expérience, convertissez les pièces en or. Réussite : expérience bonus, ressources du butin, coches d'objectif de combat, maîtrises, conclusion et récompenses, inspiration (4 − personnages).\n" }
+  actions:
+    long-rest: { title: Repos long, tag: Repos, text: "Tout votre tour, à l'initiative 99. **Perdez une carte de votre défausse au choix** et reprenez les autres en main (obligatoire), puis, si vous le voulez, Soin 2 sur vous-même et rechargez tous vos objets dépensés." }
+    short-rest: { title: Repos court, tag: Repos, text: "À la fin d'un round : **perdez une carte au hasard** de votre défausse et reprenez les autres en main. Une fois par repos court, vous pouvez subir 1 dégât pour perdre une autre carte au hasard à la place." }
+    negate-damage: { title: Annuler des dégâts, tag: Repos, text: "Au lieu de subir des dégâts, perdez 1 carte de votre main ou 2 cartes de votre défausse (pas les deux cartes jouées ce round). Les effets et états de la source s'appliquent quand même." }
+    exhaustion: { title: Épuisement, tag: Repos, text: "À 0 point de vie, ou au début d'un round sans 2 cartes en main ni 2 dans la défausse. Toutes vos cartes sont perdues et votre figurine quitte la carte pour le reste du scénario." }
+    focus: { title: Cible prioritaire des monstres, tag: Monstres, text: "L'ennemi qu'il peut attaquer avec le **moins de points de déplacement** (pas besoin de ligne de vue) ; égalité → le plus proche en portée ; égalité → le premier dans l'ordre d'initiative. Les chemins évitent les pièges et terrains dangereux autant que possible. Sans cible : ni mouvement ni attaque." }
+    attack: { title: Attaque, tag: Combat, text: "Tirez **un modificateur par cible**. Ordre : bonus et pénalités d'attaque, puis le modificateur (×2 double, Nul annule), puis le bouclier de la cible, puis Protection / Fragilité. Modificateurs en chaîne : continuez à tirer et additionnez." }
+    advantage: { title: Avantage / désavantage, tag: Combat, text: "Tirez 2 modificateurs. Avantage : un monstre utilise le meilleur, un personnage celui de son choix. Désavantage : utilisez le pire. Les deux s'annulent. Une attaque à distance sur un ennemi adjacent a le désavantage." }
+    elements: { title: Éléments, tag: Combat, text: "Une action qui crée un élément le rend **Intense** à la fin du tour. En consommer un (Intense ou Déclinant, au début du tour) le remet à Inerte pour le bonus. Un même élément ne peut pas être consommé deux fois dans un tour." }
+    loot: { title: Butin, tag: Combat, text: "Finir un déplacement sur un jeton butin fait tirer une carte du paquet de butin (une capacité Butin prend tous les jetons à portée). L'argent et les ressources ne sont gagnés qu'à la fin du scénario ; les objets aléatoires tout de suite." }
+    positive-conditions: { title: États positifs, tag: États, text: "- **Régénération** : Soin 1 sur soi au début de chaque tour ; retirée en subissant des dégâts.\n- **Protection** : les prochains dégâts sont divisés par deux (arrondi à l'inférieur), puis elle est retirée.\n- **Invisibilité** : les ennemis ne peuvent ni la prendre pour cible prioritaire ni la cibler ; jusqu'à la fin de son prochain tour.\n- **Renforcement** : avantage sur toutes les attaques ; jusqu'à la fin de son prochain tour.\n- **Bénédiction** : mélangez une carte Bénédiction ×2 dans le paquet, retirée une fois tirée (10 disponibles).\n" }
+    negative-conditions: { title: États négatifs, tag: États, text: "- **Blessure** : 1 dégât au début de chaque tour ; retirée par un soin.\n- **Fragilité** : les prochains dégâts sont doublés, puis elle est retirée (ou retirée par un soin).\n- **Fléau** : 10 dégâts à la fin de son prochain tour (ou retiré par un soin).\n- **Poison** : +1 aux attaques contre la figurine ; un soin le retire mais ne rend aucun point de vie.\n- **Immobilisation / Désarmement / Confusion / Entrave / Étourdissement** : pas de mouvement / pas d'attaque / désavantage / pas d'objet / ni capacité ni objet ; jusqu'à la fin de son prochain tour.\n- **Malédiction** : mélangez une carte Malédiction Nul dans le paquet, retirée une fois tirée.\n" }
+    scenario-level: { title: Table des niveaux de scénario, tag: Référence, text: "| Niveau | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Monstres | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| Or / pièce | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 6 |\n| Dégâts des pièges | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| Terrain dangereux | 1 | 2 | 2 | 2 | 3 | 3 | 3 | 4 |\n| XP bonus | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |\n" }
+    outpost-phase: { title: Phase d'avant-poste, tag: Référence, text: "De retour à Frosthaven :\n1. **Passage du temps** : cochez la semaine suivante du calendrier, lisez la section qui y est éventuellement inscrite.\n2. **Événement d'avant-poste** de la saison en cours (événements d'attaque : tests de défense pour chaque bâtiment visé).\n3. **Fonctionnement des bâtiments** : résolvez l'effet de chaque bâtiment dans l'ordre du paquet.\n4. **Temps libre** : monter de niveau, prendre sa retraite, créer des personnages, fabriquer des objets, préparer des potions, vendre des objets.\n5. **Construction** : construisez ou améliorez un bâtiment (perdez 2 de moral pour un second), puis reconstruisez les bâtiments détruits.\n" }

@@ -1,0 +1,27 @@
+name: Frosthaven
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 295770
+players: { min: 1, max: 4 }
+duration: { min: 90, max: 180 }   # per scenario
+age: 14
+solo: true           # solo = one player controls two or more characters (no automa)
+complexity: hard     # BGG weight 4.4
+melodiceUrl: https://melodice.org/playlist/frosthaven-2022/
+description: >
+  Mercenaries defend the snowbound outpost of Frosthaven, venturing into the wilderness for tactical
+  scenarios played with two ability cards a turn. Between scenarios they face outpost events, gather
+  resources and build up the town, through a branching campaign of seasons and unlocks.
+  A cooperative tactical campaign game for 1 to 4 players.
+  By Isaac Childres (Cephalofair Games, 2022).
+# Facts from the BGG XML API (thing 295770). Publishers: original publisher only.
+# Rules source: rulespal.com/frosthaven/rulebook (PDF of the 2023 printing of the rulebook).
+released: 2022
+designers: [Isaac Childres]
+artists: [Francesca Baerald, Yanis Cardin, David Demaret, Alexandr Elichev, Josh T. McDowell]
+publishers: [Cephalofair Games]
+tags: [cooperative, solo, campaign, legacy, hand-management, adventure, fantasy, exploration]
+relations:
+  - { type: sequel, slug: gloomhaven-2017 }
+# Promo scenarios (High Seas Ambush, Lost Arcade, Time Vessel…) are not covered.
+expansions:
+  - { slug: frosthaven-solo-scenarios-2022, name: "Frosthaven: Solo Scenarios", bggId: 306151 }
