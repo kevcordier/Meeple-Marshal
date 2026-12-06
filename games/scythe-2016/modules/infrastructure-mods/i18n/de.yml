@@ -1,0 +1,5 @@
+# Deutsche Übersetzung: modules/infrastructure-mods/setup.yml
+steps:
+  infrastructure-mods:
+    title: "Infrastruktur-Mods"
+    text: "Nachdem Fraktionen und Spielertableaus verteilt sind, zieht jeder 4 zufällige Infrastruktur-Mods (Doppelte neu ziehen) und legt bis zu 2 davon offen neben sein Spielertableau. Wirf die übrigen ab. Gegen den Automa vorher die *Spion*-Plättchen entfernen."

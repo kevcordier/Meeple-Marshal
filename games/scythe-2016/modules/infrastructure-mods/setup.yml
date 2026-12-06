@@ -1,0 +1,8 @@
+# The Rise of Fenris Infrastructure Mods module (non-campaign use).
+steps:
+  - id: infrastructure-mods
+    title: Infrastructure Mods
+    text: >
+      After factions and player mats are dealt, each player draws 4 Infrastructure Mods at random (redraw duplicates)
+      and places up to 2 of them face up beside their player mat. Discard the others. Against the Automa, remove the
+      *Spy* tiles first.

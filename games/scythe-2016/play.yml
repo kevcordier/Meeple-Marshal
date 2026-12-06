@@ -1,0 +1,95 @@
+# Game aids shown on the "Play" page. Scythe has no rounds: players take turns until someone places a 6th star.
+rotateFirstPlayer: false
+
+turn:
+  - id: section
+    title: Pick a section
+    text: >
+      Move your action token to a **different** section of your player mat than last turn (Rusviet may stay; a Factory
+      card counts as a 5th section). Taking no action is allowed, but the token must move.
+  - id: top
+    title: Top-row action (optional)
+    text: Pay the exposed red cost, then gain as much of the green benefit as you like.
+  - id: bottom
+    title: Bottom-row action (optional)
+    text: >
+      Then the bottom-row action of the same section. Announce it: you and your two neighbours gain the matching
+      recruit ongoing bonus. Take its coins. The next player may start meanwhile.
+  - id: objective
+    title: Objective and stars
+    text: >
+      Before or after an action (not during), you may reveal a fulfilled objective. Place a star as soon as a goal of
+      the Triumph Track is met. The 6th star ends the game at once.
+  - id: automa
+    title: Automa turn
+    text: >
+      Draw an Automa card in the *Solo* tab and follow the active scheme: one move, its gains, your recruit bonus, then
+      the star tracker.
+    when: { players: { max: 1 } }
+  - id: mad-tesla
+    title: Mad Tesla
+    text: >
+      With the Mad Tesla module, he plays last: roll the blue die and move him as the Mad Tesla tile shows; if that starts no combat, roll and
+      move once more.
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+actions:
+  - id: move
+    title: Move
+    tag: Top
+    text: >
+      Move up to 2 different units 1 territory each (not across rivers or onto lakes by default; tunnels are adjacent
+      to each other), or gain $1. Moving onto opponents' combat units ends the move and starts combat.
+  - id: bolster
+    title: Bolster
+    tag: Top
+    text: Pay the cost and gain power (2 by default) or combat card(s). With the Monument, also +1 popularity.
+  - id: trade
+    title: Trade
+    tag: Top
+    text: >
+      Pay the cost and gain 2 resources of any kind on a territory you control with a worker, or +1 popularity. With the
+      Armory, also +1 power.
+  - id: produce
+    title: Produce
+    tag: Top
+    text: >
+      Pay the exposed costs, pick up to 2 territories you control: each worker there produces 1 resource (a village
+      produces a worker). The Mill counts as a worker on an extra territory.
+  - id: upgrade
+    title: Upgrade
+    tag: Bottom
+    text: Pay oil, then move a cube from a green box to a bracketed red box.
+  - id: deploy
+    title: Deploy
+    tag: Bottom
+    text: Pay metal, place a mech on a territory you control with a worker (not a lake). Its ability now applies to all your mechs and character.
+  - id: build
+    title: Build
+    tag: Bottom
+    text: Pay wood, place a structure on a territory you control with a worker (one per territory, no lakes). It unlocks the bonus of the top action above it.
+  - id: enlist
+    title: Enlist
+    tag: Bottom
+    text: Pay food, take a recruit from a section, place it on a free one-time bonus of your faction mat and gain that bonus.
+  - id: combat
+    title: Combat
+    tag: After a move
+    text: >
+      Both set a power dial (up to 7, no more than your power) and tuck up to 1 combat card per combat unit. Highest
+      total wins, the attacker wins ties; both pay the dial. The loser retreats home and draws a card if it showed any power.
+  - id: encounter
+    title: Encounter
+    tag: After a move
+    text: Your character on an encounter token stops; after combats, take the token, draw a card and choose 1 option (pay its cost).
+  - id: factory
+    title: Factory card
+    tag: After a move
+    text: First time your character ends a move on the Factory, choose 1 of the Factory cards left. It becomes a 5th section; its move moves 1 unit up to 2 times.
+  - id: airship
+    title: Airship
+    tag: Move
+    text: >
+      Your airship is a unit you can move with a Move action, up to the range of the passive tile, ignoring rivers and
+      lakes. It never controls a territory, never enters home bases or tunnels.
+    when: { expansion: scythe-the-wind-gambit-2017 }

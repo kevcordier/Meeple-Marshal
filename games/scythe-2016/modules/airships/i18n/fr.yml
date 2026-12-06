@@ -1,0 +1,8 @@
+# Traduction française : modules/airships/setup.yml
+steps:
+  airships:
+    title: "Dirigeables"
+    text: "Chaque joueur pose le dirigeable de sa couleur sur sa base. Mélangez séparément les tuiles Dirigeable rouges (agressives) et vertes (passives), révélez-en 1 de chaque et placez-les près du paquet Rencontre : tous les dirigeables ont ces deux capacités pour la partie."
+  airships-solo:
+    title: "Dirigeable de l'Automa"
+    text: "Tirez ou choisissez une des cartes Dirigeable de l'Automa et utilisez la tuile agressive correspondante (l'Automa ignore la passive, pas vous). La tuile *Toll* n'est pas prise en charge contre l'Automa."

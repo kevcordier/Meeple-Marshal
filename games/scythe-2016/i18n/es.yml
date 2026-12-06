@@ -1,0 +1,352 @@
+# Traducción al español: solo textos, ordenados por los ids de los archivos en inglés.
+# Nombres de la edición española según BoardGameGeek.
+name: Scythe
+description: >
+  Europa en un período de entreguerras alternativo. Dirige una facción alrededor de la Fábrica
+  abandonada: produce recursos, mejora tu economía, despliega mecas, construye, recluta, vive
+  encuentros y combate cuando haga falta. Quien coloque primero su 6.ª estrella termina la partida,
+  y la facción más rica gana. De Jamey Stegmaier (Stonemaier Games, 2016).
+expansions:
+  scythe-invaders-from-afar-2016: Invasores de tierras lejanas
+  scythe-the-wind-gambit-2017: Vientos de guerra y paz
+  scythe-the-rise-of-fenris-2018: El auge de Fenris
+
+setup:
+  pools:
+    structure-bonus:
+      adjacent-lakes: { name: Lagos junto a tus edificios, description: "Cuenta una vez cada lago adyacente a al menos uno de tus edificios." }
+      adjacent-tunnels: { name: Túneles junto a tus edificios, description: "Cuenta una vez cada territorio de túnel adyacente a tus edificios (los ríos no importan; una Mina no es un túnel)." }
+      adjacent-encounters: { name: Encuentros junto a tus edificios, description: "Cuenta una vez cada territorio de encuentro adyacente a tus edificios, tomada o no la ficha (los ríos no importan)." }
+      tunnels-built: { name: Edificios sobre túneles, description: "Cuenta los territorios de túnel con uno de tus edificios (una Mina no es un túnel)." }
+      structures-in-a-row: { name: Edificios en línea, description: "Longitud de tu línea recta de edificios más larga (los ríos no la cortan)." }
+      farms-tundras: { name: Edificios en granjas y tundras, description: "Cuenta las granjas y tundras con uno de tus edificios." }
+    factions:
+      nordic: { name: Reino Nórdico, description: "Azul. Nadar: los trabajadores pueden cruzar ríos." }
+      rusviet: { name: Unión Rusviet, description: "Rojo. Implacable: puede elegir la misma sección que en el turno anterior." }
+      crimea: { name: Kanato de Crimea, description: "Amarillo. Coerción: una vez por turno, gasta 1 carta de combate como 1 recurso cualquiera." }
+      saxony: { name: Imperio Sajón, description: "Negro. Dominar: sin límite de estrellas de objetivo y de combate." }
+      polania: { name: República de Polania, description: "Blanco. Deambular: hasta 2 opciones por carta de encuentro." }
+      albion: { name: Clan Albion, description: "Verde. Exaltar: coloca banderas que cuentan como territorios extra al final." }
+      togawa: { name: Shogunato Togawa, description: "Morado. Maifuku: coloca trampas armadas que castigan a los rivales y cuentan como territorios." }
+      vesna: { name: Vesna, description: "Facción de El auge de Fenris (revela la campaña). Empieza con 3 cartas de Fábrica y elige habilidades de meca variables." }
+      fenris: { name: Fenris, description: "Facción de El auge de Fenris (revela la campaña). Reparte fichas de Influencia que valen -1 $ para quien las tenga." }
+    player-mats:
+      industrial: { name: "Industrial (1)" }
+      engineering: { name: "Ingeniería (2)" }
+      militant: { name: "Militante (2a)" }
+      patriotic: { name: "Patriótico (3)" }
+      innovative: { name: "Innovador (3a)" }
+      mechanical: { name: "Mecánico (4)" }
+      agricultural: { name: "Agrícola (5)" }
+    airships-choice:
+      no-airships: { name: Sin dirigibles }
+      airships: { name: Con el módulo de dirigibles, description: "Cada facción tiene un dirigible que sobrevuela ríos y lagos, con 2 habilidades aleatorias compartidas." }
+    resolution-choice:
+      no-resolution: { name: Final de partida normal }
+      resolution: { name: Con una loseta de resolución, description: "Una loseta de resolución al azar sustituye el final habitual (6.ª estrella)." }
+    triumph-track:
+      standard-track: { name: Track de triunfo normal }
+      war-track: { name: Track de triunfo de guerra, description: "Premia el combate: hasta 4 estrellas de combate, una estrella por 8 cartas de combate." }
+      peace-track: { name: Track de triunfo de paz, description: "Premia el desarrollo: sin estrellas de combate ni de poder, 2 estrellas de objetivo, estrellas por encuentros, una carta de Fábrica y recursos." }
+      triumph-tiles: { name: Losetas de triunfo, description: "10 losetas al azar cubren el track: otros objetivos de estrellas en cada partida." }
+    mech-mods-choice:
+      no-mech-mods: { name: Sin mods de meca }
+      mech-mods: { name: Con mods de meca, description: "Habilidades de meca variables que sustituyen las de tu tablero de facción." }
+    infrastructure-mods-choice:
+      no-infrastructure-mods: { name: Sin mods de infraestructura }
+      infrastructure-mods: { name: Con mods de infraestructura, description: "Impulsos económicos de un solo uso por partida." }
+    rivals-choice:
+      no-rivals: { name: Sin rivales }
+      rivals: { name: Con rivales, description: "Estrellas en las bases rivales, recuperadas en combate a cambio de 5 $. No con el track de paz." }
+    alliances-choice:
+      no-alliances: { name: Sin alianzas }
+      alliances: { name: Con alianzas, description: "Intercambia fichas de alianza para compartir habilidades de facción; la traición cuesta 10 $." }
+    tesla-choice:
+      no-tesla: { name: Sin Tesla }
+      tesla: { name: Con Tesla, description: "Un personaje-meca extra para el primer jugador que complete 3 encuentros." }
+    mad-tesla-choice:
+      no-mad-tesla: { name: Sin Tesla loco }
+      mad-tesla: { name: Con Tesla loco, description: "Un Tesla hostil sale de la Fábrica y ataca a todos. No con el módulo Tesla." }
+  steps:
+    board: { title: Tablero y mazos, text: "Despliega el tablero. Baraja los mazos de objetivos (beige), encuentros (verde) y combate (amarillo) y colócalos en sus espacios. Pon 1 ficha de encuentro en cada uno de los 11 territorios de encuentro. Deja recursos, monedas y fichas multiplicadoras en una reserva junto al tablero." }
+    factory-cards: { title: Cartas de Fábrica, text: "Baraja las cartas de Fábrica y coloca **{players} + 1** boca abajo en el tablero sin mirarlas (en solitario: 3 cartas). Devuelve las demás a la caja sin verlas." }
+    structure-bonus: { title: Loseta de bonificación de edificios, text: "Coloca esta loseta boca arriba al pie del track de popularidad. Da monedas al final de la partida." }
+    factions: { title: Facciones, text: "Cada jugador juega esta facción y se sienta cerca de su base, respetando el orden horario alrededor del tablero." }
+    player-mats: { title: Tableros de jugador, text: "Cada jugador toma este tablero de jugador. Hay dos combinaciones prohibidas: **Rusviet con Industrial** y **Crimea con Patriótico**. Si te toca una, roba otro tablero de jugador al azar." }
+    player-setup:
+      title: Posiciones iniciales
+      text: |
+        Las casillas a la derecha de ambos tableros indican tus valores iniciales:
+
+        - tu poder en el track de poder y tu popularidad (corazón) en el track de popularidad;
+        - tus monedas, cartas de combate (número público, contenido secreto) y **2 cartas de objetivo** (secretas).
+
+        Pon tu personaje en tu base y 1 trabajador en cada uno de los 2 territorios de tierra vecinos. En el tablero de jugador: 6 cubos de tecnología en las casillas verdes con un cuadrado negro, los 4 edificios en sus casillas, los 4 reclutas en los espacios redondos de la fila inferior y los otros 6 trabajadores sobre Producir. En el tablero de facción: las 6 estrellas y los 4 mecas (sobre las habilidades de meca). Deja tu ficha de acción junto al tablero de jugador.
+    large-games: { title: Seis o siete jugadores, text: "Con 6–7 jugadores, Crimea cubre su habilidad Travesía con la ficha *Moverse a cualquier granja desocupada*, y Polania cubre Deambular con la ficha que además da **3 $ por territorio de encuentro** controlado al final." }
+    albion: { title: Clan Albion, text: "Albion guarda sus 4 fichas de bandera en su reserva." }
+    togawa: { title: Shogunato Togawa, text: "Togawa guarda sus 4 fichas de trampa en su reserva, por el lado armado. Muestra a todos las 4 penalizaciones: perder 2 de popularidad, perder 3 de poder, perder 4 $, descartar 2 cartas de combate al azar." }
+    airships-choice: { title: Dirigibles (Vientos de guerra y paz), text: "Módulo opcional, combinable con el módulo de resolución." }
+    resolution-choice: { title: Resolución (Vientos de guerra y paz), text: "Módulo opcional, combinable con los dirigibles." }
+    triumph-track: { title: Track de triunfo (El auge de Fenris), text: "Los módulos de El auge de Fenris proceden de su campaña y revelan parte de ella. Elegid el track de triunfo de esta partida." }
+    war-track: { title: Track de triunfo de guerra, text: "Coloca el track de triunfo de guerra sobre el track de triunfo." }
+    peace-track: { title: Track de triunfo de paz, text: "Coloca el track de triunfo de paz sobre el track de triunfo y retira la carta de objetivo 23. Sajonia empieza con **3** cartas de objetivo en vez de 2." }
+    triumph-tiles: { title: Losetas de triunfo, text: "Roba 10 losetas de triunfo al azar y colócalas en los 10 espacios del track de triunfo." }
+    mech-mods-choice: { title: Mods de meca (El auge de Fenris), text: Módulo opcional. }
+    infrastructure-mods-choice: { title: Mods de infraestructura (El auge de Fenris), text: Módulo opcional. }
+    mods-solo-mech: { title: El Automa y los mods de meca, text: "El Automa no toma mods. Solo con mods de meca, roba 2 cartas del Automa y dale las ganancias de su Plan I (mitad verde), sin las ganancias propias de una facción." }
+    mods-solo-infrastructure: { title: El Automa y los mods de infraestructura, text: "El Automa no toma mods. Solo con mods de infraestructura, avanza 1 espacio su cubo del marcador de estrellas, luego roba 1 carta del Automa y dale las ganancias de su Plan I (mitad verde), sin las ganancias propias de una facción." }
+    mods-solo-both: { title: El Automa y ambos mods, text: "El Automa no toma mods. Con los dos tipos de mods, avanza 2 espacios su cubo del marcador de estrellas, roba 1 carta del Automa y dale las ganancias de su Plan I (mitad verde), sin las ganancias propias de una facción, y retira la carta 4 de su mazo (en la aplicación, sáltate la carta 4 y saca la siguiente)." }
+    vesna: { title: Vesna, text: "Vesna sustituye la base de una facción ausente al azar por su propia loseta. Roba 3 cartas de Fábrica no usadas y colócalas boca arriba junto a su tablero de jugador. Roba al azar 6 de sus 18 fichas de habilidad de meca (después de elegir los mods de meca, si los hay) y quédate de 2 a 4 entre ellas y sus mods de meca: las 2 primeras van en los espacios vacíos de su tablero de facción, una 3.ª o 4.ª cubre Cruzar ríos o Velocidad." }
+    fenris: { title: Fenris, text: "Fenris sustituye la base de una facción ausente al azar por su propia loseta y guarda sus 16 fichas de Influencia en su reserva." }
+    rivals-choice: { title: Rivales (El auge de Fenris), text: "Módulo opcional, pensado para el track de guerra; nunca con el track de paz." }
+    alliances-choice: { title: Alianzas (El auge de Fenris), text: Módulo opcional. }
+    tesla-choice: { title: Tesla (El auge de Fenris), text: Módulo opcional. }
+    mad-tesla-choice: { title: Tesla loco (El auge de Fenris), text: "Módulo opcional, con la miniatura de Tesla (así que no con el módulo Tesla)." }
+    solo:
+      title: El Automa (solitario)
+      text: |
+        Prepara el tablero como para **2 jugadores** (3 cartas de Fábrica). Da al Automa un tablero de facción a tu elección (en la primera partida, una facción con la base lejos de la tuya) y:
+
+        - el poder y las cartas de combate indicados en su tablero (cartas boca abajo, sin mirarlas), **5 monedas** y su popularidad en **10** (nunca cambia);
+        - su personaje y 2 trabajadores en el tablero como un jugador; sus mecas, estrellas y demás trabajadores en su tablero.
+
+        Elige una carta de marcador de estrellas para la dificultad (la Autometta hasta que la venzas una vez) y pon un cubo en su espacio **I**. El mazo del Automa está en la pestaña *Solo* de la aplicación. Con Invasores de tierras lejanas, un Automa Albion o Togawa guarda sus 4 banderas o trampas (trampas barajadas boca abajo) en su tablero.
+    first-player: { title: Jugador inicial, text: "Empieza quien tenga el número más bajo en su tablero de jugador (orden 1, 2, 2a, 3, 3a, 4, 5); se juega en sentido horario. En solitario: tú juegas primero y luego el Automa." }
+
+score:
+  categories:
+    coins: { label: Monedas en mano, hint: "Tus monedas al terminar la partida, más una posible bonificación de facción al final (p. ej. 3 $ por territorio de encuentro para Polania con 6–7 jugadores)" }
+    stars: { label: Estrellas, hint: "Monedas por estrella colocada: 3 $ (popularidad 0–6), 4 $ (7–12), 5 $ (13–18)" }
+    territories: { label: Territorios, hint: "Monedas por territorio controlado: 2 $ / 3 $ / 4 $ según el nivel de popularidad. La Fábrica cuenta como 3 territorios; las banderas de Albion y las trampas armadas de Togawa pueden sumar territorios" }
+    resources: { label: Recursos, hint: "Monedas por cada 2 recursos controlados: 1 $ / 2 $ / 3 $ según el nivel de popularidad. En solitario: cuentan como máximo 6 recursos por territorio" }
+    structure-bonus: { label: Bonificación de edificios, hint: "Monedas de la loseta de bonificación de edificios, incluso por edificios en territorios que ya no controlas" }
+    influence: { label: Fichas de Influencia, hint: "Número de fichas de Influencia de Fenris que tienes: -1 $ cada una (Fenris no puede acabar por debajo de 0 $)" }
+    broken-alliance: { label: Alianza rota, hint: "Introduce 1 si la ficha de alianza que tienes muestra su cara de -10 $" }
+  tiebreakRule: |
+    En caso de empate, comparad en este orden hasta desempatar:
+
+    1. Trabajadores, mecas y edificios (número total)
+    2. Poder
+    3. Popularidad
+    4. Recursos controlados (no contra el Automa)
+    5. Territorios controlados
+    6. Estrellas colocadas
+
+play:
+  turn:
+    section: { title: Elegir una sección, text: "Pon tu ficha de acción en una sección de tu tablero de jugador **distinta** de la del turno anterior (Rusviet puede repetir; una carta de Fábrica cuenta como 5.ª sección). Puedes no hacer ninguna acción, pero la ficha debe moverse." }
+    top: { title: Acción superior (opcional), text: "Paga el coste rojo visible y toma tanto del beneficio verde como quieras." }
+    bottom: { title: Acción inferior (opcional), text: "Después, la acción inferior de la misma sección. Anúnciala: tú y tus dos vecinos ganáis la bonificación permanente de recluta correspondiente. Toma sus monedas. El siguiente jugador puede empezar mientras tanto." }
+    objective: { title: Objetivo y estrellas, text: "Antes o después de una acción (no durante), puedes revelar un objetivo cumplido. Coloca una estrella en cuanto logres una meta del track de triunfo. La 6.ª estrella termina la partida al instante." }
+    automa: { title: Turno del Automa, text: "Saca una carta del Automa en la pestaña *Solo* y sigue el plan activo: un movimiento, sus ganancias, tu bonificación de recluta y luego el marcador de estrellas." }
+    mad-tesla: { title: Tesla loco, text: "Con el módulo, juega el último: tira el dado azul y muévelo según la loseta de Tesla loco; si eso no provoca un combate, tira y muévelo una vez más." }
+  actions:
+    move: { title: Mover, tag: Superior, text: "Mueve hasta 2 unidades distintas 1 territorio cada una (por defecto sin cruzar ríos ni entrar en lagos; los túneles son adyacentes entre sí), o gana 1 $. Entrar donde hay unidades de combate rivales detiene el movimiento y provoca un combate." }
+    bolster: { title: Reforzar, tag: Superior, text: "Paga el coste y gana poder (2 al principio) o cartas de combate. Con el Monumento, además +1 de popularidad." }
+    trade: { title: Comerciar, tag: Superior, text: "Paga el coste y gana 2 recursos cualesquiera en un territorio que controles con un trabajador, o +1 de popularidad. Con la Armería, además +1 de poder." }
+    produce: { title: Producir, tag: Superior, text: "Paga los costes visibles y elige hasta 2 territorios que controles: cada trabajador allí produce 1 recurso (una aldea produce un trabajador). El Molino cuenta como un trabajador en un territorio adicional." }
+    upgrade: { title: Mejorar, tag: Inferior, text: "Paga petróleo y mueve un cubo de una casilla verde a una casilla roja con corchetes." }
+    deploy: { title: Desplegar, tag: Inferior, text: "Paga metal y pon un meca en un territorio que controles con un trabajador (no un lago). Su habilidad se aplica ya a todos tus mecas y a tu personaje." }
+    build: { title: Construir, tag: Inferior, text: "Paga madera y pon un edificio en un territorio que controles con un trabajador (uno por territorio, no en lagos). Desbloquea la bonificación de la acción superior situada encima." }
+    enlist: { title: Reclutar, tag: Inferior, text: "Paga comida, toma un recluta de una sección, colócalo en una bonificación única libre de tu tablero de facción y gánala." }
+    combat: { title: Combate, tag: Tras un movimiento, text: "Ambos fijan su dial de poder (máximo 7, no más que su poder) y añaden hasta 1 carta de combate por unidad de combate. Gana el total más alto; el atacante gana los empates; ambos pagan su dial. El perdedor se retira a su base y roba una carta si mostró poder." }
+    encounter: { title: Encuentro, tag: Tras un movimiento, text: "Tu personaje se detiene en una ficha de encuentro; tras los combates, toma la ficha, roba una carta y elige 1 opción (paga su coste)." }
+    factory: { title: Carta de Fábrica, tag: Tras un movimiento, text: "La primera vez que tu personaje termina un movimiento en la Fábrica, elige 1 de las cartas de Fábrica que quedan. Se convierte en una 5.ª sección; su movimiento mueve 1 unidad hasta 2 veces." }
+    airship: { title: Dirigible, tag: Movimiento, text: "Tu dirigible es una unidad que mueves con una acción de Mover, hasta el alcance de la loseta pasiva, sin tener en cuenta ríos ni lagos. Nunca controla territorios ni entra en bases o túneles." }
+
+automa:
+  name: Automa
+  intro: >
+    Cada carta muestra dos planes: usa el **Plan I** hasta que el marcador de estrellas llegue a la casilla del plan II,
+    y luego el **Plan II** hasta el final; en ese momento pulsa *Reiniciar* para volver a barajar todas las cartas. En
+    una línea de movimiento, prueba las opciones de izquierda a derecha y haz solo la primera válida; las partes
+    «(Crimea: …)» solo se aplican si el Automa juega esa facción. «Despliegue» es su personaje si sigue en su tablero, si
+    no un meca, en su base. Para un combate, saca una carta nueva y usa solo su línea **Combate**; la línea **Recursos**
+    de la última carta sacada para un turno indica cuántos recursos pones en un territorio que le quites. Marcador de
+    estrellas: avanza el cubo 1 espacio salvo que la carta diga lo contrario. La Autometta pierde el turno cuando el
+    plan activo lo indica.
+  cards:
+    card-1:
+      title: "Carta del Automa 1"
+      text: |
+        **Plan I** · Movimiento: (Nórdicos: mover un trabajador) / encuentro o Fábrica / mover el personaje · Gana: +1 poder, 1 trabajador · Tu bonificación de recluta: poder
+
+        **Plan II** · Movimiento: mover un trabajador · Gana: +4 poder · Tu bonificación de recluta: poder
+
+        **Combate**: poder 0–7 → 6, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-2:
+      title: "Carta del Automa 2"
+      text: |
+        **Plan I** · Movimiento: (Polania: encuentro o Fábrica) / mover un trabajador · Gana: 1 $ (Crimea: +1 $)
+
+        **Plan II** · Movimiento: (Polania: encuentro o Fábrica) / mover un trabajador · Gana: 1 carta de combate, despliegue (Crimea: +1 $) · Tu bonificación de recluta: moneda
+
+        **Combate**: poder 0–7 → 5, 8–13 → 6, 14+ → 7; 2 cartas de combate · **Recursos**: 2 · Marcador de estrellas: avanzar
+    card-3:
+      title: "Carta del Automa 3"
+      text: |
+        **Plan I** · Movimiento: mover un trabajador · Gana: +3 poder
+
+        **Plan II** · Movimiento: mover un trabajador · Gana: +2 poder, 1 trabajador · Tu bonificación de recluta: popularidad
+
+        **Combate**: poder 0–7 → 3, 8–13 → 7, 14+ → 7; ninguna carta de combate · **Recursos**: 0 · Marcador de estrellas: avanzar
+    card-4:
+      title: "Carta del Automa 4"
+      text: |
+        **Plan I** · La Autometta pierde este turno · Movimiento: mover un trabajador · Gana: 1 carta de combate (Crimea: +1 $) · Tu bonificación de recluta: carta de combate
+
+        **Plan II** · La Autometta pierde este turno · Movimiento: mover un trabajador · Gana: 2 $ (Crimea: +1 $) · Tu bonificación de recluta: poder
+
+        **Combate**: poder 0–7 → 0, 8–13 → 1, 14+ → 2; 1 carta de combate · **Recursos**: 0 · Marcador de estrellas: **no avanzar**
+    card-5:
+      title: "Carta del Automa 5"
+      text: |
+        **Plan I** · Movimiento: mover un trabajador · Gana: 1 trabajador, 1 $ · Tu bonificación de recluta: moneda
+
+        **Plan II** · Movimiento: mover un meca · Gana: +4 poder, 1 trabajador · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 2, 8–13 → 4, 14+ → 7; 1 carta de combate · **Recursos**: 4 · Marcador de estrellas: avanzar
+    card-5-ifa:
+      title: "Carta del Automa 5 (Invasores de tierras lejanas)"
+      text: |
+        **Plan I** · Movimiento: (Albion: encuentro o Fábrica) / mover un trabajador · Gana: 1 trabajador, 1 $ (Togawa: + despliegue) · Tu bonificación de recluta: moneda
+
+        **Plan II** · Movimiento: mover un meca · Gana: +4 poder, 1 trabajador · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 2, 8–13 → 4, 14+ → 7; 1 carta de combate · **Recursos**: 4 · Marcador de estrellas: avanzar
+    card-6:
+      title: "Carta del Automa 6"
+      text: |
+        **Plan I** · Movimiento: mover un trabajador · Gana: +2 poder
+
+        **Plan II** · Movimiento: mover un meca · Gana: +2 poder, despliegue (Crimea: +1 $) · Tu bonificación de recluta: poder
+
+        **Combate**: poder 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 0 · Marcador de estrellas: avanzar
+    card-7:
+      title: "Carta del Automa 7"
+      text: |
+        **Plan I** · La Autometta pierde este turno · Movimiento: (Crimea: atacar una unidad de combate si poder ≥ 5) / mover un trabajador · Gana: 1 $, 1 trabajador · Tu bonificación de recluta: popularidad
+
+        **Plan II** · La Autometta pierde este turno · Movimiento: (Crimea: atacar una unidad de combate si poder ≥ 5) / mover un meca · Gana: despliegue, 1 carta de combate (Rusviet: + despliegue) · Tu bonificación de recluta: moneda
+
+        **Combate**: poder 0–7 → 5, 8–13 → 7, 14+ → 7; ninguna carta de combate · **Recursos**: 2 · Marcador de estrellas: avanzar
+    card-8:
+      title: "Carta del Automa 8"
+      text: |
+        **Plan I** · La Autometta pierde este turno · Movimiento: mover un meca / mover un trabajador · Gana: despliegue (Rusviet: + despliegue)
+
+        **Plan II** · La Autometta pierde este turno · Movimiento: mover un meca · Gana: 1 $, despliegue (Crimea: +1 poder) · Tu bonificación de recluta: moneda
+
+        **Combate**: poder 0–7 → 0, 8–13 → 5, 14+ → 7; 2 cartas de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-8-ifa:
+      title: "Carta del Automa 8 (Invasores de tierras lejanas)"
+      text: |
+        **Plan I** · La Autometta pierde este turno · Movimiento: (Togawa: encuentro o Fábrica) / mover un meca / mover un trabajador · Gana: despliegue (Rusviet: + despliegue)
+
+        **Plan II** · La Autometta pierde este turno · Movimiento: (Togawa: encuentro o Fábrica) / mover un meca · Gana: 1 $, despliegue (Crimea: +1 poder) · Tu bonificación de recluta: moneda
+
+        **Combate**: poder 0–7 → 0, 8–13 → 5, 14+ → 7; 2 cartas de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-9:
+      title: "Carta del Automa 9"
+      text: |
+        **Plan I** · Movimiento: (Polania: encuentro o Fábrica) / mover un meca / mover un trabajador · Gana: 1 trabajador, despliegue · Tu bonificación de recluta: popularidad
+
+        **Plan II** · Movimiento: (Polania: encuentro o Fábrica) / mover un meca · Gana: +3 poder, 1 trabajador · Tu bonificación de recluta: popularidad
+
+        **Combate**: poder 0–7 → 4, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 3 · Marcador de estrellas: avanzar
+    card-10:
+      title: "Carta del Automa 10"
+      text: |
+        **Plan I** · Movimiento: mover un meca / mover un trabajador · Gana: despliegue, +2 poder
+
+        **Plan II** · Movimiento: mover un meca · Gana: despliegue, 2 $
+
+        **Combate**: poder 0–7 → 0, 8–13 → 0, 14+ → 0; 1 carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-11:
+      title: "Carta del Automa 11"
+      text: |
+        **Plan I** · Movimiento: mover un meca / encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 1 $ (Rusviet: +1 trabajador)
+
+        **Plan II** · Movimiento: (Nórdicos: mover un trabajador) / encuentro o Fábrica / mover el personaje · Gana: +3 poder, 1 trabajador · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 6, 8–13 → 7, 14+ → 7; 2 cartas de combate · **Recursos**: 0 · Marcador de estrellas: avanzar
+    card-12:
+      title: "Carta del Automa 12"
+      text: |
+        **Plan I** · Movimiento: (Nórdicos: mover un trabajador) / mover un meca · Gana: +4 poder
+
+        **Plan II** · Movimiento: (Nórdicos: mover un trabajador) / mover un meca · Gana: 1 carta de combate, 1 $, despliegue · Tu bonificación de recluta: poder
+
+        **Combate**: poder 0–7 → 4, 8–13 → 5, 14+ → 7; 2 cartas de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-13:
+      title: "Carta del Automa 13"
+      text: |
+        **Plan I** · Movimiento: (Crimea: atacar una unidad de combate si poder ≥ 4) / encuentro o Fábrica / mover el personaje · Gana: 1 $
+
+        **Plan II** · Movimiento: (Crimea: atacar una unidad de combate si poder ≥ 5) / encuentro o Fábrica / mover el personaje · Gana: 1 carta de combate, 2 $ · Tu bonificación de recluta: moneda
+
+        **Combate**: poder 0–7 → 3, 8–13 → 5, 14+ → 7; 3 cartas de combate · **Recursos**: 0 · Marcador de estrellas: avanzar
+    card-14:
+      title: "Carta del Automa 14"
+      text: |
+        **Plan I** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 1 carta de combate · Tu bonificación de recluta: carta de combate
+
+        **Plan II** · Movimiento: atacar una unidad de combate si poder ≥ 7 / atacar un trabajador / mover un meca · Gana: +3 poder · Tu bonificación de recluta: popularidad
+
+        **Combate**: poder 0–7 → 1, 8–13 → 1, 14+ → 1; 1 carta de combate · **Recursos**: 0 · Marcador de estrellas: avanzar
+    card-15:
+      title: "Carta del Automa 15"
+      text: |
+        **Plan I** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: +3 poder, 1 $ · Tu bonificación de recluta: moneda
+
+        **Plan II** · Movimiento: atacar una unidad de combate si poder ≥ 1 / atacar un trabajador / encuentro o Fábrica / mover el personaje · Gana: 1 $ (Crimea: +1 $) · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 7, 8–13 → 7, 14+ → 7; ninguna carta de combate · **Recursos**: 2 · Marcador de estrellas: **no avanzar**
+    card-16:
+      title: "Carta del Automa 16"
+      text: |
+        **Plan I** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: despliegue
+
+        **Plan II** · Movimiento: atacar una unidad de combate si poder ≥ 5 / atacar un trabajador / mover un meca · Gana: despliegue, 1 $ (Crimea: +1 poder)
+
+        **Combate**: poder 0–7 → 5, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 4 · Marcador de estrellas: avanzar
+    card-17:
+      title: "Carta del Automa 17"
+      text: |
+        **Plan I** · La Autometta pierde este turno · Movimiento: atacar una unidad de combate si poder ≥ 6 / atacar un trabajador / mover un trabajador · Gana: 2 $ · Tu bonificación de recluta: poder
+
+        **Plan II** · La Autometta pierde este turno · Movimiento: atacar una unidad de combate si poder ≥ 8 / mover un trabajador · Gana: 1 $, 1 trabajador (Crimea: +1 $) · Tu bonificación de recluta: popularidad
+
+        **Combate**: poder 0–7 → 7, 8–13 → 7, 14+ → 7; 2 cartas de combate · **Recursos**: 2 · Marcador de estrellas: **no avanzar**
+    card-18:
+      title: "Carta del Automa 18"
+      text: |
+        **Plan I** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 1 $
+
+        **Plan II** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 2 $
+
+        **Combate**: poder 0–7 → 1, 8–13 → 1, 14+ → 7; ninguna carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-18-ifa:
+      title: "Carta del Automa 18 (Invasores de tierras lejanas)"
+      text: |
+        **Plan I** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 1 $ (Albion: +1 trabajador)
+
+        **Plan II** · Movimiento: encuentro o Fábrica / mover el personaje · Gana: 1 trabajador, 2 $ (Albion: + despliegue)
+
+        **Combate**: poder 0–7 → 1, 8–13 → 1, 14+ → 7; ninguna carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-19:
+      title: "Carta del Automa 19"
+      text: |
+        **Plan I** · Movimiento: atacar un trabajador / mover un trabajador · Gana: 1 trabajador
+
+        **Plan II** · Movimiento: atacar un trabajador / mover un trabajador · Gana: +3 poder, 1 $ · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar
+    card-19-ifa:
+      title: "Carta del Automa 19 (Invasores de tierras lejanas)"
+      text: |
+        **Plan I** · Movimiento: atacar un trabajador / mover un trabajador · Gana: 1 trabajador
+
+        **Plan II** · Movimiento: (Albion: encuentro o Fábrica) / atacar un trabajador / mover un trabajador · Gana: +3 poder, 1 $ · Tu bonificación de recluta: carta de combate
+
+        **Combate**: poder 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carta de combate · **Recursos**: 1 · Marcador de estrellas: avanzar

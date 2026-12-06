@@ -1,0 +1,5 @@
+# Traduction française : modules/tesla/setup.yml
+steps:
+  tesla:
+    title: "Tesla"
+    text: "Gardez la figurine de Tesla de côté : le premier joueur à terminer 3 rencontres en prend le contrôle sur le territoire de cette 3e rencontre. Variante : donnez-le dès le départ à la faction que vous jugez la plus faible, sur sa base."

@@ -1,0 +1,5 @@
+# Traducción al español: modules/infrastructure-mods/setup.yml
+steps:
+  infrastructure-mods:
+    title: "Mods de infraestructura"
+    text: "Tras repartir facciones y tableros de jugador, cada uno roba 4 mods de infraestructura al azar (repite los duplicados) y coloca hasta 2 boca arriba junto a su tablero de jugador. Descarta los demás. Contra el Automa, retira antes las losetas *Espía*."

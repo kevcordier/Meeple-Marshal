@@ -1,0 +1,5 @@
+# Traducción al español: modules/tesla/setup.yml
+steps:
+  tesla:
+    title: "Tesla"
+    text: "Deja aparte la miniatura de Tesla: el primer jugador que complete 3 encuentros toma su control en el territorio de ese 3.er encuentro. Variante: dáselo desde el principio a la facción que consideréis más débil, en su base."

@@ -1,0 +1,14 @@
+# The Wind Gambit airship module: steps grafted into the setup when it is chosen.
+steps:
+  - id: airships
+    title: Airships
+    text: >
+      Each player puts the airship of their colour on their home base. Shuffle the red (aggressive) and green (passive)
+      airship tiles separately, reveal 1 of each and place them next to the encounter deck: every airship has both
+      abilities this game.
+  - id: airships-solo
+    title: Automa airship
+    text: >
+      Draw or pick one of the Automa airship cards and use the matching aggressive tile (the Automa ignores the passive
+      one, you don't). The *Toll* tile is not supported against the Automa.
+    when: { players: { max: 1 } }

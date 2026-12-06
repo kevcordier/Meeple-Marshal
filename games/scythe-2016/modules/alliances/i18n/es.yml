@@ -1,0 +1,8 @@
+# Traducción al español: modules/alliances/setup.yml
+steps:
+  alliances:
+    title: "Fichas de alianza"
+    text: "Cada jugador toma la ficha de alianza de su facción (habilidad y monedas en el anverso, -10 $ en el reverso). Devuelve las demás fichas de alianza a la caja."
+  alliances-solo:
+    title: "Alianza con el Automa"
+    text: "Puedes aliarte con el Automa ahora (después se negará): intercambiáis fichas como siempre, pero él gana **8 $** en lugar del efecto de una ficha."

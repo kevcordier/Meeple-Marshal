@@ -1,0 +1,6 @@
+[data-game='scythe-2016'] {
+  --game-accent: #6b2414;           /* rusted iron red */
+  --game-accent-contrast: #f7f0e1;
+  --game-surface: #f1e6cf;          /* wheat field */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}

@@ -1,0 +1,8 @@
+# Traduction française : modules/resolution/setup.yml
+steps:
+  resolution:
+    title: "Tuile Résolution"
+    text: "Mélangez les tuiles Résolution, tirez-en 1, lisez-la à voix haute et posez-la face visible près de la piste de Triomphe. Elle remplace la fin de partie habituelle pour tous."
+  resolution-solo:
+    title: "Carte Résolution de l'Automa"
+    text: "Prenez la carte Résolution de l'Automa correspondant à la tuile : elle indique les changements pour l'Automa, s'il y en a."

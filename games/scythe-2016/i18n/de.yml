@@ -1,0 +1,353 @@
+# Deutsche Übersetzung: nur Texte, nach den IDs der englischen Dateien geordnet.
+# Namen der deutschen Ausgaben laut BoardGameGeek. Für The Rise of Fenris listet BGG „Aufstieg der Fenris“ und
+# „Aufstand der Fenris“: Ersterer wird verwendet.
+name: Scythe
+description: >
+  Europa in einer alternativen Zwischenkriegszeit. Führe eine Fraktion rund um die verlassene Fabrik:
+  produziere Rohstoffe, verbessere deine Wirtschaft, setze Mechs ein, baue, rekrutiere, erlebe
+  Begegnungen und kämpfe, wenn es sein muss. Wer zuerst seinen 6. Stern setzt, beendet die Partie,
+  und die reichste Fraktion gewinnt. Von Jamey Stegmaier (Stonemaier Games, 2016).
+expansions:
+  scythe-invaders-from-afar-2016: Invasoren aus der Ferne
+  scythe-the-wind-gambit-2017: Kolosse der Lüfte
+  scythe-the-rise-of-fenris-2018: Aufstieg der Fenris
+
+setup:
+  pools:
+    structure-bonus:
+      adjacent-lakes: { name: Seen neben deinen Gebäuden, description: "Zähle jeden See, der an mindestens eines deiner Gebäude grenzt, einmal." }
+      adjacent-tunnels: { name: Tunnel neben deinen Gebäuden, description: "Zähle jedes Tunnelgebiet neben deinen Gebäuden einmal (Flüsse spielen keine Rolle; eine Mine ist kein Tunnel)." }
+      adjacent-encounters: { name: Begegnungen neben deinen Gebäuden, description: "Zähle jedes Begegnungsgebiet neben deinen Gebäuden einmal, ob das Plättchen genommen wurde oder nicht (Flüsse spielen keine Rolle)." }
+      tunnels-built: { name: Gebäude auf Tunneln, description: "Zähle die Tunnelgebiete mit einem deiner Gebäude (eine Mine ist kein Tunnel)." }
+      structures-in-a-row: { name: Gebäude in einer Reihe, description: "Länge deiner längsten geraden Reihe von Gebäuden (Flüsse unterbrechen sie nicht)." }
+      farms-tundras: { name: Gebäude auf Farmen und Tundren, description: "Zähle die Farmen und Tundren mit einem deiner Gebäude." }
+    factions:
+      nordic: { name: Nordisches Königreich, description: "Blau. Schwimmen: Arbeiter dürfen Flüsse überqueren." }
+      rusviet: { name: Rusviet-Union, description: "Rot. Unerbittlich: darf denselben Abschnitt wie im letzten Zug wählen." }
+      crimea: { name: Krim-Khanat, description: "Gelb. Nötigung: einmal pro Zug 1 Kampfkarte als 1 beliebigen Rohstoff ausgeben." }
+      saxony: { name: Sachsen-Kaiserreich, description: "Schwarz. Dominanz: keine Grenze für Ziel- und Kampfsterne." }
+      polania: { name: Republik Polania, description: "Weiß. Umherstreifen: bis zu 2 Optionen pro Begegnungskarte." }
+      albion: { name: Clan Albion, description: "Grün. Erhebung: Flaggen legen, die am Ende als zusätzliche Gebiete zählen." }
+      togawa: { name: Togawa-Shogunat, description: "Lila. Maifuku: scharfe Fallen legen, die Gegner bestrafen und als Gebiete zählen." }
+      vesna: { name: Vesna, description: "Fraktion aus Aufstieg der Fenris (verrät die Kampagne). Startet mit 3 Fabrikkarten und wählt variable Mech-Fähigkeiten." }
+      fenris: { name: Fenris, description: "Fraktion aus Aufstieg der Fenris (verrät die Kampagne). Verteilt Einflussplättchen, die ihrem Besitzer -1 $ bringen." }
+    player-mats:
+      industrial: { name: "Industriell (1)" }
+      engineering: { name: "Technisch (2)" }
+      militant: { name: "Militant (2a)" }
+      patriotic: { name: "Patriotisch (3)" }
+      innovative: { name: "Innovativ (3a)" }
+      mechanical: { name: "Mechanisch (4)" }
+      agricultural: { name: "Landwirtschaftlich (5)" }
+    airships-choice:
+      no-airships: { name: Ohne Luftschiffe }
+      airships: { name: Mit dem Luftschiff-Modul, description: "Jede Fraktion hat ein Luftschiff, das Flüsse und Seen überfliegt, mit 2 zufälligen, gemeinsamen Fähigkeiten." }
+    resolution-choice:
+      no-resolution: { name: Normales Spielende }
+      resolution: { name: Mit einem Resolutionsplättchen, description: "Ein zufälliges Resolutionsplättchen ersetzt das übliche Spielende (6. Stern)." }
+    triumph-track:
+      standard-track: { name: Normale Triumphleiste }
+      war-track: { name: Kriegs-Triumphleiste, description: "Belohnt Kämpfe: bis zu 4 Kampfsterne, ein Stern für 8 Kampfkarten." }
+      peace-track: { name: Friedens-Triumphleiste, description: "Belohnt den Aufbau: keine Kampf- oder Machtsterne, 2 Zielsterne, Sterne für Begegnungen, eine Fabrikkarte und Rohstoffe." }
+      triumph-tiles: { name: Triumphplättchen, description: "10 zufällige Plättchen decken die Leiste ab: jede Partie andere Sternziele." }
+    mech-mods-choice:
+      no-mech-mods: { name: Ohne Mech-Mods }
+      mech-mods: { name: Mit Mech-Mods, description: "Variable Mech-Fähigkeiten, die die deines Fraktionstableaus ersetzen." }
+    infrastructure-mods-choice:
+      no-infrastructure-mods: { name: Ohne Infrastruktur-Mods }
+      infrastructure-mods: { name: Mit Infrastruktur-Mods, description: "Wirtschaftliche Vorteile, einmal pro Partie nutzbar." }
+    rivals-choice:
+      no-rivals: { name: Ohne Rivalen }
+      rivals: { name: Mit Rivalen, description: "Sterne auf gegnerischen Heimatbasen, im Kampf für 5 $ zurückgewonnen. Nicht mit der Friedensleiste." }
+    alliances-choice:
+      no-alliances: { name: Ohne Allianzen }
+      alliances: { name: Mit Allianzen, description: "Allianzplättchen tauschen, um Fraktionsfähigkeiten zu teilen; Verrat kostet 10 $." }
+    tesla-choice:
+      no-tesla: { name: Ohne Tesla }
+      tesla: { name: Mit Tesla, description: "Ein zusätzlicher Charakter-Mech für den ersten, der 3 Begegnungen abschließt." }
+    mad-tesla-choice:
+      no-mad-tesla: { name: Ohne den wahnsinnigen Tesla }
+      mad-tesla: { name: Mit dem wahnsinnigen Tesla, description: "Ein feindlicher Tesla zieht von der Fabrik aus umher und greift alle an. Nicht mit dem Tesla-Modul." }
+  steps:
+    board: { title: Spielplan und Stapel, text: "Lege den Spielplan aus. Mische die Ziel- (beige), Begegnungs- (grün) und Kampfkarten (gelb) und lege sie auf ihre Felder. Lege 1 Begegnungsplättchen auf jedes der 11 Begegnungsgebiete. Rohstoffe, Münzen und Multiplikatorplättchen bilden neben dem Plan einen Vorrat." }
+    factory-cards: { title: Fabrikkarten, text: "Mische die Fabrikkarten und lege **{players} + 1** davon verdeckt und ungesehen auf den Plan (Solo: 3 Karten). Die übrigen kommen ungesehen in die Schachtel." }
+    structure-bonus: { title: Gebäudebonusplättchen, text: "Lege dieses Plättchen offen unten an die Ansehensleiste. Es bringt am Spielende Münzen." }
+    factions: { title: Fraktionen, text: "Jeder spielt diese Fraktion und setzt sich nahe ihrer Heimatbasis, in der Reihenfolge im Uhrzeigersinn um den Plan." }
+    player-mats: { title: Spielertableaus, text: "Jeder nimmt dieses Spielertableau. Zwei Kombinationen sind verboten: **Rusviet mit Industriell** und **Krim mit Patriotisch**. Erhältst du eine davon, ziehe zufällig ein anderes Spielertableau." }
+    player-setup:
+      title: Startwerte
+      text: |
+        Die Felder rechts auf beiden Tableaus geben deine Startwerte an:
+
+        - deine Macht auf der Machtleiste und dein Ansehen (Herz) auf der Ansehensleiste;
+        - deine Münzen, Kampfkarten (Anzahl offen, Inhalt geheim) und **2 Zielkarten** (geheim).
+
+        Stelle deinen Charakter auf deine Heimatbasis und je 1 Arbeiter auf die 2 angrenzenden Landgebiete. Auf das Spielertableau: 6 Technologiewürfel auf die grünen Felder mit schwarzem Quadrat, die 4 Gebäude auf ihre Felder, die 4 Rekruten auf die runden Felder der unteren Reihe, die übrigen 6 Arbeiter über Produzieren. Auf das Fraktionstableau: die 6 Sterne und die 4 Mechs (auf die Mech-Fähigkeiten). Leg deinen Aktionsmarker neben das Spielertableau.
+    large-games: { title: Sechs oder sieben Spieler, text: "Bei 6–7 Spielern deckt die Krim ihre Fähigkeit Weite Reise mit dem Plättchen *Zu einer beliebigen unbesetzten Farm ziehen* ab, und Polania deckt Umherstreifen mit dem Plättchen ab, das zusätzlich **3 $ pro kontrolliertem Begegnungsgebiet** am Spielende bringt." }
+    albion: { title: Clan Albion, text: "Albion behält seine 4 Flaggen in seinem Vorrat." }
+    togawa: { title: Togawa-Shogunat, text: "Togawa behält seine 4 Fallen scharf in seinem Vorrat. Zeige allen die 4 Strafen: 2 Ansehen verlieren, 3 Macht verlieren, 4 $ verlieren, 2 zufällige Kampfkarten abwerfen." }
+    airships-choice: { title: Luftschiffe (Kolosse der Lüfte), text: "Optionales Modul, mit dem Resolutionsmodul kombinierbar." }
+    resolution-choice: { title: Resolution (Kolosse der Lüfte), text: "Optionales Modul, mit den Luftschiffen kombinierbar." }
+    triumph-track: { title: Triumphleiste (Aufstieg der Fenris), text: "Die Module aus Aufstieg der Fenris stammen aus der Kampagne und verraten Teile davon. Wählt die Triumphleiste für diese Partie." }
+    war-track: { title: Kriegs-Triumphleiste, text: "Lege die Kriegs-Triumphleiste auf die Triumphleiste." }
+    peace-track: { title: Friedens-Triumphleiste, text: "Lege die Friedens-Triumphleiste auf die Triumphleiste und entferne Zielkarte 23. Sachsen beginnt mit **3** statt 2 Zielkarten." }
+    triumph-tiles: { title: Triumphplättchen, text: "Ziehe 10 zufällige Triumphplättchen und lege sie auf die 10 Felder der Triumphleiste." }
+    mech-mods-choice: { title: Mech-Mods (Aufstieg der Fenris), text: Optionales Modul. }
+    infrastructure-mods-choice: { title: Infrastruktur-Mods (Aufstieg der Fenris), text: Optionales Modul. }
+    mods-solo-mech: { title: Der Automa und die Mech-Mods, text: "Der Automa nimmt keine Mods. Nur mit Mech-Mods: Ziehe 2 Automa-Karten und gib ihm die Erträge ihres Plans I (grüne Hälfte), ohne fraktionsspezifische Erträge." }
+    mods-solo-infrastructure: { title: Der Automa und die Infrastruktur-Mods, text: "Der Automa nimmt keine Mods. Nur mit Infrastruktur-Mods: Rücke seinen Sternleisten-Würfel 1 Feld vor, ziehe dann 1 Automa-Karte und gib ihm die Erträge ihres Plans I (grüne Hälfte), ohne fraktionsspezifische Erträge." }
+    mods-solo-both: { title: Der Automa und beide Mods, text: "Der Automa nimmt keine Mods. Mit beiden Mod-Arten: Rücke seinen Sternleisten-Würfel 2 Felder vor, ziehe 1 Automa-Karte und gib ihm die Erträge ihres Plans I (grüne Hälfte), ohne fraktionsspezifische Erträge, und entferne Karte 4 aus seinem Stapel (in der App: Karte 4 überspringen und die nächste ziehen)." }
+    vesna: { title: Vesna, text: "Vesna ersetzt die Heimatbasis einer zufälligen, nicht gespielten Fraktion durch ihr eigenes Plättchen. Ziehe 3 nicht genutzte Fabrikkarten und lege sie offen neben ihr Spielertableau. Ziehe zufällig 6 ihrer 18 Mech-Fähigkeitsplättchen (nach der Wahl eventueller Mech-Mods) und behalte 2 bis 4 Plättchen aus diesen und ihren Mech-Mods: Die ersten 2 kommen auf die leeren Felder ihres Fraktionstableaus, ein 3. oder 4. deckt Flussquerung oder Tempo ab." }
+    fenris: { title: Fenris, text: "Fenris ersetzt die Heimatbasis einer zufälligen, nicht gespielten Fraktion durch sein eigenes Plättchen und behält seine 16 Einflussplättchen im Vorrat." }
+    rivals-choice: { title: Rivalen (Aufstieg der Fenris), text: "Optionales Modul, gedacht für die Kriegsleiste; nie mit der Friedensleiste." }
+    alliances-choice: { title: Allianzen (Aufstieg der Fenris), text: Optionales Modul. }
+    tesla-choice: { title: Tesla (Aufstieg der Fenris), text: Optionales Modul. }
+    mad-tesla-choice: { title: Wahnsinniger Tesla (Aufstieg der Fenris), text: "Optionales Modul mit der Tesla-Figur (also nicht mit dem Tesla-Modul)." }
+    solo:
+      title: Der Automa (Solo)
+      text: |
+        Baue den Plan wie für **2 Spieler** auf (3 Fabrikkarten). Gib dem Automa ein Fraktionstableau deiner Wahl (für die erste Partie eine Fraktion, deren Basis weit von deiner entfernt ist) und:
+
+        - die Macht und Kampfkarten laut seinem Tableau (Karten verdeckt, ungesehen), **5 Münzen** und sein Ansehen auf **10** (es ändert sich nie);
+        - seinen Charakter und 2 Arbeiter auf den Plan wie bei einem Spieler; seine Mechs, Sterne und übrigen Arbeiter auf sein Tableau.
+
+        Wähle eine Sternleistenkarte für den Schwierigkeitsgrad (die Autometta, bis du sie einmal besiegt hast) und lege einen Würfel auf ihr Feld **I**. Der Automa-Stapel ist im Reiter *Solo* der App. Mit Invasoren aus der Ferne behält ein Albion- oder Togawa-Automa seine 4 Flaggen oder Fallen (Fallen verdeckt gemischt) auf seinem Tableau.
+    first-player: { title: Startspieler, text: "Wer die niedrigste Nummer auf seinem Spielertableau hat, beginnt (Reihenfolge 1, 2, 2a, 3, 3a, 4, 5); gespielt wird im Uhrzeigersinn. Solo: Du beginnst, dann der Automa." }
+
+score:
+  categories:
+    coins: { label: Münzen in der Hand, hint: "Deine Münzen bei Spielende, plus ein eventueller Fraktionsbonus am Ende (z. B. 3 $ pro Begegnungsgebiet für Polania bei 6–7 Spielern)" }
+    stars: { label: Sterne, hint: "Münzen pro gesetztem Stern: 3 $ (Ansehen 0–6), 4 $ (7–12), 5 $ (13–18)" }
+    territories: { label: Gebiete, hint: "Münzen pro kontrolliertem Gebiet: 2 $ / 3 $ / 4 $ je nach Ansehensstufe. Die Fabrik zählt als 3 Gebiete; Albions Flaggen und Togawas scharfe Fallen können Gebiete hinzufügen" }
+    resources: { label: Rohstoffe, hint: "Münzen pro 2 kontrollierten Rohstoffen: 1 $ / 2 $ / 3 $ je nach Ansehensstufe. Solo: höchstens 6 Rohstoffe pro Gebiet zählen" }
+    structure-bonus: { label: Gebäudebonus, hint: "Münzen vom Gebäudebonusplättchen, auch für Gebäude auf Gebieten, die du nicht mehr kontrollierst" }
+    influence: { label: Einflussplättchen, hint: "Anzahl deiner Einflussplättchen von Fenris: je -1 $ (Fenris kann nicht unter 0 $ enden)" }
+    broken-alliance: { label: Gebrochene Allianz, hint: "Gib 1 ein, wenn dein Allianzplättchen seine -10-$-Seite zeigt" }
+  tiebreakRule: |
+    Bei Gleichstand vergleicht der Reihe nach, bis jemand vorne liegt:
+
+    1. Arbeiter, Mechs und Gebäude (Gesamtzahl)
+    2. Macht
+    3. Ansehen
+    4. Kontrollierte Rohstoffe (nicht gegen den Automa)
+    5. Kontrollierte Gebiete
+    6. Gesetzte Sterne
+
+play:
+  turn:
+    section: { title: Abschnitt wählen, text: "Setze deinen Aktionsmarker auf einen **anderen** Abschnitt deines Spielertableaus als im letzten Zug (Rusviet darf bleiben; eine Fabrikkarte gilt als 5. Abschnitt). Keine Aktion ist erlaubt, aber der Marker muss ziehen." }
+    top: { title: Obere Aktion (optional), text: "Zahle die sichtbaren roten Kosten und nimm vom grünen Ertrag so viel du willst." }
+    bottom: { title: Untere Aktion (optional), text: "Dann die untere Aktion desselben Abschnitts. Sag sie an: Du und deine beiden Nachbarn erhaltet den passenden dauerhaften Rekrutenbonus. Nimm ihre Münzen. Der nächste Spieler darf schon beginnen." }
+    objective: { title: Ziel und Sterne, text: "Vor oder nach einer Aktion (nicht währenddessen) darfst du ein erfülltes Ziel aufdecken. Setze einen Stern, sobald ein Ziel der Triumphleiste erreicht ist. Der 6. Stern beendet die Partie sofort." }
+    automa: { title: Zug des Automa, text: "Ziehe eine Automa-Karte im Reiter *Solo* und folge dem aktiven Plan: eine Bewegung, seine Erträge, dein Rekrutenbonus, dann die Sternleiste." }
+    mad-tesla: { title: Wahnsinniger Tesla, text: "Mit dem Modul spielt er als Letzter: Wirf den blauen Würfel und bewege ihn laut Tesla-Plättchen; löst das keinen Kampf aus, wirf und bewege ihn noch einmal." }
+  actions:
+    move: { title: Bewegen, tag: Oben, text: "Bewege bis zu 2 verschiedene Einheiten je 1 Gebiet weit (standardmäßig nicht über Flüsse oder auf Seen; Tunnel grenzen aneinander) oder erhalte 1 $. Wer gegnerische Kampfeinheiten betritt, stoppt und kämpft." }
+    bolster: { title: Stärken, tag: Oben, text: "Zahle die Kosten und erhalte Macht (anfangs 2) oder Kampfkarten. Mit dem Monument zusätzlich +1 Ansehen." }
+    trade: { title: Handeln, tag: Oben, text: "Zahle die Kosten und erhalte 2 beliebige Rohstoffe auf einem Gebiet, das du mit einem Arbeiter kontrollierst, oder +1 Ansehen. Mit der Waffenkammer zusätzlich +1 Macht." }
+    produce: { title: Produzieren, tag: Oben, text: "Zahle die sichtbaren Kosten, wähle bis zu 2 kontrollierte Gebiete: Jeder Arbeiter dort produziert 1 Rohstoff (ein Dorf produziert einen Arbeiter). Die Mühle zählt als Arbeiter auf einem zusätzlichen Gebiet." }
+    upgrade: { title: Aufwerten, tag: Unten, text: "Zahle Öl und versetze einen Würfel von einem grünen Feld auf ein rotes Feld mit Klammern." }
+    deploy: { title: Einsetzen, tag: Unten, text: "Zahle Metall, stelle einen Mech auf ein Gebiet, das du mit einem Arbeiter kontrollierst (kein See). Seine Fähigkeit gilt nun für alle deine Mechs und deinen Charakter." }
+    build: { title: Bauen, tag: Unten, text: "Zahle Holz, stelle ein Gebäude auf ein Gebiet, das du mit einem Arbeiter kontrollierst (eines pro Gebiet, nicht auf Seen). Es schaltet den Bonus der oberen Aktion darüber frei." }
+    enlist: { title: Rekrutieren, tag: Unten, text: "Zahle Nahrung, nimm einen Rekruten aus einem Abschnitt, lege ihn auf einen freien Einmalbonus deines Fraktionstableaus und erhalte ihn." }
+    combat: { title: Kampf, tag: Nach einer Bewegung, text: "Beide stellen ihr Machtrad ein (höchstens 7, nicht mehr als die eigene Macht) und stecken bis zu 1 Kampfkarte pro Kampfeinheit dazu. Die höhere Summe gewinnt, der Angreifer gewinnt Gleichstände; beide zahlen ihr Rad. Der Verlierer zieht sich zurück und zieht eine Karte, wenn er Macht gezeigt hat." }
+    encounter: { title: Begegnung, tag: Nach einer Bewegung, text: "Dein Charakter stoppt auf einem Begegnungsplättchen; nach den Kämpfen nimm das Plättchen, ziehe eine Karte und wähle 1 Option (zahle ihre Kosten)." }
+    factory: { title: Fabrikkarte, tag: Nach einer Bewegung, text: "Wenn dein Charakter zum ersten Mal eine Bewegung auf der Fabrik beendet, wähle 1 der übrigen Fabrikkarten. Sie wird ein 5. Abschnitt; ihre Bewegung bewegt 1 Einheit bis zu 2-mal." }
+    airship: { title: Luftschiff, tag: Bewegung, text: "Dein Luftschiff ist eine Einheit, die du mit einer Bewegungsaktion bis zur Reichweite des passiven Plättchens bewegst, ohne Rücksicht auf Flüsse und Seen. Es kontrolliert nie ein Gebiet und betritt weder Heimatbasen noch Tunnel." }
+
+automa:
+  name: Automa
+  intro: >
+    Jede Karte zeigt zwei Pläne: Nutze **Plan I**, bis die Sternleiste das Feld für Plan II erreicht, danach **Plan II**
+    bis zum Ende; drücke dann *Neu starten*, um alle Karten neu zu mischen. In einer Bewegungszeile probierst du die
+    Optionen von links nach rechts und führst nur die erste gültige aus; „(Krim: …)“ gilt nur, wenn der Automa diese
+    Fraktion spielt. „Einsatz“ bedeutet seinen Charakter, falls er noch auf dem Tableau steht, sonst einen Mech, auf
+    seiner Heimatbasis. Für einen Kampf ziehst du eine neue Karte und nutzt nur ihre Zeile **Kampf**; die Zeile
+    **Ressourcen** der zuletzt für einen Zug gezogenen Karte gibt an, wie viele Rohstoffe du auf ein Gebiet legst, das du
+    ihm abnimmst. Sternleiste: Rücke den Würfel 1 Feld vor, außer die Karte sagt etwas anderes. Die Autometta setzt
+    aus, wenn der aktive Plan es anzeigt.
+  cards:
+    card-1:
+      title: "Automa-Karte 1"
+      text: |
+        **Plan I** · Bewegung: (Nordland: einen Arbeiter bewegen) / Begegnung oder Fabrik / den Charakter bewegen · Erhält: +1 Macht, 1 Arbeiter · Dein Rekrutenbonus: Macht
+
+        **Plan II** · Bewegung: einen Arbeiter bewegen · Erhält: +4 Macht · Dein Rekrutenbonus: Macht
+
+        **Kampf**: Macht 0–7 → 6, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-2:
+      title: "Automa-Karte 2"
+      text: |
+        **Plan I** · Bewegung: (Polania: Begegnung oder Fabrik) / einen Arbeiter bewegen · Erhält: 1 $ (Krim: +1 $)
+
+        **Plan II** · Bewegung: (Polania: Begegnung oder Fabrik) / einen Arbeiter bewegen · Erhält: 1 Kampfkarte, Einsatz (Krim: +1 $) · Dein Rekrutenbonus: Münze
+
+        **Kampf**: Macht 0–7 → 5, 8–13 → 6, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 2 · Sternleiste: vorrücken
+    card-3:
+      title: "Automa-Karte 3"
+      text: |
+        **Plan I** · Bewegung: einen Arbeiter bewegen · Erhält: +3 Macht
+
+        **Plan II** · Bewegung: einen Arbeiter bewegen · Erhält: +2 Macht, 1 Arbeiter · Dein Rekrutenbonus: Ansehen
+
+        **Kampf**: Macht 0–7 → 3, 8–13 → 7, 14+ → 7; keine Kampfkarte · **Ressourcen**: 0 · Sternleiste: vorrücken
+    card-4:
+      title: "Automa-Karte 4"
+      text: |
+        **Plan I** · Autometta setzt diesen Zug aus · Bewegung: einen Arbeiter bewegen · Erhält: 1 Kampfkarte (Krim: +1 $) · Dein Rekrutenbonus: Kampfkarte
+
+        **Plan II** · Autometta setzt diesen Zug aus · Bewegung: einen Arbeiter bewegen · Erhält: 2 $ (Krim: +1 $) · Dein Rekrutenbonus: Macht
+
+        **Kampf**: Macht 0–7 → 0, 8–13 → 1, 14+ → 2; 1 Kampfkarte · **Ressourcen**: 0 · Sternleiste: **nicht vorrücken**
+    card-5:
+      title: "Automa-Karte 5"
+      text: |
+        **Plan I** · Bewegung: einen Arbeiter bewegen · Erhält: 1 Arbeiter, 1 $ · Dein Rekrutenbonus: Münze
+
+        **Plan II** · Bewegung: einen Mech bewegen · Erhält: +4 Macht, 1 Arbeiter · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 2, 8–13 → 4, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 4 · Sternleiste: vorrücken
+    card-5-ifa:
+      title: "Automa-Karte 5 (Invasoren aus der Ferne)"
+      text: |
+        **Plan I** · Bewegung: (Albion: Begegnung oder Fabrik) / einen Arbeiter bewegen · Erhält: 1 Arbeiter, 1 $ (Togawa: + Einsatz) · Dein Rekrutenbonus: Münze
+
+        **Plan II** · Bewegung: einen Mech bewegen · Erhält: +4 Macht, 1 Arbeiter · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 2, 8–13 → 4, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 4 · Sternleiste: vorrücken
+    card-6:
+      title: "Automa-Karte 6"
+      text: |
+        **Plan I** · Bewegung: einen Arbeiter bewegen · Erhält: +2 Macht
+
+        **Plan II** · Bewegung: einen Mech bewegen · Erhält: +2 Macht, Einsatz (Krim: +1 $) · Dein Rekrutenbonus: Macht
+
+        **Kampf**: Macht 0–7 → 7, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 0 · Sternleiste: vorrücken
+    card-7:
+      title: "Automa-Karte 7"
+      text: |
+        **Plan I** · Autometta setzt diesen Zug aus · Bewegung: (Krim: eine Kampfeinheit angreifen, wenn Macht ≥ 5) / einen Arbeiter bewegen · Erhält: 1 $, 1 Arbeiter · Dein Rekrutenbonus: Ansehen
+
+        **Plan II** · Autometta setzt diesen Zug aus · Bewegung: (Krim: eine Kampfeinheit angreifen, wenn Macht ≥ 5) / einen Mech bewegen · Erhält: Einsatz, 1 Kampfkarte (Rusviet: + Einsatz) · Dein Rekrutenbonus: Münze
+
+        **Kampf**: Macht 0–7 → 5, 8–13 → 7, 14+ → 7; keine Kampfkarte · **Ressourcen**: 2 · Sternleiste: vorrücken
+    card-8:
+      title: "Automa-Karte 8"
+      text: |
+        **Plan I** · Autometta setzt diesen Zug aus · Bewegung: einen Mech bewegen / einen Arbeiter bewegen · Erhält: Einsatz (Rusviet: + Einsatz)
+
+        **Plan II** · Autometta setzt diesen Zug aus · Bewegung: einen Mech bewegen · Erhält: 1 $, Einsatz (Krim: +1 Macht) · Dein Rekrutenbonus: Münze
+
+        **Kampf**: Macht 0–7 → 0, 8–13 → 5, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-8-ifa:
+      title: "Automa-Karte 8 (Invasoren aus der Ferne)"
+      text: |
+        **Plan I** · Autometta setzt diesen Zug aus · Bewegung: (Togawa: Begegnung oder Fabrik) / einen Mech bewegen / einen Arbeiter bewegen · Erhält: Einsatz (Rusviet: + Einsatz)
+
+        **Plan II** · Autometta setzt diesen Zug aus · Bewegung: (Togawa: Begegnung oder Fabrik) / einen Mech bewegen · Erhält: 1 $, Einsatz (Krim: +1 Macht) · Dein Rekrutenbonus: Münze
+
+        **Kampf**: Macht 0–7 → 0, 8–13 → 5, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-9:
+      title: "Automa-Karte 9"
+      text: |
+        **Plan I** · Bewegung: (Polania: Begegnung oder Fabrik) / einen Mech bewegen / einen Arbeiter bewegen · Erhält: 1 Arbeiter, Einsatz · Dein Rekrutenbonus: Ansehen
+
+        **Plan II** · Bewegung: (Polania: Begegnung oder Fabrik) / einen Mech bewegen · Erhält: +3 Macht, 1 Arbeiter · Dein Rekrutenbonus: Ansehen
+
+        **Kampf**: Macht 0–7 → 4, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 3 · Sternleiste: vorrücken
+    card-10:
+      title: "Automa-Karte 10"
+      text: |
+        **Plan I** · Bewegung: einen Mech bewegen / einen Arbeiter bewegen · Erhält: Einsatz, +2 Macht
+
+        **Plan II** · Bewegung: einen Mech bewegen · Erhält: Einsatz, 2 $
+
+        **Kampf**: Macht 0–7 → 0, 8–13 → 0, 14+ → 0; 1 Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-11:
+      title: "Automa-Karte 11"
+      text: |
+        **Plan I** · Bewegung: einen Mech bewegen / Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 1 $ (Rusviet: +1 Arbeiter)
+
+        **Plan II** · Bewegung: (Nordland: einen Arbeiter bewegen) / Begegnung oder Fabrik / den Charakter bewegen · Erhält: +3 Macht, 1 Arbeiter · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 6, 8–13 → 7, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 0 · Sternleiste: vorrücken
+    card-12:
+      title: "Automa-Karte 12"
+      text: |
+        **Plan I** · Bewegung: (Nordland: einen Arbeiter bewegen) / einen Mech bewegen · Erhält: +4 Macht
+
+        **Plan II** · Bewegung: (Nordland: einen Arbeiter bewegen) / einen Mech bewegen · Erhält: 1 Kampfkarte, 1 $, Einsatz · Dein Rekrutenbonus: Macht
+
+        **Kampf**: Macht 0–7 → 4, 8–13 → 5, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-13:
+      title: "Automa-Karte 13"
+      text: |
+        **Plan I** · Bewegung: (Krim: eine Kampfeinheit angreifen, wenn Macht ≥ 4) / Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 $
+
+        **Plan II** · Bewegung: (Krim: eine Kampfeinheit angreifen, wenn Macht ≥ 5) / Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Kampfkarte, 2 $ · Dein Rekrutenbonus: Münze
+
+        **Kampf**: Macht 0–7 → 3, 8–13 → 5, 14+ → 7; 3 Kampfkarten · **Ressourcen**: 0 · Sternleiste: vorrücken
+    card-14:
+      title: "Automa-Karte 14"
+      text: |
+        **Plan I** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 1 Kampfkarte · Dein Rekrutenbonus: Kampfkarte
+
+        **Plan II** · Bewegung: eine Kampfeinheit angreifen, wenn Macht ≥ 7 / einen Arbeiter angreifen / einen Mech bewegen · Erhält: +3 Macht · Dein Rekrutenbonus: Ansehen
+
+        **Kampf**: Macht 0–7 → 1, 8–13 → 1, 14+ → 1; 1 Kampfkarte · **Ressourcen**: 0 · Sternleiste: vorrücken
+    card-15:
+      title: "Automa-Karte 15"
+      text: |
+        **Plan I** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: +3 Macht, 1 $ · Dein Rekrutenbonus: Münze
+
+        **Plan II** · Bewegung: eine Kampfeinheit angreifen, wenn Macht ≥ 1 / einen Arbeiter angreifen / Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 $ (Krim: +1 $) · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 7, 8–13 → 7, 14+ → 7; keine Kampfkarte · **Ressourcen**: 2 · Sternleiste: **nicht vorrücken**
+    card-16:
+      title: "Automa-Karte 16"
+      text: |
+        **Plan I** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: Einsatz
+
+        **Plan II** · Bewegung: eine Kampfeinheit angreifen, wenn Macht ≥ 5 / einen Arbeiter angreifen / einen Mech bewegen · Erhält: Einsatz, 1 $ (Krim: +1 Macht)
+
+        **Kampf**: Macht 0–7 → 5, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 4 · Sternleiste: vorrücken
+    card-17:
+      title: "Automa-Karte 17"
+      text: |
+        **Plan I** · Autometta setzt diesen Zug aus · Bewegung: eine Kampfeinheit angreifen, wenn Macht ≥ 6 / einen Arbeiter angreifen / einen Arbeiter bewegen · Erhält: 2 $ · Dein Rekrutenbonus: Macht
+
+        **Plan II** · Autometta setzt diesen Zug aus · Bewegung: eine Kampfeinheit angreifen, wenn Macht ≥ 8 / einen Arbeiter bewegen · Erhält: 1 $, 1 Arbeiter (Krim: +1 $) · Dein Rekrutenbonus: Ansehen
+
+        **Kampf**: Macht 0–7 → 7, 8–13 → 7, 14+ → 7; 2 Kampfkarten · **Ressourcen**: 2 · Sternleiste: **nicht vorrücken**
+    card-18:
+      title: "Automa-Karte 18"
+      text: |
+        **Plan I** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 1 $
+
+        **Plan II** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 2 $
+
+        **Kampf**: Macht 0–7 → 1, 8–13 → 1, 14+ → 7; keine Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-18-ifa:
+      title: "Automa-Karte 18 (Invasoren aus der Ferne)"
+      text: |
+        **Plan I** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 1 $ (Albion: +1 Arbeiter)
+
+        **Plan II** · Bewegung: Begegnung oder Fabrik / den Charakter bewegen · Erhält: 1 Arbeiter, 2 $ (Albion: + Einsatz)
+
+        **Kampf**: Macht 0–7 → 1, 8–13 → 1, 14+ → 7; keine Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-19:
+      title: "Automa-Karte 19"
+      text: |
+        **Plan I** · Bewegung: einen Arbeiter angreifen / einen Arbeiter bewegen · Erhält: 1 Arbeiter
+
+        **Plan II** · Bewegung: einen Arbeiter angreifen / einen Arbeiter bewegen · Erhält: +3 Macht, 1 $ · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 7, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken
+    card-19-ifa:
+      title: "Automa-Karte 19 (Invasoren aus der Ferne)"
+      text: |
+        **Plan I** · Bewegung: einen Arbeiter angreifen / einen Arbeiter bewegen · Erhält: 1 Arbeiter
+
+        **Plan II** · Bewegung: (Albion: Begegnung oder Fabrik) / einen Arbeiter angreifen / einen Arbeiter bewegen · Erhält: +3 Macht, 1 $ · Dein Rekrutenbonus: Kampfkarte
+
+        **Kampf**: Macht 0–7 → 7, 8–13 → 7, 14+ → 7; 1 Kampfkarte · **Ressourcen**: 1 · Sternleiste: vorrücken

@@ -1,0 +1,9 @@
+# The Rise of Fenris Mad Tesla module.
+steps:
+  - id: mad-tesla
+    title: Mad Tesla
+    text: |
+      - Put the Tesla miniature on the Factory and discard the top 2 cards of the combat deck.
+      - Put the popularity token of an unused faction on space **16** of the Power Track: Tesla's health.
+      - Place the Mad Tesla tile between the last and the first player, oriented like the board, with the blue and
+        orange dice. Mad Tesla always plays last.

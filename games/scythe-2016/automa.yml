@@ -1,0 +1,208 @@
+# Solo Automa (Automa rulebook by Morten Monrad Pedersen, David Studley and Lines J. Hutter).
+# Card contents decoded from the official print-and-play Automa cards (r4) and the 4 replacement cards of the
+# Invaders from Afar Automa (5, 8, 18, 19), whose icons are written out here as text.
+# The star tracker card (difficulty) and the Scheme I / II switch stay physical: see the intro and the solo rules.
+name: Automa
+players: { max: 1 }
+intro: >
+  Each card shows two schemes: use **Scheme I** until the star tracker reaches the scheme II space, then **Scheme II**
+  for the rest of the game; at that switch, press *Restart* to reshuffle all cards. In a move line, try each option
+  from left to right and do the first valid one only; "(Crimea: …)" parts apply only if the Automa plays that faction.
+  "Deploy" means its character if it is still on its mat, otherwise a mech, on its home base. For a combat, draw a new
+  card and use only its **combat** line; the **resources** line of the last card drawn for a turn sets how many
+  resources you place on a territory you take from it. Star tracker: advance the cube 1 space unless the card says
+  otherwise. Autometta skips the turn when the active scheme says so.
+reshuffle: true
+cards:
+  - id: card-1
+    title: Automa card 1
+    text: |
+      **Scheme I** · Move: (Nordic: move a worker) / encounter or Factory / move the character · Gains: +1 power, 1 worker · Your recruit bonus: power
+
+      **Scheme II** · Move: move a worker · Gains: +4 power · Your recruit bonus: power
+
+      **Combat**: power 0–7 → 6, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 1 · Star tracker: advance
+  - id: card-2
+    title: Automa card 2
+    text: |
+      **Scheme I** · Move: (Polania: encounter or Factory) / move a worker · Gains: $1 (Crimea: +$1)
+
+      **Scheme II** · Move: (Polania: encounter or Factory) / move a worker · Gains: 1 combat card, deploy (Crimea: +$1) · Your recruit bonus: coin
+
+      **Combat**: power 0–7 → 5, 8–13 → 6, 14+ → 7; 2 combat cards · **Resources**: 2 · Star tracker: advance
+  - id: card-3
+    title: Automa card 3
+    text: |
+      **Scheme I** · Move: move a worker · Gains: +3 power
+
+      **Scheme II** · Move: move a worker · Gains: +2 power, 1 worker · Your recruit bonus: popularity
+
+      **Combat**: power 0–7 → 3, 8–13 → 7, 14+ → 7; no combat card · **Resources**: 0 · Star tracker: advance
+  - id: card-4
+    title: Automa card 4
+    text: |
+      **Scheme I** · Autometta skips this turn · Move: move a worker · Gains: 1 combat card (Crimea: +$1) · Your recruit bonus: combat card
+
+      **Scheme II** · Autometta skips this turn · Move: move a worker · Gains: $2 (Crimea: +$1) · Your recruit bonus: power
+
+      **Combat**: power 0–7 → 0, 8–13 → 1, 14+ → 2; 1 combat card · **Resources**: 0 · Star tracker: **do not advance**
+  - id: card-5
+    title: Automa card 5
+    text: |
+      **Scheme I** · Move: move a worker · Gains: 1 worker, $1 · Your recruit bonus: coin
+
+      **Scheme II** · Move: move a mech · Gains: +4 power, 1 worker · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 2, 8–13 → 4, 14+ → 7; 1 combat card · **Resources**: 4 · Star tracker: advance
+    when: { withoutExpansion: scythe-invaders-from-afar-2016 }
+  - id: card-5-ifa
+    title: Automa card 5 (Invaders from Afar)
+    text: |
+      **Scheme I** · Move: (Albion: encounter or Factory) / move a worker · Gains: 1 worker, $1 (Togawa: + deploy) · Your recruit bonus: coin
+
+      **Scheme II** · Move: move a mech · Gains: +4 power, 1 worker · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 2, 8–13 → 4, 14+ → 7; 1 combat card · **Resources**: 4 · Star tracker: advance
+    when: { expansion: scythe-invaders-from-afar-2016 }
+  - id: card-6
+    title: Automa card 6
+    text: |
+      **Scheme I** · Move: move a worker · Gains: +2 power
+
+      **Scheme II** · Move: move a mech · Gains: +2 power, deploy (Crimea: +$1) · Your recruit bonus: power
+
+      **Combat**: power 0–7 → 7, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 0 · Star tracker: advance
+  - id: card-7
+    title: Automa card 7
+    text: |
+      **Scheme I** · Autometta skips this turn · Move: (Crimea: attack a combat unit if power ≥ 5) / move a worker · Gains: $1, 1 worker · Your recruit bonus: popularity
+
+      **Scheme II** · Autometta skips this turn · Move: (Crimea: attack a combat unit if power ≥ 5) / move a mech · Gains: deploy, 1 combat card (Rusviet: + deploy) · Your recruit bonus: coin
+
+      **Combat**: power 0–7 → 5, 8–13 → 7, 14+ → 7; no combat card · **Resources**: 2 · Star tracker: advance
+  - id: card-8
+    title: Automa card 8
+    text: |
+      **Scheme I** · Autometta skips this turn · Move: move a mech / move a worker · Gains: deploy (Rusviet: + deploy)
+
+      **Scheme II** · Autometta skips this turn · Move: move a mech · Gains: $1, deploy (Crimea: +1 power) · Your recruit bonus: coin
+
+      **Combat**: power 0–7 → 0, 8–13 → 5, 14+ → 7; 2 combat cards · **Resources**: 1 · Star tracker: advance
+    when: { withoutExpansion: scythe-invaders-from-afar-2016 }
+  - id: card-8-ifa
+    title: Automa card 8 (Invaders from Afar)
+    text: |
+      **Scheme I** · Autometta skips this turn · Move: (Togawa: encounter or Factory) / move a mech / move a worker · Gains: deploy (Rusviet: + deploy)
+
+      **Scheme II** · Autometta skips this turn · Move: (Togawa: encounter or Factory) / move a mech · Gains: $1, deploy (Crimea: +1 power) · Your recruit bonus: coin
+
+      **Combat**: power 0–7 → 0, 8–13 → 5, 14+ → 7; 2 combat cards · **Resources**: 1 · Star tracker: advance
+    when: { expansion: scythe-invaders-from-afar-2016 }
+  - id: card-9
+    title: Automa card 9
+    text: |
+      **Scheme I** · Move: (Polania: encounter or Factory) / move a mech / move a worker · Gains: 1 worker, deploy · Your recruit bonus: popularity
+
+      **Scheme II** · Move: (Polania: encounter or Factory) / move a mech · Gains: +3 power, 1 worker · Your recruit bonus: popularity
+
+      **Combat**: power 0–7 → 4, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 3 · Star tracker: advance
+  - id: card-10
+    title: Automa card 10
+    text: |
+      **Scheme I** · Move: move a mech / move a worker · Gains: deploy, +2 power
+
+      **Scheme II** · Move: move a mech · Gains: deploy, $2
+
+      **Combat**: power 0–7 → 0, 8–13 → 0, 14+ → 0; 1 combat card · **Resources**: 1 · Star tracker: advance
+  - id: card-11
+    title: Automa card 11
+    text: |
+      **Scheme I** · Move: move a mech / encounter or Factory / move the character · Gains: 1 worker, $1 (Rusviet: +1 worker)
+
+      **Scheme II** · Move: (Nordic: move a worker) / encounter or Factory / move the character · Gains: +3 power, 1 worker · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 6, 8–13 → 7, 14+ → 7; 2 combat cards · **Resources**: 0 · Star tracker: advance
+  - id: card-12
+    title: Automa card 12
+    text: |
+      **Scheme I** · Move: (Nordic: move a worker) / move a mech · Gains: +4 power
+
+      **Scheme II** · Move: (Nordic: move a worker) / move a mech · Gains: 1 combat card, $1, deploy · Your recruit bonus: power
+
+      **Combat**: power 0–7 → 4, 8–13 → 5, 14+ → 7; 2 combat cards · **Resources**: 1 · Star tracker: advance
+  - id: card-13
+    title: Automa card 13
+    text: |
+      **Scheme I** · Move: (Crimea: attack a combat unit if power ≥ 4) / encounter or Factory / move the character · Gains: $1
+
+      **Scheme II** · Move: (Crimea: attack a combat unit if power ≥ 5) / encounter or Factory / move the character · Gains: 1 combat card, $2 · Your recruit bonus: coin
+
+      **Combat**: power 0–7 → 3, 8–13 → 5, 14+ → 7; 3 combat cards · **Resources**: 0 · Star tracker: advance
+  - id: card-14
+    title: Automa card 14
+    text: |
+      **Scheme I** · Move: encounter or Factory / move the character · Gains: 1 worker, 1 combat card · Your recruit bonus: combat card
+
+      **Scheme II** · Move: attack a combat unit if power ≥ 7 / attack a worker / move a mech · Gains: +3 power · Your recruit bonus: popularity
+
+      **Combat**: power 0–7 → 1, 8–13 → 1, 14+ → 1; 1 combat card · **Resources**: 0 · Star tracker: advance
+  - id: card-15
+    title: Automa card 15
+    text: |
+      **Scheme I** · Move: encounter or Factory / move the character · Gains: +3 power, $1 · Your recruit bonus: coin
+
+      **Scheme II** · Move: attack a combat unit if power ≥ 1 / attack a worker / encounter or Factory / move the character · Gains: $1 (Crimea: +$1) · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 7, 8–13 → 7, 14+ → 7; no combat card · **Resources**: 2 · Star tracker: **do not advance**
+  - id: card-16
+    title: Automa card 16
+    text: |
+      **Scheme I** · Move: encounter or Factory / move the character · Gains: deploy
+
+      **Scheme II** · Move: attack a combat unit if power ≥ 5 / attack a worker / move a mech · Gains: deploy, $1 (Crimea: +1 power)
+
+      **Combat**: power 0–7 → 5, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 4 · Star tracker: advance
+  - id: card-17
+    title: Automa card 17
+    text: |
+      **Scheme I** · Autometta skips this turn · Move: attack a combat unit if power ≥ 6 / attack a worker / move a worker · Gains: $2 · Your recruit bonus: power
+
+      **Scheme II** · Autometta skips this turn · Move: attack a combat unit if power ≥ 8 / move a worker · Gains: $1, 1 worker (Crimea: +$1) · Your recruit bonus: popularity
+
+      **Combat**: power 0–7 → 7, 8–13 → 7, 14+ → 7; 2 combat cards · **Resources**: 2 · Star tracker: **do not advance**
+  - id: card-18
+    title: Automa card 18
+    text: |
+      **Scheme I** · Move: encounter or Factory / move the character · Gains: 1 worker, $1
+
+      **Scheme II** · Move: encounter or Factory / move the character · Gains: 1 worker, $2
+
+      **Combat**: power 0–7 → 1, 8–13 → 1, 14+ → 7; no combat card · **Resources**: 1 · Star tracker: advance
+    when: { withoutExpansion: scythe-invaders-from-afar-2016 }
+  - id: card-18-ifa
+    title: Automa card 18 (Invaders from Afar)
+    text: |
+      **Scheme I** · Move: encounter or Factory / move the character · Gains: 1 worker, $1 (Albion: +1 worker)
+
+      **Scheme II** · Move: encounter or Factory / move the character · Gains: 1 worker, $2 (Albion: + deploy)
+
+      **Combat**: power 0–7 → 1, 8–13 → 1, 14+ → 7; no combat card · **Resources**: 1 · Star tracker: advance
+    when: { expansion: scythe-invaders-from-afar-2016 }
+  - id: card-19
+    title: Automa card 19
+    text: |
+      **Scheme I** · Move: attack a worker / move a worker · Gains: 1 worker
+
+      **Scheme II** · Move: attack a worker / move a worker · Gains: +3 power, $1 · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 7, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 1 · Star tracker: advance
+    when: { withoutExpansion: scythe-invaders-from-afar-2016 }
+  - id: card-19-ifa
+    title: Automa card 19 (Invaders from Afar)
+    text: |
+      **Scheme I** · Move: attack a worker / move a worker · Gains: 1 worker
+
+      **Scheme II** · Move: (Albion: encounter or Factory) / attack a worker / move a worker · Gains: +3 power, $1 · Your recruit bonus: combat card
+
+      **Combat**: power 0–7 → 7, 8–13 → 7, 14+ → 7; 1 combat card · **Resources**: 1 · Star tracker: advance
+    when: { expansion: scythe-invaders-from-afar-2016 }

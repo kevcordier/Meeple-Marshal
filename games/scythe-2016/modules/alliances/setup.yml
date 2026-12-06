@@ -1,0 +1,13 @@
+# The Rise of Fenris Alliances module.
+steps:
+  - id: alliances
+    title: Alliance tokens
+    text: >
+      Each player takes the Alliance token of their faction (ability and coins on the front, -$10 on the back). Return
+      the other Alliance tokens to the box.
+  - id: alliances-solo
+    title: Alliance with the Automa
+    text: >
+      You may ally with the Automa now (it refuses later): you swap tokens as usual, but it gains **$8** instead of a
+      token benefit.
+    when: { players: { max: 1 } }

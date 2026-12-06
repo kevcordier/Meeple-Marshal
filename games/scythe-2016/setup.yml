@@ -1,0 +1,253 @@
+pools:
+  structure-bonus:
+    - { id: adjacent-lakes, name: Lakes next to your structures, description: "Count each lake adjacent to at least one of your structures once." }
+    - { id: adjacent-tunnels, name: Tunnels next to your structures, description: "Count each tunnel territory adjacent to your structures once (rivers don't matter; a Mine is not a tunnel)." }
+    - { id: adjacent-encounters, name: Encounters next to your structures, description: "Count each encounter territory adjacent to your structures once, token taken or not (rivers don't matter)." }
+    - { id: tunnels-built, name: Structures on tunnels, description: "Count the tunnel territories holding one of your structures (a Mine is not a tunnel)." }
+    - { id: structures-in-a-row, name: Structures in a row, description: "Length of your longest straight line of structures (rivers don't break it)." }
+    - { id: farms-tundras, name: Structures on farms and tundras, description: "Count the farms and tundras holding one of your structures." }
+  factions:
+    - { id: nordic, name: Nordic Kingdom, description: "Blue. Swim: workers may cross rivers." }
+    - { id: rusviet, name: Rusviet Union, description: "Red. Relentless: may pick the same mat section as last turn." }
+    - { id: crimea, name: Crimean Khanate, description: "Yellow. Coercion: once per turn, spend 1 combat card as any 1 resource." }
+    - { id: saxony, name: Saxony Empire, description: "Black. Dominate: no limit on objective and combat stars." }
+    - { id: polania, name: Polania Republic, description: "White. Meander: up to 2 options per encounter card." }
+    - { id: albion, name: Clan Albion, expansion: scythe-invaders-from-afar-2016, description: "Green. Exalt: place Flag tokens that count as extra territories at the end." }
+    - { id: togawa, name: Togawa Shogunate, expansion: scythe-invaders-from-afar-2016, description: "Purple. Maifuku: place armed Traps that punish opponents and count as territories." }
+    - { id: vesna, name: Vesna, expansion: scythe-the-rise-of-fenris-2018, description: "Rise of Fenris faction (campaign spoiler). Starts with 3 Factory cards and picks variable mech abilities." }
+    - { id: fenris, name: Fenris, expansion: scythe-the-rise-of-fenris-2018, description: "Rise of Fenris faction (campaign spoiler). Spreads Influence tokens worth -$1 to whoever holds them." }
+  player-mats:
+    - { id: industrial, name: "Industrial (1)" }
+    - { id: engineering, name: "Engineering (2)" }
+    - { id: militant, name: "Militant (2a)", expansion: scythe-invaders-from-afar-2016 }
+    - { id: patriotic, name: "Patriotic (3)" }
+    - { id: innovative, name: "Innovative (3a)", expansion: scythe-invaders-from-afar-2016 }
+    - { id: mechanical, name: "Mechanical (4)" }
+    - { id: agricultural, name: "Agricultural (5)" }
+  # The Wind Gambit: two modules that can be combined, each a yes/no choice.
+  airships-choice:
+    - { id: no-airships, name: Without airships, expansion: scythe-the-wind-gambit-2017 }
+    - { id: airships, name: With the airship module, expansion: scythe-the-wind-gambit-2017, description: "Each faction gets an airship that flies over rivers and lakes, with 2 random shared abilities." }
+  resolution-choice:
+    - { id: no-resolution, name: Standard game end, expansion: scythe-the-wind-gambit-2017 }
+    - { id: resolution, name: With a resolution tile, expansion: scythe-the-wind-gambit-2017, description: "A random resolution tile replaces the usual end of the game (6th star)." }
+  # The Rise of Fenris: modules usable outside the campaign (they reveal campaign content).
+  triumph-track:
+    - { id: standard-track, name: Standard Triumph Track }
+    - { id: war-track, name: War Triumph Track, expansion: scythe-the-rise-of-fenris-2018, description: "Rewards combat: up to 4 combat stars, a star for 8 combat cards." }
+    - { id: peace-track, name: Peace Triumph Track, expansion: scythe-the-rise-of-fenris-2018, description: "Rewards development: no combat or power stars, 2 objective stars, stars for encounters, a Factory card and resources." }
+    - { id: triumph-tiles, name: Triumph Tiles, expansion: scythe-the-rise-of-fenris-2018, description: "10 random tiles cover the track: a different set of star goals every game." }
+  mech-mods-choice:
+    - { id: no-mech-mods, name: Without Mech Mods, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: mech-mods, name: With Mech Mods, expansion: scythe-the-rise-of-fenris-2018, description: "Variable mech abilities that replace those of your faction mat." }
+  infrastructure-mods-choice:
+    - { id: no-infrastructure-mods, name: Without Infrastructure Mods, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: infrastructure-mods, name: With Infrastructure Mods, expansion: scythe-the-rise-of-fenris-2018, description: "Once-per-game economic boosts." }
+  rivals-choice:
+    - { id: no-rivals, name: Without Rivals, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: rivals, name: With Rivals, expansion: scythe-the-rise-of-fenris-2018, description: "Stars placed on opponents' home bases, won back through combat for $5. Not with the Peace track." }
+  alliances-choice:
+    - { id: no-alliances, name: Without Alliances, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: alliances, name: With Alliances, expansion: scythe-the-rise-of-fenris-2018, description: "Swap Alliance tokens to share faction abilities; betrayal costs $10." }
+  tesla-choice:
+    - { id: no-tesla, name: Without Tesla, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: tesla, name: With Tesla, expansion: scythe-the-rise-of-fenris-2018, description: "An extra character-mech for the first player to complete 3 encounters." }
+  mad-tesla-choice:
+    - { id: no-mad-tesla, name: Without Mad Tesla, expansion: scythe-the-rise-of-fenris-2018 }
+    - { id: mad-tesla, name: With Mad Tesla, expansion: scythe-the-rise-of-fenris-2018, description: "A hostile Tesla roams from the Factory and fights everyone. Not with the Tesla module." }
+
+steps:
+  - id: board
+    title: Board and decks
+    text: >
+      Unfold the board. Shuffle the objective (beige), encounter (green) and combat (yellow) decks and place them on
+      their spaces. Put 1 encounter token on each of the 11 encounter territories. Place the resources, coins and
+      multiplier tokens in a supply beside the board.
+
+  - id: factory-cards
+    title: Factory cards
+    text: >
+      Shuffle the Factory cards and place **{players} + 1** of them face down on the board without looking
+      (solo: 3 cards). Return the rest to the box unseen.
+
+  - id: structure-bonus
+    title: Structure bonus tile
+    text: Place this structure bonus tile face up at the bottom of the Popularity Track. It pays coins at the end of the game.
+    choose: { pool: structure-bonus, count: 1 }
+
+  - id: factions
+    title: Factions
+    text: >
+      Each player plays this faction and sits near its home base, keeping the clockwise order around the board.
+    choose: { pool: factions, perPlayer: 1 }
+
+  - id: player-mats
+    title: Player mats
+    text: >
+      Each player takes this player mat. Two pairings are banned: **Rusviet with Industrial** and **Crimea with
+      Patriotic**. If you get one, draw another player mat at random.
+    choose: { pool: player-mats, perPlayer: 1 }
+
+  - id: player-setup
+    title: Starting positions
+    text: |
+      The boxes on the right of both mats give your starting values:
+
+      - your power on the Power Track and your popularity (heart) on the Popularity Track;
+      - your coins, combat cards (count public, content secret) and **2 objective cards** (secret).
+
+      Put your character on your home base and 1 worker on each of the 2 land territories next to it. On the player mat:
+      6 technology cubes on the green boxes marked with a black square, the 4 structures on their boxes, the 4 recruits
+      on the round spaces of the bottom row, the other 6 workers above Produce. On the faction mat: the 6 stars and the
+      4 mechs (on the mech abilities). Keep your action token beside the player mat.
+
+  - id: large-games
+    title: Six or seven players
+    text: >
+      In a 6–7 player game, Crimea covers its Wayfare mech ability with the token *Move to any unoccupied farm*, and
+      Polania covers Meander with the token that also pays **$3 per encounter territory** controlled at the end.
+    when: { players: { min: 6 }, expansion: scythe-invaders-from-afar-2016 }
+
+  - id: albion
+    title: Clan Albion
+    text: Albion keeps its 4 Flag tokens in its supply.
+    when: { picked: { factions: [albion] } }
+
+  - id: togawa
+    title: Togawa Shogunate
+    text: >
+      Togawa keeps its 4 Trap tokens in its supply, armed side up. Show everyone the 4 penalties: lose 2 popularity,
+      lose 3 power, lose $4, discard 2 random combat cards.
+    when: { picked: { factions: [togawa] } }
+
+  - id: airships-choice
+    title: Airships (The Wind Gambit)
+    text: Optional module, can be combined with the resolution module.
+    choose: { pool: airships-choice, count: 1 }
+    when: { expansion: scythe-the-wind-gambit-2017 }
+
+  - id: resolution-choice
+    title: Resolution (The Wind Gambit)
+    text: Optional module, can be combined with airships.
+    choose: { pool: resolution-choice, count: 1 }
+    when: { expansion: scythe-the-wind-gambit-2017 }
+
+  - id: triumph-track
+    title: Triumph Track (The Rise of Fenris)
+    text: >
+      The Rise of Fenris modules come from its campaign and reveal some of its content. Choose the Triumph Track for
+      this game.
+    choose: { pool: triumph-track, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: war-track
+    title: War Triumph Track
+    text: Lay the War Triumph Track over the Triumph Track.
+    when: { picked: { triumph-track: [war-track] } }
+
+  - id: peace-track
+    title: Peace Triumph Track
+    text: >
+      Lay the Peace Triumph Track over the Triumph Track and remove objective card 23. Saxony starts with **3**
+      objective cards instead of 2.
+    when: { picked: { triumph-track: [peace-track] } }
+
+  - id: triumph-tiles
+    title: Triumph Tiles
+    text: Draw 10 random Triumph Tiles and lay them on the 10 slots of the Triumph Track.
+    when: { picked: { triumph-track: [triumph-tiles] } }
+
+  - id: mech-mods-choice
+    title: Mech Mods (The Rise of Fenris)
+    text: Optional module.
+    choose: { pool: mech-mods-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: infrastructure-mods-choice
+    title: Infrastructure Mods (The Rise of Fenris)
+    text: Optional module.
+    choose: { pool: infrastructure-mods-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: mods-solo-mech
+    title: Automa and Mech Mods
+    text: >
+      The Automa takes no Mods. With Mech Mods only, draw 2 Automa cards and give it the gains of their Scheme I
+      (green half), ignoring faction-specific gains.
+    when: { players: { max: 1 }, picked: { mech-mods-choice: [mech-mods], infrastructure-mods-choice: [no-infrastructure-mods] } }
+
+  - id: mods-solo-infrastructure
+    title: Automa and Infrastructure Mods
+    text: >
+      The Automa takes no Mods. With Infrastructure Mods only, advance its star tracker token 1 space, then draw 1
+      Automa card and give it the gains of its Scheme I (green half), ignoring faction-specific gains.
+    when: { players: { max: 1 }, picked: { mech-mods-choice: [no-mech-mods], infrastructure-mods-choice: [infrastructure-mods] } }
+
+  - id: mods-solo-both
+    title: Automa and both Mods
+    text: >
+      The Automa takes no Mods. With both kinds of Mods, advance its star tracker token 2 spaces, draw 1 Automa card and
+      give it the gains of its Scheme I (green half), ignoring faction-specific gains, and remove card 4 from its deck
+      (in the app, skip card 4 and draw the next one).
+    when: { players: { max: 1 }, picked: { mech-mods-choice: [mech-mods], infrastructure-mods-choice: [infrastructure-mods] } }
+
+  - id: vesna
+    title: Vesna
+    text: >
+      Vesna replaces the home base of a random faction not in play with her own tile. Draw 3 Factory cards among those
+      not in use and lay them face up beside her player mat. Draw 6 of her 18 mech ability tokens at random (after any
+      Mech Mods are chosen), then keep 2 to 4 tokens among them and her Mech Mods: the first 2 go on the blank spaces
+      of her faction mat, any 3rd or 4th covers Riverwalk or Speed.
+    when: { picked: { factions: [vesna] } }
+
+  - id: fenris
+    title: Fenris
+    text: >
+      Fenris replaces the home base of a random faction not in play with its own tile and keeps its 16 Influence tokens
+      in its supply.
+    when: { picked: { factions: [fenris] } }
+
+  - id: rivals-choice
+    title: Rivals (The Rise of Fenris)
+    text: Optional module, designed for the War Triumph Track; never with the Peace Triumph Track.
+    choose: { pool: rivals-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: alliances-choice
+    title: Alliances (The Rise of Fenris)
+    text: Optional module.
+    choose: { pool: alliances-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: tesla-choice
+    title: Tesla (The Rise of Fenris)
+    text: Optional module.
+    choose: { pool: tesla-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: mad-tesla-choice
+    title: Mad Tesla (The Rise of Fenris)
+    text: Optional module, with the Tesla miniature (so not with the Tesla module).
+    choose: { pool: mad-tesla-choice, count: 1 }
+    when: { expansion: scythe-the-rise-of-fenris-2018 }
+
+  - id: solo
+    title: The Automa (solo)
+    text: |
+      Set up the board as for **2 players** (3 Factory cards). Give the Automa a faction mat of your choice (for a
+      first game, one whose home base is far from yours) and:
+
+      - the power and combat cards shown on its mat (cards face down, unseen), **5 coins**, and its popularity on **10**
+        (it never moves);
+      - its character and 2 workers on the board as for a player; its mechs, stars and other workers on its mat.
+
+      Choose a star tracker card for the difficulty (Autometta is advised until you beat it once) and put a cube on its
+      space **I**. The Automa deck is in the app's *Solo* tab. With Invaders from Afar, an Albion or Togawa Automa
+      keeps its 4 Flags or Traps (Traps shuffled face down) on its mat.
+    when: { players: { max: 1 } }
+
+  - id: first-player
+    title: First player
+    text: >
+      The player with the lowest number on their player mat starts (order 1, 2, 2a, 3, 3a, 4, 5); play goes clockwise.
+      Solo: you play first, then the Automa.

@@ -1,0 +1,21 @@
+# Columns of the official end-game scoring, entered in coins. The coin rates depend on each player's popularity
+# (0–6 / 7–12 / 13–18), which the format cannot read from another column: the hints give the rates.
+categories:
+  - { id: coins, label: Coins in hand, hint: "Coins you had when the game ended, plus any end-game faction bonus (e.g. Polania's $3 per encounter territory at 6–7 players)" }
+  - { id: stars, label: Stars, hint: "Coins per star placed: $3 (popularity 0–6), $4 (7–12), $5 (13–18)" }
+  - { id: territories, label: Territories, hint: "Coins per territory controlled: $2 / $3 / $4 by popularity tier. The Factory counts as 3 territories; Albion Flags and Togawa armed Traps may add territories" }
+  - { id: resources, label: Resources, hint: "Coins per 2 resources controlled: $1 / $2 / $3 by popularity tier. Solo: at most 6 resources per territory count" }
+  - { id: structure-bonus, label: Structure bonus, hint: "Coins from the structure bonus tile, even for structures on territories you no longer control" }
+  - { id: influence, label: Influence tokens, multiplier: -1, expansion: scythe-the-rise-of-fenris-2018, hint: "Number of Fenris Influence tokens you hold: -$1 each (Fenris can't end below $0)" }
+  - { id: broken-alliance, label: Broken alliance, multiplier: -10, expansion: scythe-the-rise-of-fenris-2018, hint: "Enter 1 if the Alliance token you hold shows its -$10 side" }
+tiebreakers: []
+tiebreakRule: |
+  On a tie, compare these in order until one player is ahead:
+
+  1. Workers, mechs and structures (total number)
+  2. Power
+  3. Popularity
+  4. Resource tokens controlled (not used against the Automa)
+  5. Territories controlled
+  6. Stars placed
+lowestWins: false

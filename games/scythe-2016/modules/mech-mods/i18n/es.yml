@@ -1,0 +1,5 @@
+# Traducción al español: modules/mech-mods/setup.yml
+steps:
+  mech-mods:
+    title: "Mods de meca"
+    text: "Tras repartir facciones y tableros de jugador, cada uno roba 4 mods de meca al azar (repite los duplicados) y puede colocar hasta 2 sobre habilidades de meca de su tablero de facción. Descarta los demás."

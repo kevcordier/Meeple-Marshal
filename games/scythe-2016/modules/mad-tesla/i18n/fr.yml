@@ -1,0 +1,8 @@
+# Traduction française : modules/mad-tesla/setup.yml
+steps:
+  mad-tesla:
+    title: "Tesla le fou"
+    text: |
+      - Posez la figurine de Tesla sur l'Usine et défaussez les 2 premières cartes du paquet Combat.
+      - Posez le jeton Popularité d'une faction absente sur la case **16** de la piste de Puissance : la santé de Tesla.
+      - Placez la tuile Tesla le fou entre le dernier et le premier joueur, orientée comme le plateau, avec les dés bleu et orange. Tesla le fou joue toujours en dernier.

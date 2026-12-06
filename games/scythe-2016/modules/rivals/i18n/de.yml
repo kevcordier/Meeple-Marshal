@@ -1,0 +1,8 @@
+# Deutsche Übersetzung: modules/rivals/setup.yml
+steps:
+  rivals:
+    title: "Rivalen erklären"
+    text: "Wenn alles andere aufgebaut ist, dürfen alle gleichzeitig 1 oder mehr eigene Sterne auf gegnerische Heimatbasen legen: bis zu **4** mit der Kriegsleiste, bis zu **2** ohne sie (auch mehrere auf dieselbe Basis)."
+  rivals-solo:
+    title: "Rivalen des Automa"
+    text: "Lege 2 Sterne des Automa auf deine Heimatbasis."

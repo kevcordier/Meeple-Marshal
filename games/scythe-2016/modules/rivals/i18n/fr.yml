@@ -1,0 +1,8 @@
+# Traduction française : modules/rivals/setup.yml
+steps:
+  rivals:
+    title: "Déclarer des rivaux"
+    text: "Une fois tout le reste installé, chacun peut simultanément poser 1 ou plusieurs de ses étoiles sur des bases adverses : jusqu'à **4** avec la piste de la guerre, jusqu'à **2** sans elle (plusieurs peuvent aller sur la même base)."
+  rivals-solo:
+    title: "Rivaux de l'Automa"
+    text: "Posez 2 étoiles de l'Automa sur votre base."

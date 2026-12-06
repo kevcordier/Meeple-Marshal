@@ -1,0 +1,28 @@
+name: Scythe
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 169786
+players: { min: 1, max: 7 }   # base game 1–5; 6–7 players with Invaders from Afar
+duration: { min: 115, max: 115 }   # BGG and the box; Invaders from Afar counts about 25 min per player
+age: 14
+solo: true
+complexity: medium   # BGG weight 3.45
+melodiceUrl: https://melodice.org/playlist/scythe-2016/
+website: https://stonemaiergames.com/games/scythe/
+description: >
+  Europa, in an alternate 1920s. Lead a faction around the abandoned Factory:
+  produce resources, upgrade your economy, deploy mechs, build and enlist, explore
+  encounters and fight when you must. The first to place a 6th star ends the game,
+  and the richest faction wins. By Jamey Stegmaier (Stonemaier Games, 2016).
+# Facts from the BGG XML API (thing 169786): designer, artist, original publisher, categories and mechanisms.
+# Developers are not credited in the BGG data checked: left out.
+released: 2016
+designers: [Jamey Stegmaier]
+artists: [Jakub Rozalski]
+publishers: [Stonemaier Games]
+tags: [strategy, area-control, economic, sci-fi, resource-management, solo]
+# Rules source: the official rulebooks on stonemaiergames.com (core 15th printing r24, Automa, Invaders from Afar r7,
+# The Wind Gambit r6, The Rise of Fenris r22). All texts are rephrased.
+expansions:
+  - { slug: scythe-invaders-from-afar-2016, name: Invaders from Afar, bggId: 199727 }
+  - { slug: scythe-the-wind-gambit-2017, name: The Wind Gambit, bggId: 223555 }
+  - { slug: scythe-the-rise-of-fenris-2018, name: The Rise of Fenris, bggId: 242277 }

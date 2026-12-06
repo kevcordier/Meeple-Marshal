@@ -1,0 +1,5 @@
+# Traduction française : modules/mech-mods/setup.yml
+steps:
+  mech-mods:
+    title: "Modules de méca"
+    text: "Une fois factions et plateaux Joueur distribués, chaque joueur tire 4 modules de méca au hasard (retirez les doublons) et peut en poser jusqu'à 2 sur des capacités de méca de son plateau Faction. Défaussez les autres."

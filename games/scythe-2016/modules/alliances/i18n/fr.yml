@@ -1,0 +1,8 @@
+# Traduction française : modules/alliances/setup.yml
+steps:
+  alliances:
+    title: "Jetons Alliance"
+    text: "Chaque joueur prend le jeton Alliance de sa faction (capacité et pièces au recto, -10 $ au verso). Rangez les autres jetons Alliance dans la boîte."
+  alliances-solo:
+    title: "Alliance avec l'Automa"
+    text: "Vous pouvez vous allier à l'Automa maintenant (il refusera plus tard) : vous échangez les jetons normalement, mais il gagne **8 $** au lieu de l'effet d'un jeton."

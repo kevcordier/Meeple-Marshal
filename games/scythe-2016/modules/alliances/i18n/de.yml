@@ -1,0 +1,8 @@
+# Deutsche Übersetzung: modules/alliances/setup.yml
+steps:
+  alliances:
+    title: "Allianzplättchen"
+    text: "Jeder nimmt das Allianzplättchen seiner Fraktion (Fähigkeit und Münzen vorne, -10 $ hinten). Die übrigen Allianzplättchen kommen in die Schachtel."
+  alliances-solo:
+    title: "Allianz mit dem Automa"
+    text: "Du darfst jetzt ein Bündnis mit dem Automa schließen (später lehnt er ab): Ihr tauscht wie üblich, aber er erhält **8 $** statt eines Plättchenvorteils."

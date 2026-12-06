@@ -1,0 +1,8 @@
+# Traducción al español: modules/airships/setup.yml
+steps:
+  airships:
+    title: "Dirigibles"
+    text: "Cada jugador pone el dirigible de su color en su base. Baraja por separado las losetas de dirigible rojas (agresivas) y verdes (pasivas), revela 1 de cada y colócalas junto al mazo de encuentros: todos los dirigibles tienen ambas habilidades en esta partida."
+  airships-solo:
+    title: "Dirigible del Automa"
+    text: "Roba o elige una de las cartas de dirigible del Automa y usa la loseta agresiva correspondiente (el Automa ignora la pasiva, tú no). La loseta *Toll* no se admite contra el Automa."

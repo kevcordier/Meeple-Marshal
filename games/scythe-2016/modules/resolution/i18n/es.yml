@@ -1,0 +1,8 @@
+# Traducción al español: modules/resolution/setup.yml
+steps:
+  resolution:
+    title: "Loseta de resolución"
+    text: "Baraja las losetas de resolución, roba 1, léela en voz alta y colócala boca arriba junto al track de triunfo. Sustituye para todos el final habitual de la partida."
+  resolution-solo:
+    title: "Carta de resolución del Automa"
+    text: "Toma la carta de resolución del Automa que corresponde a la loseta: indica los cambios para el Automa, si los hay."

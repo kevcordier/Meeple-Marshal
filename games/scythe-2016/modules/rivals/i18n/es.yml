@@ -1,0 +1,8 @@
+# Traducción al español: modules/rivals/setup.yml
+steps:
+  rivals:
+    title: "Declarar rivales"
+    text: "Cuando todo lo demás esté preparado, todos a la vez pueden poner 1 o más de sus estrellas en bases rivales: hasta **4** con el track de guerra, hasta **2** sin él (pueden ir varias a la misma base)."
+  rivals-solo:
+    title: "Rivales del Automa"
+    text: "Pon 2 estrellas del Automa en tu base."

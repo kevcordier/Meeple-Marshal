@@ -1,0 +1,8 @@
+# Traducción al español: modules/mad-tesla/setup.yml
+steps:
+  mad-tesla:
+    title: "Tesla loco"
+    text: |
+      - Pon la miniatura de Tesla en la Fábrica y descarta las 2 primeras cartas del mazo de combate.
+      - Pon la ficha de popularidad de una facción ausente en la casilla **16** del track de poder: la salud de Tesla.
+      - Coloca la loseta de Tesla loco entre el último y el primer jugador, orientada como el tablero, con los dados azul y naranja. Tesla loco siempre juega el último.

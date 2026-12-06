@@ -1,0 +1,5 @@
+# Deutsche Übersetzung: modules/tesla/setup.yml
+steps:
+  tesla:
+    title: "Tesla"
+    text: "Lege die Tesla-Figur beiseite: Wer zuerst 3 Begegnungen abschließt, übernimmt ihn auf dem Gebiet dieser 3. Begegnung. Variante: Gib ihn von Anfang an der Fraktion, die ihr für die schwächste haltet, auf ihre Heimatbasis."

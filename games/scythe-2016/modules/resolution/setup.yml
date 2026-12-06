@@ -1,0 +1,11 @@
+# The Wind Gambit resolution module.
+steps:
+  - id: resolution
+    title: Resolution tile
+    text: >
+      Shuffle the resolution tiles, draw 1, read it aloud and place it face up near the Triumph Track. It replaces the
+      usual end of the game for everyone.
+  - id: resolution-solo
+    title: Automa resolution card
+    text: "Take the Automa resolution card matching the tile: it lists the changes for the Automa, if any."
+    when: { players: { max: 1 } }

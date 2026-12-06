@@ -1,0 +1,5 @@
+# Traduction française : modules/infrastructure-mods/setup.yml
+steps:
+  infrastructure-mods:
+    title: "Modules d'infrastructure"
+    text: "Une fois factions et plateaux Joueur distribués, chaque joueur tire 4 modules d'infrastructure au hasard (retirez les doublons) et en pose jusqu'à 2 face visible à côté de son plateau Joueur. Défaussez les autres. Contre l'Automa, retirez d'abord les tuiles *Espion*."

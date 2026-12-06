@@ -1,0 +1,11 @@
+# The Rise of Fenris Rivals module.
+steps:
+  - id: rivals
+    title: Declare rivals
+    text: >
+      Once everything else is set up, everyone at the same time may place 1 or more of their own stars on opponents'
+      home bases: up to **4** stars with the War Triumph Track, up to **2** without it (several may go on the same base).
+  - id: rivals-solo
+    title: Automa rivals
+    text: Place 2 of the Automa's stars on your home base.
+    when: { players: { max: 1 } }

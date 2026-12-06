@@ -1,0 +1,353 @@
+# Traduction française : uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+# Noms d'édition française d'après BoardGameGeek. Pour The Rise of Fenris, BGG liste « L'Éveil de Fenris » et
+# « Le Réveil de Fenris » : le premier est retenu.
+name: Scythe
+description: >
+  L'Europa d'un entre-deux-guerres imaginaire. Menez une faction autour de l'Usine abandonnée :
+  produisez des ressources, améliorez votre économie, déployez des mécas, construisez, recrutez,
+  vivez des rencontres et combattez quand il le faut. Le premier à poser sa 6e étoile termine la
+  partie, et la faction la plus riche l'emporte. De Jamey Stegmaier (Stonemaier Games, 2016).
+expansions:
+  scythe-invaders-from-afar-2016: Conquérants du lointain
+  scythe-the-wind-gambit-2017: Stratèges des cieux
+  scythe-the-rise-of-fenris-2018: L'Éveil de Fenris
+
+setup:
+  pools:
+    structure-bonus:
+      adjacent-lakes: { name: Lacs voisins de vos bâtiments, description: "Comptez une fois chaque lac adjacent à au moins un de vos bâtiments." }
+      adjacent-tunnels: { name: Tunnels voisins de vos bâtiments, description: "Comptez une fois chaque territoire tunnel adjacent à vos bâtiments (les rivières ne comptent pas ; une Mine n'est pas un tunnel)." }
+      adjacent-encounters: { name: Rencontres voisines de vos bâtiments, description: "Comptez une fois chaque territoire de rencontre adjacent à vos bâtiments, jeton pris ou non (les rivières ne comptent pas)." }
+      tunnels-built: { name: Bâtiments sur des tunnels, description: "Comptez les territoires tunnel qui portent un de vos bâtiments (une Mine n'est pas un tunnel)." }
+      structures-in-a-row: { name: Bâtiments alignés, description: "Longueur de votre plus longue ligne droite de bâtiments (les rivières ne la coupent pas)." }
+      farms-tundras: { name: Bâtiments sur fermes et toundras, description: "Comptez les fermes et toundras qui portent un de vos bâtiments." }
+    factions:
+      nordic: { name: Royaume nordique, description: "Bleu. Nage : les ouvriers peuvent traverser les rivières." }
+      rusviet: { name: Union rusvienne, description: "Rouge. Implacable : peut choisir la même section que le tour précédent." }
+      crimea: { name: Khanat de Crimée, description: "Jaune. Coercition : une fois par tour, dépensez 1 carte Combat comme 1 ressource au choix." }
+      saxony: { name: Empire saxon, description: "Noir. Domination : pas de limite d'étoiles d'objectif et de combat." }
+      polania: { name: République de Polania, description: "Blanc. Flânerie : jusqu'à 2 options par carte Rencontre." }
+      albion: { name: Clan Albion, description: "Vert. Exaltation : posez des drapeaux qui comptent comme territoires supplémentaires en fin de partie." }
+      togawa: { name: Shogunat Togawa, description: "Violet. Maifuku : posez des pièges armés qui pénalisent les adversaires et comptent comme territoires." }
+      vesna: { name: Vesna, description: "Faction de L'Éveil de Fenris (révèle la campagne). Commence avec 3 cartes Usine et choisit des capacités de méca variables." }
+      fenris: { name: Fenris, description: "Faction de L'Éveil de Fenris (révèle la campagne). Répand des jetons Influence qui valent -1 $ à qui les détient." }
+    player-mats:
+      industrial: { name: "Industriel (1)" }
+      engineering: { name: "Ingénierie (2)" }
+      militant: { name: "Militant (2a)" }
+      patriotic: { name: "Patriotique (3)" }
+      innovative: { name: "Innovant (3a)" }
+      mechanical: { name: "Mécanique (4)" }
+      agricultural: { name: "Agricole (5)" }
+    airships-choice:
+      no-airships: { name: Sans dirigeables }
+      airships: { name: Avec le module dirigeables, description: "Chaque faction a un dirigeable qui survole rivières et lacs, avec 2 capacités tirées au hasard et partagées." }
+    resolution-choice:
+      no-resolution: { name: Fin de partie standard }
+      resolution: { name: Avec une tuile Résolution, description: "Une tuile Résolution tirée au hasard remplace la fin habituelle (6e étoile)." }
+    triumph-track:
+      standard-track: { name: Piste de Triomphe standard }
+      war-track: { name: Piste de Triomphe de la guerre, description: "Récompense les combats : jusqu'à 4 étoiles de combat, une étoile pour 8 cartes Combat." }
+      peace-track: { name: Piste de Triomphe de la paix, description: "Récompense le développement : ni étoile de combat ni de puissance, 2 étoiles d'objectif, des étoiles pour les rencontres, une carte Usine et les ressources." }
+      triumph-tiles: { name: Tuiles Triomphe, description: "10 tuiles au hasard couvrent la piste : d'autres objectifs d'étoiles à chaque partie." }
+    mech-mods-choice:
+      no-mech-mods: { name: Sans modules de méca }
+      mech-mods: { name: Avec les modules de méca, description: "Des capacités de méca variables qui remplacent celles de votre plateau Faction." }
+    infrastructure-mods-choice:
+      no-infrastructure-mods: { name: Sans modules d'infrastructure }
+      infrastructure-mods: { name: Avec les modules d'infrastructure, description: "Des coups de pouce économiques utilisables une fois par partie." }
+    rivals-choice:
+      no-rivals: { name: Sans rivaux }
+      rivals: { name: Avec les rivaux, description: "Des étoiles posées sur les bases adverses, reprises par le combat contre 5 $. Pas avec la piste de la paix." }
+    alliances-choice:
+      no-alliances: { name: Sans alliances }
+      alliances: { name: Avec les alliances, description: "Échangez des jetons Alliance pour partager des capacités de faction ; la trahison coûte 10 $." }
+    tesla-choice:
+      no-tesla: { name: Sans Tesla }
+      tesla: { name: Avec Tesla, description: "Un personnage-méca supplémentaire pour le premier joueur à terminer 3 rencontres." }
+    mad-tesla-choice:
+      no-mad-tesla: { name: Sans Tesla le fou }
+      mad-tesla: { name: Avec Tesla le fou, description: "Un Tesla hostile part de l'Usine et attaque tout le monde. Pas avec le module Tesla." }
+  steps:
+    board: { title: Plateau et paquets, text: "Dépliez le plateau. Mélangez les paquets Objectif (beige), Rencontre (vert) et Combat (jaune) et posez-les sur leurs emplacements. Mettez 1 jeton Rencontre sur chacun des 11 territoires de rencontre. Placez ressources, pièces et jetons multiplicateurs en réserve à côté du plateau." }
+    factory-cards: { title: Cartes Usine, text: "Mélangez les cartes Usine et posez-en **{players} + 1** face cachée sur le plateau sans les regarder (solo : 3 cartes). Rangez les autres dans la boîte sans les voir." }
+    structure-bonus: { title: Tuile Bonus de bâtiment, text: "Posez cette tuile face visible au bas de la piste de Popularité. Elle rapporte des pièces en fin de partie." }
+    factions: { title: Factions, text: "Chaque joueur joue cette faction et s'assoit près de sa base, en respectant l'ordre horaire autour du plateau." }
+    player-mats: { title: Plateaux Joueur, text: "Chaque joueur prend ce plateau Joueur. Deux associations sont interdites : **Rusviet avec Industriel** et **Crimée avec Patriotique**. Si vous en obtenez une, tirez un autre plateau Joueur au hasard." }
+    player-setup:
+      title: Positions de départ
+      text: |
+        Les cases à droite des deux plateaux donnent vos valeurs de départ :
+
+        - votre puissance sur la piste de Puissance et votre popularité (cœur) sur la piste de Popularité ;
+        - vos pièces, vos cartes Combat (nombre public, contenu secret) et **2 cartes Objectif** (secrètes).
+
+        Placez votre personnage sur votre base et 1 ouvrier sur chacun des 2 territoires terrestres voisins. Sur le plateau Joueur : 6 cubes Technologie sur les cases vertes marquées d'un carré noir, les 4 bâtiments sur leurs cases, les 4 recrues sur les emplacements ronds de la rangée du bas, les 6 autres ouvriers au-dessus de Produire. Sur le plateau Faction : les 6 étoiles et les 4 mécas (sur les capacités de méca). Gardez votre jeton Action à côté du plateau Joueur.
+    large-games: { title: Six ou sept joueurs, text: "À 6–7 joueurs, la Crimée couvre sa capacité Voyage avec le jeton *Se déplacer vers n'importe quelle ferme inoccupée*, et Polania couvre Flânerie avec le jeton qui rapporte aussi **3 $ par territoire de rencontre** contrôlé en fin de partie." }
+    albion: { title: Clan Albion, text: "Albion garde ses 4 jetons Drapeau dans sa réserve." }
+    togawa: { title: Shogunat Togawa, text: "Togawa garde ses 4 jetons Piège dans sa réserve, côté armé. Montrez à tous les 4 pénalités : perdre 2 popularité, perdre 3 puissance, perdre 4 $, défausser 2 cartes Combat au hasard." }
+    airships-choice: { title: Dirigeables (Stratèges des cieux), text: "Module facultatif, combinable avec le module Résolution." }
+    resolution-choice: { title: Résolution (Stratèges des cieux), text: "Module facultatif, combinable avec les dirigeables." }
+    triumph-track: { title: Piste de Triomphe (L'Éveil de Fenris), text: "Les modules de L'Éveil de Fenris viennent de sa campagne et en révèlent une partie. Choisissez la piste de Triomphe de cette partie." }
+    war-track: { title: Piste de Triomphe de la guerre, text: "Posez la piste de Triomphe de la guerre sur la piste de Triomphe." }
+    peace-track: { title: Piste de Triomphe de la paix, text: "Posez la piste de Triomphe de la paix sur la piste de Triomphe et retirez la carte Objectif 23. La Saxe commence avec **3** cartes Objectif au lieu de 2." }
+    triumph-tiles: { title: Tuiles Triomphe, text: "Tirez 10 tuiles Triomphe au hasard et posez-les sur les 10 emplacements de la piste de Triomphe." }
+    mech-mods-choice: { title: Modules de méca (L'Éveil de Fenris), text: Module facultatif. }
+    infrastructure-mods-choice: { title: Modules d'infrastructure (L'Éveil de Fenris), text: Module facultatif. }
+    mods-solo-mech: { title: L'Automa et les modules de méca, text: "L'Automa ne prend aucun module. Avec les modules de méca seuls, piochez 2 cartes Automa et donnez-lui les gains de leur Plan I (moitié verte), sans les gains propres à une faction." }
+    mods-solo-infrastructure: { title: L'Automa et les modules d'infrastructure, text: "L'Automa ne prend aucun module. Avec les modules d'infrastructure seuls, avancez son cube de la piste d'étoiles d'une case, puis piochez 1 carte Automa et donnez-lui les gains de son Plan I (moitié verte), sans les gains propres à une faction." }
+    mods-solo-both: { title: L'Automa et les deux modules, text: "L'Automa ne prend aucun module. Avec les deux types de modules, avancez son cube de la piste d'étoiles de 2 cases, piochez 1 carte Automa et donnez-lui les gains de son Plan I (moitié verte), sans les gains propres à une faction, et retirez la carte 4 de son paquet (dans l'application, ignorez la carte 4 et tirez la suivante)." }
+    vesna: { title: Vesna, text: "Vesna remplace la base d'une faction absente tirée au hasard par sa propre tuile. Tirez 3 cartes Usine parmi celles non utilisées et posez-les face visible à côté de son plateau Joueur. Tirez au hasard 6 de ses 18 jetons de capacité de méca (après le choix des modules de méca éventuels), puis gardez 2 à 4 jetons parmi eux et ses modules de méca : les 2 premiers vont sur les cases vides de son plateau Faction, un 3e ou 4e couvre Passe-rivière ou Vitesse." }
+    fenris: { title: Fenris, text: "Fenris remplace la base d'une faction absente tirée au hasard par sa propre tuile et garde ses 16 jetons Influence dans sa réserve." }
+    rivals-choice: { title: Rivaux (L'Éveil de Fenris), text: "Module facultatif, conçu pour la piste de la guerre ; jamais avec la piste de la paix." }
+    alliances-choice: { title: Alliances (L'Éveil de Fenris), text: Module facultatif. }
+    tesla-choice: { title: Tesla (L'Éveil de Fenris), text: Module facultatif. }
+    mad-tesla-choice: { title: Tesla le fou (L'Éveil de Fenris), text: "Module facultatif, qui utilise la figurine de Tesla (donc pas avec le module Tesla)." }
+    solo:
+      title: L'Automa (solo)
+      text: |
+        Installez le plateau comme pour **2 joueurs** (3 cartes Usine). Donnez à l'Automa un plateau Faction de votre choix (pour une première partie, une faction dont la base est loin de la vôtre) et :
+
+        - la puissance et les cartes Combat indiquées sur son plateau (cartes face cachée, sans les regarder), **5 pièces**, et sa popularité sur **10** (elle ne bouge jamais) ;
+        - son personnage et 2 ouvriers sur le plateau comme un joueur ; ses mécas, étoiles et autres ouvriers sur son plateau.
+
+        Choisissez une carte de piste d'étoiles pour la difficulté (l'Autometta est conseillée tant que vous ne l'avez pas battue) et posez un cube sur sa case **I**. Le paquet de l'Automa est dans l'onglet *Solo* de l'application. Avec Conquérants du lointain, un Automa Albion ou Togawa garde ses 4 Drapeaux ou Pièges (Pièges mélangés face cachée) sur son plateau.
+    first-player: { title: Premier joueur, text: "Le joueur dont le plateau Joueur porte le plus petit numéro commence (ordre 1, 2, 2a, 3, 3a, 4, 5) ; on joue en sens horaire. Solo : vous jouez en premier, puis l'Automa." }
+
+score:
+  categories:
+    coins: { label: Pièces en main, hint: "Vos pièces à la fin de la partie, plus un éventuel bonus de faction de fin de partie (ex. 3 $ par territoire de rencontre pour Polania à 6–7 joueurs)" }
+    stars: { label: Étoiles, hint: "Pièces par étoile posée : 3 $ (popularité 0–6), 4 $ (7–12), 5 $ (13–18)" }
+    territories: { label: Territoires, hint: "Pièces par territoire contrôlé : 2 $ / 3 $ / 4 $ selon la tranche de popularité. L'Usine compte pour 3 territoires ; les Drapeaux d'Albion et les Pièges armés de Togawa peuvent en ajouter" }
+    resources: { label: Ressources, hint: "Pièces par 2 ressources contrôlées : 1 $ / 2 $ / 3 $ selon la tranche de popularité. Solo : au plus 6 ressources comptent par territoire" }
+    structure-bonus: { label: Bonus de bâtiment, hint: "Pièces de la tuile Bonus de bâtiment, même pour des bâtiments sur des territoires que vous ne contrôlez plus" }
+    influence: { label: Jetons Influence, hint: "Nombre de jetons Influence de Fenris que vous détenez : -1 $ chacun (Fenris ne peut pas finir sous 0 $)" }
+    broken-alliance: { label: Alliance rompue, hint: "Saisissez 1 si le jeton Alliance que vous détenez montre sa face -10 $" }
+  tiebreakRule: |
+    En cas d'égalité, comparez dans l'ordre jusqu'à départager :
+
+    1. Ouvriers, mécas et bâtiments (nombre total)
+    2. Puissance
+    3. Popularité
+    4. Ressources contrôlées (pas contre l'Automa)
+    5. Territoires contrôlés
+    6. Étoiles posées
+
+play:
+  turn:
+    section: { title: Choisir une section, text: "Placez votre jeton Action sur une section de votre plateau Joueur **différente** de celle du tour précédent (Rusviet peut rester ; une carte Usine compte comme 5e section). Ne faire aucune action est permis, mais le jeton doit bouger." }
+    top: { title: Action du haut (facultative), text: "Payez le coût rouge visible, puis prenez autant du bénéfice vert que vous voulez." }
+    bottom: { title: Action du bas (facultative), text: "Puis l'action du bas de la même section. Annoncez-la : vous et vos deux voisins gagnez le bonus permanent de recrue correspondant. Prenez ses pièces. Le joueur suivant peut commencer pendant ce temps." }
+    objective: { title: Objectif et étoiles, text: "Avant ou après une action (pas pendant), vous pouvez révéler un objectif rempli. Posez une étoile dès qu'un but de la piste de Triomphe est atteint. La 6e étoile termine aussitôt la partie." }
+    automa: { title: Tour de l'Automa, text: "Tirez une carte Automa dans l'onglet *Solo* et suivez le plan actif : un déplacement, ses gains, votre bonus de recrue, puis la piste d'étoiles." }
+    mad-tesla: { title: Tesla le fou, text: "Avec le module Tesla le fou, il joue en dernier : lancez le dé bleu et déplacez-le comme l'indique la tuile Tesla le fou ; si cela ne déclenche pas de combat, relancez et déplacez-le une fois de plus." }
+  actions:
+    move: { title: Déplacement, tag: Haut, text: "Déplacez jusqu'à 2 unités différentes d'1 territoire chacune (pas à travers les rivières ni sur les lacs par défaut ; les tunnels sont adjacents entre eux), ou gagnez 1 $. Entrer sur des unités de combat adverses arrête le déplacement et déclenche un combat." }
+    bolster: { title: Renforcement, tag: Haut, text: "Payez le coût et gagnez de la puissance (2 au départ) ou des cartes Combat. Avec le Monument, aussi +1 popularité." }
+    trade: { title: Commerce, tag: Haut, text: "Payez le coût et gagnez 2 ressources au choix sur un territoire que vous contrôlez avec un ouvrier, ou +1 popularité. Avec l'Armurerie, aussi +1 puissance." }
+    produce: { title: Production, tag: Haut, text: "Payez les coûts visibles, choisissez jusqu'à 2 territoires que vous contrôlez : chaque ouvrier y produit 1 ressource (un village produit un ouvrier). Le Moulin compte comme un ouvrier sur un territoire supplémentaire." }
+    upgrade: { title: Amélioration, tag: Bas, text: "Payez du pétrole, puis déplacez un cube d'une case verte vers une case rouge à crochets." }
+    deploy: { title: Déploiement, tag: Bas, text: "Payez du métal, posez un méca sur un territoire que vous contrôlez avec un ouvrier (pas un lac). Sa capacité s'applique désormais à tous vos mécas et à votre personnage." }
+    build: { title: Construction, tag: Bas, text: "Payez du bois, posez un bâtiment sur un territoire que vous contrôlez avec un ouvrier (un par territoire, pas sur les lacs). Il débloque le bonus de l'action du haut située au-dessus." }
+    enlist: { title: Recrutement, tag: Bas, text: "Payez de la nourriture, prenez une recrue d'une section, posez-la sur un bonus unique libre de votre plateau Faction et gagnez ce bonus." }
+    combat: { title: Combat, tag: Après un déplacement, text: "Chacun règle son cadran de puissance (7 max, pas plus que sa puissance) et glisse jusqu'à 1 carte Combat par unité de combat. Le plus haut total gagne, l'attaquant gagne les égalités ; chacun paie son cadran. Le perdant retourne à sa base et pioche une carte s'il a montré de la puissance." }
+    encounter: { title: Rencontre, tag: Après un déplacement, text: "Votre personnage s'arrête sur un jeton Rencontre ; après les combats, prenez le jeton, piochez une carte et choisissez 1 option (payez son coût)." }
+    factory: { title: Carte Usine, tag: Après un déplacement, text: "La première fois que votre personnage finit un déplacement sur l'Usine, choisissez 1 des cartes Usine restantes. Elle devient une 5e section ; son déplacement déplace 1 unité jusqu'à 2 fois." }
+    airship: { title: Dirigeable, tag: Déplacement, text: "Votre dirigeable est une unité que vous déplacez avec une action Déplacement, jusqu'à la portée de la tuile passive, sans tenir compte des rivières ni des lacs. Il ne contrôle jamais de territoire et n'entre ni dans les bases ni dans les tunnels." }
+
+automa:
+  name: Automa
+  intro: >
+    Chaque carte porte deux plans : utilisez le **Plan I** jusqu'à ce que la piste d'étoiles atteigne la case du plan
+    II, puis le **Plan II** jusqu'à la fin ; à ce moment, appuyez sur *Recommencer* pour remélanger toutes les cartes.
+    Dans une ligne de déplacement, essayez chaque option de gauche à droite et faites seulement la première valide ;
+    les parties « (Crimée : …) » ne s'appliquent que si l'Automa joue cette faction. « Déploiement » signifie son
+    personnage s'il est encore sur son plateau, sinon un méca, sur sa base. Pour un combat, tirez une nouvelle carte et
+    n'utilisez que sa ligne **Combat** ; la ligne **Ressources** de la dernière carte tirée pour un tour indique
+    combien de ressources poser sur un territoire que vous lui prenez. Piste d'étoiles : avancez le cube d'une case
+    sauf indication contraire. L'Autometta passe son tour quand le plan actif l'indique.
+  cards:
+    card-1:
+      title: "Carte Automa 1"
+      text: |
+        **Plan I** · Déplacement: (Nordique: déplacer un ouvrier) / rencontre ou Usine / déplacer le personnage · Gains: +1 puissance, 1 ouvrier · Votre bonus de recrue: puissance
+
+        **Plan II** · Déplacement: déplacer un ouvrier · Gains: +4 puissance · Votre bonus de recrue: puissance
+
+        **Combat**: puissance 0–7 → 6, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-2:
+      title: "Carte Automa 2"
+      text: |
+        **Plan I** · Déplacement: (Polania: rencontre ou Usine) / déplacer un ouvrier · Gains: 1 $ (Crimée: +1 $)
+
+        **Plan II** · Déplacement: (Polania: rencontre ou Usine) / déplacer un ouvrier · Gains: 1 carte Combat, déploiement (Crimée: +1 $) · Votre bonus de recrue: pièce
+
+        **Combat**: puissance 0–7 → 5, 8–13 → 6, 14+ → 7; 2 cartes Combat · **Ressources**: 2 · Piste d'étoiles: avancer
+    card-3:
+      title: "Carte Automa 3"
+      text: |
+        **Plan I** · Déplacement: déplacer un ouvrier · Gains: +3 puissance
+
+        **Plan II** · Déplacement: déplacer un ouvrier · Gains: +2 puissance, 1 ouvrier · Votre bonus de recrue: popularité
+
+        **Combat**: puissance 0–7 → 3, 8–13 → 7, 14+ → 7; aucune carte Combat · **Ressources**: 0 · Piste d'étoiles: avancer
+    card-4:
+      title: "Carte Automa 4"
+      text: |
+        **Plan I** · L'Autometta passe ce tour · Déplacement: déplacer un ouvrier · Gains: 1 carte Combat (Crimée: +1 $) · Votre bonus de recrue: carte Combat
+
+        **Plan II** · L'Autometta passe ce tour · Déplacement: déplacer un ouvrier · Gains: 2 $ (Crimée: +1 $) · Votre bonus de recrue: puissance
+
+        **Combat**: puissance 0–7 → 0, 8–13 → 1, 14+ → 2; 1 carte Combat · **Ressources**: 0 · Piste d'étoiles: **ne pas avancer**
+    card-5:
+      title: "Carte Automa 5"
+      text: |
+        **Plan I** · Déplacement: déplacer un ouvrier · Gains: 1 ouvrier, 1 $ · Votre bonus de recrue: pièce
+
+        **Plan II** · Déplacement: déplacer un méca · Gains: +4 puissance, 1 ouvrier · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 2, 8–13 → 4, 14+ → 7; 1 carte Combat · **Ressources**: 4 · Piste d'étoiles: avancer
+    card-5-ifa:
+      title: "Carte Automa 5 (Conquérants du lointain)"
+      text: |
+        **Plan I** · Déplacement: (Albion: rencontre ou Usine) / déplacer un ouvrier · Gains: 1 ouvrier, 1 $ (Togawa: + déploiement) · Votre bonus de recrue: pièce
+
+        **Plan II** · Déplacement: déplacer un méca · Gains: +4 puissance, 1 ouvrier · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 2, 8–13 → 4, 14+ → 7; 1 carte Combat · **Ressources**: 4 · Piste d'étoiles: avancer
+    card-6:
+      title: "Carte Automa 6"
+      text: |
+        **Plan I** · Déplacement: déplacer un ouvrier · Gains: +2 puissance
+
+        **Plan II** · Déplacement: déplacer un méca · Gains: +2 puissance, déploiement (Crimée: +1 $) · Votre bonus de recrue: puissance
+
+        **Combat**: puissance 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 0 · Piste d'étoiles: avancer
+    card-7:
+      title: "Carte Automa 7"
+      text: |
+        **Plan I** · L'Autometta passe ce tour · Déplacement: (Crimée: attaquer une unité de combat si puissance ≥ 5) / déplacer un ouvrier · Gains: 1 $, 1 ouvrier · Votre bonus de recrue: popularité
+
+        **Plan II** · L'Autometta passe ce tour · Déplacement: (Crimée: attaquer une unité de combat si puissance ≥ 5) / déplacer un méca · Gains: déploiement, 1 carte Combat (Rusviet: + déploiement) · Votre bonus de recrue: pièce
+
+        **Combat**: puissance 0–7 → 5, 8–13 → 7, 14+ → 7; aucune carte Combat · **Ressources**: 2 · Piste d'étoiles: avancer
+    card-8:
+      title: "Carte Automa 8"
+      text: |
+        **Plan I** · L'Autometta passe ce tour · Déplacement: déplacer un méca / déplacer un ouvrier · Gains: déploiement (Rusviet: + déploiement)
+
+        **Plan II** · L'Autometta passe ce tour · Déplacement: déplacer un méca · Gains: 1 $, déploiement (Crimée: +1 puissance) · Votre bonus de recrue: pièce
+
+        **Combat**: puissance 0–7 → 0, 8–13 → 5, 14+ → 7; 2 cartes Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-8-ifa:
+      title: "Carte Automa 8 (Conquérants du lointain)"
+      text: |
+        **Plan I** · L'Autometta passe ce tour · Déplacement: (Togawa: rencontre ou Usine) / déplacer un méca / déplacer un ouvrier · Gains: déploiement (Rusviet: + déploiement)
+
+        **Plan II** · L'Autometta passe ce tour · Déplacement: (Togawa: rencontre ou Usine) / déplacer un méca · Gains: 1 $, déploiement (Crimée: +1 puissance) · Votre bonus de recrue: pièce
+
+        **Combat**: puissance 0–7 → 0, 8–13 → 5, 14+ → 7; 2 cartes Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-9:
+      title: "Carte Automa 9"
+      text: |
+        **Plan I** · Déplacement: (Polania: rencontre ou Usine) / déplacer un méca / déplacer un ouvrier · Gains: 1 ouvrier, déploiement · Votre bonus de recrue: popularité
+
+        **Plan II** · Déplacement: (Polania: rencontre ou Usine) / déplacer un méca · Gains: +3 puissance, 1 ouvrier · Votre bonus de recrue: popularité
+
+        **Combat**: puissance 0–7 → 4, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 3 · Piste d'étoiles: avancer
+    card-10:
+      title: "Carte Automa 10"
+      text: |
+        **Plan I** · Déplacement: déplacer un méca / déplacer un ouvrier · Gains: déploiement, +2 puissance
+
+        **Plan II** · Déplacement: déplacer un méca · Gains: déploiement, 2 $
+
+        **Combat**: puissance 0–7 → 0, 8–13 → 0, 14+ → 0; 1 carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-11:
+      title: "Carte Automa 11"
+      text: |
+        **Plan I** · Déplacement: déplacer un méca / rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 1 $ (Rusviet: +1 ouvrier)
+
+        **Plan II** · Déplacement: (Nordique: déplacer un ouvrier) / rencontre ou Usine / déplacer le personnage · Gains: +3 puissance, 1 ouvrier · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 6, 8–13 → 7, 14+ → 7; 2 cartes Combat · **Ressources**: 0 · Piste d'étoiles: avancer
+    card-12:
+      title: "Carte Automa 12"
+      text: |
+        **Plan I** · Déplacement: (Nordique: déplacer un ouvrier) / déplacer un méca · Gains: +4 puissance
+
+        **Plan II** · Déplacement: (Nordique: déplacer un ouvrier) / déplacer un méca · Gains: 1 carte Combat, 1 $, déploiement · Votre bonus de recrue: puissance
+
+        **Combat**: puissance 0–7 → 4, 8–13 → 5, 14+ → 7; 2 cartes Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-13:
+      title: "Carte Automa 13"
+      text: |
+        **Plan I** · Déplacement: (Crimée: attaquer une unité de combat si puissance ≥ 4) / rencontre ou Usine / déplacer le personnage · Gains: 1 $
+
+        **Plan II** · Déplacement: (Crimée: attaquer une unité de combat si puissance ≥ 5) / rencontre ou Usine / déplacer le personnage · Gains: 1 carte Combat, 2 $ · Votre bonus de recrue: pièce
+
+        **Combat**: puissance 0–7 → 3, 8–13 → 5, 14+ → 7; 3 cartes Combat · **Ressources**: 0 · Piste d'étoiles: avancer
+    card-14:
+      title: "Carte Automa 14"
+      text: |
+        **Plan I** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 1 carte Combat · Votre bonus de recrue: carte Combat
+
+        **Plan II** · Déplacement: attaquer une unité de combat si puissance ≥ 7 / attaquer un ouvrier / déplacer un méca · Gains: +3 puissance · Votre bonus de recrue: popularité
+
+        **Combat**: puissance 0–7 → 1, 8–13 → 1, 14+ → 1; 1 carte Combat · **Ressources**: 0 · Piste d'étoiles: avancer
+    card-15:
+      title: "Carte Automa 15"
+      text: |
+        **Plan I** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: +3 puissance, 1 $ · Votre bonus de recrue: pièce
+
+        **Plan II** · Déplacement: attaquer une unité de combat si puissance ≥ 1 / attaquer un ouvrier / rencontre ou Usine / déplacer le personnage · Gains: 1 $ (Crimée: +1 $) · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 7, 8–13 → 7, 14+ → 7; aucune carte Combat · **Ressources**: 2 · Piste d'étoiles: **ne pas avancer**
+    card-16:
+      title: "Carte Automa 16"
+      text: |
+        **Plan I** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: déploiement
+
+        **Plan II** · Déplacement: attaquer une unité de combat si puissance ≥ 5 / attaquer un ouvrier / déplacer un méca · Gains: déploiement, 1 $ (Crimée: +1 puissance)
+
+        **Combat**: puissance 0–7 → 5, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 4 · Piste d'étoiles: avancer
+    card-17:
+      title: "Carte Automa 17"
+      text: |
+        **Plan I** · L'Autometta passe ce tour · Déplacement: attaquer une unité de combat si puissance ≥ 6 / attaquer un ouvrier / déplacer un ouvrier · Gains: 2 $ · Votre bonus de recrue: puissance
+
+        **Plan II** · L'Autometta passe ce tour · Déplacement: attaquer une unité de combat si puissance ≥ 8 / déplacer un ouvrier · Gains: 1 $, 1 ouvrier (Crimée: +1 $) · Votre bonus de recrue: popularité
+
+        **Combat**: puissance 0–7 → 7, 8–13 → 7, 14+ → 7; 2 cartes Combat · **Ressources**: 2 · Piste d'étoiles: **ne pas avancer**
+    card-18:
+      title: "Carte Automa 18"
+      text: |
+        **Plan I** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 1 $
+
+        **Plan II** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 2 $
+
+        **Combat**: puissance 0–7 → 1, 8–13 → 1, 14+ → 7; aucune carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-18-ifa:
+      title: "Carte Automa 18 (Conquérants du lointain)"
+      text: |
+        **Plan I** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 1 $ (Albion: +1 ouvrier)
+
+        **Plan II** · Déplacement: rencontre ou Usine / déplacer le personnage · Gains: 1 ouvrier, 2 $ (Albion: + déploiement)
+
+        **Combat**: puissance 0–7 → 1, 8–13 → 1, 14+ → 7; aucune carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-19:
+      title: "Carte Automa 19"
+      text: |
+        **Plan I** · Déplacement: attaquer un ouvrier / déplacer un ouvrier · Gains: 1 ouvrier
+
+        **Plan II** · Déplacement: attaquer un ouvrier / déplacer un ouvrier · Gains: +3 puissance, 1 $ · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer
+    card-19-ifa:
+      title: "Carte Automa 19 (Conquérants du lointain)"
+      text: |
+        **Plan I** · Déplacement: attaquer un ouvrier / déplacer un ouvrier · Gains: 1 ouvrier
+
+        **Plan II** · Déplacement: (Albion: rencontre ou Usine) / attaquer un ouvrier / déplacer un ouvrier · Gains: +3 puissance, 1 $ · Votre bonus de recrue: carte Combat
+
+        **Combat**: puissance 0–7 → 7, 8–13 → 7, 14+ → 7; 1 carte Combat · **Ressources**: 1 · Piste d'étoiles: avancer

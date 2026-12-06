@@ -1,0 +1,8 @@
+# Deutsche Übersetzung: modules/mad-tesla/setup.yml
+steps:
+  mad-tesla:
+    title: "Wahnsinniger Tesla"
+    text: |
+      - Stelle die Tesla-Figur auf die Fabrik und wirf die obersten 2 Karten des Kampfstapels ab.
+      - Lege den Ansehensmarker einer nicht gespielten Fraktion auf Feld **16** der Machtleiste: Teslas Gesundheit.
+      - Lege das Plättchen des wahnsinnigen Tesla zwischen den letzten und den ersten Spieler, ausgerichtet wie der Plan, mit dem blauen und dem orangen Würfel. Er spielt immer als Letzter.

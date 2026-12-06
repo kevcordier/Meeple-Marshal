@@ -1,0 +1,5 @@
+# Deutsche Übersetzung: modules/mech-mods/setup.yml
+steps:
+  mech-mods:
+    title: "Mech-Mods"
+    text: "Nachdem Fraktionen und Spielertableaus verteilt sind, zieht jeder 4 zufällige Mech-Mods (Doppelte neu ziehen) und darf bis zu 2 davon auf Mech-Fähigkeiten seines Fraktionstableaus legen. Wirf die übrigen ab."

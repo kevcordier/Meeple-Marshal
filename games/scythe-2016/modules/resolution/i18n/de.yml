@@ -1,0 +1,8 @@
+# Deutsche Übersetzung: modules/resolution/setup.yml
+steps:
+  resolution:
+    title: "Resolutionsplättchen"
+    text: "Mische die Resolutionsplättchen, ziehe 1, lies es vor und lege es offen neben die Triumphleiste. Es ersetzt für alle das übliche Spielende."
+  resolution-solo:
+    title: "Resolutionskarte des Automa"
+    text: "Nimm die zum Plättchen passende Automa-Resolutionskarte: Sie nennt die Änderungen für den Automa, falls es welche gibt."

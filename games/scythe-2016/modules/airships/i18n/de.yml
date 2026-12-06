@@ -1,0 +1,8 @@
+# Deutsche Übersetzung: modules/airships/setup.yml
+steps:
+  airships:
+    title: "Luftschiffe"
+    text: "Jeder stellt das Luftschiff seiner Farbe auf seine Heimatbasis. Mische die roten (aggressiven) und grünen (passiven) Luftschiffplättchen getrennt, decke je 1 auf und lege sie neben den Begegnungsstapel: Alle Luftschiffe haben in dieser Partie beide Fähigkeiten."
+  airships-solo:
+    title: "Luftschiff des Automa"
+    text: "Ziehe oder wähle eine der Automa-Luftschiffkarten und nutze das passende aggressive Plättchen (der Automa ignoriert das passive, du nicht). Das Plättchen *Toll* wird gegen den Automa nicht unterstützt."

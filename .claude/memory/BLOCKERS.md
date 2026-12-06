@@ -433,3 +433,13 @@
 - Symptom: in the Automa panel, `**bold**` shows with its asterisks (Wingspan Pocket intro, reported by the user with a
   screenshot; also Arnak, Dune, Mage Knight texts). `AutomaPanel.svelte` and `RoundDrawPanel.svelte` print `intro` and
   card `text` as plain text with `white-space: pre-line`, so wrapped YAML lines also break mid-sentence.
+
+### BLK-046 — Scythe: score rates depend on another value (popularity tier)
+- Date: 2026-12-06
+- Domain: Catalogue (game format)
+- Status: open (worked around in data, no code change)
+- Symptom: Scythe pays stars, territories and resource pairs at $3/4/5, $2/3/4 and $1/2/3 depending on each player's
+  popularity (0–6 / 7–12 / 13–18). `score.yml` multipliers and tables read one category only, so the columns are
+  entered in coins and the hints give the rates. Also approximated: the Automa's Scheme I → II switch (physical,
+  restart the deck) and removing card 4 with both Fenris mod types (setup text says to skip it).
+  A generic "rate from another category" option would fix the scoring (orchestrator + ADR).

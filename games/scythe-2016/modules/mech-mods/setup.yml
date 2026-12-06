@@ -1,0 +1,7 @@
+# The Rise of Fenris Mech Mods module (non-campaign use).
+steps:
+  - id: mech-mods
+    title: Mech Mods
+    text: >
+      After factions and player mats are dealt, each player draws 4 Mech Mods at random (redraw duplicates) and may
+      place up to 2 of them over mech abilities of their faction mat. Discard the others.
