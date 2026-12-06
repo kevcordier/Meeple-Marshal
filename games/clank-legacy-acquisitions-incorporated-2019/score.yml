@@ -1,0 +1,13 @@
+# Points counted at the end of each game (rulebook page 12). Players knocked out without an Artifact or in
+# the Danger Zone score 0: leave all their columns empty.
+categories:
+  - { id: artifact, label: Artifact, hint: "Value of your Artifact. No Artifact (or knocked out in the Danger Zone): the whole score is 0" }
+  - { id: cards, label: Cards, hint: "Points in the top-right corner of every card you own: deck, hand and discard pile" }
+  - { id: mug, label: Mug, multiplier: 20, hint: "1 if you escaped to HQ with your Artifact: 20 points" }
+  - { id: tokens, label: Other tokens, hint: "Dragon eggs (3 each), Crown, Canoe (5) and any other token worth points" }
+  - { id: gold, label: Gold, hint: "1 point per Gold, Treasure tokens included (2 or 5 Gold)" }
+tiebreakers: [artifact]
+tiebreakRule: >
+  Among the tied players, the one holding the **most valuable Artifact** wins and becomes the franchise's
+  Most Valuable Employee.
+lowestWins: false

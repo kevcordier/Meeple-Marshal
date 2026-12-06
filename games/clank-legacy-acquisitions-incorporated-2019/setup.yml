@@ -1,0 +1,78 @@
+# Setup known before the campaign starts (rulebook pages 2-3). Steps revealed later (step 10, rule stickers,
+# Patron effects) are spoilers: the physical rulebook and the Book of Secrets tell you where they go.
+steps:
+  - id: prologue
+    title: 1. Prologue and Contracts
+    text: >
+      Find the current game on the **Mission Reports** sheet and read its **Prologue Passage** aloud from the
+      Book of Secrets. Follow it: it also says which side of the board (Overworld or Underworld) to use.
+      Lay any Contract cards (left over or just revealed) in a **Contracts row** above the board, read them
+      aloud and apply their start-of-game instructions.
+  - id: patron
+    title: 2. Patron
+    text: >
+      If the Prologue gave you a Patron card, read it aloud and put it in the Reserve. It may change these
+      setup steps.
+  - id: franchise-board
+    title: 3. Franchise Board
+    text: >
+      Place the Franchise Board below the game board. Its stickers (added over the campaign) may change
+      these setup steps too.
+  - id: bank
+    title: 4. Bank
+    text: >
+      Make a Bank with the Gold tokens (1, 5 and 10). Shuffle the **minor secrets** face down and add them
+      to the Bank (they do not go on the board).
+  - id: dragon-2
+    title: 5. Dragon Bag and Rage Track
+    text: >
+      Put every black cube in the Dragon Bag (24 at the start of the campaign). Dragon Marker on the
+      **third** space of the Rage Track.
+    when: { players: { max: 2 } }
+  - id: dragon-3
+    title: 5. Dragon Bag and Rage Track
+    text: >
+      Put every black cube in the Dragon Bag (24 at the start of the campaign). Dragon Marker on the
+      **second** space of the Rage Track.
+    when: { players: { min: 3, max: 3 } }
+  - id: dragon-4
+    title: 5. Dragon Bag and Rage Track
+    text: >
+      Put every black cube in the Dragon Bag (24 at the start of the campaign). Dragon Marker on the
+      **first** space of the Rage Track.
+    when: { players: { min: 4 } }
+  - id: reserve
+    title: 6. Reserve and Adventure Row
+    text: >
+      Reserve: the **Cultist** plus the Mercenary, Explore and Mysterious Tome piles. Shuffle the other cards
+      into the Adventure Deck and deal **6** face up as the Adventure Row. An **Event** or a card with a
+      **Dragon Attack** symbol cannot start in the Row: set it aside, deal a replacement, then shuffle the
+      set-aside cards back. Keep room for an Adventure discard pile.
+  - id: tokens
+    title: 7. Tokens on the boards
+    text: |
+      - One **Mug** token per player next to HQ.
+      - **Major secrets** shuffled face down, one on each major secret space; extras in the Bank, apart from
+        the minor secrets.
+      - **Mystic fruit** on their spaces, whole-fruit side up.
+      - **Artifacts** face up on the spaces showing their value; those without a space go back to the box.
+      - **Market items** in the Market Area of the Franchise Board.
+  - id: deck-boxes
+    title: 8. Deck boxes
+    text: >
+      Each player takes a deck box (the same one all campaign; in the first game, write your character's name
+      on it). Take its **30 Clank! cubes** as your supply, put your colour disc on a figure and stand it on
+      **HQ**. Shuffle your **10-card starting deck**: 6 Burgle, 2 Stumble, 1 Sidestep, 1 Scramble.
+  - id: first-player
+    title: 9. First player and starting Clank!
+    text: >
+      Pick the first player at random; play goes clockwise. Starting Clank! in the Clank! Area: first player
+      **3**, second **2**, third **1**, fourth **0**.
+  - id: hidden-step
+    title: 10. To be revealed
+    text: This step is unlocked during the campaign. Follow your rulebook once it is filled in.
+  - id: hands
+    title: 11. Opening hands
+    text: >
+      Everyone draws **5 cards**. If any card in the Adventure Row has **Arrive** text, resolve it before the
+      first turn. The first player starts.

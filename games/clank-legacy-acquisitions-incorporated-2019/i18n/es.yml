@@ -1,0 +1,57 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Clank! Legacy: Acquisitions Incorporated"
+description: >
+  Uníos a una franquicia de Acquisitions Incorporated: colaos en la guarida del dragón, haceos con un artefacto
+  y volved a la sede antes de que Malathrex note el ruido que hacéis. Una carrera de construcción de mazos por
+  una mazmorra, jugada como campaña legacy de al menos 10 partidas en la que contratos, pegatinas y un libro
+  de secretos cambian vuestro ejemplar para siempre. De Andy Clautice y Paul Dennen (Dire Wolf, 2019).
+
+setup:
+  steps:
+    prologue: { title: 1. Prólogo y Contratos, text: "Buscad la partida actual en la hoja de **Informes de misión** y leed en voz alta su **Pasaje de prólogo** del Libro de los secretos. Seguidlo: también indica qué cara del tablero (Superficie o Inframundo) usar. Colocad las cartas de Contrato que haya (sobrantes o recién reveladas) en una **fila de Contratos** encima del tablero, leedlas y aplicad sus instrucciones de inicio de partida." }
+    patron: { title: 2. Mecenas, text: "Si el prólogo os ha dado una carta de Mecenas, leedla en voz alta y ponedla en la Reserva. Puede modificar estos pasos de preparación." }
+    franchise-board: { title: 3. Tablero de franquicia, text: "Colocad el tablero de franquicia debajo del tablero de juego. Sus pegatinas (añadidas durante la campaña) también pueden modificar la preparación." }
+    bank: { title: 4. Banco, text: "Formad un Banco con las fichas de Oro (1, 5 y 10). Barajad los **secretos menores** bocabajo y añadidlos al Banco (no van al tablero)." }
+    dragon-2: { title: 5. Bolsa del dragón y marcador de Furia, text: "Meted todos los cubos negros en la bolsa del dragón (24 al inicio de la campaña). Marcador del Dragón en la **tercera** casilla del marcador de Furia." }
+    dragon-3: { title: 5. Bolsa del dragón y marcador de Furia, text: "Meted todos los cubos negros en la bolsa del dragón (24 al inicio de la campaña). Marcador del Dragón en la **segunda** casilla del marcador de Furia." }
+    dragon-4: { title: 5. Bolsa del dragón y marcador de Furia, text: "Meted todos los cubos negros en la bolsa del dragón (24 al inicio de la campaña). Marcador del Dragón en la **primera** casilla del marcador de Furia." }
+    reserve: { title: 6. Reserva y fila de Aventura, text: "Reserva: el **Cultista** y los montones de Mercenario, Explorar y Tomo misterioso. Barajad el resto de cartas para formar el mazo de Aventura y revelad **6** bocarriba como fila de Aventura. Un **Evento** o una carta con el símbolo de **Ataque del dragón** no puede empezar en la fila: apartadla, sustituidla y luego volved a barajar las apartadas. Dejad sitio para un descarte de Aventura." }
+    tokens: { title: 7. Fichas en los tableros, text: "- Una ficha de **Jarra** por jugador junto a la sede.\n- **Secretos mayores** barajados bocabajo, uno en cada casilla de secreto mayor; los sobrantes al Banco, aparte de los menores.\n- **Frutas místicas** en sus casillas, con la fruta entera bocarriba.\n- **Artefactos** bocarriba en las casillas con su valor; los que no tienen casilla vuelven a la caja.\n- **Objetos del mercado** en la zona de Mercado del tablero de franquicia.\n" }
+    deck-boxes: { title: 8. Cajas de mazo, text: "Cada jugador toma una caja de mazo (la misma toda la campaña; en la primera partida, escribid en ella el nombre de vuestro personaje). Tomad sus **30 cubos de Clank!** como reserva personal, poned vuestro disco de color en una figura y colocadla en la **sede**. Barajad vuestro **mazo inicial de 10 cartas**: 6 Robo, 2 Tropiezo, 1 Esquiva, 1 Carrerilla." }
+    first-player: { title: 9. Jugador inicial y Clank! inicial, text: "Elegid al jugador inicial al azar; se juega en sentido horario. Clank! inicial en la zona de Clank!: primer jugador **3**, segundo **2**, tercero **1**, cuarto **0**." }
+    hidden-step: { title: 10. Por revelar, text: "Este paso se desbloquea durante la campaña. Seguid vuestro reglamento cuando esté completado." }
+    hands: { title: 11. Manos iniciales, text: "Todos roban **5 cartas**. Si alguna carta de la fila de Aventura tiene texto de **Llegada**, resolvedlo antes del primer turno. Empieza el jugador inicial." }
+
+score:
+  categories:
+    artifact: { label: Artefacto, hint: "Valor de tu artefacto. Sin artefacto (o noqueado en la Zona de peligro): puntuación total 0" }
+    cards: { label: Cartas, hint: "Puntos de la esquina superior derecha de todas tus cartas: mazo, mano y descarte" }
+    mug: { label: Jarra, hint: "1 si escapaste a la sede con tu artefacto: 20 puntos" }
+    tokens: { label: Otras fichas, hint: "Huevos de dragón (3 cada uno), Corona, Canoa (5) y cualquier otra ficha que dé puntos" }
+    gold: { label: Oro, hint: "1 punto por Oro, fichas de Tesoro incluidas (2 o 5 de Oro)" }
+  tiebreakRule: >
+    Entre los jugadores empatados, gana quien tenga el **artefacto más valioso**, que se convierte en el
+    Empleado más valioso de la franquicia.
+
+play:
+  turn:
+    play-cards: { title: 1. Juega tus 5 cartas, text: "Juega **todas** tus cartas, en el orden que quieras. Habilidad, Espadas y Botas se suman y pueden repartirse entre varias acciones; lo que no gastes al final del turno se pierde. Haz las acciones de abajo tantas veces como puedas pagarlas, entre cartas o al final." }
+    contracts: { title: 2. Resolver Contratos, text: "Aplica cualquier Contrato cuyas condiciones de fin de turno hayas cumplido." }
+    new-hand: { title: 3. Descartar y robar, text: "Pon tu zona de juego bocarriba en tu descarte y roba **5** cartas nuevas (mazo vacío: baraja tu descarte)." }
+    refill: { title: 4. Rellenar la fila de Aventura, text: "Vuelve a dejarla en **6** cartas. Un **Evento** se resuelve al momento, se descarta y se reemplaza. Mazo de Aventura vacío: baraja el descarte de Aventura." }
+    dragon: { title: 5. ¿Ataque del dragón?, text: "Si una carta **recién revelada** muestra el símbolo de Ataque del dragón, Malathrex ataca **una vez** (ver Ataque del dragón abajo)." }
+    off-the-clock: { title: Fuera de servicio, text: "Quienes han escapado o han sido noqueados ya no juegan. En su turno, vaciad la zona de Clank! en la bolsa del dragón y sacad exactamente **4** cubos (**6** a 2 jugadores), sin tener en cuenta la Furia ni las cartas de Peligro. La partida termina cuando todos están fuera de servicio." }
+  actions:
+    acquire: { title: Adquirir una carta, tag: Habilidad, text: "Paga el coste de Habilidad (abajo a la derecha) de una carta con **estandarte azul** de la fila de Aventura o con **estandarte amarillo** de la Reserva; va a tu descarte. El hueco no se rellena hasta el final del turno." }
+    fight: { title: Luchar contra un monstruo, tag: Espadas, text: "Paga el coste en Espadas de un monstruo con **estandarte rojo** de la fila: obtén su recompensa de DERROTA y luego va al descarte de Aventura. El **Cultista** de la Reserva se queda y se puede combatir una y otra vez." }
+    move: { title: Movimiento, tag: Botas, text: "1 Bota por camino. Huellas: 2 o 3 Botas. Iconos de monstruo: 1 daño cada uno, salvo que gastes 1 Espada por icono. Icono de canoa: hace falta una Canoa. Caminos en flecha: un solo sentido. Los caminos que no llevan a ninguna parte aún no se pueden usar.\n" }
+    forest: { title: Bosques, tag: Botas, text: "Entrar en un Bosque te agota: no puedes gastar más Botas en Movimiento este turno (el Teletransporte sigue funcionando y las Botas aún pueden pagar otras cosas)." }
+    coach: { title: Contratar un carruaje, tag: Tablero, text: "En una casilla de Carruaje: 1 Bota más el Oro que muestran **las dos** casillas de Carruaje, de salida y de destino, para saltar a cualquier otra casilla de Carruaje." }
+    market: { title: Comprar en un mercado, tag: Tablero, text: "En una casilla de Pueblo, compra un objeto del Mercado por **7 de Oro**. Como máximo uno de cada tipo." }
+    artifact: { title: Tomar un artefacto, tag: Tablero, text: "En cualquier momento mientras estés en su casilla (no hace falta al llegar). Un artefacto por jugador, sin cambiarlo. **Furia +1**. La sede está cerrada para ti hasta que tengas uno." }
+    rewards: { title: Recompensas de casillas, tag: Tablero, text: "Secreto menor (al azar, del Banco), secreto mayor (solo el de la casilla), fruta mística, robar carta, Oro o curación: una vez por casilla y turno. Un **Punto de ruta** numerado pausa el turno para leer ese Pasaje." }
+    clank: { title: Clank!, tag: Dragón, text: "+Clank!: pon tantos cubos tuyos en la zona de Clank! (ninguno si tu reserva está vacía). −Clank!: recupera los tuyos, ahora o más tarde en el turno; lo que sobre se pierde al final del turno." }
+    dragon-attack: { title: Ataque del dragón, tag: Dragón, text: "Vacía la zona de Clank! en la bolsa del dragón, agítala y saca tantos cubos como indique la Furia, **+1 por carta de Peligro** en la fila. Los cubos negros se apartan; cada cubo de color es 1 daño para su dueño. Bolsa vacía tras un ataque: la partida termina y quienes sigan dentro quedan noqueados." }
+    rage: { title: Furia, tag: Dragón, text: "El marcador del Dragón sube 1 casilla por cada artefacto tomado y cada **Huevo de dragón dorado** encontrado." }
+    health: { title: Daño y K.O., tag: Salud, text: "El daño llena tu medidor de Salud desde abajo (con los cubos sacados, si no de tu reserva). Curar devuelve un cubo a tu reserva. Un medidor **lleno** te deja noqueado: sin artefacto, o en la Zona de peligro, puntúas 0." }
+    escape: { title: Escapar, tag: Final, text: "Llega a la sede con un artefacto: termina tu turno y, antes de rellenar la fila, retira tu figura y todos tus cubos de Clank!, y toma una **Jarra** (20 puntos)." }

@@ -1,0 +1,57 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Clank! Legacy: Acquisitions Incorporated"
+description: >
+  Werdet Teil einer Filiale von Acquisitions Incorporated: Schleicht in den Hort des Drachen, schnappt euch ein
+  Artefakt und kehrt ins Hauptquartier zurück, bevor Malathrex euren Lärm bemerkt. Ein Deckbau-Wettlauf durch
+  einen Dungeon, gespielt als Legacy-Kampagne aus mindestens 10 Partien, in der Aufträge, Aufkleber und ein
+  Buch der Geheimnisse euer Exemplar dauerhaft verändern. Von Andy Clautice und Paul Dennen (Dire Wolf, 2019).
+
+setup:
+  steps:
+    prologue: { title: 1. Prolog und Aufträge, text: "Sucht die aktuelle Partie auf dem Bogen der **Einsatzberichte** und lest ihre **Prolog-Passage** aus dem Buch der Geheimnisse laut vor. Befolgt sie: Sie nennt auch die Spielplanseite (Oberwelt oder Unterwelt). Legt vorhandene Auftragskarten (übrig gebliebene oder gerade aufgedeckte) als **Auftragsreihe** über den Spielplan, lest sie vor und führt ihre Anweisungen für den Spielbeginn aus." }
+    patron: { title: 2. Gönner, text: "Hat euch der Prolog eine Gönnerkarte gegeben, lest sie laut vor und legt sie in den Vorrat. Sie kann diese Aufbauschritte ändern." }
+    franchise-board: { title: 3. Filialtafel, text: "Legt die Filialtafel unter den Spielplan. Ihre Aufkleber (im Lauf der Kampagne hinzugefügt) können den Aufbau ebenfalls ändern." }
+    bank: { title: 4. Bank, text: "Bildet eine Bank aus den Goldmarkern (1, 5 und 10). Mischt die **kleinen Geheimnisse** verdeckt und legt sie zur Bank (sie kommen nicht auf den Spielplan)." }
+    dragon-2: { title: 5. Drachenbeutel und Zornleiste, text: "Legt alle schwarzen Würfel in den Drachenbeutel (24 zu Beginn der Kampagne). Drachenmarker auf das **dritte** Feld der Zornleiste." }
+    dragon-3: { title: 5. Drachenbeutel und Zornleiste, text: "Legt alle schwarzen Würfel in den Drachenbeutel (24 zu Beginn der Kampagne). Drachenmarker auf das **zweite** Feld der Zornleiste." }
+    dragon-4: { title: 5. Drachenbeutel und Zornleiste, text: "Legt alle schwarzen Würfel in den Drachenbeutel (24 zu Beginn der Kampagne). Drachenmarker auf das **erste** Feld der Zornleiste." }
+    reserve: { title: 6. Vorrat und Abenteuerreihe, text: "Vorrat: der **Kultist** sowie die Stapel Söldner, Erkunden und Geheimnisvoller Foliant. Mischt die übrigen Karten zum Abenteuerstapel und legt **6** offen als Abenteuerreihe aus. Ein **Ereignis** oder eine Karte mit dem **Drachenangriff**-Symbol darf zu Beginn nicht ausliegen: Legt sie beiseite, ersetzt sie und mischt die beiseitegelegten Karten danach zurück. Lasst Platz für einen Abenteuer-Ablagestapel." }
+    tokens: { title: 7. Marker auf den Tafeln, text: "- Ein **Krug**-Marker pro Person neben dem Hauptquartier.\n- **Große Geheimnisse** verdeckt gemischt, eines auf jedes Feld für große Geheimnisse; der Rest zur Bank, getrennt von den kleinen.\n- **Mystische Früchte** auf ihre Felder, ganze Frucht nach oben.\n- **Artefakte** offen auf die Felder mit ihrem Wert; Artefakte ohne Feld zurück in die Schachtel.\n- **Marktwaren** in den Marktbereich der Filialtafel.\n" }
+    deck-boxes: { title: 8. Deckboxen, text: "Jede Person nimmt eine Deckbox (die ganze Kampagne dieselbe; schreibt in der ersten Partie den Namen eures Charakters darauf). Nehmt ihre **30 Clank!-Würfel** als eigenen Vorrat, steckt eure Farbscheibe an eine Figur und stellt sie ins **Hauptquartier**. Mischt euer **Startdeck aus 10 Karten**: 6 Einbruch, 2 Stolpern, 1 Ausweichen, 1 Flitzen." }
+    first-player: { title: 9. Startperson und Start-Clank!, text: "Bestimmt die Startperson zufällig; gespielt wird im Uhrzeigersinn. Start-Clank! im Clank!-Bereich: erste Person **3**, zweite **2**, dritte **1**, vierte **0**." }
+    hidden-step: { title: 10. Wird enthüllt, text: "Dieser Schritt wird im Lauf der Kampagne freigeschaltet. Folgt eurer Spielregel, sobald er ausgefüllt ist." }
+    hands: { title: 11. Starthand, text: "Alle ziehen **5 Karten**. Hat eine Karte der Abenteuerreihe einen **Ankunft**-Text, handelt ihn vor dem ersten Zug ab. Die Startperson beginnt." }
+
+score:
+  categories:
+    artifact: { label: Artefakt, hint: "Wert deines Artefakts. Kein Artefakt (oder in der Gefahrenzone k. o.): Gesamtwertung 0" }
+    cards: { label: Karten, hint: "Punkte oben rechts auf all deinen Karten: Deck, Hand und Ablagestapel" }
+    mug: { label: Krug, hint: "1, wenn du mit deinem Artefakt ins Hauptquartier entkommen bist: 20 Punkte" }
+    tokens: { label: Andere Marker, hint: "Dracheneier (je 3), Krone, Kanu (5) und alle anderen Marker mit Punkten" }
+    gold: { label: Gold, hint: "1 Punkt pro Gold, Schatzmarker eingeschlossen (2 oder 5 Gold)" }
+  tiebreakRule: >
+    Unter den Gleichstehenden gewinnt, wer das **wertvollste Artefakt** besitzt, und wird zum wertvollsten
+    Angestellten der Filiale.
+
+play:
+  turn:
+    play-cards: { title: 1. Spiele deine 5 Karten, text: "Spiele **alle** Handkarten in beliebiger Reihenfolge. Geschick, Schwerter und Stiefel summieren sich und lassen sich auf mehrere Aktionen verteilen; was am Zugende übrig ist, verfällt. Führe die Aktionen unten so oft aus, wie du sie bezahlen kannst, zwischen den Karten oder am Ende." }
+    contracts: { title: 2. Aufträge abhandeln, text: "Wende jeden Auftrag an, dessen Bedingungen für das Zugende du erfüllt hast." }
+    new-hand: { title: 3. Ablegen und nachziehen, text: "Lege deinen Spielbereich offen auf deinen Ablagestapel und ziehe **5** neue Karten (Deck leer: Ablagestapel mischen)." }
+    refill: { title: 4. Abenteuerreihe auffüllen, text: "Fülle sie auf **6** Karten auf. Ein **Ereignis** wird sofort abgehandelt, abgelegt und ersetzt. Abenteuerstapel leer: Abenteuer-Ablagestapel mischen." }
+    dragon: { title: 5. Drachenangriff?, text: "Zeigt eine **neu aufgedeckte** Karte das Drachenangriff-Symbol, greift Malathrex **einmal** an (siehe Drachenangriff unten)." }
+    off-the-clock: { title: Feierabend, text: "Entkommene oder k. o. gegangene Personen spielen nicht mehr. Stattdessen schüttet ihr in ihrem Zug den Clank!-Bereich in den Drachenbeutel und zieht genau **4** Würfel (**6** zu zweit), ohne Zornleiste und Gefahrenkarten. Die Partie endet, wenn alle Feierabend haben." }
+  actions:
+    acquire: { title: Karte erwerben, tag: Geschick, text: "Zahle die Geschickkosten (unten rechts) einer Karte mit **blauem Banner** aus der Abenteuerreihe oder mit **gelbem Banner** aus dem Vorrat; sie kommt auf deinen Ablagestapel. Die Lücke wird erst am Zugende gefüllt." }
+    fight: { title: Monster bekämpfen, tag: Schwerter, text: "Zahle die Schwertkosten eines Monsters mit **rotem Banner** in der Reihe: Erhalte seine BESIEGT-Belohnung, dann kommt es auf den Abenteuer-Ablagestapel. Der **Kultist** im Vorrat bleibt liegen und kann immer wieder bekämpft werden." }
+    move: { title: Bewegung, tag: Stiefel, text: "1 Stiefel pro Weg. Fußspuren: 2 oder 3 Stiefel. Monstersymbole: je 1 Schaden, außer du gibst 1 Schwert pro Symbol aus. Kanusymbol: nur mit Kanu. Pfeilwege: nur in eine Richtung. Wege ins Nichts sind vorerst nicht nutzbar.\n" }
+    forest: { title: Wälder, tag: Stiefel, text: "Betrittst du einen Wald, bist du erschöpft: keine Stiefel mehr für Bewegung in diesem Zug (Teleportation geht weiterhin, und Stiefel können noch anderes bezahlen)." }
+    coach: { title: Kutsche mieten, tag: Spielplan, text: "Auf einem Kutschenfeld: 1 Stiefel plus das Gold, das auf **beiden** Kutschenfeldern (Start und Ziel) steht, um zu einem beliebigen anderen Kutschenfeld zu springen." }
+    market: { title: Auf dem Markt kaufen, tag: Spielplan, text: "Auf einem Stadtfeld kaufst du eine Marktware für **7 Gold**. Höchstens eine Ware jeder Art." }
+    artifact: { title: Artefakt nehmen, tag: Spielplan, text: "Jederzeit, solange du auf seinem Feld stehst (nicht zwingend beim Betreten). Ein Artefakt pro Person, kein Tausch. **Zorn +1**. Ohne Artefakt ist dir das Hauptquartier versperrt." }
+    rewards: { title: Feldbelohnungen, tag: Spielplan, text: "Kleines Geheimnis (zufällig aus der Bank), großes Geheimnis (nur das auf dem Feld), mystische Frucht, Karte ziehen, Gold oder Heilung: einmal pro Feld und Zug. Ein nummerierter **Wegpunkt** unterbricht den Zug, um diese Passage vorzulesen." }
+    clank: { title: Clank!, tag: Drache, text: "+Clank!: Lege so viele deiner Würfel in den Clank!-Bereich (keine, wenn dein Vorrat leer ist). −Clank!: Nimm eigene zurück, jetzt oder später im Zug; ein Rest verfällt am Zugende." }
+    dragon-attack: { title: Drachenangriff, tag: Drache, text: "Schütte den Clank!-Bereich in den Drachenbeutel, schüttle und ziehe so viele Würfel, wie die Zornleiste zeigt, **+1 pro Gefahrenkarte** in der Reihe. Schwarze Würfel werden beiseitegelegt; jeder farbige Würfel ist 1 Schaden für seine Person. Beutel nach einem Angriff leer: Die Partie endet und alle noch Aktiven sind k. o." }
+    rage: { title: Zorn, tag: Drache, text: "Der Drachenmarker steigt um 1 Feld für jedes genommene Artefakt und jedes gefundene **Goldene Drachenei**." }
+    health: { title: Schaden und K. o., tag: Gesundheit, text: "Schaden füllt deine Lebensleiste von unten (mit den gezogenen Würfeln, sonst aus deinem Vorrat). Heilung gibt einen Würfel in deinen Vorrat zurück. Eine **volle** Leiste bedeutet k. o.: ohne Artefakt oder in der Gefahrenzone erhältst du 0 Punkte." }
+    escape: { title: Entkommen, tag: Ende, text: "Erreiche mit einem Artefakt das Hauptquartier: Beende deinen Zug, entferne dann vor dem Auffüllen der Reihe deine Figur und alle deine Clank!-Würfel und nimm einen **Krug** (20 Punkte)." }

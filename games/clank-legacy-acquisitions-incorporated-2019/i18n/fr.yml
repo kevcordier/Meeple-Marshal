@@ -1,0 +1,57 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "Clank! Legacy : Acquisitions Incorporated"
+description: >
+  Rejoignez une franchise d'Acquisitions Incorporated : faufilez-vous dans l'antre du dragon, emparez-vous d'un
+  artefact et revenez au siège avant que Malathrex ne remarque le bruit que vous faites. Une course de
+  deck-building dans un donjon, jouée en campagne legacy d'au moins 10 parties où contrats, autocollants et
+  livre des secrets transforment votre exemplaire pour de bon. De Andy Clautice et Paul Dennen (Dire Wolf, 2019).
+
+setup:
+  steps:
+    prologue: { title: 1. Prologue et Contrats, text: "Repérez la partie en cours sur la feuille des **Rapports de mission** et lisez à voix haute son **Passage de prologue** dans le Livre des secrets. Suivez-le : il indique aussi la face du plateau (Surface ou Profondeurs) à utiliser. Placez les éventuelles cartes Contrat (restantes ou tout juste révélées) en une **rangée des Contrats** au-dessus du plateau, lisez-les et appliquez leurs instructions de début de partie." }
+    patron: { title: 2. Mécène, text: "Si le prologue vous a donné une carte Mécène, lisez-la à voix haute et placez-la dans la Réserve. Elle peut modifier ces étapes de mise en place." }
+    franchise-board: { title: 3. Plateau Franchise, text: "Placez le plateau Franchise sous le plateau de jeu. Ses autocollants (ajoutés au fil de la campagne) peuvent eux aussi modifier la mise en place." }
+    bank: { title: 4. Banque, text: "Formez une Banque avec les jetons Or (1, 5 et 10). Mélangez les **secrets mineurs** face cachée et ajoutez-les à la Banque (ils ne vont pas sur le plateau)." }
+    dragon-2: { title: 5. Sac du dragon et piste de Rage, text: "Mettez tous les cubes noirs dans le sac du dragon (24 au début de la campagne). Marqueur Dragon sur la **troisième** case de la piste de Rage." }
+    dragon-3: { title: 5. Sac du dragon et piste de Rage, text: "Mettez tous les cubes noirs dans le sac du dragon (24 au début de la campagne). Marqueur Dragon sur la **deuxième** case de la piste de Rage." }
+    dragon-4: { title: 5. Sac du dragon et piste de Rage, text: "Mettez tous les cubes noirs dans le sac du dragon (24 au début de la campagne). Marqueur Dragon sur la **première** case de la piste de Rage." }
+    reserve: { title: 6. Réserve et rangée Aventure, text: "Réserve : le **Cultiste** et les piles Mercenaire, Exploration et Tome mystérieux. Mélangez les autres cartes pour former la pioche Aventure et révélez-en **6** face visible : la rangée Aventure. Un **Événement** ou une carte avec le symbole **Attaque du dragon** ne peut pas y figurer au départ : mettez-la de côté, remplacez-la, puis remélangez les cartes écartées. Gardez de la place pour une défausse Aventure." }
+    tokens: { title: 7. Jetons sur les plateaux, text: "- Un jeton **Chope** par joueur à côté du siège.\n- **Secrets majeurs** mélangés face cachée, un sur chaque case secret majeur ; les autres dans la Banque, à part des secrets mineurs.\n- **Fruits mystiques** sur leurs cases, face fruit entier visible.\n- **Artefacts** face visible sur les cases indiquant leur valeur ; ceux sans case retournent dans la boîte.\n- **Objets du marché** dans la zone Marché du plateau Franchise.\n" }
+    deck-boxes: { title: 8. Boîtes de deck, text: "Chaque joueur prend une boîte de deck (la même toute la campagne ; à la première partie, écrivez dessus le nom de votre personnage). Prenez ses **30 cubes Clank!** comme réserve personnelle, fixez votre disque de couleur sur une figurine et placez-la sur le **siège**. Mélangez votre **deck de départ de 10 cartes** : 6 Cambriolage, 2 Trébuchement, 1 Pas de côté, 1 Débandade." }
+    first-player: { title: 9. Premier joueur et Clank! de départ, text: "Tirez le premier joueur au hasard ; on joue dans le sens horaire. Clank! de départ dans la zone Clank! : premier joueur **3**, deuxième **2**, troisième **1**, quatrième **0**." }
+    hidden-step: { title: 10. À révéler, text: "Cette étape se débloque au cours de la campagne. Suivez votre livret de règles une fois complété." }
+    hands: { title: 11. Mains de départ, text: "Chacun pioche **5 cartes**. Si une carte de la rangée Aventure a un texte **Arrivée**, résolvez-le avant le premier tour. Le premier joueur commence." }
+
+score:
+  categories:
+    artifact: { label: Artefact, hint: "Valeur de votre artefact. Sans artefact (ou assommé dans la Zone de danger) : score total de 0" }
+    cards: { label: Cartes, hint: "Points en haut à droite de toutes vos cartes : deck, main et défausse" }
+    mug: { label: Chope, hint: "1 si vous êtes revenu au siège avec votre artefact : 20 points" }
+    tokens: { label: Autres jetons, hint: "Œufs de dragon (3 chacun), Couronne, Canoë (5) et tout autre jeton qui rapporte des points" }
+    gold: { label: Or, hint: "1 point par Or, jetons Trésor compris (2 ou 5 Or)" }
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui détient **l'artefact le plus précieux** l'emporte et devient
+    l'Employé le plus méritant de la franchise.
+
+play:
+  turn:
+    play-cards: { title: 1. Jouer vos 5 cartes, text: "Jouez **toutes** vos cartes, dans l'ordre de votre choix. Compétence, Épées et Bottes s'additionnent et se répartissent entre plusieurs actions ; ce qui n'est pas dépensé à la fin du tour est perdu. Faites les actions ci-dessous autant de fois que vous pouvez les payer, entre deux cartes ou à la fin." }
+    contracts: { title: 2. Résoudre les Contrats, text: "Appliquez tout Contrat dont vous avez rempli les conditions de fin de tour." }
+    new-hand: { title: 3. Défausser et piocher, text: "Placez votre zone de jeu face visible sur votre défausse et piochez **5** nouvelles cartes (deck vide : mélangez votre défausse)." }
+    refill: { title: 4. Compléter la rangée Aventure, text: "Remontez-la à **6** cartes. Un **Événement** est résolu aussitôt, défaussé et remplacé. Pioche Aventure vide : mélangez la défausse Aventure." }
+    dragon: { title: 5. Attaque du dragon ?, text: "Si une carte **tout juste révélée** montre le symbole Attaque du dragon, Malathrex attaque **une fois** (voir Attaque du dragon ci-dessous)." }
+    off-the-clock: { title: Hors service, text: "Les joueurs échappés ou assommés ne jouent plus. À leur tour, versez la zone Clank! dans le sac du dragon et tirez exactement **4** cubes (**6** à 2 joueurs), sans tenir compte de la piste de Rage ni des cartes Danger. La partie s'achève quand tous les joueurs sont hors service." }
+  actions:
+    acquire: { title: Acquérir une carte, tag: Compétence, text: "Payez le coût en Compétence (en bas à droite) d'une carte à **bandeau bleu** de la rangée Aventure ou à **bandeau jaune** de la Réserve ; elle va dans votre défausse. Le trou n'est comblé qu'à la fin du tour." }
+    fight: { title: Combattre un monstre, tag: Épées, text: "Payez le coût en Épées d'un monstre à **bandeau rouge** de la rangée : gagnez sa récompense VAINCU, puis il va dans la défausse Aventure. Le **Cultiste** de la Réserve reste et peut être combattu encore et encore." }
+    move: { title: Déplacement, tag: Bottes, text: "1 Botte par chemin. Empreintes : 2 ou 3 Bottes. Icônes Monstre : 1 dégât chacune, sauf si vous dépensez 1 Épée par icône. Icône Canoë : il faut un Canoë. Chemins en flèche : sens unique. Les chemins qui ne mènent nulle part sont inutilisables pour l'instant.\n" }
+    forest: { title: Forêts, tag: Bottes, text: "Entrer dans une Forêt vous épuise : plus de Bottes pour le Déplacement ce tour-ci (la Téléportation fonctionne toujours, et les Bottes peuvent encore payer autre chose)." }
+    coach: { title: Louer une diligence, tag: Plateau, text: "Sur une case Diligence : 1 Botte plus l'Or indiqué sur **les deux** cases Diligence, de départ et d'arrivée, pour sauter vers n'importe quelle autre case Diligence." }
+    market: { title: Acheter au marché, tag: Plateau, text: "Sur une case Ville, achetez un objet du Marché pour **7 Or**. Au plus un objet de chaque type." }
+    artifact: { title: Prendre un artefact, tag: Plateau, text: "À tout moment tant que vous êtes sur sa case (pas forcément en arrivant). Un artefact par joueur, sans échange possible. **Rage +1**. Le siège vous est fermé tant que vous n'en avez pas." }
+    rewards: { title: Récompenses des cases, tag: Plateau, text: "Secret mineur (au hasard, dans la Banque), secret majeur (seulement celui de la case), fruit mystique, pioche d'une carte, Or ou soin : une fois par case et par tour. Un **Point de passage** numéroté met le tour en pause pour lire ce Passage." }
+    clank: { title: Clank!, tag: Dragon, text: "+Clank! : placez autant de vos cubes dans la zone Clank! (aucun si votre réserve est vide). −Clank! : reprenez les vôtres, maintenant ou plus tard dans le tour ; le surplus est perdu en fin de tour." }
+    dragon-attack: { title: Attaque du dragon, tag: Dragon, text: "Versez la zone Clank! dans le sac du dragon, secouez et tirez autant de cubes que l'indique la piste de Rage, **+1 par carte Danger** de la rangée. Les cubes noirs sont mis de côté ; chaque cube de couleur inflige 1 dégât à son propriétaire. Sac vide après une attaque : la partie s'arrête et tous ceux encore en jeu sont assommés." }
+    rage: { title: Rage, tag: Dragon, text: "Le marqueur Dragon monte d'une case à chaque artefact pris et à chaque **Œuf de dragon d'or** trouvé." }
+    health: { title: Dégâts et K.-O., tag: Santé, text: "Les dégâts remplissent votre jauge de Santé par le bas (avec les cubes tirés, sinon ceux de votre réserve). Un soin rend un cube à votre réserve. Une jauge **pleine** vous assomme : sans artefact, ou dans la Zone de danger, vous marquez 0." }
+    escape: { title: S'échapper, tag: Fin, text: "Atteignez le siège avec un artefact : finissez votre tour, puis, avant de compléter la rangée, retirez votre figurine et tous vos cubes Clank!, et prenez une **Chope** (20 points)." }

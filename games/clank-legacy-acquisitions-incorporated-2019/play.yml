@@ -1,0 +1,113 @@
+# Game aids for the Play page. Spoiler-free: rules known before the campaign reveals anything.
+# No fixed number of rounds: players take turns until everyone is off the clock.
+rotateFirstPlayer: false
+
+turn:
+  - id: play-cards
+    title: 1. Play your 5 cards
+    text: >
+      Play **every** card in hand, in any order. Skill, Swords and Boots add up and can be split between
+      actions; whatever is unused at the end of the turn is lost. Take the actions below as often as you can
+      pay for them, between plays or at the end.
+  - id: contracts
+    title: 2. Resolve Contracts
+    text: Apply any Contract whose end-of-turn conditions you met.
+  - id: new-hand
+    title: 3. Discard and draw
+    text: >
+      Put your play area face up on your discard pile and draw **5** new cards (empty deck: shuffle your
+      discard pile).
+  - id: refill
+    title: 4. Refill the Adventure Row
+    text: >
+      Fill it back up to **6** cards. An **Event** is resolved at once, discarded, and replaced. Adventure Deck
+      empty: shuffle the Adventure discard pile.
+  - id: dragon
+    title: 5. Dragon Attack?
+    text: >
+      If a **newly revealed** card shows the Dragon Attack symbol, Malathrex attacks **once** (see Dragon
+      Attack below).
+  - id: off-the-clock
+    title: Off the clock
+    text: >
+      Escaped or knocked-out players skip their turns. Instead, on their turn, pour the Clank! Area into the
+      Dragon Bag and draw exactly **4** cubes (**6** with 2 players), ignoring the Rage Track and Danger cards.
+      The game ends once every player is off the clock.
+
+actions:
+  - id: acquire
+    title: Acquire a card
+    tag: Skill
+    text: >
+      Pay the Skill cost (lower right) of a **blue-banner** card in the Adventure Row or a **yellow-banner**
+      card in the Reserve; it goes to your discard pile. Do not refill the gap until the end of the turn.
+  - id: fight
+    title: Fight a monster
+    tag: Swords
+    text: >
+      Pay the Swords cost of a **red-banner** monster in the Row: gain its DEFEAT reward, then it goes to the
+      Adventure discard pile. The Reserve **Cultist** stays and can be fought again and again.
+  - id: move
+    title: Movement
+    tag: Boots
+    text: |
+      1 Boot per path. Footprints: 2 or 3 Boots. Monster icons: 1 damage each, unless you spend 1 Sword per icon.
+      Canoe icon: needs a Canoe. Arrow paths: one way only. Paths leading nowhere cannot be used yet.
+  - id: forest
+    title: Forests
+    tag: Boots
+    text: >
+      Entering a Forest exhausts you: no more Boots on Movement this turn (Teleport still works, and Boots
+      can still pay for other things).
+  - id: coach
+    title: Hire a Coach
+    tag: Board
+    text: >
+      On a Coach space: 1 Boot plus the Gold shown on **both** the departure and destination Coach spaces, to
+      jump to any other Coach space.
+  - id: market
+    title: Buy from a Market
+    tag: Board
+    text: On a Town space, buy a Market item for **7 Gold**. At most one item of each type.
+  - id: artifact
+    title: Take an Artifact
+    tag: Board
+    text: >
+      Any time you stand on its space (you need not take it on arrival). One Artifact per player, and you
+      cannot swap it. **Rage +1**. HQ is closed to you until you hold one.
+  - id: rewards
+    title: Space rewards
+    tag: Board
+    text: >
+      Minor secret (random, from the Bank), major secret (the one on the space only), mystic fruit, card draw,
+      Gold or healing: once per space per turn. A numbered **Waypoint** pauses the turn to read that Passage.
+  - id: clank
+    title: Clank!
+    tag: Dragon
+    text: >
+      +Clank!: move that many of your cubes into the Clank! Area (none if your supply is empty). −Clank!:
+      take yours back, now or later this turn; any left over is lost at the end of the turn.
+  - id: dragon-attack
+    title: Dragon Attack
+    tag: Dragon
+    text: >
+      Pour the Clank! Area into the Dragon Bag, shake, and draw as many cubes as the Rage Track shows, **+1 per
+      Danger card** in the Row. Black cubes are set aside; each coloured cube is 1 damage to its owner. Bag
+      empty after an attack: the game ends and everyone still in is knocked out.
+  - id: rage
+    title: Rage
+    tag: Dragon
+    text: The Dragon Marker moves up 1 space for every Artifact taken and every **Gold Dragon Egg** found.
+  - id: health
+    title: Damage and knockout
+    tag: Health
+    text: >
+      Damage fills your Health Meter from the bottom (with the drawn cubes, or your supply otherwise).
+      Healing returns a cube to your supply. A **full** meter knocks you out: no Artifact, or in the Danger
+      Zone, and you score 0.
+  - id: escape
+    title: Escape
+    tag: End
+    text: >
+      Reach HQ with an Artifact: finish your turn, then before the Row is refilled remove your figure and all
+      your Clank! cubes, and take a **Mug** (20 points).

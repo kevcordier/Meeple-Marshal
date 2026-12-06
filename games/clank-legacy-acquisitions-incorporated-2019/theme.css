@@ -1,0 +1,6 @@
+[data-game='clank-legacy-acquisitions-incorporated-2019'] {
+  --game-accent: #6b1f1a;           /* dark dragon red of the box */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f7efe1;          /* parchment of the franchise paperwork */
+  --game-font-title: 'Cinzel', 'Trajan Pro', Georgia, serif;
+}

@@ -1,0 +1,27 @@
+name: "Clank! Legacy: Acquisitions Incorporated"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 266507
+players: { min: 2, max: 4 }
+duration: { min: 90, max: 120 }  # per game; a campaign is at least 10 games
+age: 13
+solo: false          # no official solo mode
+complexity: medium   # BGG weight 2.74
+melodiceUrl: null
+description: >
+  Join a franchise of Acquisitions Incorporated: sneak into the dragon's lair, grab an artifact and get back to
+  headquarters before Malathrex notices the noise you make. A deck-building race through a dungeon, played as a
+  legacy campaign of at least 10 games where contracts, stickers and a book of secrets change your copy for good.
+  By Andy Clautice and Paul Dennen (Dire Wolf, 2019).
+# Facts from the BGG XML API (thing 266507). Publishers: original publisher only.
+# Rules source: official Dire Wolf rulebook (2019), linked from rulespal.com/clank-legacy, summarized.
+# Content is deliberately spoiler-free: only the rules known before opening the Book of Secrets, the Cardporium
+# and the sticker sheets. Rule stickers added during the campaign are not covered.
+released: 2019
+designers: [Andy Clautice, Paul Dennen]
+artists: [Clay Brooks, Anika Burrell, Derek Herring, Raul Ramos, Nate Storm, Alain Viesca]
+publishers: [Dire Wolf]
+tags: [deck-building, legacy, campaign, adventure, fantasy, push-your-luck]
+relations:
+  - { type: reimplementation, bggId: 201808 }   # Clank!: A Deck-Building Adventure
+# Character packs (Upper Management, "C" Team) exist but are left out on purpose (base game only).
+expansions: []
