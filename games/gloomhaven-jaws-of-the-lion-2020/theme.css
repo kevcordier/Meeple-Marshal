@@ -1,0 +1,6 @@
+[data-game='gloomhaven-jaws-of-the-lion-2020'] {
+  --game-accent: #6b2d0c;           /* rusty orange of the lion's mane on the box */
+  --game-accent-contrast: #fbf4e8;
+  --game-surface: #f5ece0;          /* parchment */
+  --game-font-title: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
+}

@@ -1,0 +1,25 @@
+name: "Gloomhaven: Jaws of the Lion"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 291457
+players: { min: 1, max: 4 }
+duration: { min: 30, max: 120 }   # per scenario
+age: 14
+solo: true           # solo = one player controls two characters (no automa)
+complexity: hard
+melodiceUrl: https://melodice.org/playlist/gloomhaven-jaws-of-the-lion-2020/
+description: >
+  Four mercenaries investigate a string of disappearances inside the city of Gloomhaven,
+  playing two ability cards a turn from a hand that slowly runs out. A Learn to Play guide
+  teaches the rules over the first five scenarios, and the 25-scenario campaign is played
+  straight from a map book, with no board to build. Cooperative, for 1 to 4 players.
+  By Isaac Childres (Cephalofair Games, 2020).
+# Credits: designer and original publisher only (checked against the rulebook credits).
+# Rules source: the official Learn to Play guide (PDF linked from rulespal.com/gloomhaven-jotl/rulebook) and the
+# RulesPal FAQ for clarifications.
+released: 2020
+designers: [Isaac Childres]
+publishers: [Cephalofair Games]
+tags: [cooperative, solo, campaign, legacy, hand-management, adventure, fantasy]
+relations: []
+# No expansion: the game has no expansion of its own (the Hail mercenary pack is not covered).
+expansions: []

@@ -1,0 +1,59 @@
+pools:
+  characters:
+    - { id: demolitionist, name: Demolitionist, description: "Quatryl brawler: melee damage and destroying obstacles. Hand of 9 cards." }
+    - { id: hatchet, name: Hatchet, description: "Inox thrower: ranged damage and looting. Hand of 10 cards." }
+    - { id: red-guard, name: Red Guard, description: "Human defender: protection and moving monsters around. Hand of 10 cards." }
+    - { id: voidwarden, name: Voidwarden, description: "Harrower support: healing and granting actions to allies and enemies. Hand of 11 cards." }
+
+steps:
+  - id: scenario
+    title: Choose the scenario
+    text: >
+      Pick an unlocked, uncompleted scenario on the city map board (completed and closed scenarios can't be
+      played). New group? Start with the front cover of the Scenario Book and **Scenario 1**: scenarios 1 to 5 are
+      tutorials that bring in the rules one by one, following the Learn to Play guide.
+  - id: characters
+    title: Characters
+    text: >
+      Each player takes their character: mat, figure, initiative token, hit point dial (set to the maximum health
+      of their level), character sheet and attack modifier deck (20 cards, plus perks).
+    choose: { pool: characters, perPlayer: 1 }
+  - id: solo-characters
+    title: Solo play
+    text: >
+      Play **two characters** yourself, each with its own hand, modifier deck and battle goal. Set up the map for
+      two characters; the scenario level is **not** raised.
+    when: { players: { max: 1 } }
+  - id: level
+    title: Scenario level
+    text: >
+      Average level of the characters ÷ 2, **rounded up** (normal). Easy −1, Hard +1, Very hard +2, between 0 and
+      7. It sets the monster level, trap damage (2 + level), gold per money token and bonus experience. The
+      tutorial scenarios are played at level 1.
+  - id: map
+    title: Map
+    text: >
+      Open the Scenario Book (and the Supplemental Scenario Book page if the map layout shows one). Place the
+      characters on starting hexes. Only set up the **starting room**: its money tokens, treasure tiles, traps (with
+      their damage or condition tokens) and monsters, normal (white) or elite (gold) for **2, 3 or 4 characters**.
+      Draw standee numbers at random.
+  - id: monsters
+    title: Monsters
+    text: >
+      For each monster set, slide its stat card into an envelope showing the monster level, and shuffle its
+      ability deck (the full 8-card deck; 4-card basic decks only in scenarios 2 and 3). Bosses use the Boss
+      deck. Shuffle the 20-card monster attack modifier deck.
+  - id: elements
+    title: Elements
+    text: Put the six element tokens in the **Inert** column of the element board.
+  - id: introduction
+    title: Introduction and special rules
+    text: Read the introduction and the special rules, stopping at the first section break.
+  - id: battle-goals
+    title: Battle goals
+    text: Deal **two** battle goals to each character; keep one secretly, discard the other.
+  - id: hands
+    title: Items and hands
+    text: >
+      Each character brings their items (1 head, 1 body, 1 feet, 2 hands, and small items up to half their level
+      rounded up) and picks their hand: as many ability cards as their hand limit, of their level or lower.
