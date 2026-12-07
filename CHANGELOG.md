@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.7.0 - 2026-12-08
+
+### Features
+- Rounds: games can define alternative round targets.
+- Expansions: a game's expansion list shows two lines, the rest folds into an accordion.
+
+### Fixes
+- Accessibility: turn order is now announced to screen readers.
+
+### Games
+- Added Harmonies.
+- Added Emblems.
+- Added Z First Impact.
+- Added The Old King's Crown.
+- Added the Dice Throne games.
+
+### Other
+- The add-game skill uses fewer tokens.
+
 ## v0.6.0 - 2026-12-07
 
 ### Features
