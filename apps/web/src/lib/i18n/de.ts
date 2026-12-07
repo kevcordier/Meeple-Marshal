@@ -45,6 +45,7 @@ const de: Messages = {
 	'nav.skipNav': 'Zur Navigation springen',
 	'nav.skipSearch': 'Zur Suche springen',
 	'nav.skipFooter': 'Zur Fußzeile springen',
+	'nav.backToTop': 'Nach oben',
 	'nav.import': "Aus BGG importieren",
 	'search.open': 'Spiele suchen',
 	'search.placeholder': 'Spielnamen eingeben…',

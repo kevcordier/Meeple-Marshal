@@ -48,6 +48,7 @@ const en = {
 	'nav.skipNav': 'Skip to navigation',
 	'nav.skipSearch': 'Skip to search',
 	'nav.skipFooter': 'Skip to footer',
+	'nav.backToTop': 'Back to top',
 	'nav.import': "Import from BGG",
 	'search.open': 'Search games',
 	'search.placeholder': 'Type a game name…',

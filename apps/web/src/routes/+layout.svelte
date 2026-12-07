@@ -60,6 +60,15 @@
 	}
 	const activeHref = $derived(active && `/games/${encodeURIComponent(active.slug)}/play`);
 
+	let scrollY = $state(0);
+	function backToTop(e: MouseEvent) {
+		e.preventDefault();
+		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+		// Keyboard users land at the start of the page too
+		document.getElementById('main')?.focus({ preventScroll: true });
+	}
+
 	const LOCALE_FLAGS: Record<Locale, string> = { en: '🇬🇧', fr: '🇫🇷', de: '🇩🇪', es: '🇪🇸' };
 
 	function changeLocale(e: Event) {
@@ -105,6 +114,8 @@
 	<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
 {/snippet}
 
+<svelte:window bind:scrollY />
+
 <ul class="skip-links">
 	<li><a href="#main">{t('nav.skipContent')}</a></li>
 	<li><a href="#nav">{t('nav.skipNav')}</a></li>
@@ -145,6 +156,12 @@
 <main id="main" tabindex="-1">
 	{@render children()}
 </main>
+
+{#if scrollY > 400}
+	<a class="back-to-top" href="#main" aria-label={t('nav.backToTop')} title={t('nav.backToTop')} onclick={backToTop}>
+		<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+	</a>
+{/if}
 
 <footer id="footer" tabindex="-1">
 	<a class="bgg-badge" href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer">
@@ -210,6 +227,21 @@
 		justify-items: start;
 	}
 	footer p { margin: 0; }
+	.back-to-top {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: var(--accent);
+		color: var(--accent-contrast);
+		box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+	}
 	.bgg-badge { display: inline-block; line-height: 0; }
 	.bgg-badge img { height: 44px; width: auto; }
 	.account svg, .footer-locale { display: none; }
@@ -247,6 +279,7 @@
 			padding: 0.25rem;
 		}
 		nav a[aria-current='page'] { color: var(--accent); box-shadow: inset 0 2px var(--accent); }
+		.back-to-top { bottom: calc(48px + 1rem + env(safe-area-inset-bottom)); }
 		/* Keep the end of the page clear of the tab bar */
 		footer { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
 	}
