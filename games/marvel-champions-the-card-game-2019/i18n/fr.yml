@@ -1,0 +1,265 @@
+# French translation: texts only, keyed by the ids of the English files. Expansion, hero and villain names keep
+# their English titles.
+name: "Marvel Champions : Le Jeu de Cartes"
+description: >
+  De un à quatre héros de l'univers Marvel s'allient contre un méchant et son paquet Rencontre. Chaque joueur
+  joue un deck construit autour d'une identité qui alterne entre sa face héros (attaque, contre) et sa face
+  alter-ego (récupération), et le groupe doit vaincre toutes les phases du méchant avant que sa manigance
+  principale n'aboutisse. Coopératif. De Michael Boggs, Nate French et Caleb Grace (Fantasy Flight Games, 2019).
+
+setup:
+  pools:
+    heroes:
+      spider-man: { description: "Deck préconstruit : Justice." }
+      captain-marvel: { description: "Deck préconstruit : Commandement." }
+      she-hulk: { description: "Deck préconstruit : Agressivité." }
+      iron-man: { description: "Deck préconstruit : Agressivité." }
+      black-panther: { description: "Deck préconstruit : Protection." }
+      captain-america: { description: "Deck préconstruit : Commandement." }
+      thor: { description: "Deck préconstruit : Agressivité." }
+      black-widow: { description: "Deck préconstruit : Justice." }
+      doctor-strange: { description: "Deck préconstruit : Protection." }
+      ant-man: { description: "Deck préconstruit : Commandement." }
+      wasp: { description: "Deck préconstruit : Agressivité." }
+      scarlet-witch: { description: "Deck préconstruit : Justice." }
+      star-lord: { description: "Deck préconstruit : Commandement." }
+      gamora: { description: "Deck préconstruit : Agressivité." }
+      drax: { description: "Deck préconstruit : Protection." }
+      venom: { description: "Deck préconstruit : Justice." }
+      nebula: { description: "Deck préconstruit : Justice." }
+      war-machine: { description: "Deck préconstruit : Commandement." }
+      valkyrie: { description: "Deck préconstruit : Agressivité." }
+      vision: { description: "Deck préconstruit : Protection." }
+      nova: { description: "Deck préconstruit : Agressivité." }
+      ironheart: { description: "Deck préconstruit : Commandement." }
+      spider-ham: { description: "Deck préconstruit : Justice." }
+      sp-dr: { description: "Deck préconstruit : Protection." }
+      cyclops: { description: "Deck préconstruit : Commandement." }
+      phoenix: { description: "Deck préconstruit : Justice." }
+      wolverine: { description: "Deck préconstruit : Agressivité." }
+      storm: { description: "Deck préconstruit : Commandement." }
+      gambit: { description: "Deck préconstruit : Justice." }
+      rogue: { description: "Deck préconstruit : Protection." }
+      psylocke: { description: "Deck préconstruit : Justice." }
+      angel: { description: "Deck préconstruit : Protection." }
+      x-23: { description: "Deck préconstruit : Agressivité." }
+      deadpool: { description: "Deck préconstruit : 'Pool." }
+      nightcrawler: { description: "Deck préconstruit : Protection." }
+      magneto: { description: "Deck préconstruit : Commandement." }
+      black-panther-shuri: { description: "Deck préconstruit : Justice." }
+      silk: { description: "Deck préconstruit : Protection." }
+      falcon: { description: "Deck préconstruit : Commandement." }
+      winter-soldier: { description: "Deck préconstruit : Agressivité." }
+      hercules: { description: "Deck préconstruit : Commandement." }
+      wonder-man: { description: "Deck préconstruit : Justice." }
+      elektra: { description: "Deck préconstruit : Agressivité." }
+      iron-fist: { description: "Deck préconstruit : Protection." }
+    scenarios:
+      rhino: { description: "Conseillé pour une première partie (set modulaire : Bomb Scare)." }
+      klaw: { description: "Set modulaire recommandé : Masters of Evil." }
+      ultron: { description: "Set modulaire recommandé : Under Attack." }
+      risky-business: { description: "Set modulaire recommandé : Power Drain." }
+      mutagen-formula: { description: "Set modulaire recommandé : Goblin Gimmicks." }
+      wrecking-crew: { description: "Quatre méchants à la fois (Wrecker, Thunderball, Piledriver, Bulldozer), chacun avec son paquet et sa manigance annexe." }
+      red-skull: { description: "Scénario final de la campagne." }
+      infiltrate-the-museum: { description: "Le Collectionneur, premier scénario : infiltrer le musée." }
+      escape-the-museum: { description: "Le Collectionneur, second scénario : s'échapper du musée." }
+      ronan: { description: "Scénario final de la campagne." }
+      tower-defense: { description: "Deux méchants à la fois : Proxima Midnight et Corvus Glaive." }
+      loki: { description: "Scénario final de la campagne." }
+      venom-goblin: { description: "Scénario final de la campagne." }
+      magneto-villain: { description: "Scénario final de la campagne." }
+      magog: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+      spiral: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+      mojo: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+      stryfe: { description: "Scénario final de la campagne." }
+      en-sabah-nur: { description: "Scénario final de la campagne." }
+      baron-zemo: { description: "Scénario final de la campagne." }
+      loki-god-of-lies: { description: "Jouable aussi en mode Multijoueur épique (voir le livret du pack)." }
+      iron-man-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      captain-marvel-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      captain-america-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      spider-woman-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      she-hulk-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      vision-leader: { description: "Scénario de meneur héroïque, personnalisable (manigances principales et sets modulaires au choix, voir le livret de l'extension)." }
+      bullseye: { description: "Un des sbires de Kingpin : l'extension permet de l'associer à l'un de ses scénarios (voir le livret de l'extension)." }
+      electro: { description: "Un des sbires de Kingpin : l'extension permet de l'associer à l'un de ses scénarios (voir le livret de l'extension)." }
+      hammerhead: { description: "Un des sbires de Kingpin : l'extension permet de l'associer à l'un de ses scénarios (voir le livret de l'extension)." }
+      purple-man: { description: "Un des sbires de Kingpin : l'extension permet de l'associer à l'un de ses scénarios (voir le livret de l'extension)." }
+      typhoid-mary: { description: "Un des sbires de Kingpin : l'extension permet de l'associer à l'un de ses scénarios (voir le livret de l'extension)." }
+      kingpin: { description: "Scénario propre à Kingpin, sans mélange avec les autres méchants." }
+      shadows-in-the-night: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+      shadow-labyrinth: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+      heart-of-shadow: { description: "Fait partie de la mini-campagne en trois scénarios du pack." }
+    modes:
+      standard: { name: Standard, description: "Phases I et II du méchant (scénarios de la boîte de base), sans set Expert." }
+      expert: { name: Expert, description: "Phases Expert du méchant (II et III pour les scénarios de la boîte de base) et set de rencontre Expert." }
+    aspects:
+      aggression: { name: Agressivité }
+      justice: { name: Justice }
+      leadership: { name: Commandement }
+      protection: { name: Protection }
+  steps:
+    scenario:
+      title: Scénario
+      text: >
+        Choisissez le méchant à affronter. Première partie : un ou deux joueurs avec **Spider-Man** et **Captain
+        Marvel** contre **Rhino**. Chaque scénario liste ses sets de rencontre sur la face 1A de sa première carte
+        de manigance principale.
+    mode:
+      title: Mode de jeu
+      text: >
+        **Standard** ou **Expert**. En option, cumulables : **niveau héroïque X** (distribuez X cartes Rencontre de
+        plus à chaque joueur à l'étape 3 de chaque phase du méchant) et **escarmouche** (gardez une seule version du
+        méchant, au choix, et retirez les autres du paquet Méchant).
+    heroes:
+      title: Identités
+      text: >
+        Chaque joueur choisit une identité (un joueur peut en contrôler deux, chacune avec son deck et sa zone de
+        jeu). Posez-la devant vous **face alter-ego visible** et réglez votre cadran de points de vie sur la valeur
+        imprimée en bas de la carte.
+    aspects:
+      title: Aspects
+      text: >
+        Vous jouez le deck préconstruit d'un héros ? Gardez son aspect. Vous construisez votre deck : toutes les
+        cartes du set de héros de votre identité, plus des cartes d'**un seul aspect** et des cartes de base,
+        **40 à 50 cartes** au total, au plus 3 exemplaires d'une carte non unique (par titre).
+    solo:
+      title: Partie solo
+      text: >
+        Jouez un héros, ou deux héros vous-même, chacun avec son deck, sa main et ses points de vie : chaque héros
+        compte alors comme un joueur pour toutes les règles (points de vie du méchant, cartes Rencontre, jeton
+        Premier joueur).
+    first-player:
+      title: Premier joueur
+      text: Choisissez ensemble un premier joueur et donnez-lui le jeton Premier joueur.
+    obligations:
+      title: Obligations et sets Némésis
+      text: >
+        Pour chaque identité en jeu, mettez de côté sa carte **Obligation**, puis sa **Némésis** et les cartes
+        Rencontre de son set Némésis (elles n'entrent en jeu que par des effets de cartes).
+    player-decks:
+      title: Decks des joueurs
+      text: Chaque joueur mélange son deck et le place à côté de son identité.
+    tokens:
+      title: Jetons et cartes d'état
+      text: >
+        Formez une réserve de jetons Dégât, Menace et Accélération et de compteurs polyvalents à portée de tous,
+        avec les piles de cartes d'état **Sonné**, **Désorienté** et **Tenace**.
+    villain:
+      title: Méchant et manigance principale
+      text: >
+        Placez au centre de la table le paquet Méchant (seulement les phases du mode choisi, dans l'ordre) et le
+        paquet Manigance principale (1A au-dessus). Réglez le cadran du méchant sur la valeur de sa carte,
+        multipliée par le nombre de joueurs si elle porte l'icône « par joueur ».
+    encounter-deck:
+      title: Paquet Rencontre
+      text: >
+        Mélangez les sets de rencontre listés sur la manigance principale 1A (le set du méchant, le set
+        **standard** et le **set modulaire** recommandé, que vous pouvez remplacer par n'importe quel autre) avec
+        les Obligations mises de côté.
+    expert-set:
+      title: Set Expert
+      text: Ajoutez le set de rencontre **Expert** au paquet Rencontre avant de le mélanger.
+    setup-cards:
+      title: Cartes de mise en place
+      text: Cherchez dans tous les paquets et parmi les cartes mises de côté les cartes au mot-clé **Mise en place** et mettez-les en jeu.
+    scenario-setup:
+      title: Mise en place du scénario
+      text: >
+        Résolvez les capacités **Mise en place** de la manigance principale 1A, retournez-la sur sa face 1B et
+        résolvez ses capacités **Une fois révélée**, puis résolvez celles du méchant.
+    campaign:
+      title: Mode campagne
+      text: >
+        Vous jouez une campagne ? Appliquez la mise en place de campagne de ce scénario indiquée dans le livret de
+        campagne de l'extension et utilisez son journal de campagne : une carte retirée pendant une campagne le
+        reste jusqu'à la fin.
+    leaders:
+      title: Scénarios de meneur
+      text: >
+        Meneurs de Civil War : suivez le livret de l'extension pour choisir la manigance principale et les sets
+        modulaires du meneur. Son mode compétitif optionnel a ses propres règles.
+    draw:
+      title: Main de départ
+      text: Chaque joueur pioche jusqu'à sa **taille de main**, imprimée en bas de sa carte d'identité (face alter-ego).
+    mulligan:
+      title: Mulligan
+      text: >
+        Chaque joueur peut défausser autant de cartes de sa main qu'il le souhaite, puis repiocher jusqu'à sa taille
+        de main de départ. Les cartes défaussées ne sont pas remélangées dans le deck.
+    player-setup:
+      title: Capacités de mise en place des joueurs
+      text: Résolvez les capacités **Mise en place** des cartes joueur en jeu. La partie commence par la phase des joueurs.
+
+play:
+  turn:
+    player-phase:
+      title: 1. Phase des joueurs
+      text: >
+        En commençant par le premier joueur, chaque joueur joue un tour complet, dans l'ordre de son choix et
+        autant de fois qu'il peut payer : jouer des cartes, utiliser ses pouvoirs de base et ses alliés, déclencher
+        des capacités **Action**. Changez de forme (héros ↔ alter-ego) **une fois par tour**.
+    end-player-phase:
+      title: Fin de la phase des joueurs
+      text: |
+        - Dans l'ordre des joueurs, défaussez les cartes de votre choix, et jusqu'à votre **taille de main**.
+        - Chacun pioche jusqu'à sa taille de main.
+        - Chacun redresse toutes ses cartes.
+    villain-threat:
+      title: 2. Phase du méchant — menace
+      text: >
+        Placez sur la manigance principale autant de menace que sa valeur d'accélération, **+1 par icône
+        Accélération** (manigances annexes) et par jeton Accélération en jeu.
+    villain-activations:
+      title: Activations du méchant
+      text: >
+        Dans l'ordre des joueurs, le méchant s'active une fois contre chaque joueur : il **attaque** un joueur sous
+        forme de héros ou **manigance** contre un joueur sous forme d'alter-ego, avec une carte Boost face cachée.
+        Puis chaque sbire engagé avec ce joueur fait de même, sans Boost.
+    villain-encounter:
+      title: Cartes Rencontre
+      text: >
+        Distribuez **1 carte Rencontre** face cachée à chaque joueur, plus 1 à un joueur par **icône Danger** en
+        jeu. Puis, dans l'ordre des joueurs, révélez-les et résolvez-les une par une.
+    villain-end:
+      title: Fin du round
+      text: Passez le jeton Premier joueur au joueur suivant, dans le sens horaire.
+  actions:
+    play-card:
+      title: Jouer une carte
+      tag: Tour
+      text: >
+        Payez son coût en ressources : défaussez des cartes de votre main pour leurs icônes Ressource (le joker
+        compte pour n'importe quel type) ou utilisez des capacités Ressource. Les ressources non utilisées sont
+        perdues. Alliés, améliorations et soutiens restent en jeu ; les événements se résolvent puis vont à la
+        défausse.
+    thwart:
+      title: Contre de base
+      tag: Héros
+      text: Inclinez votre héros pour retirer d'une manigance autant de menace que sa valeur de **CTR**.
+    attack:
+      title: Attaque de base
+      tag: Héros
+      text: Inclinez votre héros pour infliger autant de dégâts que son **ATQ** au méchant ou à un sbire (d'abord les sbires Garde).
+    defend:
+      title: Défense de base
+      tag: Héros
+      text: >
+        Quand le méchant ou un sbire attaque un héros (avant de retourner la carte Boost) : inclinez votre héros
+        pour prévenir autant de dégâts que sa **DÉF**, ou inclinez un allié pour qu'il subisse tous les dégâts à sa
+        place.
+    recover:
+      title: Récupération de base
+      tag: Alter-ego
+      text: Inclinez votre alter-ego pour soigner autant de points de vie que sa **REC** (jamais au-delà de votre maximum).
+    change-form:
+      title: Changer de forme
+      tag: Tour
+      text: Retournez votre identité une fois par tour, pendant votre propre tour. Elle garde ses dégâts, son état incliné et ses cartes.
+    ally:
+      title: Utiliser un allié
+      tag: Tour
+      text: >
+        Inclinez un allié prêt pour attaquer ou contrer avec sa valeur, puis infligez-lui les dégâts collatéraux
+        indiqués sous cette valeur. Jusqu'à **3 alliés** par joueur.

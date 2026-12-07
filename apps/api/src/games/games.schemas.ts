@@ -177,10 +177,14 @@ const scoreCategory = z.object({
 
 /**
  * Cross-references of `rounds`: unique field ids, `appliesTo` / `autoWhen.field` pointing to fields that hold points
- * (pick / number, pick only for `autoWhen`), and a target `category` that takes the total as is.
+ * (pick / number, pick only for `autoWhen`), a target `category` that takes the total as is, and alternative
+ * `targets` that need a `target` and differ from it and from each other.
  */
 function checkRounds(
-  score: { categories: z.infer<typeof scoreCategory>[]; rounds?: { category?: string; calculator?: z.infer<typeof roundField>[] } },
+  score: {
+    categories: z.infer<typeof scoreCategory>[];
+    rounds?: { target?: number; targets?: number[]; category?: string; calculator?: z.infer<typeof roundField>[] };
+  },
   ctx: z.RefinementCtx,
 ) {
   const { rounds } = score;
@@ -192,6 +196,13 @@ function checkRounds(
   if (!category) issue(categoryId ? `unknown score category "${categoryId}"` : 'rounds needs a score category', ['category']);
   else if (category.table || (category.multiplier ?? 1) !== 1) {
     issue(`category "${category.id}" must take the total as is (no multiplier nor table)`, ['category']);
+  }
+
+  if (rounds.targets) {
+    if (rounds.target === undefined) issue('targets needs a target (the default one)', ['targets']);
+    rounds.targets.forEach((t, i) => {
+      if (t === rounds.target || rounds.targets!.indexOf(t) !== i) issue(`duplicate target ${t}`, ['targets', i]);
+    });
   }
 
   const fields = rounds.calculator ?? [];
@@ -225,6 +236,7 @@ export const scoreYml = z
     rounds: z
       .object({
         target: z.number().positive().optional(),
+        targets: z.array(z.number().positive()).min(1).optional(),
         category: id.optional(),
         calculator: z.array(roundField).min(1).optional(),
       })

@@ -1,0 +1,104 @@
+# No rounds: the Villain plays a Master Plan card after every 3 Hero turns, then every 2 once Under Pressure.
+rotateFirstPlayer: false
+
+turn:
+  - id: villain-turn
+    title: Villain turn
+    text: >
+      Add the top Master Plan card to the Storyline and resolve it from top to bottom: **move** the Villain
+      clockwise (trigger the Threat at its destination if it shows the matching symbol), **BAM!** (Dashboard and
+      Threat cards), **add Thugs/Civilians** around the Villain in clockwise order (Overflow when a Location is
+      full), then any **special effect**. It comes after every **3** Hero turns, or every **2** once the first
+      Mission is complete (Under Pressure).
+    when: { players: { min: 2 } }
+  - id: villain-turn-solo
+    title: Villain turn
+    text: >
+      Add the top Master Plan card to the Storyline and resolve it from top to bottom: move, BAM!, add
+      Thugs/Civilians, special effect. It comes after every **3** Hero cards you play, or every **2** once the first
+      Mission is complete (Under Pressure).
+    when: { players: { max: 1 } }
+  - id: draw
+    title: 1. Draw a card
+    text: >
+      Draw 1 card from your Hero deck (nothing if it is empty). Back from a KO, draw up to 4 cards instead. No hand
+      limit.
+  - id: play
+    title: 2. Play a card
+    text: >
+      Add 1 Hero card from your hand to the end of the Storyline.
+    when: { players: { min: 2 } }
+  - id: play-solo
+    title: 2. Play a card
+    text: >
+      Add any Hero card from your hand to the end of the Storyline (even the same Hero as last time): that Hero is
+      the active Hero this turn.
+    when: { players: { max: 1 } }
+  - id: resolve
+    title: 3. Resolve actions
+    text: >
+      Use, in any order, every symbol at the bottom of your card **and** of the previous Hero card in the Storyline
+      (never its special effect), your card's special effect and any Action tokens you hold.
+  - id: location
+    title: 4. Location effect
+    text: >
+      If your Location has no Threat card, you may use its *End of Turn* effect (one Location effect per turn).
+
+actions:
+  - id: move
+    title: Move
+    tag: Symbol
+    text: Move to an adjacent Location, either direction.
+  - id: attack
+    title: Attack
+    tag: Symbol
+    text: >
+      Deal 1 damage to an enemy in your Location: defeat 1 Thug (onto *Defeat Thugs*), remove 1 Health from a
+      Henchman, or remove 1 Health from the Villain once 2 Missions are complete.
+  - id: heroic
+    title: Heroic Action
+    tag: Symbol
+    text: >
+      Rescue 1 Civilian in your Location (onto *Rescue Civilians*) or put 1 Heroic Action token on the Threat there
+      (3 clear it; its Threat token goes onto *Clear Threats*).
+  - id: wild
+    title: Wild
+    tag: Symbol
+    text: Perform a Move, an Attack or a Heroic Action.
+  - id: action-tokens
+    title: Action tokens
+    tag: Any time
+    text: Spend Move, Attack, Heroic or Wild tokens during your Resolve step; unspent tokens are kept for later turns.
+  - id: damage
+    title: Taking damage
+    tag: Reminder
+    text: >
+      Per damage, put 1 card from your hand at the bottom of your deck. Discarding your last card = **KO**: lay your
+      figure down (ignored by every effect) and trigger the Villain's BAM!.
+    when: { players: { min: 2 } }
+  - id: damage-solo
+    title: Taking damage
+    tag: Reminder
+    text: >
+      Per damage, put 1 card from your hand at the bottom of your deck. In solo, discarding your last card (KO)
+      means you **lose** at once.
+    when: { players: { max: 1 } }
+  - id: missions
+    title: Missions
+    tag: Reminder
+    text: >
+      1st Mission done: the Villain is Under Pressure (Master Plan card every 2 Hero cards). 2nd: the Villain can
+      be damaged. 3rd (optional): everyone draws 1 card.
+  - id: traitor
+    title: Mistrust (Traitor Challenge)
+    tag: Challenge
+    text: >
+      Instead of playing your card normally, you may play it face down (no effect, but you still use the previous
+      card's symbols) to discard your Mistrust token.
+    when: { expansion: marvel-united-tales-of-asgard-2021, players: { min: 3 } }
+  - id: reporters
+    title: Move a Reporter (Secret Identity Challenge)
+    tag: Challenge
+    text: >
+      Spend a Heroic Action to move any Reporter to an adjacent Location (gain 1 Revelation if it leaves yours).
+    when: { expansion: marvel-united-enter-the-spider-verse-2021 }

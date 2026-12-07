@@ -19,11 +19,6 @@ setup:
     captain: { title: Kapitän, text: "Wer das **U-Boot 4** hat, sagt es an und nimmt den **Kapitänsmarker**. Der Kapitän bleibt ein normales Crewmitglied." }
     assign-tasks: { title: Aufträge verteilen, text: "Beginnend beim Kapitän nimmt reihum im Uhrzeigersinn jeder einen Auftrag, bis alle vergeben sind. Passen darf man **nur**, wenn es zu Beginn weniger Aufträge als Spieler gab. Zu zweit wählt der Kapitän auch für Tonoja. Missionssymbole können das ändern (freie Wahl, Freiwillige)." }
     distress-choice: { title: Notsignal senden?, text: "Optional, bevor jemand kommuniziert: Dreht den Notsignal-Marker auf die aktive Seite und kreist das Notsignal-Feld der Mission im Logbuch ein. Jeder gibt eine Karte (kein U-Boot) an denselben Nachbarn weiter (links oder rechts, gemeinsam gewählt). Dann spielt der Kapitän zum ersten Stich aus." }
-score:
-  categories:
-    attempts: { label: Versuche, hint: "Anzahl der Versuche bis zum Erfolg der Mission (wie im Logbuch). Plus 1, wenn das Notsignal-Feld der Mission eingekreist ist. Neues Austeilen wegen einer unmöglichen Verteilung zählt nicht." }
-  tiebreakRule: >
-    Die Crew ist kooperativ: Die ganze Crew teilt dasselbe Ergebnis, es gibt keinen Gleichstand aufzulösen.
 play:
   turn:
     communicate: { title: Vor dem Stich, text: "Wer seinen Sonarmarker noch hat, darf jetzt kommunizieren (nie während eines Stichs): Zeigt eine Farbkarte und legt den Marker oben (höchste), in die Mitte (einzige) oder unten (niedrigste Karte dieser Farbe) darauf." }

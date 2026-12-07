@@ -1,0 +1,26 @@
+# Spanish translation. Promo card names (Grumpy Goat, Thor's Hammer) kept in English pending official Spanish terms.
+name: Odin
+description: >
+  Un juego de cartas rápido de escalada con temática vikinga: supera las
+  cartas del centro con un número mayor, formado por una carta o una
+  combinación del mismo color o del mismo número, y sé el primero en vaciar
+  tu mano. Gana quien tenga menos puntos. De Yohan Goh, Hope S. Hwang y Gary Kim (Helvetiq, 2024).
+expansions:
+  odin-odins-grumpy-goat-promo-2025: "Odin: promo Grumpy Goat"
+  odin-thors-hammer-promo-card-2026: "Odin: carta promocional Thor's Hammer"
+setup:
+  steps:
+    deck: { title: Barajar el mazo, text: "Baraja las **54 cartas**: los números del 1 al 9 en cada uno de los 6 colores." }
+    grumpy-goat: { title: Añadir la Grumpy Goat, text: "Baraja la carta promocional Grumpy Goat en el mazo." }
+    thors-hammer: { title: "Añadir Thor's Hammer", text: "Baraja la carta promocional Thor's Hammer en el mazo." }
+    deal: { title: Repartir las manos, text: "Reparte **9 cartas** boca abajo a cada jugador. Mira tu mano sin enseñarla a los demás." }
+    target: { title: Elegir la puntuación objetivo, text: "La partida termina en cuanto un jugador alcanza la puntuación objetivo elegida en el formulario de la partida: **15 puntos** (recomendado para la primera partida), 10 para una partida corta o 20 para una larga. También podéis jugar una sola mano." }
+    first-player: { title: Jugador inicial, text: "Elegid al azar al jugador inicial. Se juega en el sentido de las agujas del reloj." }
+score:
+  categories:
+    points: { label: Total de puntos, hint: "Suma de todas tus manos: 1 punto por carta que te quede en la mano al final de cada mano (una carta promocional Grumpy Goat o Thor's Hammer sin jugar vale 5)." }
+  tiebreakRule: >
+    Los jugadores empatados con **menos** puntos comparten la victoria.
+  rounds:
+    calculator:
+      cards-left: { label: Puntos de esta mano, hint: "1 por carta que te quede en la mano (0 si la vaciaste). Con las promos, una Grumpy Goat o un Thor's Hammer sin jugar cuenta 5 en vez de 1." }

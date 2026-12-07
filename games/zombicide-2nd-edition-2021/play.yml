@@ -1,0 +1,120 @@
+# Game aids shown on the "Play" page. No fixed number of rounds: the game ends when the Mission's Objectives are
+# met (win) or a Survivor is eliminated / the Objectives become impossible (loss).
+rotateFirstPlayer: true   # the First Player token (or the Clock) passes left in every End Phase
+
+turn:
+  - id: player-phase
+    title: Player Phase
+    text: >
+      From the first player, clockwise, each player activates **all** their Survivors one by one, in any order. A
+      Survivor has **3 Actions** (4 from Yellow Danger Level), plus any free Actions from Skills.
+  - id: light-beams
+    title: Light Beams (night)
+    text: >
+      Right before the Zombie Phase, every Zombie with a Line of Sight on a Light Beam takes one extra Activation
+      (at most one per round).
+    when: { expansion: [zombicide-2nd-edition-washington-zc-2021, zombicide-2nd-edition-fort-hendrix-2021] }
+  - id: zombie-pull
+    title: Zombie Pull
+    text: >
+      Before any Zombie activates, each Zombie next to a Narrow Zone drags one Survivor from it into its own Zone
+      (players choose the order). It is not an Action.
+    when: { expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+  - id: activation
+    title: "Zombie Phase: Activation"
+    text: >
+      Every Zombie spends 1 Action: Zombies sharing a Zone with Survivors **attack** (1 Wound each, players split
+      them), the others **move** 1 Zone toward the noisiest Zone with Survivors in sight, else the noisiest Zone. All
+      attacks first, then all moves. Runners then take a second Action.
+  - id: spawn
+    title: "Zombie Phase: Spawn"
+    text: >
+      Draw one Zombie card for each active Spawn Zone, starting with the **Spawn Start** and going clockwise. Read
+      the line of the **highest Danger Level** among the Survivors.
+  - id: end-phase
+    title: End Phase
+    text: >
+      Remove all Noise tokens (each Survivor still counts as 1 Noise). Reload weapons are reloaded. The first player
+      passes the First Player token to the left.
+  - id: clock
+    title: Clock
+    text: >
+      With the Clock, move it forward 1 hour before passing it on. Day: 7am–6pm. Night: 7pm–6am (Zombies see Range 0
+      only, Survivors Range 0–1, Ranged attacks hit on 6 only).
+    when: { expansion: [zombicide-2nd-edition-washington-zc-2021, zombicide-2nd-edition-fort-hendrix-2021] }
+
+actions:
+  - id: move
+    title: Move
+    tag: Action
+    text: >
+      Move to an adjacent Zone (no diagonals, not through walls or closed doors). Spend 1 extra Action per Zombie in
+      the Zone you leave. Entering a Zone with Zombies ends the move.
+  - id: search
+    title: Search
+    tag: "1× per Turn"
+    text: >
+      In a building Zone with no Zombies: draw an Equipment card, keep it (reorganise for free) or discard it.
+  - id: open-door
+    title: Open a door
+    tag: Action
+    text: >
+      With door-opening Equipment, open a door in your Zone; no roll. Opening a building for the first time spawns
+      Zombies in each of its **Dark Zones** (one Zombie card each). Noisy Equipment adds a Noise token.
+  - id: trade
+    title: Reorganise / Trade
+    tag: Action
+    text: Rearrange your inventory, and swap any cards with one other Survivor in your Zone.
+  - id: melee
+    title: Melee Action
+    tag: Combat
+    text: >
+      Attack Zombies in your Zone with a Melee weapon in Hand. Each die at or above the Accuracy is a hit; you assign
+      hits freely. No Friendly Fire.
+  - id: ranged
+    title: Ranged Action
+    tag: Combat
+    text: >
+      Fire a Ranged weapon in Hand at one Zone in Range and Line of Sight. Hits follow the **Targeting Priority**:
+      Brute / Abomination → Walker → Runner. Misses hit Survivors in the target Zone (Friendly Fire).
+  - id: all-out
+    title: Going All-Out
+    tag: Combat
+    text: >
+      Before a Combat Action with a weapon showing an All-Out value, add that many All-Out dice. Any Break rolled on
+      them: discard the weapon after the Action (one weapon per Break when Dual). All-Out dice are never re-rolled.
+    when: { expansion: [zombicide-2nd-edition-washington-zc-2021, zombicide-2nd-edition-fort-hendrix-2021, zombicide-2nd-edition-rio-z-janeiro-2023] }
+  - id: objective
+    title: Take an Objective
+    tag: Action
+    text: >
+      Take or activate an Objective (or Epic Weapon Crate) in your Zone. An Objective token gives **5 AP** unless the
+      Mission says otherwise; a Crate gives a random Epic Weapon.
+  - id: make-noise
+    title: Make Noise
+    tag: Action
+    text: Put a Noise token in your Zone to lure Zombies.
+  - id: car
+    title: Car Actions
+    tag: Action
+    text: >
+      In a car's Zone: get in (no Zombies there) or out, change seats, or drive if the Mission allows it (Slow: 1
+      Zone; Fast: 2 Zones with a Car Attack in each Zone with Zombies). Police Cars can be Searched for weapons.
+  - id: flashlight
+    title: Flashlight on / off
+    tag: Night
+    text: >
+      Turn a Flashlight on (or off) to place a Light Beam over your Zone and an adjacent one: Line of Sight and normal
+      Accuracy there, but Zombies seeing it get an extra Activation.
+    when: { expansion: [zombicide-2nd-edition-washington-zc-2021, zombicide-2nd-edition-fort-hendrix-2021] }
+  - id: thin-wall
+    title: Break a Thin Wall
+    tag: Action
+    text: >
+      With door-opening Equipment, destroy a Thin Wall (one per tile): it becomes an opening. Counts as opening a door
+      for Noise.
+    when: { expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+  - id: do-nothing
+    title: Do Nothing
+    tag: Action
+    text: End this Survivor's activation; remaining Actions are lost.

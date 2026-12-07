@@ -37,16 +37,6 @@ setup:
     battle-goals: { title: Objectifs de combat, text: "Distribuez **trois** objectifs de combat à chaque personnage ; chacun en garde un secrètement et défausse les autres." }
     hands: { title: Objets, mains et cadrans, text: "Chaque personnage choisit les objets à emporter parmi les siens (appliquez leurs effets de début de scénario et négatifs) et autant de cartes capacité que sa **taille de main**. Réglez le cadran rouge au maximum de points de vie de son niveau et le cadran bleu d'expérience à 0." }
 
-score:
-  categories:
-    experience: { label: Expérience, hint: "Expérience sur le cadran bleu à la fin du scénario" }
-    bonus-experience: { label: Expérience bonus, hint: "Réussite uniquement : 4 + 2 × niveau du scénario, pour chaque personnage (même épuisé)" }
-    gold: { label: Or, hint: "Pièces des cartes butin argent × conversion en or du niveau du scénario (2/2/3/3/4/4/5/6 pour les niveaux 0–7), réussite ou échec" }
-    checkmarks: { label: Coches d'objectif de combat, hint: "Réussite uniquement : coches de l'objectif de combat réussi ; toutes les 3 coches donnent une marque d'atout" }
-    masteries: { label: Maîtrises, hint: "Réussite uniquement : une marque d'atout par nouvelle maîtrise accomplie (chaque maîtrise une fois par personnage)" }
-  tiebreakRule: >
-    Frosthaven est coopératif : le groupe réussit ou perd le scénario ensemble, il n'y a pas d'égalité à départager.
-
 play:
   turn:
     start-of-round: { title: 0. Début du round, text: "Appliquez les effets de début de round des règles du scénario (tous les monstres apparaissent en même temps)." }

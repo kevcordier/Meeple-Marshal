@@ -383,6 +383,8 @@ const fr: Messages = {
 	'play.automa': "Automa",
 	'play.automaUse': "Jouer avec l'automa : {name}",
 	'play.automaHint': "Sa difficulté et ses options se règlent ici ; le paquet démarre avec la partie.",
+	'play.targetScore': 'Score cible',
+	'play.targetPoints': '{n} points',
 	'play.automaSeat': "Joué par l'automa",
 	'play.newPlayerName': "Nouveau joueur…",
 	'play.turnSteps': "Déroulement d'une manche",

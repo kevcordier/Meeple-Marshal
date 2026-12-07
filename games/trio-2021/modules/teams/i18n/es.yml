@@ -1,0 +1,5 @@
+steps:
+  seating: { title: Formar los equipos, text: "Formad equipos de 2. Sentaos **frente** a vuestro compañero, nunca a su lado." }
+  team-deal-4: { title: Repartir las cartas, text: "Repartid **todas las cartas** bocabajo: **9 cartas** cada uno. No se deja ninguna carta en el centro de la mesa." }
+  team-deal-6: { title: Repartir las cartas, text: "Repartid **todas las cartas** bocabajo: **6 cartas** cada uno. No se deja ninguna carta en el centro de la mesa." }
+  swap: { title: Intercambiar con el compañero, text: "Tras ordenar las manos, cada equipo puede intercambiar una carta: ambos compañeros eligen una carta en secreto, se las intercambian bocabajo a la vez y colocan la nueva en su sitio en la mano. Todos los equipos intercambian a la vez. A partir de ahí, el intercambio es la única comunicación permitida entre compañeros." }

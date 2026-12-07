@@ -30,15 +30,6 @@ setup:
     hands: { title: Gegenstände und Handkarten, text: "Jede Person rüstet Gegenstände aus (eine −1-Karte pro aufgedruckter −1 in den Stapel) und wählt ihre Hand: so viele Fähigkeitenkarten wie ihr Handkartenlimit, von ihrer Stufe oder niedriger. Lebenspunkte auf das Maximum der Stufe setzen." }
     events: { title: Ereigniseffekte, text: "Wendet einen eventuellen Effekt des vor dem Szenario abgehandelten Stadt- oder Reiseereignisses an." }
 
-score:
-  categories:
-    experience: { label: Erfahrung, hint: "Durch Fähigkeitenkarten im Szenario gewonnene Erfahrung" }
-    bonus-experience: { label: Bonuserfahrung, hint: "Nur bei Erfolg: 4 + 2 × Szenariostufe, für jeden Charakter (auch erschöpfte)" }
-    gold: { label: Gold, hint: "Erbeutete Münzen × Goldumrechnung der Szenariostufe (2/2/3/3/4/4/5/6 für Stufe 0–7)" }
-    checkmarks: { label: Kampfziel-Häkchen, hint: "Nur bei Erfolg: Häkchen des erfüllten Kampfziels; je 3 Häkchen ergeben einen Vorteil" }
-  tiebreakRule: >
-    Gloomhaven ist kooperativ: Die Gruppe gewinnt oder verliert gemeinsam, es gibt keinen Gleichstand aufzulösen.
-
 play:
   turn:
     card-selection: { title: 1. Kartenwahl, text: "Jede Person wählt geheim **zwei Fähigkeitenkarten** und legt eine als **Initiativkarte** obenauf, oder kündigt eine **lange Rast** an. Strategie darf besprochen werden, aber nie genaue Zahlen oder Kartennamen." }

@@ -1,0 +1,38 @@
+# Spanish translation. Mode names (Sencillo / Picante) are descriptive, pending the official Devir terms.
+name: Trio
+description: >
+  Un rápido juego de cartas de memoria y deducción: en tu turno, revela cartas
+  una a una del centro de la mesa o del extremo más bajo o más alto de una mano,
+  y detente en cuanto dos números sean distintos. Sé el primero en reunir tres
+  tríos, o el trío de 7. De Kaya Miyano (Mob+, 2021).
+setup:
+  pools:
+    game-mode:
+      simple: { name: Modo sencillo, description: "Gana con 3 tríos cualesquiera o con el trío de 7. Recomendado para la primera partida." }
+      spicy: { name: Modo picante, description: "Gana con 2 tríos conectados o con el trío de 7." }
+    play-style:
+      individual: { name: Cada uno por su cuenta }
+      teams: { name: Partida por equipos, description: "Equipos de 2 compañeros que pueden intercambiarse cartas." }
+  steps:
+    mode: { title: Modo de juego, text: "Elegid el modo sencillo o el picante. Solo cambia la condición de victoria." }
+    teams-4: { title: Partida por equipos, text: "Con 4 jugadores podéis jugar en 2 equipos de 2." }
+    teams-6: { title: Partida por equipos, text: "Con 6 jugadores podéis jugar en 3 equipos de 2." }
+    shuffle: { title: Barajar las cartas, text: "Barajad las **36 cartas** (tres de cada número del 1 al 12). Se usan todas, sea cual sea el número de jugadores." }
+    deal-3: { title: Repartir las cartas, text: "Repartid **9 cartas** bocabajo a cada jugador. Colocad las **9** restantes bocabajo en el centro de la mesa, una junto a otra." }
+    deal-4: { title: Repartir las cartas, text: "Repartid **7 cartas** bocabajo a cada jugador. Colocad las **8** restantes bocabajo en el centro de la mesa, una junto a otra." }
+    deal-5: { title: Repartir las cartas, text: "Repartid **6 cartas** bocabajo a cada jugador. Colocad las **6** restantes bocabajo en el centro de la mesa, una junto a otra." }
+    deal-6: { title: Repartir las cartas, text: "Repartid **5 cartas** bocabajo a cada jugador. Colocad las **6** restantes bocabajo en el centro de la mesa, una junto a otra." }
+    sort: { title: Ordenar la mano, text: "Coged vuestras cartas y ordenadlas de menor a mayor sin enseñarlas. Mantened ese orden toda la partida: solo pueden revelarse los dos extremos de una mano." }
+    first-player: { title: Jugador inicial, text: "Empieza quien haya comido aguacate más recientemente; después se juega en el sentido de las agujas del reloj." }
+play:
+  turn:
+    reveal: { title: Revelar cartas una a una, text: "Revela una carta bocarriba para que todos la vean, luego otra, y así sucesivamente. Cada carta sale del centro de la mesa o del extremo más bajo o más alto de una mano (la tuya o la de un rival)." }
+    mismatch: { title: Dos números distintos, text: "En cuanto un número revelado sea distinto del anterior, tu turno termina. Todas las cartas reveladas vuelven a su sitio: bocabajo al centro o a la mano de su dueño." }
+    trio: { title: Tres iguales, text: "Tres números iguales forman un trío: coge las 3 cartas y déjalas bocarriba delante de ti. Tu turno termina." }
+    win: { title: Victoria inmediata, text: "**Modo sencillo**: 3 tríos cualesquiera. **Modo picante**: 2 tríos conectados (suma o diferencia de 7, indicada en las esquinas de las cartas). En ambos modos, el **trío de 7** gana al instante." }
+    team-swap: { title: Por equipos – intercambio, text: "Solo en la partida por equipos (4 o 6 jugadores): los compañeros comparten sus tríos. Cada vez que un equipo gana un trío, cada uno de los demás equipos puede volver a intercambiar una carta bocabajo." }
+  actions:
+    middle: { title: Revelar una carta del centro, text: "Da la vuelta a cualquier carta bocabajo del centro de la mesa." }
+    ask-lowest: { title: Pedir la más baja, text: "Pide a un rival que revele la carta más baja de su mano. Puedes volver a pedir la siguiente al mismo jugador." }
+    ask-highest: { title: Pedir la más alta, text: "Pide a un rival que revele la carta más alta de su mano. Puedes volver a pedir la siguiente al mismo jugador." }
+    own-hand: { title: Revelar de tu mano, text: "Revela tu propia carta más baja o más alta, nunca una del medio de tu mano. Con la mano vacía sigues jugando con el centro y las manos rivales." }

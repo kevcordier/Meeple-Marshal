@@ -1,0 +1,6 @@
+[data-game='skyjo-2015'] {
+  --game-accent: #123a7a;           /* deep sky blue of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eaf4fb;          /* pale sky background */
+  --game-font-title: 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif;
+}

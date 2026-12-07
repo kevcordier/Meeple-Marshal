@@ -383,6 +383,8 @@ const es: Messages = {
 	'play.automa': "Automa",
 	'play.automaUse': "Jugar con el automa: {name}",
 	'play.automaHint': "Su dificultad y opciones se ajustan aquí; el mazo empieza con la partida.",
+	'play.targetScore': 'Puntuación objetivo',
+	'play.targetPoints': '{n} puntos',
 	'play.automaSeat': "Jugado por el automa",
 	'play.newPlayerName': "Nuevo jugador…",
 	'play.turnSteps': "Desarrollo de una ronda",

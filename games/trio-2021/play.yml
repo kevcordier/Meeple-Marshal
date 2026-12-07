@@ -1,0 +1,44 @@
+rotateFirstPlayer: false
+
+turn:
+  - id: reveal
+    title: Reveal cards one by one
+    text: >
+      Reveal a card face up for everyone to see, then another, and so on. Each card comes either from the middle of
+      the table or from the lowest or highest end of a hand (yours or an opponent's).
+  - id: mismatch
+    title: Two different numbers
+    text: >
+      As soon as a revealed number differs from the previous one, your turn ends. Every revealed card goes back where
+      it came from: face down in the middle, or back into its owner's hand.
+  - id: trio
+    title: Three of a kind
+    text: >
+      Three identical numbers make a trio: take the 3 cards and keep them face up in front of you. Your turn ends.
+  - id: win
+    title: Win at once
+    text: >
+      **Simple mode**: any 3 trios. **Spicy mode**: 2 connected trios (sum or difference of 7, shown in the card
+      corners). In both modes the **trio of 7s** wins immediately.
+  - id: team-swap
+    title: Team game – swap
+    text: >
+      Team game only (4 or 6 players): partners share their trios. Each time a team wins a trio, every other team may
+      swap one card again, face down.
+    when: { players: { min: 4 } }
+
+actions:
+  - id: middle
+    title: Flip a middle card
+    text: Turn any face-down card in the middle of the table face up.
+  - id: ask-lowest
+    title: Ask for the lowest
+    text: Ask any opponent to reveal the lowest card of their hand. You may ask the same player again for the next one.
+  - id: ask-highest
+    title: Ask for the highest
+    text: Ask any opponent to reveal the highest card of their hand. You may ask the same player again for the next one.
+  - id: own-hand
+    title: Reveal from your hand
+    text: >
+      Reveal your own lowest or highest card – never one from the middle of your hand. With an empty hand you still
+      play, using the middle and your opponents' cards.

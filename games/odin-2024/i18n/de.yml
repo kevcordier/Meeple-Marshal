@@ -1,0 +1,26 @@
+# German translation. Promo card names (Grumpy Goat, Thor's Hammer) kept in English pending official German terms.
+name: Odin
+description: >
+  Ein schnelles Kartenspiel zum Überbieten im Wikinger-Thema: Schlagt die
+  Karten in der Mitte mit einer höheren Zahl, gebildet aus einer Karte oder
+  einer Kombination gleicher Farbe oder gleicher Zahl, und werdet als Erste
+  eure Handkarten los. Die wenigsten Punkte gewinnen. Von Yohan Goh, Hope S. Hwang und Gary Kim (Helvetiq, 2024).
+expansions:
+  odin-odins-grumpy-goat-promo-2025: "Odin: Promo Grumpy Goat"
+  odin-thors-hammer-promo-card-2026: "Odin: Promokarte Thor's Hammer"
+setup:
+  steps:
+    deck: { title: Karten mischen, text: "Mischt die **54 Karten**: die Zahlen 1 bis 9 in jeder der 6 Farben." }
+    grumpy-goat: { title: Grumpy Goat hinzufügen, text: "Mischt die Promokarte Grumpy Goat in den Stapel." }
+    thors-hammer: { title: "Thor's Hammer hinzufügen", text: "Mischt die Promokarte Thor's Hammer in den Stapel." }
+    deal: { title: Karten austeilen, text: "Teilt jeder Person **9 Karten** verdeckt aus. Seht euch eure Hand an, ohne sie den anderen zu zeigen." }
+    target: { title: Zielpunktzahl wählen, text: "Das Spiel endet, sobald jemand die im Partieformular gewählte Zielpunktzahl erreicht: **15 Punkte** (für die erste Partie empfohlen), 10 für eine kurze oder 20 für eine lange Partie. Ihr könnt auch nur eine einzige Hand spielen." }
+    first-player: { title: Startperson, text: "Lost die Startperson aus. Gespielt wird im Uhrzeigersinn." }
+score:
+  categories:
+    points: { label: Gesamtpunkte, hint: "Summe aller Hände: 1 Punkt pro Karte, die am Ende jeder Hand noch auf der Hand ist (eine nicht gespielte Promokarte Grumpy Goat oder Thor's Hammer zählt 5)." }
+  tiebreakRule: >
+    Bei Gleichstand mit den **wenigsten** Punkten teilen sich die Beteiligten den Sieg.
+  rounds:
+    calculator:
+      cards-left: { label: Punkte dieser Hand, hint: "1 pro Karte auf der Hand (0, wenn ihr sie geleert habt). Mit den Promos zählt eine nicht gespielte Grumpy Goat oder Thor's Hammer 5 statt 1." }

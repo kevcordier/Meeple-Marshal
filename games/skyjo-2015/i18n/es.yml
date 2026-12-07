@@ -1,0 +1,27 @@
+# Spanish translation. Expansion name kept as on BGG (no verified Spanish title); Star translated as "Estrella".
+name: Skyjo
+description: >
+  Un juego de cartas ligero que se juega en varias rondas: intercambia y
+  revela las doce cartas de tu cuadrícula para mantener tu total lo más bajo
+  posible, y elimina columnas enteras de cartas iguales. La partida termina
+  cuando alguien llega a 100 puntos, y gana la puntuación más baja. De Alexander Bernhardt (Magilano, 2015).
+expansions:
+  skyjo-extension-2026: "Skyjo: Extension"
+setup:
+  steps:
+    deck: { title: Barajar el mazo, text: "Baraja bien las **150 cartas**: cinco -2, quince 0 y diez cartas de cada valor de -1 y de 1 a 12." }
+    extension-cards: { title: Añadir las cartas de la expansión, text: "Baraja las **14 cartas de la expansión** con el mazo: diez 13, un -4 y tres Estrellas." }
+    deal: { title: Repartir las cuadrículas, text: "Reparte **12 cartas boca abajo** a cada jugador. Sin mirarlas, cada uno las coloca en una cuadrícula de **4 columnas de 3 cartas**." }
+    piles: { title: Mazo de robo y descarte, text: "Deja el resto del mazo boca abajo en el centro como mazo de robo y gira su primera carta a su lado para empezar la pila de descarte." }
+    reveal: { title: Revelar dos cartas, text: "Cada jugador gira **dos cartas** de su cuadrícula, las que quiera." }
+    first-player: { title: Jugador inicial, text: "En la primera ronda empieza el jugador cuyas dos cartas reveladas sumen **más**. En las rondas siguientes empieza quien terminó la ronda anterior. Se juega en el sentido de las agujas del reloj." }
+    score-sheet: { title: Hoja de puntuación, text: "Usa el bloc de puntuación o el marcador en directo de la página Partida de esta app: suma cada ronda, aplica la penalización x2 y detiene la partida a los 100 puntos." }
+score:
+  categories:
+    points: { label: Puntos totales, hint: "Suma de todas tus rondas. En cada ronda: el valor de cada carta que queda en tu cuadrícula, duplicado si terminaste la ronda sin tener estrictamente la puntuación más baja (solo puntuaciones positivas)." }
+  tiebreakRule: >
+    Las reglas no prevén desempate: ganan todos los jugadores empatados con el total más bajo.
+  rounds:
+    calculator:
+      cards: { label: Cartas de tu cuadrícula, hint: "Suma todas las cartas que quedan en tu cuadrícula, sin las columnas eliminadas. Con la expansión, cada Estrella vale 20." }
+      double: { hint: "Terminaste la ronda, otro jugador sacó lo mismo o menos, y tu puntuación es mayor que 0." }

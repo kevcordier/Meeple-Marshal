@@ -507,3 +507,28 @@
 - Status: resolved — see [LRN-047](LEARNINGS.md)
 - Symptom: in `games/root-2018/i18n/fr.yml`, automa options written as `{ <<: *fr-x, label: … }` loaded without any
   warning but showed the English text: the loader does not apply `<<` merge keys.
+
+### BLK-054 — `release` skill stages a git-ignored file
+- Date: 2026-12-07
+- Domain: Tooling (skills)
+- Status: open
+- Symptom: step 6 of `.claude/skills/release/SKILL.md` runs `git add … .claude/memory/EVALS.md`, but `EVALS.md` is
+  ignored by `.gitignore`, so the line is kept locally only (v0.5.0 and v0.6.0 commits do not contain it). Either drop
+  it from the `git add` list or stop ignoring the file.
+
+### BLK-055 — round calculator fields cannot depend on an expansion
+- Date: 2026-12-07
+- Domain: Catalogue (game format)
+- Status: open
+- Symptom: Odin's promo cards (Grumpy Goat, Thor's Hammer) add a 5-point penalty when unplayed, but
+  `score.yml` → `rounds.calculator` fields take no `expansion` / `when`, so a promo-only checkbox would show for every
+  game. `games/odin-2024` uses a single number input with the penalty in the hint. Generic fix: an optional
+  `expansion:` on calculator fields (shared types, API schema, web tracker).
+
+### BLK-056 — Validation API killed by another session's `pkill`
+- Date: 2026-12-07
+- Domain: Tooling
+- Status: resolved ([LRN-048](LEARNINGS.md))
+- Symptom: during /add-game (Resident Evil 2), the background `node apps/api/dist/main` on port 3999 exited with code
+  144 twice: a concurrent session validating another game ran `pkill -f "node apps/api/dist/main"`, which kills every
+  validation API on the machine, and its own server then answered on 3999.

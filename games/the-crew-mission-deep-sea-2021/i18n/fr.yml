@@ -19,11 +19,6 @@ setup:
     captain: { title: Capitaine, text: "Le joueur qui a le **sous-marin 4** l'annonce et prend le **jeton capitaine**. Le capitaine reste un membre d'équipage normal." }
     assign-tasks: { title: Répartir les tâches, text: "En commençant par le capitaine puis dans le sens horaire, chacun prend une tâche à tour de rôle jusqu'à ce qu'il n'en reste plus. On ne peut passer **que** s'il y avait moins de tâches que de joueurs au départ. À 2 joueurs, le capitaine choisit aussi pour Tonoja. Les symboles de mission peuvent changer cela (choix libre, volontaires)." }
     distress-choice: { title: Envoyer un signal de détresse ?, text: "Facultatif, avant toute communication : retournez le jeton de détresse sur sa face active et entourez la case détresse de la mission dans le carnet. Chacun passe une carte (pas un sous-marin) au même voisin (à gauche ou à droite, choisi ensemble). Le capitaine entame ensuite le premier pli." }
-score:
-  categories:
-    attempts: { label: Tentatives, hint: "Nombre de tentatives pour réussir la mission (comme dans le carnet de bord). Ajoutez 1 si la case détresse de la mission est entourée. Les redistributions pour une donne impossible ne comptent pas." }
-  tiebreakRule: >
-    The Crew est coopératif : tout l'équipage partage le même résultat, il n'y a pas d'égalité à départager.
 play:
   turn:
     communicate: { title: Avant le pli, text: "Qui a encore son jeton sonar peut communiquer maintenant (jamais pendant un pli) : montrez une carte couleur et placez le jeton en haut (la plus forte), au milieu (la seule) ou en bas (la plus faible de cette couleur)." }

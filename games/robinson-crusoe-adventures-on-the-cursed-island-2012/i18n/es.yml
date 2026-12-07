@@ -190,19 +190,6 @@ setup:
         Prepara la partida básica como arriba y aplica la página del escenario del libro: su material, cambios de
         preparación, número de rondas, objetivo y reglas especiales sustituyen a los de una hoja de Escenario.
 
-score:
-  categories:
-    carnivorous-plants: { label: Plantas carnívoras, hint: "PC de las plantas recolectadas (camarote de Darwin)" }
-    fossils: { label: Fósiles, hint: "PC de los fósiles; tras «Restaurar fósiles» de Darwin en el escenario 5 cada uno vale 1 (primer uso) o 2 PC (segundo uso)" }
-    rare-beasts: { label: Bestias raras, hint: "PC de las bestias raras capturadas (p. ej. 5 la primera, 10 la segunda)" }
-    unique-resources: { label: Recursos únicos, hint: "PC de los conjuntos de recursos únicos aún intactos" }
-    collections: { label: Colecciones, hint: PC de las colecciones del camarote de Darwin }
-    beach-pairs: { label: Parejas de cartas de Playa, hint: Puntos de las parejas de cartas de Playa halladas en el escenario 5 }
-    campaign-bonus: { label: Bonificación de una sesión, hint: "+10 PC si toda la campaña se jugó en una sesión sin repetir escenario" }
-  tiebreakRule: >
-    Robinson Crusoe es cooperativo: todos ganan o pierden juntos y comparten la misma puntuación, no hay empate que
-    resolver.
-
 play:
   turn:
     event:

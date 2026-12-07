@@ -242,17 +242,6 @@ setup:
         d'Exploration). Placez ensuite la carte face visible sur la case Bâtir. Le premier tour commence par la
         phase des Esprits.
 
-score:
-  categories:
-    victory: { label: Bonus de victoire, hint: "10 si les Esprits ont gagné, 0 sinon" }
-    difficulty: { label: Difficulté, hint: "Victoire : 5 × difficulté. Défaite : 2 × difficulté (niveau de l'Adversaire + Scénario)" }
-    invader-cards: { label: Cartes Envahisseur, hint: "Victoire : 2 par carte restant dans la pioche Envahisseur. Défaite : 1 par carte qui n'est plus dans la pioche (défaussée ou face visible)" }
-    dahan: { label: Dahan, hint: "+1 par groupe complet de Dahan vivants égal au nombre d'Esprits (Dahan ÷ Esprits, arrondi à l'inférieur)" }
-    blight: { label: Fléau, hint: "Fléau sur l'Île ÷ nombre d'Esprits, arrondi à l'inférieur : -1 point chacun" }
-  tiebreakRule: >
-    Spirit Island est coopératif : tout le monde partage le même résultat et le même score, il n'y a pas
-    d'égalité à départager.
-
 play:
   turn:
     spirit-phase:

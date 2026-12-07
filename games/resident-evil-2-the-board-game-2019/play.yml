@@ -1,0 +1,89 @@
+# Game aids shown on the "Play" page. No rounds: players activate their characters one after another, clockwise,
+# until the scenario objective is met (win) or a character dies / the tension deck runs out (loss).
+turn:
+  - id: action-phase
+    title: 1. Action Phase
+    text: >
+      Take up to **4 actions**, in any mix. You may skip actions, unless you share a square with an enemy, a corpse
+      or a boss. Any non-attack action in an enemy's square first triggers its basic attack: fail the evade roll and
+      the action is lost.
+  - id: reaction-phase
+    title: 2. Reaction Phase
+    text: >
+      Every enemy on your tile or a **linked tile** (joined by an open door) reacts, one at a time, in the order you
+      choose: it attacks if you are in range and sight (only the highest threat level attacks), otherwise it moves
+      toward the closest character by the shortest route.
+  - id: tension-phase
+    title: 3. Tension Phase
+    text: >
+      Draw a tension card and resolve it. If it cannot be resolved, discard it and draw two more. Poisoned
+      characters suffer damage when a biohazard result is drawn or rolled.
+  - id: boss-behaviour
+    title: "3. Tension Phase: boss"
+    text: >
+      On a tile with a boss, draw from the boss's **behaviour deck** instead and resolve the card from top to bottom
+      (move toward, then attack, the active character). Bosses never react and cannot be pushed.
+
+actions:
+  - id: move
+    title: Move
+    tag: Action
+    text: >
+      Go to an adjacent square, diagonals included, but never across a wall, a corner or a closed door. Entering an
+      unexplored coloured tile: roll the encounter die on that colour's table.
+  - id: door
+    title: Open / close a door
+    tag: Action
+    text: Flip a door token in your square. A locked door needs the item named on its locked card.
+  - id: search
+    title: Search
+    tag: Action
+    text: >
+      Take an item token in your square and draw from the matching item deck (not with a full inventory). Also takes
+      items from an item box, or from an unconscious or dead character in your square.
+  - id: trade
+    title: Trade
+    tag: Action
+    text: Swap any number of items with a character in your square or an adjacent one, in line of sight.
+  - id: use-item
+    title: Use an item
+    tag: Action
+    text: Resolve an item card's text. Several Herbs can be discarded in the same action.
+  - id: attack
+    title: Attack
+    tag: Combat
+    text: >
+      Pick a target in range and sight (in your square if any enemy is there) and lower the ammunition dial by 1.
+      One hit or critical hit succeeds. Afterwards, every enemy on your tile or a linked tile that was not hit makes
+      a move reaction (except those in a character's square).
+  - id: point-blank
+    title: Point-blank attack
+    tag: Combat
+    text: >
+      Attacking an enemy in your square: success keeps every enemy there from reacting; failure means the target's
+      basic attack hits you, no evade roll.
+  - id: rapid-fire
+    title: Rapid fire
+    tag: Combat
+    text: Spend 1 extra ammunition point for an extra blue die, or 2 for an extra red die.
+  - id: evade
+    title: Evade roll
+    tag: Defence
+    text: >
+      Roll your profile's dice. One standard-base enemy: hit, critical or evade succeeds. Large base or one extra
+      enemy: critical or evade. Each further enemy raises the bar; an evade symbol always works. After a failed roll,
+      you may push the attacker out of your square.
+  - id: stairwell
+    title: Stairwell
+    tag: Action
+    text: From a stairwell square, move to the connected stairwell. Enemies cannot use stairwells.
+  - id: item-box
+    title: Item box
+    tag: Action
+    text: From the box's square or an adjacent one, in sight, store any number of items in it. Take them back with a Search.
+  - id: typewriter
+    title: Typewriter
+    tag: Action
+    text: >
+      From the Typewriter's square or an adjacent one, in sight, discard an Ink Ribbon to shuffle the tension discard
+      pile back into the deck, then remove the Typewriter (it stays in easy mode).

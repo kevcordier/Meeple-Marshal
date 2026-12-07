@@ -386,6 +386,8 @@ const en = {
 	'play.automa': "Automa",
 	'play.automaUse': "Play with the automa: {name}",
 	'play.automaHint': "Its difficulty and options are set now; the deck starts with the game.",
+	'play.targetScore': 'Target score',
+	'play.targetPoints': '{n} points',
 	'play.automaSeat': "Played by the automa",
 	'play.newPlayerName': "New player…",
 	'play.turnSteps': "How a round goes",

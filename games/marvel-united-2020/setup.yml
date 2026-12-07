@@ -1,0 +1,143 @@
+# Locations are not a pool: the setup draws 6 at random among all the Locations you own, whatever their box.
+pools:
+  villains:
+    - { id: red-skull, name: Red Skull, description: "Recommended for a first game." }
+    - { id: ultron, name: Ultron }
+    - { id: taskmaster, name: Taskmaster }
+    - { id: loki, name: Loki, expansion: marvel-united-tales-of-asgard-2021 }
+    - { id: green-goblin, name: Green Goblin, expansion: marvel-united-enter-the-spider-verse-2021 }
+    - { id: killmonger, name: Killmonger, expansion: marvel-united-rise-of-the-black-panther-2021 }
+    - { id: ronan, name: Ronan, expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+    - { id: doctor-octopus, name: Doctor Octopus, expansion: marvel-united-return-of-the-sinister-six-2021 }
+    - { id: electro, name: Electro, expansion: marvel-united-return-of-the-sinister-six-2021 }
+    - { id: kraven, name: Kraven, expansion: marvel-united-return-of-the-sinister-six-2021 }
+    - { id: mysterio, name: Mysterio, expansion: marvel-united-return-of-the-sinister-six-2021 }
+    - { id: sandman, name: Sandman, expansion: marvel-united-return-of-the-sinister-six-2021 }
+    - { id: vulture, name: Vulture, expansion: marvel-united-return-of-the-sinister-six-2021 }
+  heroes:
+    - { id: captain-america, name: Captain America }
+    - { id: iron-man, name: Iron Man }
+    - { id: black-widow, name: Black Widow }
+    - { id: captain-marvel, name: Captain Marvel }
+    - { id: hulk, name: Hulk }
+    - { id: wasp, name: Wasp }
+    - { id: ant-man, name: Ant-Man }
+    - { id: thor, name: Thor, expansion: marvel-united-tales-of-asgard-2021 }
+    - { id: valkyrie, name: Valkyrie, expansion: marvel-united-tales-of-asgard-2021 }
+    - { id: korg, name: Korg, expansion: marvel-united-tales-of-asgard-2021 }
+    - { id: beta-ray-bill, name: Beta Ray Bill, expansion: marvel-united-tales-of-asgard-2021 }
+    - { id: spider-man, name: Spider-Man, expansion: marvel-united-enter-the-spider-verse-2021 }
+    - { id: ghost-spider, name: Ghost-Spider, expansion: marvel-united-enter-the-spider-verse-2021 }
+    - { id: miles-morales, name: Miles Morales, expansion: marvel-united-enter-the-spider-verse-2021 }
+    - { id: black-panther, name: Black Panther, expansion: marvel-united-rise-of-the-black-panther-2021 }
+    - { id: shuri, name: Shuri, expansion: marvel-united-rise-of-the-black-panther-2021 }
+    - { id: winter-soldier, name: Winter Soldier, expansion: marvel-united-rise-of-the-black-panther-2021 }
+    - { id: star-lord, name: Star-Lord, expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+    - { id: rocket, name: Rocket, expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+    - { id: groot, name: Groot, expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+    - { id: gamora, name: Gamora, expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+  challenge-level:
+    - { id: standard, name: No challenge, description: "Full Hero decks." }
+    - { id: moderate, name: Moderate Challenge, description: "Each Hero deck loses 1 card." }
+    - { id: hard, name: Hard Challenge, description: "Each Hero deck loses 1 other card." }
+    - { id: heroic, name: Heroic Challenge, description: "Each Hero deck loses both cards." }
+
+steps:
+  - id: mission-guide
+    title: Mission Guide
+    text: >
+      Put the Mission Guide in the middle of the table and lay the 3 Mission cards (Rescue Civilians, Defeat Thugs,
+      Clear Threats) on the slots along its bottom edge, in any order.
+  - id: sinister-six-mode
+    title: Sinister Six Mode (optional)
+    when: { expansion: marvel-united-return-of-the-sinister-six-2021 }
+    text: >
+      You may face the six Villains of *Return of the Sinister Six* one by one, like any other Villain, or all at
+      once in **Sinister Six Mode**, which has its own setup (no Missions, no Threat cards, Weak Spot cards): see the
+      *Expansions* chapter of the rules.
+  - id: villain
+    title: Villain
+    text: >
+      Place the chosen Villain's Dashboard on the slot at the top of the Mission Guide. Put on it as many Health
+      tokens as its table shows for your number of Heroes (count 3 Heroes in solo). If the Dashboard has a track,
+      put the Villain Tracker on its "0" space.
+    choose: { pool: villains, count: 1 }
+  - id: locations
+    title: Locations
+    text: >
+      Shuffle all your Locations and draw 6 at random. Arrange them in a ring around the Mission Guide, then fill
+      the marked slots of each Location with Civilian or Thug tokens as printed.
+  - id: threats
+    title: Threats
+    text: >
+      Shuffle the Villain's 6 Threat cards and slide one face up under each Location, covering its *End of Turn*
+      effect, with a Threat token next to it. A Henchman Threat card shows how many Health tokens to put on it.
+  - id: supply
+    title: Supply
+    text: >
+      Sort the remaining tokens (Thugs, Civilians, Health, Action, Crisis, Invulnerable…) into piles within
+      everyone's reach. The supply is unlimited: use any substitute if a token runs out.
+  - id: master-plan
+    title: Master Plan deck
+    text: >
+      Shuffle the Villain's Master Plan deck and put it face down next to a random Location, then place the Villain's
+      figure on that Location.
+  - id: challenge-level
+    title: Challenge (optional)
+    text: >
+      To raise the difficulty, pick a Challenge: before shuffling, each Hero deck loses the card marked with the
+      **Moderate** Challenge symbol, the card marked with the **Hard** Challenge symbol, or both for the **Heroic**
+      Challenge.
+    choose: { pool: challenge-level, count: 1 }
+  - id: traitor-challenge
+    title: Traitor Challenge (optional)
+    when: { expansion: marvel-united-tales-of-asgard-2021, players: { min: 3 } }
+    text: >
+      To play with a secret Traitor, deal each player 1 face-down Allegiance card (remove 1 Loyal card at 3
+      players), 1 Mistrust token and the Action token shown on the Challenge card (usable as normal). Look at your card
+      secretly.
+  - id: secret-identity-challenge
+    title: Secret Identity Challenge (optional)
+    when: { expansion: marvel-united-enter-the-spider-verse-2021 }
+    text: >
+      With this Challenge, put 1 Reporter token on each of the 2 Locations next to the Heroes' starting Location
+      and 1 on the Villain's starting Location (do it once the figures are placed).
+  - id: endangered-locations-challenge
+    title: Endangered Locations Challenge (optional)
+    when: { expansion: marvel-united-rise-of-the-black-panther-2021 }
+    text: >
+      With this Challenge, each player takes a matching pair of Endangered Location tokens, places one on a
+      Location no one else picked and keeps the other next to their Hero deck.
+  - id: plan-b-challenge
+    title: Plan B Challenge (optional)
+    when: { expansion: marvel-united-guardians-of-the-galaxy-remix-2021 }
+    text: >
+      With this Challenge, use the 3 Plan B Mission cards of *Guardians of the Galaxy Remix* instead of the 3 core
+      Mission cards.
+  - id: heroes
+    title: Heroes
+    when: { players: { min: 2 } }
+    text: >
+      Each player takes a Hero, puts its figure on the Location opposite the Villain, shuffles its 12-card Hero deck
+      and places it face down in front of them.
+    choose: { pool: heroes, perPlayer: 1 }
+  - id: heroes-solo
+    title: Heroes (S.H.I.E.L.D. Solo Mode)
+    when: { players: { max: 1 } }
+    text: >
+      Take 3 Heroes and put their figures on the Location opposite the Villain. Shuffle their 3 decks together into
+      a single Hero deck (the different card backs are public information).
+    choose: { pool: heroes, count: 3 }
+  - id: draw
+    title: Starting hand
+    when: { players: { min: 2 } }
+    text: Each player draws 3 cards from their Hero deck.
+  - id: draw-solo
+    title: Starting hand
+    when: { players: { max: 1 } }
+    text: Draw 5 cards from your Hero deck.
+  - id: read
+    title: Know your enemy
+    text: >
+      Everyone reads the Villain Dashboard (special rules, BAM!, Overflow, Villainous Plot) and the 6 Threat cards:
+      they set the rules of this game. The Villain plays first, then decide together which Hero starts.

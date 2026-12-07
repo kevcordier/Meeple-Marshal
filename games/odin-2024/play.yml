@@ -1,0 +1,5 @@
+# The live score tracker (score.yml → rounds) replaces the game aids on the Play page; this file only sets the
+# turn order: each new hand is opened by the player to the left of the previous hand's first player.
+rotateFirstPlayer: true
+turn: []
+actions: []

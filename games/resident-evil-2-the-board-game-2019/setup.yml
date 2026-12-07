@@ -1,0 +1,169 @@
+# Generic setup. Scenario maps, item lists, locked doors, encounter tables and special rules are read in the
+# Scenario Booklet and are not reproduced here; 1A and 2A follow the core rulebook walkthrough.
+pools:
+  scenario:
+    - { id: scenario-1a, name: "Scenario 1A – Getting to the Police Department", description: "The tutorial, in the core rulebook: reach the RPD Entrance. Preset decks, no encounter rolls." }
+    - { id: scenario-2a, name: "Scenario 2A – The S.T.A.R.S. Office", description: "The second walkthrough scenario (Scenario Booklet p. 4): encounter dice, locked doors and the Licker." }
+    - { id: booklet, name: Scenario 3A or later, description: "Any later scenario of the Scenario Booklet, with the advanced rules: Ink Ribbons, Typewriters, priority items and a tension deck that must not run out." }
+  game-mode:
+    - { id: standalone, name: Standalone scenario, description: Play the scenario on its own with its Starting Equipment. }
+    - { id: campaign, name: Campaign, description: "Play the scenarios in order; characters, health and inventories carry over, with 2 continues for the whole campaign." }
+  difficulty:
+    - { id: normal, name: Normal mode }
+    - { id: easy, name: Easy mode, description: "More Ink Ribbons, full reloads and full heals from First-Aid Spray." }
+  characters:
+    - { id: leon, name: Leon S. Kennedy }
+    - { id: claire, name: Claire Redfield }
+    - { id: ada, name: Ada Wong }
+    - { id: kendo, name: Robert Kendo }
+
+steps:
+  - id: scenario
+    title: Scenario
+    text: >
+      New players start with **Scenario 1A**, the tutorial, then **2A**. From 3A onwards the advanced rules apply.
+    choose: { pool: scenario, count: 1 }
+
+  - id: game-mode
+    title: Game mode
+    text: Play this scenario on its own, or as part of a campaign?
+    choose: { pool: game-mode, count: 1 }
+
+  - id: difficulty
+    title: Difficulty
+    text: Easy mode suits newcomers and works with solo and campaign play.
+    choose: { pool: difficulty, count: 1 }
+
+  - id: playing-area
+    title: Playing area
+    text: >
+      Lay out the tiles shown on the scenario brief (any tile of the right shape will do). Place the door, wall,
+      stairwell, Typewriter, item box and corpse tokens, and the Item A and Item B tokens without mixing them up.
+      **All doors start closed.** Place the enemies shown on the brief.
+
+  - id: locked-doors
+    title: Locked doors
+    text: >
+      Slide the matching **locked card** under each locked door shown on the brief (for 2A, the next three locked
+      cards of the pack), the correct side up.
+    when: { picked: { scenario: [scenario-2a, booklet] } }
+
+  - id: characters
+    title: Characters
+    text: >
+      Each player picks one character and puts its profile card on a health track, with the marker on **Fine**.
+      Characters are unique; in a campaign, they cannot be changed once it has begun.
+    choose: { pool: characters, perPlayer: 1 }
+
+  - id: equipment-1a
+    title: Starting Equipment
+    text: >
+      Every character takes a **Knife** and a **Handgun** from the top of the item card pack, and a Handgun
+      ammunition dial set to **15**.
+    when: { picked: { scenario: [scenario-1a], game-mode: [standalone] } }
+
+  - id: equipment-2a
+    title: Starting Equipment
+    text: >
+      Every character keeps their Knife and Handgun, with the Handgun dial back to full. Draw the next two cards of
+      the item pack (**First-Aid Spray**) and give them to two different characters.
+    when: { picked: { scenario: [scenario-2a], game-mode: [standalone] } }
+
+  - id: equipment-booklet
+    title: Starting Equipment
+    text: >
+      Hand out the items listed in the **Starting Equipment** section of the scenario brief, and set each weapon's
+      ammunition dial to the capacity printed on its card.
+    when: { picked: { scenario: [booklet], game-mode: [standalone] } }
+
+  - id: equipment-campaign
+    title: Campaign equipment
+    text: >
+      First scenario of the campaign: every character starts with a **Handgun**, a **Knife** and a can of
+      **First-Aid Spray** (ignore the brief's Starting Equipment). Later scenarios: characters keep their health,
+      inventory and ammunition from the end of the previous one. The players start the campaign with
+      **2 continues**.
+    when: { picked: { game-mode: [campaign] } }
+
+  - id: item-decks-1a
+    title: Item decks
+    text: >
+      Take the preset cards at the top of the item pack: shuffle the three **Item A** cards (Handgun Bullets, 2 Green
+      Herbs) face down and put the single **Item B** card (Shotgun) next to them.
+    when: { picked: { scenario: [scenario-1a] } }
+
+  - id: item-decks-2a
+    title: Item decks
+    text: >
+      Take the next six cards of the item pack and split them into Item A and Item B. Shuffle the new Item A cards
+      with the Item A cards of 1A to form Item Deck A, and shuffle the new Item B cards into Item Deck B. **Return the
+      Shotgun to the box.**
+    when: { picked: { scenario: [scenario-2a] } }
+
+  - id: item-decks-booklet
+    title: Item decks
+    text: >
+      Build Item Deck A and Item Deck B from the brief and shuffle each. If a deck holds a **priority item**, split it
+      in half, shuffle the priority item into the bottom half and put the top half back on it.
+    when: { picked: { scenario: [booklet] } }
+
+  - id: tension-deck-1a
+    title: Tension deck
+    text: >
+      Take the top **18** cards of the tension pack (16 green, Echoes in the Darkness, Undead Ambush) and shuffle
+      them face down, leaving room for a discard pile. When it runs out, shuffle the discard pile into a new deck.
+    when: { picked: { scenario: [scenario-1a] } }
+
+  - id: tension-deck-2a
+    title: Tension deck
+    text: >
+      Shuffle the next **20** cards of the tension pack with the 18 cards of 1A. When it runs out, shuffle the
+      discard pile into a new deck. Put two **Echoes in the Darkness** and two **Prehensile Grasp** tokens aside.
+    when: { picked: { scenario: [scenario-2a] } }
+
+  - id: tension-deck-booklet
+    title: Tension deck
+    text: >
+      Build and shuffle the tension deck listed on the brief, and set aside any cards the special rules add later.
+      **If you must draw from an empty tension deck, the scenario is lost.**
+    when: { picked: { scenario: [booklet] } }
+
+  - id: ink-ribbons
+    title: Ink Ribbons
+    text: Put **1 Ink Ribbon** in the shared pool (2 with three or four characters).
+    when: { picked: { scenario: [booklet], difficulty: [normal] }, players: { max: 2 } }
+
+  - id: ink-ribbons-3-4
+    title: Ink Ribbons
+    text: Put **2 Ink Ribbons** in the shared pool.
+    when: { picked: { scenario: [booklet], difficulty: [normal] }, players: { min: 3 } }
+
+  - id: ink-ribbons-easy
+    title: Ink Ribbons
+    text: "Easy mode: put **one Ink Ribbon per character** in the shared pool."
+    when: { picked: { scenario: [booklet], difficulty: [easy] } }
+
+  - id: bosses-solo
+    title: Solo bosses
+    text: >
+      Solo play mode: set every boss health dial **10 lower** (for Birkin Stage Five, lower every threshold by 10).
+    when: { picked: { scenario: [booklet] }, players: { max: 1 } }
+
+  - id: start-positions
+    title: Starting positions
+    text: >
+      Place the characters on the starting positions of the brief: in 1A, positions 1 and 2, with at least one
+      character on each.
+    when: { players: { min: 2 } }
+
+  - id: start-solo
+    title: Starting position
+    text: "Solo play mode: your character starts every scenario in **square 1**."
+    when: { players: { max: 1 } }
+
+  - id: first-player
+    title: First player
+    text: >
+      Read the scenario's introduction and special rules together, then pick who activates first. Activations go
+      clockwise.
+    when: { players: { min: 2 } }

@@ -30,15 +30,6 @@ setup:
     hands: { title: Objetos y manos, text: "Cada jugador equipa sus objetos (añade una carta −1 por cada −1 que muestren) y elige su mano: tantas cartas de habilidad como su tamaño de mano, de su nivel o inferior. Pon los puntos de vida al máximo de su nivel." }
     events: { title: Efectos de eventos, text: "Aplicad el posible efecto del evento de ciudad o de camino resuelto antes del escenario." }
 
-score:
-  categories:
-    experience: { label: Experiencia, hint: "Experiencia ganada con las cartas de habilidad durante el escenario" }
-    bonus-experience: { label: Experiencia adicional, hint: "Solo con éxito: 4 + 2 × nivel del escenario, para cada personaje (incluso agotado)" }
-    gold: { label: Oro, hint: "Monedas saqueadas × conversión en oro del nivel del escenario (2/2/3/3/4/4/5/6 para los niveles 0–7)" }
-    checkmarks: { label: Marcas de objetivo de batalla, hint: "Solo con éxito: marcas del objetivo de batalla cumplido; cada 3 marcas dan una ventaja" }
-  tiebreakRule: >
-    Gloomhaven es cooperativo: el grupo gana o pierde junto, no hay empate que resolver.
-
 play:
   turn:
     card-selection: { title: 1. Selección de cartas, text: "Cada jugador elige en secreto **dos cartas de habilidad** y pone una encima como **carta de iniciativa**, o declara un **descanso largo**. Podéis hablar de estrategia, pero nunca dar cifras exactas ni nombres de cartas." }

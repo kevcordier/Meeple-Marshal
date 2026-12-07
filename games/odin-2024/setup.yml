@@ -1,0 +1,27 @@
+pools: {}
+
+steps:
+  - id: deck
+    title: Shuffle the deck
+    text: >
+      Shuffle the **54 cards**: the numbers 1 to 9 in each of the 6 colours.
+  - id: grumpy-goat
+    title: Add the Grumpy Goat
+    text: Shuffle the Grumpy Goat promo card into the deck.
+    when: { expansion: odin-odins-grumpy-goat-promo-2025 }
+  - id: thors-hammer
+    title: "Add Thor's Hammer"
+    text: "Shuffle the Thor's Hammer promo card into the deck."
+    when: { expansion: odin-thors-hammer-promo-card-2026 }
+  - id: deal
+    title: Deal the hands
+    text: >
+      Deal **9 cards** face down to each player. Look at your own hand, but keep it hidden from the others.
+  - id: target
+    title: Pick the target score
+    text: >
+      The game ends once a player reaches the target score picked in the new-game form: **15 points** (recommended
+      for a first game), 10 for a shorter game or 20 for a longer one. You may also play a single hand.
+  - id: first-player
+    title: First player
+    text: Choose a first player at random. Play goes clockwise.

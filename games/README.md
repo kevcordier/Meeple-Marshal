@@ -11,7 +11,7 @@ from `released` in `game.yml` (which is therefore required).
 | --- | --- | --- |
 | `game.yml` | Metadata: name, BGG id, players, duration, expansions, Melodice link | yes |
 | `setup.yml` | Setup steps, drawable pools (characters, modules…) | no |
-| `score.yml` | Score categories, multipliers, scales, tiebreakers, `tiebreakRule` (markdown shown on a tie for first place, the players then pick the winner), `rounds` (live round scores on the *Play* page, see below) | no |
+| `score.yml` | Score categories, multipliers, scales, tiebreakers, `tiebreakRule` (markdown shown on a tie for first place, the players then pick the winner), `rounds` (live round scores on the *Play* page, see below). None for a cooperative game (won or lost together) | no |
 | `automa.yml` | Solo automa: a card deck, or a simulated flip deck (see below) | no |
 | `play.yml` | Game aids for the *Play* page: rounds, turn steps, available actions | no |
 | `rules/*.md` | Rules, one file per chapter, sorted by name | no |
@@ -414,12 +414,15 @@ For games played over several rounds until someone reaches a score (Flip 7, Skul
 page then shows a score tracker **instead of the `play.yml` aids**: one column per player, one row per round, a
 calculator to score each player's round, running totals, ranking and the points still needed. The game ends at the
 **end of the round** in which a total reaches `target` (a "last round" banner shows as soon as the round being
-entered gets someone there); ties for first place show `tiebreakRule`. Editing the last round is always possible, and
+entered gets someone there). With `targets`, the new-game form offers a "Target score" choice among `target` and
+`targets` (lowest first, `target` preselected); the value picked is kept in the game session and used by the tracker
+(same idea as the automa `roundDraw.count` / `counts`). Ties for first place show `tiebreakRule`. Editing the last round is always possible, and
 "Record the play" opens the score sheet with each total in `category`.
 
 ```yaml
 rounds:
   target: 200          # optional: the game ends at the end of the round in which a total reaches it
+  targets: [100, 300]  # optional: other targets the players may pick instead in the new-game form (needs `target`)
   category: points     # optional: score category that receives the final total (default: the first one;
                        # it must take the value as is, no multiplier nor table)
   calculator:          # optional: without it, one plain number input per player and round
@@ -442,7 +445,7 @@ Round score = `zero` ticked → 0; otherwise the sum of every `pick` / `number` 
 bonuses ticked. A multiplier never touches other fields nor bonuses (Flip 7: (numbers × 2) + modifiers + 15). Every
 field also takes an optional `hint`. Labels and hints are translated in `i18n/<lang>.yml` under
 `score.rounds.calculator.<id>.label/hint`. An unknown or wrong `appliesTo` / `autoWhen.field` id, a duplicate field
-id or an unknown `category` makes the game fail to load. The computation lives in `@meeple-marshal/shared` (`roundScore`), used
+id, an unknown `category`, or `targets` without a `target` / repeating a value or `target` makes the game fail to load. The computation lives in `@meeple-marshal/shared` (`roundScore`), used
 by the web tracker and tested from the API. With `lowestWins: true`, the lowest total ranks first.
 
 ## Conventions

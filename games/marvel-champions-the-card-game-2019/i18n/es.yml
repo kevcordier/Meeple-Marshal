@@ -1,0 +1,262 @@
+# Spanish translation: texts only, keyed by the ids of the English files. Expansion, hero and villain names keep
+# their English titles.
+name: "Marvel Champions: El Juego de Cartas"
+description: >
+  De uno a cuatro héroes del universo Marvel se unen contra un villano y su mazo de encuentros. Cada jugador juega
+  un mazo construido alrededor de una identidad que alterna entre su cara de héroe (atacar, frustrar) y su cara de
+  alter ego (recuperarse), y el grupo debe derrotar todas las fases del villano antes de que su plan principal se
+  complete. Cooperativo. De Michael Boggs, Nate French y Caleb Grace (Fantasy Flight Games, 2019).
+
+setup:
+  pools:
+    heroes:
+      spider-man: { description: "Mazo preconstruido: Justicia." }
+      captain-marvel: { description: "Mazo preconstruido: Liderazgo." }
+      she-hulk: { description: "Mazo preconstruido: Agresividad." }
+      iron-man: { description: "Mazo preconstruido: Agresividad." }
+      black-panther: { description: "Mazo preconstruido: Protección." }
+      captain-america: { description: "Mazo preconstruido: Liderazgo." }
+      thor: { description: "Mazo preconstruido: Agresividad." }
+      black-widow: { description: "Mazo preconstruido: Justicia." }
+      doctor-strange: { description: "Mazo preconstruido: Protección." }
+      ant-man: { description: "Mazo preconstruido: Liderazgo." }
+      wasp: { description: "Mazo preconstruido: Agresividad." }
+      scarlet-witch: { description: "Mazo preconstruido: Justicia." }
+      star-lord: { description: "Mazo preconstruido: Liderazgo." }
+      gamora: { description: "Mazo preconstruido: Agresividad." }
+      drax: { description: "Mazo preconstruido: Protección." }
+      venom: { description: "Mazo preconstruido: Justicia." }
+      nebula: { description: "Mazo preconstruido: Justicia." }
+      war-machine: { description: "Mazo preconstruido: Liderazgo." }
+      valkyrie: { description: "Mazo preconstruido: Agresividad." }
+      vision: { description: "Mazo preconstruido: Protección." }
+      nova: { description: "Mazo preconstruido: Agresividad." }
+      ironheart: { description: "Mazo preconstruido: Liderazgo." }
+      spider-ham: { description: "Mazo preconstruido: Justicia." }
+      sp-dr: { description: "Mazo preconstruido: Protección." }
+      cyclops: { description: "Mazo preconstruido: Liderazgo." }
+      phoenix: { description: "Mazo preconstruido: Justicia." }
+      wolverine: { description: "Mazo preconstruido: Agresividad." }
+      storm: { description: "Mazo preconstruido: Liderazgo." }
+      gambit: { description: "Mazo preconstruido: Justicia." }
+      rogue: { description: "Mazo preconstruido: Protección." }
+      psylocke: { description: "Mazo preconstruido: Justicia." }
+      angel: { description: "Mazo preconstruido: Protección." }
+      x-23: { description: "Mazo preconstruido: Agresividad." }
+      deadpool: { description: "Mazo preconstruido: 'Pool." }
+      nightcrawler: { description: "Mazo preconstruido: Protección." }
+      magneto: { description: "Mazo preconstruido: Liderazgo." }
+      black-panther-shuri: { description: "Mazo preconstruido: Justicia." }
+      silk: { description: "Mazo preconstruido: Protección." }
+      falcon: { description: "Mazo preconstruido: Liderazgo." }
+      winter-soldier: { description: "Mazo preconstruido: Agresividad." }
+      hercules: { description: "Mazo preconstruido: Liderazgo." }
+      wonder-man: { description: "Mazo preconstruido: Justicia." }
+      elektra: { description: "Mazo preconstruido: Agresividad." }
+      iron-fist: { description: "Mazo preconstruido: Protección." }
+    scenarios:
+      rhino: { description: "Recomendado para la primera partida (set modular: Bomb Scare)." }
+      klaw: { description: "Set modular recomendado: Masters of Evil." }
+      ultron: { description: "Set modular recomendado: Under Attack." }
+      risky-business: { description: "Set modular recomendado: Power Drain." }
+      mutagen-formula: { description: "Set modular recomendado: Goblin Gimmicks." }
+      wrecking-crew: { description: "Cuatro villanos a la vez (Wrecker, Thunderball, Piledriver, Bulldozer), cada uno con su mazo y su plan secundario." }
+      red-skull: { description: "Escenario final de la campaña." }
+      infiltrate-the-museum: { description: "El Coleccionista, primer escenario: infiltrarse en el museo." }
+      escape-the-museum: { description: "El Coleccionista, segundo escenario: escapar del museo." }
+      ronan: { description: "Escenario final de la campaña." }
+      tower-defense: { description: "Dos villanos a la vez: Proxima Midnight y Corvus Glaive." }
+      loki: { description: "Escenario final de la campaña." }
+      venom-goblin: { description: "Escenario final de la campaña." }
+      magneto-villain: { description: "Escenario final de la campaña." }
+      magog: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+      spiral: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+      mojo: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+      stryfe: { description: "Escenario final de la campaña." }
+      en-sabah-nur: { description: "Escenario final de la campaña." }
+      baron-zemo: { description: "Escenario final de la campaña." }
+      loki-god-of-lies: { description: "También se puede jugar en modo Multijugador épico (ver el reglamento del pack)." }
+      iron-man-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      captain-marvel-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      captain-america-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      spider-woman-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      she-hulk-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      vision-leader: { description: "Escenario de líder heroico, personalizable (planes principales y sets modulares a elegir, ver el reglamento de la expansión)." }
+      bullseye: { description: "Uno de los secuaces de Kingpin: la expansión permite combinarlo con uno de sus escenarios (ver el reglamento de la expansión)." }
+      electro: { description: "Uno de los secuaces de Kingpin: la expansión permite combinarlo con uno de sus escenarios (ver el reglamento de la expansión)." }
+      hammerhead: { description: "Uno de los secuaces de Kingpin: la expansión permite combinarlo con uno de sus escenarios (ver el reglamento de la expansión)." }
+      purple-man: { description: "Uno de los secuaces de Kingpin: la expansión permite combinarlo con uno de sus escenarios (ver el reglamento de la expansión)." }
+      typhoid-mary: { description: "Uno de los secuaces de Kingpin: la expansión permite combinarlo con uno de sus escenarios (ver el reglamento de la expansión)." }
+      kingpin: { description: "Escenario propio de Kingpin, sin mezclar con los demás villanos." }
+      shadows-in-the-night: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+      shadow-labyrinth: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+      heart-of-shadow: { description: "Forma parte de la minicampaña de tres escenarios del pack." }
+    modes:
+      standard: { name: Estándar, description: "Fases I y II del villano (escenarios de la caja básica), sin set Experto." }
+      expert: { name: Experto, description: "Fases Experto del villano (II y III en los escenarios de la caja básica) y el set de encuentros Experto." }
+    aspects:
+      aggression: { name: Agresividad }
+      justice: { name: Justicia }
+      leadership: { name: Liderazgo }
+      protection: { name: Protección }
+  steps:
+    scenario:
+      title: Escenario
+      text: >
+        Elegid el villano al que os enfrentaréis. Primera partida: uno o dos jugadores con **Spider-Man** y
+        **Captain Marvel** contra **Rhino**. Cada escenario indica sus sets de encuentros en la cara 1A de su
+        primera carta de plan principal.
+    mode:
+      title: Modo de juego
+      text: >
+        **Estándar** o **Experto**. Opcionales y combinables: **nivel heroico X** (en el paso 3 de cada fase del
+        villano, repartid X cartas de encuentro más a cada jugador) y **escaramuza** (conservad una sola versión
+        del villano a elección y retirad las demás del mazo del villano).
+    heroes:
+      title: Identidades
+      text: >
+        Cada jugador elige una identidad (un jugador puede controlar dos, cada una con su mazo y su zona de juego).
+        Colocadla delante de vosotros **con la cara de alter ego boca arriba** y ajustad vuestro dial de puntos de
+        vida al valor impreso en la parte inferior de la carta.
+    aspects:
+      title: Aspectos
+      text: >
+        ¿Jugáis el mazo preconstruido de un héroe? Conservad su aspecto. Si construís vuestro mazo: todas las
+        cartas del set de héroe de vuestra identidad, más cartas de **un solo aspecto** y cartas básicas, **de 40
+        a 50 cartas** en total, como máximo 3 copias de una carta no única (por título).
+    solo:
+      title: Partida en solitario
+      text: >
+        Jugad un héroe, o dos héroes vosotros mismos, cada uno con su mazo, su mano y sus puntos de vida: cada
+        héroe cuenta entonces como un jugador para todas las reglas (puntos de vida del villano, cartas de
+        encuentro, ficha de jugador inicial).
+    first-player:
+      title: Jugador inicial
+      text: Elegid juntos un jugador inicial y dadle la ficha de jugador inicial.
+    obligations:
+      title: Obligaciones y sets de Némesis
+      text: >
+        Por cada identidad en juego, apartad su carta de **Obligación**, y después su **Némesis** y las cartas de
+        encuentro de su set de Némesis (solo entran en juego mediante efectos de cartas).
+    player-decks:
+      title: Mazos de los jugadores
+      text: Cada jugador baraja su mazo y lo coloca junto a su identidad.
+    tokens:
+      title: Fichas y cartas de estado
+      text: >
+        Formad una reserva de fichas de daño, amenaza y aceleración y contadores multiusos al alcance de todos, con
+        los montones de cartas de estado **Aturdido**, **Confundido** y **Duro**.
+    villain:
+      title: Villano y plan principal
+      text: >
+        Colocad en el centro de la mesa el mazo del villano (solo las fases del modo elegido, en orden) y el mazo de
+        plan principal (1A arriba). Ajustad el dial del villano al valor de su carta, multiplicado por el número de
+        jugadores si muestra el icono «por jugador».
+    encounter-deck:
+      title: Mazo de encuentros
+      text: >
+        Barajad los sets de encuentros indicados en el plan principal 1A (el set del villano, el set **estándar** y
+        el **set modular** recomendado, que podéis cambiar por cualquier otro) con las Obligaciones apartadas.
+    expert-set:
+      title: Set Experto
+      text: Añadid el set de encuentros **Experto** al mazo de encuentros antes de barajarlo.
+    setup-cards:
+      title: Cartas de preparación
+      text: Buscad en todos los mazos y entre las cartas apartadas las cartas con la palabra clave **Preparación** y ponedlas en juego.
+    scenario-setup:
+      title: Preparación del escenario
+      text: >
+        Resolved las capacidades de **Preparación** del plan principal 1A, dadle la vuelta a su cara 1B y resolved
+        sus capacidades **Cuando se revela**, y después las del villano.
+    campaign:
+      title: Modo campaña
+      text: >
+        ¿Jugáis una campaña? Aplicad la preparación de campaña de este escenario indicada en el libro de campaña de
+        la expansión y usad su registro de campaña: una carta retirada durante una campaña sigue retirada hasta el
+        final.
+    leaders:
+      title: Escenarios de líder
+      text: >
+        Líderes de Civil War: seguid el reglamento de la expansión para elegir el plan principal y los sets
+        modulares del líder. Su modo competitivo opcional tiene sus propias reglas.
+    draw:
+      title: Mano inicial
+      text: Cada jugador roba hasta su **tamaño de mano**, impreso en la parte inferior de su carta de identidad (cara de alter ego).
+    mulligan:
+      title: Mulligan
+      text: >
+        Cada jugador puede descartar cualquier número de cartas de su mano y robar después hasta su tamaño de mano
+        inicial. Las cartas descartadas no se vuelven a barajar en el mazo.
+    player-setup:
+      title: Capacidades de preparación de los jugadores
+      text: Resolved las capacidades de **Preparación** de las cartas de jugador en juego. La partida empieza con la fase de los jugadores.
+
+play:
+  turn:
+    player-phase:
+      title: 1. Fase de los jugadores
+      text: >
+        Empezando por el jugador inicial, cada jugador juega un turno completo, en el orden que quiera y tantas
+        veces como pueda pagar: jugar cartas, usar sus poderes básicos y sus aliados, activar capacidades de
+        **Acción**. Cambiad de forma (héroe ↔ alter ego) **una vez por turno**.
+    end-player-phase:
+      title: Fin de la fase de los jugadores
+      text: |
+        - En orden de jugadores, descartad las cartas que queráis, y hasta vuestro **tamaño de mano**.
+        - Todos roban hasta su tamaño de mano.
+        - Todos preparan todas sus cartas.
+    villain-threat:
+      title: 2. Fase del villano — amenaza
+      text: >
+        Colocad en el plan principal tanta amenaza como su valor de aceleración, **+1 por icono de Aceleración**
+        (planes secundarios) y por ficha de aceleración en juego.
+    villain-activations:
+      title: Activaciones del villano
+      text: >
+        En orden de jugadores, el villano se activa una vez contra cada jugador: **ataca** a un jugador en forma de
+        héroe o **trama** contra un jugador en forma de alter ego, con una carta de potenciación boca abajo.
+        Después cada esbirro enfrentado con ese jugador hace lo mismo, sin potenciación.
+    villain-encounter:
+      title: Cartas de encuentro
+      text: >
+        Repartid **1 carta de encuentro** boca abajo a cada jugador, más 1 a un jugador por cada **icono de
+        Peligro** en juego. Después, en orden de jugadores, reveladlas y resolvedlas una a una.
+    villain-end:
+      title: Fin de la ronda
+      text: Pasad la ficha de jugador inicial al siguiente jugador en el sentido de las agujas del reloj.
+  actions:
+    play-card:
+      title: Jugar una carta
+      tag: Turno
+      text: >
+        Pagad su coste con recursos: descartad cartas de la mano por sus iconos de recurso (el comodín cuenta como
+        cualquier tipo) o usad capacidades de Recurso. Los recursos no usados se pierden. Aliados, mejoras y
+        apoyos se quedan en juego; los eventos se resuelven y van a la pila de descartes.
+    thwart:
+      title: Frustrar básico
+      tag: Héroe
+      text: Agotad vuestro héroe para retirar de un plan tanta amenaza como su **FRU**.
+    attack:
+      title: Ataque básico
+      tag: Héroe
+      text: Agotad vuestro héroe para infligir al villano o a un esbirro tanto daño como su **ATQ** (primero los esbirros con Guardia).
+    defend:
+      title: Defensa básica
+      tag: Héroe
+      text: >
+        Cuando el villano o un esbirro ataca a un héroe (antes de girar la carta de potenciación): agotad vuestro
+        héroe para prevenir tanto daño como su **DEF**, o agotad un aliado para que reciba todo el daño.
+    recover:
+      title: Recuperación básica
+      tag: Alter ego
+      text: Agotad vuestro alter ego para curar tantos puntos de vida como su **REC** (nunca por encima del máximo).
+    change-form:
+      title: Cambiar de forma
+      tag: Turno
+      text: Dad la vuelta a vuestra identidad una vez por turno, durante vuestro propio turno. Conserva su daño, su estado agotado y sus cartas.
+    ally:
+      title: Usar un aliado
+      tag: Turno
+      text: >
+        Agotad un aliado preparado para atacar o frustrar con su valor y después infligidle el daño consecuente
+        indicado bajo ese valor. Hasta **3 aliados** por jugador.

@@ -1,0 +1,32 @@
+name: Marvel United
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 298047
+players: { min: 1, max: 4 }
+duration: { min: 40, max: 40 }
+age: 14
+solo: true           # S.H.I.E.L.D. Solo Mode: one player runs 3 Heroes; no automa (the Villain deck is the opponent at every count)
+complexity: light    # BGG weight 1.85 (rule of thumb in games/README.md)
+melodiceUrl: null
+description: >
+  A cooperative card game in which Marvel Heroes team up against a Villain. Together you build a Storyline of
+  Villain and Hero cards, sharing the action symbols of the previous Hero's card, to rescue Civilians, defeat
+  Thugs and clear Threats before you can take the Villain down. By Andrea Chiarvesio and Eric M. Lang
+  (CMON, 2020).
+# Facts from the BGG XML API (thing 298047). Publishers: original publisher only.
+# Rules source: official core rulebook MUN001 (CMON / Spin Master, 2020, PDF linked from
+# rulespal.com/marvel-united/rulebook) and the RulesPal transcriptions of the five 2021 expansion leaflets.
+# Kickstarter boxes, promos, Infinity Gauntlet, X-Men and Multiverse content are left out on purpose.
+# Hero, Villain, Threat and Location card texts are printed on the components and not transcribed.
+released: 2020
+designers: [Andrea Chiarvesio, Eric M. Lang]
+developers: [Alexio Schneeberger, Francesco Rugerfred Sedda]
+artists: [Édouard Guiton]
+publishers: [CMON Global Limited]
+tags: [cooperative, solo, card-game, hand-management]
+relations: []
+expansions:
+  - { slug: marvel-united-tales-of-asgard-2021, name: "Marvel United: Tales of Asgard", bggId: 302668 }
+  - { slug: marvel-united-enter-the-spider-verse-2021, name: "Marvel United: Enter the Spider-Verse", bggId: 303600 }
+  - { slug: marvel-united-rise-of-the-black-panther-2021, name: "Marvel United: Rise of the Black Panther", bggId: 302669 }
+  - { slug: marvel-united-guardians-of-the-galaxy-remix-2021, name: "Marvel United: Guardians of the Galaxy Remix", bggId: 302670 }
+  - { slug: marvel-united-return-of-the-sinister-six-2021, name: "Marvel United: Return of the Sinister Six", bggId: 303602 }

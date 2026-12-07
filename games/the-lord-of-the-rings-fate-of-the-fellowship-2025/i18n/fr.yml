@@ -141,15 +141,6 @@ setup:
         Le joueur dont la carte Région porte le **plus petit numéro** commence (première partie : le joueur qui a
         Frodon). En solo, le personnage qui a le jeton solo joue le premier tour.
 
-score:
-  categories:
-    victory: { label: Victoire, hint: "1 si l'Anneau Unique a été détruit, 0 sinon" }
-    objectives: { label: Objectifs accomplis, hint: "Cartes Objectif retournées face cachée, Détruire l'Anneau Unique compris" }
-    hope: { label: Espoir restant, hint: "Espoir restant sur la piste à la fin (0 en cas de défaite)" }
-  tiebreakRule: >
-    Le Destin de la Communauté est coopératif : tout le monde partage le même résultat, il n'y a pas d'égalité à
-    départager.
-
 play:
   turn:
     actions:

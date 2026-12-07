@@ -188,14 +188,6 @@ setup:
       title: Erste Runde
       text: Überspringt die **Mythosphase** der ersten Runde und beginnt mit der Ermittlungsphase.
 
-score:
-  categories:
-    victory: { label: Siegpunktestapel, hint: "Gesamter Siegwert der Karten im gemeinsamen Siegpunktestapel (jeder Ermittler erhält ihn)" }
-    resolution-bonus: { label: Auflösungsbonus, hint: "Erfahrungsbonus oder -abzug laut Kampagnenleitfaden für die erreichte Auflösung (kann negativ sein)" }
-  tiebreakRule: >
-    Arkham Horror: Das Kartenspiel ist kooperativ: Die Ermittler gewinnen oder verlieren gemeinsam, es gibt
-    keinen Gleichstand aufzulösen.
-
 play:
   turn:
     mythos:

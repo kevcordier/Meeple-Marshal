@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type RoundInput, type RoundsDef, rankTotals, roundScore, targetReached } from '@meeple-marshal/shared';
+import { type RoundInput, type RoundsDef, rankTotals, roundScore, targetOptions, targetReached } from '@meeple-marshal/shared';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { scoreYml } from './games.schemas.js';
@@ -44,6 +44,11 @@ describe('score.yml rounds schema', () => {
     expect(result.success && result.data.rounds).toEqual({ target: 100, category: 'vp' });
   });
 
+  it('accepts alternative targets', () => {
+    const result = parseScore('categories: [{ id: vp, label: VP }]\nrounds: { target: 15, targets: [20, 10] }\n');
+    expect(result.success && result.data.rounds).toEqual({ target: 15, targets: [20, 10], category: 'vp' });
+  });
+
   it('leaves games without rounds unchanged', () => {
     const result = parseScore('categories: [{ id: vp, label: VP }]\n');
     expect(result.success && result.data.rounds).toBeUndefined();
@@ -58,6 +63,11 @@ describe('score.yml rounds schema', () => {
     ['duplicate pick values', FLIP7_SCORE.replace('[2, 4, 6, 8, 10]', '[2, 2]'), 'values must be distinct'],
     ['an unknown category', FLIP7_SCORE.replace('target: 200', 'target: 200\n  category: total'), 'unknown score category "total"'],
     ['no category at all', 'categories: []\nrounds: { target: 10 }\n', 'rounds needs a score category'],
+    ['targets without a target', 'categories: [{ id: vp, label: VP }]\nrounds: { targets: [10] }\n', 'targets needs a target'],
+    ['a target listed again in targets', 'categories: [{ id: vp, label: VP }]\nrounds: { target: 15, targets: [10, 15] }\n', 'duplicate target 15'],
+    ['a duplicate in targets', 'categories: [{ id: vp, label: VP }]\nrounds: { target: 15, targets: [10, 10] }\n', 'duplicate target 10'],
+    ['a non-positive target in targets', 'categories: [{ id: vp, label: VP }]\nrounds: { target: 15, targets: [0] }\n', 'targets'],
+    ['an empty targets list', 'categories: [{ id: vp, label: VP }]\nrounds: { target: 15, targets: [] }\n', 'targets'],
     ['a category with a multiplier', 'categories: [{ id: vp, label: VP, multiplier: 2 }]\nrounds: {}\n', 'no multiplier nor table'],
   ])('rejects %s', (_, yml, message) => {
     const result = parseScore(yml);
@@ -128,6 +138,12 @@ describe('rankTotals / targetReached', () => {
     expect(targetReached([150, 199], 200)).toBe(false);
     expect(targetReached([150, 200], 200)).toBe(true);
     expect(targetReached([500], undefined)).toBe(false);
+  });
+
+  it('offers the target and the alternative targets, lowest first', () => {
+    expect(targetOptions({ target: 15, targets: [20, 10] })).toEqual([10, 15, 20]);
+    expect(targetOptions({ target: 200 })).toEqual([200]);
+    expect(targetOptions({})).toEqual([]);
   });
 });
 

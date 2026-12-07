@@ -188,14 +188,6 @@ setup:
       title: Primera ronda
       text: Saltad la **fase de Mitos** de la primera ronda y empezad por la fase de Investigación.
 
-score:
-  categories:
-    victory: { label: Zona de victoria, hint: "Valor de Victoria total de las cartas de la zona de victoria común (cada investigador lo gana)" }
-    resolution-bonus: { label: Bonificación de resolución, hint: "Bonificación o penalización de experiencia que da la Guía de campaña por la resolución alcanzada (puede ser negativa)" }
-  tiebreakRule: >
-    Arkham Horror: El Juego de Cartas es cooperativo: los investigadores ganan o pierden juntos, no hay empate
-    que deshacer.
-
 play:
   turn:
     mythos:

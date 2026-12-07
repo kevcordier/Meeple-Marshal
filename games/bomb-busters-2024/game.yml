@@ -1,0 +1,28 @@
+name: Bomb Busters
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 413246
+players: { min: 2, max: 5 }
+duration: { min: 30, max: 30 }
+age: 10              # English edition and BGG listings say 10+ (the French edition says 12+)
+solo: false          # 2 to 5 players: no solo mode nor automa
+complexity: light    # short rules (one action per turn); BGG weight not checked (no API access)
+melodiceUrl: null
+website: https://pegasus.de/en/bombbusters
+description: >
+  A cooperative deduction game in which the team defuses a bomb wire by wire. Everyone sees only their own sorted
+  wires: point at a teammate's wire and name its value to cut a matching pair, but a wrong guess moves the detonator
+  and a red wire blows everything up. 66 missions of growing difficulty. By Hisashi Hayashi (Cocktail Games, 2024).
+# Rules source: English rulebook v1.0 (Pegasus Spiele North America, © 2024 Cocktail Games) and The Pro Kit rules
+# sheet, read through RulesPal (rulespal.com/bomb-busters/rulebook, its PDF, rulespal.com/bomb-busters-the-pro-kit/rulebook).
+# Scope: core rules only. Mission cards (1–66) are not transcribed: missions 9–66 come in sealed boxes (spoilers)
+# and each card brings its own rules. Equipment card texts are printed on the cards only.
+# The "3 New Missions" and "La cité de la peur" promo missions are left out on purpose.
+# Facts: designer and artist from the rulebook credits; original publisher only.
+released: 2024
+designers: [Hisashi Hayashi]
+artists: [Dom2D]
+publishers: [Cocktail Games]
+tags: [cooperative, deduction, card-game, family, puzzle]
+relations: []
+expansions:
+  - { slug: bomb-busters-the-pro-kit-2026, name: "Bomb Busters: The Pro Kit", bggId: 472930 }

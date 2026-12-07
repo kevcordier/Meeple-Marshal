@@ -141,14 +141,6 @@ setup:
         Empieza quien tenga la carta de Región con el **número más bajo** (primera partida: quien lleve a Frodo). En
         solitario, el personaje con la ficha de solitario juega el primer turno.
 
-score:
-  categories:
-    victory: { label: Victoria, hint: "1 si se destruyó el Anillo Único, 0 si no" }
-    objectives: { label: Objetivos cumplidos, hint: "Cartas de Objetivo puestas bocabajo, Destruir el Anillo Único incluido" }
-    hope: { label: Esperanza restante, hint: "Esperanza que queda en el marcador al final (0 en una derrota)" }
-  tiebreakRule: >
-    El Destino de la Comunidad es cooperativo: todos comparten el mismo resultado, no hay empate que resolver.
-
 play:
   turn:
     actions:

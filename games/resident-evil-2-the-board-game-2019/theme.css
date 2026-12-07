@@ -1,0 +1,6 @@
+[data-game='resident-evil-2-the-board-game-2019'] {
+  --game-accent: #7a1010;           /* Umbrella red of the box logo */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f2f0ec;          /* police-station tiles */
+  --game-font-title: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}

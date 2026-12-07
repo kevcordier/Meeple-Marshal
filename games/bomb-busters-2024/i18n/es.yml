@@ -1,0 +1,162 @@
+name: Bomb Busters
+description: >
+  Un juego cooperativo de deducción en el que el equipo desactiva una bomba cable a cable. Cada uno solo ve sus
+  propios cables, ordenados: señala un cable de un compañero y di su valor para cortar una pareja, pero un error
+  hace avanzar el detonador y un cable rojo lo hace saltar todo por los aires. 66 misiones de dificultad creciente.
+  De Hisashi Hayashi (Cocktail Games, 2024).
+setup:
+  pools:
+    star-wires:
+      none: { name: Sin cables estrella, description: "Juega la misión tal como viene." }
+      expert: { name: Experto, description: "Los cables estrella funcionan como cables azules, pero nunca reciben una ficha de Información." }
+      mega-expert: { name: Megaexperto, description: "Como Experto, y decir un valor erróneo sobre un cable estrella hace explotar la bomba." }
+  steps:
+    mission:
+      title: Elegir la misión
+      text: >
+        Elegid una carta de Misión. Son cada vez más difíciles, así que jugadlas en orden: las misiones 1–3
+        (novato) y 4–7 (intermedio) enseñan el juego, la misión 8 es el examen final. Superadla para abrir la caja
+        de las misiones 9–19.
+    captain:
+      title: Capitán y personajes
+      text: >
+        Elegid al **Capitán** al azar en vuestra primera misión; después, el papel pasa a la izquierda antes de
+        cada nueva misión. El Capitán toma la carta de Personaje de Capitán; los demás toman cualquier otra carta
+        de Personaje, boca arriba.
+    mission-card:
+      title: Leer la misión
+      text: >
+        El Capitán lee en voz alta la carta de Misión (anverso: preparación, reverso: reglas especiales) y la deja
+        con las reglas boca arriba abajo a la izquierda del tablero. Sus reglas especiales prevalecen sobre esta
+        preparación cuando difieren.
+    stands-2:
+      title: Atriles
+      text: Cada jugador toma **2 atriles**.
+    stands-3:
+      title: Atriles
+      text: El Capitán toma **2 atriles** y los otros dos jugadores 1 cada uno.
+    stands-4-5:
+      title: Atriles
+      text: Cada jugador toma **1 atril**.
+    acrylic:
+      title: Cables acrílicos
+      text: >
+        Usad las fichas de cable acrílicas en lugar de las de cartón. Ya no hay atriles: cada «atril» es una fila
+        de cables colocada en la mesa delante de ti (2 filas una al lado de otra cuando tendrías 2 atriles).
+        Meted los cables amarillos, rojos y estrella de la misión en una bolsa pequeña y mezcladlos en la bolsa
+        negra grande.
+    wires:
+      title: Preparar los cables
+      text: >
+        Tomad los **48 cables azules** (del 1 al 12, 4 de cada; no en las misiones 1–3). Robad al azar los cables
+        rojos y amarillos que indique la carta de misión, miradlos y poned los marcadores rojos / amarillos
+        correspondientes en el tablero, **con la cara en blanco hacia arriba**. Mezclad todos estos cables boca
+        abajo.
+    partial-wires:
+      title: Cables «1 de 2»
+      text: >
+        Cuando la carta diga *1 de 2*, *1 de 3* o *2 de 3*: revelad esa cantidad de cables (2 o 3), poned sus
+        marcadores en el tablero **con la cara «?» hacia arriba**, mezcladlos boca abajo, añadid el número indicado
+        al montón sin mirarlos y apartad el resto, fuera de juego, sin mirarlo.
+    star-wires-choice:
+      title: Cables estrella
+      text: >
+        Para hacer más difícil una misión del juego base, añadid los 2 cables estrella: el de una estrella se
+        ordena como **0** y el de dos estrellas como **13**. No lo hagáis en las misiones propias del Pro Kit, que
+        ya indican qué hacen los cables estrella.
+    star-wires:
+      title: Añadir los cables estrella
+      text: >
+        Mezclad ambos cables estrella con los demás. Solo se pueden cortar juntos. Recordad el nivel elegido:
+        nunca se pone una ficha de Información delante de un cable estrella y, en Megaexperto, decir un valor
+        erróneo sobre uno hace explotar la bomba como un cable rojo.
+    deal:
+      title: Repartir y ordenar
+      text: >
+        Repartid todos los cables boca abajo, lo más equitativamente posible, entre los atriles. Cada jugador
+        coloca sus cables en su atril mirando hacia sí, **ordenados de menor a mayor**, de izquierda a derecha.
+        Con 2 atriles, repartid y ordenad cada uno por separado: juntos siguen formando una sola mano. Los
+        decimales de los cables rojos y amarillos solo sirven para ordenar.
+    equipment:
+      title: Equipo
+      text: >
+        Robad tantas cartas de Equipo como jugadores y colocadlas boca arriba en el tablero sobre la marca de
+        verificación: por ahora están bloqueadas. No se usa ningún otro equipo en esta partida.
+    board:
+      title: Detonador y fichas
+      text: >
+        Girad el **dial del detonador** hasta la sección correspondiente a vuestro número de jugadores. Poned
+        todas las fichas de Información y las 12 fichas de Validación en el tablero.
+    info-tokens:
+      title: Fichas de Información iniciales
+      text: >
+        Empezando por el Capitán y en sentido horario, cada jugador pone **1 ficha de Información** delante de uno
+        de sus cables azules, mostrando su valor (nunca una ficha amarilla en la preparación, y solo 1 ficha
+        aunque tenga 2 atriles). El Capitán juega primero.
+play:
+  turn:
+    captain-starts:
+      title: Empieza el Capitán
+      text: Se juega en sentido horario desde el Capitán. En tu turno, haz exactamente **una** acción.
+    silence:
+      title: Solo hablar de tácticas
+      text: >
+        Nunca menciones los cables de tu mano, no des pistas sobre sus valores, no recuerdes turnos anteriores ni
+        digas tus suposiciones en voz alta. Hablar de tácticas, del equipo y de las reglas especiales de la misión
+        está permitido.
+    validation:
+      title: Fichas de Validación
+      text: Cuando se hayan cortado los 4 cables de un valor, pon una ficha de Validación sobre ese número del tablero.
+    empty-stand:
+      title: Atril vacío
+      text: Un jugador sin cables se salta; los demás siguen jugando.
+    end:
+      title: Fin de la misión
+      text: >
+        **Éxito** cuando todos los atriles están vacíos. **Fracaso** cuando se corta un cable rojo o el dial del
+        detonador llega a la calavera: pasad el papel de Capitán a la izquierda y volved a intentar la misión.
+  actions:
+    dual-cut:
+      title: Corte doble
+      tag: Acción
+      text: >
+        Señala un cable de un compañero y di un valor que tú también tengas («este es un 9»). Acierto: lo coloca
+        boca arriba delante de su atril y tú colocas uno de los tuyos. Fallo: cable rojo = la bomba explota; si
+        no, el dial avanza 1 casilla y el compañero pone una ficha de Información con el valor real del cable.
+    solo-cut:
+      title: Corte en solitario
+      tag: Acción
+      text: >
+        Si los últimos cables de un valor aún en juego están todos en tu mano, córtalos tú solo: los 4, o los 2
+        últimos si ya se cortó una pareja.
+    reveal-red:
+      title: Revelar tus cables rojos
+      tag: Acción
+      text: "Solo cuando todos los cables que te quedan son rojos: colócalos todos boca arriba."
+    yellow:
+      title: Cables amarillos
+      text: >
+        Todos los cables amarillos cuentan como el mismo valor, «amarillo». Si tienes uno, señala un cable de un
+        compañero y di «amarillo». Fallo: el dial avanza 1 casilla y se usa una ficha de Información amarilla.
+        Corte en solitario solo si tienes todos los amarillos que quedan.
+    equipment:
+      title: Carta de Equipo
+      tag: Una vez
+      text: >
+        Se desbloquea (deslízala hacia arriba) en cuanto se cortan 2 cables del valor de su esquina. Se usa una
+        vez y luego se pone boca abajo; la mayoría las puede usar cualquiera en cualquier momento, incluso fuera
+        de su turno, y varias seguidas.
+    character:
+      title: Equipo personal
+      tag: Una vez
+      text: >
+        Cada carta de Personaje se puede usar una vez por misión y luego se gira. **Detector Doble**: durante un
+        corte doble, señala 2 cables del mismo compañero; tiene éxito si alguno coincide. Si ninguno coincide, el
+        dial avanza y el compañero marca uno de los dos con una ficha de Información; un cable rojo entre los dos
+        no explota.
+    star-wires:
+      title: Cables estrella
+      text: >
+        Se cortan juntos. Como cables azules, pero nunca se marcan con una ficha de Información; un error sobre uno
+        solo explota en Megaexperto (el Equipo 9 lo evita). Los detectores pueden apuntarlos; los Equipos 4 y 8
+        no.

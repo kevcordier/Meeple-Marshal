@@ -923,3 +923,20 @@
 - Follow-up: `when.pickCount: { <step>: { min, max } }` (shared `matches`, validated at load like `picked`: an earlier
   drawing step; refused on automa cards) lets steps depend on the number of characters, not players (Spirit Island
   solo / 5-6 Spirits; its `spirits` step moved before `layout` for that).
+
+### ADR-062 — Alternative round targets (`score.yml` → `rounds.targets`)
+- Date: 2026-12-07
+- Status: accepted
+- Context: race-to-N games often offer several game lengths (Odin: 15 by default, 10 short, 20 long); the live tracker
+  only knew the fixed `rounds.target`.
+- Decision: optional `rounds.targets: number[]` (positive, distinct, different from `target`, needs `target`; load
+  error otherwise). Shared `targetOptions` returns `target` + `targets` lowest first. The new-game form shows a
+  "Target score" radio group (own fieldset after the expansions, not inside the setup-draw "choices" block, whose
+  randomize button does not apply) when there are several options, `target` preselected. The pick is kept as
+  `GameSession.target` (absent = `rounds.target`, so older sessions keep working) and passed to the tracker, which
+  uses it for the header, last-round banner, `targetReached` and points still needed. Same shape as the automa
+  `roundDraw.count` / `counts`.
+- Consequences: + data-only per game. − the target cannot be changed once the game has started (back to the form
+  from the setup step only); a saved target no longer listed in the file is still used as is.
+- Rejected alternatives: storing it in `SetupProgress` (games without setup.yml have none); a select instead of
+  radios (two or three values read better as radios).

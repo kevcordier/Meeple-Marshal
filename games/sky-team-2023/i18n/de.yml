@@ -49,15 +49,6 @@ setup:
     coffee:
       title: Kaffeevorrat
       text: Legt die Kaffeemarker als Vorrat neben den Spielplan (nicht darauf).
-score:
-  categories:
-    landed:
-      label: Sichere Landung
-      hint: >
-        1, wenn ihr sicher gelandet seid (kein Verkehr mehr, alle Landeklappen und das Fahrwerk grün, Achse
-        waagerecht, Geschwindigkeit unter dem Bremsmarker), 0 bei Absturz oder einem anderen Niederlage-Grund.
-  tiebreakRule: >
-    Sky Team ist kooperativ: Beide Piloten teilen dasselbe Ergebnis, es gibt keinen Gleichstand aufzulösen.
 play:
   turn:
     briefing:

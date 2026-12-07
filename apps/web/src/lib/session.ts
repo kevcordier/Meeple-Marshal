@@ -122,6 +122,8 @@ export interface GameSession {
 	automaSetup?: { on: boolean; options: AutomaOptions };
 	/** Live round scores, for games whose score.yml has `rounds` */
 	tracker?: RoundTracker;
+	/** Target score picked in the new-game form among `rounds.target` / `targets`; absent = `rounds.target` */
+	target?: number;
 }
 
 const sessionKey = (slug: string) => `mm:session:${slug}`;

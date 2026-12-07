@@ -30,15 +30,6 @@ setup:
     hands: { title: Objets et mains, text: "Chaque joueur équipe ses objets (ajoutez une carte −1 par −1 indiqué dessus) et choisit sa main : autant de cartes capacité que sa taille de main, de son niveau ou inférieur. Réglez les points de vie au maximum de son niveau." }
     events: { title: Effets d'événement, text: "Appliquez l'éventuel effet de l'événement de ville ou de route résolu avant le scénario." }
 
-score:
-  categories:
-    experience: { label: Expérience, hint: "Expérience gagnée grâce aux cartes capacité pendant le scénario" }
-    bonus-experience: { label: Expérience bonus, hint: "Réussite uniquement : 4 + 2 × niveau du scénario, pour chaque personnage (même épuisé)" }
-    gold: { label: Or, hint: "Jetons pièce ramassés × conversion en or du niveau du scénario (2/2/3/3/4/4/5/6 pour les niveaux 0 à 7)" }
-    checkmarks: { label: Coches d'objectif de combat, hint: "Réussite uniquement : coches de l'objectif de combat réussi ; toutes les 3 coches donnent un atout" }
-  tiebreakRule: >
-    Gloomhaven est coopératif : le groupe réussit ou échoue ensemble, il n'y a pas d'égalité à départager.
-
 play:
   turn:
     card-selection: { title: 1. Choix des cartes, text: "Chaque joueur choisit secrètement **deux cartes capacité** et en place une dessus comme **carte d'initiative**, ou annonce un **repos long**. Parlez stratégie librement, mais sans jamais donner de chiffres exacts ni de noms de cartes." }

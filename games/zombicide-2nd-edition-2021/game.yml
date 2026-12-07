@@ -1,0 +1,30 @@
+name: "Zombicide: 2nd Edition"
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 286751
+players: { min: 1, max: 6 }
+duration: { min: 60, max: 60 }
+age: 14
+solo: true           # fully cooperative; a solo player runs several Survivors. Zombies follow the core rules (no automa)
+complexity: medium   # BGG weight 2.38
+melodiceUrl: null
+description: >
+  A cooperative zombie survival game: 1 to 6 players lead a team of Survivors through a Mission on a modular city
+  map, searching for weapons, killing Zombies and completing objectives while ever larger hordes spawn as the
+  Survivors gain Adrenaline. Everyone wins or loses together. By Raphaël Guiton, Jean-Baptiste Lullien and Nicolas
+  Raoult (CMON, 2021).
+# Facts from the BGG XML API (thing 286751). Publishers: original publisher only.
+# Rules source: rulespal.com/zombicide-2nd-edition/rulebook (core rulebook) and the Washington Z.C., Fort Hendrix
+# and Rio Z Janeiro rulebook pages. Mission maps and per-Mission content are not reproduced (generic setup only).
+# Expansions left out on purpose: survivor / promo packs, Monty Python, Squid Game, Dark Nights Metal packs,
+# Zombicide Modern Mission promos.
+released: 2021
+designers: [Raphaël Guiton, Jean-Baptiste Lullien, Nicolas Raoult]
+artists: [Édouard Guiton, Thierry Masson, Eric Nouhaut]
+publishers: [CMON Global Limited]
+tags: [cooperative, solo, horror, dice, adventure, campaign]
+relations:
+  - { type: reimplementation, bggId: 113924 }   # Zombicide (2012)
+expansions:
+  - { slug: zombicide-2nd-edition-washington-zc-2021, name: "Zombicide (2nd Edition): Washington Z.C.", bggId: 292122 }
+  - { slug: zombicide-2nd-edition-fort-hendrix-2021, name: "Zombicide: 2nd Edition – Fort Hendrix", bggId: 293546 }
+  - { slug: zombicide-2nd-edition-rio-z-janeiro-2023, name: "Zombicide (2nd Edition): Rio Z Janeiro", bggId: 379907 }

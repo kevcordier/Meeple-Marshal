@@ -1,0 +1,38 @@
+# French translation. Mode names follow the Cocktail Games edition wording (Simple / Pimenté) where known.
+name: Trio
+description: >
+  Un jeu de cartes rapide de mémoire et de déduction : à votre tour, révélez
+  des cartes une à une au centre de la table ou aux extrémités (plus petite ou
+  plus grande carte) d'une main, et arrêtez-vous dès que deux nombres diffèrent.
+  Soyez le premier à réunir trois trios, ou le trio de 7. De Kaya Miyano (Mob+, 2021).
+setup:
+  pools:
+    game-mode:
+      simple: { name: Mode Simple, description: "Gagnez avec 3 trios quelconques, ou le trio de 7. Conseillé pour une première partie." }
+      spicy: { name: Mode Pimenté, description: "Gagnez avec 2 trios reliés, ou le trio de 7." }
+    play-style:
+      individual: { name: Chacun pour soi }
+      teams: { name: Partie en équipes, description: "Équipes de 2 partenaires qui peuvent s'échanger des cartes." }
+  steps:
+    mode: { title: Mode de jeu, text: "Choisissez le mode Simple ou Pimenté. Seule la condition de victoire change." }
+    teams-4: { title: Partie en équipes, text: "À 4 joueurs, vous pouvez jouer en 2 équipes de 2." }
+    teams-6: { title: Partie en équipes, text: "À 6 joueurs, vous pouvez jouer en 3 équipes de 2." }
+    shuffle: { title: Mélanger les cartes, text: "Mélangez les **36 cartes** (trois exemplaires de chaque nombre de 1 à 12). Toutes les cartes sont utilisées, quel que soit le nombre de joueurs." }
+    deal-3: { title: Distribuer les cartes, text: "Distribuez **9 cartes** face cachée à chaque joueur. Étalez les **9** autres face cachée au centre de la table, côte à côte." }
+    deal-4: { title: Distribuer les cartes, text: "Distribuez **7 cartes** face cachée à chaque joueur. Étalez les **8** autres face cachée au centre de la table, côte à côte." }
+    deal-5: { title: Distribuer les cartes, text: "Distribuez **6 cartes** face cachée à chaque joueur. Étalez les **6** autres face cachée au centre de la table, côte à côte." }
+    deal-6: { title: Distribuer les cartes, text: "Distribuez **5 cartes** face cachée à chaque joueur. Étalez les **6** autres face cachée au centre de la table, côte à côte." }
+    sort: { title: Trier sa main, text: "Prenez vos cartes et triez-les de la plus petite à la plus grande, sans les montrer. Gardez cet ordre toute la partie : seules les deux extrémités d'une main peuvent être révélées." }
+    first-player: { title: Premier joueur, text: "Le joueur qui a mangé de l'avocat le plus récemment commence ; on joue ensuite dans le sens horaire." }
+play:
+  turn:
+    reveal: { title: Révéler les cartes une à une, text: "Révélez une carte face visible pour tous, puis une autre, et ainsi de suite. Chaque carte vient soit du centre de la table, soit de l'extrémité basse ou haute d'une main (la vôtre ou celle d'un adversaire)." }
+    mismatch: { title: Deux nombres différents, text: "Dès qu'un nombre révélé diffère du précédent, votre tour s'arrête. Toutes les cartes révélées retournent à leur place : face cachée au centre, ou dans la main de leur propriétaire." }
+    trio: { title: Trois identiques, text: "Trois nombres identiques forment un trio : prenez les 3 cartes et gardez-les face visible devant vous. Votre tour s'arrête." }
+    win: { title: Victoire immédiate, text: "**Mode Simple** : 3 trios quelconques. **Mode Pimenté** : 2 trios reliés (somme ou différence de 7, indiquée dans les coins des cartes). Dans les deux modes, le **trio de 7** gagne immédiatement." }
+    team-swap: { title: Partie en équipes – échange, text: "Partie en équipes uniquement (4 ou 6 joueurs) : les partenaires partagent leurs trios. Chaque fois qu'une équipe gagne un trio, chaque autre équipe peut de nouveau échanger une carte, face cachée." }
+  actions:
+    middle: { title: Retourner une carte du centre, text: "Retournez face visible n'importe quelle carte cachée du centre de la table." }
+    ask-lowest: { title: Demander la plus petite, text: "Demandez à un adversaire de révéler la plus petite carte de sa main. Vous pouvez redemander au même joueur la suivante." }
+    ask-highest: { title: Demander la plus grande, text: "Demandez à un adversaire de révéler la plus grande carte de sa main. Vous pouvez redemander au même joueur la suivante." }
+    own-hand: { title: Révéler de sa main, text: "Révélez votre propre plus petite ou plus grande carte – jamais une carte du milieu de votre main. Main vide, vous jouez quand même avec le centre et les mains adverses." }

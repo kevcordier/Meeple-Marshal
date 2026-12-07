@@ -1,0 +1,22 @@
+# Team game (4 or 6 players): steps grafted into the setup when it is chosen.
+steps:
+  - id: seating
+    title: Form the teams
+    text: Form teams of 2. Sit **opposite** your partner, never next to them.
+  - id: team-deal-4
+    title: Deal the cards
+    text: "Deal **all the cards** face down: **9 cards** each. No card goes in the middle of the table."
+    when: { players: { min: 4, max: 4 } }
+    after: shuffle
+  - id: team-deal-6
+    title: Deal the cards
+    text: "Deal **all the cards** face down: **6 cards** each. No card goes in the middle of the table."
+    when: { players: { min: 6, max: 6 } }
+    after: shuffle
+  - id: swap
+    title: Swap with your partner
+    text: >
+      Once hands are sorted, each team may swap one card: both partners secretly pick a card, exchange them face down
+      at the same time and slide the new card into its place in their hand. Every team swaps at once. From now on,
+      swapping is the only communication allowed between partners.
+    after: sort

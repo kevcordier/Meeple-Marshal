@@ -190,14 +190,6 @@ setup:
       title: Premier round
       text: Sautez la **phase Mythe** du premier round et commencez par la phase d'Enquête.
 
-score:
-  categories:
-    victory: { label: Pile de victoire, hint: "Valeur de Victoire totale des cartes de la pile de victoire commune (chaque investigateur la gagne)" }
-    resolution-bonus: { label: Bonus de résolution, hint: "Bonus ou pénalité d'expérience donné par le Guide de campagne pour la résolution atteinte (peut être négatif)" }
-  tiebreakRule: >
-    Horreur à Arkham : Le Jeu de Cartes est coopératif : les investigateurs gagnent ou perdent ensemble, il n'y
-    a pas d'égalité à départager.
-
 play:
   turn:
     mythos:

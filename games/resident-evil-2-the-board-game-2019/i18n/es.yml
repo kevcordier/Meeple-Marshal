@@ -1,0 +1,166 @@
+name: "Resident Evil 2: El juego de mesa"
+description: >
+  Un juego cooperativo de survival horror: de 1 a 4 jugadores guían a Leon, Claire, Ada y Kendo por una Raccoon City
+  invadida, rebuscando armas y hierbas, esquivando Zombis y Lickers y luchando contra el mazo de tensión antes de que
+  los no muertos se impongan. Todos ganan o pierden juntos. De Mat Hart, Richard Loxam y Sherwin Matthews (Steamforged
+  Games, 2019).
+expansions:
+  resident-evil-2-the-board-game-b-files-expansion-2018: "Resident Evil 2: El juego de mesa – Expansión B-Files"
+  resident-evil-2-the-board-game-malformations-of-g-2018: "Resident Evil 2: El juego de mesa – Malformations of G"
+setup:
+  pools:
+    scenario:
+      scenario-1a: { name: "Escenario 1A – Llegar a la comisaría", description: "El tutorial del reglamento: alcanzar la entrada de la R.P.D. Mazos preparados, sin tiradas de encuentro." }
+      scenario-2a: { name: "Escenario 2A – La oficina de los S.T.A.R.S.", description: "El segundo escenario de aprendizaje (libro de escenarios, p. 4): dado de encuentro, puertas cerradas con llave y el Licker." }
+      booklet: { name: Escenario 3A o posterior, description: "Cualquier escenario posterior del libro, con las reglas avanzadas: cintas de tinta, máquinas de escribir, objetos prioritarios y un mazo de tensión que no debe agotarse." }
+    game-mode:
+      standalone: { name: Escenario independiente, description: "Juega el escenario por sí solo, con su equipo inicial." }
+      campaign: { name: Campaña, description: "Juega los escenarios en orden; personajes, salud e inventarios se conservan, con 2 continuaciones para toda la campaña." }
+    difficulty:
+      normal: { name: Modo normal }
+      easy: { name: Modo fácil, description: "Más cintas de tinta, recargas completas y curación completa con el spray de primeros auxilios." }
+    characters:
+      leon: { name: Leon S. Kennedy }
+      claire: { name: Claire Redfield }
+      ada: { name: Ada Wong }
+      kendo: { name: Robert Kendo }
+  steps:
+    scenario: { title: Escenario, text: "Los jugadores nuevos empiezan con el **escenario 1A**, el tutorial, y luego el **2A**. A partir del 3A se aplican las reglas avanzadas." }
+    game-mode: { title: Modo de juego, text: ¿Jugar este escenario por sí solo o como parte de una campaña? }
+    difficulty: { title: Dificultad, text: "El modo fácil es ideal para principiantes y se combina con el modo en solitario y la campaña." }
+    playing-area:
+      title: Zona de juego
+      text: >
+        Coloca las losetas que muestra la ficha del escenario (sirve cualquier loseta de la forma correcta). Coloca
+        las fichas de puertas, muros, escaleras, máquinas de escribir, baúl y cadáveres, y las fichas de Objeto A y
+        Objeto B sin mezclarlas. **Todas las puertas empiezan cerradas.** Coloca los enemigos indicados en la ficha.
+    locked-doors:
+      title: Puertas cerradas con llave
+      text: >
+        Desliza la **carta de cerradura** correspondiente bajo cada puerta cerrada con llave de la ficha (para el 2A,
+        las tres siguientes cartas de cerradura del mazo), con la cara correcta visible.
+    characters:
+      title: Personajes
+      text: >
+        Cada jugador elige un personaje y coloca su carta de perfil sobre un medidor de salud, con el marcador en
+        **Bien**. Los personajes son únicos; en una campaña no se pueden cambiar una vez empezada.
+    equipment-1a:
+      title: Equipo inicial
+      text: >
+        Cada personaje toma un **Cuchillo** y una **Pistola** de la parte superior del mazo de objetos, y un dial de
+        munición de pistola en **15**.
+    equipment-2a:
+      title: Equipo inicial
+      text: >
+        Cada personaje conserva su Cuchillo y su Pistola, con el dial de nuevo al máximo. Roba las dos siguientes
+        cartas del mazo de objetos (**Spray de primeros auxilios**) y dáselas a dos personajes distintos.
+    equipment-booklet:
+      title: Equipo inicial
+      text: >
+        Reparte los objetos de la sección **Equipo inicial** de la ficha y ajusta el dial de munición de cada arma a la
+        capacidad impresa en su carta.
+    equipment-campaign:
+      title: Equipo de campaña
+      text: >
+        Primer escenario de la campaña: cada personaje empieza con una **Pistola**, un **Cuchillo** y un **Spray de
+        primeros auxilios** (ignora el equipo inicial de la ficha). Escenarios siguientes: los personajes conservan su
+        salud, inventario y munición del final del anterior. Los jugadores empiezan la campaña con
+        **2 continuaciones**.
+    item-decks-1a:
+      title: Mazos de objetos
+      text: >
+        Toma las cartas preparadas de la parte superior del mazo de objetos: baraja boca abajo las tres cartas de
+        **Objeto A** (Balas de pistola, 2 Hierbas verdes) y pon al lado la única carta de **Objeto B** (Escopeta).
+    item-decks-2a:
+      title: Mazos de objetos
+      text: >
+        Toma las seis cartas siguientes del mazo de objetos y separa las A de las B. Baraja las nuevas cartas A con
+        las del 1A para formar el mazo A, y baraja las nuevas cartas B para el mazo B. **Devuelve la Escopeta a la
+        caja.**
+    item-decks-booklet:
+      title: Mazos de objetos
+      text: >
+        Forma los mazos de objetos A y B según la ficha y barájalos. Si un mazo contiene un **objeto prioritario**,
+        divídelo en dos, baraja el objeto prioritario en la mitad inferior y pon encima la otra mitad.
+    tension-deck-1a:
+      title: Mazo de tensión
+      text: >
+        Toma las **18** primeras cartas del mazo de tensión (16 verdes, Ecos en la oscuridad, Emboscada no muerta) y
+        barájalas boca abajo, dejando sitio para una pila de descarte. Cuando se agote, baraja el descarte para formar
+        uno nuevo.
+    tension-deck-2a:
+      title: Mazo de tensión
+      text: >
+        Baraja las **20** cartas siguientes del mazo de tensión con las 18 del 1A. Cuando se agote, baraja el descarte
+        para formar uno nuevo. Aparta dos fichas de **Ecos en la oscuridad** y dos de **Agarre prensil**.
+    tension-deck-booklet:
+      title: Mazo de tensión
+      text: >
+        Forma y baraja el mazo de tensión indicado en la ficha, y aparta las cartas que las reglas especiales añadirán
+        después. **Si hay que robar de un mazo de tensión vacío, el escenario se pierde.**
+    ink-ribbons: { title: Cintas de tinta, text: "Pon **1 cinta de tinta** en la reserva común (2 con tres o cuatro personajes)." }
+    ink-ribbons-3-4: { title: Cintas de tinta, text: "Pon **2 cintas de tinta** en la reserva común." }
+    ink-ribbons-easy: { title: Cintas de tinta, text: "Modo fácil: pon **una cinta de tinta por personaje** en la reserva común." }
+    bosses-solo: { title: Jefes en solitario, text: "Modo en solitario: pon cada dial de salud de jefe **10 puntos más bajo** (contra Birkin fase 5, baja cada umbral en 10)." }
+    start-positions:
+      title: Posiciones iniciales
+      text: >
+        Coloca los personajes en las posiciones iniciales de la ficha: en el 1A, las posiciones 1 y 2, con al menos un
+        personaje en cada una.
+    start-solo: { title: Posición inicial, text: "Modo en solitario: tu personaje empieza cada escenario en la **casilla 1**." }
+    first-player:
+      title: Jugador inicial
+      text: >
+        Leed juntos la introducción y las reglas especiales del escenario y elegid quién se activa primero. Las
+        activaciones siguen el sentido horario.
+play:
+  turn:
+    action-phase:
+      title: 1. Fase de acción
+      text: >
+        Realiza hasta **4 acciones**, en cualquier combinación. Puedes saltarte acciones, salvo si compartes casilla con
+        un enemigo, un cadáver o un jefe. Cualquier acción que no sea un ataque en la casilla de un enemigo provoca
+        primero su ataque básico: si fallas la tirada de esquiva, pierdes la acción.
+    reaction-phase:
+      title: 2. Fase de reacción
+      text: >
+        Cada enemigo de tu loseta o de una **loseta conectada** (por una puerta abierta) reacciona, uno a uno, en el
+        orden que elijas: ataca si estás a su alcance y a la vista (solo ataca el de mayor nivel de amenaza); si no, se
+        mueve hacia el personaje más cercano por el camino más corto.
+    tension-phase:
+      title: 3. Fase de tensión
+      text: >
+        Roba una carta de tensión y resuélvela. Si no se puede, descártala y roba dos más. Los personajes envenenados
+        sufren daño cuando se roba o se tira un símbolo de biopeligro.
+    boss-behaviour:
+      title: "3. Fase de tensión: jefe"
+      text: >
+        En una loseta con un jefe, roba en su lugar del **mazo de comportamiento** del jefe y resuelve la carta de
+        arriba abajo (movimiento y luego ataque hacia el personaje activo). Los jefes nunca reaccionan y no pueden ser
+        empujados.
+  actions:
+    move: { title: Moverse, tag: Acción, text: "Ve a una casilla adyacente, también en diagonal, pero nunca a través de un muro, una esquina o una puerta cerrada. Al entrar en una loseta de color sin explorar, tira el dado de encuentro en la tabla de ese color." }
+    door: { title: Abrir / cerrar una puerta, tag: Acción, text: "Gira una ficha de puerta de tu casilla. Una puerta cerrada con llave exige el objeto indicado en su carta de cerradura." }
+    search: { title: Registrar, tag: Acción, text: "Toma una ficha de objeto de tu casilla y roba del mazo correspondiente (no con el inventario lleno). También sirve para sacar objetos de un baúl, o de un personaje inconsciente o muerto en tu casilla." }
+    trade: { title: Intercambiar, tag: Acción, text: "Intercambia cualquier número de objetos con un personaje de tu casilla o de una adyacente, a la vista." }
+    use-item: { title: Usar un objeto, tag: Acción, text: Resuelve el texto de una carta de objeto. Se pueden descartar varias hierbas en la misma acción. }
+    attack:
+      title: Atacar
+      tag: Combate
+      text: >
+        Elige un objetivo a tu alcance y a la vista (en tu casilla si hay algún enemigo en ella) y baja el dial de
+        munición en 1. Basta con un impacto o un impacto crítico. Después, cada enemigo de tu loseta o de una loseta
+        conectada que no fue alcanzado hace una reacción de movimiento (salvo los que están en la casilla de un
+        personaje).
+    point-blank: { title: Ataque a quemarropa, tag: Combate, text: "Atacar a un enemigo de tu casilla: si tienes éxito, ningún enemigo de tu casilla reacciona; si fallas, el ataque básico del objetivo te alcanza, sin tirada de esquiva." }
+    rapid-fire: { title: Fuego rápido, tag: Combate, text: "Gasta 1 punto de munición más por un dado azul adicional, o 2 por un dado rojo adicional." }
+    evade:
+      title: Tirada de esquiva
+      tag: Defensa
+      text: >
+        Tira los dados de tu perfil. Un enemigo de peana estándar: impacto, crítico o esquiva tiene éxito. Peana grande
+        o un enemigo más: crítico o esquiva. Cada enemigo adicional sube el listón; una esquiva siempre funciona. Tras
+        una tirada fallida, puedes empujar al atacante fuera de tu casilla.
+    stairwell: { title: Escalera, tag: Acción, text: "Desde una casilla de escalera, pasa a la escalera conectada. Los enemigos no pueden usar escaleras." }
+    item-box: { title: Baúl, tag: Acción, text: "Desde la casilla del baúl o una adyacente, a la vista, guarda en él cualquier número de objetos. Recupéralos con Registrar." }
+    typewriter: { title: Máquina de escribir, tag: Acción, text: "Desde la casilla de la máquina de escribir o una adyacente, a la vista, descarta una cinta de tinta para volver a barajar el descarte de tensión en el mazo; después retira la máquina (en modo fácil se queda)." }

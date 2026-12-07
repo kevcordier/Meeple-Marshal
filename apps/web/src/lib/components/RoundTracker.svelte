@@ -24,6 +24,7 @@
 		game,
 		players,
 		colors,
+		chosenTarget,
 		tracker = $bindable(),
 		readonly = false,
 		onround,
@@ -33,6 +34,8 @@
 		game: GameDetail;
 		players: string[];
 		colors?: string[];
+		/** Target picked in the new-game form (session); absent = `rounds.target` */
+		chosenTarget?: number;
 		tracker: RoundTracker;
 		/** Game ended (timer stopped): scores are shown, not edited */
 		readonly?: boolean;
@@ -47,7 +50,7 @@
 	const score = $derived(game.score!);
 	const def = $derived(score.rounds!);
 	const fields = $derived(def.calculator ?? []);
-	const target = $derived(def.target);
+	const target = $derived(chosenTarget ?? def.target);
 
 	const totals = $derived(trackerTotals(def, tracker, players.length));
 	const draftScores = $derived(players.map((_, i) => roundScore(def, tracker.draft[i] ?? {})));

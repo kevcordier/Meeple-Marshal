@@ -21,17 +21,24 @@ rest of the work runs without interruptions.
 1. Parse `$ARGUMENTS` (name, BGG id/url, rulebook path) and do a quick lookup only (`ls games/`, a RulesPal or
    BGG check) to identify the base game, its release year and its expansions. Do not start reading the rulebook yet.
 2. List what is still missing or uncertain among the inputs of step 1 below (name, BGG id, rules source…).
-3. Ask the developer with a **single** `AskUserQuestion` call (up to 4 questions, each self-contained). Always
-   include these two, even when the arguments seem to answer them:
-   - **Automa**: should a solo automa (`automa.yml`) be added? Say whether the game ships an official solo
-     mode / automa (or none). Options such as: *Yes, official automa* / *No automa*; if the game has no official
-     automa, say so and do not offer to invent one (content must come from a real rulebook).
+3. Decide the **automa** yourself — never ask whether to add one. Check whether the game (or an included
+   expansion) ships an official solo automa, then:
+   - **None**: add no `automa.yml`; never invent one (content must come from a real rulebook).
+   - **Compatible** (the automa fits the `automa.yml` format of [games/README.md](../../../games/README.md):
+     a card deck or a simulated flip deck, see its *Automa* section): add it.
+   - **Not compatible** (it needs a mechanic the format cannot express, e.g. dice, a priority board, a decision
+     flowchart): ask in the intake below whether to add that mechanic, i.e. extend the format **generically**
+     (API + web + `games/README.md`, through the `orchestrator` agent) before writing the automa. Name the missing
+     mechanic in the question. If the answer is no, add no `automa.yml`.
+4. Ask the developer with a **single** `AskUserQuestion` call (up to 4 questions, each self-contained):
    - **Expansions**: should expansions be included? Name the expansions found (with BGG ids when known) and use
      `multiSelect: true` so the developer can pick which ones; offer *Base game only* as an option. If the game
      has no expansion, skip this question and say so in the summary.
+   - **Automa mechanic**: only in the *not compatible* case of step 3.
    - Then use the remaining slots for the missing inputs of step 2 (e.g. which rules source, the BGG id when
      several entries match, a rulebook file). Never ask for something you can find or infer yourself.
-4. Restate the agreed scope in one short message (slug, expansions in/out, automa yes/no, rules source) and go
+   If there is nothing to ask, skip the call.
+5. Restate the agreed scope in one short message (slug, expansions in/out, automa added / not / why, rules source) and go
    on. Do not ask again later about something settled here, unless new facts contradict it (e.g. the automa
    turns out to live in an expansion that was excluded) — then ask once, explaining why.
 
@@ -106,9 +113,9 @@ Write everything in **English**, with **English kebab-case ids**. Keep `lang: en
 | --- | --- |
 | `game.yml` | `name`, `bggId`, `players`, `duration`, `age`, `solo`, `complexity` (`light` / `medium` / `hard` from the BGG weight, rule of thumb in `games/README.md`), `melodiceUrl` (only if the playlist URL is verified, else `null`), a 2–4 line `description` ending with designers, publisher and year, `expansions` (`slug`, `name`, `bggId`; the slug is the expansion's BGG name in kebab-case + year, e.g. `ark-nova-marine-worlds-2023`). Game facts from the BGG credits: `released` (year, or `YYYY-MM[-DD]` if known), `designers`, `developers`, `artists`, `publishers` (original publisher first); leave out anything you cannot verify. BGG pages return 403 to automated fetches and its XML API needs `BGG_API_TOKEN`: if neither works, ask the user to paste the content of `https://boardgamegeek.com/boardgame/<bggId>/<name>/credits` (it also lists categories and mechanisms, useful for tags). Only the original publisher goes in `publishers`, not localized editions. `tags`: 4–9 ids from the vocabulary in `games/README.md`; propose a new vocabulary entry (with en/fr/de/es labels in the web i18n files) only if really needed. |
 | `setup.yml` | Ordered `steps` (`id`, `title`, `text`), `pools` for anything drawn or chosen (`choose: { pool, count \| perPlayer }`, plus `maxPerPlayer` when a player may play several characters), `when:` for player-count / expansion / `picked` conditions. |
-| `score.yml` | One category per column of the official score pad, with `multiplier`, `table`, `hint`, `expansion` as needed; `tiebreakers` (category ids); `tiebreakRule` (rephrased official tiebreak rule, markdown, shown on a tie); `lowestWins`. |
+| `score.yml` | **None for a cooperative game** (the team wins or loses together, even with an official score or campaign XP): delete the template file. Otherwise one category per column of the official score pad, with `multiplier`, `table`, `hint`, `expansion` as needed; `tiebreakers` (category ids); `tiebreakRule` (rephrased official tiebreak rule, markdown, shown on a tie); `lowestWins`. |
 | `play.yml` | `rounds` if fixed, `rotateFirstPlayer`, `turn` steps in order, `actions` with an optional `tag`. |
-| `automa.yml` | Only if the developer asked for it in step 0 and the game has an official solo automa: `name`, `intro`, `reshuffle`, `cards` (`id`, `title`, `text`; optional `when` for player-count or expansion-dependent cards, incl. `withoutExpansion` for base cards an expansion removes, and `reshuffle: true` for a reshuffle card). |
+| `automa.yml` | Only per the automa decision of step 0 (official automa, compatible or format extended): `name`, `intro`, `reshuffle`, `cards` (`id`, `title`, `text`; optional `when` for player-count or expansion-dependent cards, incl. `withoutExpansion` for base cards an expansion removes, and `reshuffle: true` for a reshuffle card). |
 | `rules/NN-<chapter>.md` | One file per chapter, numbered to sort (`01-overview.md`, `02-round.md`…). Headings `#`/`##` so the rule search can index sections. |
 | `theme.css` | `[data-game='<slug>']` with `--game-accent`, `--game-accent-contrast`, `--game-surface`, `--game-font-title`, inspired by the box art. Contrast ≥ 7:1 (WCAG AAA) for the accent on the surface, on white and under the accent contrast colour, and for `--muted` (#4d4943) on the surface. |
 | `cover.webp` (or `.jpg` / `.png`) | Optional, only with a rights-cleared image (publisher press kit preferred): one file, ≤ 1 MB, ~600 px wide webp recommended. Credit it with `coverCredit:` in `game.yml`. Never invent or scrape an image without clear rights. |
@@ -147,17 +154,21 @@ A malformed game is **silently skipped** by the API (only logged), so check expl
 
 ```sh
 pnpm --filter @meeple-marshal/shared build && pnpm --filter api build
-PORT=3999 DATABASE_URL= GAMES_WATCH=false node apps/api/dist/main > /tmp/meeple-marshal-api.log 2>&1 &
+P=$(( 4000 + RANDOM % 1000 ))   # a port of your own: other sessions may be validating games at the same time
+lsof -ti tcp:$P -sTCP:LISTEN && echo "port $P taken, pick another"   # must print nothing
+PORT=$P DATABASE_URL= GAMES_WATCH=false node apps/api/dist/main > /tmp/meeple-marshal-api.log 2>&1 &
 # wait until it listens, then:
-curl -sf localhost:3999/api/games | grep -o '"slug":"<slug>"'
-for l in en fr de es; do curl -sf "localhost:3999/api/games/<slug>?lang=$l" > /dev/null && echo "$l ok"; done
-curl -sf "localhost:3999/api/games/<slug>/rules/search?q=<a rule keyword>&lang=en"
-curl -sfI localhost:3999/api/games/<slug>/cover   # only if the game has a cover: 200 + image Content-Type
+curl -sf localhost:$P/api/games | grep -o '"slug":"<slug>"'
+for l in en fr de es; do curl -sf "localhost:$P/api/games/<slug>?lang=$l" > /dev/null && echo "$l ok"; done
+curl -sf "localhost:$P/api/games/<slug>/rules/search?q=<a rule keyword>&lang=en"
+curl -sfI localhost:$P/api/games/<slug>/cover   # only if the game has a cover: 200 + image Content-Type
 grep -E "WARN|ERROR" /tmp/meeple-marshal-api.log | grep "<slug>"   # must print nothing: load errors, unknown translation ids
-pkill -f "node apps/api/dist/main"
+kill $(lsof -ti tcp:$P -sTCP:LISTEN)   # stop only your own server, never `pkill -f`: it kills other sessions' servers
 ```
 
-Use the session scratchpad instead of `/tmp` when one is available. Fix every error or warning, then re-run.
+Use the session scratchpad instead of `/tmp` when one is available. Shell variables may not survive between tool
+calls: write the chosen port down and reuse the number. If the server log shows `EADDRINUSE` or the process exits
+early, `curl` is reading someone else's API: pick another port. Fix every error or warning, then re-run.
 Also check in the JSON that setup steps, pools, score categories and play aids appear as expected, and that
 expansion-only content only shows with the expansion (`POST /api/games/<slug>/setup`).
 

@@ -1,0 +1,27 @@
+# German translation. Expansion name kept as on BGG (no verified German title); Star translated as "Stern".
+name: Skyjo
+description: >
+  Ein leichtes Kartenspiel über mehrere Runden: Tausche und decke die zwölf
+  Karten deiner Auslage auf, um deine Summe so niedrig wie möglich zu halten,
+  und räume ganze Spalten gleicher Karten ab. Das Spiel endet, sobald jemand
+  100 Punkte erreicht, und die niedrigste Punktzahl gewinnt. Von Alexander Bernhardt (Magilano, 2015).
+expansions:
+  skyjo-extension-2026: "Skyjo: Extension"
+setup:
+  steps:
+    deck: { title: Karten mischen, text: "Mische alle **150 Karten** gut: fünf -2, fünfzehn 0 und je zehn Karten der Werte -1 und 1 bis 12." }
+    extension-cards: { title: Erweiterungskarten hinzufügen, text: "Mische die **14 Erweiterungskarten** in den Stapel: zehn 13, eine -4 und drei Sterne." }
+    deal: { title: Auslagen verteilen, text: "Gib jedem Spieler **12 Karten verdeckt**. Ohne sie anzusehen, legt jeder sie in einem Raster aus **4 Spalten zu je 3 Karten** aus." }
+    piles: { title: Nachzieh- und Ablagestapel, text: "Lege die übrigen Karten verdeckt als Nachziehstapel in die Mitte und decke die oberste Karte daneben auf: Sie beginnt den Ablagestapel." }
+    reveal: { title: Zwei Karten aufdecken, text: "Jeder Spieler deckt **zwei beliebige Karten** seiner Auslage auf." }
+    first-player: { title: Startspieler, text: "In der ersten Runde beginnt, wessen zwei aufgedeckte Karten die **höchste Summe** ergeben. In späteren Runden beginnt, wer die vorige Runde beendet hat. Gespielt wird im Uhrzeigersinn." }
+    score-sheet: { title: Wertungsblock, text: "Nutze den Wertungsblock oder die Live-Punkteliste auf der Spielen-Seite dieser App: Sie addiert jede Runde, wendet die x2-Strafe an und beendet das Spiel bei 100 Punkten." }
+score:
+  categories:
+    points: { label: Gesamtpunkte, hint: "Summe aller Runden. Pro Runde: der Wert jeder Karte in deiner Auslage, verdoppelt, wenn du die Runde beendet hast, ohne allein die niedrigste Punktzahl zu haben (nur bei positiver Punktzahl)." }
+  tiebreakRule: >
+    Die Regel sieht keinen Gleichstand-Entscheid vor: Alle Spieler mit der gleichen niedrigsten Summe gewinnen.
+  rounds:
+    calculator:
+      cards: { label: Karten in deiner Auslage, hint: "Addiere alle Karten in deiner Auslage, abgeräumte Spalten nicht mitgezählt. Mit der Erweiterung zählt jeder Stern 20." }
+      double: { hint: "Du hast die Runde beendet, jemand anderes hat gleich viel oder weniger, und deine Punktzahl ist über 0." }

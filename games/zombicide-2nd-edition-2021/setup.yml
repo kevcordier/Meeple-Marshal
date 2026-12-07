@@ -1,0 +1,187 @@
+# Generic setup: Mission maps (tiles, Spawn Zones, Objectives, starting Zombies) are read in the rulebooks and are
+# not reproduced here. The game type picks a core one-shot Mission or one of the expansion campaigns.
+# Note: the Washington Z.C. and Fort Hendrix books still use 1st-edition names: "Fatty" = Brute,
+# "Pimpweapon" = Epic Weapon.
+pools:
+  game-type:
+    - { id: core-mission, name: Core box Mission, description: "A one-shot Mission from the core rulebook (M0 tutorial to M25). A Survivor's elimination loses the game." }
+    - { id: infected-state, name: "Campaign: Infected State", expansion: zombicide-2nd-edition-washington-zc-2021, description: "Washington Z.C.'s 10-Mission campaign, played in order, with the advanced and campaign rules." }
+    - { id: star-spangled-banner, name: "Campaign: Star-Spangled Banner", expansion: zombicide-2nd-edition-fort-hendrix-2021, description: "Fort Hendrix's 10-Mission campaign, played in order, with Shooter Walkers and Penny as a Companion." }
+    - { id: carnaval-of-the-dead, name: "Campaign: Carnaval of the Dead", expansion: zombicide-2nd-edition-rio-z-janeiro-2023, description: "Rio Z Janeiro's 10-Mission campaign, played in order, with Wound cards, Narrow Zones and Thin Walls." }
+  survivors:
+    - { id: ostara, name: Ostara }
+    - { id: lili, name: Lili }
+    - { id: tiger-sam, name: Tiger Sam }
+    - { id: odin, name: Odin }
+    - { id: bunny-g, name: Bunny G }
+    - { id: lou, name: Lou }
+    - { id: josh, name: Josh }
+    - { id: doug, name: Doug }
+    - { id: elle, name: Elle }
+    - { id: amy, name: Amy }
+    - { id: ned, name: Ned }
+    - { id: wanda, name: Wanda }
+    - { id: angelo, name: Angelo, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: justin, name: Justin, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: anton, name: Anton, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: tess, name: Tess, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: mindy, name: Mindy, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: ashley, name: Ashley, expansion: zombicide-2nd-edition-washington-zc-2021 }
+    - { id: javier, name: Javier, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: michelle, name: Michelle, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: karl, name: Karl, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: marian, name: Marian, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: wayne, name: Wayne, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: riley, name: Riley, expansion: zombicide-2nd-edition-fort-hendrix-2021 }
+    - { id: ney, name: Ney, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+    - { id: eliete, name: Eliete, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+    - { id: steven, name: Steven, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+    - { id: dona-cacilda, name: Dona Cacilda, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+    - { id: vivi, name: Vivi, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+    - { id: mc-jordim, name: MC Jordim, expansion: zombicide-2nd-edition-rio-z-janeiro-2023 }
+
+steps:
+  - id: game-type
+    title: Game type
+    text: Play a one-shot Mission from the core box, or a Mission of an expansion campaign?
+    choose: { pool: game-type, count: 1 }
+
+  - id: mission
+    title: Mission
+    text: >
+      Choose a Mission in the core rulebook. New players should start with **M0 – Zombicide Life**, the tutorial.
+      The Mission sheet gives the tiles, the map, the Objectives and any special rules.
+    when: { picked: { game-type: [core-mission] } }
+
+  - id: campaign-mission
+    title: Campaign Mission
+    text: >
+      Play the campaign's Missions **in order**, starting with M1. Take the Objective card set of the Mission (the
+      cards show the number of their tile) and keep its Notes face down near the board, unread. Objective cards
+      replace the Objective tokens; Epic Weapon Crates stay tokens.
+    when: { picked: { game-type: [infected-state, star-spangled-banner, carnaval-of-the-dead] } }
+
+  - id: campaign-sheets
+    title: Campaign Sheets
+    text: >
+      Each Survivor gets a Campaign Sheet (first Mission) or keeps theirs: CXP, Campaign Skills, Bonus Actions,
+      Equipment kept and Achievements carry over. A dead Survivor can't be picked again during the campaign.
+    when: { picked: { game-type: [infected-state, star-spangled-banner, carnaval-of-the-dead] } }
+
+  - id: tiles
+    title: Tiles
+    text: Lay out the tiles listed by the Mission as shown on its map.
+
+  - id: map
+    title: Map components
+    text: >
+      Following the Mission map, place the Zombie Spawn tokens (the **Spawn Start** included), Objective tokens and
+      Epic Weapon Crates on their printed crates, any Door, car, Exit and Noise tokens, and the Zombies shown on the
+      map. Closed doors are already printed on the tiles. Keep the other Zombie miniatures and the Noise tokens next
+      to the board.
+
+  - id: survivors
+    title: Survivors
+    text: >
+      Pick the Survivors and share them among the players: a standard game uses **6 Survivors**, so players may run
+      several each (a solo player runs the whole team). Players sit in any order: everyone is on the same team.
+    choose: { pool: survivors, perPlayer: 1, maxPerPlayer: 6 }
+
+  - id: dashboards
+    title: Dashboards
+    text: >
+      For each Survivor: a Dashboard with their ID Card, a coloured base on their miniature and 5 trackers of that
+      colour. Set the arrow on **0** in the blue area of the Danger Bar, one tracker on the Wound Bar (Health), one
+      on the first (Blue) Skill and 3 in the reserve slots.
+
+  - id: decks
+    title: Decks
+    text: >
+      Shuffle each deck face down near the board: **Starting Equipment** (grey back), **Equipment** (blue),
+      **Epic Weapons** (red), **Zombies** (yellow) and **Abominations**. Put the Car reference card where everyone
+      can see it.
+    when: { picked: { game-type: [core-mission] } }
+
+  - id: decks-infected-state
+    title: Decks
+    text: >
+      Use Washington Z.C.'s **Advanced** Starting Equipment, Equipment and Epic Weapon decks instead of the core
+      ones, plus the **Secret Service** deck (drawn when Searching a Secret Service Zone or a Humvee Zone). Shuffle
+      them with the core **Zombie** and **Abomination** decks. Keep the All-Out dice and the Light Beam tokens nearby.
+    when: { picked: { game-type: [infected-state] } }
+
+  - id: decks-star-spangled-banner
+    title: Decks
+    text: >
+      Use Fort Hendrix's **Advanced** Starting Equipment, Equipment and Epic Weapon decks instead of the core ones,
+      plus the **Military** deck (drawn when Searching on a military tile). Replace the core Zombie cards (#001–#040)
+      with the **Fort Hendrix Zombie cards (#041–#080)** for Shooter Walkers. Shuffle them with the Abomination deck.
+      Keep the All-Out dice, the Shooter Walkers and the Light Beam tokens nearby.
+    when: { picked: { game-type: [star-spangled-banner] } }
+
+  - id: decks-carnaval-of-the-dead
+    title: Decks
+    text: >
+      Use Rio Z Janeiro's **Advanced** Starting Equipment, Equipment and Epic Weapon decks instead of the core ones.
+      Shuffle them with the core **Zombie** and **Abomination** decks and the **Wound** deck. Keep the All-Out dice
+      nearby.
+    when: { picked: { game-type: [carnaval-of-the-dead] } }
+
+  - id: options-washington-zc
+    title: Washington Z.C. options
+    text: >
+      Optional in a core Mission: swap in Washington Z.C.'s Advanced decks (All-Out and Keep rules), play with the
+      **Clock and Night rules** (start the Clock at the real current hour), or add the **Humvee** to Search the Secret
+      Service deck.
+    when: { expansion: zombicide-2nd-edition-washington-zc-2021, picked: { game-type: [core-mission] } }
+
+  - id: options-fort-hendrix
+    title: Fort Hendrix options
+    text: >
+      Optional in a core Mission: swap in Fort Hendrix's Advanced decks, replace the Zombie cards #001–#040 by
+      **#041–#080** to bring in Shooter Walkers, or play with the **Clock and Night rules**.
+    when: { expansion: zombicide-2nd-edition-fort-hendrix-2021, picked: { game-type: [core-mission] } }
+
+  - id: options-rio-z-janeiro
+    title: Rio Z Janeiro options
+    text: >
+      Optional in a core Mission: swap in Rio Z Janeiro's Advanced decks, or shuffle the **Wound** deck (a card is
+      drawn for every Wound taken).
+    when: { expansion: zombicide-2nd-edition-rio-z-janeiro-2023, picked: { game-type: [core-mission] } }
+
+  - id: starting-equipment
+    title: Starting Equipment
+    text: >
+      Deal all the Starting Equipment cards at random, as evenly as possible among the Survivors (players choose who
+      gets the extra cards). Each Survivor puts them in Hand or Backpack slots.
+
+  - id: kept-equipment
+    title: Kept Equipment
+    text: >
+      Survivors also take the Equipment they kept from the previous Mission (written on their Campaign Sheet), and
+      organise their inventory freely.
+    when: { picked: { game-type: [infected-state, star-spangled-banner, carnaval-of-the-dead] } }
+
+  - id: penny
+    title: Penny
+    text: >
+      The team starts every Mission with **Penny** as a Companion: agree on her Leader, who takes her ID Card, and
+      set her miniature next to theirs. If Penny dies, the campaign is lost.
+    when: { picked: { game-type: [star-spangled-banner] } }
+
+  - id: placement
+    title: Starting Zone
+    text: Put the Survivors' miniatures in the Survivor Starting Zone(s) shown on the Mission map.
+
+  - id: first-player
+    title: First player
+    text: >
+      The player whose Survivor holds the **Fire Axe** takes the First Player token and plays first.
+    when: { picked: { game-type: [core-mission, carnaval-of-the-dead] } }
+
+  - id: first-player-clock
+    title: First player and Clock
+    text: >
+      The player whose Survivor holds the **Fire Axe** takes the **Clock**, set to the Mission's starting hour: it
+      acts as the First Player token. Night rules apply from 7pm to 6am.
+    when: { picked: { game-type: [infected-state, star-spangled-banner] } }

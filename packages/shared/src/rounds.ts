@@ -48,6 +48,8 @@ export type RoundFieldType = RoundField['type'];
 export interface RoundsDef {
   /** The game ends at the end of the round in which a total reaches this value (absent = ended by hand) */
   target?: number;
+  /** Other targets the players may pick instead of `target` in the new-game form (needs `target`) */
+  targets?: number[];
   /** Score category that receives each player's final total when the play is saved (default: the first one) */
   category: string;
   /** Round calculator; absent = one plain number input per player and round */
@@ -113,3 +115,7 @@ export function rankTotals(totals: number[], lowestWins = false): number[] {
 /** The game ends at the end of a round in which some total reached the target. */
 export const targetReached = (totals: number[], target: number | undefined) =>
   target !== undefined && totals.some((t) => t >= target);
+
+/** Targets offered in the new-game form: `target` and `targets`, lowest first (empty without a target). */
+export const targetOptions = (def: Pick<RoundsDef, 'target' | 'targets'>): number[] =>
+  def.target === undefined ? [] : [def.target, ...(def.targets ?? [])].sort((a, b) => a - b);

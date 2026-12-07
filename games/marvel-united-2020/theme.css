@@ -1,0 +1,7 @@
+/* Comic-book red of the Marvel United box; contrasts ≥ 7:1 (accent 7.8 on surface, 8.6 on white, --muted 8.2). */
+[data-game='marvel-united-2020'] {
+  --game-accent: #9a0e16;
+  --game-accent-contrast: #ffffff;
+  --game-surface: #fbf3f1;
+  --game-font-title: 'Impact', 'Arial Narrow', sans-serif;
+}

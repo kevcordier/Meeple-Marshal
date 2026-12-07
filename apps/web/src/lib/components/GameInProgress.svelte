@@ -247,6 +247,7 @@
 		{game}
 		players={session.players}
 		colors={session.colors}
+		chosenTarget={session.target}
 		bind:tracker={() => session.tracker!, (v) => (session.tracker = v)}
 		readonly={!!session.endedAt}
 		onround={nextRound}

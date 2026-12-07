@@ -1,0 +1,26 @@
+name: Skyjo
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 204135
+players: { min: 2, max: 8 }
+duration: { min: 30, max: 30 }
+age: 8
+solo: false
+complexity: light   # BGG weight 1.06
+melodiceUrl: null
+description: >
+  A light card game played over several rounds: swap and reveal the twelve
+  cards of your grid to keep your total as low as possible, and clear whole
+  columns of matching cards. The game ends once someone reaches 100 points,
+  and the lowest score wins. By Alexander Bernhardt (Magilano, 2015).
+# Facts from the BGG XML API (thing 204135). Publishers: original publisher only.
+# Rules source: Magilano rulebook (multilingual leaflet, English pages 4-5, PDF linked by RulesPal); RulesPal FAQ.
+# Skyjo: Extension: no rule leaflet found; content from the publisher description as reprinted by retailers
+# (play-in.com, ludum.fr) and reglesfaciles.fr, which all agree on its 14 cards.
+released: 2015
+designers: [Alexander Bernhardt]
+artists: [Alexander Bernhardt]
+publishers: [Magilano]
+tags: [card-game, family, set-collection, push-your-luck]
+relations: []
+expansions:
+  - { slug: skyjo-extension-2026, name: "Skyjo: Extension", bggId: 481795 }

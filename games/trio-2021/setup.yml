@@ -1,0 +1,52 @@
+pools:
+  # Win condition: mutually exclusive, the item with a modules/<id>/ folder brings its rules.
+  game-mode:
+    - { id: simple, name: Simple mode, description: "Win with any 3 trios, or the trio of 7s. Recommended for a first game." }
+    - { id: spicy, name: Spicy mode, description: "Win with 2 connected trios, or the trio of 7s." }
+  # Team play only exists at 4 and 6 players: one choice step per count, both drawing from this pool.
+  play-style:
+    - { id: individual, name: Every player for themselves }
+    - { id: teams, name: Team game, description: "Teams of 2 partners who may swap cards." }
+
+steps:
+  - id: mode
+    title: Game mode
+    text: Choose the Simple or the Spicy mode. It only changes how you win.
+    choose: { pool: game-mode, count: 1 }
+  - id: teams-4
+    title: Team game
+    text: At 4 players you may play in 2 teams of 2.
+    choose: { pool: play-style, count: 1 }
+    when: { players: { min: 4, max: 4 } }
+  - id: teams-6
+    title: Team game
+    text: At 6 players you may play in 3 teams of 2.
+    choose: { pool: play-style, count: 1 }
+    when: { players: { min: 6, max: 6 } }
+  - id: shuffle
+    title: Shuffle the cards
+    text: Shuffle the **36 cards** (three each of the numbers 1 to 12). Every card is used, whatever the player count.
+  - id: deal-3
+    title: Deal the cards
+    text: Deal **9 cards** face down to each player. Lay the **9** others face down in the middle of the table, side by side.
+    when: { players: { min: 3, max: 3 } }
+  - id: deal-4
+    title: Deal the cards
+    text: Deal **7 cards** face down to each player. Lay the **8** others face down in the middle of the table, side by side.
+    when: { players: { min: 4, max: 4 }, picked: { teams-4: [individual] } }
+  - id: deal-5
+    title: Deal the cards
+    text: Deal **6 cards** face down to each player. Lay the **6** others face down in the middle of the table, side by side.
+    when: { players: { min: 5, max: 5 } }
+  - id: deal-6
+    title: Deal the cards
+    text: Deal **5 cards** face down to each player. Lay the **6** others face down in the middle of the table, side by side.
+    when: { players: { min: 6, max: 6 }, picked: { teams-6: [individual] } }
+  - id: sort
+    title: Sort your hand
+    text: >
+      Pick up your cards and sort them from lowest to highest, without showing them to anyone. Keep that order all
+      game: only the two ends of a hand can ever be revealed.
+  - id: first-player
+    title: First player
+    text: The player who most recently ate avocado goes first; play then continues clockwise.

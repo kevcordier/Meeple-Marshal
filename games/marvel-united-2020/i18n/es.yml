@@ -1,0 +1,198 @@
+# Character names stay in English, as on the components.
+name: Marvel United
+description: >
+  Un juego de cartas cooperativo en el que los Héroes de Marvel se unen contra un Villano. Juntos construís una
+  Historia de cartas de Villano y de Héroe, compartiendo los símbolos de acción de la carta del Héroe anterior,
+  para rescatar Civiles, derrotar Matones y despejar Amenazas antes de poder acabar con el Villano. De Andrea
+  Chiarvesio y Eric M. Lang (CMON, 2020).
+expansions:
+  marvel-united-tales-of-asgard-2021: "Marvel United: Tales of Asgard"
+  marvel-united-enter-the-spider-verse-2021: "Marvel United: Enter the Spider-Verse"
+  marvel-united-rise-of-the-black-panther-2021: "Marvel United: Rise of the Black Panther"
+  marvel-united-guardians-of-the-galaxy-remix-2021: "Marvel United: Guardians of the Galaxy Remix"
+  marvel-united-return-of-the-sinister-six-2021: "Marvel United: Return of the Sinister Six"
+setup:
+  pools:
+    villains:
+      red-skull: { description: "Recomendado para la primera partida." }
+    challenge-level:
+      standard: { name: Sin desafío, description: "Mazos de Héroe completos." }
+      moderate: { name: Desafío moderado, description: "Cada mazo de Héroe pierde 1 carta." }
+      hard: { name: Desafío difícil, description: "Cada mazo de Héroe pierde otra carta." }
+      heroic: { name: Desafío heroico, description: "Cada mazo de Héroe pierde ambas cartas." }
+  steps:
+    mission-guide:
+      title: Guía de misiones
+      text: >
+        Colocad la Guía de misiones en el centro de la mesa y las 3 cartas de Misión (Rescatar civiles, Derrotar
+        matones, Despejar amenazas) en las casillas de su borde inferior, en cualquier orden.
+    sinister-six-mode:
+      title: Modo Sinister Six (opcional)
+      text: >
+        Podéis enfrentaros a los seis Villanos de *Return of the Sinister Six* de uno en uno, como a cualquier otro
+        Villano, o a todos a la vez en el **modo Sinister Six**, que tiene su propia preparación (sin Misiones ni cartas
+        de Amenaza, con cartas de Punto débil): ved el capítulo *Expansiones* de las reglas.
+    villain:
+      title: Villano
+      text: >
+        Colocad el tablero del Villano elegido en la casilla superior de la Guía de misiones. Poned encima tantas
+        fichas de Salud como indique su tabla para vuestro número de Héroes (contad 3 Héroes en solitario). Si el
+        tablero tiene un marcador, poned el indicador del Villano en su casilla «0».
+    locations:
+      title: Ubicaciones
+      text: >
+        Barajad todas vuestras Ubicaciones y robad 6 al azar. Colocadlas en círculo alrededor de la Guía de misiones y
+        llenad las casillas marcadas de cada una con fichas de Civil o de Matón según lo impreso.
+    threats:
+      title: Amenazas
+      text: >
+        Barajad las 6 cartas de Amenaza del Villano y deslizad una boca arriba bajo cada Ubicación, tapando su efecto
+        de *Fin de turno*, con una ficha de Amenaza al lado. Una Amenaza de Secuaz indica cuántas fichas de Salud
+        poner encima.
+    supply:
+      title: Reserva
+      text: >
+        Separad las fichas restantes (Matones, Civiles, Salud, Acción, Crisis, Invulnerable…) en montones al alcance de
+        todos. La reserva es ilimitada: si se acaba una ficha, usad cualquier sustituto.
+    master-plan:
+      title: Mazo de Plan maestro
+      text: >
+        Barajad el mazo de Plan maestro del Villano, ponedlo boca abajo junto a una Ubicación al azar y colocad la
+        figura del Villano en esa Ubicación.
+    challenge-level:
+      title: Desafío (opcional)
+      text: >
+        Para subir la dificultad, elegid un Desafío: antes de barajar, cada mazo de Héroe pierde la carta marcada con el
+        símbolo de Desafío **moderado**, la marcada con el de Desafío **difícil**, o ambas en el Desafío **heroico**.
+    traitor-challenge:
+      title: Desafío Traidor (opcional)
+      text: >
+        Para jugar con un Traidor secreto, dad a cada jugador 1 carta de Lealtad boca abajo (quitad 1 carta Leal a 3
+        jugadores), 1 ficha de Desconfianza y la ficha de Acción que muestra la carta de Desafío (se usa con
+        normalidad). Mirad vuestra carta en secreto.
+    secret-identity-challenge:
+      title: Desafío Identidad secreta (opcional)
+      text: >
+        Con este Desafío, poned 1 ficha de Periodista en cada una de las 2 Ubicaciones vecinas a la de inicio de los
+        Héroes y 1 en la Ubicación inicial del Villano (una vez colocadas las figuras).
+    endangered-locations-challenge:
+      title: Desafío Ubicaciones en peligro (opcional)
+      text: >
+        Con este Desafío, cada jugador toma un par de fichas de Ubicación en peligro, coloca una en una Ubicación que
+        nadie más haya elegido y deja la otra junto a su mazo de Héroe.
+    plan-b-challenge:
+      title: Desafío Plan B (opcional)
+      text: >
+        Con este Desafío, usad las 3 cartas de Misión Plan B de *Guardians of the Galaxy Remix* en lugar de las 3 cartas
+        de Misión de la caja básica.
+    heroes:
+      title: Héroes
+      text: >
+        Cada jugador toma un Héroe, pone su figura en la Ubicación opuesta al Villano, baraja su mazo de 12 cartas y lo
+        deja boca abajo delante de sí.
+    heroes-solo:
+      title: Héroes (modo en solitario S.H.I.E.L.D.)
+      text: >
+        Toma 3 Héroes y pon sus figuras en la Ubicación opuesta al Villano. Baraja sus 3 mazos juntos en un único mazo
+        de Héroe (los distintos reversos son información pública).
+    draw:
+      title: Mano inicial
+      text: Cada jugador roba 3 cartas de su mazo de Héroe.
+    draw-solo:
+      title: Mano inicial
+      text: Roba 5 cartas de tu mazo de Héroe.
+    read:
+      title: Conoce a tu enemigo
+      text: >
+        Todos leen el tablero del Villano (reglas especiales, ¡BAM!, Desbordamiento, Plan villano) y las 6 cartas de
+        Amenaza: fijan las reglas de esta partida. El Villano juega primero; luego decidid juntos qué Héroe empieza.
+play:
+  turn:
+    villain-turn:
+      title: Turno del Villano
+      text: >
+        Añadid la primera carta de Plan maestro a la Historia y resolvedla de arriba abajo: **moved** al Villano en
+        sentido horario (activad la Amenaza de su destino si muestra el símbolo correspondiente), **¡BAM!** (tablero y
+        cartas de Amenaza), **añadid Matones/Civiles** alrededor del Villano en sentido horario (Desbordamiento si una
+        Ubicación está llena) y, por último, el **efecto especial** si lo hay. Llega tras cada **3** turnos de Héroe,
+        o cada **2** desde que se completa la primera Misión (Bajo presión).
+    villain-turn-solo:
+      title: Turno del Villano
+      text: >
+        Añade la primera carta de Plan maestro a la Historia y resuélvela de arriba abajo: movimiento, ¡BAM!,
+        Matones/Civiles, efecto especial. Llega cada **3** cartas de Héroe jugadas, o cada **2** desde que se completa
+        la primera Misión (Bajo presión).
+    draw:
+      title: 1. Robar una carta
+      text: >
+        Roba 1 carta de tu mazo de Héroe (nada si está vacío). Tras quedar K.O., roba hasta tener 4 cartas. Sin límite
+        de mano.
+    play:
+      title: 2. Jugar una carta
+      text: Añade 1 carta de Héroe de tu mano al final de la Historia.
+    play-solo:
+      title: 2. Jugar una carta
+      text: >
+        Añade cualquier carta de Héroe de tu mano al final de la Historia (aunque sea del mismo Héroe que la anterior):
+        ese Héroe es el Héroe activo este turno.
+    resolve:
+      title: 3. Resolver acciones
+      text: >
+        Usa, en el orden que quieras, cada símbolo de la parte inferior de tu carta **y** de la carta de Héroe anterior
+        de la Historia (nunca su efecto especial), el efecto especial de tu carta y tus fichas de Acción.
+    location:
+      title: 4. Efecto de Ubicación
+      text: >
+        Si tu Ubicación no tiene carta de Amenaza, puedes usar su efecto de *Fin de turno* (un solo efecto de Ubicación
+        por turno).
+  actions:
+    move: { title: Mover, tag: Símbolo, text: "Ve a una Ubicación adyacente, en cualquier dirección." }
+    attack:
+      title: Atacar
+      tag: Símbolo
+      text: >
+        Inflige 1 daño a un enemigo de tu Ubicación: derrota 1 Matón (a *Derrotar matones*), quita 1 Salud a un Secuaz
+        o 1 Salud al Villano una vez completadas 2 Misiones.
+    heroic:
+      title: Acción heroica
+      tag: Símbolo
+      text: >
+        Rescata 1 Civil de tu Ubicación (a *Rescatar civiles*) o pon 1 ficha de Acción heroica en la Amenaza de esa
+        Ubicación (3 la despejan; su ficha de Amenaza va a *Despejar amenazas*).
+    wild: { title: Comodín, tag: Símbolo, text: "Realiza un Movimiento, un Ataque o una Acción heroica." }
+    action-tokens:
+      title: Fichas de Acción
+      tag: En cualquier momento
+      text: >
+        Gasta fichas de Mover, Atacar, Heroica o Comodín durante tu paso de acciones; las no gastadas se guardan para
+        más adelante.
+    damage:
+      title: Recibir daño
+      tag: Recordatorio
+      text: >
+        Por cada daño, pon 1 carta de tu mano bajo tu mazo. Descartar tu última carta = **K.O.**: tumba tu figura
+        (todos los efectos la ignoran) y activa el ¡BAM! del Villano.
+    damage-solo:
+      title: Recibir daño
+      tag: Recordatorio
+      text: >
+        Por cada daño, pon 1 carta de tu mano bajo tu mazo. En solitario, descartar tu última carta (K.O.) te hace
+        **perder** al instante.
+    missions:
+      title: Misiones
+      tag: Recordatorio
+      text: >
+        1.ª Misión: el Villano está Bajo presión (carta de Plan cada 2 cartas de Héroe). 2.ª: el Villano puede recibir
+        daño. 3.ª (opcional): cada jugador roba 1 carta.
+    traitor:
+      title: Desconfianza (Desafío Traidor)
+      tag: Desafío
+      text: >
+        En lugar de jugar tu carta con normalidad, puedes jugarla boca abajo (sin efecto, pero sigues usando los
+        símbolos de la carta anterior) para descartar tu ficha de Desconfianza.
+    reporters:
+      title: Mover un Periodista (Desafío Identidad secreta)
+      tag: Desafío
+      text: >
+        Gasta una Acción heroica para mover cualquier Periodista a una Ubicación adyacente (gana 1 Revelación si sale
+        de tu Ubicación).

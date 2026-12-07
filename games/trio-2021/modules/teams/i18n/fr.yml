@@ -1,0 +1,5 @@
+steps:
+  seating: { title: Former les équipes, text: "Formez des équipes de 2. Asseyez-vous **en face** de votre partenaire, jamais à côté." }
+  team-deal-4: { title: Distribuer les cartes, text: "Distribuez **toutes les cartes** face cachée : **9 cartes** chacun. Aucune carte au centre de la table." }
+  team-deal-6: { title: Distribuer les cartes, text: "Distribuez **toutes les cartes** face cachée : **6 cartes** chacun. Aucune carte au centre de la table." }
+  swap: { title: Échanger avec son partenaire, text: "Une fois les mains triées, chaque équipe peut échanger une carte : les deux partenaires choisissent une carte en secret, se les échangent face cachée en même temps et placent la nouvelle carte à sa place dans leur main. Toutes les équipes échangent en même temps. Dès lors, l'échange est la seule communication permise entre partenaires." }

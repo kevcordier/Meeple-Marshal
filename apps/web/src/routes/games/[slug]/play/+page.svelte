@@ -59,6 +59,8 @@
 	let filters = $state<Record<string, string[]>>({});
 	/** Wanted total setup difficulty (games whose pools carry difficulties); absent bound = none */
 	let difficulty = $state<{ min?: number; max?: number }>({});
+	/** Target score (score.yml → rounds.targets); absent = `rounds.target` */
+	let target = $state<number>();
 	/** Automa played or not, and its options: on by default */
 	const defaultAutoma = (): { on: boolean; options: AutomaOptions } => ({ on: true, options: { counts: {} } });
 	let automa = $state(defaultAutoma());
@@ -112,7 +114,8 @@
 			startedAt: Date.now(),
 			pausedMs: 0,
 			expansions: [...expansions],
-			automaSetup
+			automaSetup,
+			...(target !== undefined && { target })
 		};
 		if (request.skipSetup) start();
 	}
@@ -139,6 +142,7 @@
 		counts = structuredClone($state.snapshot(session.setup?.counts ?? {}));
 		filters = structuredClone($state.snapshot(session.setup?.filters ?? {}));
 		difficulty = { ...session.setup?.difficulty };
+		target = session.target;
 		restored = true;
 		clearSession(game.slug);
 		session = undefined;
@@ -156,6 +160,7 @@
 		counts = {};
 		filters = {};
 		difficulty = {};
+		target = undefined;
 		automa = defaultAutoma();
 	}
 </script>
@@ -169,7 +174,7 @@
 </ol>
 
 {#if !session}
-	<GameConfigForm {game} known={known.names} bind:names bind:colors bind:bots bind:expansions bind:choices bind:counts bind:filters bind:difficulty bind:automa keepSelection={restored} onsubmit={create} />
+	<GameConfigForm {game} known={known.names} bind:names bind:colors bind:bots bind:expansions bind:choices bind:counts bind:filters bind:difficulty bind:target bind:automa keepSelection={restored} onsubmit={create} />
 {:else if phase === 'setup' && game.setup && session.setup}
 	<SetupChecklist
 		{game}

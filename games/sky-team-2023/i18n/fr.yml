@@ -48,15 +48,6 @@ setup:
     coffee:
       title: Réserve de café
       text: Placez les jetons Café à côté du plateau, en réserve (pas sur le plateau).
-score:
-  categories:
-    landed:
-      label: Atterrissage réussi
-      hint: >
-        1 si vous avez atterri sans encombre (plus de trafic, volets et train tous verts, Axe à l'horizontale,
-        vitesse inférieure au marqueur de freinage), 0 en cas de crash ou de règle qui fait perdre la partie.
-  tiebreakRule: >
-    Sky Team est coopératif : les deux pilotes partagent le même résultat, il n'y a pas d'égalité à départager.
 play:
   turn:
     briefing:

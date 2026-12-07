@@ -1,0 +1,24 @@
+name: Trio
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 352515
+players: { min: 3, max: 6 }
+duration: { min: 15, max: 15 }
+age: 7               # Cocktail Games box; BGG lists 6+
+solo: false
+complexity: light    # BGG weight 1.08
+melodiceUrl: null
+description: >
+  A quick memory and deduction card game: on your turn, reveal cards one at a
+  time from the middle of the table or from the lowest or highest end of any
+  hand, and stop as soon as two numbers differ. Be the first to collect three
+  trios, or the trio of 7s. By Kaya Miyano (Mob+, 2021).
+# Facts from the BGG XML API (thing 352515). The Japanese original is "nana" (Mob+, 2021);
+# the English rules come from the Cocktail Games edition.
+# Rules source: Cocktail Games English rulebook (PDF linked from RulesPal), RulesPal FAQ.
+released: 2021
+designers: [Kaya Miyano]
+artists: [Laura Michaud, Sai Beppu]
+publishers: [Mob+]
+tags: [card-game, family, party, deduction, set-collection]
+relations: []
+expansions: []

@@ -187,19 +187,6 @@ setup:
         Baut das Grundspiel wie oben auf und wendet dann die Szenarioseite des Buchs an: Material, Aufbauänderungen,
         Rundenzahl, Ziel und Sonderregeln ersetzen die eines Szenariobogens.
 
-score:
-  categories:
-    carnivorous-plants: { label: Fleischfressende Pflanzen, hint: "WP der gesammelten Pflanzen (Darwins Kajüte)" }
-    fossils: { label: Fossilien, hint: "WP der Fossilien; nach Darwins „Fossilien restaurieren“ in Szenario 5 ist jedes 1 (erste Nutzung) oder 2 WP (zweite Nutzung) wert" }
-    rare-beasts: { label: Seltene Tiere, hint: "WP der gefangenen seltenen Tiere (z. B. 5 für das erste, 10 für das zweite)" }
-    unique-resources: { label: Einzigartige Ressourcen, hint: "WP der noch unbeschädigten Sätze einzigartiger Ressourcen" }
-    collections: { label: Sammlungen, hint: WP der Sammlungen in Darwins Kajüte }
-    beach-pairs: { label: Strandkartenpaare, hint: Punkte der in Szenario 5 gefundenen Strandkartenpaare }
-    campaign-bonus: { label: Bonus für eine Sitzung, hint: "+10 WP, wenn die ganze Kampagne in einer Sitzung ohne Wiederholung eines Szenarios gespielt wurde" }
-  tiebreakRule: >
-    Robinson Crusoe ist kooperativ: Alle gewinnen oder verlieren gemeinsam und teilen dieselbe Punktzahl, es gibt
-    keinen Gleichstand aufzulösen.
-
 play:
   turn:
     event:

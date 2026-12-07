@@ -67,15 +67,6 @@ setup:
         Hälfte seiner Stufe, aufgerundet) und wählt seine Hand: so viele Fähigkeitenkarten wie sein Handkartenlimit,
         seiner Stufe oder niedriger.
 
-score:
-  categories:
-    experience: { label: Erfahrung, hint: "Mit Fähigkeitenkarten im Szenario gewonnene Erfahrung" }
-    bonus-experience: { label: Bonuserfahrung, hint: "Nur bei Erfolg: 4 + 2 × Szenariostufe für jeden Charakter, auch erschöpfte (6 auf Stufe 1)" }
-    gold: { label: Gold, hint: "Geplünderte Münzen × Goldumrechnung der Szenariostufe (2/2/3/3/4/4/5/6 für Stufe 0–7), plus Gold als Belohnung" }
-    checkmarks: { label: Kampfziel-Häkchen, hint: "Nur bei Erfolg: ein Häkchen, wenn das Kampfziel erfüllt ist; je 3 Häkchen geben einen Vorteil (höchstens 18)" }
-  tiebreakRule: >
-    Die Pranken des Löwen ist kooperativ: Die Gruppe gewinnt oder verliert gemeinsam, es gibt keinen Gleichstand.
-
 play:
   turn:
     card-selection:

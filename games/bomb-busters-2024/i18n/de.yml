@@ -1,0 +1,168 @@
+name: Bomb Busters
+description: >
+  Ein kooperatives Deduktionsspiel, in dem das Team eine Bombe Kabel für Kabel entschärft. Jeder sieht nur seine
+  eigenen, sortierten Kabel: Zeigt auf ein Kabel eines Mitspielers und nennt seinen Wert, um ein passendes Paar zu
+  schneiden. Ein falscher Tipp bewegt den Zünder, ein rotes Kabel lässt alles explodieren. 66 Missionen mit
+  steigendem Schwierigkeitsgrad. Von Hisashi Hayashi (Cocktail Games, 2024).
+setup:
+  pools:
+    star-wires:
+      none:
+        name: Keine Sternkabel
+        description: Spielt die Mission wie gedruckt.
+      expert:
+        name: Experte
+        description: Sternkabel gelten als blaue Kabel, erhalten aber nie einen Info-Marker.
+      mega-expert:
+        name: Mega-Experte
+        description: Wie Experte, und wer bei einem Sternkabel einen falschen Wert nennt, lässt die Bombe explodieren.
+  steps:
+    mission:
+      title: Mission wählen
+      text: >
+        Wählt eine Missionskarte. Sie werden immer schwerer, also spielt sie der Reihe nach: Die Missionen 1–3
+        (Anfänger) und 4–7 (Fortgeschrittene) bringen euch das Spiel bei, Mission 8 ist die Abschlussprüfung.
+        Schafft ihr sie, dürft ihr die Box mit den Missionen 9–19 öffnen.
+    captain:
+      title: Kapitän und Charaktere
+      text: >
+        Bestimmt den **Kapitän** für eure erste Mission zufällig; danach geht die Rolle vor jeder neuen Mission
+        nach links weiter. Der Kapitän nimmt die Kapitän-Charakterkarte, alle anderen nehmen eine beliebige andere
+        Charakterkarte, offen.
+    mission-card:
+      title: Mission lesen
+      text: >
+        Der Kapitän liest die Missionskarte laut vor (Vorderseite: Aufbau, Rückseite: Sonderregeln) und legt sie
+        mit der Regelseite nach oben unten links neben den Spielplan. Weichen ihre Sonderregeln von diesem Aufbau
+        ab, gelten sie.
+    stands-2:
+      title: Kabelhalter
+      text: Jeder Spieler nimmt **2 Kabelhalter**.
+    stands-3:
+      title: Kabelhalter
+      text: Der Kapitän nimmt **2 Kabelhalter**, die beiden anderen Spieler je 1.
+    stands-4-5:
+      title: Kabelhalter
+      text: Jeder Spieler nimmt **1 Kabelhalter**.
+    acrylic:
+      title: Acryl-Kabel
+      text: >
+        Verwendet die Acryl-Kabelplättchen statt der Pappplättchen. Es gibt keine Kabelhalter mehr: Jeder
+        „Halter“ ist eine Reihe von Kabeln, die vor euch auf dem Tisch liegt (2 Reihen nebeneinander, wenn ihr
+        2 Halter hättet). Gebt die gelben, roten und Sternkabel der Mission in einen kleinen Beutel und mischt sie
+        im großen schwarzen Beutel.
+    wires:
+      title: Kabel vorbereiten
+      text: >
+        Nehmt die **48 blauen Kabel** (1 bis 12, je 4; nicht in den Missionen 1–3). Zieht zufällig so viele rote
+        und gelbe Kabel, wie die Missionskarte angibt, schaut sie euch an und legt die passenden roten / gelben
+        Anzeiger **mit der leeren Seite nach oben** auf den Spielplan. Mischt all diese Kabel verdeckt.
+    partial-wires:
+      title: Kabel „1 aus 2“
+      text: >
+        Steht auf der Karte *1 aus 2*, *1 aus 3* oder *2 aus 3*: Deckt entsprechend viele Kabel auf (2 oder 3),
+        legt ihre Anzeiger **mit dem „?“ nach oben** auf den Spielplan, mischt sie verdeckt, gebt die angegebene
+        Anzahl ungesehen zum Stapel und legt den Rest unbesehen aus dem Spiel.
+    star-wires-choice:
+      title: Sternkabel
+      text: >
+        Um eine Mission des Grundspiels schwerer zu machen, nehmt die 2 Sternkabel hinzu: Das Ein-Stern-Kabel wird
+        als **0** einsortiert, das Zwei-Stern-Kabel als **13**. Bei den eigenen Missionen des Pro Kits lasst ihr
+        das weg, dort steht, was die Sternkabel tun.
+    star-wires:
+      title: Sternkabel hinzufügen
+      text: >
+        Mischt beide Sternkabel unter die anderen. Sie können nur gemeinsam geschnitten werden. Merkt euch die
+        gewählte Stufe: Vor ein Sternkabel kommt nie ein Info-Marker, und bei Mega-Experte lässt ein falsch
+        genannter Wert die Bombe wie bei einem roten Kabel explodieren.
+    deal:
+      title: Verteilen und sortieren
+      text: >
+        Verteilt alle Kabel verdeckt und so gleichmäßig wie möglich auf die Kabelhalter. Jeder stellt seine Kabel
+        zu sich gewandt auf seinen Halter, **aufsteigend sortiert** von links nach rechts. Mit 2 Haltern wird
+        jeder einzeln verteilt und sortiert: Zusammen bilden sie trotzdem eine einzige Hand. Die Nachkommastellen
+        der roten und gelben Kabel zählen nur beim Sortieren.
+    equipment:
+      title: Ausrüstung
+      text: >
+        Zieht so viele Ausrüstungskarten, wie Spieler mitspielen, und legt sie offen über das Häkchen auf den
+        Spielplan: Vorerst sind sie gesperrt. In dieser Partie wird keine andere Ausrüstung verwendet.
+    board:
+      title: Zünder und Marker
+      text: >
+        Dreht das **Zünderrad** auf den Abschnitt für eure Spielerzahl. Legt alle Info-Marker und die 12
+        Bestätigungsmarker auf den Spielplan.
+    info-tokens:
+      title: Info-Marker zu Beginn
+      text: >
+        Beginnend beim Kapitän legt im Uhrzeigersinn jeder **1 Info-Marker** vor eines seiner blauen Kabel, der
+        dessen Wert zeigt (beim Aufbau nie ein gelber Marker, und auch mit 2 Haltern nur 1 Marker). Der Kapitän
+        beginnt.
+play:
+  turn:
+    captain-starts:
+      title: Der Kapitän beginnt
+      text: Gespielt wird im Uhrzeigersinn ab dem Kapitän. In deinem Zug führst du genau **eine** Aktion aus.
+    silence:
+      title: Nur Taktik besprechen
+      text: >
+        Sprich nie über die Kabel in deiner Hand, deute ihre Werte nicht an, erinnere nicht an frühere Züge und
+        sprich deine Vermutungen nicht laut aus. Über Taktik, Ausrüstung und die Sonderregeln der Mission zu reden
+        ist erlaubt.
+    validation:
+      title: Bestätigungsmarker
+      text: Sind alle 4 Kabel eines Werts geschnitten, legt einen Bestätigungsmarker auf diese Zahl auf dem Spielplan.
+    empty-stand:
+      title: Leerer Kabelhalter
+      text: Wer keine Kabel mehr hat, wird übersprungen; die anderen spielen weiter.
+    end:
+      title: Ende der Mission
+      text: >
+        **Erfolg**, wenn alle Kabelhalter leer sind. **Niederlage**, wenn ein rotes Kabel geschnitten wird oder das
+        Zünderrad den Totenkopf erreicht: Gebt die Kapitänsrolle nach links weiter und versucht die Mission erneut.
+  actions:
+    dual-cut:
+      title: Doppelschnitt
+      tag: Aktion
+      text: >
+        Zeige auf ein Kabel eines Mitspielers und nenne einen Wert, den du selbst hast („Das ist eine 9“).
+        Richtig: Er legt es offen vor seinen Halter, du legst eines deiner Kabel aus. Falsch: rotes Kabel = die
+        Bombe explodiert; sonst rückt das Zünderrad 1 Feld weiter und er legt einen Info-Marker mit dem echten
+        Wert des Kabels davor.
+    solo-cut:
+      title: Soloschnitt
+      tag: Aktion
+      text: >
+        Sind die letzten noch im Spiel befindlichen Kabel eines Werts alle in deiner Hand, schneide sie allein:
+        alle 4 oder die letzten 2, wenn bereits ein Paar geschnitten wurde.
+    reveal-red:
+      title: Rote Kabel aufdecken
+      tag: Aktion
+      text: "Nur wenn alle Kabel in deiner Hand rot sind: Lege sie alle offen aus."
+    yellow:
+      title: Gelbe Kabel
+      text: >
+        Alle gelben Kabel haben denselben Wert: „gelb“. Hast du eines, zeige auf ein Kabel eines Mitspielers und
+        sage „gelb“. Falsch: Das Zünderrad rückt 1 Feld weiter und ein gelber Info-Marker wird verwendet. Ein
+        Soloschnitt geht nur, wenn du alle verbleibenden gelben Kabel hast.
+    equipment:
+      title: Ausrüstungskarte
+      tag: Einmalig
+      text: >
+        Wird freigeschaltet (nach oben schieben), sobald 2 Kabel des Werts in ihrer Ecke geschnitten sind. Einmal
+        nutzbar, dann umgedreht; die meisten darf jeder jederzeit nutzen, auch außerhalb seines Zugs, mehrere
+        hintereinander.
+    character:
+      title: Persönliche Ausrüstung
+      tag: Einmalig
+      text: >
+        Jede Charakterkarte ist einmal pro Mission nutzbar, dann wird sie umgedreht. **Doppeldetektor**: Zeige
+        bei einem Doppelschnitt auf 2 Kabel desselben Mitspielers; er gelingt, wenn eines davon passt. Passt
+        keines, rückt das Zünderrad weiter und er markiert eines der beiden mit einem Info-Marker; ein rotes Kabel
+        unter den beiden explodiert nicht.
+    star-wires:
+      title: Sternkabel
+      text: >
+        Werden gemeinsam geschnitten. Wie blaue Kabel, aber nie mit einem Info-Marker markiert; ein falscher Tipp
+        auf eines explodiert nur bei Mega-Experte (Ausrüstung 9 verhindert das). Detektoren dürfen sie anpeilen,
+        Ausrüstung 4 und 8 nicht.

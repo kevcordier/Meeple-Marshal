@@ -17,6 +17,7 @@
 		matches,
 		hasDifficulty,
 		passesFilters,
+		targetOptions,
 		type AutomaDeck,
 		type GameDetail,
 		type PoolItem,
@@ -38,6 +39,7 @@
 		counts = $bindable(),
 		filters = $bindable(),
 		difficulty = $bindable(),
+		target = $bindable(),
 		automa = $bindable(),
 		keepSelection = false,
 		known = [],
@@ -59,6 +61,8 @@
 		filters: Record<string, string[]>;
 		/** Wanted total setup difficulty; absent bound = none */
 		difficulty: { min?: number; max?: number };
+		/** Target score picked among `rounds.target` / `targets`; absent = `rounds.target` */
+		target?: number;
 		/** Automa played or not, and its options (difficulty, round draw); used only when `automaPlays` */
 		automa: { on: boolean; options: AutomaOptions };
 		/** Do not replace `expansions` with the owned ones (selection restored from a session) */
@@ -143,6 +147,9 @@
 		const v = input.valueAsNumber;
 		difficulty = { ...difficulty, [bound]: Number.isNaN(v) ? undefined : v };
 	}
+
+	/** Target scores offered (score.yml → rounds.targets): only when there is a real choice */
+	const targets = $derived(game.score?.rounds ? targetOptions(game.score.rounds) : []);
 
 	/** Draws made per player (characters…): picked in each player's row of the turn order */
 	const perPlayerSteps = $derived(choiceSteps.filter((c) => c.perPlayer));
@@ -354,6 +361,20 @@
 		legend={t('common.expansionsOwned')}
 	/>
 
+	{#if targets.length > 1}
+		<fieldset class="target">
+			<legend class="muted">{t('play.targetScore')}</legend>
+			<div class="row">
+				{#each targets as n (n)}
+					<label>
+						<input type="radio" name="target" value={n} checked={n === (target ?? game.score?.rounds?.target)} onchange={() => (target = n)} />
+						{t('play.targetPoints', { n })}
+					</label>
+				{/each}
+			</div>
+		</fieldset>
+	{/if}
+
 	{#if sharedSteps.length || activeFilters.length || scored}
 		<fieldset class="stack choices">
 			<legend class="muted">{t('setup.choices')}</legend>
@@ -502,7 +523,7 @@
 		box-shadow: 0 6px 8px -6px color-mix(in srgb, var(--text) 15%, transparent);
 	}
 	.hint { margin: 0; font-size: 0.9rem; }
-	.choices, .players, .automa, .filter { border: none; padding: 0; margin: 0; }
+	.choices, .players, .automa, .filter, .target { border: none; padding: 0; margin: 0; }
 	legend { padding: 0; margin-bottom: 0.25rem; }
 	.choice { gap: 0.35rem; }
 	.bound { width: 5rem; }

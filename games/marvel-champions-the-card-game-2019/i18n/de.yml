@@ -1,0 +1,264 @@
+# German translation: texts only, keyed by the ids of the English files. Expansion, hero and villain names keep
+# their English titles.
+name: "Marvel Champions: Das Kartenspiel"
+description: >
+  Ein bis vier Helden des Marvel-Universums verbünden sich gegen einen Schurken und sein Begegnungsdeck. Jeder
+  Spieler spielt ein Deck rund um eine Identität, die zwischen ihrer Heldenseite (Angriff, Vereiteln) und ihrer
+  Alter-Ego-Seite (Erholung) wechselt, und die Gruppe muss alle Phasen des Schurken besiegen, bevor sein Hauptplan
+  gelingt. Kooperativ. Von Michael Boggs, Nate French und Caleb Grace (Fantasy Flight Games, 2019).
+
+setup:
+  pools:
+    heroes:
+      spider-man: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      captain-marvel: { description: "Vorgefertigtes Deck: Führung." }
+      she-hulk: { description: "Vorgefertigtes Deck: Aggression." }
+      iron-man: { description: "Vorgefertigtes Deck: Aggression." }
+      black-panther: { description: "Vorgefertigtes Deck: Schutz." }
+      captain-america: { description: "Vorgefertigtes Deck: Führung." }
+      thor: { description: "Vorgefertigtes Deck: Aggression." }
+      black-widow: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      doctor-strange: { description: "Vorgefertigtes Deck: Schutz." }
+      ant-man: { description: "Vorgefertigtes Deck: Führung." }
+      wasp: { description: "Vorgefertigtes Deck: Aggression." }
+      scarlet-witch: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      star-lord: { description: "Vorgefertigtes Deck: Führung." }
+      gamora: { description: "Vorgefertigtes Deck: Aggression." }
+      drax: { description: "Vorgefertigtes Deck: Schutz." }
+      venom: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      nebula: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      war-machine: { description: "Vorgefertigtes Deck: Führung." }
+      valkyrie: { description: "Vorgefertigtes Deck: Aggression." }
+      vision: { description: "Vorgefertigtes Deck: Schutz." }
+      nova: { description: "Vorgefertigtes Deck: Aggression." }
+      ironheart: { description: "Vorgefertigtes Deck: Führung." }
+      spider-ham: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      sp-dr: { description: "Vorgefertigtes Deck: Schutz." }
+      cyclops: { description: "Vorgefertigtes Deck: Führung." }
+      phoenix: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      wolverine: { description: "Vorgefertigtes Deck: Aggression." }
+      storm: { description: "Vorgefertigtes Deck: Führung." }
+      gambit: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      rogue: { description: "Vorgefertigtes Deck: Schutz." }
+      psylocke: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      angel: { description: "Vorgefertigtes Deck: Schutz." }
+      x-23: { description: "Vorgefertigtes Deck: Aggression." }
+      deadpool: { description: "Vorgefertigtes Deck: 'Pool." }
+      nightcrawler: { description: "Vorgefertigtes Deck: Schutz." }
+      magneto: { description: "Vorgefertigtes Deck: Führung." }
+      black-panther-shuri: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      silk: { description: "Vorgefertigtes Deck: Schutz." }
+      falcon: { description: "Vorgefertigtes Deck: Führung." }
+      winter-soldier: { description: "Vorgefertigtes Deck: Aggression." }
+      hercules: { description: "Vorgefertigtes Deck: Führung." }
+      wonder-man: { description: "Vorgefertigtes Deck: Gerechtigkeit." }
+      elektra: { description: "Vorgefertigtes Deck: Aggression." }
+      iron-fist: { description: "Vorgefertigtes Deck: Schutz." }
+    scenarios:
+      rhino: { description: "Empfohlen für die erste Partie (Modul-Set: Bomb Scare)." }
+      klaw: { description: "Empfohlenes Modul-Set: Masters of Evil." }
+      ultron: { description: "Empfohlenes Modul-Set: Under Attack." }
+      risky-business: { description: "Empfohlenes Modul-Set: Power Drain." }
+      mutagen-formula: { description: "Empfohlenes Modul-Set: Goblin Gimmicks." }
+      wrecking-crew: { description: "Vier Schurken auf einmal (Wrecker, Thunderball, Piledriver, Bulldozer), jeder mit eigenem Deck und Nebenplan." }
+      red-skull: { description: "Letztes Szenario der Kampagne." }
+      infiltrate-the-museum: { description: "Der Sammler, erstes Szenario: ins Museum eindringen." }
+      escape-the-museum: { description: "Der Sammler, zweites Szenario: aus dem Museum entkommen." }
+      ronan: { description: "Letztes Szenario der Kampagne." }
+      tower-defense: { description: "Zwei Schurken auf einmal: Proxima Midnight und Corvus Glaive." }
+      loki: { description: "Letztes Szenario der Kampagne." }
+      venom-goblin: { description: "Letztes Szenario der Kampagne." }
+      magneto-villain: { description: "Letztes Szenario der Kampagne." }
+      magog: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+      spiral: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+      mojo: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+      stryfe: { description: "Letztes Szenario der Kampagne." }
+      en-sabah-nur: { description: "Letztes Szenario der Kampagne." }
+      baron-zemo: { description: "Letztes Szenario der Kampagne." }
+      loki-god-of-lies: { description: "Auch im epischen Mehrspielermodus spielbar (siehe Regelheft der Packung)." }
+      iron-man-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      captain-marvel-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      captain-america-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      spider-woman-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      she-hulk-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      vision-leader: { description: "Szenario mit heldenhaftem Anführer, anpassbar (Hauptpläne und Modul-Sets nach Wahl, siehe Regelheft der Erweiterung)." }
+      bullseye: { description: "Einer von Kingpins Handlangern: Die Erweiterung lässt ihn mit einem ihrer Szenarien kombinieren (siehe Regelheft der Erweiterung)." }
+      electro: { description: "Einer von Kingpins Handlangern: Die Erweiterung lässt ihn mit einem ihrer Szenarien kombinieren (siehe Regelheft der Erweiterung)." }
+      hammerhead: { description: "Einer von Kingpins Handlangern: Die Erweiterung lässt ihn mit einem ihrer Szenarien kombinieren (siehe Regelheft der Erweiterung)." }
+      purple-man: { description: "Einer von Kingpins Handlangern: Die Erweiterung lässt ihn mit einem ihrer Szenarien kombinieren (siehe Regelheft der Erweiterung)." }
+      typhoid-mary: { description: "Einer von Kingpins Handlangern: Die Erweiterung lässt ihn mit einem ihrer Szenarien kombinieren (siehe Regelheft der Erweiterung)." }
+      kingpin: { description: "Kingpins eigenes Szenario, ohne Kombination mit den anderen Schurken." }
+      shadows-in-the-night: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+      shadow-labyrinth: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+      heart-of-shadow: { description: "Teil der Mini-Kampagne mit drei Szenarien dieser Packung." }
+    modes:
+      standard: { name: Standard, description: "Schurkenphasen I und II (Szenarien des Grundspiels), ohne Experten-Set." }
+      expert: { name: Experte, description: "Experten-Schurkenphasen (II und III bei den Szenarien des Grundspiels) und das Experten-Begegnungsset." }
+    aspects:
+      aggression: { name: Aggression }
+      justice: { name: Gerechtigkeit }
+      leadership: { name: Führung }
+      protection: { name: Schutz }
+  steps:
+    scenario:
+      title: Szenario
+      text: >
+        Wählt den Schurken, gegen den ihr antretet. Erste Partie: ein oder zwei Spieler mit **Spider-Man** und
+        **Captain Marvel** gegen **Rhino**. Jedes Szenario listet seine Begegnungssets auf Seite 1A seiner ersten
+        Hauptplankarte.
+    mode:
+      title: Spielmodus
+      text: >
+        **Standard** oder **Experte**. Optional und kombinierbar: **Heldenstufe X** (teilt in Schritt 3 jeder
+        Schurkenphase jedem Spieler X zusätzliche Begegnungskarten aus) und **Scharmützel** (behaltet nur eine
+        Version des Schurken nach Wahl und entfernt die anderen aus dem Schurkendeck).
+    heroes:
+      title: Identitäten
+      text: >
+        Jeder Spieler wählt eine Identität (ein Spieler darf zwei steuern, jede mit eigenem Deck und Spielbereich).
+        Legt sie **mit der Alter-Ego-Seite nach oben** vor euch und stellt euer Lebenspunkterad auf den Wert unten
+        auf der Karte.
+    aspects:
+      title: Aspekte
+      text: >
+        Ihr spielt das vorgefertigte Deck eines Helden? Behaltet seinen Aspekt. Ihr baut euer eigenes Deck: alle
+        Karten des Heldensets eurer Identität, dazu Karten **eines Aspekts** und Basiskarten, insgesamt **40 bis
+        50 Karten**, höchstens 3 Exemplare einer nicht einzigartigen Karte (nach Titel).
+    solo:
+      title: Solopartie
+      text: >
+        Spielt einen Helden oder selbst zwei Helden, jeder mit eigenem Deck, eigener Hand und eigenen Lebenspunkten:
+        Jeder Held zählt dann für alle Regeln als ein Spieler (Lebenspunkte des Schurken, Begegnungskarten,
+        Startspielermarker).
+    first-player:
+      title: Startspieler
+      text: Bestimmt gemeinsam einen Startspieler und gebt ihm den Startspielermarker.
+    obligations:
+      title: Verpflichtungen und Erzfeind-Sets
+      text: >
+        Legt für jede Identität im Spiel ihre **Verpflichtungskarte** beiseite, dann ihren **Erzfeind** und die
+        Begegnungskarten seines Erzfeind-Sets (sie kommen nur durch Karteneffekte ins Spiel).
+    player-decks:
+      title: Spielerdecks
+      text: Jeder Spieler mischt sein Deck und legt es neben seine Identität.
+    tokens:
+      title: Marker und Statuskarten
+      text: >
+        Bildet einen Vorrat aus Schadens-, Bedrohungs- und Beschleunigungsmarkern sowie Allzweckmarkern in
+        Reichweite aller, dazu Stapel der Statuskarten **Betäubt**, **Verwirrt** und **Zäh**.
+    villain:
+      title: Schurke und Hauptplan
+      text: >
+        Legt das Schurkendeck (nur die Phasen des gewählten Modus, in Reihenfolge) und das Hauptplandeck (1A oben)
+        in die Tischmitte. Stellt das Rad des Schurken auf den Wert seiner Karte, multipliziert mit der
+        Spielerzahl, wenn sie das „pro Spieler“-Symbol zeigt.
+    encounter-deck:
+      title: Begegnungsdeck
+      text: >
+        Mischt die auf Hauptplan 1A aufgeführten Begegnungssets (das Set des Schurken, das **Standard**-Set und das
+        empfohlene **Modul-Set**, das ihr gegen jedes andere tauschen dürft) mit den beiseitegelegten
+        Verpflichtungen.
+    expert-set:
+      title: Experten-Set
+      text: Fügt dem Begegnungsdeck vor dem Mischen das **Experten**-Begegnungsset hinzu.
+    setup-cards:
+      title: Aufbaukarten
+      text: Sucht in allen Decks und unter den beiseitegelegten Karten nach Karten mit dem Schlüsselwort **Aufbau** und bringt sie ins Spiel.
+    scenario-setup:
+      title: Szenarioaufbau
+      text: >
+        Handelt die **Aufbau**-Fähigkeiten von Hauptplan 1A ab, dreht ihn auf Seite 1B und handelt seine
+        **Wenn aufgedeckt**-Fähigkeiten ab, dann die des Schurken.
+    campaign:
+      title: Kampagnenmodus
+      text: >
+        Ihr spielt eine Kampagne? Führt den Kampagnenaufbau dieses Szenarios aus dem Kampagnenheft der Erweiterung
+        aus und nutzt ihr Kampagnenlogbuch: Eine während einer Kampagne entfernte Karte bleibt bis zu deren Ende
+        entfernt.
+    leaders:
+      title: Anführer-Szenarien
+      text: >
+        Anführer von Civil War: Folgt dem Regelheft der Erweiterung, um Hauptplan und Modul-Sets des Anführers zu
+        wählen. Ihr optionaler Wettkampfmodus hat eigene Regeln.
+    draw:
+      title: Starthand
+      text: Jeder Spieler zieht bis zu seinem **Handkartenlimit**, das unten auf seiner Identitätskarte (Alter-Ego-Seite) steht.
+    mulligan:
+      title: Mulligan
+      text: >
+        Jeder Spieler darf beliebig viele Handkarten abwerfen und dann bis zu seinem Start-Handkartenlimit
+        nachziehen. Die abgeworfenen Karten werden nicht ins Deck zurückgemischt.
+    player-setup:
+      title: Aufbaufähigkeiten der Spieler
+      text: Handelt die **Aufbau**-Fähigkeiten der Spielerkarten im Spiel ab. Die Partie beginnt mit der Spielerphase.
+
+play:
+  turn:
+    player-phase:
+      title: 1. Spielerphase
+      text: >
+        Beginnend mit dem Startspieler macht jeder Spieler einen vollständigen Zug, in beliebiger Reihenfolge und so
+        oft er bezahlen kann: Karten spielen, Grundfähigkeiten und Verbündete nutzen, **Aktions**-Fähigkeiten
+        auslösen. Wechselt die Form (Held ↔ Alter Ego) **einmal pro Zug**.
+    end-player-phase:
+      title: Ende der Spielerphase
+      text: |
+        - In Spielerreihenfolge werft beliebige Karten ab, und mindestens bis auf euer **Handkartenlimit**.
+        - Alle ziehen bis zu ihrem Handkartenlimit nach.
+        - Alle machen alle ihre Karten spielbereit.
+    villain-threat:
+      title: 2. Schurkenphase — Bedrohung
+      text: >
+        Legt so viel Bedrohung auf den Hauptplan wie sein Beschleunigungswert, **+1 pro Beschleunigungssymbol**
+        (Nebenpläne) und pro Beschleunigungsmarker im Spiel.
+    villain-activations:
+      title: Aktivierungen des Schurken
+      text: >
+        In Spielerreihenfolge aktiviert sich der Schurke einmal gegen jeden Spieler: Er **greift** einen Spieler in
+        Heldenform **an** oder **schmiedet Pläne** gegen einen Spieler in Alter-Ego-Form, mit einer verdeckten
+        Boostkarte. Dann tut jeder mit diesem Spieler verwickelte Scherge dasselbe, ohne Boost.
+    villain-encounter:
+      title: Begegnungskarten
+      text: >
+        Teilt jedem Spieler **1 Begegnungskarte** verdeckt aus, plus 1 an einen Spieler pro **Gefahrensymbol** im
+        Spiel. Dann deckt sie in Spielerreihenfolge auf und handelt sie einzeln ab.
+    villain-end:
+      title: Ende der Runde
+      text: Gebt den Startspielermarker im Uhrzeigersinn an den nächsten Spieler weiter.
+  actions:
+    play-card:
+      title: Karte spielen
+      tag: Zug
+      text: >
+        Bezahlt ihre Kosten mit Ressourcen: Werft Handkarten für ihre Ressourcensymbole ab (Joker zählt als jede
+        Art) oder nutzt Ressourcen-Fähigkeiten. Nicht genutzte Ressourcen verfallen. Verbündete, Upgrades und
+        Unterstützungen bleiben im Spiel; Ereignisse werden abgehandelt und dann abgeworfen.
+    thwart:
+      title: Grund-Vereiteln
+      tag: Held
+      text: Erschöpft euren Helden, um so viel Bedrohung wie sein **VER** von einem Plan zu entfernen.
+    attack:
+      title: Grund-Angriff
+      tag: Held
+      text: Erschöpft euren Helden, um dem Schurken oder einem Schergen Schaden in Höhe seines **ANG** zuzufügen (zuerst Schergen mit Wache).
+    defend:
+      title: Grund-Verteidigung
+      tag: Held
+      text: >
+        Wenn der Schurke oder ein Scherge einen Helden angreift (bevor die Boostkarte umgedreht wird): Erschöpft
+        euren Helden, um Schaden in Höhe seiner **VTD** zu verhindern, oder erschöpft einen Verbündeten, der dann
+        den ganzen Schaden erleidet.
+    recover:
+      title: Grund-Erholung
+      tag: Alter Ego
+      text: Erschöpft euer Alter Ego, um Lebenspunkte in Höhe seiner **ERH** zu heilen (nie über euer Maximum).
+    change-form:
+      title: Form wechseln
+      tag: Zug
+      text: Dreht eure Identität einmal pro Zug während eures eigenen Zuges um. Sie behält Schaden, Erschöpfung und Karten.
+    ally:
+      title: Verbündeten nutzen
+      tag: Zug
+      text: >
+        Erschöpft einen spielbereiten Verbündeten, um mit seinem Wert anzugreifen oder zu vereiteln, und gebt ihm
+        dann den Folgeschaden unter diesem Wert. Bis zu **3 Verbündete** pro Spieler.

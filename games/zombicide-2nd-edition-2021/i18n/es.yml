@@ -1,0 +1,237 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Zombicide: 2.ª Edición"
+description: >
+  Un juego cooperativo de supervivencia zombi: de 1 a 6 jugadores dirigen un equipo de Supervivientes en una Misión
+  sobre una ciudad modular, registran edificios en busca de armas, eliminan Zombis y cumplen objetivos mientras
+  aparecen hordas cada vez mayores a medida que los Supervivientes ganan Adrenalina. Todos ganan o pierden juntos. De
+  Raphaël Guiton, Jean-Baptiste Lullien y Nicolas Raoult (CMON, 2021).
+expansions:
+  zombicide-2nd-edition-washington-zc-2021: "Zombicide 2.ª Edición: Washington Z.C."
+  zombicide-2nd-edition-fort-hendrix-2021: "Zombicide 2.ª Edición: Fort Hendrix"
+  zombicide-2nd-edition-rio-z-janeiro-2023: "Zombicide 2.ª Edición: Rio Z Janeiro"
+
+setup:
+  pools:
+    game-type:
+      core-mission: { name: Misión de la caja básica, description: "Una Misión independiente del reglamento básico (de M0, el tutorial, a M25). Si un Superviviente es eliminado, se pierde la partida." }
+      infected-state: { name: "Campaña: Infected State", description: "La campaña de 10 Misiones de Washington Z.C., jugadas en orden, con las reglas avanzadas y de campaña." }
+      star-spangled-banner: { name: "Campaña: Star-Spangled Banner", description: "La campaña de 10 Misiones de Fort Hendrix, jugadas en orden, con Caminantes Tiradores y Penny como Compañera." }
+      carnaval-of-the-dead: { name: "Campaña: Carnaval of the Dead", description: "La campaña de 10 Misiones de Rio Z Janeiro, jugadas en orden, con cartas de Herida, Zonas estrechas y Muros finos." }
+  steps:
+    game-type: { title: Tipo de partida, text: "¿Jugar una Misión independiente de la caja básica o una Misión de una campaña de expansión?" }
+    mission:
+      title: Misión
+      text: >
+        Elegid una Misión del reglamento básico. Los jugadores nuevos deberían empezar por **M0 – Zombicide Life**, el
+        tutorial. La ficha de Misión indica los tableros, el mapa, los Objetivos y las reglas especiales.
+    campaign-mission:
+      title: Misión de campaña
+      text: >
+        Jugad las Misiones de la campaña **en orden**, empezando por M1. Tomad el lote de cartas de Objetivo de la
+        Misión (cada carta lleva el número de su tablero) y dejad sus Notas boca abajo junto al tablero, sin leerlas.
+        Las cartas de Objetivo sustituyen a las fichas de Objetivo; las Cajas de Arma épica siguen siendo fichas.
+    campaign-sheets:
+      title: Hojas de campaña
+      text: >
+        Cada Superviviente recibe una Hoja de campaña (primera Misión) o conserva la suya: PXC, Habilidades de campaña,
+        Acciones extra, Equipo conservado y Logros se mantienen. Un Superviviente muerto no puede volver a elegirse en
+        la campaña.
+    tiles: { title: Tableros, text: "Colocad los tableros de la Misión como se muestra en su mapa." }
+    map:
+      title: Elementos del mapa
+      text: >
+        Siguiendo el mapa de la Misión, colocad las fichas de Generación de Zombis (incluida la **Generación
+        inicial**), las fichas de Objetivo y las Cajas de Arma épica en sus lugares impresos, las fichas de Puerta,
+        coche, Salida y Ruido que haya, y los Zombis indicados. Las puertas cerradas ya están impresas en los tableros.
+        Dejad el resto de miniaturas de Zombi y las fichas de Ruido junto al tablero.
+    survivors:
+      title: Supervivientes
+      text: >
+        Elegid a los Supervivientes y repartidlos entre los jugadores: una partida estándar usa **6 Supervivientes**,
+        así que se pueden llevar varios (en solitario se lleva todo el equipo). Sentaos en cualquier orden: todos forman
+        un mismo equipo.
+    dashboards:
+      title: Tableros de Superviviente
+      text: >
+        Para cada Superviviente: un tablero con su carta de Identidad, una peana de color en su miniatura y 5
+        marcadores de ese color. Poned la flecha en **0** en la zona azul de la barra de Peligro, un marcador en la
+        barra de Heridas (Salud), uno en la primera Habilidad (azul) y 3 en las casillas de reserva.
+    decks:
+      title: Mazos
+      text: >
+        Barajad cada mazo boca abajo junto al tablero: **Equipo inicial** (dorso gris), **Equipo** (azul), **Armas
+        épicas** (rojo), **Zombis** (amarillo) y **Abominaciones**. Dejad la carta de referencia de Coche a la vista de
+        todos.
+    decks-infected-state:
+      title: Mazos
+      text: >
+        Usad los mazos **avanzados** de Equipo inicial, Equipo y Armas épicas de Washington Z.C. en lugar de los
+        básicos, más el mazo del **Servicio Secreto** (se roba al Registrar una Zona del Servicio Secreto o la Zona de
+        un Humvee). Barajadlos con los mazos básicos de **Zombis** y **Abominaciones**. Tened a mano los dados de Todo o
+        nada y las fichas de Haz de luz.
+    decks-star-spangled-banner:
+      title: Mazos
+      text: >
+        Usad los mazos **avanzados** de Equipo inicial, Equipo y Armas épicas de Fort Hendrix en lugar de los básicos,
+        más el mazo **Militar** (se roba al Registrar en un tablero militar). Sustituid las cartas de Zombi básicas
+        (#001–#040) por las **cartas de Zombi de Fort Hendrix (#041–#080)** para los Caminantes Tiradores. Barajadlas
+        con el mazo de Abominaciones. Tened a mano los dados de Todo o nada, los Caminantes Tiradores y las fichas de Haz
+        de luz.
+    decks-carnaval-of-the-dead:
+      title: Mazos
+      text: >
+        Usad los mazos **avanzados** de Equipo inicial, Equipo y Armas épicas de Rio Z Janeiro en lugar de los básicos.
+        Barajadlos con los mazos básicos de **Zombis** y **Abominaciones** y el mazo de **Heridas**. Tened a mano los
+        dados de Todo o nada.
+    options-washington-zc:
+      title: Opciones de Washington Z.C.
+      text: >
+        Opcional en una Misión básica: usad los mazos avanzados de Washington Z.C. (reglas de Todo o nada y de
+        Conservar), jugad con las **reglas del Reloj y de la Noche** (el Reloj empieza en la hora real) o añadid el
+        **Humvee** para Registrar el mazo del Servicio Secreto.
+    options-fort-hendrix:
+      title: Opciones de Fort Hendrix
+      text: >
+        Opcional en una Misión básica: usad los mazos avanzados de Fort Hendrix, sustituid las cartas de Zombi
+        #001–#040 por las **#041–#080** para añadir Caminantes Tiradores, o jugad con las **reglas del Reloj y de la
+        Noche**.
+    options-rio-z-janeiro:
+      title: Opciones de Rio Z Janeiro
+      text: >
+        Opcional en una Misión básica: usad los mazos avanzados de Rio Z Janeiro o barajad el mazo de **Heridas** (se
+        roba una carta por cada Herida sufrida).
+    starting-equipment:
+      title: Equipo inicial
+      text: >
+        Repartid todas las cartas de Equipo inicial al azar, lo más equitativamente posible entre los Supervivientes
+        (los jugadores eligen quién recibe las cartas sobrantes). Cada Superviviente las coloca en las casillas de Mano
+        o de Mochila.
+    kept-equipment:
+      title: Equipo conservado
+      text: >
+        Los Supervivientes toman también el Equipo conservado de la Misión anterior (anotado en su Hoja de campaña) y
+        organizan su inventario libremente.
+    penny:
+      title: Penny
+      text: >
+        El equipo empieza cada Misión con **Penny** como Compañera: decidid juntos quién es su Líder, que toma su carta
+        de Identidad, y colocad su miniatura junto a la suya. Si Penny muere, se pierde la campaña.
+    placement: { title: Zona inicial, text: "Colocad las miniaturas de los Supervivientes en la Zona o Zonas iniciales indicadas en el mapa de la Misión." }
+    first-player:
+      title: Jugador inicial
+      text: El jugador cuyo Superviviente tiene el **Hacha de bombero** toma la ficha de Jugador inicial y empieza.
+    first-player-clock:
+      title: Jugador inicial y Reloj
+      text: >
+        El jugador cuyo Superviviente tiene el **Hacha de bombero** toma el **Reloj**, ajustado a la hora inicial de la
+        Misión: hace de ficha de Jugador inicial. Las reglas de Noche se aplican de 19:00 a 6:00.
+
+play:
+  turn:
+    player-phase:
+      title: Fase de Jugadores
+      text: >
+        Desde el jugador inicial, en sentido horario, cada jugador activa a **todos** sus Supervivientes uno a uno, en
+        el orden que quiera. Un Superviviente tiene **3 Acciones** (4 a partir del nivel de Peligro Amarillo), más las
+        Acciones gratuitas de sus Habilidades.
+    light-beams:
+      title: Haces de luz (noche)
+      text: >
+        Justo antes de la Fase de Zombis, cada Zombi con Línea de visión hacia un Haz de luz hace una Activación extra
+        (una como máximo por ronda).
+    zombie-pull:
+      title: Arrastre zombi
+      text: >
+        Antes de cualquier Activación, cada Zombi adyacente a una Zona estrecha arrastra a un Superviviente de ella a su
+        propia Zona (los jugadores eligen el orden). No es una Acción.
+    activation:
+      title: "Fase de Zombis: Activación"
+      text: >
+        Cada Zombi gasta 1 Acción: los que comparten Zona con Supervivientes **atacan** (1 Herida cada uno, repartida
+        por los jugadores), los demás **se mueven** 1 Zona hacia la Zona más ruidosa con Supervivientes a la vista, si
+        no, hacia la Zona más ruidosa. Primero todos los ataques, luego todos los movimientos. Después, los Corredores
+        hacen una segunda Acción.
+    spawn:
+      title: "Fase de Zombis: Generación"
+      text: >
+        Robad una carta de Zombi por cada Zona de Generación activa, empezando por la **Generación inicial** y siguiendo
+        en sentido horario. Leed la línea del **nivel de Peligro más alto** entre los Supervivientes.
+    end-phase:
+      title: Fase Final
+      text: >
+        Retirad todas las fichas de Ruido (cada Superviviente sigue contando como 1 Ruido). Las armas con Recarga se
+        recargan. El jugador inicial pasa la ficha de Jugador inicial a su izquierda.
+    clock:
+      title: Reloj
+      text: >
+        Con el Reloj, avanzadlo 1 hora antes de pasarlo. Día: de 7:00 a 18:00. Noche: de 19:00 a 6:00 (los Zombis solo
+        ven a Alcance 0, los Supervivientes a Alcance 0–1, los ataques a distancia solo impactan con un 6).
+  actions:
+    move:
+      title: Moverse
+      tag: Acción
+      text: >
+        Id a una Zona adyacente (no en diagonal, ni a través de muros o puertas cerradas). Gastad 1 Acción más por cada
+        Zombi en la Zona que dejáis. Entrar en una Zona con Zombis termina el movimiento.
+    search:
+      title: Registrar
+      tag: "1× por turno"
+      text: "En una Zona de edificio sin Zombis: robad una carta de Equipo y quedáosla (reorganizando gratis) o descartadla."
+    open-door:
+      title: Abrir una puerta
+      tag: Acción
+      text: >
+        Con Equipo que abre puertas, abrid una puerta de vuestra Zona, sin tirada. La primera vez que se abre un
+        edificio aparecen Zombis en cada una de sus **Zonas oscuras** (una carta de Zombi por Zona). El Equipo ruidoso
+        añade una ficha de Ruido.
+    trade:
+      title: Reorganizar / Intercambiar
+      tag: Acción
+      text: Reorganizad vuestro inventario e intercambiad cartas con otro Superviviente de vuestra Zona.
+    melee:
+      title: Acción cuerpo a cuerpo
+      tag: Combate
+      text: >
+        Atacad a los Zombis de vuestra Zona con un arma cuerpo a cuerpo en la Mano. Cada dado igual o superior a la
+        Precisión impacta; repartís los impactos libremente. Sin Fuego amigo.
+    ranged:
+      title: Acción a distancia
+      tag: Combate
+      text: >
+        Disparad un arma a distancia en la Mano contra una Zona a Alcance y en Línea de visión. Los impactos siguen el
+        **Orden de prioridad de objetivos**: Bruto / Abominación → Caminante → Corredor. Los fallos impactan a los
+        Supervivientes de la Zona objetivo (Fuego amigo).
+    all-out:
+      title: Todo o nada
+      tag: Combate
+      text: >
+        Antes de una Acción de combate con un arma que tenga valor de Todo o nada, añadid tantos dados de Todo o nada.
+        Si alguno saca una Rotura: descartad el arma tras la Acción (un arma por Rotura con armas Dobles). Los dados de
+        Todo o nada nunca se repiten.
+    objective:
+      title: Tomar un Objetivo
+      tag: Acción
+      text: >
+        Tomad o activad un Objetivo (o una Caja de Arma épica) en vuestra Zona. Una ficha de Objetivo da **5 PA** salvo
+        que la Misión diga otra cosa; una Caja da un Arma épica al azar.
+    make-noise: { title: Hacer ruido, tag: Acción, text: Poned una ficha de Ruido en vuestra Zona para atraer a los Zombis. }
+    car:
+      title: Acciones de coche
+      tag: Acción
+      text: >
+        En la Zona de un coche: subid (sin Zombis en la Zona) o bajad, cambiad de asiento o conducid si la Misión lo
+        permite (Lenta: 1 Zona; Rápida: 2 Zonas con un Ataque de coche en cada Zona con Zombis). Los coches de policía
+        se pueden Registrar en busca de armas.
+    flashlight:
+      title: Encender / apagar la linterna
+      tag: Noche
+      text: >
+        Encended (o apagad) una Linterna para poner un Haz de luz sobre vuestra Zona y otra adyacente: Línea de visión y
+        Precisión normales allí, pero los Zombis que lo ven hacen una Activación extra.
+    thin-wall:
+      title: Romper un Muro fino
+      tag: Acción
+      text: >
+        Con Equipo que abre puertas, destruid un Muro fino (uno por tablero): se convierte en una abertura. Cuenta como
+        abrir una puerta para el Ruido.
+    do-nothing: { title: No hacer nada, tag: Acción, text: "Termina la activación de este Superviviente; las Acciones restantes se pierden." }

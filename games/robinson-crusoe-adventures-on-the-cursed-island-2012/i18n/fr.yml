@@ -191,19 +191,6 @@ setup:
         ses changements de mise en place, son nombre de rounds, son objectif et ses règles spéciales remplacent ceux
         d'une fiche Scénario.
 
-score:
-  categories:
-    carnivorous-plants: { label: Plantes carnivores, hint: "PC des plantes collectées (cabine de Darwin)" }
-    fossils: { label: Fossiles, hint: "PC des fossiles ; après « Restaurer les fossiles » de Darwin au scénario 5, chacun vaut 1 (première fois) ou 2 PC (deuxième fois)" }
-    rare-beasts: { label: Bêtes rares, hint: "PC des bêtes rares capturées (p. ex. 5 pour la première, 10 pour la deuxième)" }
-    unique-resources: { label: Ressources uniques, hint: "PC des ensembles de ressources uniques encore intacts" }
-    collections: { label: Collections, hint: PC des collections de la cabine de Darwin }
-    beach-pairs: { label: Paires de cartes Plage, hint: Points des paires de cartes Plage trouvées au scénario 5 }
-    campaign-bonus: { label: Bonus de session unique, hint: "+10 PC si toute la campagne a été jouée en une session sans rejouer de scénario" }
-  tiebreakRule: >
-    Robinson Crusoé est coopératif : tout le monde gagne ou perd ensemble et partage le même score, il n'y a pas
-    d'égalité à départager.
-
 play:
   turn:
     event:

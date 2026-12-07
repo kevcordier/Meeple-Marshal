@@ -1,0 +1,35 @@
+pools: {}
+
+steps:
+  - id: deck
+    title: Shuffle the deck
+    text: >
+      Shuffle all **150 cards** well: five -2, fifteen 0, and ten of each value from -1 and 1 to 12.
+  - id: extension-cards
+    title: Add the extension cards
+    text: >
+      Shuffle the **14 extension cards** into the deck: ten 13, one -4 and three Stars.
+    when: { expansion: skyjo-extension-2026 }
+  - id: deal
+    title: Deal the grids
+    text: >
+      Deal **12 cards face down** to each player. Without looking at them, each player lays them out as a grid of
+      **4 columns of 3 cards**.
+  - id: piles
+    title: Draw and discard piles
+    text: >
+      Put the rest of the deck face down in the middle as the draw pile, then turn its top card face up next to it to
+      start the discard pile.
+  - id: reveal
+    title: Reveal two cards
+    text: Each player turns **two cards** of their grid face up, any two they like.
+  - id: first-player
+    title: First player
+    text: >
+      In the first round, the player whose two revealed cards add up to the **highest total** starts. In later rounds,
+      the player who ended the previous round starts. Play goes clockwise.
+  - id: score-sheet
+    title: Score sheet
+    text: >
+      Use the score pad, or the live score tracker on this app's Play page: it adds up each round, applies the x2
+      penalty and stops the game at 100 points.

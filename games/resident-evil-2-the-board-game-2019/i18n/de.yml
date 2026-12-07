@@ -1,0 +1,169 @@
+name: "Resident Evil 2: Das Brettspiel"
+description: >
+  Ein kooperatives Survival-Horror-Spiel: 1 bis 4 Spieler führen Leon, Claire, Ada und Kendo durch ein überranntes
+  Raccoon City, sammeln Waffen und Kräuter, weichen Zombies und Lickern aus und kämpfen gegen den Spannungsstapel,
+  bevor die Untoten die Oberhand gewinnen. Alle gewinnen oder verlieren gemeinsam. Von Mat Hart, Richard Loxam und
+  Sherwin Matthews (Steamforged Games, 2019).
+expansions:
+  resident-evil-2-the-board-game-b-files-expansion-2018: "Resident Evil 2: Das Brettspiel – B-Files-Erweiterung"
+  resident-evil-2-the-board-game-malformations-of-g-2018: "Resident Evil 2: Das Brettspiel – Malformations of G"
+setup:
+  pools:
+    scenario:
+      scenario-1a: { name: "Szenario 1A – Der Weg zum Polizeirevier", description: "Das Tutorial aus dem Regelheft: den Eingang des R.P.D. erreichen. Vorsortierte Stapel, keine Begegnungswürfe." }
+      scenario-2a: { name: "Szenario 2A – Das S.T.A.R.S.-Büro", description: "Das zweite Einführungsszenario (Szenarioheft S. 4): Begegnungswürfel, verschlossene Türen und der Licker." }
+      booklet: { name: Szenario 3A oder später, description: "Ein späteres Szenario aus dem Szenarioheft, mit den Fortgeschrittenenregeln: Farbbänder, Schreibmaschinen, Prioritätsgegenstände und ein Spannungsstapel, der nicht leer werden darf." }
+    game-mode:
+      standalone: { name: Einzelszenario, description: "Das Szenario für sich spielen, mit seiner Startausrüstung." }
+      campaign: { name: Kampagne, description: "Die Szenarien der Reihe nach spielen; Charaktere, Gesundheit und Inventar bleiben erhalten, mit 2 Continues für die ganze Kampagne." }
+    difficulty:
+      normal: { name: Normaler Modus }
+      easy: { name: Leichter Modus, description: "Mehr Farbbänder, volles Nachladen und volle Heilung mit dem Erste-Hilfe-Spray." }
+    characters:
+      leon: { name: Leon S. Kennedy }
+      claire: { name: Claire Redfield }
+      ada: { name: Ada Wong }
+      kendo: { name: Robert Kendo }
+  steps:
+    scenario: { title: Szenario, text: "Neue Spieler beginnen mit **Szenario 1A**, dem Tutorial, dann **2A**. Ab 3A gelten die Fortgeschrittenenregeln." }
+    game-mode: { title: Spielmodus, text: Dieses Szenario einzeln spielen oder als Teil einer Kampagne? }
+    difficulty: { title: Schwierigkeit, text: "Der leichte Modus eignet sich für Einsteiger und lässt sich mit Solo- und Kampagnenspiel kombinieren." }
+    playing-area:
+      title: Spielbereich
+      text: >
+        Legt die Kacheln aus, die das Szenarioblatt zeigt (jede Kachel der richtigen Form genügt). Platziert Türen,
+        Wände, Treppen, Schreibmaschinen, Gegenstandskiste und Leichen sowie die Gegenstandsmarker A und B, ohne sie
+        zu vertauschen. **Alle Türen beginnen geschlossen.** Stellt die Gegner auf, die das Blatt zeigt.
+    locked-doors:
+      title: Verschlossene Türen
+      text: >
+        Schiebt unter jede verschlossene Tür des Blatts die passende **Schlosskarte** (für 2A die nächsten drei
+        Schlosskarten des Stapels), mit der richtigen Seite nach oben.
+    characters:
+      title: Charaktere
+      text: >
+        Jeder Spieler wählt einen Charakter und legt dessen Profilkarte auf eine Gesundheitsleiste, Marker auf
+        **Gut**. Jeder Charakter ist einmalig; in einer Kampagne kann er nach dem Start nicht mehr gewechselt werden.
+    equipment-1a:
+      title: Startausrüstung
+      text: >
+        Jeder Charakter nimmt ein **Messer** und eine **Pistole** oben vom Gegenstandsstapel sowie ein
+        Pistolen-Munitionsrad, eingestellt auf **15**.
+    equipment-2a:
+      title: Startausrüstung
+      text: >
+        Jeder Charakter behält Messer und Pistole, das Munitionsrad wieder auf voll. Zieht die nächsten zwei Karten
+        des Gegenstandsstapels (**Erste-Hilfe-Spray**) und gebt sie zwei verschiedenen Charakteren.
+    equipment-booklet:
+      title: Startausrüstung
+      text: >
+        Verteilt die Gegenstände aus dem Abschnitt **Startausrüstung** des Szenarioblatts und stellt das Munitionsrad
+        jeder Waffe auf die Kapazität ihrer Karte.
+    equipment-campaign:
+      title: Kampagnenausrüstung
+      text: >
+        Erstes Szenario der Kampagne: Jeder Charakter beginnt mit einer **Pistole**, einem **Messer** und einem
+        **Erste-Hilfe-Spray** (die Startausrüstung des Blatts wird ignoriert). Spätere Szenarien: Die Charaktere
+        behalten Gesundheit, Inventar und Munition vom Ende des vorigen. Die Spieler beginnen die Kampagne mit
+        **2 Continues**.
+    item-decks-1a:
+      title: Gegenstandsstapel
+      text: >
+        Nehmt die vorsortierten Karten oben vom Gegenstandsstapel: Mischt die drei **Gegenstand-A**-Karten
+        (Pistolenmunition, 2 Grüne Kräuter) verdeckt und legt die einzelne **Gegenstand-B**-Karte (Schrotflinte)
+        daneben.
+    item-decks-2a:
+      title: Gegenstandsstapel
+      text: >
+        Nehmt die nächsten sechs Karten des Gegenstandsstapels und trennt A von B. Mischt die neuen A-Karten mit den
+        A-Karten aus 1A zu Stapel A und die neuen B-Karten zu Stapel B. **Legt die Schrotflinte zurück in die
+        Schachtel.**
+    item-decks-booklet:
+      title: Gegenstandsstapel
+      text: >
+        Stellt die Gegenstandsstapel A und B laut Blatt zusammen und mischt sie. Enthält ein Stapel einen
+        **Prioritätsgegenstand**, teilt ihn in zwei Hälften, mischt den Prioritätsgegenstand in die untere Hälfte und
+        legt die obere Hälfte darauf.
+    tension-deck-1a:
+      title: Spannungsstapel
+      text: >
+        Nehmt die obersten **18** Karten des Spannungsstapels (16 grüne, Echos in der Dunkelheit, Untoter Hinterhalt)
+        und mischt sie verdeckt; lasst Platz für einen Ablagestapel. Ist er leer, mischt den Ablagestapel zu einem
+        neuen.
+    tension-deck-2a:
+      title: Spannungsstapel
+      text: >
+        Mischt die nächsten **20** Karten des Spannungsstapels mit den 18 Karten aus 1A. Ist er leer, mischt den
+        Ablagestapel zu einem neuen. Legt zwei Marker **Echos in der Dunkelheit** und zwei Marker **Greifender Griff**
+        bereit.
+    tension-deck-booklet:
+      title: Spannungsstapel
+      text: >
+        Stellt den Spannungsstapel laut Blatt zusammen, mischt ihn und legt die Karten bereit, die die Sonderregeln
+        später hinzufügen. **Muss jemand von einem leeren Spannungsstapel ziehen, ist das Szenario verloren.**
+    ink-ribbons: { title: Farbbänder, text: "Legt **1 Farbband** in den gemeinsamen Vorrat (2 bei drei oder vier Charakteren)." }
+    ink-ribbons-3-4: { title: Farbbänder, text: "Legt **2 Farbbänder** in den gemeinsamen Vorrat." }
+    ink-ribbons-easy: { title: Farbbänder, text: "Leichter Modus: Legt **ein Farbband pro Charakter** in den gemeinsamen Vorrat." }
+    bosses-solo: { title: Bosse im Solospiel, text: "Solomodus: Stellt jedes Boss-Gesundheitsrad **10 niedriger** ein (bei Birkin Stufe 5 jede Schwelle um 10 senken)." }
+    start-positions:
+      title: Startpositionen
+      text: >
+        Stellt die Charaktere auf die Startpositionen des Blatts: in 1A die Positionen 1 und 2, mit mindestens einem
+        Charakter auf jeder.
+    start-solo: { title: Startposition, text: "Solomodus: Dein Charakter beginnt jedes Szenario auf **Feld 1**." }
+    first-player:
+      title: Startspieler
+      text: >
+        Lest gemeinsam die Einleitung und die Sonderregeln des Szenarios, dann bestimmt, wer zuerst aktiviert wird.
+        Aktiviert wird im Uhrzeigersinn.
+play:
+  turn:
+    action-phase:
+      title: 1. Aktionsphase
+      text: >
+        Führe bis zu **4 Aktionen** in beliebiger Kombination aus. Du darfst Aktionen auslassen, außer du teilst ein
+        Feld mit einem Gegner, einer Leiche oder einem Boss. Jede Aktion außer einem Angriff im Feld eines Gegners
+        löst zuerst dessen Grundangriff aus: Misslingt der Ausweichwurf, ist die Aktion verloren.
+    reaction-phase:
+      title: 2. Reaktionsphase
+      text: >
+        Jeder Gegner auf deiner Kachel oder einer **verbundenen Kachel** (über eine offene Tür) reagiert, einer nach
+        dem anderen, in einer Reihenfolge deiner Wahl: Er greift an, wenn du in Reichweite und Sicht bist (nur die
+        höchste Bedrohungsstufe greift an), sonst bewegt er sich auf dem kürzesten Weg zum nächsten Charakter.
+    tension-phase:
+      title: 3. Spannungsphase
+      text: >
+        Ziehe eine Spannungskarte und handle sie ab. Geht das nicht, lege sie ab und ziehe zwei weitere. Vergiftete
+        Charaktere erleiden Schaden, wenn ein Biohazard-Symbol gezogen oder gewürfelt wird.
+    boss-behaviour:
+      title: "3. Spannungsphase: Boss"
+      text: >
+        Auf einer Kachel mit einem Boss ziehst du stattdessen vom **Verhaltensstapel** des Bosses und handelst die
+        Karte von oben nach unten ab (Bewegung, dann Angriff auf den aktiven Charakter). Bosse reagieren nie und
+        können nicht weggestoßen werden.
+  actions:
+    move: { title: Bewegen, tag: Aktion, text: "Gehe auf ein angrenzendes Feld, auch diagonal, aber nie über eine Wand, eine Ecke oder eine geschlossene Tür. Betrittst du eine unerkundete farbige Kachel, würfle mit dem Begegnungswürfel auf der Tabelle dieser Farbe." }
+    door: { title: Tür öffnen / schließen, tag: Aktion, text: "Drehe einen Türmarker in deinem Feld um. Eine verschlossene Tür erfordert den Gegenstand auf ihrer Schlosskarte." }
+    search: { title: Durchsuchen, tag: Aktion, text: "Nimm einen Gegenstandsmarker aus deinem Feld und ziehe vom passenden Stapel (nicht bei vollem Inventar). Nimmt auch Gegenstände aus einer Kiste oder von einem bewusstlosen oder toten Charakter in deinem Feld." }
+    trade: { title: Tauschen, tag: Aktion, text: "Tausche beliebig viele Gegenstände mit einem Charakter in deinem oder einem angrenzenden Feld, in Sichtlinie." }
+    use-item: { title: Gegenstand benutzen, tag: Aktion, text: Handle den Text einer Gegenstandskarte ab. Mehrere Kräuter können in einer Aktion abgelegt werden. }
+    attack:
+      title: Angreifen
+      tag: Kampf
+      text: >
+        Wähle ein Ziel in Reichweite und Sicht (in deinem Feld, falls dort ein Gegner ist) und senke das Munitionsrad
+        um 1. Ein Treffer oder kritischer Treffer genügt. Danach macht jeder nicht getroffene Gegner auf deiner Kachel
+        oder einer verbundenen Kachel eine Bewegungsreaktion (außer denen im Feld eines Charakters).
+    point-blank: { title: Angriff aus nächster Nähe, tag: Kampf, text: "Einen Gegner in deinem Feld angreifen: Bei Erfolg reagiert kein Gegner in deinem Feld; bei Misserfolg trifft dich der Grundangriff des Ziels, ohne Ausweichwurf." }
+    rapid-fire: { title: Schnellfeuer, tag: Kampf, text: "Gib 1 zusätzlichen Munitionspunkt für einen weiteren blauen Würfel aus, oder 2 für einen weiteren roten." }
+    evade:
+      title: Ausweichwurf
+      tag: Verteidigung
+      text: >
+        Würfle die Würfel deines Profils. Ein Gegner mit Standardbase: Treffer, kritischer Treffer oder Ausweichen
+        gelingt. Große Base oder ein Gegner mehr: kritischer Treffer oder Ausweichen. Jeder weitere Gegner erhöht die
+        Hürde; ein Ausweichsymbol gelingt immer. Nach einem misslungenen Wurf darfst du den Angreifer aus deinem Feld
+        stoßen.
+    stairwell: { title: Treppe, tag: Aktion, text: "Wechsle von einem Treppenfeld zur verbundenen Treppe. Gegner können Treppen nicht benutzen." }
+    item-box: { title: Gegenstandskiste, tag: Aktion, text: "Lege vom Feld der Kiste oder einem angrenzenden Feld aus, in Sicht, beliebig viele Gegenstände hinein. Mit Durchsuchen nimmst du sie wieder." }
+    typewriter: { title: Schreibmaschine, tag: Aktion, text: "Lege vom Feld der Schreibmaschine oder einem angrenzenden Feld aus, in Sicht, ein Farbband ab, um den Spannungs-Ablagestapel wieder in den Stapel zu mischen; dann entferne die Schreibmaschine (im leichten Modus bleibt sie)." }

@@ -1,0 +1,25 @@
+# The official score pad has one column per player and one row per round: a running total until someone reaches 100.
+categories:
+  - id: points
+    label: Total points
+    hint: >
+      Sum of all your round scores. Each round: the value of every card left in your grid, doubled if you ended the
+      round without the strictly lowest score (positive scores only).
+tiebreakers: []
+tiebreakRule: >
+  The rulebook gives no tiebreaker: every player tied for the lowest total wins.
+lowestWins: true
+rounds:
+  target: 100
+  category: points
+  calculator:
+    - id: cards
+      label: Cards in your grid
+      hint: Add up every card left in your grid, cleared columns excluded. With the extension, each Star counts 20.
+      type: number
+    - id: double
+      label: x2
+      hint: You ended the round, another player scored as little or less, and your score is above 0.
+      type: multiplier
+      factor: 2
+      appliesTo: [cards]

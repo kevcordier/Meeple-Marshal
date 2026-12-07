@@ -1,0 +1,238 @@
+# Traduction française : uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: "Zombicide : 2e Édition"
+description: >
+  Un jeu coopératif de survie face aux zombies : de 1 à 6 joueurs mènent une équipe de Survivants dans une Mission sur
+  une ville modulaire, fouillent pour trouver des armes, éliminent des Zombies et remplissent les objectifs, tandis que
+  des hordes toujours plus grandes apparaissent à mesure que les Survivants gagnent de l'Adrénaline. Tout le monde
+  gagne ou perd ensemble. De Raphaël Guiton, Jean-Baptiste Lullien et Nicolas Raoult (CMON, 2021).
+expansions:
+  zombicide-2nd-edition-washington-zc-2021: "Zombicide 2e Édition : Washington Z.C."
+  zombicide-2nd-edition-fort-hendrix-2021: "Zombicide 2e Édition : Fort Hendrix"
+  zombicide-2nd-edition-rio-z-janeiro-2023: "Zombicide 2e Édition : Rio Z Janeiro"
+
+setup:
+  pools:
+    game-type:
+      core-mission: { name: Mission de la boîte de base, description: "Une Mission indépendante du livret de base (de M0, le tutoriel, à M25). L'élimination d'un Survivant fait perdre la partie." }
+      infected-state: { name: "Campagne : Infected State", description: "La campagne en 10 Missions de Washington Z.C., jouées dans l'ordre, avec les règles avancées et de campagne." }
+      star-spangled-banner: { name: "Campagne : Star-Spangled Banner", description: "La campagne en 10 Missions de Fort Hendrix, jouées dans l'ordre, avec les Zonards Tireurs et Penny en Compagnon." }
+      carnaval-of-the-dead: { name: "Campagne : Carnaval of the Dead", description: "La campagne en 10 Missions de Rio Z Janeiro, jouées dans l'ordre, avec les cartes Blessure, les Zones étroites et les Murs fins." }
+  steps:
+    game-type: { title: Type de partie, text: "Jouer une Mission indépendante de la boîte de base, ou une Mission d'une campagne d'extension ?" }
+    mission:
+      title: Mission
+      text: >
+        Choisissez une Mission dans le livret de base. Les nouveaux joueurs commencent par **M0 – Zombicide Life**, le
+        tutoriel. La fiche de Mission indique les dalles, la carte, les Objectifs et les règles spéciales.
+    campaign-mission:
+      title: Mission de campagne
+      text: >
+        Jouez les Missions de la campagne **dans l'ordre**, en commençant par M1. Prenez le lot de cartes Objectif de
+        la Mission (chaque carte porte le numéro de sa dalle) et gardez ses Notes face cachée près du plateau, sans les
+        lire. Les cartes Objectif remplacent les jetons Objectif ; les Caisses d'Arme épique restent des jetons.
+    campaign-sheets:
+      title: Fiches de campagne
+      text: >
+        Chaque Survivant reçoit une Fiche de campagne (première Mission) ou garde la sienne : PXC, Compétences de
+        campagne, Actions bonus, Équipement conservé et Hauts faits sont reportés. Un Survivant mort ne peut plus être
+        choisi pendant la campagne.
+    tiles: { title: Dalles, text: "Disposez les dalles demandées par la Mission comme sur sa carte." }
+    map:
+      title: Éléments de la carte
+      text: >
+        Suivant la carte de la Mission, placez les jetons Invasion (dont l'**Invasion de départ**), les jetons
+        Objectif et les Caisses d'Arme épique sur leurs emplacements imprimés, les éventuels jetons Porte, voiture,
+        Sortie et Bruit, et les Zombies indiqués. Les portes fermées sont déjà imprimées sur les dalles. Gardez les
+        autres figurines de Zombies et les jetons Bruit près du plateau.
+    survivors:
+      title: Survivants
+      text: >
+        Choisissez les Survivants et répartissez-les entre les joueurs : une partie standard utilise **6 Survivants**,
+        un joueur peut donc en jouer plusieurs (en solo, il joue toute l'équipe). Asseyez-vous dans l'ordre de votre
+        choix : tout le monde est dans la même équipe.
+    dashboards:
+      title: Tableaux de bord
+      text: >
+        Pour chaque Survivant : un Tableau de bord avec sa carte d'Identité, un socle de couleur sur sa figurine et 5
+        marqueurs de cette couleur. Placez la flèche sur **0** dans la zone bleue de la barre de Danger, un marqueur sur
+        la barre de Blessure (Santé), un sur la première Compétence (bleue) et 3 dans les emplacements de réserve.
+    decks:
+      title: Pioches
+      text: >
+        Mélangez chaque pioche face cachée près du plateau : **Équipement de départ** (dos gris), **Équipement**
+        (bleu), **Armes épiques** (rouge), **Zombies** (jaune) et **Abominations**. Posez la carte de référence Voiture
+        à la vue de tous.
+    decks-infected-state:
+      title: Pioches
+      text: >
+        Utilisez les pioches **avancées** Équipement de départ, Équipement et Armes épiques de Washington Z.C. à la
+        place de celles de base, plus la pioche **Services secrets** (piochée en Fouillant une Zone des Services
+        secrets ou la Zone d'un Humvee). Mélangez-les avec les pioches **Zombies** et **Abominations** de base. Gardez
+        les dés Tout-ou-rien et les jetons Faisceau lumineux à portée.
+    decks-star-spangled-banner:
+      title: Pioches
+      text: >
+        Utilisez les pioches **avancées** Équipement de départ, Équipement et Armes épiques de Fort Hendrix à la place
+        de celles de base, plus la pioche **Militaire** (piochée en Fouillant sur une dalle militaire). Remplacez les
+        cartes Zombie de base (#001–#040) par les **cartes Zombie de Fort Hendrix (#041–#080)** pour les Zonards
+        Tireurs. Mélangez-les avec la pioche Abominations. Gardez les dés Tout-ou-rien, les Zonards Tireurs et les jetons
+        Faisceau lumineux à portée.
+    decks-carnaval-of-the-dead:
+      title: Pioches
+      text: >
+        Utilisez les pioches **avancées** Équipement de départ, Équipement et Armes épiques de Rio Z Janeiro à la place
+        de celles de base. Mélangez-les avec les pioches **Zombies** et **Abominations** de base et la pioche
+        **Blessures**. Gardez les dés Tout-ou-rien à portée.
+    options-washington-zc:
+      title: Options de Washington Z.C.
+      text: >
+        En option dans une Mission de base : utilisez les pioches avancées de Washington Z.C. (règles Tout-ou-rien et
+        Conservation), jouez avec les **règles de l'Horloge et de la Nuit** (l'Horloge démarre à l'heure réelle), ou
+        ajoutez le **Humvee** pour Fouiller la pioche Services secrets.
+    options-fort-hendrix:
+      title: Options de Fort Hendrix
+      text: >
+        En option dans une Mission de base : utilisez les pioches avancées de Fort Hendrix, remplacez les cartes Zombie
+        #001–#040 par les **#041–#080** pour ajouter les Zonards Tireurs, ou jouez avec les **règles de l'Horloge et de
+        la Nuit**.
+    options-rio-z-janeiro:
+      title: Options de Rio Z Janeiro
+      text: >
+        En option dans une Mission de base : utilisez les pioches avancées de Rio Z Janeiro, ou mélangez la pioche
+        **Blessures** (une carte est piochée pour chaque Blessure subie).
+    starting-equipment:
+      title: Équipement de départ
+      text: >
+        Distribuez toutes les cartes Équipement de départ au hasard, aussi équitablement que possible entre les
+        Survivants (les joueurs choisissent qui reçoit les cartes en plus). Chaque Survivant les place dans ses
+        emplacements Main ou Sac à dos.
+    kept-equipment:
+      title: Équipement conservé
+      text: >
+        Les Survivants prennent aussi l'Équipement conservé de la Mission précédente (noté sur leur Fiche de campagne)
+        et organisent librement leur inventaire.
+    penny:
+      title: Penny
+      text: >
+        L'équipe commence chaque Mission avec **Penny** comme Compagnon : choisissez ensemble son Meneur, qui prend sa
+        carte d'Identité, et posez sa figurine à côté de la sienne. Si Penny meurt, la campagne est perdue.
+    placement: { title: Zone de départ, text: "Placez les figurines des Survivants dans la ou les Zones de départ des Survivants indiquées sur la carte." }
+    first-player:
+      title: Premier joueur
+      text: Le joueur dont un Survivant a la **Hache d'incendie** prend le jeton Premier joueur et commence.
+    first-player-clock:
+      title: Premier joueur et Horloge
+      text: >
+        Le joueur dont un Survivant a la **Hache d'incendie** prend l'**Horloge**, réglée sur l'heure de départ de la
+        Mission : elle sert de jeton Premier joueur. Les règles de Nuit s'appliquent de 19 h à 6 h.
+
+play:
+  turn:
+    player-phase:
+      title: Phase des Joueurs
+      text: >
+        Depuis le premier joueur, dans le sens horaire, chaque joueur active **tous** ses Survivants un par un, dans
+        l'ordre de son choix. Un Survivant a **3 Actions** (4 à partir du niveau de Danger Jaune), plus les Actions
+        gratuites de ses Compétences.
+    light-beams:
+      title: Faisceaux lumineux (nuit)
+      text: >
+        Juste avant la Phase des Zombies, chaque Zombie ayant une Ligne de vue sur un Faisceau lumineux fait une
+        Activation supplémentaire (une seule par round).
+    zombie-pull:
+      title: Agrippement
+      text: >
+        Avant toute Activation, chaque Zombie adjacent à une Zone étroite y attrape un Survivant et le tire dans sa
+        propre Zone (les joueurs choisissent l'ordre). Ce n'est pas une Action.
+    activation:
+      title: "Phase des Zombies : Activation"
+      text: >
+        Chaque Zombie dépense 1 Action : ceux qui partagent une Zone avec des Survivants **attaquent** (1 Blessure
+        chacun, répartie par les joueurs), les autres **se déplacent** d'1 Zone vers la Zone la plus bruyante parmi
+        celles où ils voient des Survivants, sinon vers la Zone la plus bruyante. Toutes les attaques d'abord, puis
+        tous les déplacements. Les Coureurs font ensuite une seconde Action.
+    spawn:
+      title: "Phase des Zombies : Invasion"
+      text: >
+        Piochez une carte Zombie par Zone d'Invasion active, en commençant par l'**Invasion de départ** puis dans le
+        sens horaire. Lisez la ligne du **niveau de Danger le plus élevé** parmi les Survivants.
+    end-phase:
+      title: Phase de Fin
+      text: >
+        Retirez tous les jetons Bruit (chaque Survivant compte toujours pour 1 Bruit). Les armes à Recharger sont
+        rechargées. Le premier joueur passe le jeton Premier joueur à sa gauche.
+    clock:
+      title: Horloge
+      text: >
+        Avec l'Horloge, avancez-la d'1 heure avant de la passer. Jour : de 7 h à 18 h. Nuit : de 19 h à 6 h (les
+        Zombies voient à Portée 0 seulement, les Survivants à Portée 0–1, les attaques à distance ne touchent que sur
+        un 6).
+  actions:
+    move:
+      title: Se déplacer
+      tag: Action
+      text: >
+        Allez dans une Zone adjacente (pas en diagonale, ni à travers un mur ou une porte fermée). Dépensez 1 Action de
+        plus par Zombie dans la Zone que vous quittez. Entrer dans une Zone avec des Zombies termine le déplacement.
+    search:
+      title: Fouiller
+      tag: "1× par tour"
+      text: "Dans une Zone de bâtiment sans Zombie : piochez une carte Équipement, gardez-la (réorganisation gratuite) ou défaussez-la."
+    open-door:
+      title: Ouvrir une porte
+      tag: Action
+      text: >
+        Avec un Équipement qui ouvre les portes, ouvrez une porte de votre Zone, sans jet. La première ouverture d'un
+        bâtiment fait apparaître des Zombies dans chacune de ses **Zones sombres** (une carte Zombie chacune). Un
+        Équipement bruyant ajoute un jeton Bruit.
+    trade:
+      title: Réorganiser / Échanger
+      tag: Action
+      text: Réorganisez votre inventaire, et échangez des cartes avec un autre Survivant de votre Zone.
+    melee:
+      title: Action de Mêlée
+      tag: Combat
+      text: >
+        Attaquez les Zombies de votre Zone avec une arme de Mêlée en Main. Chaque dé égal ou supérieur à la Précision
+        touche ; vous répartissez les touches librement. Pas de Tir ami.
+    ranged:
+      title: Action à Distance
+      tag: Combat
+      text: >
+        Tirez avec une arme à Distance en Main sur une Zone à Portée et en Ligne de vue. Les touches suivent l'**Ordre
+        de priorité des cibles** : Brute / Abomination → Zonard → Coureur. Les échecs touchent les Survivants de la Zone
+        visée (Tir ami).
+    all-out:
+      title: Tout-ou-rien
+      tag: Combat
+      text: >
+        Avant une Action de Combat avec une arme ayant une valeur Tout-ou-rien, ajoutez autant de dés Tout-ou-rien. Une
+        Casse sur l'un d'eux : défaussez l'arme après l'Action (une arme par Casse en Ambidextre). Les dés Tout-ou-rien
+        ne sont jamais relancés.
+    objective:
+      title: Prendre un Objectif
+      tag: Action
+      text: >
+        Prenez ou activez un Objectif (ou une Caisse d'Arme épique) dans votre Zone. Un jeton Objectif rapporte **5 PA**
+        sauf mention contraire de la Mission ; une Caisse donne une Arme épique au hasard.
+    make-noise: { title: Faire du bruit, tag: Action, text: Posez un jeton Bruit dans votre Zone pour attirer les Zombies. }
+    car:
+      title: Actions de voiture
+      tag: Action
+      text: >
+        Dans la Zone d'une voiture : montez (sans Zombie dans la Zone) ou descendez, changez de place, ou conduisez si
+        la Mission le permet (Lent : 1 Zone ; Rapide : 2 Zones avec une Attaque de voiture dans chaque Zone avec des
+        Zombies). Les voitures de police peuvent être Fouillées pour trouver des armes.
+    flashlight:
+      title: Allumer / éteindre une Lampe
+      tag: Nuit
+      text: >
+        Allumez (ou éteignez) une Lampe torche pour poser un Faisceau lumineux sur votre Zone et une Zone adjacente :
+        Ligne de vue et Précision normales, mais les Zombies qui le voient font une Activation supplémentaire.
+    thin-wall:
+      title: Casser un Mur fin
+      tag: Action
+      text: >
+        Avec un Équipement qui ouvre les portes, détruisez un Mur fin (un par dalle) : il devient une ouverture. Compte
+        comme ouvrir une porte pour le Bruit.
+    do-nothing: { title: Ne rien faire, tag: Action, text: "Termine l'activation de ce Survivant ; ses Actions restantes sont perdues." }

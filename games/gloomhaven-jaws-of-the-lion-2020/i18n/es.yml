@@ -67,15 +67,6 @@ setup:
         su nivel redondeada hacia arriba) y elige su mano: tantas cartas de habilidad como su límite de mano, de su
         nivel o inferior.
 
-score:
-  categories:
-    experience: { label: Experiencia, hint: "Experiencia ganada con las cartas de habilidad durante el escenario" }
-    bonus-experience: { label: Experiencia adicional, hint: "Solo con éxito: 4 + 2 × nivel del escenario para cada personaje, incluso agotado (6 a nivel 1)" }
-    gold: { label: Oro, hint: "Monedas saqueadas × conversión en oro del nivel del escenario (2/2/3/3/4/4/5/6 para los niveles 0–7), más el oro de recompensa" }
-    checkmarks: { label: Marcas de objetivo de batalla, hint: "Solo con éxito: una marca si se cumple el objetivo de batalla; cada 3 marcas dan una ventaja (18 como máximo)" }
-  tiebreakRule: >
-    Fauces del León es cooperativo: el grupo gana o pierde junto, no hay empate que resolver.
-
 play:
   turn:
     card-selection:

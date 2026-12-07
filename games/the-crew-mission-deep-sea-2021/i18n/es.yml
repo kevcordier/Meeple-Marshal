@@ -19,11 +19,6 @@ setup:
     captain: { title: Capitán, text: "Quien tenga el **submarino 4** lo anuncia y toma la **ficha de capitán**. El capitán sigue siendo un tripulante normal." }
     assign-tasks: { title: Repartir las tareas, text: "Empezando por el capitán y en sentido horario, cada uno toma una tarea por turnos hasta que no quede ninguna. Solo se puede pasar si al principio había menos tareas que jugadores. Con 2 jugadores, el capitán también elige por Tonoja. Los símbolos de misión pueden cambiar esto (elección libre, voluntarios)." }
     distress-choice: { title: ¿Enviar una señal de socorro?, text: "Opcional, antes de que nadie se comunique: girad la ficha de socorro a su cara activa y rodead la casilla de socorro de la misión en el cuaderno. Cada uno pasa una carta (no un submarino) al mismo vecino (izquierda o derecha, decidido entre todos). Después, el capitán sale en la primera baza." }
-score:
-  categories:
-    attempts: { label: Intentos, hint: "Intentos necesarios para superar la misión (como en el cuaderno de bitácora). Sumad 1 si la casilla de socorro de la misión está rodeada. Repartir de nuevo por un reparto imposible no cuenta." }
-  tiebreakRule: >
-    La Tripulación es cooperativo: toda la tripulación comparte el mismo resultado, no hay empate que resolver.
 play:
   turn:
     communicate: { title: Antes de la baza, text: "Quien aún tenga su ficha de sonar puede comunicarse ahora (nunca durante una baza): mostrad una carta de color y colocad la ficha arriba (la más alta), en medio (la única) o abajo (la más baja de ese color)." }

@@ -69,15 +69,6 @@ setup:
         moitié de son niveau arrondie au supérieur) et choisit sa main : autant de cartes capacité que sa limite de
         main, de son niveau ou inférieur.
 
-score:
-  categories:
-    experience: { label: Expérience, hint: "Expérience gagnée grâce aux cartes capacité pendant le scénario" }
-    bonus-experience: { label: Expérience bonus, hint: "Réussite uniquement : 4 + 2 × niveau du scénario pour chaque personnage, même épuisé (6 au niveau 1)" }
-    gold: { label: Or, hint: "Pièces ramassées × conversion en or du niveau du scénario (2/2/3/3/4/4/5/6 pour les niveaux 0 à 7), plus l'or gagné en récompense" }
-    checkmarks: { label: Coches d'objectif de combat, hint: "Réussite uniquement : une coche si l'objectif de combat est rempli ; toutes les 3 coches donnent un atout (18 au maximum)" }
-  tiebreakRule: >
-    Les Mâchoires du Lion est coopératif : le groupe réussit ou échoue ensemble, il n'y a pas d'égalité à départager.
-
 play:
   turn:
     card-selection:

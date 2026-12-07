@@ -351,16 +351,6 @@ setup:
         Revela la carta de Invasores superior: los Invasores Exploran en ese tipo de territorio (consulta las reglas de
         Explorar). Después coloca la carta boca arriba en el espacio de Construir. El primer turno empieza con la fase
         de Espíritus.
-score:
-  categories:
-    victory: { label: Bonificación por victoria, hint: "10 si los Espíritus ganaron, 0 en caso contrario" }
-    difficulty: { label: Dificultad, hint: "Victoria: 5 × dificultad. Derrota: 2 × dificultad (nivel del adversario + escenario)" }
-    invader-cards: { label: Cartas de Invasores, hint: "Victoria: 2 por carta que quede en el mazo de Invasores. Derrota: 1 por carta que ya no esté en el mazo (descartada o boca arriba)" }
-    dahan: { label: Dahan, hint: "+1 por cada grupo completo de Dahan vivos igual al número de Espíritus (Dahan ÷ Espíritus, redondeando hacia abajo)" }
-    blight: { label: Plaga, hint: "Plaga en la Isla ÷ número de Espíritus, redondeando hacia abajo: -1 punto cada uno" }
-  tiebreakRule: >
-    Spirit Island es cooperativo: todos comparten el mismo resultado y la misma puntuación, no hay empate que
-    deshacer.
 play:
   turn:
     spirit-phase:

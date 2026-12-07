@@ -1,0 +1,27 @@
+# French translation. Expansion name as sold in France ("Skyjo Extension"); Star = Étoile (French publisher description).
+name: Skyjo
+description: >
+  Un jeu de cartes léger joué en plusieurs manches : échangez et révélez les
+  douze cartes de votre grille pour garder le total le plus bas possible, et
+  éliminez des colonnes entières de cartes identiques. La partie s'arrête dès
+  qu'un joueur atteint 100 points, et le plus petit score l'emporte. D'Alexander Bernhardt (Magilano, 2015).
+expansions:
+  skyjo-extension-2026: Skyjo Extension
+setup:
+  steps:
+    deck: { title: Mélanger le paquet, text: "Mélangez bien les **150 cartes** : cinq -2, quinze 0, et dix cartes de chaque valeur de -1 et de 1 à 12." }
+    extension-cards: { title: Ajouter les cartes de l'extension, text: "Mélangez les **14 cartes de l'extension** au paquet : dix 13, un -4 et trois Étoiles." }
+    deal: { title: Distribuer les grilles, text: "Distribuez **12 cartes face cachée** à chaque joueur. Sans les regarder, chacun les dispose en une grille de **4 colonnes de 3 cartes**." }
+    piles: { title: Pioche et défausse, text: "Posez le reste du paquet face cachée au centre : c'est la pioche. Retournez sa première carte à côté pour commencer la défausse." }
+    reveal: { title: Révéler deux cartes, text: "Chaque joueur retourne **deux cartes** de sa grille, au choix." }
+    first-player: { title: Premier joueur, text: "À la première manche, le joueur dont les deux cartes révélées font le **plus grand total** commence. Aux manches suivantes, c'est le joueur qui a terminé la manche précédente. On joue dans le sens horaire." }
+    score-sheet: { title: Feuille de score, text: "Utilisez le bloc de score, ou le suivi des scores de la page Partie de l'application : il additionne chaque manche, applique la pénalité x2 et arrête la partie à 100 points." }
+score:
+  categories:
+    points: { label: Total des points, hint: "Somme de toutes vos manches. Par manche : la valeur de chaque carte restée dans votre grille, doublée si vous avez terminé la manche sans avoir strictement le plus petit score (scores positifs uniquement)." }
+  tiebreakRule: >
+    La règle ne prévoit pas de départage : tous les joueurs à égalité au plus petit total gagnent.
+  rounds:
+    calculator:
+      cards: { label: Cartes de votre grille, hint: "Additionnez toutes les cartes restées dans votre grille, sans les colonnes éliminées. Avec l'extension, chaque Étoile vaut 20." }
+      double: { hint: "Vous avez terminé la manche, un autre joueur a fait autant ou moins, et votre score est supérieur à 0." }

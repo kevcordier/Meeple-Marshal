@@ -1,0 +1,73 @@
+# Game aids shown on the "Play" page. No fixed number of rounds: the game ends when the last villain stage is
+# defeated (win) or when the main scheme is completed or every hero is eliminated (loss).
+rotateFirstPlayer: true
+
+turn:
+  - id: player-phase
+    title: 1. Player phase
+    text: >
+      Starting with the first player, each player takes a full turn, doing in any order and as often as they
+      can pay: play cards, use basic powers and allies, trigger **Action** abilities. Change form (hero ↔
+      alter-ego) **once per turn**.
+  - id: end-player-phase
+    title: End of the player phase
+    text: |
+      - In player order, discard any cards you want, and down to your **hand size**.
+      - Everyone draws up to their hand size.
+      - Everyone readies all their cards.
+  - id: villain-threat
+    title: 2. Villain phase — threat
+    text: >
+      Place threat on the main scheme equal to its acceleration value, **+1 per acceleration icon** (side
+      schemes) and per acceleration token in play.
+  - id: villain-activations
+    title: Villain activations
+    text: >
+      In player order, the villain activates once against each player: it **attacks** a player in hero form or
+      **schemes** against a player in alter-ego form, with one face-down boost card. Then each minion engaged
+      with that player does the same, without boost.
+  - id: villain-encounter
+    title: Encounter cards
+    text: >
+      Deal **1 encounter card** face down to each player, plus 1 to a player per **hazard icon** in play. Then,
+      in player order, reveal and resolve them one at a time.
+  - id: villain-end
+    title: End of the round
+    text: Pass the first player token to the next player clockwise.
+
+actions:
+  - id: play-card
+    title: Play a card
+    tag: Turn
+    text: >
+      Pay its cost with resources: discard cards from hand for their resource icons (wild counts as any type),
+      or use resource abilities. Unused resources are lost. Allies, upgrades and supports stay in play; events
+      resolve then go to the discard pile.
+  - id: thwart
+    title: Basic thwart
+    tag: Hero
+    text: Exhaust your hero to remove threat equal to its **THW** from one scheme.
+  - id: attack
+    title: Basic attack
+    tag: Hero
+    text: Exhaust your hero to deal damage equal to its **ATK** to the villain or a minion (guard minions first).
+  - id: defend
+    title: Basic defense
+    tag: Hero
+    text: >
+      When the villain or a minion attacks a hero (before the boost card is flipped): exhaust your hero to
+      prevent damage equal to its **DEF**, or exhaust an ally to take all the damage instead.
+  - id: recover
+    title: Basic recovery
+    tag: Alter-ego
+    text: Exhaust your alter-ego to heal hit points equal to its **REC** (never above your maximum).
+  - id: change-form
+    title: Change form
+    tag: Turn
+    text: Flip your identity once per turn, during your own turn. It keeps its damage, exhausted state and cards.
+  - id: ally
+    title: Use an ally
+    tag: Turn
+    text: >
+      Exhaust a ready ally to attack or thwart with its value, then give it the consequential damage shown under
+      that value. Up to **3 allies** per player.

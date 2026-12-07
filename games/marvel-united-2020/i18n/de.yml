@@ -1,0 +1,198 @@
+# Character names stay in English, as on the components.
+name: Marvel United
+description: >
+  Ein kooperatives Kartenspiel, in dem sich Marvel-Helden gegen einen Schurken verbünden. Gemeinsam baut ihr eine
+  Handlung aus Schurken- und Heldenkarten und teilt dabei die Aktionssymbole der Karte des vorigen Helden, um
+  Zivilisten zu retten, Schläger zu besiegen und Bedrohungen zu beseitigen, bevor ihr den Schurken zu Fall bringen
+  könnt. Von Andrea Chiarvesio und Eric M. Lang (CMON, 2020).
+expansions:
+  marvel-united-tales-of-asgard-2021: "Marvel United: Tales of Asgard"
+  marvel-united-enter-the-spider-verse-2021: "Marvel United: Enter the Spider-Verse"
+  marvel-united-rise-of-the-black-panther-2021: "Marvel United: Rise of the Black Panther"
+  marvel-united-guardians-of-the-galaxy-remix-2021: "Marvel United: Guardians of the Galaxy Remix"
+  marvel-united-return-of-the-sinister-six-2021: "Marvel United: Return of the Sinister Six"
+setup:
+  pools:
+    villains:
+      red-skull: { description: "Empfohlen für die erste Partie." }
+    challenge-level:
+      standard: { name: Keine Herausforderung, description: "Vollständige Heldendecks." }
+      moderate: { name: Mittlere Herausforderung, description: "Jedes Heldendeck verliert 1 Karte." }
+      hard: { name: Schwere Herausforderung, description: "Jedes Heldendeck verliert 1 andere Karte." }
+      heroic: { name: Heroische Herausforderung, description: "Jedes Heldendeck verliert beide Karten." }
+  steps:
+    mission-guide:
+      title: Missionsübersicht
+      text: >
+        Legt die Missionsübersicht in die Tischmitte und die 3 Missionskarten (Zivilisten retten, Schläger besiegen,
+        Bedrohungen beseitigen) in beliebiger Reihenfolge auf die Felder an ihrem unteren Rand.
+    sinister-six-mode:
+      title: Sinister-Six-Modus (optional)
+      text: >
+        Ihr könnt die sechs Schurken aus *Return of the Sinister Six* einzeln wie jeden anderen Schurken bekämpfen oder
+        alle zugleich im **Sinister-Six-Modus**, der einen eigenen Aufbau hat (keine Missionen, keine
+        Bedrohungskarten, dafür Schwachpunktkarten): siehe Kapitel *Erweiterungen* der Regeln.
+    villain:
+      title: Schurke
+      text: >
+        Legt die Schurkentafel des gewählten Schurken auf das Feld oben an der Missionsübersicht. Legt so viele
+        Lebenspunktmarker darauf, wie ihre Tabelle für eure Heldenzahl angibt (im Solospiel 3 Helden zählen). Hat die
+        Tafel eine Leiste, setzt den Schurkenmarker auf ihr Feld „0“.
+    locations:
+      title: Orte
+      text: >
+        Mischt alle eure Orte und zieht 6 zufällig. Legt sie im Kreis um die Missionsübersicht und füllt die
+        markierten Felder jedes Ortes wie aufgedruckt mit Zivilisten- oder Schlägermarkern.
+    threats:
+      title: Bedrohungen
+      text: >
+        Mischt die 6 Bedrohungskarten des Schurken und schiebt je eine offen unter jeden Ort, sodass sie seinen
+        *Zugende*-Effekt verdeckt, mit einem Bedrohungsmarker daneben. Eine Handlanger-Bedrohung zeigt, wie viele
+        Lebenspunktmarker darauf kommen.
+    supply:
+      title: Vorrat
+      text: >
+        Sortiert die übrigen Marker (Schläger, Zivilisten, Lebenspunkte, Aktionen, Krise, Unverwundbar…) in Stapel in
+        Reichweite aller. Der Vorrat ist unbegrenzt: Geht ein Marker aus, nehmt irgendeinen Ersatz.
+    master-plan:
+      title: Masterplan-Deck
+      text: >
+        Mischt das Masterplan-Deck des Schurken, legt es verdeckt neben einen zufälligen Ort und stellt die Figur des
+        Schurken auf diesen Ort.
+    challenge-level:
+      title: Herausforderung (optional)
+      text: >
+        Für mehr Schwierigkeit wählt eine Herausforderung: Vor dem Mischen verliert jedes Heldendeck die Karte mit dem
+        Symbol der **mittleren** Herausforderung, die Karte mit dem Symbol der **schweren** Herausforderung oder beide
+        bei der **heroischen** Herausforderung.
+    traitor-challenge:
+      title: Herausforderung Verräter (optional)
+      text: >
+        Für ein Spiel mit geheimem Verräter erhält jeder 1 verdeckte Gesinnungskarte (bei 3 Personen 1 Loyal-Karte
+        entfernen), 1 Misstrauensmarker und den auf der Herausforderungskarte gezeigten Aktionsmarker (normal
+        nutzbar). Seht euch eure Karte geheim an.
+    secret-identity-challenge:
+      title: Herausforderung Geheimidentität (optional)
+      text: >
+        Mit dieser Herausforderung legt je 1 Reportermarker auf die 2 Orte neben dem Startort der Helden und 1 auf den
+        Startort des Schurken (sobald die Figuren stehen).
+    endangered-locations-challenge:
+      title: Herausforderung Bedrohte Orte (optional)
+      text: >
+        Mit dieser Herausforderung nimmt jeder ein Paar Marker „Bedrohter Ort“, legt einen auf einen Ort, den sonst
+        niemand gewählt hat, und behält den anderen neben dem Heldendeck.
+    plan-b-challenge:
+      title: Herausforderung Plan B (optional)
+      text: >
+        Mit dieser Herausforderung nutzt ihr die 3 Plan-B-Missionskarten aus *Guardians of the Galaxy Remix* statt der
+        3 Missionskarten des Grundspiels.
+    heroes:
+      title: Helden
+      text: >
+        Jeder nimmt einen Helden, stellt seine Figur auf den Ort gegenüber dem Schurken, mischt dessen 12-Karten-Deck
+        und legt es verdeckt vor sich.
+    heroes-solo:
+      title: Helden (S.H.I.E.L.D.-Solomodus)
+      text: >
+        Nimm 3 Helden und stelle ihre Figuren auf den Ort gegenüber dem Schurken. Mische ihre 3 Decks zu einem
+        einzigen Heldendeck (die unterschiedlichen Kartenrücken sind öffentliche Information).
+    draw:
+      title: Starthand
+      text: Jeder zieht 3 Karten von seinem Heldendeck.
+    draw-solo:
+      title: Starthand
+      text: Ziehe 5 Karten von deinem Heldendeck.
+    read:
+      title: Kenne deinen Feind
+      text: >
+        Alle lesen die Schurkentafel (Sonderregeln, BAM!, Überlauf, Schurkenplan) und die 6 Bedrohungskarten: Sie
+        bestimmen die Regeln dieser Partie. Der Schurke beginnt, danach wählt ihr gemeinsam, welcher Held anfängt.
+play:
+  turn:
+    villain-turn:
+      title: Zug des Schurken
+      text: >
+        Legt die oberste Masterplan-Karte ans Ende der Handlung und handelt sie von oben nach unten ab: **Bewegt** den
+        Schurken im Uhrzeigersinn (löst die Bedrohung am Zielort aus, wenn sie das passende Symbol zeigt), **BAM!**
+        (Tafel und Bedrohungskarten), **Schläger/Zivilisten hinzufügen** rund um den Schurken im Uhrzeigersinn
+        (Überlauf, wenn ein Ort voll ist), dann ein etwaiger **Spezialeffekt**. Er folgt nach je **3** Heldenzügen,
+        nach je **2**, sobald die erste Mission erfüllt ist (Unter Druck).
+    villain-turn-solo:
+      title: Zug des Schurken
+      text: >
+        Lege die oberste Masterplan-Karte ans Ende der Handlung und handle sie von oben nach unten ab: Bewegung, BAM!,
+        Schläger/Zivilisten, Spezialeffekt. Er folgt nach je **3** gespielten Heldenkarten, nach je **2**, sobald die
+        erste Mission erfüllt ist (Unter Druck).
+    draw:
+      title: 1. Karte ziehen
+      text: >
+        Ziehe 1 Karte von deinem Heldendeck (nichts, wenn es leer ist). Nach einem K.O. ziehst du stattdessen auf 4
+        Karten auf. Kein Handkartenlimit.
+    play:
+      title: 2. Karte ausspielen
+      text: Lege 1 Heldenkarte aus deiner Hand ans Ende der Handlung.
+    play-solo:
+      title: 2. Karte ausspielen
+      text: >
+        Lege eine beliebige Heldenkarte aus deiner Hand ans Ende der Handlung (auch desselben Helden wie zuvor): Dieser
+        Held ist in diesem Zug der aktive Held.
+    resolve:
+      title: 3. Aktionen ausführen
+      text: >
+        Nutze in beliebiger Reihenfolge jedes Symbol unten auf deiner Karte **und** auf der vorigen Heldenkarte der
+        Handlung (nie deren Spezialeffekt), den Spezialeffekt deiner Karte und deine Aktionsmarker.
+    location:
+      title: 4. Ortseffekt
+      text: >
+        Liegt an deinem Ort keine Bedrohungskarte, darfst du seinen *Zugende*-Effekt nutzen (ein Ortseffekt pro Zug).
+  actions:
+    move: { title: Bewegen, tag: Symbol, text: "Gehe zu einem benachbarten Ort, in beliebiger Richtung." }
+    attack:
+      title: Angriff
+      tag: Symbol
+      text: >
+        Füge einem Gegner an deinem Ort 1 Schaden zu: Besiege 1 Schläger (auf *Schläger besiegen*), entferne 1
+        Lebenspunkt von einem Handlanger oder, nach 2 erfüllten Missionen, vom Schurken.
+    heroic:
+      title: Heldentat
+      tag: Symbol
+      text: >
+        Rette 1 Zivilisten an deinem Ort (auf *Zivilisten retten*) oder lege 1 Heldentat-Marker auf die Bedrohung dort
+        (3 beseitigen sie; ihr Bedrohungsmarker kommt auf *Bedrohungen beseitigen*).
+    wild: { title: Joker, tag: Symbol, text: "Führe eine Bewegung, einen Angriff oder eine Heldentat aus." }
+    action-tokens:
+      title: Aktionsmarker
+      tag: Jederzeit
+      text: >
+        Gib Bewegungs-, Angriffs-, Heldentat- oder Jokermarker während deines Aktionsschritts aus; nicht ausgegebene
+        behältst du für später.
+    damage:
+      title: Schaden nehmen
+      tag: Erinnerung
+      text: >
+        Lege pro Schaden 1 Handkarte unter dein Deck. Wirfst du deine letzte Karte ab = **K.O.**: Lege deine Figur
+        hin (von allen Effekten ignoriert) und löse das BAM! des Schurken aus.
+    damage-solo:
+      title: Schaden nehmen
+      tag: Erinnerung
+      text: >
+        Lege pro Schaden 1 Handkarte unter dein Deck. Im Solospiel verlierst du **sofort**, wenn du deine letzte Karte
+        abwirfst (K.O.).
+    missions:
+      title: Missionen
+      tag: Erinnerung
+      text: >
+        1. Mission: Der Schurke steht Unter Druck (Masterplan-Karte nach je 2 Heldenkarten). 2.: Der Schurke kann
+        Schaden nehmen. 3. (optional): Jeder zieht 1 Karte.
+    traitor:
+      title: Misstrauen (Herausforderung Verräter)
+      tag: Herausforderung
+      text: >
+        Statt deine Karte normal zu spielen, darfst du sie verdeckt spielen (ohne Effekt, die Symbole der vorigen
+        Karte nutzt du trotzdem), um deinen Misstrauensmarker abzuwerfen.
+    reporters:
+      title: Reporter bewegen (Herausforderung Geheimidentität)
+      tag: Herausforderung
+      text: >
+        Gib eine Heldentat aus, um einen beliebigen Reporter auf einen benachbarten Ort zu bewegen (verlässt er deinen
+        Ort, erhältst du 1 Enthüllungsmarker).

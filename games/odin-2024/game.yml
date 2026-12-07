@@ -1,0 +1,27 @@
+name: Odin
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 406854
+players: { min: 2, max: 6 }
+duration: { min: 15, max: 15 }
+age: 7
+solo: false
+complexity: light   # BGG weight 1.22
+melodiceUrl: https://melodice.org/playlist/odin-2024/
+website: https://www.helvetiq.com/products/odin
+description: >
+  A quick ladder-climbing card game with a Viking theme: beat the cards in the
+  middle with a higher number, made from one card or a set of the same colour
+  or number, and be the first to empty your hand. Fewest points wins.
+  By Yohan Goh, Hope S. Hwang and Gary Kim (Helvetiq, 2024).
+# Facts from the BGG XML API (thing 406854).
+# Publishers: original publisher only (localized editions are listed on BGG).
+# Rules source: Helvetiq rulebook via RulesPal; promo rules from the promo cards via RulesPal; RulesPal FAQ.
+released: 2024
+designers: [Yohan Goh, Hope S. Hwang, Gary Kim]
+artists: [Crocotame]
+publishers: [Helvetiq]
+tags: [card-game, hand-management, family, mythology]
+relations: []
+expansions:
+  - { slug: odin-odins-grumpy-goat-promo-2025, name: "Odin: Odin's Grumpy Goat Promo", bggId: 448221 }
+  - { slug: odin-thors-hammer-promo-card-2026, name: "Odin: Thor's Hammer Promo Card", bggId: 474430 }

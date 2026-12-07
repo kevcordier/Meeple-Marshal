@@ -1,0 +1,88 @@
+name: "Marvel Champions: The Card Game"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 285774
+players: { min: 1, max: 4 }
+duration: { min: 45, max: 90 }
+age: 14
+solo: true           # solo = one hero (or two, played by the same player) against the villain; no automa
+complexity: medium   # BGG weight 2.97
+melodiceUrl: null
+website: https://www.fantasyflightgames.com/product/marvel-champions-the-card-game/
+description: >
+  One to four heroes of the Marvel universe team up against a villain and its encounter deck. Each player plays a
+  deck built around an identity that switches between its hero side (attack, thwart) and its alter-ego side
+  (recover), and the group must knock out every stage of the villain before its main scheme is completed.
+  Cooperative. By Michael Boggs, Nate French and Caleb Grace (Fantasy Flight Games, 2019).
+# Rules source: Learn to Play book and Rules Reference (2026 version, with FAQ and errata), as linked from
+# rulespal.com/marvel-champions/rulebook. Box contents (heroes, scenarios) from BGG and hallofheroeslcg.com.
+released: 2019
+designers: [Michael Boggs, Nate French, Caleb Grace]
+publishers: [Fantasy Flight Games]
+tags: [cooperative, solo, card-game, hand-management, campaign]
+# Campaign boxes, hero packs and scenario packs. Not declared: Hero Pack Collections 1 and 2 (reprints of the first
+# hero packs) and the print-and-play Kree Fanatic modular set.
+expansions:
+  - { slug: marvel-champions-the-card-game-captain-america-hero-pack-2019, name: "Captain America Hero Pack", bggId: 289222 }
+  - { slug: marvel-champions-the-card-game-ms-marvel-hero-pack-2019, name: "Ms. Marvel Hero Pack", bggId: 291432 }
+  - { slug: marvel-champions-the-card-game-the-green-goblin-scenario-pack-2019, name: "The Green Goblin Scenario Pack", bggId: 288794 }
+  - { slug: marvel-champions-the-card-game-ant-man-hero-pack-2020, name: "Ant-Man Hero Pack", bggId: 315981 }
+  - { slug: marvel-champions-the-card-game-black-widow-hero-pack-2020, name: "Black Widow Hero Pack", bggId: 299049 }
+  - { slug: marvel-champions-the-card-game-doctor-strange-hero-pack-2020, name: "Doctor Strange Hero Pack", bggId: 300878 }
+  - { slug: marvel-champions-the-card-game-hulk-hero-pack-2020, name: "Hulk Hero Pack", bggId: 303708 }
+  - { slug: marvel-champions-the-card-game-the-once-and-future-kang-scenario-pack-2020, name: "The Once and Future Kang Scenario Pack", bggId: 314028 }
+  - { slug: marvel-champions-the-card-game-the-rise-of-red-skull-2020, name: "The Rise of Red Skull", bggId: 306430 }
+  - { slug: marvel-champions-the-card-game-the-wrecking-crew-scenario-pack-2020, name: "The Wrecking Crew Scenario Pack", bggId: 294306 }
+  - { slug: marvel-champions-the-card-game-thor-hero-pack-2020, name: "Thor Hero Pack", bggId: 295782 }
+  - { slug: marvel-champions-the-card-game-drax-hero-pack-2021, name: "Drax Hero Pack", bggId: 333748 }
+  - { slug: marvel-champions-the-card-game-gamora-hero-pack-2021, name: "Gamora Hero Pack", bggId: 333154 }
+  - { slug: marvel-champions-the-card-game-nebula-hero-pack-2021, name: "Nebula Hero Pack", bggId: 340900 }
+  - { slug: marvel-champions-the-card-game-quicksilver-hero-pack-2021, name: "Quicksilver Hero Pack", bggId: 316694 }
+  - { slug: marvel-champions-the-card-game-scarlet-witch-hero-pack-2021, name: "Scarlet Witch Hero Pack", bggId: 316695 }
+  - { slug: marvel-champions-the-card-game-star-lord-hero-pack-2021, name: "Star-Lord Hero Pack", bggId: 330615 }
+  - { slug: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021, name: "The Galaxy's Most Wanted", bggId: 315896 }
+  - { slug: marvel-champions-the-card-game-the-hood-scenario-pack-2021, name: "The Hood Scenario Pack", bggId: 343017 }
+  - { slug: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021, name: "The Mad Titan's Shadow", bggId: 339711 }
+  - { slug: marvel-champions-the-card-game-valkyrie-hero-pack-2021, name: "Valkyrie Hero Pack", bggId: 345587 }
+  - { slug: marvel-champions-the-card-game-venom-hero-pack-2021, name: "Venom Hero Pack", bggId: 335739 }
+  - { slug: marvel-champions-the-card-game-war-machine-hero-pack-2021, name: "War Machine Hero Pack", bggId: 342671 }
+  - { slug: marvel-champions-the-card-game-wasp-hero-pack-2021, name: "Wasp Hero Pack", bggId: 316696 }
+  - { slug: marvel-champions-the-card-game-cyclops-hero-pack-2022, name: "Cyclops Hero Pack", bggId: 365913 }
+  - { slug: marvel-champions-the-card-game-ironheart-hero-pack-2022, name: "Ironheart Hero Pack", bggId: 357957 }
+  - { slug: marvel-champions-the-card-game-mojomania-scenario-pack-2022, name: "MojoMania Scenario Pack", bggId: 368736 }
+  - { slug: marvel-champions-the-card-game-mutant-genesis-2022, name: "Mutant Genesis", bggId: 363709 }
+  - { slug: marvel-champions-the-card-game-nova-hero-pack-2022, name: "Nova Hero Pack", bggId: 356075 }
+  - { slug: marvel-champions-the-card-game-phoenix-hero-pack-2022, name: "Phoenix Hero Pack", bggId: 366645 }
+  - { slug: marvel-champions-the-card-game-sp-dr-hero-pack-2022, name: "SP//dr Hero Pack", bggId: 361485 }
+  - { slug: marvel-champions-the-card-game-sinister-motives-2022, name: "Sinister Motives", bggId: 347813 }
+  - { slug: marvel-champions-the-card-game-spider-ham-hero-pack-2022, name: "Spider-Ham Hero Pack", bggId: 360060 }
+  - { slug: marvel-champions-the-card-game-storm-hero-pack-2022, name: "Storm Hero Pack", bggId: 370237 }
+  - { slug: marvel-champions-the-card-game-the-vision-hero-pack-2022, name: "The Vision Hero Pack", bggId: 347812 }
+  - { slug: marvel-champions-the-card-game-wolverine-hero-pack-2022, name: "Wolverine Hero Pack", bggId: 369039 }
+  - { slug: marvel-champions-the-card-game-angel-hero-pack-2023, name: "Angel Hero Pack", bggId: 388330 }
+  - { slug: marvel-champions-the-card-game-deadpool-hero-pack-2023, name: "Deadpool Hero Pack", bggId: 398039 }
+  - { slug: marvel-champions-the-card-game-gambit-hero-pack-2023, name: "Gambit Hero Pack", bggId: 372718 }
+  - { slug: marvel-champions-the-card-game-next-evolution-2023, name: "NeXt Evolution", bggId: 383818 }
+  - { slug: marvel-champions-the-card-game-psylocke-hero-pack-2023, name: "Psylocke Hero Pack", bggId: 386959 }
+  - { slug: marvel-champions-the-card-game-rogue-hero-pack-2023, name: "Rogue Hero Pack", bggId: 374986 }
+  - { slug: marvel-champions-the-card-game-x-23-hero-pack-2023, name: "X-23 Hero Pack", bggId: 391675 }
+  - { slug: marvel-champions-the-card-game-age-of-apocalypse-2024, name: "Age of Apocalypse", bggId: 405724 }
+  - { slug: marvel-champions-the-card-game-iceman-hero-pack-2024, name: "Iceman Hero Pack", bggId: 413236 }
+  - { slug: marvel-champions-the-card-game-jubilee-hero-pack-2024, name: "Jubilee Hero Pack", bggId: 417417 }
+  - { slug: marvel-champions-the-card-game-magneto-hero-pack-2024, name: "Magneto Hero Pack", bggId: 426008 }
+  - { slug: marvel-champions-the-card-game-nightcrawler-hero-pack-2024, name: "Nightcrawler Hero Pack", bggId: 422976 }
+  - { slug: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025, name: "Agents of S.H.I.E.L.D.", bggId: 430260 }
+  - { slug: marvel-champions-the-card-game-black-panther-hero-pack-2025, name: "Black Panther Hero Pack", bggId: 438671 }
+  - { slug: marvel-champions-the-card-game-civil-war-2025, name: "Civil War", bggId: 448997 }
+  - { slug: marvel-champions-the-card-game-falcon-hero-pack-2025, name: "Falcon Hero Pack", bggId: 446592 }
+  - { slug: marvel-champions-the-card-game-silk-hero-pack-2025, name: "Silk Hero Pack", bggId: 439508 }
+  - { slug: marvel-champions-the-card-game-synthezoid-smackdown-scenario-pack-2025, name: "Synthezoid Smackdown Scenario Pack", bggId: 453128 }
+  - { slug: marvel-champions-the-card-game-trickster-takeover-scenario-pack-2025, name: "Trickster Takeover Scenario Pack", bggId: 447650 }
+  - { slug: marvel-champions-the-card-game-winter-soldier-hero-pack-2025, name: "Winter Soldier Hero Pack", bggId: 446593 }
+  - { slug: marvel-champions-the-card-game-elektra-2026, name: "Elektra", bggId: 479509 }
+  - { slug: marvel-champions-the-card-game-fear-no-evil-expansion-2026, name: "Fear No Evil Expansion", bggId: 469660 }
+  - { slug: marvel-champions-the-card-game-hercules-hero-pack-2026, name: "Hercules Hero Pack", bggId: 463072 }
+  - { slug: marvel-champions-the-card-game-iron-fist-2026, name: "Iron Fist", bggId: 479510 }
+  - { slug: marvel-champions-the-card-game-jessica-jones-hero-pack-2026, name: "Jessica Jones Hero Pack", bggId: 473916 }
+  - { slug: marvel-champions-the-card-game-luke-cage-hero-pack-2026, name: "Luke Cage Hero Pack", bggId: 473963 }
+  - { slug: marvel-champions-the-card-game-shadowland-scenario-pack-2026, name: "Shadowland Scenario Pack", bggId: 477376 }
+  - { slug: marvel-champions-the-card-game-wonder-man-hero-pack-2026, name: "Wonder Man Hero Pack", bggId: 463073 }

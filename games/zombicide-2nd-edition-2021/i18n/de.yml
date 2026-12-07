@@ -1,0 +1,235 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Zombicide 2. Edition"
+description: >
+  Ein kooperatives Zombie-Überlebensspiel: 1 bis 6 Personen führen ein Team von Überlebenden durch eine Mission in
+  einer modularen Stadt, durchsuchen Gebäude nach Waffen, erledigen Zombies und erfüllen Ziele, während immer größere
+  Horden auftauchen, je mehr Adrenalin die Überlebenden sammeln. Alle gewinnen oder verlieren gemeinsam. Von Raphaël
+  Guiton, Jean-Baptiste Lullien und Nicolas Raoult (CMON, 2021).
+expansions:
+  zombicide-2nd-edition-washington-zc-2021: "Zombicide 2. Edition: Washington Z.C."
+  zombicide-2nd-edition-fort-hendrix-2021: "Zombicide 2. Edition: Fort Hendrix"
+  zombicide-2nd-edition-rio-z-janeiro-2023: "Zombicide 2. Edition: Rio Z Janeiro"
+
+setup:
+  pools:
+    game-type:
+      core-mission: { name: Mission aus dem Grundspiel, description: "Eine Einzelmission aus dem Grundregelheft (M0, das Tutorial, bis M25). Scheidet ein Überlebender aus, ist das Spiel verloren." }
+      infected-state: { name: "Kampagne: Infected State", description: "Die Kampagne aus 10 Missionen von Washington Z.C., der Reihe nach gespielt, mit den fortgeschrittenen und den Kampagnenregeln." }
+      star-spangled-banner: { name: "Kampagne: Star-Spangled Banner", description: "Die Kampagne aus 10 Missionen von Fort Hendrix, der Reihe nach gespielt, mit Schützen-Schlurfern und Penny als Begleiterin." }
+      carnaval-of-the-dead: { name: "Kampagne: Carnaval of the Dead", description: "Die Kampagne aus 10 Missionen von Rio Z Janeiro, der Reihe nach gespielt, mit Wundkarten, engen Zonen und dünnen Wänden." }
+  steps:
+    game-type: { title: Spielart, text: "Eine Einzelmission aus dem Grundspiel spielen oder eine Mission einer Erweiterungskampagne?" }
+    mission:
+      title: Mission
+      text: >
+        Wählt eine Mission aus dem Grundregelheft. Neue Spielende beginnen am besten mit **M0 – Zombicide Life**, dem
+        Tutorial. Das Missionsblatt nennt Spielplanteile, Karte, Ziele und Sonderregeln.
+    campaign-mission:
+      title: Kampagnenmission
+      text: >
+        Spielt die Missionen der Kampagne **der Reihe nach**, beginnend mit M1. Nehmt das Zielkarten-Set der Mission
+        (jede Karte zeigt die Nummer ihres Spielplanteils) und legt dessen Notizen ungelesen verdeckt neben den Plan.
+        Zielkarten ersetzen die Zielmarker; Kisten mit epischen Waffen bleiben Marker.
+    campaign-sheets:
+      title: Kampagnenbögen
+      text: >
+        Jeder Überlebende erhält einen Kampagnenbogen (erste Mission) oder behält seinen: KEP, Kampagnenfertigkeiten,
+        Bonusaktionen, behaltene Ausrüstung und Errungenschaften bleiben erhalten. Ein toter Überlebender darf in
+        dieser Kampagne nicht mehr gewählt werden.
+    tiles: { title: Spielplanteile, text: "Legt die Spielplanteile der Mission wie auf ihrer Karte gezeigt aus." }
+    map:
+      title: Material auf dem Plan
+      text: >
+        Platziert laut Missionskarte die Zombie-Spawnmarker (einschließlich des **Start-Spawns**), die Zielmarker und
+        die Kisten mit epischen Waffen auf ihren aufgedruckten Plätzen, eventuelle Tür-, Auto-, Ausgangs- und
+        Lärmmarker sowie die abgebildeten Zombies. Geschlossene Türen sind auf die Spielplanteile gedruckt. Legt die
+        übrigen Zombie-Miniaturen und die Lärmmarker neben den Plan.
+    survivors:
+      title: Überlebende
+      text: >
+        Wählt die Überlebenden und verteilt sie auf die Spielenden: Eine Standardpartie nutzt **6 Überlebende**, man
+        kann also mehrere führen (solo führt man das ganze Team). Setzt euch in beliebiger Reihenfolge: Alle spielen im
+        selben Team.
+    dashboards:
+      title: Tableaus
+      text: >
+        Für jeden Überlebenden: ein Tableau mit seiner Ausweiskarte, ein farbiger Ring an seiner Miniatur und 5 Marker
+        dieser Farbe. Stellt den Pfeil der Gefahrenleiste auf **0** im blauen Bereich, legt einen Marker auf die
+        Wundleiste (Gesundheit), einen auf die erste (blaue) Fertigkeit und 3 in die Vorratsfelder.
+    decks:
+      title: Stapel
+      text: >
+        Mischt jeden Stapel verdeckt neben dem Plan: **Startausrüstung** (graue Rückseite), **Ausrüstung** (blau),
+        **Epische Waffen** (rot), **Zombies** (gelb) und **Monstrositäten**. Legt die Auto-Übersichtskarte gut
+        sichtbar für alle aus.
+    decks-infected-state:
+      title: Stapel
+      text: >
+        Nutzt statt der Grundspielstapel die **fortgeschrittenen** Stapel Startausrüstung, Ausrüstung und Epische
+        Waffen aus Washington Z.C., dazu den **Secret-Service**-Stapel (gezogen beim Durchsuchen einer Secret-Service-
+        Zone oder der Zone eines Humvees). Mischt sie mit den **Zombie**- und **Monstrositäten**-Stapeln des
+        Grundspiels. Haltet die Alles-oder-nichts-Würfel und die Lichtkegelmarker bereit.
+    decks-star-spangled-banner:
+      title: Stapel
+      text: >
+        Nutzt statt der Grundspielstapel die **fortgeschrittenen** Stapel Startausrüstung, Ausrüstung und Epische
+        Waffen aus Fort Hendrix, dazu den **Militär**-Stapel (gezogen beim Durchsuchen auf einem Militär-Spielplanteil).
+        Ersetzt die Zombiekarten des Grundspiels (#001–#040) durch die **Zombiekarten von Fort Hendrix (#041–#080)**
+        für die Schützen-Schlurfer. Mischt sie mit dem Monstrositäten-Stapel. Haltet die Alles-oder-nichts-Würfel, die
+        Schützen-Schlurfer und die Lichtkegelmarker bereit.
+    decks-carnaval-of-the-dead:
+      title: Stapel
+      text: >
+        Nutzt statt der Grundspielstapel die **fortgeschrittenen** Stapel Startausrüstung, Ausrüstung und Epische
+        Waffen aus Rio Z Janeiro. Mischt sie mit den **Zombie**- und **Monstrositäten**-Stapeln des Grundspiels und dem
+        **Wund**-Stapel. Haltet die Alles-oder-nichts-Würfel bereit.
+    options-washington-zc:
+      title: Optionen aus Washington Z.C.
+      text: >
+        Optional in einer Grundspielmission: Nutzt die fortgeschrittenen Stapel aus Washington Z.C. (Regeln für Alles
+        oder nichts und Behalten), spielt mit den **Uhr- und Nachtregeln** (die Uhr startet zur echten Uhrzeit) oder
+        fügt den **Humvee** hinzu, um den Secret-Service-Stapel zu durchsuchen.
+    options-fort-hendrix:
+      title: Optionen aus Fort Hendrix
+      text: >
+        Optional in einer Grundspielmission: Nutzt die fortgeschrittenen Stapel aus Fort Hendrix, ersetzt die
+        Zombiekarten #001–#040 durch **#041–#080**, um Schützen-Schlurfer einzubringen, oder spielt mit den **Uhr- und
+        Nachtregeln**.
+    options-rio-z-janeiro:
+      title: Optionen aus Rio Z Janeiro
+      text: >
+        Optional in einer Grundspielmission: Nutzt die fortgeschrittenen Stapel aus Rio Z Janeiro oder mischt den
+        **Wund**-Stapel (für jede erlittene Wunde wird eine Karte gezogen).
+    starting-equipment:
+      title: Startausrüstung
+      text: >
+        Verteilt alle Startausrüstungskarten zufällig und so gleichmäßig wie möglich auf die Überlebenden (die
+        Spielenden entscheiden, wer übrige Karten bekommt). Jeder Überlebende legt sie in Hand- oder Rucksackfelder.
+    kept-equipment:
+      title: Behaltene Ausrüstung
+      text: >
+        Die Überlebenden nehmen außerdem die aus der vorigen Mission behaltene Ausrüstung (auf ihrem Kampagnenbogen
+        notiert) und ordnen ihr Inventar frei.
+    penny:
+      title: Penny
+      text: >
+        Das Team beginnt jede Mission mit **Penny** als Begleiterin: Bestimmt gemeinsam ihren Anführer, der ihre
+        Ausweiskarte nimmt, und stellt ihre Miniatur neben seine. Stirbt Penny, ist die Kampagne verloren.
+    placement: { title: Startzone, text: "Stellt die Miniaturen der Überlebenden in die auf der Missionskarte gezeigte(n) Startzone(n)." }
+    first-player:
+      title: Startspieler
+      text: Wer einen Überlebenden mit der **Feueraxt** hat, nimmt den Startspielermarker und beginnt.
+    first-player-clock:
+      title: Startspieler und Uhr
+      text: >
+        Wer einen Überlebenden mit der **Feueraxt** hat, nimmt die **Uhr**, eingestellt auf die Startzeit der Mission:
+        Sie dient als Startspielermarker. Von 19 bis 6 Uhr gelten die Nachtregeln.
+
+play:
+  turn:
+    player-phase:
+      title: Spielerphase
+      text: >
+        Ab dem Startspieler im Uhrzeigersinn aktiviert jede Person **alle** ihre Überlebenden nacheinander, in
+        beliebiger Reihenfolge. Ein Überlebender hat **3 Aktionen** (4 ab Gefahrenstufe Gelb) plus freie Aktionen
+        aus Fertigkeiten.
+    light-beams:
+      title: Lichtkegel (Nacht)
+      text: >
+        Direkt vor der Zombiephase erhält jeder Zombie mit Sichtlinie auf einen Lichtkegel eine zusätzliche
+        Aktivierung (höchstens eine pro Runde).
+    zombie-pull:
+      title: Zombie-Zerren
+      text: >
+        Vor jeder Zombie-Aktivierung zerrt jeder Zombie neben einer engen Zone einen Überlebenden daraus in seine eigene
+        Zone (die Spielenden wählen die Reihenfolge). Das ist keine Aktion.
+    activation:
+      title: "Zombiephase: Aktivierung"
+      text: >
+        Jeder Zombie nutzt 1 Aktion: Zombies in einer Zone mit Überlebenden **greifen an** (je 1 Wunde, von den
+        Spielenden verteilt), die übrigen **bewegen** sich 1 Zone auf die lauteste Zone mit sichtbaren Überlebenden zu,
+        sonst auf die lauteste Zone. Erst alle Angriffe, dann alle Bewegungen. Läufer handeln danach ein zweites Mal.
+    spawn:
+      title: "Zombiephase: Spawn"
+      text: >
+        Zieht für jede aktive Spawnzone eine Zombiekarte, beginnend beim **Start-Spawn** und dann im Uhrzeigersinn.
+        Lest die Zeile der **höchsten Gefahrenstufe** unter den Überlebenden.
+    end-phase:
+      title: Endphase
+      text: >
+        Entfernt alle Lärmmarker (jeder Überlebende zählt weiterhin als 1 Lärm). Waffen mit Nachladen werden
+        nachgeladen. Der Startspieler gibt den Startspielermarker nach links weiter.
+    clock:
+      title: Uhr
+      text: >
+        Mit der Uhr: Stellt sie 1 Stunde vor, bevor ihr sie weitergebt. Tag: 7–18 Uhr. Nacht: 19–6 Uhr (Zombies sehen
+        nur Reichweite 0, Überlebende Reichweite 0–1, Fernkampfangriffe treffen nur bei einer 6).
+  actions:
+    move:
+      title: Bewegen
+      tag: Aktion
+      text: >
+        Zieht in eine angrenzende Zone (nicht diagonal, nicht durch Wände oder geschlossene Türen). Zahlt 1 Aktion
+        mehr pro Zombie in der Zone, die ihr verlasst. Das Betreten einer Zone mit Zombies beendet die Bewegung.
+    search:
+      title: Durchsuchen
+      tag: "1× pro Zug"
+      text: "In einer Gebäudezone ohne Zombies: Zieht eine Ausrüstungskarte und behaltet sie (kostenlos umordnen) oder werft sie ab."
+    open-door:
+      title: Tür öffnen
+      tag: Aktion
+      text: >
+        Mit türöffnender Ausrüstung öffnet ihr eine Tür eurer Zone, ohne Wurf. Wird ein Gebäude zum ersten Mal
+        geöffnet, erscheinen Zombies in jeder seiner **dunklen Zonen** (je eine Zombiekarte). Laute Ausrüstung erzeugt
+        einen Lärmmarker.
+    trade:
+      title: Umordnen / Tauschen
+      tag: Aktion
+      text: Ordnet euer Inventar um und tauscht Karten mit einem anderen Überlebenden in eurer Zone.
+    melee:
+      title: Nahkampfaktion
+      tag: Kampf
+      text: >
+        Greift Zombies in eurer Zone mit einer Nahkampfwaffe in der Hand an. Jeder Würfel ab dem Genauigkeitswert
+        trifft; ihr verteilt die Treffer frei. Kein Eigenbeschuss.
+    ranged:
+      title: Fernkampfaktion
+      tag: Kampf
+      text: >
+        Schießt mit einer Fernkampfwaffe in der Hand auf eine Zone in Reichweite und Sichtlinie. Treffer folgen der
+        **Zielpriorität**: Brute / Monstrosität → Schlurfer → Läufer. Fehlschüsse treffen Überlebende in der Zielzone
+        (Eigenbeschuss).
+    all-out:
+      title: Alles oder nichts
+      tag: Kampf
+      text: >
+        Vor einer Kampfaktion mit einer Waffe mit Alles-oder-nichts-Wert dürft ihr so viele Alles-oder-nichts-Würfel
+        hinzufügen. Zeigt einer davon einen Bruch, wird die Waffe nach der Aktion abgeworfen (eine Waffe pro Bruch bei
+        Beidhändig). Alles-oder-nichts-Würfel werden nie neu geworfen.
+    objective:
+      title: Ziel nehmen
+      tag: Aktion
+      text: >
+        Nehmt oder aktiviert ein Ziel (oder eine Kiste mit epischer Waffe) in eurer Zone. Ein Zielmarker bringt **5 AP**,
+        sofern die Mission nichts anderes sagt; eine Kiste gibt eine zufällige epische Waffe.
+    make-noise: { title: Lärm machen, tag: Aktion, text: Legt einen Lärmmarker in eure Zone, um Zombies anzulocken. }
+    car:
+      title: Autoaktionen
+      tag: Aktion
+      text: >
+        In der Zone eines Autos: einsteigen (ohne Zombies in der Zone) oder aussteigen, den Platz wechseln oder fahren,
+        wenn die Mission es erlaubt (langsam: 1 Zone; schnell: 2 Zonen mit einem Autoangriff in jeder Zone mit Zombies).
+        Polizeiautos können nach Waffen durchsucht werden.
+    flashlight:
+      title: Taschenlampe an / aus
+      tag: Nacht
+      text: >
+        Schaltet eine Taschenlampe an (oder aus), um einen Lichtkegel über eure Zone und eine angrenzende zu legen:
+        normale Sichtlinie und Genauigkeit dort, aber Zombies, die ihn sehen, erhalten eine zusätzliche Aktivierung.
+    thin-wall:
+      title: Dünne Wand durchbrechen
+      tag: Aktion
+      text: >
+        Mit türöffnender Ausrüstung zerstört ihr eine dünne Wand (eine pro Spielplanteil): Sie wird zur Öffnung. Zählt
+        für Lärm wie das Öffnen einer Tür.
+    do-nothing: { title: Nichts tun, tag: Aktion, text: "Beendet die Aktivierung dieses Überlebenden; übrige Aktionen verfallen." }

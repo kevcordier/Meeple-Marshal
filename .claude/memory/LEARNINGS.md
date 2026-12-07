@@ -367,3 +367,11 @@
 - Fix: anchor the scalar, not the mapping: `text: &x >` on the first option, then `{ label: Rabbit, text: *x }`.
 - Lesson: never use `<<:` merge keys in game files (no error, the keys are just dropped); after writing translations,
   compare the served texts with the English ones to catch silently untranslated entries.
+
+### LRN-048 — Own port, own kill for the validation API ([BLK-056](BLOCKERS.md))
+- Fix: run the validation API on a port nobody else uses (e.g. 3988) and stop it with
+  `kill $(lsof -ti tcp:<port> -sTCP:LISTEN)` instead of `pkill -f`.
+- Lesson: several sessions may validate games at once from the same checkout; the skill's fixed port 3999 and
+  `pkill -f "node apps/api/dist/main"` make them kill and answer for each other (see also BLK-045).
+- Skill updated: `.claude/skills/add-game/SKILL.md` step 5 now picks a random port (4000–4999), checks it is free and
+  stops the server with `kill $(lsof -ti tcp:<port> -sTCP:LISTEN)`.

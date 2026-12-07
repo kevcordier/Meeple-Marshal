@@ -1,0 +1,5 @@
+steps:
+  seating: { title: Teams bilden, text: "Bildet Teams zu zweit. Setzt euch eurem Partner **gegenüber**, nie daneben." }
+  team-deal-4: { title: Karten austeilen, text: "Teilt **alle Karten** verdeckt aus: je **9 Karten**. Keine Karte kommt in die Tischmitte." }
+  team-deal-6: { title: Karten austeilen, text: "Teilt **alle Karten** verdeckt aus: je **6 Karten**. Keine Karte kommt in die Tischmitte." }
+  swap: { title: Mit dem Partner tauschen, text: "Nach dem Sortieren darf jedes Team eine Karte tauschen: Beide Partner wählen geheim eine Karte, tauschen sie gleichzeitig verdeckt und stecken die neue Karte an die richtige Stelle ihrer Hand. Alle Teams tauschen gleichzeitig. Ab jetzt ist das Tauschen die einzige erlaubte Kommunikation zwischen Partnern." }

@@ -49,15 +49,6 @@ setup:
     coffee:
       title: Reserva de café
       text: Dejad las fichas de Café como reserva junto al tablero (no encima).
-score:
-  categories:
-    landed:
-      label: Aterrizaje seguro
-      hint: >
-        1 si habéis aterrizado sin problemas (sin tráfico, flaps y tren en verde, Eje horizontal, velocidad
-        inferior al marcador de frenos), 0 si os estrellasteis o perdisteis por otra regla.
-  tiebreakRule: >
-    Sky Team es cooperativo: ambos pilotos comparten el mismo resultado, no hay empate que resolver.
 play:
   turn:
     briefing:

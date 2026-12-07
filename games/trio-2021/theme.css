@@ -1,0 +1,6 @@
+[data-game='trio-2021'] {
+  --game-accent: #6b1d5c;           /* box-art plum */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #fdf4e3;          /* cream card background */
+  --game-font-title: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif;
+}

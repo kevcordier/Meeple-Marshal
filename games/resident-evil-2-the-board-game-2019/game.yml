@@ -1,0 +1,28 @@
+name: "Resident Evil 2: The Board Game"
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 233896
+players: { min: 1, max: 4 }
+duration: { min: 90, max: 120 }
+age: 14
+solo: true           # fully cooperative, official solo play mode (one character). Enemies run on the core rules (no automa)
+complexity: medium   # BGG weight 2.38
+melodiceUrl: null
+description: >
+  A cooperative survival horror game: 1 to 4 players guide Leon, Claire, Ada and Kendo through an overrun Raccoon
+  City, scavenging weapons and herbs, slipping past Zombies and Lickers, and racing the tension deck before the
+  undead take over. Everyone wins or loses together. By Mat Hart, Richard Loxam and Sherwin Matthews (Steamforged
+  Games, 2019).
+# Facts from the BGG XML API (thing 233896). Publishers: original publisher only.
+# Rules source: rulespal.com/resident-evil-2-the-board-game/rulebook (core rulebook). The Scenario Booklet
+# (scenarios 2A onwards: maps, encounter tables, special rules) is not reproduced.
+# Expansions declared only, without content (no rulebook source available yet): B-Files, Malformations of G.
+# Left out: 4th Survivor, Giant Alligator, Murder from Above, Retro Pack, Survival Horror, B-Files of G and accessories.
+released: 2019
+designers: [Mat Hart, Richard Loxam, Sherwin Matthews]
+artists: [Gunship Revolution, Thomas Lishman]
+publishers: [Steamforged Games Ltd.]
+tags: [cooperative, solo, horror, dice, adventure, campaign]
+relations: []
+expansions:
+  - { slug: resident-evil-2-the-board-game-b-files-expansion-2018, name: "Resident Evil 2: The Board Game – B-Files Expansion", bggId: 269768 }
+  - { slug: resident-evil-2-the-board-game-malformations-of-g-2018, name: "Resident Evil 2: The Board Game – Malformations of G", bggId: 240017 }

@@ -1,0 +1,6 @@
+[data-game='marvel-champions-the-card-game-2019'] {
+  --game-accent: #8a0d14;           /* comic-book red of the box */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f7f2ea;          /* newsprint */
+  --game-font-title: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+}

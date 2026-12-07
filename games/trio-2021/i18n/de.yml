@@ -1,0 +1,38 @@
+# German translation. Mode names (Einfach / Scharf) are descriptive, pending the official German terms.
+name: Trio
+description: >
+  Ein schnelles Kartenspiel um Gedächtnis und Deduktion: Deckt in eurem Zug
+  nacheinander Karten aus der Tischmitte oder vom niedrigsten bzw. höchsten
+  Ende einer Hand auf und hört auf, sobald zwei Zahlen verschieden sind. Wer
+  zuerst drei Trios oder das Trio der 7en sammelt, gewinnt. Von Kaya Miyano (Mob+, 2021).
+setup:
+  pools:
+    game-mode:
+      simple: { name: Einfacher Modus, description: "Gewinnt mit 3 beliebigen Trios oder dem Trio der 7en. Empfohlen für die erste Partie." }
+      spicy: { name: Scharfer Modus, description: "Gewinnt mit 2 verbundenen Trios oder dem Trio der 7en." }
+    play-style:
+      individual: { name: Jeder für sich }
+      teams: { name: Teamspiel, description: "Teams aus 2 Partnern, die Karten tauschen dürfen." }
+  steps:
+    mode: { title: Spielmodus, text: "Wählt den einfachen oder den scharfen Modus. Es ändert sich nur die Siegbedingung." }
+    teams-4: { title: Teamspiel, text: "Zu viert könnt ihr in 2 Teams zu je 2 spielen." }
+    teams-6: { title: Teamspiel, text: "Zu sechst könnt ihr in 3 Teams zu je 2 spielen." }
+    shuffle: { title: Karten mischen, text: "Mischt die **36 Karten** (je drei der Zahlen 1 bis 12). Unabhängig von der Spielerzahl werden alle Karten verwendet." }
+    deal-3: { title: Karten austeilen, text: "Teilt jedem **9 Karten** verdeckt aus. Legt die **9** übrigen verdeckt nebeneinander in die Tischmitte." }
+    deal-4: { title: Karten austeilen, text: "Teilt jedem **7 Karten** verdeckt aus. Legt die **8** übrigen verdeckt nebeneinander in die Tischmitte." }
+    deal-5: { title: Karten austeilen, text: "Teilt jedem **6 Karten** verdeckt aus. Legt die **6** übrigen verdeckt nebeneinander in die Tischmitte." }
+    deal-6: { title: Karten austeilen, text: "Teilt jedem **5 Karten** verdeckt aus. Legt die **6** übrigen verdeckt nebeneinander in die Tischmitte." }
+    sort: { title: Hand sortieren, text: "Nehmt eure Karten auf und sortiert sie aufsteigend, ohne sie zu zeigen. Behaltet diese Reihenfolge die ganze Partie: Nur die beiden Enden einer Hand dürfen aufgedeckt werden." }
+    first-player: { title: Startspieler, text: "Wer zuletzt Avocado gegessen hat, beginnt; danach geht es im Uhrzeigersinn weiter." }
+play:
+  turn:
+    reveal: { title: Karten einzeln aufdecken, text: "Deckt eine Karte für alle sichtbar auf, dann die nächste und so weiter. Jede Karte stammt aus der Tischmitte oder vom niedrigsten bzw. höchsten Ende einer Hand (deiner oder der eines Gegners)." }
+    mismatch: { title: Zwei verschiedene Zahlen, text: "Sobald eine aufgedeckte Zahl von der vorherigen abweicht, endet dein Zug. Alle aufgedeckten Karten kommen zurück: verdeckt in die Mitte oder in die Hand ihres Besitzers." }
+    trio: { title: Drei gleiche, text: "Drei gleiche Zahlen bilden ein Trio: Nimm die 3 Karten und lege sie offen vor dir ab. Dein Zug endet." }
+    win: { title: Sofortiger Sieg, text: "**Einfacher Modus**: 3 beliebige Trios. **Scharfer Modus**: 2 verbundene Trios (Summe oder Differenz 7, in den Kartenecken angegeben). In beiden Modi gewinnt das **Trio der 7en** sofort." }
+    team-swap: { title: Teamspiel – Tausch, text: "Nur im Teamspiel (4 oder 6 Personen): Partner teilen ihre Trios. Jedes Mal, wenn ein Team ein Trio gewinnt, darf jedes andere Team erneut eine Karte verdeckt tauschen." }
+  actions:
+    middle: { title: Karte aus der Mitte, text: "Deckt eine beliebige verdeckte Karte in der Tischmitte auf." }
+    ask-lowest: { title: Niedrigste verlangen, text: "Bitte einen Gegner, die niedrigste Karte seiner Hand aufzudecken. Du darfst denselben Spieler erneut nach der nächsten fragen." }
+    ask-highest: { title: Höchste verlangen, text: "Bitte einen Gegner, die höchste Karte seiner Hand aufzudecken. Du darfst denselben Spieler erneut nach der nächsten fragen." }
+    own-hand: { title: Aus der eigenen Hand, text: "Decke deine eigene niedrigste oder höchste Karte auf – nie eine aus der Mitte deiner Hand. Mit leerer Hand spielst du trotzdem mit der Tischmitte und den gegnerischen Händen." }

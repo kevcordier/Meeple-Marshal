@@ -1,0 +1,249 @@
+pools:
+  heroes:
+    - { id: spider-man, name: "Spider-Man (Peter Parker)", description: "Pre-built deck: Justice." }
+    - { id: captain-marvel, name: "Captain Marvel", description: "Pre-built deck: Leadership." }
+    - { id: she-hulk, name: "She-Hulk", description: "Pre-built deck: Aggression." }
+    - { id: iron-man, name: "Iron Man", description: "Pre-built deck: Aggression." }
+    - { id: black-panther, name: "Black Panther (T'Challa)", description: "Pre-built deck: Protection." }
+    - { id: captain-america, name: "Captain America", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-captain-america-hero-pack-2019 }
+    - { id: ms-marvel, name: "Ms. Marvel", expansion: marvel-champions-the-card-game-ms-marvel-hero-pack-2019 }
+    - { id: thor, name: "Thor", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-thor-hero-pack-2020 }
+    - { id: black-widow, name: "Black Widow", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-black-widow-hero-pack-2020 }
+    - { id: doctor-strange, name: "Doctor Strange", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-doctor-strange-hero-pack-2020 }
+    - { id: hulk, name: "Hulk", expansion: marvel-champions-the-card-game-hulk-hero-pack-2020 }
+    - { id: hawkeye, name: "Hawkeye", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: spider-woman, name: "Spider-Woman", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: ant-man, name: "Ant-Man", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-ant-man-hero-pack-2020 }
+    - { id: wasp, name: "Wasp", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-wasp-hero-pack-2021 }
+    - { id: quicksilver, name: "Quicksilver", expansion: marvel-champions-the-card-game-quicksilver-hero-pack-2021 }
+    - { id: scarlet-witch, name: "Scarlet Witch", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-scarlet-witch-hero-pack-2021 }
+    - { id: rocket-raccoon, name: "Rocket Raccoon", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: groot, name: "Groot", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: star-lord, name: "Star-Lord", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-star-lord-hero-pack-2021 }
+    - { id: gamora, name: "Gamora", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-gamora-hero-pack-2021 }
+    - { id: drax, name: "Drax", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-drax-hero-pack-2021 }
+    - { id: venom, name: "Venom", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-venom-hero-pack-2021 }
+    - { id: adam-warlock, name: "Adam Warlock", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: spectrum, name: "Spectrum", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: nebula, name: "Nebula", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-nebula-hero-pack-2021 }
+    - { id: war-machine, name: "War Machine", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-war-machine-hero-pack-2021 }
+    - { id: valkyrie, name: "Valkyrie", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-valkyrie-hero-pack-2021 }
+    - { id: vision, name: "Vision", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-the-vision-hero-pack-2022 }
+    - { id: ghost-spider, name: "Ghost-Spider", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: spider-man-miles-morales, name: "Spider-Man (Miles Morales)", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: nova, name: "Nova", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-nova-hero-pack-2022 }
+    - { id: ironheart, name: "Ironheart", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-ironheart-hero-pack-2022 }
+    - { id: spider-ham, name: "Spider-Ham", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-spider-ham-hero-pack-2022 }
+    - { id: sp-dr, name: "SP//dr", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-sp-dr-hero-pack-2022 }
+    - { id: colossus, name: "Colossus", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: shadowcat, name: "Shadowcat", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: cyclops, name: "Cyclops", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-cyclops-hero-pack-2022 }
+    - { id: phoenix, name: "Phoenix", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-phoenix-hero-pack-2022 }
+    - { id: wolverine, name: "Wolverine", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-wolverine-hero-pack-2022 }
+    - { id: storm, name: "Storm", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-storm-hero-pack-2022 }
+    - { id: gambit, name: "Gambit", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-gambit-hero-pack-2023 }
+    - { id: rogue, name: "Rogue", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-rogue-hero-pack-2023 }
+    - { id: cable, name: "Cable", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: domino, name: "Domino", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: psylocke, name: "Psylocke", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-psylocke-hero-pack-2023 }
+    - { id: angel, name: "Angel", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-angel-hero-pack-2023 }
+    - { id: x-23, name: "X-23", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-x-23-hero-pack-2023 }
+    - { id: deadpool, name: "Deadpool", description: "Pre-built deck: 'Pool.", expansion: marvel-champions-the-card-game-deadpool-hero-pack-2023 }
+    - { id: bishop, name: "Bishop", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: magik, name: "Magik", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: iceman, name: "Iceman", expansion: marvel-champions-the-card-game-iceman-hero-pack-2024 }
+    - { id: jubilee, name: "Jubilee", expansion: marvel-champions-the-card-game-jubilee-hero-pack-2024 }
+    - { id: nightcrawler, name: "Nightcrawler", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-nightcrawler-hero-pack-2024 }
+    - { id: magneto, name: "Magneto", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-magneto-hero-pack-2024 }
+    - { id: maria-hill, name: "Maria Hill", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: nick-fury, name: "Nick Fury", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: black-panther-shuri, name: "Black Panther (Shuri)", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-black-panther-hero-pack-2025 }
+    - { id: silk, name: "Silk", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-silk-hero-pack-2025 }
+    - { id: falcon, name: "Falcon", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-falcon-hero-pack-2025 }
+    - { id: winter-soldier, name: "Winter Soldier", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-winter-soldier-hero-pack-2025 }
+    - { id: tigra, name: "Tigra", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: hulkling, name: "Hulkling", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: hercules, name: "Hercules", description: "Pre-built deck: Leadership.", expansion: marvel-champions-the-card-game-hercules-hero-pack-2026 }
+    - { id: wonder-man, name: "Wonder Man", description: "Pre-built deck: Justice.", expansion: marvel-champions-the-card-game-wonder-man-hero-pack-2026 }
+    - { id: daredevil, name: "Daredevil", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: echo, name: "Echo", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: jessica-jones, name: "Jessica Jones", expansion: marvel-champions-the-card-game-jessica-jones-hero-pack-2026 }
+    - { id: luke-cage, name: "Luke Cage", expansion: marvel-champions-the-card-game-luke-cage-hero-pack-2026 }
+    - { id: elektra, name: "Elektra", description: "Pre-built deck: Aggression.", expansion: marvel-champions-the-card-game-elektra-2026 }
+    - { id: iron-fist, name: "Iron Fist", description: "Pre-built deck: Protection.", expansion: marvel-champions-the-card-game-iron-fist-2026 }
+  scenarios:
+    - { id: rhino, name: "Rhino", description: "Recommended for a first game (modular set: Bomb Scare)." }
+    - { id: klaw, name: "Klaw", description: "Recommended modular set: Masters of Evil." }
+    - { id: ultron, name: "Ultron", description: "Recommended modular set: Under Attack." }
+    - { id: risky-business, name: "Risky Business (Norman Osborn)", description: "Recommended modular set: Power Drain.", expansion: marvel-champions-the-card-game-the-green-goblin-scenario-pack-2019 }
+    - { id: mutagen-formula, name: "Mutagen Formula (Green Goblin)", description: "Recommended modular set: Goblin Gimmicks.", expansion: marvel-champions-the-card-game-the-green-goblin-scenario-pack-2019 }
+    - { id: wrecking-crew, name: "The Wrecking Crew", description: "Four villains at once (Wrecker, Thunderball, Piledriver, Bulldozer), each with its own deck and side scheme.", expansion: marvel-champions-the-card-game-the-wrecking-crew-scenario-pack-2020 }
+    - { id: crossbones, name: "Crossbones", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: absorbing-man, name: "Absorbing Man", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: taskmaster, name: "Taskmaster", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: zola, name: "Zola", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: red-skull, name: "Red Skull", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-the-rise-of-red-skull-2020 }
+    - { id: kang, name: "Kang", expansion: marvel-champions-the-card-game-the-once-and-future-kang-scenario-pack-2020 }
+    - { id: brotherhood-of-badoon, name: "Brotherhood of Badoon (Drang)", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: infiltrate-the-museum, name: "Infiltrate the Museum (Collector)", description: "The Collector, first scenario: infiltrate the museum.", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: escape-the-museum, name: "Escape the Museum (Collector)", description: "The Collector, second scenario: escape the museum.", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: nebula-villain, name: "Nebula", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: ronan, name: "Ronan the Accuser", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021 }
+    - { id: ebony-maw, name: "Ebony Maw", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: tower-defense, name: "Tower Defense", description: "Two villains at once: Proxima Midnight and Corvus Glaive.", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: thanos, name: "Thanos", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: hela, name: "Hela", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: loki, name: "Loki", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-the-mad-titan-s-shadow-2021 }
+    - { id: the-hood, name: "The Hood", expansion: marvel-champions-the-card-game-the-hood-scenario-pack-2021 }
+    - { id: sandman, name: "Sandman", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: venom-villain, name: "Venom", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: mysterio, name: "Mysterio", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: sinister-six, name: "The Sinister Six", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: venom-goblin, name: "Venom Goblin", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-sinister-motives-2022 }
+    - { id: sabretooth, name: "Sabretooth", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: project-wideawake, name: "Project Wideawake (Sentinels)", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: master-mold, name: "Master Mold", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: mansion-attack, name: "Mansion Attack", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: magneto-villain, name: "Magneto", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-mutant-genesis-2022 }
+    - { id: magog, name: "Magog", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-mojomania-scenario-pack-2022 }
+    - { id: spiral, name: "Spiral", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-mojomania-scenario-pack-2022 }
+    - { id: mojo, name: "Mojo", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-mojomania-scenario-pack-2022 }
+    - { id: morlock-siege, name: "Morlock Siege", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: on-the-run, name: "On the Run", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: juggernaut, name: "Juggernaut", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: mister-sinister, name: "Mister Sinister", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: stryfe, name: "Stryfe", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-next-evolution-2023 }
+    - { id: unus, name: "Unus", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: four-horsemen, name: "Four Horsemen", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: apocalypse, name: "Apocalypse", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: dark-beast, name: "Dark Beast", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: en-sabah-nur, name: "En Sabah Nur", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-age-of-apocalypse-2024 }
+    - { id: black-widow-villain, name: "Black Widow", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: batroc, name: "Batroc", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: modok, name: "M.O.D.O.K.", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: thunderbolts, name: "Thunderbolts", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: baron-zemo, name: "Baron Zemo", description: "Final scenario of the campaign.", expansion: marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025 }
+    - { id: enchantress, name: "Enchantress", expansion: marvel-champions-the-card-game-trickster-takeover-scenario-pack-2025 }
+    - { id: loki-god-of-lies, name: "Loki, God of Lies", description: "Can also be played in Epic Multiplayer mode (see the pack rulebook).", expansion: marvel-champions-the-card-game-trickster-takeover-scenario-pack-2025 }
+    - { id: iron-man-leader, name: "Iron Man (Registration)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: captain-marvel-leader, name: "Captain Marvel (Registration)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: captain-america-leader, name: "Captain America (Resistance)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: spider-woman-leader, name: "Spider-Woman (Resistance)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-civil-war-2025 }
+    - { id: she-hulk-leader, name: "She-Hulk (Registration)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-synthezoid-smackdown-scenario-pack-2025 }
+    - { id: vision-leader, name: "Vision (Resistance)", description: "Heroic leader scenario, customizable (main schemes and modular sets to pick, see the expansion rulebook).", expansion: marvel-champions-the-card-game-synthezoid-smackdown-scenario-pack-2025 }
+    - { id: bullseye, name: "Bullseye", description: "One of Kingpin's underlings: the expansion lets you pair it with one of its scenarios (see the expansion rulebook).", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: electro, name: "Electro", description: "One of Kingpin's underlings: the expansion lets you pair it with one of its scenarios (see the expansion rulebook).", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: hammerhead, name: "Hammerhead", description: "One of Kingpin's underlings: the expansion lets you pair it with one of its scenarios (see the expansion rulebook).", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: purple-man, name: "Purple Man", description: "One of Kingpin's underlings: the expansion lets you pair it with one of its scenarios (see the expansion rulebook).", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: typhoid-mary, name: "Typhoid Mary", description: "One of Kingpin's underlings: the expansion lets you pair it with one of its scenarios (see the expansion rulebook).", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: kingpin, name: "Kingpin", description: "Kingpin's own scenario, not mixed with the other villains.", expansion: marvel-champions-the-card-game-fear-no-evil-expansion-2026 }
+    - { id: shadows-in-the-night, name: "Shadows in the Night", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-shadowland-scenario-pack-2026 }
+    - { id: shadow-labyrinth, name: "Shadow Labyrinth", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-shadowland-scenario-pack-2026 }
+    - { id: heart-of-shadow, name: "Heart of Shadow", description: "Part of the pack's three-scenario mini-campaign.", expansion: marvel-champions-the-card-game-shadowland-scenario-pack-2026 }
+  modes:
+    - { id: standard, name: Standard, description: "Villain stages I and II (core set scenarios), no expert set." }
+    - { id: expert, name: Expert, description: "Expert villain stages (II and III for the core set scenarios) and the expert encounter set." }
+  aspects:
+    - { id: aggression, name: Aggression }
+    - { id: justice, name: Justice }
+    - { id: leadership, name: Leadership }
+    - { id: protection, name: Protection }
+    - { id: pool, name: "'Pool", expansion: marvel-champions-the-card-game-deadpool-hero-pack-2023 }
+
+steps:
+  - id: scenario
+    title: Scenario
+    text: >
+      Choose the villain to face. First game: one or two players with **Spider-Man** and **Captain Marvel**
+      against **Rhino**. Each scenario lists its encounter sets on side 1A of its first main scheme card.
+    choose: { pool: scenarios, count: 1 }
+  - id: mode
+    title: Mode of play
+    text: >
+      **Standard** or **Expert**. Optional, combinable with either: **heroic level X** (deal X more encounter
+      cards to each player in step 3 of every villain phase) and **skirmish** (keep a single version of the
+      villain of your choice and remove the others from the villain deck).
+    choose: { pool: modes, count: 1 }
+  - id: heroes
+    title: Identities
+    text: >
+      Each player chooses one identity (a player may control two, each with its own deck and play area). Put
+      it in front of you **alter-ego side up** and set your hit point dial to the hit points printed at the
+      bottom of the card.
+    choose: { pool: heroes, perPlayer: 1, maxPerPlayer: 2 }
+  - id: aspects
+    title: Aspects
+    text: >
+      Playing the pre-built deck of a hero? Keep its aspect. Building your own deck: every card of your
+      identity's hero set, plus cards of **one aspect** and basic cards, **40 to 50 cards** in all, at most 3
+      copies of a non-unique card by title.
+    choose: { pool: aspects, perPlayer: 1, maxPerPlayer: 2 }
+  - id: solo
+    title: Solo play
+    text: >
+      Play one hero, or two heroes yourself, each with its own deck, hand and hit points: each hero then counts
+      as a player for every rule (villain hit points, encounter cards, first player token).
+    when: { players: { max: 1 } }
+  - id: first-player
+    title: First player
+    text: Choose a first player together and give them the first player token.
+  - id: obligations
+    title: Obligations and nemesis sets
+    text: >
+      For each identity in play, set aside its **obligation** card, then its **nemesis** and the encounter
+      cards of its nemesis set (they only come into play through card effects).
+  - id: player-decks
+    title: Player decks
+    text: Each player shuffles their deck and places it next to their identity.
+  - id: tokens
+    title: Tokens and status cards
+    text: >
+      Make a pool of damage, threat and acceleration tokens and all-purpose counters within reach of everyone,
+      with stacks of **stunned**, **confused** and **tough** status cards.
+  - id: villain
+    title: Villain and main scheme
+    text: >
+      Put the villain deck (only the stages of the chosen mode, in order) and the main scheme deck (1A on top)
+      in the middle of the table. Set the villain's hit point dial to the value on its card, multiplied by the
+      number of players when it shows the "per player" icon.
+  - id: encounter-deck
+    title: Encounter deck
+    text: >
+      Shuffle together the encounter sets listed on main scheme 1A (the villain's set, the **standard** set and
+      the recommended **modular set**, which you may swap for any other modular set) and the obligations set
+      aside earlier.
+  - id: expert-set
+    title: Expert set
+    text: Add the **expert** encounter set to the encounter deck before shuffling it.
+    when: { picked: { mode: [expert] } }
+  - id: setup-cards
+    title: Setup cards
+    text: Search every deck and the set-aside cards for cards with the **Setup** keyword and put them into play.
+  - id: scenario-setup
+    title: Scenario setup
+    text: >
+      Resolve the **Setup** abilities of main scheme 1A, flip it to side 1B and resolve its **When Revealed**
+      abilities, then resolve the villain's Setup and When Revealed abilities.
+  - id: campaign
+    title: Campaign mode
+    text: >
+      Playing a campaign? Resolve the campaign setup listed for this scenario in the expansion's campaign book
+      and use its campaign log: cards removed during a campaign stay removed for the rest of it.
+    when: { expansion: [marvel-champions-the-card-game-the-rise-of-red-skull-2020, marvel-champions-the-card-game-the-galaxy-s-most-wanted-2021, marvel-champions-the-card-game-the-mad-titan-s-shadow-2021, marvel-champions-the-card-game-sinister-motives-2022, marvel-champions-the-card-game-mutant-genesis-2022, marvel-champions-the-card-game-mojomania-scenario-pack-2022, marvel-champions-the-card-game-next-evolution-2023, marvel-champions-the-card-game-age-of-apocalypse-2024, marvel-champions-the-card-game-agents-of-s-h-i-e-l-d-2025, marvel-champions-the-card-game-fear-no-evil-expansion-2026, marvel-champions-the-card-game-shadowland-scenario-pack-2026] }
+  - id: leaders
+    title: Leader scenarios
+    text: >
+      Civil War leaders: follow the expansion rulebook to pick the leader's main scheme and modular sets. Its
+      optional competitive mode has its own rules.
+    when: { expansion: [marvel-champions-the-card-game-civil-war-2025, marvel-champions-the-card-game-synthezoid-smackdown-scenario-pack-2025] }
+  - id: draw
+    title: Opening hand
+    text: Each player draws up to their **hand size**, printed at the bottom of their identity card (alter-ego side).
+  - id: mulligan
+    title: Mulligan
+    text: >
+      Each player may discard any number of cards from their hand, then draw back up to their starting hand
+      size. Do not shuffle the discarded cards back into the deck.
+  - id: player-setup
+    title: Player setup abilities
+    text: Resolve the **Setup** abilities of player cards in play. The game starts with the player phase.

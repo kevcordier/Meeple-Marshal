@@ -1,0 +1,26 @@
+# Odin has no printed score pad: each hand, players score 1 point per card left in hand, until someone reaches 15.
+# One category holds the sum of every hand; the lowest total wins.
+categories:
+  - id: points
+    label: Total points
+    hint: >
+      Sum of all your hands: 1 point per card left in your hand at the end of each hand
+      (an unplayed Grumpy Goat or Thor's Hammer promo card is worth 5).
+tiebreakers: []
+tiebreakRule: >
+  Players tied for the **fewest** points share the victory.
+lowestWins: true
+# Live score tracker on the Play page: one row per hand, totals add up until someone reaches the target (15 by default,
+# 10 or 20 picked in the new-game form) at the end of a hand.
+# shortcut: one number input, because calculator fields cannot depend on an expansion (the promo penalties go in the hint).
+rounds:
+  target: 15
+  targets: [10, 20]
+  category: points
+  calculator:
+    - id: cards-left
+      label: Points this hand
+      hint: >
+        1 per card left in your hand (0 if you emptied it).
+        With the promos, an unplayed Grumpy Goat or Thor's Hammer counts 5 instead of 1.
+      type: number

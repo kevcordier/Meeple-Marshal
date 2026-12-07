@@ -1,0 +1,162 @@
+name: Bomb Busters
+description: >
+  Un jeu coopératif de déduction où l'équipe désamorce une bombe fil après fil. Chacun ne voit que ses propres fils,
+  triés : désignez un fil d'un coéquipier et annoncez sa valeur pour couper une paire identique, mais une erreur fait
+  avancer le détonateur et un fil rouge fait tout exploser. 66 missions de difficulté croissante. De Hisashi Hayashi
+  (Cocktail Games, 2024).
+expansions:
+  bomb-busters-the-pro-kit-2026: "Bomb Busters : Le Kit Pro"
+setup:
+  pools:
+    star-wires:
+      none: { name: Sans fils étoile, description: "Jouez la mission telle qu'imprimée." }
+      expert: { name: Expert, description: "Les fils étoile se jouent comme des fils bleus, mais ne reçoivent jamais de jeton Info." }
+      mega-expert: { name: Méga-expert, description: "Comme Expert, et annoncer une mauvaise valeur sur un fil étoile fait exploser la bombe." }
+  steps:
+    mission:
+      title: Choisir la mission
+      text: >
+        Choisissez une carte Mission. Elles sont de plus en plus difficiles, jouez-les donc dans l'ordre : les
+        missions 1–3 (novice) et 4–7 (intermédiaire) enseignent le jeu, la mission 8 est l'examen final. Réussissez-la
+        pour ouvrir la boîte des missions 9–19.
+    captain:
+      title: Capitaine et personnages
+      text: >
+        Désignez le **Capitaine** au hasard pour votre première mission ; ensuite, le rôle passe à gauche avant
+        chaque nouvelle mission. Le Capitaine prend la carte Personnage Capitaine ; les autres prennent chacun
+        n'importe quelle autre carte Personnage, face visible.
+    mission-card:
+      title: Lire la mission
+      text: >
+        Le Capitaine lit la carte Mission à voix haute (recto : mise en place, verso : règles spéciales), puis la pose
+        côté règles visible en bas à gauche du plateau. Ses règles spéciales priment sur cette mise en place en cas de
+        différence.
+    stands-2:
+      title: Supports
+      text: Chaque joueur prend **2 supports**.
+    stands-3:
+      title: Supports
+      text: Le Capitaine prend **2 supports**, les deux autres joueurs 1 chacun.
+    stands-4-5:
+      title: Supports
+      text: Chaque joueur prend **1 support**.
+    acrylic:
+      title: Fils en acrylique
+      text: >
+        Utilisez les tuiles fil en acrylique à la place de celles en carton. Il n'y a plus de supports : chaque
+        « support » est une rangée de fils posée sur la table devant vous (2 rangées côte à côte là où vous auriez eu
+        2 supports). Mettez les fils jaunes, rouges et étoile de la mission dans un petit sac et mélangez-les dans le
+        grand sac noir.
+    wires:
+      title: Préparer les fils
+      text: >
+        Prenez les **48 fils bleus** (1 à 12, 4 de chaque ; pas dans les missions 1–3). Piochez au hasard le nombre
+        de fils rouges et jaunes indiqué sur la carte Mission, regardez-les et placez les marqueurs rouges / jaunes
+        correspondants sur le plateau, **face vierge visible**. Mélangez tous ces fils face cachée.
+    partial-wires:
+      title: Fils « 1 sur 2 »
+      text: >
+        Quand la carte indique *1 sur 2*, *1 sur 3* ou *2 sur 3* : révélez autant de fils (2 ou 3), placez leurs
+        marqueurs sur le plateau **face « ? » visible**, puis mélangez-les face cachée, ajoutez le nombre indiqué à
+        la pile sans les regarder et écartez le reste, hors jeu, sans le regarder.
+    star-wires-choice:
+      title: Fils étoile
+      text: >
+        Pour corser une mission du jeu de base, ajoutez les 2 fils étoile : le fil une étoile se trie comme un **0**,
+        le fil deux étoiles comme un **13**. Ignorez cette étape pour les missions propres au Kit Pro, qui précisent
+        le rôle des fils étoile.
+    star-wires:
+      title: Ajouter les fils étoile
+      text: >
+        Mélangez les deux fils étoile avec les autres. Ils ne peuvent être coupés qu'ensemble. Retenez le niveau
+        choisi : aucun jeton Info n'est jamais placé devant un fil étoile et, en Méga-expert, une mauvaise valeur
+        annoncée sur l'un d'eux fait exploser la bombe comme un fil rouge.
+    deal:
+      title: Distribuer et trier
+      text: >
+        Distribuez tous les fils face cachée, aussi équitablement que possible, entre les supports. Chaque joueur
+        place ses fils sur son support, tournés vers lui, **triés du plus petit au plus grand**, de gauche à droite.
+        Avec 2 supports, distribuez et triez chacun séparément : ensemble, ils forment toujours une seule main. Les
+        décimales des fils rouges et jaunes ne servent qu'au tri.
+    equipment:
+      title: Équipement
+      text: >
+        Piochez autant de cartes Équipement que de joueurs et placez-les face visible sur le plateau, par-dessus la
+        coche : elles sont verrouillées pour l'instant. Aucun autre équipement n'est utilisé pendant cette partie.
+    board:
+      title: Détonateur et jetons
+      text: >
+        Tournez le **cadran du détonateur** sur la section correspondant à votre nombre de joueurs. Placez tous les
+        jetons Info et les 12 jetons Validation sur le plateau.
+    info-tokens:
+      title: Jetons Info de départ
+      text: >
+        En commençant par le Capitaine, dans le sens horaire, chaque joueur place **1 jeton Info** devant l'un de ses
+        fils bleus, en indiquant sa valeur (jamais de jeton jaune à la mise en place, et un seul jeton même avec 2
+        supports). Le Capitaine joue en premier.
+play:
+  turn:
+    captain-starts:
+      title: Le Capitaine commence
+      text: On joue dans le sens horaire à partir du Capitaine. À votre tour, faites exactement **une** action.
+    silence:
+      title: Ne parlez que tactique
+      text: >
+        Ne parlez jamais des fils de votre main, ne donnez aucun indice sur leurs valeurs, ne rappelez pas les tours
+        précédents et n'annoncez pas vos déductions. Parler tactique, équipement et règles spéciales de la mission
+        est permis.
+    validation:
+      title: Jetons Validation
+      text: Dès que les 4 fils d'une valeur sont coupés, posez un jeton Validation sur ce nombre sur le plateau.
+    empty-stand:
+      title: Support vide
+      text: Un joueur qui n'a plus de fils passe son tour ; les autres continuent de jouer.
+    end:
+      title: Fin de la mission
+      text: >
+        **Réussite** quand tous les supports sont vides. **Échec** quand un fil rouge est coupé ou que le cadran du
+        détonateur atteint la tête de mort : passez le rôle de Capitaine à gauche et retentez la mission.
+  actions:
+    dual-cut:
+      title: Coupe double
+      tag: Action
+      text: >
+        Désignez un fil d'un coéquipier et annoncez une valeur que vous possédez (« ce fil est un 9 »). Juste : il le
+        pose face visible devant son support, et vous posez l'un des vôtres. Faux : fil rouge = la bombe explose ;
+        sinon le cadran avance d'une case et il place un jeton Info indiquant la vraie valeur du fil.
+    solo-cut:
+      title: Coupe solo
+      tag: Action
+      text: >
+        Si les derniers fils d'une valeur encore en jeu sont tous dans votre main, coupez-les seul : les 4, ou les 2
+        derniers si une paire a déjà été coupée.
+    reveal-red:
+      title: Révéler vos fils rouges
+      tag: Action
+      text: "Uniquement si tous les fils restant dans votre main sont rouges : posez-les tous face visible."
+    yellow:
+      title: Fils jaunes
+      text: >
+        Tous les fils jaunes ont la même valeur, « jaune ». Si vous en avez un, désignez un fil d'un coéquipier et
+        dites « jaune ». Faux : le cadran avance d'une case et un jeton Info jaune est utilisé. Coupe solo
+        uniquement si vous avez tous les jaunes restants.
+    equipment:
+      title: Carte Équipement
+      tag: Unique
+      text: >
+        Se déverrouille (faites-la glisser vers le haut) dès que 2 fils de la valeur indiquée dans son coin sont
+        coupés. Utilisable une fois, puis retournée face cachée ; la plupart peuvent être jouées par n'importe qui, à
+        tout moment, même hors de son tour, et plusieurs à la suite.
+    character:
+      title: Équipement personnel
+      tag: Unique
+      text: >
+        Chaque carte Personnage s'utilise une fois par mission, puis se retourne. **Détecteur double** : lors d'une
+        coupe double, désignez 2 fils d'un même coéquipier ; c'est réussi si l'un des deux correspond. Sinon, le
+        cadran avance et il marque l'un des deux d'un jeton Info ; un fil rouge parmi les deux n'explose pas.
+    star-wires:
+      title: Fils étoile
+      text: >
+        Coupés ensemble. Comme des fils bleus, mais jamais marqués d'un jeton Info ; une erreur sur l'un d'eux ne
+        fait exploser la bombe qu'en Méga-expert (l'Équipement 9 l'empêche). Les détecteurs peuvent les viser ; pas
+        les Équipements 4 et 8.

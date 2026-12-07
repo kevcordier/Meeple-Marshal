@@ -36,16 +36,6 @@ setup:
     battle-goals: { title: Objetivos de batalla, text: "Repartid **tres** objetivos de batalla a cada personaje; cada uno se queda uno en secreto y descarta los demás." }
     hands: { title: Objetos, manos y diales, text: "Cada personaje elige los objetos que lleva de su reserva (aplica sus efectos de inicio de escenario y negativos) y tantas cartas de habilidad como su **tamaño de mano**. Pon el dial rojo al máximo de puntos de vida de su nivel y el dial azul de experiencia a 0." }
 
-score:
-  categories:
-    experience: { label: Experiencia, hint: "Experiencia en el dial azul al final del escenario" }
-    bonus-experience: { label: Experiencia adicional, hint: "Solo si se completa: 4 + 2 × nivel del escenario, para cada personaje (incluso los agotados)" }
-    gold: { label: Oro, hint: "Monedas de las cartas de botín de dinero × conversión en oro del nivel del escenario (2/2/3/3/4/4/5/6 para los niveles 0–7), completado o perdido" }
-    checkmarks: { label: Marcas de objetivo de batalla, hint: "Solo si se completa: marcas del objetivo de batalla cumplido; cada 3 marcas dan una marca de ventaja" }
-    masteries: { label: Maestrías, hint: "Solo si se completa: una marca de ventaja por cada nueva maestría lograda (cada maestría una vez por personaje)" }
-  tiebreakRule: >
-    Frosthaven es cooperativo: el grupo completa o pierde el escenario junto, no hay empate que resolver.
-
 play:
   turn:
     start-of-round: { title: 0. Inicio de la ronda, text: "Aplicad los efectos de inicio de ronda de las reglas del escenario (todos los monstruos aparecen a la vez)." }

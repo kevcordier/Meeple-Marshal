@@ -37,16 +37,6 @@ setup:
     battle-goals: { title: Kampfziele, text: "Teilt jedem Charakter **drei** Kampfziele aus; jeder behält geheim eines und wirft die anderen ab." }
     hands: { title: Gegenstände, Handkarten und Räder, text: "Jeder Charakter wählt aus seinem Vorrat die mitgenommenen Gegenstände (ihre Effekte zu Szenariobeginn und negativen Effekte anwenden) und so viele Fähigkeitenkarten wie sein **Handkartenlimit**. Das rote Rad auf die maximalen Lebenspunkte seiner Stufe und das blaue Erfahrungsrad auf 0 stellen." }
 
-score:
-  categories:
-    experience: { label: Erfahrung, hint: "Erfahrung auf dem blauen Rad am Ende des Szenarios" }
-    bonus-experience: { label: Bonuserfahrung, hint: "Nur bei Erfolg: 4 + 2 × Szenariostufe, für jeden Charakter (auch erschöpfte)" }
-    gold: { label: Gold, hint: "Münzen auf den Geld-Beutekarten × Goldumrechnung der Szenariostufe (2/2/3/3/4/4/5/6 für Stufe 0–7), bei Erfolg oder Niederlage" }
-    checkmarks: { label: Kampfziel-Häkchen, hint: "Nur bei Erfolg: Häkchen des erfüllten Kampfziels; je 3 Häkchen ergeben eine Vorteilsmarkierung" }
-    masteries: { label: Meisterschaften, hint: "Nur bei Erfolg: eine Vorteilsmarkierung pro neu erreichter Meisterschaft (jede Meisterschaft einmal pro Charakter)" }
-  tiebreakRule: >
-    Frosthaven ist kooperativ: Die Gruppe schafft oder verliert das Szenario gemeinsam, es gibt keinen Gleichstand aufzulösen.
-
 play:
   turn:
     start-of-round: { title: 0. Rundenbeginn, text: "Effekte zu Rundenbeginn aus den Szenarioregeln anwenden (alle Monster gleichzeitig erscheinen lassen)." }

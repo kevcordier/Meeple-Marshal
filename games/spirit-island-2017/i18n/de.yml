@@ -237,16 +237,6 @@ setup:
       text: >
         Deckt die oberste Invasorenkarte auf: Die Invasoren erkunden in diesem Gebietstyp (siehe Regeln zum
         Erkunden). Legt die Karte dann offen auf das Feld Bauen. Der erste Zug beginnt mit der Geisterphase.
-score:
-  categories:
-    victory: { label: Siegbonus, hint: "10, wenn die Geister gewonnen haben, sonst 0" }
-    difficulty: { label: Schwierigkeit, hint: "Sieg: 5 × Schwierigkeit. Niederlage: 2 × Schwierigkeit (Gegnerstufe + Szenario)" }
-    invader-cards: { label: Invasorenkarten, hint: "Sieg: 2 pro Karte, die noch im Invasorenstapel ist. Niederlage: 1 pro Karte, die nicht mehr im Stapel ist (abgelegt und offen)" }
-    dahan: { label: Dahan, hint: "+1 pro volle Gruppe lebender Dahan in Höhe der Zahl der Geister (Dahan ÷ Geister, abgerundet)" }
-    blight: { label: Ödnis, hint: "Ödnis auf der Insel ÷ Zahl der Geister, abgerundet: je -1 Punkt" }
-  tiebreakRule: >
-    Spirit Island ist kooperativ: Alle teilen dasselbe Ergebnis und dieselbe Punktzahl, es gibt keinen Gleichstand
-    aufzulösen.
 play:
   turn:
     spirit-phase:

@@ -140,15 +140,6 @@ setup:
         Wer die Regionskarte mit der **niedrigsten Zahl** hat, beginnt (erste Partie: wer Frodo hat). Solo: Der
         Charakter mit dem Solomarker spielt den ersten Zug.
 
-score:
-  categories:
-    victory: { label: Sieg, hint: "1, wenn der Eine Ring zerstört wurde, sonst 0" }
-    objectives: { label: Erfüllte Ziele, hint: "Umgedrehte Zielkarten, „Den Einen Ring zerstören“ eingeschlossen" }
-    hope: { label: Verbliebene Hoffnung, hint: "Hoffnung auf der Leiste am Ende (0 bei einer Niederlage)" }
-  tiebreakRule: >
-    Das Schicksal der Gemeinschaft ist kooperativ: Alle teilen dasselbe Ergebnis, es gibt keinen Gleichstand
-    aufzulösen.
-
 play:
   turn:
     actions:

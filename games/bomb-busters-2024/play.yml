@@ -1,0 +1,66 @@
+# Turns go clockwise from the Captain until every stand is empty or the bomb explodes: no fixed round count.
+rotateFirstPlayer: false
+
+turn:
+  - id: captain-starts
+    title: The Captain starts
+    text: Play goes clockwise from the Captain. On your turn, do exactly **one** action.
+  - id: silence
+    title: Talk tactics only
+    text: >
+      Never mention the wires in your hand, hint at their values, recall past turns or say your guesses aloud.
+      Talking about tactics, equipment and the mission's special rules is fine.
+  - id: validation
+    title: Validation tokens
+    text: Once all 4 wires of a value are cut, put a Validation token on that number on the board.
+  - id: empty-stand
+    title: Empty stand
+    text: A player with no wires left is skipped; the others keep playing.
+  - id: end
+    title: End of the mission
+    text: >
+      **Success** when every stand is empty. **Failure** when a red wire is cut or the detonator dial reaches the
+      skull: pass the Captain role to the left and try the mission again.
+
+actions:
+  - id: dual-cut
+    title: Dual cut
+    tag: Action
+    text: >
+      Point at one teammate's wire and name a value you hold yourself ("this is a 9"). Right: they lay it face up
+      in front of their stand, and you lay one of yours. Wrong: red wire = the bomb explodes; otherwise the dial
+      moves 1 space and they place an Info token showing the wire's real value.
+  - id: solo-cut
+    title: Solo cut
+    tag: Action
+    text: >
+      If the last wires of a value still in play are all in your hand, cut them on your own: all 4, or the last 2
+      if a pair was already cut.
+  - id: reveal-red
+    title: Reveal your red wires
+    tag: Action
+    text: "Only when every wire left in your hand is red: lay them all face up."
+  - id: yellow
+    title: Yellow wires
+    text: >
+      All yellow wires count as the same value, "yellow". Holding one, point at a teammate's wire and say "yellow".
+      Wrong: the dial moves 1 space and a yellow Info token is used. Solo cut only if you hold every yellow left.
+  - id: equipment
+    title: Equipment card
+    tag: Once
+    text: >
+      Unlocks (slide it up) as soon as 2 wires of the value on its corner are cut. Usable once, then flipped
+      face down; most can be used by anyone at any time, even outside their turn, several in a row.
+  - id: character
+    title: Personal equipment
+    tag: Once
+    text: >
+      Each character card can be used once per mission, then flipped. **Double Detector**: during a dual cut,
+      point at 2 wires of the same teammate; it succeeds if either matches. If neither does, the dial moves and
+      they mark one of the two with an Info token; one red wire among the two does not explode.
+  - id: star-wires
+    title: Star wires
+    text: >
+      Cut together. As blue wires, but never marked by an Info token; a wrong guess on one only explodes at
+      Mega-expert (Equipment 9 prevents it). Detectors may target them; Equipment 4 and 8 cannot.
+    when: { expansion: bomb-busters-the-pro-kit-2026 }

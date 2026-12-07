@@ -383,6 +383,8 @@ const de: Messages = {
 	'play.automa': "Automa",
 	'play.automaUse': "Mit dem Automa spielen: {name}",
 	'play.automaHint': "Schwierigkeit und Optionen werden hier eingestellt; das Deck startet mit der Partie.",
+	'play.targetScore': 'Zielpunktzahl',
+	'play.targetPoints': '{n} Punkte',
 	'play.automaSeat': "Vom Automa gespielt",
 	'play.newPlayerName': "Neuer Spieler…",
 	'play.turnSteps': "Ablauf einer Runde",

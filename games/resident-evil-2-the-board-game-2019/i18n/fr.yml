@@ -1,0 +1,167 @@
+name: "Resident Evil 2 : Le Jeu de Plateau"
+description: >
+  Un jeu coopératif de survival horror : de 1 à 4 joueurs guident Leon, Claire, Ada et Kendo dans une Raccoon City
+  envahie, en récupérant armes et herbes, en esquivant Zombies et Lickers, et en luttant contre le paquet de tension
+  avant que les morts-vivants ne l'emportent. Tout le monde gagne ou perd ensemble. Par Mat Hart, Richard Loxam et
+  Sherwin Matthews (Steamforged Games, 2019).
+expansions:
+  resident-evil-2-the-board-game-b-files-expansion-2018: "Resident Evil 2 : Le Jeu de Plateau – Extension B-Files"
+  resident-evil-2-the-board-game-malformations-of-g-2018: "Resident Evil 2 : Le Jeu de Plateau – Malformations of G"
+setup:
+  pools:
+    scenario:
+      scenario-1a: { name: "Scénario 1A – Rejoindre le commissariat", description: "Le tutoriel du livret de règles : atteindre l'entrée du R.P.D. Paquets préparés, pas de jet de rencontre." }
+      scenario-2a: { name: "Scénario 2A – Le bureau des S.T.A.R.S.", description: "Le deuxième scénario d'apprentissage (livret de scénarios p. 4) : dé de rencontre, portes verrouillées et le Licker." }
+      booklet: { name: Scénario 3A ou suivant, description: "Un scénario suivant du livret, avec les règles avancées : rubans encreurs, machines à écrire, objets prioritaires et un paquet de tension qui ne doit pas s'épuiser." }
+    game-mode:
+      standalone: { name: Scénario indépendant, description: "Jouez le scénario seul, avec son équipement de départ." }
+      campaign: { name: Campagne, description: "Jouez les scénarios dans l'ordre ; personnages, santé et inventaires sont conservés, avec 2 continues pour toute la campagne." }
+    difficulty:
+      normal: { name: Mode normal }
+      easy: { name: Mode facile, description: "Plus de rubans encreurs, rechargements complets et soins complets avec le spray de premiers soins." }
+    characters:
+      leon: { name: Leon S. Kennedy }
+      claire: { name: Claire Redfield }
+      ada: { name: Ada Wong }
+      kendo: { name: Robert Kendo }
+  steps:
+    scenario: { title: Scénario, text: "Les nouveaux joueurs commencent par le **scénario 1A**, le tutoriel, puis le **2A**. À partir du 3A, les règles avancées s'appliquent." }
+    game-mode: { title: Mode de jeu, text: Jouer ce scénario seul ou dans le cadre d'une campagne ? }
+    difficulty: { title: Difficulté, text: "Le mode facile convient aux débutants et se combine avec le jeu en solo et la campagne." }
+    playing-area:
+      title: Zone de jeu
+      text: >
+        Disposez les tuiles indiquées par la fiche du scénario (toute tuile de la bonne forme convient). Placez les
+        jetons de portes, murs, escaliers, machines à écrire, coffre et cadavres, ainsi que les jetons Objet A et
+        Objet B sans les mélanger. **Toutes les portes commencent fermées.** Placez les ennemis indiqués sur la fiche.
+    locked-doors:
+      title: Portes verrouillées
+      text: >
+        Glissez la **carte verrou** correspondante sous chaque porte verrouillée de la fiche (pour le 2A, les trois
+        cartes verrou suivantes du paquet), face correcte visible.
+    characters:
+      title: Personnages
+      text: >
+        Chaque joueur choisit un personnage et pose sa carte de profil sur une piste de santé, le marqueur sur
+        **Bien**. Les personnages sont uniques ; en campagne, on ne peut plus en changer une fois celle-ci commencée.
+    equipment-1a:
+      title: Équipement de départ
+      text: >
+        Chaque personnage prend un **Couteau** et un **Pistolet** du haut du paquet d'objets, et un cadran de munitions
+        de pistolet réglé sur **15**.
+    equipment-2a:
+      title: Équipement de départ
+      text: >
+        Chaque personnage garde son Couteau et son Pistolet, cadran remis au maximum. Piochez les deux cartes suivantes
+        du paquet d'objets (**Spray de premiers soins**) et donnez-les à deux personnages différents.
+    equipment-booklet:
+      title: Équipement de départ
+      text: >
+        Distribuez les objets de la section **Équipement de départ** de la fiche, et réglez le cadran de munitions de
+        chaque arme sur la capacité imprimée sur sa carte.
+    equipment-campaign:
+      title: Équipement de campagne
+      text: >
+        Premier scénario de la campagne : chaque personnage commence avec un **Pistolet**, un **Couteau** et un
+        **Spray de premiers soins** (ignorez l'équipement de départ de la fiche). Scénarios suivants : les
+        personnages conservent leur santé, leur inventaire et leurs munitions de la fin du précédent. Les joueurs
+        commencent la campagne avec **2 continues**.
+    item-decks-1a:
+      title: Paquets d'objets
+      text: >
+        Prenez les cartes préparées du haut du paquet d'objets : mélangez face cachée les trois cartes **Objet A**
+        (Balles de pistolet, 2 Herbes vertes) et posez à côté la seule carte **Objet B** (Fusil à pompe).
+    item-decks-2a:
+      title: Paquets d'objets
+      text: >
+        Prenez les six cartes suivantes du paquet d'objets et séparez les Objets A des Objets B. Mélangez les nouvelles
+        cartes Objet A avec celles du 1A pour former le paquet A, et les nouvelles cartes Objet B pour le paquet B.
+        **Remettez le Fusil à pompe dans la boîte.**
+    item-decks-booklet:
+      title: Paquets d'objets
+      text: >
+        Constituez les paquets d'objets A et B selon la fiche et mélangez-les. Si un paquet contient un **objet
+        prioritaire**, coupez-le en deux, mélangez l'objet prioritaire dans la moitié du dessous et reposez l'autre
+        moitié dessus.
+    tension-deck-1a:
+      title: Paquet de tension
+      text: >
+        Prenez les **18** premières cartes du paquet de tension (16 vertes, Échos dans les ténèbres, Embuscade
+        mort-vivante) et mélangez-les face cachée, en laissant la place d'une défausse. Quand il est vide, mélangez la
+        défausse pour en refaire un.
+    tension-deck-2a:
+      title: Paquet de tension
+      text: >
+        Mélangez les **20** cartes suivantes du paquet de tension avec les 18 cartes du 1A. Quand il est vide,
+        mélangez la défausse pour en refaire un. Mettez de côté deux jetons **Échos dans les ténèbres** et deux jetons
+        **Étreinte préhensile**.
+    tension-deck-booklet:
+      title: Paquet de tension
+      text: >
+        Constituez et mélangez le paquet de tension indiqué par la fiche, et mettez de côté les cartes que les règles
+        spéciales ajouteront. **Si vous devez piocher dans un paquet de tension vide, le scénario est perdu.**
+    ink-ribbons: { title: Rubans encreurs, text: "Placez **1 ruban encreur** dans la réserve commune (2 avec trois ou quatre personnages)." }
+    ink-ribbons-3-4: { title: Rubans encreurs, text: "Placez **2 rubans encreurs** dans la réserve commune." }
+    ink-ribbons-easy: { title: Rubans encreurs, text: "Mode facile : placez **un ruban encreur par personnage** dans la réserve commune." }
+    bosses-solo: { title: Boss en solo, text: "Mode solo : réglez chaque cadran de santé de boss **10 points plus bas** (pour Birkin stade 5, baissez chaque seuil de 10)." }
+    start-positions:
+      title: Positions de départ
+      text: >
+        Placez les personnages sur les positions de départ de la fiche : dans le 1A, les positions 1 et 2, avec au
+        moins un personnage sur chacune.
+    start-solo: { title: Position de départ, text: "Mode solo : votre personnage commence chaque scénario sur la **case 1**." }
+    first-player:
+      title: Premier joueur
+      text: >
+        Lisez ensemble l'introduction et les règles spéciales du scénario, puis choisissez qui s'active en premier.
+        Les activations se font dans le sens horaire.
+play:
+  turn:
+    action-phase:
+      title: 1. Phase d'action
+      text: >
+        Effectuez jusqu'à **4 actions**, dans n'importe quel ordre. Vous pouvez en passer, sauf si vous partagez une
+        case avec un ennemi, un cadavre ou un boss. Toute action autre qu'une attaque dans la case d'un ennemi
+        déclenche d'abord son attaque de base : jet d'esquive raté, l'action est perdue.
+    reaction-phase:
+      title: 2. Phase de réaction
+      text: >
+        Chaque ennemi de votre tuile ou d'une **tuile liée** (reliée par une porte ouverte) réagit, un par un, dans
+        l'ordre de votre choix : il attaque si vous êtes à portée et en vue (seul le niveau de menace le plus élevé
+        attaque), sinon il se déplace vers le personnage le plus proche par le chemin le plus court.
+    tension-phase:
+      title: 3. Phase de tension
+      text: >
+        Piochez une carte de tension et résolvez-la. Si elle ne peut pas l'être, défaussez-la et piochez-en deux.
+        Les personnages empoisonnés subissent des dégâts quand un symbole biohazard est pioché ou obtenu au dé.
+    boss-behaviour:
+      title: "3. Phase de tension : boss"
+      text: >
+        Sur une tuile avec un boss, piochez plutôt dans son **paquet de comportement** et résolvez la carte de haut en
+        bas (déplacement puis attaque vers le personnage actif). Les boss ne réagissent jamais et ne peuvent pas être
+        repoussés.
+  actions:
+    move: { title: Déplacement, tag: Action, text: "Allez sur une case adjacente, diagonales comprises, sans jamais traverser un mur, un coin ou une porte fermée. En entrant sur une tuile colorée inexplorée, lancez le dé de rencontre sur la table de cette couleur." }
+    door: { title: Ouvrir / fermer une porte, tag: Action, text: "Retournez un jeton de porte de votre case. Une porte verrouillée exige l'objet indiqué sur sa carte verrou." }
+    search: { title: Fouiller, tag: Action, text: "Prenez un jeton objet de votre case et piochez dans le paquet correspondant (pas avec un inventaire plein). Permet aussi de prendre des objets dans un coffre, ou sur un personnage inconscient ou mort de votre case." }
+    trade: { title: Échanger, tag: Action, text: "Échangez autant d'objets que voulu avec un personnage de votre case ou d'une case adjacente, en vue." }
+    use-item: { title: Utiliser un objet, tag: Action, text: Résolvez le texte d'une carte objet. Plusieurs herbes peuvent être défaussées dans la même action. }
+    attack:
+      title: Attaquer
+      tag: Combat
+      text: >
+        Choisissez une cible à portée et en vue (dans votre case si un ennemi s'y trouve) et baissez le cadran de
+        munitions de 1. Une touche ou une touche critique suffit. Ensuite, chaque ennemi de votre tuile ou d'une tuile
+        liée non touché fait une réaction de déplacement (sauf ceux dans la case d'un personnage).
+    point-blank: { title: Attaque à bout portant, tag: Combat, text: "Attaquer un ennemi de votre case : en cas de réussite, aucun ennemi de la case ne réagit ; en cas d'échec, l'attaque de base de la cible vous touche, sans jet d'esquive." }
+    rapid-fire: { title: Tir rapide, tag: Combat, text: "Dépensez 1 munition de plus pour un dé bleu supplémentaire, ou 2 pour un dé rouge supplémentaire." }
+    evade:
+      title: Jet d'esquive
+      tag: Défense
+      text: >
+        Lancez les dés de votre profil. Un ennemi à socle standard : touche, critique ou esquive réussit. Grand socle
+        ou un ennemi de plus : critique ou esquive. Chaque ennemi supplémentaire relève le seuil ; une esquive réussit
+        toujours. Après un jet raté, vous pouvez repousser l'attaquant hors de votre case.
+    stairwell: { title: Escalier, tag: Action, text: "Depuis une case d'escalier, rejoignez l'escalier relié. Les ennemis ne peuvent pas les emprunter." }
+    item-box: { title: Coffre, tag: Action, text: "Depuis la case du coffre ou une case adjacente, en vue, rangez-y autant d'objets que voulu. Reprenez-les avec une Fouille." }
+    typewriter: { title: Machine à écrire, tag: Action, text: "Depuis la case de la machine à écrire ou une case adjacente, en vue, défaussez un ruban encreur pour remélanger la défausse de tension dans le paquet, puis retirez la machine (elle reste en mode facile)." }

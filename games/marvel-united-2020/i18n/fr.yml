@@ -1,0 +1,200 @@
+# Character names stay in English (the names used by the French Marvel comics and the game box).
+name: Marvel United
+description: >
+  Un jeu de cartes coopératif où les Héros Marvel s'unissent contre un Vilain. Ensemble, vous construisez une
+  Intrigue de cartes Vilain et Héros, en partageant les symboles d'action de la carte du Héros précédent, pour
+  secourir les Civils, vaincre les Sbires et écarter les Menaces avant de pouvoir abattre le Vilain. D'Andrea
+  Chiarvesio et Eric M. Lang (CMON, 2020).
+expansions:
+  marvel-united-tales-of-asgard-2021: "Marvel United : Tales of Asgard"
+  marvel-united-enter-the-spider-verse-2021: "Marvel United : Enter the Spider-Verse"
+  marvel-united-rise-of-the-black-panther-2021: "Marvel United : Rise of the Black Panther"
+  marvel-united-guardians-of-the-galaxy-remix-2021: "Marvel United : Guardians of the Galaxy Remix"
+  marvel-united-return-of-the-sinister-six-2021: "Marvel United : Return of the Sinister Six"
+setup:
+  pools:
+    villains:
+      red-skull: { description: "Conseillé pour une première partie." }
+    challenge-level:
+      standard: { name: Aucun défi, description: "Decks de Héros complets." }
+      moderate: { name: Défi modéré, description: "Chaque deck de Héros perd 1 carte." }
+      hard: { name: Défi difficile, description: "Chaque deck de Héros perd 1 autre carte." }
+      heroic: { name: Défi héroïque, description: "Chaque deck de Héros perd ces 2 cartes." }
+  steps:
+    mission-guide:
+      title: Guide des missions
+      text: >
+        Placez le Guide des missions au centre de la table et posez les 3 cartes Mission (Secourir les civils,
+        Vaincre les sbires, Écarter les menaces) sur les emplacements de son bord inférieur, dans n'importe quel ordre.
+    sinister-six-mode:
+      title: Mode Sinister Six (optionnel)
+      text: >
+        Vous pouvez affronter les six Vilains de *Return of the Sinister Six* un par un, comme n'importe quel Vilain,
+        ou tous à la fois en **mode Sinister Six**, qui a sa propre mise en place (ni Missions, ni cartes Menace,
+        mais des cartes Point faible) : voir le chapitre *Extensions* des règles.
+    villain:
+      title: Vilain
+      text: >
+        Placez le tableau du Vilain choisi sur l'emplacement en haut du Guide des missions. Posez-y autant de jetons
+        Santé que l'indique sa table pour votre nombre de Héros (comptez 3 Héros en solo). Si le tableau a une
+        piste, placez le marqueur de Vilain sur sa case « 0 ».
+    locations:
+      title: Lieux
+      text: >
+        Mélangez tous vos Lieux et tirez-en 6 au hasard. Disposez-les en cercle autour du Guide des missions, puis
+        remplissez les emplacements marqués de chaque Lieu avec des jetons Civil ou Sbire comme imprimé.
+    threats:
+      title: Menaces
+      text: >
+        Mélangez les 6 cartes Menace du Vilain et glissez-en une face visible sous chaque Lieu, en recouvrant son
+        effet *Fin de tour*, avec un jeton Menace à côté. Une carte Menace Homme de main indique combien de jetons
+        Santé y placer.
+    supply:
+      title: Réserve
+      text: >
+        Triez les jetons restants (Sbires, Civils, Santé, Action, Crise, Invulnérable…) en piles à portée de tous.
+        La réserve est illimitée : utilisez n'importe quel substitut si un jeton vient à manquer.
+    master-plan:
+      title: Deck Plan machiavélique
+      text: >
+        Mélangez le deck Plan machiavélique du Vilain, posez-le face cachée à côté d'un Lieu au hasard, puis placez
+        la figurine du Vilain sur ce Lieu.
+    challenge-level:
+      title: Défi (optionnel)
+      text: >
+        Pour corser la partie, choisissez un Défi : avant de mélanger, chaque deck de Héros perd la carte marquée du
+        symbole de Défi **modéré**, la carte marquée du symbole de Défi **difficile**, ou les deux pour le Défi
+        **héroïque**.
+    traitor-challenge:
+      title: Défi Traître (optionnel)
+      text: >
+        Pour jouer avec un Traître secret, donnez à chaque joueur 1 carte Allégeance face cachée (retirez 1 carte
+        Loyal à 3 joueurs), 1 jeton Méfiance et le jeton Action indiqué sur la carte Défi (utilisable normalement).
+        Regardez votre carte en secret.
+    secret-identity-challenge:
+      title: Défi Identité secrète (optionnel)
+      text: >
+        Avec ce Défi, placez 1 jeton Journaliste sur chacun des 2 Lieux voisins du Lieu de départ des Héros et 1 sur
+        le Lieu de départ du Vilain (une fois les figurines placées).
+    endangered-locations-challenge:
+      title: Défi Lieux en danger (optionnel)
+      text: >
+        Avec ce Défi, chaque joueur prend une paire de jetons Lieu en danger, en place un sur un Lieu qu'aucun autre
+        joueur n'a choisi et garde l'autre à côté de son deck de Héros.
+    plan-b-challenge:
+      title: Défi Plan B (optionnel)
+      text: >
+        Avec ce Défi, utilisez les 3 cartes Mission Plan B de *Guardians of the Galaxy Remix* à la place des 3 cartes
+        Mission de la boîte de base.
+    heroes:
+      title: Héros
+      text: >
+        Chaque joueur prend un Héros, place sa figurine sur le Lieu opposé au Vilain, mélange son deck de 12 cartes
+        et le pose face cachée devant lui.
+    heroes-solo:
+      title: Héros (mode solo S.H.I.E.L.D.)
+      text: >
+        Prenez 3 Héros et placez leurs figurines sur le Lieu opposé au Vilain. Mélangez leurs 3 decks ensemble en un
+        seul deck de Héros (les dos de cartes différents sont une information publique).
+    draw:
+      title: Main de départ
+      text: Chaque joueur pioche 3 cartes de son deck de Héros.
+    draw-solo:
+      title: Main de départ
+      text: Piochez 5 cartes de votre deck de Héros.
+    read:
+      title: Connaître l'ennemi
+      text: >
+        Tout le monde lit le tableau du Vilain (règles spéciales, BAM!, Débordement, Complot) et les 6 cartes
+        Menace : ils fixent les règles de cette partie. Le Vilain joue en premier, puis choisissez ensemble quel Héros
+        commence.
+play:
+  turn:
+    villain-turn:
+      title: Tour du Vilain
+      text: >
+        Ajoutez la première carte Plan machiavélique à l'Intrigue et résolvez-la de haut en bas : **déplacez** le
+        Vilain dans le sens horaire (déclenchez la Menace de sa destination si elle montre le symbole
+        correspondant), **BAM!** (tableau et cartes Menace), **ajoutez Sbires/Civils** autour du Vilain dans le
+        sens horaire (Débordement si un Lieu est plein), puis l'éventuel **effet spécial**. Il survient après
+        chaque série de **3** tours de Héros, ou de **2** dès la première Mission accomplie (Sous pression).
+    villain-turn-solo:
+      title: Tour du Vilain
+      text: >
+        Ajoutez la première carte Plan machiavélique à l'Intrigue et résolvez-la de haut en bas : déplacement, BAM!,
+        ajout de Sbires/Civils, effet spécial. Il survient toutes les **3** cartes Héros jouées, ou toutes les **2**
+        dès la première Mission accomplie (Sous pression).
+    draw:
+      title: 1. Piocher une carte
+      text: >
+        Piochez 1 carte de votre deck de Héros (rien s'il est vide). Au retour d'un K.O., piochez jusqu'à avoir 4
+        cartes. Pas de limite de main.
+    play:
+      title: 2. Jouer une carte
+      text: Ajoutez 1 carte Héros de votre main à la fin de l'Intrigue.
+    play-solo:
+      title: 2. Jouer une carte
+      text: >
+        Ajoutez n'importe quelle carte Héros de votre main à la fin de l'Intrigue (même du Héros précédent) : ce
+        Héros est le Héros actif ce tour-ci.
+    resolve:
+      title: 3. Résoudre les actions
+      text: >
+        Utilisez, dans l'ordre de votre choix, chaque symbole en bas de votre carte **et** de la carte Héros
+        précédente de l'Intrigue (jamais son effet spécial), l'effet spécial de votre carte et vos jetons Action.
+    location:
+      title: 4. Effet de Lieu
+      text: >
+        Si votre Lieu n'a pas de carte Menace, vous pouvez utiliser son effet *Fin de tour* (un seul effet de Lieu
+        par tour).
+  actions:
+    move: { title: Déplacement, tag: Symbole, text: "Allez sur un Lieu adjacent, dans un sens ou dans l'autre." }
+    attack:
+      title: Attaque
+      tag: Symbole
+      text: >
+        Infligez 1 dégât à un ennemi de votre Lieu : vainquez 1 Sbire (sur *Vaincre les sbires*), retirez 1 Santé à
+        un Homme de main, ou 1 Santé au Vilain une fois 2 Missions accomplies.
+    heroic:
+      title: Action héroïque
+      tag: Symbole
+      text: >
+        Secourez 1 Civil de votre Lieu (sur *Secourir les civils*) ou placez 1 jeton Action héroïque sur la Menace de
+        ce Lieu (3 l'écartent ; son jeton Menace va sur *Écarter les menaces*).
+    wild: { title: Joker, tag: Symbole, text: "Effectuez un Déplacement, une Attaque ou une Action héroïque." }
+    action-tokens:
+      title: Jetons Action
+      tag: À tout moment
+      text: >
+        Dépensez vos jetons Déplacement, Attaque, Héroïque ou Joker pendant votre étape d'actions ; ceux non
+        dépensés sont conservés pour plus tard.
+    damage:
+      title: Subir des dégâts
+      tag: Rappel
+      text: >
+        Par dégât, placez 1 carte de votre main sous votre deck. Défausser votre dernière carte = **K.O.** :
+        couchez votre figurine (ignorée par tous les effets) et déclenchez le BAM! du Vilain.
+    damage-solo:
+      title: Subir des dégâts
+      tag: Rappel
+      text: >
+        Par dégât, placez 1 carte de votre main sous votre deck. En solo, défausser votre dernière carte (K.O.)
+        vous fait **perdre** immédiatement.
+    missions:
+      title: Missions
+      tag: Rappel
+      text: >
+        1re Mission : le Vilain est Sous pression (carte Plan toutes les 2 cartes Héros). 2e : le Vilain peut être
+        blessé. 3e (facultative) : chacun pioche 1 carte.
+    traitor:
+      title: Méfiance (Défi Traître)
+      tag: Défi
+      text: >
+        Au lieu de jouer votre carte normalement, vous pouvez la jouer face cachée (sans effet, mais vous utilisez
+        toujours les symboles de la carte précédente) pour défausser votre jeton Méfiance.
+    reporters:
+      title: Déplacer un Journaliste (Défi Identité secrète)
+      tag: Défi
+      text: >
+        Dépensez une Action héroïque pour déplacer n'importe quel Journaliste vers un Lieu adjacent (gagnez 1
+        Révélation s'il quitte votre Lieu).
