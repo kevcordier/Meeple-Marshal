@@ -1,0 +1,13 @@
+# Two adversaries (Jagged Earth play option): grafted when "Two adversaries" is chosen.
+steps:
+  - id: supporting-adversary
+    title: Supporting adversary
+    text: >
+      Pick a second adversary, different from the first. The first one **leads**: its escalation applies normally.
+      The second one **supports**: its escalation applies on Stage III cards. Fear deck: 3 cards per Terror Level,
+      plus the extra cards of both adversaries. Combined difficulty: about the higher one plus 50–75% of the lower.
+    when: { picked: { adversary: [brandenburg-prussia, england, sweden, france, habsburg-monarchy, russia, scotland, habsburg-mining-expedition] } }
+  - id: needs-adversary
+    title: Supporting adversary
+    text: "No adversary was chosen above: play with one adversary, or choose a leading adversary first."
+    when: { picked: { adversary: [no-adversary] } }

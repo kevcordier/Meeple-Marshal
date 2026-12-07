@@ -1,0 +1,12 @@
+# German translation of the second-adversary module steps.
+steps:
+  supporting-adversary:
+    title: Unterstützender Gegner
+    text: >
+      Wählt einen zweiten Gegner, der sich vom ersten unterscheidet. Der erste **führt**: Seine Eskalation gilt
+      normal. Der zweite **unterstützt**: Seine Eskalation gilt auf Stufe-III-Karten. Furchtstapel: 3 Karten pro
+      Terrorstufe plus die Zusatzkarten beider Gegner. Gesamtschwierigkeit: etwa der höhere Wert plus 50–75 % des
+      niedrigeren.
+  needs-adversary:
+    title: Unterstützender Gegner
+    text: "Oben wurde kein Gegner gewählt: Spielt mit einem Gegner oder wählt zuerst einen führenden Gegner."

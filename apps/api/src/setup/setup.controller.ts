@@ -10,6 +10,12 @@ const setupRequest = z.object({
   expansions: z.array(z.string()).default([]),
   seed: z.number().int().nonnegative().optional(),
   choices: z.record(z.string(), z.array(z.string().nullable())).optional(),
+  counts: z.record(z.string(), z.array(z.number().int().nonnegative())).optional(),
+  filters: z.record(z.string(), z.array(z.string())).optional(),
+  difficulty: z
+    .object({ min: z.number().optional(), max: z.number().optional() })
+    .refine((d) => d.min === undefined || d.max === undefined || d.min <= d.max, 'min must not exceed max')
+    .optional(),
 });
 
 @Controller('games/:slug/setup')

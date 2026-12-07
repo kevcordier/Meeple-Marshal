@@ -1,0 +1,266 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: "Arkham Horror: El Juego de Cartas"
+description: >
+  Uno o dos investigadores (hasta cuatro con una segunda caja básica) exploran los rincones encantados de Arkham y
+  reúnen pistas para avanzar el mazo de Actos antes de que el mazo de Plan desate las fuerzas de los Mitos. Cada
+  jugador construye un mazo en torno a su investigador, gana experiencia y sufre traumas a lo largo de los tres
+  escenarios de la campaña La noche de la fanática. Cooperativo. De Nate French y MJ Newman (Fantasy Flight
+  Games, 2016).
+
+expansions:
+  arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022: "El legado de Dunwich: Expansión de investigadores"
+  arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022: "El camino a Carcosa: Expansión de investigadores"
+  arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023: "La era olvidada: Expansión de investigadores"
+  arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023: "El círculo roto: Expansión de investigadores"
+  arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024: "Los devoradores de sueños: Expansión de investigadores"
+  arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024: "La conspiración de Innsmouth: Expansión de investigadores"
+  arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021: "Los confines de la Tierra: Expansión de investigadores"
+  arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022: "Las llaves escarlata: Expansión de investigadores"
+  arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024: "El festín de Hemlock Vale: Expansión de investigadores"
+  arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025: "La ciudad sumergida: Expansión de investigadores"
+  arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020: "Nathaniel Cho: Mazo de inicio de investigador"
+  arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020: "Harvey Walters: Mazo de inicio de investigador"
+  arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020: "Winifred Habbamock: Mazo de inicio de investigador"
+  arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020: "Jacqueline Fine: Mazo de inicio de investigador"
+  arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020: "Stella Clark: Mazo de inicio de investigador"
+  arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026: "Tommy Muldoon: Mazo de investigador"
+  arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026: "Carolyn Fern: Mazo de investigador"
+  arkham-horror-the-card-game-andre-patel-investigator-deck-2026: "André Patel: Mazo de investigador"
+  arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026: "Marie Lambeau: Mazo de investigador"
+  arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026: "Miguel de la Cruz: Mazo de investigador"
+
+setup:
+  pools:
+    investigators:
+      roland-banks: { name: Roland Banks, description: "Guardián. Agente federal: buen luchador que descubre pistas al derrotar enemigos. Poca cordura. Recomendado para la primera partida en solitario." }
+      daisy-walker: { name: Daisy Walker, description: "Buscadora. Bibliotecaria: gran intelecto, reúne pistas y apoya al equipo con Tomos y Hechizos. Débil en combate y agilidad." }
+      skids-otoole: { name: "«Skids» O'Toole", description: "Rebelde. Exconvicto: genera recursos y los gasta en acciones adicionales. Puede luchar o evadir." }
+      agnes-baker: { name: Agnes Baker, description: "Místico. Camarera y hechicera en ciernes: gran voluntad, convierte el horror que recibe en daño." }
+      wendy-adams: { name: Wendy Adams, description: "Superviviente. Huérfana: excelente evadiendo, puede anular y volver a robar una ficha de Caos descartando una carta." }
+      zoey-samaras: { name: "Zoey Samaras", description: "Guardián. La cocinera. Voluntad 4 · Intelecto 2 · Combate 4 · Agilidad 2 · Salud 9 · Cordura 6" }
+      rex-murphy: { name: "Rex Murphy", description: "Buscador. El reportero. Voluntad 3 · Intelecto 4 · Combate 2 · Agilidad 3 · Salud 6 · Cordura 9" }
+      jenny-barnes: { name: "Jenny Barnes", description: "Rebelde. La diletante. Voluntad 3 · Intelecto 3 · Combate 3 · Agilidad 3 · Salud 8 · Cordura 7" }
+      jim-culver: { name: "Jim Culver", description: "Místico. El músico. Voluntad 4 · Intelecto 3 · Combate 3 · Agilidad 2 · Salud 7 · Cordura 8" }
+      ashcan-pete: { name: "\"Ashcan\" Pete", description: "Superviviente. El vagabundo. Voluntad 4 · Intelecto 2 · Combate 2 · Agilidad 3 · Salud 6 · Cordura 5" }
+      mark-harrigan: { name: "Mark Harrigan", description: "Guardián. El soldado. Voluntad 3 · Intelecto 2 · Combate 5 · Agilidad 3 · Salud 9 · Cordura 5" }
+      minh-thi-phan: { name: "Minh Thi Phan", description: "Buscador. La secretaria. Voluntad 4 · Intelecto 4 · Combate 2 · Agilidad 2 · Salud 7 · Cordura 7" }
+      sefina-rousseau: { name: "Sefina Rousseau", description: "Rebelde. La pintora. Voluntad 4 · Intelecto 2 · Combate 2 · Agilidad 4 · Salud 5 · Cordura 9" }
+      akachi-onyele: { name: "Akachi Onyele", description: "Místico. La chamana. Voluntad 5 · Intelecto 2 · Combate 3 · Agilidad 3 · Salud 6 · Cordura 8" }
+      william-yorick: { name: "William Yorick", description: "Superviviente. El sepulturero. Voluntad 3 · Intelecto 2 · Combate 4 · Agilidad 3 · Salud 8 · Cordura 6" }
+      lola-hayes: { name: "Lola Hayes", description: "Neutral. La actriz. Voluntad 3 · Intelecto 3 · Combate 3 · Agilidad 3 · Salud 6 · Cordura 6" }
+      leo-anderson: { name: "Leo Anderson", description: "Guardián. El jefe de expedición. Voluntad 4 · Intelecto 3 · Combate 4 · Agilidad 1 · Salud 8 · Cordura 6" }
+      ursula-downs: { name: "Ursula Downs", description: "Buscador. La exploradora. Voluntad 3 · Intelecto 4 · Combate 1 · Agilidad 4 · Salud 7 · Cordura 7" }
+      finn-edwards: { name: "Finn Edwards", description: "Rebelde. El contrabandista. Voluntad 1 · Intelecto 4 · Combate 3 · Agilidad 4 · Salud 7 · Cordura 7" }
+      father-mateo: { name: "Father Mateo", description: "Místico. El sacerdote. Voluntad 4 · Intelecto 3 · Combate 2 · Agilidad 3 · Salud 6 · Cordura 8" }
+      calvin-wright: { name: "Calvin Wright", description: "Superviviente. El atormentado. Voluntad 0 · Intelecto 0 · Combate 0 · Agilidad 0 · Salud 6 · Cordura 6" }
+      carolyn-fern: { name: "Carolyn Fern", description: "Guardián. La psicóloga. Voluntad 3 · Intelecto 4 · Combate 2 · Agilidad 2 · Salud 6 · Cordura 9" }
+      joe-diamond: { name: "Joe Diamond", description: "Buscador. El detective privado. Voluntad 2 · Intelecto 4 · Combate 4 · Agilidad 2 · Salud 8 · Cordura 6" }
+      preston-fairmont: { name: "Preston Fairmont", description: "Rebelde. El millonario. Voluntad 1 · Intelecto 1 · Combate 1 · Agilidad 1 · Salud 7 · Cordura 7" }
+      diana-stanley: { name: "Diana Stanley", description: "Místico. La sectaria redimida. Voluntad 1 · Intelecto 3 · Combate 3 · Agilidad 3 · Salud 7 · Cordura 7" }
+      rita-young: { name: "Rita Young", description: "Superviviente. La atleta. Voluntad 3 · Intelecto 2 · Combate 3 · Agilidad 5 · Salud 9 · Cordura 5" }
+      marie-lambeau: { name: "Marie Lambeau", description: "Místico. La artista. Voluntad 4 · Intelecto 4 · Combate 1 · Agilidad 3 · Salud 6 · Cordura 8" }
+      tommy-muldoon: { name: "Tommy Muldoon", description: "Guardián. El policía novato. Voluntad 3 · Intelecto 3 · Combate 4 · Agilidad 2 · Salud 8 · Cordura 6" }
+      mandy-thompson: { name: "Mandy Thompson", description: "Buscador. La investigadora. Voluntad 3 · Intelecto 5 · Combate 1 · Agilidad 3 · Salud 6 · Cordura 8" }
+      tony-morgan: { name: "Tony Morgan", description: "Rebelde. El cazarrecompensas. Voluntad 2 · Intelecto 3 · Combate 5 · Agilidad 2 · Salud 9 · Cordura 5" }
+      luke-robinson: { name: "Luke Robinson", description: "Místico. El soñador. Voluntad 4 · Intelecto 3 · Combate 2 · Agilidad 3 · Salud 5 · Cordura 9" }
+      patrice-hathaway: { name: "Patrice Hathaway", description: "Superviviente. La violinista. Voluntad 4 · Intelecto 2 · Combate 2 · Agilidad 2 · Salud 7 · Cordura 7" }
+      sister-mary: { name: "Sister Mary", description: "Guardián. La monja. Voluntad 4 · Intelecto 2 · Combate 3 · Agilidad 3 · Salud 5 · Cordura 9" }
+      amanda-sharpe: { name: "Amanda Sharpe", description: "Buscador. La estudiante. Voluntad 2 · Intelecto 2 · Combate 2 · Agilidad 2 · Salud 7 · Cordura 7" }
+      trish-scarborough: { name: "Trish Scarborough", description: "Rebelde. La espía. Voluntad 2 · Intelecto 4 · Combate 2 · Agilidad 4 · Salud 8 · Cordura 6" }
+      dexter-drake: { name: "Dexter Drake", description: "Místico. El mago. Voluntad 5 · Intelecto 2 · Combate 3 · Agilidad 2 · Salud 6 · Cordura 8" }
+      silas-marsh: { name: "Silas Marsh", description: "Superviviente. El marinero. Voluntad 2 · Intelecto 2 · Combate 4 · Agilidad 4 · Salud 9 · Cordura 5" }
+      daniela-reyes: { name: "Daniela Reyes", description: "Guardián. La mecánica. Voluntad 4 · Intelecto 1 · Combate 5 · Agilidad 2 · Salud 8 · Cordura 6" }
+      norman-withers: { name: "Norman Withers", description: "Buscador. El astrónomo. Voluntad 4 · Intelecto 5 · Combate 2 · Agilidad 1 · Salud 6 · Cordura 8" }
+      monterey-jack: { name: "Monterey Jack", description: "Rebelde. El arqueólogo. Voluntad 1 · Intelecto 4 · Combate 2 · Agilidad 5 · Salud 8 · Cordura 6" }
+      lily-chen: { name: "Lily Chen", description: "Místico. La artista marcial. Voluntad 3 · Intelecto 2 · Combate 4 · Agilidad 3 · Salud 7 · Cordura 7" }
+      bob-jenkins: { name: "Bob Jenkins", description: "Superviviente. El vendedor. Voluntad 2 · Intelecto 4 · Combate 3 · Agilidad 3 · Salud 6 · Cordura 8" }
+      carson-sinclair: { name: "Carson Sinclair", description: "Guardián. El mayordomo. Voluntad 2 · Intelecto 2 · Combate 2 · Agilidad 2 · Salud 6 · Cordura 6" }
+      vincent-lee: { name: "Vincent Lee", description: "Buscador. El médico. Voluntad 3 · Intelecto 4 · Combate 3 · Agilidad 1 · Salud 9 · Cordura 6" }
+      kymani-jones: { name: "Kymani Jones", description: "Rebelde. La asesora de seguridad. Voluntad 3 · Intelecto 2 · Combate 2 · Agilidad 5 · Salud 8 · Cordura 6" }
+      amina-zidane: { name: "Amina Zidane", description: "Místico. La operadora. Voluntad 3 · Intelecto 3 · Combate 3 · Agilidad 3 · Salud 5 · Cordura 9" }
+      darrell-simmons: { name: "Darrell Simmons", description: "Superviviente. El fotógrafo. Voluntad 2 · Intelecto 5 · Combate 2 · Agilidad 3 · Salud 6 · Cordura 8" }
+      charlie-kane: { name: "Charlie Kane", description: "Neutral. El político. Voluntad 1 · Intelecto 1 · Combate 1 · Agilidad 1 · Salud 6 · Cordura 6" }
+      wilson-richards: { name: "Wilson Richards", description: "Guardián. El manitas. Voluntad 3 · Intelecto 3 · Combate 3 · Agilidad 3 · Salud 8 · Cordura 6" }
+      kate-winthrop: { name: "Kate Winthrop", description: "Buscador. La científica. Voluntad 2 · Intelecto 4 · Combate 2 · Agilidad 4 · Salud 6 · Cordura 8" }
+      alessandra-zorzi: { name: "Alessandra Zorzi", description: "Rebelde. La condesa. Voluntad 3 · Intelecto 4 · Combate 2 · Agilidad 4 · Salud 7 · Cordura 7" }
+      kohaku-narukami: { name: "Kōhaku Narukami", description: "Místico. El folclorista. Voluntad 4 · Intelecto 4 · Combate 3 · Agilidad 1 · Salud 6 · Cordura 8" }
+      hank-samson: { name: "Hank Samson", description: "Superviviente. El jornalero. Voluntad 3 · Intelecto 1 · Combate 5 · Agilidad 3 · Salud 5 · Cordura 5" }
+      marion-tavares: { name: "Marion Tavares", description: "Guardián. La pescadora. Voluntad 2 · Intelecto 3 · Combate 4 · Agilidad 3 · Salud 8 · Cordura 6" }
+      lucius-galloway: { name: "Lucius Galloway", description: "Buscador. El poeta. Voluntad 2 · Intelecto 4 · Combate 1 · Agilidad 5 · Salud 8 · Cordura 6" }
+      agatha-crane: { name: "Agatha Crane", description: "Buscador o Místico. La parapsicóloga. Voluntad 4 · Intelecto 4 · Combate 1 · Agilidad 3 · Salud 6 · Cordura 8" }
+      michael-mcglen: { name: "Michael McGlen", description: "Rebelde. El gánster. Voluntad 3 · Intelecto 1 · Combate 5 · Agilidad 3 · Salud 9 · Cordura 5" }
+      gloria-goldberg: { name: "Gloria Goldberg", description: "Místico. La escritora. Voluntad 5 · Intelecto 4 · Combate 2 · Agilidad 1 · Salud 5 · Cordura 9" }
+      george-barnaby: { name: "George Barnaby", description: "Superviviente. El abogado. Voluntad 2 · Intelecto 4 · Combate 3 · Agilidad 3 · Salud 7 · Cordura 7" }
+      nathaniel-cho: { name: "Nathaniel Cho", description: "Guardián. El boxeador. Voluntad 3 · Intelecto 2 · Combate 5 · Agilidad 2 · Salud 9 · Cordura 6" }
+      harvey-walters: { name: "Harvey Walters", description: "Buscador. El profesor. Voluntad 4 · Intelecto 5 · Combate 1 · Agilidad 2 · Salud 7 · Cordura 8" }
+      winifred-habbamock: { name: "Winifred Habbamock", description: "Rebelde. La aviadora. Voluntad 1 · Intelecto 3 · Combate 3 · Agilidad 5 · Salud 8 · Cordura 7" }
+      jacqueline-fine: { name: "Jacqueline Fine", description: "Místico. La médium. Voluntad 5 · Intelecto 3 · Combate 2 · Agilidad 2 · Salud 6 · Cordura 9" }
+      stella-clark: { name: "Stella Clark", description: "Superviviente. La cartera. Voluntad 3 · Intelecto 2 · Combate 3 · Agilidad 4 · Salud 8 · Cordura 8" }
+      tommy-muldoon-2026: { name: "Tommy Muldoon", description: "Mazo del Capítulo Dos (2026). Guardián. El agente. Voluntad 3 · Intelecto 3 · Combate 4 · Agilidad 2 · Salud 9 · Cordura 6" }
+      carolyn-fern-2026: { name: "Carolyn Fern", description: "Mazo del Capítulo Dos (2026). Buscador. La psicóloga. Voluntad 3 · Intelecto 5 · Combate 1 · Agilidad 3 · Salud 6 · Cordura 9" }
+      andre-patel-2026: { name: "André Patel", description: "Mazo del Capítulo Dos (2026). Rebelde. La estrella de cine. Voluntad 2 · Intelecto 3 · Combate 2 · Agilidad 5 · Salud 7 · Cordura 8" }
+      marie-lambeau-2026: { name: "Marie Lambeau", description: "Mazo del Capítulo Dos (2026). Místico. La artista. Voluntad 4 · Intelecto 4 · Combate 1 · Agilidad 3 · Salud 8 · Cordura 7" }
+      miguel-de-la-cruz-2026: { name: "Miguel de la Cruz", description: "Mazo del Capítulo Dos (2026). Superviviente. El ranchero. Voluntad 3 · Intelecto 2 · Combate 3 · Agilidad 4 · Salud 8 · Cordura 8" }
+    scenarios:
+      the-gathering: { name: "1. El encuentro", description: "Primer escenario de La noche de la fanática, para aprender a jugar. Se empieza en el Estudio." }
+      the-midnight-masks: { name: "2. Las máscaras de medianoche", description: "Segundo escenario: dad caza a los sectarios ocultos en Arkham antes de medianoche." }
+      the-devourer-below: { name: "3. El devorador de las profundidades", description: "Escenario final: detened el ritual en el bosque antes de que algo antiguo despierte." }
+    difficulty:
+      easy: { name: Fácil }
+      standard: { name: Normal }
+      hard: { name: Difícil }
+      expert: { name: Experto }
+  steps:
+    scenario:
+      title: Escenario
+      text: >
+        Jugad la campaña **La noche de la fanática** en orden, o uno de sus escenarios como partida
+        independiente. ¿Grupo nuevo? Empezad por **El encuentro**, con el libro Aprende a jugar y la Guía de
+        campaña. Antes del segundo escenario, leed las reglas de campaña ampliadas de la Guía de campaña.
+    difficulty:
+      title: Dificultad
+      text: >
+        Al empezar una campaña (o un escenario independiente), acordad un nivel de dificultad. Indica qué fichas
+        de Caos van a la bolsa (ver la preparación de la campaña en la Guía de campaña). Primera partida: usad
+        las 16 fichas que muestra el libro Aprende a jugar.
+    investigators:
+      title: Investigadores
+      text: >
+        Cada jugador elige un investigador (un jugador puede controlar dos, cada uno con su área de juego y su mazo); todos los investigadores deben ser **distintos**. Coloca cada carta de investigador en su área de juego. Primera partida:
+        coged el paquete del investigador y su **mazo de inicio** (listas en el libro Aprende a jugar). Mazos propios: 30 cartas, solo de nivel 0 al empezar una campaña, 2 copias como
+        máximo por título, más las cartas obligatorias del investigador y una debilidad básica aleatoria.
+        Una sola caja básica solo trae una copia de la mayoría de las cartas de jugador: dos mazos de inicio que
+        usan la misma clase no pueden jugarse juntos, y para 3 o 4 investigadores hace falta una segunda caja básica.
+    expansion-cards:
+      title: Expansiones de investigadores
+      text: >
+        Los investigadores de una expansión de investigadores siguen las mismas reglas. Añadid las cartas de jugador de cada expansión de investigadores que tengáis a las que usáis para construir mazos (sus opciones de construcción están en el reverso de cada carta de investigador). Dos versiones del mismo investigador (mismo nombre) no pueden jugar en la misma partida.
+    solo:
+      title: Partida en solitario
+      text: >
+        Juega con un solo investigador (Roland Banks es el recomendado para aprender) o controla **dos
+        investigadores**, cada uno con su mazo y su área de juego: todo funciona entonces como en una partida con dos investigadores.
+    trauma:
+      title: Traumas
+      text: >
+        En campaña: cada investigador empieza con **1 daño por trauma físico** y **1 horror por trauma mental**
+        anotados en el registro de campaña.
+    lead:
+      title: Investigador jefe
+      text: >
+        Elegid al investigador jefe y dadle su ficha y la Guía de campaña. Deshace los empates y resuelve las
+        dudas de reglas de la peor manera para el grupo (la Regla Sombría).
+    decks:
+      title: Mazos de investigador
+      text: Baraja el mazo de cada investigador.
+    tokens:
+      title: Reserva de fichas
+      text: Colocad las fichas de daño, horror, pista/perdición y recurso al alcance de todos.
+    chaos-bag:
+      title: Bolsa del caos
+      text: >
+        Meted en la bolsa las fichas de Caos de la dificultad elegida y devolved las demás a la caja. Los
+        escenarios siguientes de una campaña mantienen la bolsa tal como quedó al final del anterior (con las
+        fichas añadidas o retiradas por las resoluciones).
+    resources:
+      title: Recursos iniciales
+      text: Cada investigador coge **5 recursos**.
+    opening-hand:
+      title: Mano inicial
+      text: >
+        Cada investigador roba **5 cartas**. Una debilidad robada ahora se aparta y se sustituye. En orden de
+        jugadores, cada investigador puede hacer **un mulligan**: apartar las cartas que quiera y robar otras tantas.
+        Después, baraja cada carta apartada en su mazo.
+    scenario-setup:
+      title: Preparación del escenario
+      text: >
+        Leed la introducción del escenario en la Guía de campaña y seguid su preparación: reunid los conjuntos de
+        encuentros indicados, poned en juego los lugares iniciales (cara sin revelar), apartad las cartas
+        indicadas, colocad las minicartas en el lugar inicial (se revela y recibe sus pistas) y barajad las
+        cartas de Encuentro restantes para formar el mazo de Encuentros.
+    act-agenda:
+      title: Plan, acto y carta de referencia
+      text: >
+        Apilad las cartas de Plan en orden (1a encima) y las de Acto en orden (1a encima) y leed su texto
+        narrativo. Colocad la carta de referencia del escenario junto al mazo de Plan.
+    first-round:
+      title: Primera ronda
+      text: Saltad la **fase de Mitos** de la primera ronda y empezad por la fase de Investigación.
+
+score:
+  categories:
+    victory: { label: Zona de victoria, hint: "Valor de Victoria total de las cartas de la zona de victoria común (cada investigador lo gana)" }
+    resolution-bonus: { label: Bonificación de resolución, hint: "Bonificación o penalización de experiencia que da la Guía de campaña por la resolución alcanzada (puede ser negativa)" }
+  tiebreakRule: >
+    Arkham Horror: El Juego de Cartas es cooperativo: los investigadores ganan o pierden juntos, no hay empate
+    que deshacer.
+
+play:
+  turn:
+    mythos:
+      title: 1. Fase de Mitos
+      text: |
+        **Se salta en la primera ronda.**
+        - Coloca **1 perdición** en el plan actual.
+        - Si la perdición en juego (plan y otras cartas) alcanza el umbral del plan, retirad toda la perdición y
+          **avanzad el plan**.
+        - En orden de jugadores, cada investigador roba y resuelve **1 carta de Encuentro**.
+    investigation:
+      title: 2. Fase de Investigación
+      text: >
+        Los investigadores juegan su turno en el orden que elija el grupo, con **3 acciones** cada uno. Gira tu
+        minicarta al acabar tu turno; las acciones no usadas se pierden. Las pistas pueden gastarse en grupo, sin
+        acción, para **avanzar el acto** en cualquier momento de un turno.
+    enemy:
+      title: 3. Fase de Enemigos
+      text: |
+        - Cada enemigo **Cazador** preparado que no esté ya con un investigador se mueve un lugar hacia el
+          investigador más cercano (y se enfrenta a él si lo alcanza).
+        - En orden de jugadores, cada enemigo enfrentado y preparado **ataca** (daño y horror) y luego se agota.
+    upkeep:
+      title: 4. Fase de Mantenimiento
+      text: |
+        - Girad las minicartas boca arriba.
+        - Preparad todas las cartas agotadas; un enemigo preparado no enfrentado junto a un investigador se
+          enfrenta a él.
+        - Cada investigador **roba 1 carta y gana 1 recurso**.
+        - Descartad hasta tener **8 cartas** en la mano.
+    scenario-end:
+      title: Fin del escenario
+      text: >
+        Una resolución (→R#) remite a la Guía de campaña. Si todos los investigadores son eliminados, leed la
+        entrada «no se ha llegado a ninguna resolución». Después rellenad el registro de campaña, contad la
+        experiencia (zona de victoria + bonificación) y comprad cartas.
+  actions:
+    draw: { title: Robar, tag: Acción, text: Roba 1 carta. }
+    resource: { title: Recurso, tag: Acción, text: Gana 1 recurso. }
+    play:
+      title: Jugar
+      tag: Acción
+      text: >
+        Paga el coste de un apoyo o evento de tu mano. Los eventos se resuelven y se descartan; los apoyos se
+        quedan en juego (respeta las ranuras: 1 aliado, 1 cuerpo, 1 accesorio, 2 manos, 2 arcanos). Las cartas
+        **Rápidas** no cuestan acción.
+    activate: { title: Activar, tag: Acción, text: "Usa una habilidad con el icono de acción de una carta que controles, de una carta de tu lugar, o del acto o plan actual." }
+    move: { title: Moverse, tag: Acción, text: "Ve a un lugar conectado. Si no está revelado, revélalo y coloca sus pistas." }
+    investigate: { title: Investigar, tag: Acción, text: "Prueba de intelecto contra el **velo** del lugar. Éxito = descubre 1 pista." }
+    fight:
+      title: Luchar
+      tag: Acción
+      text: >
+        Prueba de combate contra el valor de combate de un enemigo de tu lugar. Éxito = 1 daño. Fallar contra un
+        enemigo enfrentado a otro investigador inflige el daño a ese investigador.
+    evade: { title: Evadir, tag: Acción, text: "Prueba de agilidad contra el valor de evasión de un enemigo enfrentado a ti. Éxito = se agota y deja de estar enfrentado." }
+    engage: { title: Enfrentarse, tag: Acción, text: "Enfréntate a un enemigo de tu lugar (no enfrentado o enfrentado a otro investigador)." }
+    attack-of-opportunity:
+      title: Ataque de oportunidad
+      tag: Recordatorio
+      text: >
+        Cualquier acción que no sea Luchar, Evadir, Parlamentar o Retirarse mientras estés enfrentado a enemigos
+        preparados hace que cada uno de ellos te ataque primero.
+    skill-test:
+      title: Prueba de habilidad
+      tag: Recordatorio
+      text: >
+        Asigna cartas con iconos coincidentes (tú: las que quieras; cada otro investigador de tu lugar: 1),
+        revela una ficha de Caos y aplícala. Habilidad ≥ dificultad = éxito. Descarta las cartas asignadas.

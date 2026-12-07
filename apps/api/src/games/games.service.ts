@@ -267,7 +267,15 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
             throw new Error(`setup.yml : l'étape "${step.id}" attend dans "${ref}" des éléments inconnus : ${unknown.join(', ')}`);
           }
         }
+        for (const ref of Object.keys(step.when?.pickCount ?? {})) {
+          if (!previous.get(ref)) {
+            throw new Error(`setup.yml: step "${step.id}" counts the draws of "${ref}", which is not an earlier drawing step`);
+          }
+        }
         previous.set(step.id, step.choose?.pool);
+      }
+      for (const f of setup.filters ?? []) {
+        if (!setup.pools[f.pool]) throw new Error(`setup.yml: filter "${f.id}" targets the unknown pool "${f.pool}"`);
       }
     }
 
@@ -460,7 +468,7 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         if (step.choose && !setup?.pools[step.choose.pool]) {
           throw new Error(`${where}/setup.yml : l'étape "${step.id}" tire dans la réserve inconnue "${step.choose.pool}"`);
         }
-        for (const ref of Object.keys(step.when?.picked ?? {})) {
+        for (const ref of Object.keys({ ...step.when?.picked, ...step.when?.pickCount })) {
           if (!stepIds.has(ref)) throw new Error(`${where}/setup.yml : l'étape "${step.id}" dépend de "${ref}", inconnue dans setup.yml`);
         }
       }

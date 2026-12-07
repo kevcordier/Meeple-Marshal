@@ -362,3 +362,8 @@
   `i18n/<lang>.yml`. Lists (steps, categories, actions) are replaced whole, so restate them all.
 - Validation trap: a stale API left on port 3999 by an earlier run makes a new one fail with EADDRINUSE while `curl`
   happily reads the old data; check `lsof -iTCP:3999 -sTCP:LISTEN` (or the new log) before trusting the results.
+
+### LRN-047 — Reusing a text in game YAML ([BLK-053](BLOCKERS.md))
+- Fix: anchor the scalar, not the mapping: `text: &x >` on the first option, then `{ label: Rabbit, text: *x }`.
+- Lesson: never use `<<:` merge keys in game files (no error, the keys are just dropped); after writing translations,
+  compare the served texts with the English ones to catch silently untranslated entries.

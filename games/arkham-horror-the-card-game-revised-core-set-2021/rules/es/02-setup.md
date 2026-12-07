@@ -2,7 +2,7 @@
 
 ## Preparación de la partida
 
-1. **Investigadores**: cada jugador elige un investigador distinto y coloca su carta en su área de juego.
+1. **Investigadores**: cada jugador elige un investigador (o dos, cada uno con su área de juego), todos distintos, y coloca su carta en su área de juego.
 2. **Traumas** (campaña): cada investigador recibe 1 daño por trauma físico y 1 horror por trauma mental.
 3. **Investigador jefe**: elegidlo; toma la ficha y la Guía de campaña.
 4. **Mazos**: montad y barajad cada mazo de investigador.
@@ -11,8 +11,8 @@
    (Fácil, Normal, Difícil o Experto); devolved las demás a la caja. En campaña, mantened la bolsa tal como quedó
    al final del escenario anterior.
 7. **Recursos**: cada investigador coge 5 recursos.
-8. **Manos iniciales**: cada jugador roba 5 cartas. Las debilidades robadas ahora se apartan y se sustituyen. En
-   orden de jugadores, cada uno puede hacer un mulligan: apartar algunas de esas cartas y robar otras tantas.
+8. **Manos iniciales**: cada investigador roba 5 cartas. Las debilidades robadas ahora se apartan y se sustituyen. En
+   orden de jugadores, cada investigador puede hacer un mulligan: apartar algunas de esas cartas y robar otras tantas.
    Después, barajad todas las cartas apartadas en sus mazos.
 9. **Escenario**: leed la introducción en la Guía de campaña y seguid la preparación del escenario: reunid los
    conjuntos de encuentros indicados, poned en juego los lugares iniciales, apartad las cartas indicadas, colocad
@@ -30,7 +30,7 @@ investigadores empiezan en el Estudio, el único lugar en juego.
 
 ## Construir un mazo
 
-- Exactamente una carta de investigador por jugador.
+- Exactamente una carta de investigador por mazo.
 - El tamaño de mazo indicado en el reverso del investigador (30 cartas para los de la caja básica), sin contar
   debilidades, cartas propias del investigador ni cartas de escenario.
 - Cartas elegidas según las opciones y requisitos de construcción del investigador.

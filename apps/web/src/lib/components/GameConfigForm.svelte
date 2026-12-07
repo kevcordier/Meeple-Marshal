@@ -12,8 +12,11 @@
 		automaSeats,
 		available,
 		choiceSlots,
+		playerCounts,
 		conditionExpansions,
 		matches,
+		hasDifficulty,
+		passesFilters,
 		type AutomaDeck,
 		type GameDetail,
 		type PoolItem,
@@ -32,6 +35,9 @@
 		bots = $bindable(),
 		expansions = $bindable(),
 		choices = $bindable(),
+		counts = $bindable(),
+		filters = $bindable(),
+		difficulty = $bindable(),
 		automa = $bindable(),
 		keepSelection = false,
 		known = [],
@@ -47,6 +53,12 @@
 		expansions: string[];
 		/** One id per draw slot, '' = random */
 		choices: Record<string, string[]>;
+		/** Items each player takes on a `maxPerPlayer` step (step id → count per player) */
+		counts: Record<string, number[]>;
+		/** Setup filters: filter id → option ids kept for random draws; a filter absent = all kept */
+		filters: Record<string, string[]>;
+		/** Wanted total setup difficulty; absent bound = none */
+		difficulty: { min?: number; max?: number };
 		/** Automa played or not, and its options (difficulty, round draw); used only when `automaPlays` */
 		automa: { on: boolean; options: AutomaOptions };
 		/** Do not replace `expansions` with the owned ones (selection restored from a session) */
@@ -54,7 +66,7 @@
 		/** Player names already used, picked in a list (see PlayerOrder) */
 		known?: string[];
 		/** `skipSetup`: the game is already set up on the table, go straight to the game */
-		onsubmit: (request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) => void;
+		onsubmit: (request: { choices: Record<string, (string | null)[]>; counts: Record<string, number[]>; skipSetup: boolean }) => void;
 	} = $props();
 
 	/** Human players only: the automa seats do not count for the setup nor the automa */
@@ -68,6 +80,8 @@
 		pool: PoolItem[];
 		slots: number;
 		perPlayer?: number;
+		/** Items per player, on a perPlayer step (between `perPlayer` and `maxPerPlayer`) */
+		counts?: number[];
 		/** Yes/no module choice, shown as a checkbox: `on` brings a module, `off` does not */
 		toggle?: { on: PoolItem; off: PoolItem };
 	}
@@ -97,12 +111,13 @@
 			known[step.id] = [];
 			if (!matches(step.when, players, expansions, known)) continue;
 			const pool = (def.pools[step.choose.pool] ?? []).filter((i) => available(i, expansions));
-			const slots = choiceSlots(step.choose, players);
+			const slots = choiceSlots(step.choose, players, counts[step.id]);
 			const c: ChoiceStep = {
 				step,
 				pool,
 				slots,
 				perPlayer: step.choose.perPlayer,
+				counts: step.choose.perPlayer ? playerCounts(step.choose, players, counts[step.id]) : undefined,
 				toggle: toggleOf(pool, slots, step.choose.perPlayer)
 			};
 			// Slots left to chance: '' (the condition stays open)
@@ -111,6 +126,23 @@
 		}
 		return result;
 	});
+
+	/** Setup filters on a pool drawn by an applicable step */
+	const activeFilters = $derived(
+		(game.setup?.filters ?? []).filter((f) => choiceSteps.some((c) => c.step.choose?.pool === f.pool))
+	);
+	const kept = (f: { id: string; options: { id: string }[] }) => filters[f.id] ?? f.options.map((o) => o.id);
+	function setFilter(f: { id: string; options: { id: string }[] }, option: string, on: boolean) {
+		const next = on ? [...kept(f), option] : kept(f).filter((o) => o !== option);
+		filters = { ...filters, [f.id]: f.options.map((o) => o.id).filter((o) => next.includes(o)) };
+	}
+
+	/** Difficulty range: only for games whose pools carry difficulties */
+	const scored = $derived(!!game.setup && hasDifficulty(game.setup.pools));
+	function setBound(bound: 'min' | 'max', input: HTMLInputElement) {
+		const v = input.valueAsNumber;
+		difficulty = { ...difficulty, [bound]: Number.isNaN(v) ? undefined : v };
+	}
 
 	/** Draws made per player (characters…): picked in each player's row of the turn order */
 	const perPlayerSteps = $derived(choiceSteps.filter((c) => c.perPlayer));
@@ -188,12 +220,28 @@
 		choices = { ...choices, [c.step.id]: slots };
 	}
 
+	/** First slot of human player `p` on a perPlayer step */
+	const offset = (c: ChoiceStep, p: number) => c.counts!.slice(0, p).reduce((a, b) => a + b, 0);
+	/** Each player's slots on a perPlayer step */
+	const slotsByPlayer = (c: ChoiceStep) => c.counts!.map((n, p) => Array.from({ length: n }, (_, k) => valueAt(c, offset(c, p) + k)));
+
+	/** Player `p` takes `n` items on a `maxPerPlayer` step: their slots grow or shrink, the others' stay theirs */
+	function setCount(c: ChoiceStep, p: number, n: number) {
+		const slots = slotsByPlayer(c);
+		slots[p] = Array.from({ length: n }, (_, k) => slots[p][k] ?? '');
+		choices = { ...choices, [c.step.id]: slots.flat() };
+		counts = { ...counts, [c.step.id]: c.counts!.with(p, n) };
+	}
+
 	/** Already taken by another slot of the same step */
 	const takenElsewhere = (c: ChoiceStep, i: number, id: string) =>
 		Array.from({ length: c.slots }, (_, k) => k !== i && valueAt(c, k) === id).some(Boolean);
 
 	function slotLabel(c: ChoiceStep, i: number): string {
-		if (c.perPlayer) return humanNames[Math.floor(i / c.perPlayer)] || t('common.player', { n: Math.floor(i / c.perPlayer) + 1 });
+		if (c.counts) {
+			const p = c.counts.findIndex((_, q) => i < offset(c, q + 1));
+			return humanNames[p] || t('common.player', { n: p + 1 });
+		}
 		return c.slots > 1 ? t('setup.slot', { n: i + 1 }) : '';
 	}
 
@@ -206,7 +254,10 @@
 	/** Randomly picks each character / item; the expansions selected by the players are kept */
 	function randomize() {
 		choices = Object.fromEntries(
-			choiceSteps.map((c) => [c.step.id, shuffled(c.pool).slice(0, c.slots).map((p) => p.id)])
+			choiceSteps.map((c) => {
+				const pool = c.pool.filter((i) => passesFilters(i, c.step.choose!.pool, game.setup?.filters, filters));
+				return [c.step.id, shuffled(pool).slice(0, c.slots).map((p) => p.id)];
+			})
 		);
 	}
 
@@ -219,18 +270,21 @@
 		const oldHuman = (row: number) => Array.from({ length: row }, (_, i) => !oldBots[i]).filter(Boolean).length;
 		const indices = rows.filter((from) => !oldBots[from]).map(oldHuman);
 		const next = { ...choices };
+		const nextCounts = { ...counts };
 		for (const c of choiceSteps) {
-			if (!c.perPlayer) continue;
-			const per = c.perPlayer;
-			const old = Array.from({ length: c.slots }, (_, i) => valueAt(c, i));
-			next[c.step.id] = indices.flatMap((from) => Array.from({ length: per }, (_, k) => old[from * per + k] ?? ''));
+			if (!c.counts) continue;
+			const old = slotsByPlayer(c);
+			next[c.step.id] = indices.flatMap((from) => old[from] ?? Array(c.perPlayer).fill(''));
+			nextCounts[c.step.id] = indices.map((from) => c.counts![from] ?? c.perPlayer!);
 		}
 		choices = next;
+		counts = nextCounts;
 	}
 
 	function submit(skipSetup: boolean) {
 		onsubmit({
 			skipSetup,
+			counts: Object.fromEntries(choiceSteps.filter((c) => c.counts).map((c) => [c.step.id, c.counts!])),
 			choices: Object.fromEntries(
 				choiceSteps.map((c) => [c.step.id, Array.from({ length: c.slots }, (_, i) => valueAt(c, i) || null)])
 			)
@@ -300,13 +354,53 @@
 		legend={t('common.expansionsOwned')}
 	/>
 
-	{#if sharedSteps.length}
+	{#if sharedSteps.length || activeFilters.length || scored}
 		<fieldset class="stack choices">
 			<legend class="muted">{t('setup.choices')}</legend>
 			<div class="row">
 				<p class="muted hint">{t('setup.choicesHint')}</p>
 				<button type="button" class="ghost" onclick={randomize}>{t('setup.randomize')}</button>
 			</div>
+			{#each activeFilters as f (f.id)}
+				<!-- Random draws only use items with a checked option; the last one cannot be unchecked -->
+				<fieldset class="filter">
+					<legend><strong>{f.label}</strong></legend>
+					<div class="row">
+						{#each f.options as o (o.id)}
+							{@const on = kept(f).includes(o.id)}
+							<label>
+								<input
+									type="checkbox"
+									checked={on}
+									disabled={on && kept(f).length === 1}
+									onchange={(e) => setFilter(f, o.id, e.currentTarget.checked)}
+								/>
+								{o.label}
+							</label>
+						{/each}
+					</div>
+				</fieldset>
+			{/each}
+			{#if scored}
+				<!-- Random parts are redrawn until the setup's total difficulty fits; empty = no bound -->
+				<fieldset class="filter">
+					<legend><strong>{t('setup.difficultyRange')}</strong></legend>
+					<div class="row">
+						{#each ['min', 'max'] as const as bound (bound)}
+							<label>
+								<span class="muted">{t(bound === 'min' ? 'setup.difficultyMin' : 'setup.difficultyMax')}</span>
+								<input
+									type="number"
+									class="bound"
+									step="1"
+									value={difficulty[bound] ?? ''}
+									oninput={(e) => setBound(bound, e.currentTarget)}
+								/>
+							</label>
+						{/each}
+					</div>
+				</fieldset>
+			{/if}
 			{#each baseSteps as c (c.step.id)}
 				{@render choice(c)}
 			{/each}
@@ -339,8 +433,11 @@
 			{#snippet extra(row)}
 				{@const p = humanIndex(row)}
 				{#each bots[row] ? [] : perPlayerSteps as c (c.step.id)}
-					{#each { length: c.perPlayer ?? 1 }, k}
-						{@const i = p * (c.perPlayer ?? 1) + k}
+					{@const n = c.counts?.[p] ?? 1}
+					<!-- One column per draw: a player's characters stacked -->
+					<span class="picks">
+					{#each { length: n }, k}
+						{@const i = offset(c, p) + k}
 						<select
 							value={valueAt(c, i)}
 							onchange={(e) => setChoice(c, i, e.currentTarget.value)}
@@ -353,6 +450,21 @@
 							{/each}
 						</select>
 					{/each}
+					</span>
+				{/each}
+				<!-- +/− after every column, next to the ↑↓ arrows -->
+				{#each bots[row] ? [] : perPlayerSteps as c (c.step.id)}
+					{@const n = c.counts?.[p] ?? 1}
+					{#if c.step.choose?.maxPerPlayer && c.step.choose.maxPerPlayer > (c.perPlayer ?? 1)}
+						<span class="row count">
+						{#if n > (c.perPlayer ?? 1)}
+							<button type="button" class="ghost" onclick={() => setCount(c, p, n - 1)} aria-label={t('setup.fewerPicks', { what: c.step.title })} title={t('setup.fewerPicks', { what: c.step.title })}>−</button>
+						{/if}
+						{#if n < c.step.choose.maxPerPlayer}
+							<button type="button" class="ghost" onclick={() => setCount(c, p, n + 1)} aria-label={t('setup.morePicks', { what: c.step.title })} title={t('setup.morePicks', { what: c.step.title })}>+</button>
+						{/if}
+						</span>
+					{/if}
 				{/each}
 			{/snippet}
 		</PlayerOrder>
@@ -390,9 +502,13 @@
 		box-shadow: 0 6px 8px -6px color-mix(in srgb, var(--text) 15%, transparent);
 	}
 	.hint { margin: 0; font-size: 0.9rem; }
-	.choices, .players, .automa { border: none; padding: 0; margin: 0; }
+	.choices, .players, .automa, .filter { border: none; padding: 0; margin: 0; }
 	legend { padding: 0; margin-bottom: 0.25rem; }
 	.choice { gap: 0.35rem; }
+	.bound { width: 5rem; }
+	.picks { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+	.picks select { width: 100%; }
+	.count { gap: 0.35rem; flex: none; }
 	.toggle { display: flex; gap: 0.5rem; align-items: flex-start; cursor: pointer; }
 	.toggle input { margin-top: 0.2rem; }
 	.toggle span { display: grid; gap: 0.1rem; }

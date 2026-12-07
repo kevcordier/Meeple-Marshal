@@ -1,0 +1,187 @@
+# Standard Setup of the Law of Root (5.1), with the map, bot and expansion faction additions.
+# Faction setups follow the setup order printed on each faction board (A, B, C…).
+pools:
+  maps:
+    - { id: autumn, name: Autumn map, description: "Base game map with printed suits. Recommended for new players." }
+    - { id: winter, name: Winter map, description: "Back of the base board: random clearing suits, and the river divides forests." }
+    - { id: lake, name: Lake map, expansion: root-the-underworld-expansion-2020, description: "Random suits, a central lake linking coastal clearings, and the Ferry." }
+    - { id: mountain, name: Mountain map, expansion: root-the-underworld-expansion-2020, description: "Random suits, six closed paths that can be opened, and the Pass with its Tower." }
+  factions:
+    - { id: marquise, name: Marquise de Cat, description: "Militant · reach 10. Builds an economy of wood, sawmills, workshops and recruiters." }
+    - { id: eyrie, name: Eyrie Dynasties, description: "Militant · reach 7. Builds roosts, but must carry out an ever-growing Decree." }
+    - { id: alliance, name: Woodland Alliance, description: "Insurgent · reach 3. Spreads sympathy and revolts with supporters." }
+    - { id: vagabond, name: Vagabond, description: "Insurgent · reach 5. A lone pawn that explores, quests, aids and fights with items." }
+    - { id: second-vagabond, name: Second Vagabond, expansion: root-the-riverfolk-expansion-2018, description: "Insurgent · reach 2. A second Vagabond, only alongside the first one." }
+    - { id: lizard-cult, name: Lizard Cult, expansion: root-the-riverfolk-expansion-2018, description: "Insurgent · reach 2. Builds gardens by revealing cards and converts the Outcast suit." }
+    - { id: riverfolk, name: Riverfolk Company, expansion: root-the-riverfolk-expansion-2018, description: "Insurgent · reach 5. Sells services to other players and opens trade posts along the river." }
+    - { id: duchy, name: Underground Duchy, expansion: root-the-underworld-expansion-2020, description: "Militant · reach 8. Digs tunnels from the Burrow and sways ministers." }
+    - { id: corvids, name: Corvid Conspiracy, expansion: root-the-underworld-expansion-2020, description: "Insurgent · reach 3. Hides plot tokens and flips them for points." }
+    - { id: hundreds, name: Lord of the Hundreds, expansion: root-the-marauder-expansion-2022, description: "Militant · reach 9. Hoards items, follows a warlord and incites mobs." }
+    - { id: keepers, name: Keepers in Iron, expansion: root-the-marauder-expansion-2022, description: "Militant · reach 8. Delves relics out of forests and recovers them at waystations." }
+
+steps:
+  - id: map
+    title: Map
+    text: >
+      Choose a map and lay the board on that side. The Autumn map is the one to learn with.
+    choose: { pool: maps, count: 1 }
+
+  - id: random-suits
+    title: Random clearing suits
+    text: >
+      Shuffle the **12 suit markers** face down, place one on each clearing (covering any printed suit), then flip
+      them all face up.
+    when: { picked: { map: [winter, lake, mountain] } }
+
+  - id: lake-ferry
+    title: The Ferry
+    text: Place the **Ferry** in the corner clearing that touches the lake.
+    when: { picked: { map: [lake] } }
+
+  - id: mountain-paths
+    title: Closed paths and the Tower
+    text: >
+      Cover the **6 darker, excavated paths** with the closed path markers, and place the **Tower** in the central
+      clearing showing two towers (the Pass).
+    when: { picked: { map: [mountain] } }
+
+  - id: factions
+    title: Factions
+    text: >
+      Each player takes one faction: its board and every piece listed on the back. Agree on the factions as you like;
+      the draw below is only a suggestion. Make sure the **reach** values add up to at least **17** (2 players),
+      **18** (3), **21** (4), **25** (5) or **28** (6). First game: Marquise against Eyrie at 2, add the Alliance at 3
+      and the Vagabond at 4. At 2 players, prefer militant factions. Then pick the first player and the seating
+      order at random.
+    choose: { pool: factions, perPlayer: 1 }
+
+  - id: bots
+    title: Bots
+    text: >
+      To play with Clockwork bots, replace any factions by their bot versions. Place the **12 priority markers** on
+      the clearings as shown by the chart of your map in the Law of Rootbotics. For each bot, choose a difficulty
+      (easy, default, challenging or nightmare: place its card unless default) and any number of trait cards.
+      Bots have no hand of cards.
+    when: { expansion: [root-the-clockwork-expansion-2020, root-the-clockwork-expansion-2-2022] }
+
+  - id: score-markers
+    title: Score markers
+    text: Place every faction's score marker on **0** of the score track.
+
+  - id: hands
+    title: Starting hands
+    text: >
+      With 2 players (or with only 1 or 2 humans against bots), remove the **4 dominance cards** from the deck.
+      Shuffle the 54-card shared deck and deal **3 cards** to each player (bots draw none).
+
+  - id: ruins
+    title: Ruins
+    text: Place a ruin on each building slot marked **R** (four in total).
+
+  - id: items
+    title: Item supply
+    text: >
+      Place the 12 items on their spaces at the top of the map: **2 boots, 2 bags, 1 crossbow, 1 hammer, 2 swords,
+      2 teas, 2 coins**.
+
+  - id: other-pieces
+    title: Overview cards and dice
+    text: Hand out the faction overview cards and place the two battle dice near the map.
+
+  - id: hirelings
+    title: Hirelings (optional)
+    text: >
+      To play with hirelings, deal **3 hireling cards** and gather their pieces. Flip some to their Demoted side at
+      random: none at 2 players, one at 3, two at 4, all three at 5+. Starting with the last player and going
+      counterclockwise, each player sets up one dealt hireling as its card says. Put the hireling markers on **4, 8
+      and 12** of the score track. A faction cannot be played with its matching hireling.
+    when: { expansion: root-the-marauder-expansion-2022 }
+
+  - id: setup-marquise
+    title: Marquise de Cat
+    text: >
+      Supply of **25 warriors** and **8 wood**. Place the **keep** in a corner clearing (your starting clearing). Put
+      **1 warrior in every clearing** except the opposite corner. Place 1 sawmill, 1 workshop and 1 recruiter among
+      the keep clearing and its adjacent clearings, in any mix. Fill the Buildings tracks with the other 15 buildings,
+      leaving each leftmost space empty.
+    when: { picked: { factions: [marquise] } }
+
+  - id: setup-eyrie
+    title: Eyrie Dynasties
+    text: >
+      Supply of **20 warriors**. Place **1 roost and 6 warriors** in a corner clearing that is no one else's starting
+      corner, opposite another starting corner if possible. Choose 1 of the 4 leaders and keep the others face up.
+      Tuck the 2 Loyal Viziers into the Decree columns shown on your leader. Fill the Roosts track with the other
+      6 roosts, from right to left.
+    when: { picked: { factions: [eyrie] } }
+
+  - id: setup-alliance
+    title: Woodland Alliance
+    text: >
+      Supply of **10 warriors**. Put the 3 bases on their spaces and the 10 sympathy tokens on the Sympathy track.
+      Draw **3 cards** face down as your first supporters.
+    when: { picked: { factions: [alliance] } }
+
+  - id: setup-vagabond
+    title: Vagabond
+    text: >
+      Choose a character card. Place the pawn in **any forest**. Draw **3 quests** face up. Shuffle the 4 items
+      marked **R** (boot, bag, hammer, sword) under the 4 ruins. Take the **S** items shown on your character
+      (teas, coins and bags on their tracks, the rest in the Satchel). Put a relationship marker for every other
+      faction on **Indifferent**.
+    when: { picked: { factions: [vagabond] } }
+
+  - id: setup-second-vagabond
+    title: Two Vagabonds
+    text: >
+      Use both sets of **R** items: **two** random R items go under each ruin. Decide at random which Vagabond sets
+      up first. Both share the same 3 face-up quests (do not add more).
+    when: { picked: { factions: [second-vagabond] } }
+
+  - id: setup-lizard-cult
+    title: Lizard Cult
+    text: >
+      Supply of **25 warriors**. Place **4 warriors and 1 garden** of the matching suit in a free corner clearing
+      (opposite another starting corner if possible), and **1 warrior in each adjacent clearing**. Put the outcast
+      marker on any suit. Fill the Gardens tracks with the other 14 gardens, from right to left.
+    when: { picked: { factions: [lizard-cult] } }
+
+  - id: setup-riverfolk
+    title: Riverfolk Company
+    text: >
+      Supply of **15 warriors**. Place **4 warriors** in any clearings touching the river. Put the 9 trade posts on
+      their tracks, **3 warriors** in the Payments box, and 1 service marker on any space of each Services track.
+    when: { picked: { factions: [riverfolk] } }
+
+  - id: setup-duchy
+    title: Underground Duchy
+    text: >
+      Supplies of **20 warriors** and **3 tunnels**; place the Burrow board near the map. Put **2 warriors and
+      1 tunnel** in a free corner clearing (opposite another starting corner if possible) and **2 warriors** in each
+      adjacent clearing. Place 3 citadels and 3 markets on the Buildings spaces, the 9 ministers face up as the
+      Unswayed Ministers pile, and the 9 crowns on their spaces.
+    when: { picked: { factions: [duchy] } }
+
+  - id: setup-corvids
+    title: Corvid Conspiracy
+    text: >
+      Supplies of **15 warriors** and **8 plot tokens** face down. Place **1 warrior** in a clearing of each suit
+      (3 in total).
+    when: { picked: { factions: [corvids] } }
+
+  - id: setup-hundreds
+    title: Lord of the Hundreds
+    text: >
+      Supplies of **20 warriors**, the warlord and **6 strongholds**. Place the **warlord, 4 warriors and
+      1 stronghold** in a free corner clearing (opposite another starting corner if possible). Put the 4 **R** items
+      at random under the ruins if no one did it yet. Place the **Stubborn** mood card in your Mood slot.
+    when: { picked: { factions: [hundreds] } }
+
+  - id: setup-keepers
+    title: Keepers in Iron
+    text: >
+      Shuffle the 12 relics face down and place one in **each forest**. Supply of **15 warriors**. Place **4 warriors**
+      in a free corner clearing (opposite another starting corner if possible) and **4 warriors** in an adjacent clearing
+      on the map edge. Spread the remaining relics at random, as evenly as possible, in forests not adjacent to your
+      warriors. Tuck a Faithful Retainer into each Retinue column, and put the 3 waystations on your board.
+    when: { picked: { factions: [keepers] } }

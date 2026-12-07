@@ -500,3 +500,10 @@
 - Symptom: only the 2018 first-edition expansion rulebook could be read. As agreed with the user, the 2E expansion
   content follows it, with 2E-changed counts left generic (medium towns, station masters, new buildings) and a note in
   the chapter; Sam's expansion cards, building 13 and the new objectives are not described.
+
+### BLK-053 — YAML merge keys silently ignored in game files
+- Date: 2026-12-06
+- Domain: Catalogue (game content)
+- Status: resolved — see [LRN-047](LEARNINGS.md)
+- Symptom: in `games/root-2018/i18n/fr.yml`, automa options written as `{ <<: *fr-x, label: … }` loaded without any
+  warning but showed the English text: the loader does not apply `<<` merge keys.

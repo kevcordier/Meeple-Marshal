@@ -153,6 +153,8 @@
 		<ReactionPanel
 			reactions={deck.reactions}
 			dice={deck.dice ?? []}
+			prompt={deck.prompt}
+			optionPrompt={deck.optionPrompt}
 			bind:run={
 				() => progress?.reaction,
 				(reaction) => (progress = { seed: deck!.seed, index: -1, turn: reaction?.turn ?? 0, reaction })

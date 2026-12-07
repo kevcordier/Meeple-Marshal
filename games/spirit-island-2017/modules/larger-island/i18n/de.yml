@@ -1,0 +1,10 @@
+# German translation of the larger-island module steps.
+steps:
+  extra-board:
+    title: Zusätzliches Inseltableau
+    text: >
+      Legt **ein Inseltableau mehr** als Geister aus (ein freies Tableau ist nötig: höchstens 4 mit dem Grundspiel,
+      6 mit Jagged Earth); dort beginnt kein Geist. Bemesst den Ödnis-Vorrat nach der Zahl der Tableaus und legt 1
+      Furchtmarker pro Geist dazu. Auf das zusätzliche Tableau kommen keine Aufbauteile des Gegners, und mit 1 bis
+      4 Geistern erhält es weniger Start-Invasoren (siehe Tabelle im Regelheft). Schwierigkeit: etwa +2 bei
+      Schwierigkeit 0, +3 bei 3, +4 bei 6.

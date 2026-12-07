@@ -1,0 +1,12 @@
+# French translation of the second-adversary module steps.
+steps:
+  supporting-adversary:
+    title: Adversaire en soutien
+    text: >
+      Choisissez un second Adversaire, différent du premier. Le premier **mène** : son escalade s'applique
+      normalement. Le second **soutient** : son escalade s'applique sur les cartes de niveau III. Pioche Peur :
+      3 cartes par Niveau de Terreur, plus les cartes supplémentaires des deux Adversaires. Difficulté combinée :
+      environ la plus haute plus 50 à 75 % de la plus basse.
+  needs-adversary:
+    title: Adversaire en soutien
+    text: "Aucun Adversaire n'a été choisi plus haut : jouez avec un seul Adversaire, ou choisissez d'abord un Adversaire principal."

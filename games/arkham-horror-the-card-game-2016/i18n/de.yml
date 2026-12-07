@@ -1,0 +1,269 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "Arkham Horror: Das Kartenspiel"
+description: >
+  Ein oder zwei Ermittler (bis zu vier mit einem zweiten Grundspiel) erkunden die heimgesuchten Winkel Arkhams und
+  sammeln Hinweise, um den Szenenstapel voranzutreiben, bevor der Agendastapel die Mächte des Mythos entfesselt.
+  Jeder Spieler baut ein Deck um seinen Ermittler, sammelt Erfahrung und erleidet Traumata in den drei Szenarien
+  der Kampagne Die Nacht der Zelotin. Kooperativ. Von Nate French und MJ Newman (Fantasy Flight Games, 2016).
+
+expansions:
+  arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022: "Das Vermächtnis von Dunwich: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022: "Der Pfad nach Carcosa: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023: "Das vergessene Zeitalter: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023: "Der gebrochene Kreis: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024: "Die Traumfresser: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024: "Die Verschwörung von Innsmouth: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021: "Am Rande der Welt: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022: "Die scharlachroten Schlüssel: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024: "Das Fest von Hemlock Vale: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025: "Die versunkene Stadt: Ermittler-Erweiterung"
+  arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020: "Nathaniel Cho: Ermittler-Starterdeck"
+  arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020: "Harvey Walters: Ermittler-Starterdeck"
+  arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020: "Winifred Habbamock: Ermittler-Starterdeck"
+  arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020: "Jacqueline Fine: Ermittler-Starterdeck"
+  arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020: "Stella Clark: Ermittler-Starterdeck"
+  arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026: "Tommy Muldoon: Ermittlerdeck"
+  arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026: "Carolyn Fern: Ermittlerdeck"
+  arkham-horror-the-card-game-andre-patel-investigator-deck-2026: "André Patel: Ermittlerdeck"
+  arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026: "Marie Lambeau: Ermittlerdeck"
+  arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026: "Miguel de la Cruz: Ermittlerdeck"
+
+setup:
+  pools:
+    investigators:
+      roland-banks: { name: Roland Banks, description: "Wächter. Bundesagent: starker Kämpfer, der Hinweise entdeckt, indem er Gegner besiegt. Geringe geistige Gesundheit. Empfohlen für die erste Solopartie." }
+      daisy-walker: { name: Daisy Walker, description: "Sucher. Bibliothekarin: hoher Intellekt, sammelt Hinweise und unterstützt das Team mit Folianten und Zaubern. Schwach in Kampf und Beweglichkeit." }
+      skids-otoole: { name: "„Skids“ O'Toole", description: "Schurke. Ex-Sträfling: erzeugt Ressourcen und gibt sie für zusätzliche Aktionen aus. Kann kämpfen oder entkommen." }
+      agnes-baker: { name: Agnes Baker, description: "Mystiker. Kellnerin und angehende Zauberin: hoher Wille, verwandelt erlittenen Horror in Schaden." }
+      wendy-adams: { name: Wendy Adams, description: "Überlebender. Waise: hervorragend im Entkommen, kann durch Abwerfen einer Karte einen Chaosmarker annullieren und neu ziehen." }
+      zoey-samaras: { name: "Zoey Samaras", description: "Wächter. Die Köchin. Wille 4 · Intellekt 2 · Kampf 4 · Beweglichkeit 2 · Ausdauer 9 · Geistige Gesundheit 6" }
+      rex-murphy: { name: "Rex Murphy", description: "Sucher. Der Reporter. Wille 3 · Intellekt 4 · Kampf 2 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 9" }
+      jenny-barnes: { name: "Jenny Barnes", description: "Schurke. Die Dilettantin. Wille 3 · Intellekt 3 · Kampf 3 · Beweglichkeit 3 · Ausdauer 8 · Geistige Gesundheit 7" }
+      jim-culver: { name: "Jim Culver", description: "Mystiker. Der Musiker. Wille 4 · Intellekt 3 · Kampf 3 · Beweglichkeit 2 · Ausdauer 7 · Geistige Gesundheit 8" }
+      ashcan-pete: { name: "\"Ashcan\" Pete", description: "Überlebender. Der Landstreicher. Wille 4 · Intellekt 2 · Kampf 2 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 5" }
+      mark-harrigan: { name: "Mark Harrigan", description: "Wächter. Der Soldat. Wille 3 · Intellekt 2 · Kampf 5 · Beweglichkeit 3 · Ausdauer 9 · Geistige Gesundheit 5" }
+      minh-thi-phan: { name: "Minh Thi Phan", description: "Sucher. Die Sekretärin. Wille 4 · Intellekt 4 · Kampf 2 · Beweglichkeit 2 · Ausdauer 7 · Geistige Gesundheit 7" }
+      sefina-rousseau: { name: "Sefina Rousseau", description: "Schurke. Die Malerin. Wille 4 · Intellekt 2 · Kampf 2 · Beweglichkeit 4 · Ausdauer 5 · Geistige Gesundheit 9" }
+      akachi-onyele: { name: "Akachi Onyele", description: "Mystiker. Die Schamanin. Wille 5 · Intellekt 2 · Kampf 3 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      william-yorick: { name: "William Yorick", description: "Überlebender. Der Totengräber. Wille 3 · Intellekt 2 · Kampf 4 · Beweglichkeit 3 · Ausdauer 8 · Geistige Gesundheit 6" }
+      lola-hayes: { name: "Lola Hayes", description: "Neutral. Die Schauspielerin. Wille 3 · Intellekt 3 · Kampf 3 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 6" }
+      leo-anderson: { name: "Leo Anderson", description: "Wächter. Der Expeditionsleiter. Wille 4 · Intellekt 3 · Kampf 4 · Beweglichkeit 1 · Ausdauer 8 · Geistige Gesundheit 6" }
+      ursula-downs: { name: "Ursula Downs", description: "Sucher. Die Entdeckerin. Wille 3 · Intellekt 4 · Kampf 1 · Beweglichkeit 4 · Ausdauer 7 · Geistige Gesundheit 7" }
+      finn-edwards: { name: "Finn Edwards", description: "Schurke. Der Schmuggler. Wille 1 · Intellekt 4 · Kampf 3 · Beweglichkeit 4 · Ausdauer 7 · Geistige Gesundheit 7" }
+      father-mateo: { name: "Father Mateo", description: "Mystiker. Der Priester. Wille 4 · Intellekt 3 · Kampf 2 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      calvin-wright: { name: "Calvin Wright", description: "Überlebender. Der Heimgesuchte. Wille 0 · Intellekt 0 · Kampf 0 · Beweglichkeit 0 · Ausdauer 6 · Geistige Gesundheit 6" }
+      carolyn-fern: { name: "Carolyn Fern", description: "Wächter. Die Psychologin. Wille 3 · Intellekt 4 · Kampf 2 · Beweglichkeit 2 · Ausdauer 6 · Geistige Gesundheit 9" }
+      joe-diamond: { name: "Joe Diamond", description: "Sucher. Der Privatdetektiv. Wille 2 · Intellekt 4 · Kampf 4 · Beweglichkeit 2 · Ausdauer 8 · Geistige Gesundheit 6" }
+      preston-fairmont: { name: "Preston Fairmont", description: "Schurke. Der Millionär. Wille 1 · Intellekt 1 · Kampf 1 · Beweglichkeit 1 · Ausdauer 7 · Geistige Gesundheit 7" }
+      diana-stanley: { name: "Diana Stanley", description: "Mystiker. Die geläuterte Kultistin. Wille 1 · Intellekt 3 · Kampf 3 · Beweglichkeit 3 · Ausdauer 7 · Geistige Gesundheit 7" }
+      rita-young: { name: "Rita Young", description: "Überlebender. Die Athletin. Wille 3 · Intellekt 2 · Kampf 3 · Beweglichkeit 5 · Ausdauer 9 · Geistige Gesundheit 5" }
+      marie-lambeau: { name: "Marie Lambeau", description: "Mystiker. Die Entertainerin. Wille 4 · Intellekt 4 · Kampf 1 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      tommy-muldoon: { name: "Tommy Muldoon", description: "Wächter. Der Polizeianfänger. Wille 3 · Intellekt 3 · Kampf 4 · Beweglichkeit 2 · Ausdauer 8 · Geistige Gesundheit 6" }
+      mandy-thompson: { name: "Mandy Thompson", description: "Sucher. Die Forscherin. Wille 3 · Intellekt 5 · Kampf 1 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      tony-morgan: { name: "Tony Morgan", description: "Schurke. Der Kopfgeldjäger. Wille 2 · Intellekt 3 · Kampf 5 · Beweglichkeit 2 · Ausdauer 9 · Geistige Gesundheit 5" }
+      luke-robinson: { name: "Luke Robinson", description: "Mystiker. Der Träumer. Wille 4 · Intellekt 3 · Kampf 2 · Beweglichkeit 3 · Ausdauer 5 · Geistige Gesundheit 9" }
+      patrice-hathaway: { name: "Patrice Hathaway", description: "Überlebender. Die Geigerin. Wille 4 · Intellekt 2 · Kampf 2 · Beweglichkeit 2 · Ausdauer 7 · Geistige Gesundheit 7" }
+      sister-mary: { name: "Sister Mary", description: "Wächter. Die Nonne. Wille 4 · Intellekt 2 · Kampf 3 · Beweglichkeit 3 · Ausdauer 5 · Geistige Gesundheit 9" }
+      amanda-sharpe: { name: "Amanda Sharpe", description: "Sucher. Die Studentin. Wille 2 · Intellekt 2 · Kampf 2 · Beweglichkeit 2 · Ausdauer 7 · Geistige Gesundheit 7" }
+      trish-scarborough: { name: "Trish Scarborough", description: "Schurke. Die Spionin. Wille 2 · Intellekt 4 · Kampf 2 · Beweglichkeit 4 · Ausdauer 8 · Geistige Gesundheit 6" }
+      dexter-drake: { name: "Dexter Drake", description: "Mystiker. Der Zauberkünstler. Wille 5 · Intellekt 2 · Kampf 3 · Beweglichkeit 2 · Ausdauer 6 · Geistige Gesundheit 8" }
+      silas-marsh: { name: "Silas Marsh", description: "Überlebender. Der Seemann. Wille 2 · Intellekt 2 · Kampf 4 · Beweglichkeit 4 · Ausdauer 9 · Geistige Gesundheit 5" }
+      daniela-reyes: { name: "Daniela Reyes", description: "Wächter. Die Mechanikerin. Wille 4 · Intellekt 1 · Kampf 5 · Beweglichkeit 2 · Ausdauer 8 · Geistige Gesundheit 6" }
+      norman-withers: { name: "Norman Withers", description: "Sucher. Der Astronom. Wille 4 · Intellekt 5 · Kampf 2 · Beweglichkeit 1 · Ausdauer 6 · Geistige Gesundheit 8" }
+      monterey-jack: { name: "Monterey Jack", description: "Schurke. Der Archäologe. Wille 1 · Intellekt 4 · Kampf 2 · Beweglichkeit 5 · Ausdauer 8 · Geistige Gesundheit 6" }
+      lily-chen: { name: "Lily Chen", description: "Mystiker. Die Kampfkünstlerin. Wille 3 · Intellekt 2 · Kampf 4 · Beweglichkeit 3 · Ausdauer 7 · Geistige Gesundheit 7" }
+      bob-jenkins: { name: "Bob Jenkins", description: "Überlebender. Der Vertreter. Wille 2 · Intellekt 4 · Kampf 3 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      carson-sinclair: { name: "Carson Sinclair", description: "Wächter. Der Butler. Wille 2 · Intellekt 2 · Kampf 2 · Beweglichkeit 2 · Ausdauer 6 · Geistige Gesundheit 6" }
+      vincent-lee: { name: "Vincent Lee", description: "Sucher. Der Arzt. Wille 3 · Intellekt 4 · Kampf 3 · Beweglichkeit 1 · Ausdauer 9 · Geistige Gesundheit 6" }
+      kymani-jones: { name: "Kymani Jones", description: "Schurke. Die Sicherheitsberaterin. Wille 3 · Intellekt 2 · Kampf 2 · Beweglichkeit 5 · Ausdauer 8 · Geistige Gesundheit 6" }
+      amina-zidane: { name: "Amina Zidane", description: "Mystiker. Die Telefonistin. Wille 3 · Intellekt 3 · Kampf 3 · Beweglichkeit 3 · Ausdauer 5 · Geistige Gesundheit 9" }
+      darrell-simmons: { name: "Darrell Simmons", description: "Überlebender. Der Fotograf. Wille 2 · Intellekt 5 · Kampf 2 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      charlie-kane: { name: "Charlie Kane", description: "Neutral. Der Politiker. Wille 1 · Intellekt 1 · Kampf 1 · Beweglichkeit 1 · Ausdauer 6 · Geistige Gesundheit 6" }
+      wilson-richards: { name: "Wilson Richards", description: "Wächter. Der Handwerker. Wille 3 · Intellekt 3 · Kampf 3 · Beweglichkeit 3 · Ausdauer 8 · Geistige Gesundheit 6" }
+      kate-winthrop: { name: "Kate Winthrop", description: "Sucher. Die Wissenschaftlerin. Wille 2 · Intellekt 4 · Kampf 2 · Beweglichkeit 4 · Ausdauer 6 · Geistige Gesundheit 8" }
+      alessandra-zorzi: { name: "Alessandra Zorzi", description: "Schurke. Die Gräfin. Wille 3 · Intellekt 4 · Kampf 2 · Beweglichkeit 4 · Ausdauer 7 · Geistige Gesundheit 7" }
+      kohaku-narukami: { name: "Kōhaku Narukami", description: "Mystiker. Der Folklorist. Wille 4 · Intellekt 4 · Kampf 3 · Beweglichkeit 1 · Ausdauer 6 · Geistige Gesundheit 8" }
+      hank-samson: { name: "Hank Samson", description: "Überlebender. Der Landarbeiter. Wille 3 · Intellekt 1 · Kampf 5 · Beweglichkeit 3 · Ausdauer 5 · Geistige Gesundheit 5" }
+      marion-tavares: { name: "Marion Tavares", description: "Wächter. Die Fischerin. Wille 2 · Intellekt 3 · Kampf 4 · Beweglichkeit 3 · Ausdauer 8 · Geistige Gesundheit 6" }
+      lucius-galloway: { name: "Lucius Galloway", description: "Sucher. Der Dichter. Wille 2 · Intellekt 4 · Kampf 1 · Beweglichkeit 5 · Ausdauer 8 · Geistige Gesundheit 6" }
+      agatha-crane: { name: "Agatha Crane", description: "Sucher oder Mystiker. Die Parapsychologin. Wille 4 · Intellekt 4 · Kampf 1 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 8" }
+      michael-mcglen: { name: "Michael McGlen", description: "Schurke. Der Gangster. Wille 3 · Intellekt 1 · Kampf 5 · Beweglichkeit 3 · Ausdauer 9 · Geistige Gesundheit 5" }
+      gloria-goldberg: { name: "Gloria Goldberg", description: "Mystiker. Die Schriftstellerin. Wille 5 · Intellekt 4 · Kampf 2 · Beweglichkeit 1 · Ausdauer 5 · Geistige Gesundheit 9" }
+      george-barnaby: { name: "George Barnaby", description: "Überlebender. Der Anwalt. Wille 2 · Intellekt 4 · Kampf 3 · Beweglichkeit 3 · Ausdauer 7 · Geistige Gesundheit 7" }
+      nathaniel-cho: { name: "Nathaniel Cho", description: "Wächter. Der Boxer. Wille 3 · Intellekt 2 · Kampf 5 · Beweglichkeit 2 · Ausdauer 9 · Geistige Gesundheit 6" }
+      harvey-walters: { name: "Harvey Walters", description: "Sucher. Der Professor. Wille 4 · Intellekt 5 · Kampf 1 · Beweglichkeit 2 · Ausdauer 7 · Geistige Gesundheit 8" }
+      winifred-habbamock: { name: "Winifred Habbamock", description: "Schurke. Die Fliegerin. Wille 1 · Intellekt 3 · Kampf 3 · Beweglichkeit 5 · Ausdauer 8 · Geistige Gesundheit 7" }
+      jacqueline-fine: { name: "Jacqueline Fine", description: "Mystiker. Die Hellseherin. Wille 5 · Intellekt 3 · Kampf 2 · Beweglichkeit 2 · Ausdauer 6 · Geistige Gesundheit 9" }
+      stella-clark: { name: "Stella Clark", description: "Überlebender. Die Briefträgerin. Wille 3 · Intellekt 2 · Kampf 3 · Beweglichkeit 4 · Ausdauer 8 · Geistige Gesundheit 8" }
+      tommy-muldoon-2026: { name: "Tommy Muldoon", description: "Deck für Kapitel Zwei (2026). Wächter. Der Polizist. Wille 3 · Intellekt 3 · Kampf 4 · Beweglichkeit 2 · Ausdauer 9 · Geistige Gesundheit 6" }
+      carolyn-fern-2026: { name: "Carolyn Fern", description: "Deck für Kapitel Zwei (2026). Sucher. Die Psychologin. Wille 3 · Intellekt 5 · Kampf 1 · Beweglichkeit 3 · Ausdauer 6 · Geistige Gesundheit 9" }
+      andre-patel-2026: { name: "André Patel", description: "Deck für Kapitel Zwei (2026). Schurke. Der Filmstar. Wille 2 · Intellekt 3 · Kampf 2 · Beweglichkeit 5 · Ausdauer 7 · Geistige Gesundheit 8" }
+      marie-lambeau-2026: { name: "Marie Lambeau", description: "Deck für Kapitel Zwei (2026). Mystiker. Die Entertainerin. Wille 4 · Intellekt 4 · Kampf 1 · Beweglichkeit 3 · Ausdauer 8 · Geistige Gesundheit 7" }
+      miguel-de-la-cruz-2026: { name: "Miguel de la Cruz", description: "Deck für Kapitel Zwei (2026). Überlebender. Der Rancher. Wille 3 · Intellekt 2 · Kampf 3 · Beweglichkeit 4 · Ausdauer 8 · Geistige Gesundheit 8" }
+    scenarios:
+      the-gathering: { name: "1. Die Zusammenkunft", description: "Erstes Szenario von Die Nacht der Zelotin, zum Erlernen des Spiels. Start im Arbeitszimmer." }
+      the-midnight-masks: { name: "2. Mitternachtsmasken", description: "Zweites Szenario: Spürt vor Mitternacht die in Arkham versteckten Kultisten auf." }
+      the-devourer-below: { name: "3. Der Verschlinger in der Tiefe", description: "Letztes Szenario: Haltet das Ritual im Wald auf, bevor etwas Uraltes erwacht." }
+    difficulty:
+      easy: { name: Leicht }
+      standard: { name: Normal }
+      hard: { name: Schwer }
+      expert: { name: Experte }
+  steps:
+    scenario:
+      title: Szenario
+      text: >
+        Spielt die Kampagne **Die Nacht der Zelotin** der Reihe nach oder eines ihrer Szenarien als Einzelspiel.
+        Neue Gruppe? Beginnt mit **Die Zusammenkunft**, mit dem Lernheft und dem Kampagnenleitfaden. Lest vor dem
+        zweiten Szenario die erweiterten Kampagnenregeln im Kampagnenleitfaden.
+    difficulty:
+      title: Schwierigkeit
+      text: >
+        Einigt euch zu Beginn einer Kampagne (oder eines Einzelszenarios) auf einen Schwierigkeitsgrad. Er legt
+        fest, welche Chaosmarker in den Beutel kommen (siehe Kampagnenaufbau im Kampagnenleitfaden). Erste
+        Partie: Verwendet die 16 im Lernheft gezeigten Marker.
+    investigators:
+      title: Ermittler
+      text: >
+        Jeder Spieler wählt einen Ermittler (ein Spieler darf zwei steuern, jeder mit eigenem Spielbereich und Deck); alle Ermittler müssen **verschieden** sein. Legt jede Ermittlerkarte in ihren Spielbereich. Erste
+        Partie: Nehmt das Päckchen des Ermittlers und sein **Starterdeck** (Listen im Lernheft). Eigene Decks: 30 Karten, zu Kampagnenbeginn nur Stufe 0, höchstens 2 Exemplare pro
+        Titel, dazu die Pflichtkarten des Ermittlers und eine zufällige Basisschwäche.
+        Ein einzelnes Grundspiel enthält von den meisten Spielerkarten nur ein Exemplar: Zwei Starterdecks
+        derselben Klasse können nicht zusammen gespielt werden, und für 3 oder 4 Ermittler braucht ihr ein zweites
+        Grundspiel.
+    expansion-cards:
+      title: Ermittler-Erweiterungen
+      text: >
+        Ermittler aus einer Ermittler-Erweiterung folgen denselben Regeln. Nehmt die Spielerkarten jeder Ermittler-Erweiterung, die ihr besitzt, zu den Karten hinzu, aus denen ihr Decks baut (ihre Deckbau-Optionen stehen auf der Rückseite jeder Ermittlerkarte). Zwei Versionen desselben Ermittlers (gleicher Name) dürfen nicht in derselben Partie spielen.
+    solo:
+      title: Solospiel
+      text: >
+        Spiele einen einzelnen Ermittler (zum Lernen wird Roland Banks empfohlen) oder steuere **zwei Ermittler**
+        selbst, jeden mit eigenem Deck und Spielbereich: Alles läuft dann wie in einer Partie mit zwei Ermittlern.
+    trauma:
+      title: Traumata
+      text: >
+        In der Kampagne: Jeder Ermittler beginnt mit **1 Schaden pro körperlichem Trauma** und **1 Horror pro
+        geistigem Trauma**, die im Kampagnenlogbuch notiert sind.
+    lead:
+      title: Leitender Ermittler
+      text: >
+        Bestimmt einen leitenden Ermittler; er erhält den Marker und den Kampagnenleitfaden. Er entscheidet bei
+        Gleichstand und klärt Regelzweifel auf die für die Gruppe schlimmste Weise (die Grimmige Regel).
+    decks:
+      title: Ermittlerdecks
+      text: Mischt das Deck jedes Ermittlers.
+    tokens:
+      title: Markervorrat
+      text: Legt Schadens-, Horror-, Hinweis-/Verderben- und Ressourcenmarker für alle erreichbar bereit.
+    chaos-bag:
+      title: Chaosbeutel
+      text: >
+        Legt die Chaosmarker des gewählten Schwierigkeitsgrads in den Beutel und die übrigen zurück in die
+        Schachtel. Spätere Szenarien einer Kampagne behalten den Beutel so, wie er am Ende des vorigen war (mit
+        durch Auflösungen hinzugefügten oder entfernten Markern).
+    resources:
+      title: Startressourcen
+      text: Jeder Ermittler nimmt **5 Ressourcen**.
+    opening-hand:
+      title: Starthand
+      text: >
+        Jeder Ermittler zieht **5 Karten**. Eine jetzt gezogene Schwäche wird beiseitegelegt und ersetzt. In
+        Spielerreihenfolge darf jeder Ermittler **einmal einen Mulligan** nehmen: beliebig viele dieser Karten beiseitelegen
+        und ebenso viele ziehen. Danach jede beiseitegelegte Karte in ihr Deck mischen.
+    scenario-setup:
+      title: Szenarioaufbau
+      text: >
+        Lest die Einleitung des Szenarios im Kampagnenleitfaden und folgt seinem Aufbau: Sucht die genannten
+        Begegnungssets heraus, bringt die Startorte ins Spiel (unaufgedeckte Seite oben), legt die genannten
+        Karten beiseite, stellt die Mini-Karten an den Startort (er wird aufgedeckt und erhält seine Hinweise)
+        und mischt die übrigen Begegnungskarten zum Begegnungsdeck.
+    act-agenda:
+      title: Agenda, Szene und Referenzkarte
+      text: >
+        Stapelt die Agendakarten der Reihe nach (1a oben) und die Szenenkarten der Reihe nach (1a oben) und lest
+        ihren Geschichtstext. Legt die Szenario-Referenzkarte neben den Agendastapel.
+    first-round:
+      title: Erste Runde
+      text: Überspringt die **Mythosphase** der ersten Runde und beginnt mit der Ermittlungsphase.
+
+score:
+  categories:
+    victory: { label: Siegpunktestapel, hint: "Gesamter Siegwert der Karten im gemeinsamen Siegpunktestapel (jeder Ermittler erhält ihn)" }
+    resolution-bonus: { label: Auflösungsbonus, hint: "Erfahrungsbonus oder -abzug laut Kampagnenleitfaden für die erreichte Auflösung (kann negativ sein)" }
+  tiebreakRule: >
+    Arkham Horror: Das Kartenspiel ist kooperativ: Die Ermittler gewinnen oder verlieren gemeinsam, es gibt
+    keinen Gleichstand aufzulösen.
+
+play:
+  turn:
+    mythos:
+      title: 1. Mythosphase
+      text: |
+        **In der ersten Runde übersprungen.**
+        - Lege **1 Verderben** auf die aktuelle Agenda.
+        - Erreicht das Verderben im Spiel (Agenda und andere Karten) die Schwelle der Agenda, entfernt alles
+          Verderben und **rückt die Agenda vor**.
+        - In Spielerreihenfolge zieht und handelt jeder Ermittler **1 Begegnungskarte** ab.
+    investigation:
+      title: 2. Ermittlungsphase
+      text: >
+        Die Ermittler sind in der von der Gruppe gewählten Reihenfolge am Zug, jeder mit **3 Aktionen**. Dreh
+        deine Mini-Karte am Ende deines Zuges um; ungenutzte Aktionen verfallen. Hinweise können jederzeit
+        während eines Zuges gemeinsam und ohne Aktion ausgegeben werden, um **die Szene vorzurücken**.
+    enemy:
+      title: 3. Gegnerphase
+      text: |
+        - Jeder spielbereite **Jäger**, der nicht schon bei einem Ermittler ist, bewegt sich einen Ort auf den
+          nächsten Ermittler zu (und verwickelt ihn in einen Kampf, wenn er ihn erreicht).
+        - In Spielerreihenfolge **greift** jeder spielbereite, in einen Kampf verwickelte Gegner **an** (Schaden
+          und Horror) und wird dann erschöpft.
+    upkeep:
+      title: 4. Unterhaltsphase
+      text: |
+        - Dreht die Mini-Karten wieder offen.
+        - Macht alle erschöpften Karten spielbereit; ein spielbereiter, freier Gegner bei einem Ermittler
+          verwickelt ihn in einen Kampf.
+        - Jeder Ermittler **zieht 1 Karte und erhält 1 Ressource**.
+        - Werft auf **8 Handkarten** ab.
+    scenario-end:
+      title: Szenarioende
+      text: >
+        Eine Auflösung verweist auf den Kampagnenleitfaden. Sind alle Ermittler ausgeschieden, lest den
+        Eintrag „keine Auflösung erreicht“. Füllt danach das Kampagnenlogbuch aus, zählt die Erfahrung
+        (Siegpunktestapel + Bonus) und kauft Karten.
+  actions:
+    draw: { title: Ziehen, tag: Aktion, text: Ziehe 1 Karte. }
+    resource: { title: Ressource, tag: Aktion, text: Erhalte 1 Ressource. }
+    play:
+      title: Spielen
+      tag: Aktion
+      text: >
+        Bezahle die Kosten einer Vorteils- oder Ereigniskarte aus deiner Hand. Ereignisse werden abgehandelt und
+        abgeworfen; Vorteile bleiben im Spiel (beachte die Slots: 1 Verbündeter, 1 Körper, 1 Accessoire, 2 Hände,
+        2 Arkan). **Schnelle** Karten kosten keine Aktion.
+    activate: { title: Aktivieren, tag: Aktion, text: "Nutze eine Fähigkeit mit Aktionssymbol auf einer Karte, die du kontrollierst, einer Karte an deinem Ort oder der aktuellen Szene oder Agenda." }
+    move: { title: Bewegen, tag: Aktion, text: "Gehe zu einem verbundenen Ort. Ist er unaufgedeckt, decke ihn auf und lege seine Hinweise." }
+    investigate: { title: Ermitteln, tag: Aktion, text: "Intellektprobe gegen den **Schleier** des Ortes. Erfolg = entdecke 1 Hinweis." }
+    fight:
+      title: Kämpfen
+      tag: Aktion
+      text: >
+        Kampfprobe gegen den Kampfwert eines Gegners an deinem Ort. Erfolg = 1 Schaden. Ein Fehlschlag gegen
+        einen Gegner, der mit einem anderen Ermittler in einen Kampf verwickelt ist, fügt diesem Ermittler den
+        Schaden zu.
+    evade: { title: Entkommen, tag: Aktion, text: "Beweglichkeitsprobe gegen den Entkommenwert eines Gegners, der mit dir in einen Kampf verwickelt ist. Erfolg = er wird erschöpft und der Kampf endet." }
+    engage: { title: In einen Kampf verwickeln, tag: Aktion, text: "Verwickle einen Gegner an deinem Ort in einen Kampf (frei oder mit einem anderen Ermittler verwickelt)." }
+    attack-of-opportunity:
+      title: Gelegenheitsangriff
+      tag: Erinnerung
+      text: >
+        Jede andere Aktion als Kämpfen, Entkommen, Verhandeln oder Aufgeben, während du mit spielbereiten Gegnern
+        in einen Kampf verwickelt bist, lässt jeden von ihnen dich zuerst angreifen.
+    skill-test:
+      title: Fertigkeitsprobe
+      tag: Erinnerung
+      text: >
+        Lege Karten mit passenden Symbolen bei (du: beliebig viele; jeder andere Ermittler an deinem Ort: 1),
+        enthülle einen Chaosmarker, wende ihn an. Fertigkeit ≥ Schwierigkeit = Erfolg. Wirf die beigelegten
+        Karten ab.

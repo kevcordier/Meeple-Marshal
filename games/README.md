@@ -71,6 +71,8 @@ card (`automa.yml` → `cards`) can carry a `when:` condition; it applies only w
   Combined with `expansion` like any other field (all must hold).
 - `picked: { <step-id>: [<item-id>, …] }` — an earlier setup step drew one of these items (setup only; an automa
   card with `picked` fails to load).
+- `pickCount: { <step-id>: { min, max } }` — an earlier drawing step drew that many items, bounds included (a skipped
+  step drew 0). Useful with `maxPerPlayer`, e.g. `when: { pickCount: { spirits: { min: 5 } } }` (setup only).
 
 An expansion is identified by its **slug**: the game id of its own row in the `games` table, following the convention
 of the game folders (BGG name in kebab-case + publication year, e.g. `lost-ruins-of-arnak-expedition-leaders-2021` for
@@ -166,6 +168,57 @@ the item's id. When the item is drawn (or chosen), its module plugs into the gam
   condition must come after the step it refers to (use `after:`).
 
 See `lost-ruins-of-arnak-2020/modules/` (one module per temple).
+
+## Several characters per player (`maxPerPlayer`)
+
+`choose: { pool: spirits, perPlayer: 1, maxPerPlayer: 2 }`: each player takes 1 item by default and may take up to 2
+(the game form shows +/− buttons in each player's row). `maxPerPlayer` needs `perPlayer` and must not be below it.
+The picks stay grouped by player in the setup checklist. Text placeholders such as `{players}` still count players,
+not items: word step texts accordingly (e.g. "one board per Spirit").
+
+## Setup filters (`filters`, `tags`)
+
+Pool items can carry free `tags` (kebab-case ids). A setup `filters:` entry lets the players narrow the **random**
+draws of one pool, e.g. by complexity:
+
+```yaml
+# setup.yml
+pools:
+  spirits:
+    - { id: thunderspeaker, name: Thunderspeaker, tags: [moderate] }
+filters:
+  - id: spirit-complexity
+    pool: spirits
+    label: Spirit complexity
+    options:
+      - { id: low, label: Low }
+      - { id: moderate, label: Moderate }
+```
+
+- The game form shows one checkbox group per filter whose pool is drawn by an applicable step, all checked by default.
+- A random draw only uses items tagged with a checked option; items tagged with none of the filter's options always stay.
+  Items picked by the players are not filtered. Too few items left = the usual "pool too small" error.
+- `pool` must be a declared pool and option ids must be distinct, or the game fails to load.
+- Translations: `setup.filters.<id>.label` and `setup.filters.<id>.options.<option-id>` in `i18n/<lang>.yml`.
+
+See `spirit-island-2017/setup.yml`.
+
+## Setup difficulty (`difficulty`, `levels`)
+
+A pool item can carry a fixed `difficulty: <number>` (negative allowed), or `levels: [d0, d1, …]`, the difficulty of
+each level (index = level, 0 = base). When an item with `levels` is drawn or chosen, a level is drawn with it and shown
+next to it ("Level 3"). The setup reports the total difficulty of all picks (module steps included).
+
+```yaml
+adversaries:
+  - { id: england, name: The Kingdom of England, levels: [1, 3, 4, 6, 7, 9, 10] }
+scenarios:
+  - { id: blitz, name: Blitz, difficulty: 0 }
+```
+
+As soon as one item has a difficulty, the game form offers a "Difficulty range" (min / max, empty = no bound): the
+random parts (draws and levels) are redrawn, up to 50 times, until the total fits; players' choices are kept. No fit =
+an error naming the range.
 
 ## Automa (`automa.yml`)
 
@@ -309,6 +362,8 @@ the game session.
 name: Contrarius
 players: { max: 1 }
 expansion: concordia-solitaria-2021     # optional, any automa kind: offered only with this expansion in play
+prompt: Which card did you play?         # optional: question above the reactions (default: the app's own)
+optionPrompt: What did you do with the {card}?   # optional: question above the options, {card} = reaction title
 dice:                                    # optional; faces in roll order (numbers or ids), a face may repeat
   - { id: blue, name: Blue die, faces: [1, 2, 3, 4, 5, 1] }
   - { id: red, name: Red die, faces: [land, sea, card], labels: { land: Land colonist, sea: Sea colonist, card: Card 1 } }
@@ -324,11 +379,11 @@ reactions:
 
 A reaction has either a `text` or `options` (dice then go on the options). A face without a label is shown as written.
 The game fails to load on an unknown die id, a label of a face the die does not have, duplicate die / reaction /
-option ids, `dice` without `reactions`, or `reactions` combined with `cards`, `flipDeck`, `difficulty`, `tiebreaker`,
+option ids, `dice`, `prompt` or `optionPrompt` without `reactions`, or `reactions` combined with `cards`, `flipDeck`, `difficulty`, `tiebreaker`,
 `roundDraw`, `setAside` or `extendsGame`. Helper: `rollDice` in `@meeple-marshal/shared`.
 
 An automa needs `cards`, a `flipDeck` or `reactions` (the game fails to load otherwise). Translations go under
-`automa:` in `i18n/<lang>.yml` (`name`, `intro`, `cards.<id>.title/text`, `flipDeck.colors.<id>`, `flipDeck.counters`,
+`automa:` in `i18n/<lang>.yml` (`name`, `intro`, `prompt`, `optionPrompt`, `cards.<id>.title/text`, `flipDeck.colors.<id>`, `flipDeck.counters`,
 `flipDeck.addCard`, `flipDeck.addCounter`, `flipDeck.emptyDeck`, `dice.<id>.name`, `dice.<id>.labels.<face>`,
 `reactions.<id>.title/text`, `reactions.<id>.options.<option>.label/text`). The simulation lives in `@meeple-marshal/shared`
 (`flipDeckStart`, `flipDeckTurn`, `flipDeckNewRound`), tested from the API.

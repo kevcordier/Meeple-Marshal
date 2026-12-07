@@ -33,6 +33,8 @@ the bottom.
 
 - Each player takes all the Presence (13) and single-turn effect markers of one colour.
 - Each player chooses a Spirit: its panel and its **4 unique Power cards**, which form the starting hand.
+- A player may play several Spirits: everything counted "per player" (Fear markers, island boards, scoring…)
+  then counts per Spirit.
 - Each Spirit starts on a different island board and follows the setup printed on the back of its panel; this
   always places Presence on its starting board. Afterwards, Spirits may act anywhere on the Island.
 - Flip the panel and place the remaining Presence on every dashed circle of the two Presence tracks. The leftmost

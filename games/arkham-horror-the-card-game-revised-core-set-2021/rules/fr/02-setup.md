@@ -2,7 +2,7 @@
 
 ## Mise en place de la partie
 
-1. **Investigateurs** : chaque joueur choisit un investigateur différent et place sa carte dans sa zone de jeu.
+1. **Investigateurs** : chaque joueur choisit un investigateur (ou deux, chacun avec sa zone de jeu), tous différents, et place sa carte dans sa zone de jeu.
 2. **Traumatismes** (campagne) : chaque investigateur prend 1 dégât par traumatisme physique et 1 horreur par
    traumatisme mental.
 3. **Investigateur principal** : choisissez-le ; il prend le jeton et le Guide de campagne.
@@ -12,8 +12,8 @@
    (Facile, Standard, Difficile ou Expert) ; remettez les autres dans la boîte. En campagne, gardez le sac tel
    qu'il était à la fin du scénario précédent.
 7. **Ressources** : chaque investigateur prend 5 ressources.
-8. **Mains de départ** : chaque joueur pioche 5 cartes. Les faiblesses piochées maintenant sont mises de côté et
-   remplacées. Dans l'ordre des joueurs, chacun peut faire un mulligan : mettre de côté certaines de ces cartes
+8. **Mains de départ** : chaque investigateur pioche 5 cartes. Les faiblesses piochées maintenant sont mises de côté et
+   remplacées. Dans l'ordre des joueurs, chaque investigateur peut faire un mulligan : mettre de côté certaines de ces cartes
    et en piocher autant. Mélangez ensuite toutes les cartes mises de côté dans leurs decks.
 9. **Scénario** : lisez l'introduction dans le Guide de campagne et suivez la mise en place du scénario :
    réunissez les sets de rencontre indiqués, mettez en jeu les lieux de départ, mettez de côté les cartes
@@ -32,7 +32,7 @@ fixe). Les investigateurs commencent dans le Bureau, seul lieu en jeu.
 
 ## Construire un deck
 
-- Exactement une carte Investigateur par joueur.
+- Exactement une carte Investigateur par deck.
 - La taille de deck indiquée au dos de l'investigateur (30 cartes pour ceux de la boîte de base), sans compter
   les faiblesses, les cartes propres à l'investigateur et les cartes de scénario.
 - Des cartes choisies selon les options et obligations de construction de l'investigateur.

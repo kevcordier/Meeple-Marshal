@@ -14,6 +14,21 @@ expansions:
   spirit-island-nature-incarnate-2023: Nature Incarnate
 setup:
   pools:
+    layouts:
+      standard-layout: { name: Disposición estándar, description: "Cara equilibrada, la disposición del reglamento para tu número de tableros. Dificultad +0." }
+      alternate-layout: { name: Disposición alternativa, description: "Cara equilibrada, otra disposición de los reglamentos (Fragmento, Costa, Serpiente, Caracol, Estrella…). Dificultad +0." }
+      archipelago-layout: { name: Archipiélago, description: "Cara equilibrada, tableros repartidos en islotes. Aproximadamente +1 de dificultad." }
+      thematic-tokens: { name: Temática con fichas, description: "Cara temática con las fichas de Branch & Claw / Jagged Earth. +1 de dificultad, 4 tableros como máximo." }
+      thematic-no-tokens: { name: Temática sin fichas, description: "Cara temática, sin fichas. +3 de dificultad, 4 tableros como máximo." }
+    second-adversary-choice:
+      no-second-adversary: { name: Un Adversario }
+      second-adversary: { name: Dos Adversarios, description: "Un Adversario principal y uno de apoyo." }
+    island-size:
+      standard-island: { name: Un tablero por Espíritu }
+      larger-island: { name: Isla ampliada, description: "Un tablero de Isla adicional donde no empieza ningún Espíritu. Aproximadamente +2 a +4 de dificultad." }
+    aspects-choice:
+      no-aspects: { name: Sin Aspectos }
+      aspects: { name: Con Aspectos, description: "Como máximo un Aspecto por Espíritu." }
     spirits:
       lightnings-swift-strike:
         name: "Lightning's Swift Strike"
@@ -126,7 +141,7 @@ setup:
         description: "Devastaciones más peligrosas; puede añadir Plaga durante la preparación. Dificultad 1 (base) a 8 (nivel 6)."
       france:
         name: El Reino de Francia (Colonia de plantaciones)
-        description: "Extiende los Pueblos rápidamente. Antes de la preparación, conserva solo 7 Pueblos por jugador: pierdes si no se puede colocar un Pueblo. Dificultad base 2."
+        description: "Extiende los Pueblos rápidamente. Antes de la preparación, conserva solo 7 Pueblos por Espíritu: pierdes si no se puede colocar un Pueblo. Dificultad base 2."
       habsburg-monarchy:
         name: La Monarquía de los Habsburgo
         description: "Pastores en movimiento: los Pueblos migran hacia las próximas Devastaciones. No necesita las reglas de Branch & Claw. Consulta su panel para la dificultad."
@@ -185,12 +200,45 @@ setup:
       destiny-unfolds:
         name: Destiny Unfolds
         description: "Los Poderes que ganas salen de tus cartas de Destino."
+  filters:
+    spirit-complexity:
+      label: Complejidad de los Espíritus
+      options:
+        low: Baja
+        moderate: Moderada
+        high: Alta
+        very-high: Muy alta
   steps:
+    second-adversary:
+      title: Segundo Adversario
+      text: "Opcional: enfréntate a dos Adversarios a la vez, uno principal y otro de apoyo."
+    layout:
+      title: Disposición de la Isla
+      text: >
+        Cara equilibrada: la disposición del reglamento para tu número de tableros, otra disposición de los
+        reglamentos o un archipiélago. Cara temática (dorso de los tableros, 4 tableros como máximo): para jugadores
+        experimentados.
+    island-size:
+      title: Tamaño de la Isla
+      text: "Opcional: añade un tablero de Isla donde no empieza ningún Espíritu, para una Isla más grande."
+    archipelago:
+      title: Archipiélago
+      text: >
+        Reparte los tableros en varios islotes, cada uno con al menos un lado de Océano. Elegir como objetivo a un
+        Espíritu de otro islote cuesta 1 de energía por Océano cruzado.
+    thematic-layout:
+      title: Cara temática
+      text: >
+        Coloca los tableros temáticos: 1 tablero Noreste; 2 tableros Oeste y Este; 3 tableros Oeste, Este y Noreste;
+        4 tableros Oeste, Este, Noroeste y Noreste. Sin fichas, ignora los iconos de preparación de Branch & Claw.
+    aspects-choice:
+      title: Aspectos
+      text: "Opcional: juega algunos Espíritus con un Aspecto."
     adversary:
       title: Adversario
       text: >
-        Elige primero el adversario: puede cambiar la preparación. Escoge un nivel en su panel (los niveles son
-        acumulativos) y, si hace falta, coloca sus losetas recordatorias bajo los espacios de acción de los
+        Elige primero el adversario: puede cambiar la preparación. Se sortea un nivel con él (los niveles son
+        acumulativos; podéis jugar otro nivel de su panel) y, si hace falta, coloca sus losetas recordatorias bajo los espacios de acción de los
         Invasores. Su nivel también indica cuántas cartas de Miedo usar y cómo repartirlas.
     scenario:
       title: Escenario
@@ -200,7 +248,7 @@ setup:
     invader-board:
       title: Tablero de Invasores y Miedo
       text: >
-        Coloca el tablero de Invasores a un lado. Pon **4 marcadores de Miedo por jugador** en la reserva de Miedo.
+        Coloca el tablero de Invasores a un lado. Pon **4 marcadores de Miedo por Espíritu** en la reserva de Miedo.
         Baraja las cartas de Miedo y apila **9** en el espacio del mazo de Miedo, con el separador *Nivel de Terror 3*
         a 3 cartas del fondo y el separador *Nivel de Terror 2* 3 cartas por encima (tres grupos de 3 cartas).
     invader-deck:
@@ -256,9 +304,9 @@ setup:
           cartas se usan como conjunto completo.
         - Cara temática: añade 1 Vitalidad en los territorios NO1, NO5, NO6 y E7.
     large-island:
-      title: 5 o 6 jugadores
+      title: 5 o 6 Espíritus
       text: >
-        Las partidas de 5 o 6 jugadores necesitan los 2 tableros de isla adicionales de **Jagged Earth** (E y F).
+        Las partidas de 5 o 6 Espíritus necesitan los 2 tableros de isla adicionales de **Jagged Earth** (E y F).
         Disposiciones equilibradas estándar: "Crab" para 5 tableros, "Two Centers" para 6. Con 4 tableros o menos,
         evita juntar E con B o F con D (la pequeña letra tachada): concentra los terrenos.
     starting-tokens:
@@ -270,9 +318,9 @@ setup:
     island:
       title: La Isla
       text: >
-        Elige al azar **{players} tablero(s) de isla** (uno por jugador) y únelos para formar la Isla. Cada territorio
+        Elige al azar **un tablero de isla por Espíritu** y únelos para formar la Isla. Cada territorio
         muestra iconos: coloca los Invasores, Dahan y Plaga correspondientes sacándolos de la caja (no de la carta de
-        Plaga). Usa la cara equilibrada; la cara temática es para jugadores experimentados (+3 de dificultad).
+        Plaga). Usa la cara y la disposición elegidas arriba.
     supply:
       title: Reserva
       text: >
@@ -281,8 +329,9 @@ setup:
     spirits:
       title: Espíritus
       text: >
-        Cada jugador toma todos los marcadores de Presencia y de un solo turno de un color, y después su panel de
-        Espíritu y sus 4 cartas de Poder únicas (la mano inicial). Los jugadores nuevos toman un Espíritu de
+        Por cada Espíritu, toma todos los marcadores de Presencia y de un solo turno de un color, su panel de
+        Espíritu y sus 4 cartas de Poder únicas (la mano inicial). Un jugador puede jugar varios Espíritus: todo lo
+        que se cuenta «por jugador» en la preparación y la puntuación se cuenta entonces por Espíritu. Los jugadores nuevos toman un Espíritu de
         complejidad baja y su carta de Progresión de Poderes.
     presence:
       title: Presencia inicial
@@ -294,7 +343,7 @@ setup:
     solo:
       title: Partida en solitario
       text: >
-        Un único tablero de isla forma toda la Isla. Los poderes que tienen como objetivo a *otro Espíritu* pueden
+        Con un solo Espíritu, un único tablero de isla forma toda la Isla. Los poderes que tienen como objetivo a *otro Espíritu* pueden
         tenerte a ti como objetivo, pero sin su bonificación adicional por ayudar a otro Espíritu.
     first-explore:
       title: Llegan los Invasores
@@ -307,8 +356,8 @@ score:
     victory: { label: Bonificación por victoria, hint: "10 si los Espíritus ganaron, 0 en caso contrario" }
     difficulty: { label: Dificultad, hint: "Victoria: 5 × dificultad. Derrota: 2 × dificultad (nivel del adversario + escenario)" }
     invader-cards: { label: Cartas de Invasores, hint: "Victoria: 2 por carta que quede en el mazo de Invasores. Derrota: 1 por carta que ya no esté en el mazo (descartada o boca arriba)" }
-    dahan: { label: Dahan, hint: "+1 por cada grupo completo de Dahan vivos igual al número de jugadores (Dahan ÷ jugadores, redondeando hacia abajo)" }
-    blight: { label: Plaga, hint: "Plaga en la Isla ÷ número de jugadores, redondeando hacia abajo: -1 punto cada uno" }
+    dahan: { label: Dahan, hint: "+1 por cada grupo completo de Dahan vivos igual al número de Espíritus (Dahan ÷ Espíritus, redondeando hacia abajo)" }
+    blight: { label: Plaga, hint: "Plaga en la Isla ÷ número de Espíritus, redondeando hacia abajo: -1 punto cada uno" }
   tiebreakRule: >
     Spirit Island es cooperativo: todos comparten el mismo resultado y la misma puntuación, no hay empate que
     deshacer.

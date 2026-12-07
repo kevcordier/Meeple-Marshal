@@ -79,6 +79,21 @@ describe('reaction-table automa (automa.yml → reactions, dice)', () => {
     );
     expect(errors('name: X\nextendsGame: true\nreactions:\n  - { id: r, title: R, text: T }\n').length).toBeGreaterThan(0);
     expect(errors('name: X\n')).toContain('automa.yml needs cards, a flipDeck or reactions');
+    const card = 'cards:\n  - { id: c, title: C, text: T }\n';
+    expect(errors(`name: X\nprompt: P\n${card}`)).toContain('`prompt` is only used by `reactions`');
+    expect(errors(`name: X\noptionPrompt: O\n${card}`)).toContain('`optionPrompt` is only used by `reactions`');
+  });
+
+  it('serves the prompts of the reaction table, absent by default (the app questions then apply)', () => {
+    const yml = `${RIVAL}prompt: Which bot is playing?\noptionPrompt: Suit of the {card} order card?\n`;
+    const r = parsed(yml);
+    if (!r.success) throw r.error;
+    const deck = dealAutoma(r.data, { seed: 1, expansions: [] });
+    expect(deck.prompt).toBe('Which bot is playing?');
+    expect(deck.optionPrompt).toBe('Suit of the {card} order card?');
+    const plain = dealAutoma(rival(), { seed: 1, expansions: [] });
+    expect('prompt' in plain).toBe(false);
+    expect('optionPrompt' in plain).toBe(false);
   });
 
   it('deals the reactions of the expansions and player count in play, with the dice', () => {
@@ -142,6 +157,17 @@ describe('reaction-table automa (automa.yml → reactions, dice)', () => {
     expect(warnings.join('\n')).toMatch(/ghost/);
     expect(warnings.join('\n')).toMatch(/zzz/);
   });
+
+  it('translates the prompts, and adds none to an automa without them', () => {
+    const r = parsed(`${RIVAL}prompt: Which bot?\noptionPrompt: Suit of the {card}?\n`);
+    if (!r.success) throw r.error;
+    const tr = { prompt: 'Quel bot ?', optionPrompt: 'Couleur du {card} ?' };
+    const fr = translateAutoma(r.data, tr, 'fr automa', []);
+    expect(fr).toMatchObject(tr);
+    expect(translateAutoma(r.data, { prompt: 'Quel bot ?' }, 'fr automa', []).optionPrompt).toBe('Suit of the {card}?');
+    const plain = translateAutoma(rival(), tr, 'fr automa', []);
+    expect('prompt' in plain || 'optionPrompt' in plain).toBe(false);
+  });
 });
 
 describe('GamesService — reaction-table automa in a game folder', () => {
@@ -160,6 +186,10 @@ describe('GamesService — reaction-table automa in a game folder', () => {
   beforeAll(() => {
     dir = mkdtempSync(join(tmpdir(), 'mm-reactions-'));
     addGame('reactions-2020', { 'automa.yml': RIVAL });
+    addGame('reaction-prompts-2020', { 'automa.yml': `${RIVAL}prompt: Which bot?\noptionPrompt: Suit of the {card}?\n` });
+    mkdirSync(join(dir, 'reaction-prompts-2020', 'i18n'), { recursive: true });
+    writeFileSync(join(dir, 'reaction-prompts-2020', 'i18n', 'fr.yml'), 'automa:\n  prompt: Quel bot ?\n  optionPrompt: Couleur du {card} ?\n');
+    addGame('prompt-without-reactions-2020', { 'automa.yml': 'name: X\nprompt: P\ncards:\n  - { id: c, title: C, text: T }\n' });
     addGame('reaction-typo-2020', { 'automa.yml': 'name: X\nreactions:\n  - { id: r, title: R, text: T, expansion: exp-typo }\n' });
     addGame('automa-expansion-typo-2020', { 'automa.yml': 'name: X\nexpansion: exp-typo\nreactions:\n  - { id: r, title: R, text: T }\n' });
     games = new GamesService(dir);
@@ -171,6 +201,12 @@ describe('GamesService — reaction-table automa in a game folder', () => {
   it('loads it and serves its expansion in the automa choices', () => {
     expect(loaded('reactions-2020')).toBe(true);
     expect(servedDetail(games, 'reactions-2020').automas).toEqual([{ name: 'Rival', players: { max: 1 }, expansion: 'exp-solo' }]);
+  });
+
+  it('loads the prompts and their translation, and rejects them without reactions', () => {
+    expect(games.get('reaction-prompts-2020', 'en').automa).toMatchObject({ prompt: 'Which bot?', optionPrompt: 'Suit of the {card}?' });
+    expect(games.get('reaction-prompts-2020', 'fr').automa).toMatchObject({ prompt: 'Quel bot ?', optionPrompt: 'Couleur du {card} ?' });
+    expect(loaded('prompt-without-reactions-2020')).toBe(false);
   });
 
   it('rejects an undeclared expansion on a reaction or on the automa', () => {

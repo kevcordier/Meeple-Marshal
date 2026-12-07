@@ -36,6 +36,12 @@ const MESSAGES = {
     de: 'Für {game} ist kein Spielaufbau beschrieben',
     es: 'No hay preparación descrita para {game}',
   },
+  difficultyOutOfRange: {
+    fr: 'Aucune mise en place trouvée avec une difficulté totale entre {min} et {max}',
+    en: 'No setup found with a total difficulty between {min} and {max}',
+    de: 'Kein Spielaufbau mit einer Gesamtschwierigkeit zwischen {min} und {max} gefunden',
+    es: 'No se encontró ninguna preparación con una dificultad total entre {min} y {max}',
+  },
   poolTooSmall: {
     fr: 'Étape « {step} » : {wanted} élément(s) demandé(s) mais seulement {available} disponible(s) avec ces extensions',
     en: 'Step “{step}”: {wanted} item(s) requested but only {available} available with these expansions',

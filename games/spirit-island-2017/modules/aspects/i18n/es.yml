@@ -1,0 +1,8 @@
+# Spanish translation of the aspects module steps.
+steps:
+  pick-aspects:
+    title: Elegir Aspectos
+    text: >
+      Cada Espíritu puede recibir **como máximo un Aspecto** entre los que tenga para él; aplica sus
+      cambios de preparación (arriba de la carta). Los Aspectos de varias cartas se usan completos. Primera partida
+      con un Espíritu: ningún Aspecto, o uno que reduzca la complejidad.

@@ -43,6 +43,12 @@ export interface SetupRequest {
    * (in player order for a `perPlayer` draw). `null` or absent = drawn at random.
    */
   choices?: Record<string, (string | null)[]>;
+  /** Items each player takes on a step with `maxPerPlayer`, by step id (kept between `perPlayer` and `maxPerPlayer`) */
+  counts?: Record<string, number[]>;
+  /** Setup filters, by filter id: option ids kept for random draws. Empty or absent = no filtering. */
+  filters?: Record<string, string[]>;
+  /** Wanted total difficulty (bounds included); the random parts are redrawn until it fits */
+  difficulty?: { min?: number; max?: number };
 }
 
 export interface ScoreRequest {

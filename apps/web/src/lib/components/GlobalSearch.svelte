@@ -20,6 +20,8 @@
 	let query = $state('');
 	let active = $state(0);
 	let games = $state<GameSuggestion[]>();
+	/** Popularity scores of the week, by game id: the most popular games come first */
+	let popularity = $state(new Map<string, number>());
 	let loadedLocale: Locale | undefined;
 	let loading = $state(false);
 	let error = $state('');
@@ -30,7 +32,7 @@
 		isMac = /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 	});
 
-	const results = $derived(games ? suggest(games, query, i18n.locale) : []);
+	const results = $derived(games ? suggest(games, query, i18n.locale, 8, popularity) : []);
 
 	$effect(() => {
 		// Keep the highlighted option inside the list when the results change
@@ -42,14 +44,19 @@
 		loading = true;
 		error = '';
 		try {
-			const [catalog, bggGames] = await Promise.all([
+			const [catalog, bggGames, scores] = await Promise.all([
 				api().games(),
-				// The BGG games are a bonus: the search still works on the catalogue without them
+				// The BGG games and the popularity are a bonus: the search still works on the catalogue without them
 				api()
 					.bggGames()
-					.catch(() => [] as LibraryItem[])
+					.catch(() => [] as LibraryItem[]),
+				api()
+					.popularity('week')
+					.then((res) => res.entries)
+					.catch(() => [])
 			]);
 			games = allGameSuggestions(catalog, bggGames);
+			popularity = new Map(scores.map((e) => [e.id, e.score]));
 			loadedLocale = i18n.locale;
 		} catch (e) {
 			error = (e as Error).message;

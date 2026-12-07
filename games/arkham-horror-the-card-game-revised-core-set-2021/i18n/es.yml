@@ -125,10 +125,13 @@ setup:
     investigators:
       title: Investigadores
       text: >
-        Cada jugador elige un investigador **distinto** y coloca su carta en su área de juego. Primera partida:
+        Cada jugador elige un investigador (un jugador puede controlar dos, cada uno con su área de juego y su mazo); todos los investigadores deben ser **distintos**. Coloca cada carta de investigador en su área de juego. Primera partida:
         coged el paquete del investigador y su **mazo de inicio** (listas en el libro Aprende a jugar, cada una con
         su debilidad básica). Mazos propios: 30 cartas, solo de nivel 0 al empezar una campaña, 2 copias como
         máximo por título, más las cartas obligatorias del investigador y una debilidad básica aleatoria.
+    investigator-limit:
+      title: Demasiados investigadores
+      text: "La partida se juega con **4 investigadores como máximo**. Retira investigadores hasta que queden 4 o menos."
     expansion-cards:
       title: Expansiones de investigadores
       text: >
@@ -137,7 +140,7 @@ setup:
       title: Partida en solitario
       text: >
         Juega con un solo investigador (Roland Banks es el recomendado para aprender) o controla **dos
-        investigadores**: todo funciona entonces como en una partida con dos investigadores.
+        investigadores**, cada uno con su mazo y su área de juego: todo funciona entonces como en una partida con dos investigadores.
     trauma:
       title: Traumas
       text: >
@@ -150,7 +153,7 @@ setup:
         dudas de reglas de la peor manera para el grupo (la Regla Sombría).
     decks:
       title: Mazos de investigador
-      text: Cada jugador baraja su mazo.
+      text: Baraja el mazo de cada investigador.
     tokens:
       title: Reserva de fichas
       text: Colocad las fichas de daño, horror, pista/perdición y recurso al alcance de todos.
@@ -167,7 +170,7 @@ setup:
       title: Mano inicial
       text: >
         Cada investigador roba **5 cartas**. Una debilidad robada ahora se aparta y se sustituye. En orden de
-        jugadores, cada uno puede hacer **un mulligan**: apartar las cartas que quiera y robar otras tantas.
+        jugadores, cada investigador puede hacer **un mulligan**: apartar las cartas que quiera y robar otras tantas.
         Después, baraja cada carta apartada en su mazo.
     scenario-setup:
       title: Preparación del escenario

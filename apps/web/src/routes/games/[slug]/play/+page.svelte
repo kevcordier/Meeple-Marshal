@@ -53,6 +53,12 @@
 	let bots = $state<boolean[]>([]);
 	let expansions = $state<string[]>([]);
 	let choices = $state<Record<string, string[]>>({});
+	/** Items each player takes on a `maxPerPlayer` step (several characters per player) */
+	let counts = $state<Record<string, number[]>>({});
+	/** Setup filters (filter id → option ids kept); a filter absent = all its options kept */
+	let filters = $state<Record<string, string[]>>({});
+	/** Wanted total setup difficulty (games whose pools carry difficulties); absent bound = none */
+	let difficulty = $state<{ min?: number; max?: number }>({});
 	/** Automa played or not, and its options: on by default */
 	const defaultAutoma = (): { on: boolean; options: AutomaOptions } => ({ on: true, options: { counts: {} } });
 	let automa = $state(defaultAutoma());
@@ -72,7 +78,7 @@
 		if (session) saveSession(session);
 	});
 
-	function create(request: { choices: Record<string, (string | null)[]>; skipSetup: boolean }) {
+	function create(request: { choices: Record<string, (string | null)[]>; counts: Record<string, number[]>; skipSetup: boolean }) {
 		// One game in progress per browser: ending another one is the players' call
 		const others = sessionSlugs().filter((s) => s !== game.slug);
 		if (others.length) {
@@ -95,7 +101,7 @@
 			thumbnail: game.thumbnail,
 			hasTheme: game.hasTheme,
 			phase: 'setup',
-			setup: { choices: request.choices, done: [] },
+			setup: { choices: request.choices, counts: request.counts, filters: $state.snapshot(filters), difficulty: $state.snapshot(difficulty), done: [] },
 			players,
 			colors: playerColors,
 			...(seats.some(Boolean) && { bots: seats }),
@@ -130,6 +136,9 @@
 		choices = Object.fromEntries(
 			Object.entries(session.setup?.choices ?? {}).map(([id, slots]) => [id, slots.map((s) => s ?? '')])
 		);
+		counts = structuredClone($state.snapshot(session.setup?.counts ?? {}));
+		filters = structuredClone($state.snapshot(session.setup?.filters ?? {}));
+		difficulty = { ...session.setup?.difficulty };
 		restored = true;
 		clearSession(game.slug);
 		session = undefined;
@@ -144,6 +153,9 @@
 		bots = [];
 		restored = false;
 		choices = {};
+		counts = {};
+		filters = {};
+		difficulty = {};
 		automa = defaultAutoma();
 	}
 </script>
@@ -157,7 +169,7 @@
 </ol>
 
 {#if !session}
-	<GameConfigForm {game} known={known.names} bind:names bind:colors bind:bots bind:expansions bind:choices bind:automa keepSelection={restored} onsubmit={create} />
+	<GameConfigForm {game} known={known.names} bind:names bind:colors bind:bots bind:expansions bind:choices bind:counts bind:filters bind:difficulty bind:automa keepSelection={restored} onsubmit={create} />
 {:else if phase === 'setup' && game.setup && session.setup}
 	<SetupChecklist
 		{game}

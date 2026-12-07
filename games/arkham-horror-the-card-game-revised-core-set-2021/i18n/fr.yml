@@ -127,11 +127,14 @@ setup:
     investigators:
       title: Investigateurs
       text: >
-        Chaque joueur choisit un investigateur **différent** et place sa carte dans sa zone de jeu. Première
+        Chaque joueur choisit un investigateur (un joueur peut en contrôler deux, chacun avec sa zone de jeu et son deck) ; tous doivent être **différents**. Placez chaque carte Investigateur dans sa zone de jeu. Première
         partie : prenez le paquet de l'investigateur et son **deck de démarrage** (listes dans le livret
         Apprendre à jouer, chacune avec sa faiblesse de base). Decks personnalisés : 30 cartes, uniquement de
         niveau 0 au début d'une campagne, 2 exemplaires maximum par titre, plus les cartes obligatoires de
         l'investigateur et une faiblesse de base aléatoire.
+    investigator-limit:
+      title: Trop d'investigateurs
+      text: "La partie se joue avec **4 investigateurs au maximum**. Retirez des investigateurs jusqu'à n'en avoir que 4 ou moins."
     expansion-cards:
       title: Extensions Investigateurs
       text: >
@@ -140,7 +143,7 @@ setup:
       title: Partie solo
       text: >
         Jouez un seul investigateur (Roland Banks est conseillé pour apprendre), ou contrôlez **deux
-        investigateurs** : la partie se joue alors comme à deux investigateurs.
+        investigateurs**, chacun avec son deck et sa zone de jeu : la partie se joue alors comme à deux investigateurs.
     trauma:
       title: Traumatismes
       text: >
@@ -153,7 +156,7 @@ setup:
         tranche les égalités et règle les doutes de règles de la pire manière pour le groupe (la Règle Sinistre).
     decks:
       title: Decks des investigateurs
-      text: Chaque joueur mélange son deck.
+      text: Mélangez le deck de chaque investigateur.
     tokens:
       title: Réserve de jetons
       text: Placez les jetons dégât, horreur, indice/fatalité et ressource à portée de tous.
@@ -170,7 +173,7 @@ setup:
       title: Main de départ
       text: >
         Chaque investigateur pioche **5 cartes**. Une faiblesse piochée maintenant est mise de côté et remplacée.
-        Dans l'ordre des joueurs, chacun peut faire **un mulligan** : mettre de côté autant de ces cartes qu'il
+        Dans l'ordre des joueurs, chaque investigateur peut faire **un mulligan** : mettre de côté autant de ces cartes qu'il
         veut et en piocher autant. Mélangez ensuite chaque carte mise de côté dans son deck.
     scenario-setup:
       title: Mise en place du scénario

@@ -1,0 +1,8 @@
+# French translation of the aspects module steps.
+steps:
+  pick-aspects:
+    title: Choisir les Aspects
+    text: >
+      Chaque Esprit peut recevoir **au plus un Aspect** parmi ceux possédés pour lui ; appliquez ses
+      changements de mise en place (en haut de la carte). Les Aspects sur plusieurs cartes s'utilisent en entier.
+      Première partie avec un Esprit : pas d'Aspect, ou un Aspect qui réduit la complexité.

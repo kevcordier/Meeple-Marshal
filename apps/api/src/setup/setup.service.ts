@@ -2,8 +2,13 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import {
   available,
   choiceSlots,
+  playerCounts,
   type Locale,
   matches,
+  passesFilters,
+  hasDifficulty,
+  pickDifficulty,
+  type SetupDef,
   type PoolItem,
   type ResolvedSetup,
   type ModuleStepDef,
@@ -18,6 +23,9 @@ import { assertExpansions, LibraryService } from '../library/library.service.js'
 
 // Re-exported for the modules that imported them from here (automa…)
 export { available, matches } from '@meeple-marshal/shared';
+
+/** Redraws allowed to meet a requested difficulty range */
+const MAX_ATTEMPTS = 50;
 
 @Injectable()
 export class SetupService {
@@ -41,9 +49,27 @@ export class SetupService {
 
     const seed = req.seed ?? randomSeed();
     const rng = createRng(seed);
+    const setup = game.setup;
+    const scored = hasDifficulty(setup.pools);
+    const range = req.difficulty ?? {};
+    const ranged = scored && (range.min !== undefined || range.max !== undefined);
+    // With a difficulty range, the random parts are redrawn (same rng, so the seed still reproduces it) until it fits
+    for (let attempt = 0; attempt < (ranged ? MAX_ATTEMPTS : 1); attempt++) {
+      const { steps, modules } = this.attempt(setup, req, players, expansions, rng);
+      if (!scored) return { slug, players, expansions, seed, steps, modules };
+      const difficulty = steps.flatMap((s) => s.picks ?? []).reduce((sum, p) => sum + pickDifficulty(p), 0);
+      if ((range.min ?? -Infinity) <= difficulty && difficulty <= (range.max ?? Infinity)) {
+        return { slug, players, expansions, seed, steps, modules, difficulty };
+      }
+    }
+    throw new AppException(HttpStatus.BAD_REQUEST, 'difficultyOutOfRange', { min: range.min ?? '-∞', max: range.max ?? '+∞' });
+  }
+
+  /** One full resolution of the steps (draws, levels, modules) with the given rng */
+  private attempt(setup: SetupDef, req: SetupRequest, players: number, expansions: string[], rng: () => number) {
     const steps: ResolvedSetupStep[] = [];
     const modules: string[] = [];
-    const defs = game.setup.modules ?? {};
+    const defs = setup.modules ?? {};
     // Draws of the steps already handled (empty when the step was skipped), for the `picked` conditions
     const drawnBy: Record<string, string[]> = {};
     // Module steps waiting for the game step they must follow
@@ -61,9 +87,8 @@ export class SetupService {
       };
       if (module) resolved.module = module;
       if (step.choose) {
-        const pool = game.setup!.pools[step.choose.pool].filter((i) => available(i, expansions));
-        const perPlayer = step.choose.perPlayer;
-        const wanted = choiceSlots(step.choose, players);
+        const pool = setup.pools[step.choose.pool].filter((i) => available(i, expansions));
+        const wanted = choiceSlots(step.choose, players, req.counts?.[id]);
         if (wanted > pool.length) {
           throw new AppException(HttpStatus.BAD_REQUEST, 'poolTooSmall', {
             step: step.title,
@@ -82,25 +107,33 @@ export class SetupService {
           if (taken.has(c)) throw new AppException(HttpStatus.BAD_REQUEST, 'duplicateChoice', { step: step.title, id: c });
           taken.add(c);
         }
-        const drawn = sample(
-          pool.filter((i) => !taken.has(i.id)),
-          wanted - taken.size,
-          rng,
-        );
+        // Random draws honor the player filters on this pool; explicit choices bypass them
+        const left = pool.filter((i) => !taken.has(i.id) && passesFilters(i, step.choose!.pool, setup.filters, req.filters));
+        if (wanted - taken.size > left.length) {
+          throw new AppException(HttpStatus.BAD_REQUEST, 'poolTooSmall', {
+            step: step.title,
+            wanted,
+            available: left.length + taken.size,
+          });
+        }
+        const drawn = sample(left, wanted - taken.size, rng);
         const picks: PoolItem[] = [];
         const flags: boolean[] = [];
         for (let i = 0; i < wanted; i++) {
           const c = chosen[i];
-          picks.push(c ? byId.get(c)! : drawn.shift()!);
+          const item = c ? byId.get(c)! : drawn.shift()!;
+          // An item with levels comes with a random level (players may still play another one)
+          picks.push(item.levels ? { ...item, level: Math.floor(rng() * item.levels.length) } : item);
           flags.push(!!c);
         }
 
         resolved.picks = picks;
         drawnBy[id] = picks.map((p) => p.id);
         if (taken.size) resolved.chosen = flags;
-        if (perPlayer) {
-          resolved.picksByPlayer = Array.from({ length: players }, (_, p) =>
-            picks.slice(p * perPlayer, (p + 1) * perPlayer),
+        if (step.choose.perPlayer) {
+          let from = 0;
+          resolved.picksByPlayer = playerCounts(step.choose, players, req.counts?.[id]).map((n) =>
+            picks.slice(from, (from += n)),
           );
         }
       }
@@ -123,11 +156,11 @@ export class SetupService {
       for (const w of now) run(w.step, w.module);
     };
 
-    for (const step of game.setup.steps) {
+    for (const step of setup.steps) {
       seen.add(step.id);
       run(step);
       for (const w of waiting.get(step.id) ?? []) run(w.step, w.module);
     }
-    return { slug, players, expansions, seed, steps, modules };
+    return { steps, modules };
   }
 }

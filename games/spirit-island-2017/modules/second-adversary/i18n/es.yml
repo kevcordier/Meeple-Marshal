@@ -1,0 +1,12 @@
+# Spanish translation of the second-adversary module steps.
+steps:
+  supporting-adversary:
+    title: Adversario de apoyo
+    text: >
+      Elige un segundo Adversario, distinto del primero. El primero **lidera**: su escalada se aplica con
+      normalidad. El segundo **apoya**: su escalada se aplica en las cartas de nivel III. Mazo de Miedo: 3 cartas
+      por Nivel de Terror, más las cartas adicionales de ambos Adversarios. Dificultad combinada: aproximadamente
+      la más alta más un 50–75 % de la más baja.
+  needs-adversary:
+    title: Adversario de apoyo
+    text: "No se eligió ningún Adversario arriba: juega con un solo Adversario o elige primero un Adversario principal."

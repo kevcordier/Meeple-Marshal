@@ -1,0 +1,461 @@
+# French translation: texts only, keyed by the ids of the English files.
+# Faction names follow the French edition; Clockwork bot names are kept in English.
+name: Root
+description: >
+  Un jeu de guerre asymétrique dans la Forêt : l'industrieuse Marquise de Chat, les fières Dynasties de la Canopée,
+  l'Alliance rebelle de la Forêt et le Vagabond solitaire se disputent le contrôle, chacun avec ses propres règles,
+  actions et façons de marquer. Le premier à 30 points de victoire l'emporte.
+  Par Cole Wehrle (Leder Games, 2018).
+expansions:
+  root-the-riverfolk-expansion-2018: La Rivière
+  root-the-underworld-expansion-2020: Monde Souterrain
+  root-the-marauder-expansion-2022: Extension Maraude
+
+setup:
+  pools:
+    maps:
+      autumn: { name: Carte d'automne, description: "Carte de base aux couleurs imprimées. Recommandée pour débuter." }
+      winter: { name: Carte d'hiver, description: "Verso du plateau de base : couleurs des clairières aléatoires, et la rivière sépare les forêts." }
+      lake: { name: Carte du lac, description: "Couleurs aléatoires, un lac central reliant les clairières côtières, et le Bac." }
+      mountain: { name: Carte de la montagne, description: "Couleurs aléatoires, six chemins fermés que l'on peut ouvrir, et le Col avec sa Tour." }
+    factions:
+      marquise: { name: Marquise de Chat, description: "Militaire · portée 10. Bâtit une économie de bois, scieries, ateliers et recruteurs." }
+      eyrie: { name: Dynasties de la Canopée, description: "Militaire · portée 7. Construit des perchoirs mais doit exécuter un Décret toujours plus long." }
+      alliance: { name: Alliance de la Forêt, description: "Insurgée · portée 3. Répand la sympathie et se révolte grâce à ses partisans." }
+      vagabond: { name: Vagabond, description: "Insurgé · portée 5. Un pion solitaire qui explore, accomplit des quêtes, aide et combat avec ses objets." }
+      second-vagabond: { name: Second Vagabond, description: "Insurgé · portée 2. Un second Vagabond, uniquement avec le premier." }
+      lizard-cult: { name: Culte des Lézards, description: "Insurgé · portée 2. Bâtit des jardins en révélant des cartes et convertit la couleur Paria." }
+      riverfolk: { name: Compagnie de la Rivière, description: "Insurgée · portée 5. Vend ses services aux autres joueurs et ouvre des comptoirs le long de la rivière." }
+      duchy: { name: Duché Souterrain, description: "Militaire · portée 8. Creuse des tunnels depuis le Terrier et rallie des ministres." }
+      corvids: { name: Conspiration des Corbeaux, description: "Insurgée · portée 3. Cache des complots et les révèle pour marquer." }
+      hundreds: { name: Seigneur des Cent, description: "Militaire · portée 9. Amasse des objets, suit un seigneur de guerre et soulève des foules." }
+      keepers: { name: Gardiens de Fer, description: "Militaire · portée 8. Extrait des reliques des forêts et les récupère à ses relais." }
+  steps:
+    map:
+      title: Carte
+      text: Choisissez une carte et posez le plateau sur cette face. La carte d'automne est celle pour apprendre.
+    random-suits:
+      title: Couleurs aléatoires des clairières
+      text: >
+        Mélangez les **12 marqueurs de couleur** face cachée, placez-en un sur chaque clairière (en couvrant la couleur
+        imprimée), puis retournez-les tous.
+    lake-ferry:
+      title: Le Bac
+      text: Placez le **Bac** dans la clairière d'angle qui touche le lac.
+    mountain-paths:
+      title: Chemins fermés et Tour
+      text: >
+        Couvrez les **6 chemins plus sombres, creusés** avec les marqueurs de chemin fermé, et placez la **Tour** dans la
+        clairière centrale qui montre deux tours (le Col).
+    factions:
+      title: Factions
+      text: >
+        Chaque joueur prend une faction : son plateau et toutes les pièces listées au dos. Répartissez les factions comme
+        vous voulez ; le tirage ci-dessous n'est qu'une suggestion. La somme des **portées** doit atteindre au moins **17**
+        (2 joueurs), **18** (3), **21** (4), **25** (5) ou **28** (6). Première partie : Marquise contre Canopée à 2,
+        ajoutez l'Alliance à 3 et le Vagabond à 4. À 2 joueurs, préférez des factions militaires. Tirez ensuite au sort le
+        premier joueur et l'ordre des places.
+    bots:
+      title: Bots
+      text: >
+        Pour jouer avec des bots Clockwork, remplacez n'importe quelles factions par leur version bot. Placez les
+        **12 marqueurs de priorité** sur les clairières selon le schéma de votre carte dans la Loi des bots. Pour chaque bot,
+        choisissez une difficulté (facile, normale, difficile ou cauchemar : posez sa carte sauf pour normale) et autant de
+        cartes de trait que voulu. Les bots n'ont pas de main.
+    score-markers:
+      title: Marqueurs de score
+      text: Placez le marqueur de score de chaque faction sur le **0** de la piste de score.
+    hands:
+      title: Mains de départ
+      text: >
+        À 2 joueurs (ou avec seulement 1 ou 2 humains contre des bots), retirez les **4 cartes Domination** du paquet.
+        Mélangez le paquet commun de 54 cartes et distribuez **3 cartes** à chaque joueur (les bots n'en reçoivent pas).
+    ruins:
+      title: Ruines
+      text: Placez une ruine sur chaque emplacement marqué **R** (quatre au total).
+    items:
+      title: Réserve d'objets
+      text: >
+        Placez les 12 objets sur leurs cases en haut de la carte : **2 bottes, 2 sacs, 1 arbalète, 1 marteau, 2 épées,
+        2 thés, 2 pièces**.
+    other-pieces:
+      title: Cartes d'aide et dés
+      text: Distribuez les cartes d'aide des factions et placez les deux dés de combat près de la carte.
+    hirelings:
+      title: Mercenaires (optionnel)
+      text: >
+        Pour jouer avec les mercenaires, distribuez **3 cartes Mercenaire** et rassemblez leurs pièces. Retournez-en
+        certaines au hasard sur leur face Rétrogradée : aucune à 2 joueurs, une à 3, deux à 4, les trois à 5 et plus. En
+        partant du dernier joueur et dans le sens inverse des aiguilles d'une montre, chaque joueur met en place un
+        mercenaire distribué selon sa carte. Placez les marqueurs de mercenaire sur **4, 8 et 12** de la piste de score.
+        Une faction ne peut pas être jouée avec son mercenaire associé.
+    setup-marquise:
+      title: Marquise de Chat
+      text: >
+        Réserve de **25 guerriers** et **8 bois**. Placez le **donjon** dans une clairière d'angle (votre clairière de
+        départ). Mettez **1 guerrier dans chaque clairière** sauf l'angle opposé. Placez 1 scierie, 1 atelier et 1 recruteur
+        dans la clairière du donjon et ses clairières adjacentes, comme vous voulez. Remplissez les pistes de Bâtiments avec
+        les 15 autres bâtiments, en laissant vide la case la plus à gauche de chaque piste.
+    setup-eyrie:
+      title: Dynasties de la Canopée
+      text: >
+        Réserve de **20 guerriers**. Placez **1 perchoir et 6 guerriers** dans une clairière d'angle qui n'est la
+        clairière de départ de personne, à l'opposé d'un autre angle de départ si possible. Choisissez 1 des 4 dirigeants
+        et gardez les autres face visible. Glissez les 2 Vizirs loyaux dans les colonnes du Décret indiquées par votre
+        dirigeant. Remplissez la piste des Perchoirs avec les 6 autres perchoirs, de droite à gauche.
+    setup-alliance:
+      title: Alliance de la Forêt
+      text: >
+        Réserve de **10 guerriers**. Mettez les 3 bases sur leurs cases et les 10 jetons Sympathie sur la piste de
+        Sympathie. Piochez **3 cartes** face cachée comme premiers partisans.
+    setup-vagabond:
+      title: Vagabond
+      text: >
+        Choisissez une carte Personnage. Placez le pion dans **n'importe quelle forêt**. Piochez **3 quêtes** face visible.
+        Mélangez les 4 objets marqués **R** (botte, sac, marteau, épée) sous les 4 ruines. Prenez les objets **S**
+        indiqués sur votre personnage (thés, pièces et sacs sur leurs pistes, le reste dans la Besace). Placez un marqueur
+        de relation pour chaque autre faction sur **Indifférent**.
+    setup-second-vagabond:
+      title: Deux Vagabonds
+      text: >
+        Utilisez les deux séries d'objets **R** : **deux** objets R au hasard sous chaque ruine. Tirez au sort le Vagabond
+        qui se met en place en premier. Les deux partagent les 3 mêmes quêtes visibles (n'en ajoutez pas).
+    setup-lizard-cult:
+      title: Culte des Lézards
+      text: >
+        Réserve de **25 guerriers**. Placez **4 guerriers et 1 jardin** de la couleur correspondante dans une clairière
+        d'angle libre (à l'opposé d'un autre angle de départ si possible), et **1 guerrier dans chaque clairière
+        adjacente**. Placez le marqueur Paria sur la couleur de votre choix. Remplissez les pistes de Jardins avec les
+        14 autres jardins, de droite à gauche.
+    setup-riverfolk:
+      title: Compagnie de la Rivière
+      text: >
+        Réserve de **15 guerriers**. Placez **4 guerriers** dans des clairières qui touchent la rivière. Mettez les
+        9 comptoirs sur leurs pistes, **3 guerriers** dans la case Paiements, et 1 marqueur de service sur une case de
+        votre choix de chaque piste de Services.
+    setup-duchy:
+      title: Duché Souterrain
+      text: >
+        Réserves de **20 guerriers** et **3 tunnels** ; placez le plateau du Terrier près de la carte. Mettez **2 guerriers
+        et 1 tunnel** dans une clairière d'angle libre (à l'opposé d'un autre angle de départ si possible) et **2 guerriers**
+        dans chaque clairière adjacente. Placez 3 citadelles et 3 marchés sur les cases Bâtiments, les 9 ministres face
+        visible en pile des Ministres non ralliés, et les 9 couronnes sur leurs cases.
+    setup-corvids:
+      title: Conspiration des Corbeaux
+      text: >
+        Réserves de **15 guerriers** et **8 jetons Complot** face cachée. Placez **1 guerrier** dans une clairière de
+        chaque couleur (3 au total).
+    setup-hundreds:
+      title: Seigneur des Cent
+      text: >
+        Réserves de **20 guerriers**, du seigneur de guerre et de **6 forteresses**. Placez le **seigneur de guerre,
+        4 guerriers et 1 forteresse** dans une clairière d'angle libre (à l'opposé d'un autre angle de départ si possible).
+        Mettez les 4 objets **R** au hasard sous les ruines si personne ne l'a encore fait. Placez la carte d'humeur
+        **Têtu** dans votre emplacement d'Humeur.
+    setup-keepers:
+      title: Gardiens de Fer
+      text: >
+        Mélangez les 12 reliques face cachée et placez-en une dans **chaque forêt**. Réserve de **15 guerriers**. Placez
+        **4 guerriers** dans une clairière d'angle libre (à l'opposé d'un autre angle de départ si possible) et **4 guerriers**
+        dans une clairière adjacente du bord de la carte. Répartissez les reliques restantes au hasard, aussi également que
+        possible, dans les forêts non adjacentes à vos guerriers. Glissez un Serviteur fidèle dans chaque colonne de la Suite
+        et mettez les 3 relais sur votre plateau.
+
+score:
+  categories:
+    victory: { label: Victoire, hint: "1 si vous avez gagné (30 points, votre carte Domination, ou une coalition du Vagabond avec le vainqueur), 0 sinon" }
+    vp: { label: Points de victoire, hint: "Votre position sur la piste de score à la fin de la partie (0 si vous avez activé une carte Domination)" }
+  tiebreakRule: >
+    Si plusieurs joueurs atteignent **30 points en même temps**, celui qui est le plus proche dans le sens horaire du
+    joueur dont c'est le tour gagne (ce joueur compris). Un Vagabond en **coalition** gagne avec son partenaire.
+
+play:
+  turn:
+    birdsong: { title: Aube, text: "Préparatifs de début de tour, comme indiqué sur votre plateau de faction (récolter, préparer le tour)." }
+    daylight: { title: Jour, text: "Vos actions principales, comme indiqué sur votre plateau de faction. Vous pouvez fabriquer des cartes avec vos pièces d'artisanat." }
+    evening: { title: Crépuscule, text: "Étapes de fin de tour de votre faction, puis piochez **1 carte** plus 1 par bonus de pioche découvert et défaussez jusqu'à **5 cartes** (la plupart des factions)." }
+    win: { title: Vérification de la victoire, text: "Atteindre **30 points de victoire** fait gagner immédiatement. Une carte Domination activée fait gagner au début de votre Aube si sa condition est remplie." }
+  actions:
+    rule: { title: Contrôle, tag: Bases, text: "Vous contrôlez une clairière si vous y avez le plus de **guerriers + bâtiments** (les jetons et pions ne comptent pas). En cas d'égalité, personne ne la contrôle." }
+    move: { title: Déplacement, tag: Bases, text: "Déplacez autant de vos guerriers que voulu le long d'un chemin. Vous devez contrôler la clairière de départ **ou** d'arrivée." }
+    battle:
+      title: Combat
+      tag: Bases
+      text: >
+        Dans une clairière avec vos guerriers, choisissez un défenseur. Le défenseur peut tendre une **embuscade** avec une
+        carte correspondante (2 touches, l'attaquant peut la déjouer avec une autre). Lancez les deux dés : l'attaquant
+        inflige le **plus haut**, le défenseur le **plus bas**, chacun limité par ses guerriers présents. +1 touche si le
+        défenseur n'a pas de guerrier (sans défense). Les guerriers sont retirés avant les bâtiments et jetons. Chaque
+        bâtiment ou jeton ennemi retiré = **1 point**.
+    craft: { title: Artisanat, tag: Bases, text: "Activez des pièces d'artisanat dont les clairières correspondent au coût de la carte (chacune une fois par tour). Les objets viennent de la réserve et rapportent les points indiqués ; les effets permanents restent devant vous. Les oiseaux sont des jokers." }
+    dominance:
+      title: Domination
+      tag: Bases
+      text: >
+        Avec **10 points ou plus**, jouez une carte Domination pendant le Jour et quittez la piste de score. Vous gagnez au
+        début de votre Aube si vous contrôlez **3 clairières** de sa couleur (oiseau : **2 angles opposés**). Un Vagabond
+        forme plutôt une coalition avec le joueur qui a le moins de points (4 joueurs et plus). Une carte Domination dépensée
+        peut être reprise en dépensant une carte de sa couleur.
+    marquise:
+      title: Marquise de Chat
+      tag: Faction
+      text: >
+        **Aube** : 1 bois par scierie. **Jour** : artisanat avec les ateliers, puis 3 actions (+1 par carte oiseau
+        dépensée) : combattre, marcher (2 déplacements), recruter (une fois), construire (payer le bois via les clairières
+        contrôlées, marquer la case découverte), surmener (carte → 1 bois à une scierie correspondante). **Crépuscule** :
+        piocher et défausser.
+    eyrie:
+      title: Dynasties de la Canopée
+      tag: Faction
+      text: >
+        **Aube** : piocher si aucune carte ; ajouter 1 ou 2 cartes au Décret (un oiseau au plus) ; nouveau perchoir s'il
+        n'y en a aucun. **Jour** : artisanat avec les perchoirs, puis exécuter tout le Décret de gauche à droite (recruter,
+        déplacer, combattre, construire). Échouer une action = **tourmente**. **Crépuscule** : marquer la piste des
+        Perchoirs, piocher et défausser.
+    alliance:
+      title: Alliance de la Forêt
+      tag: Faction
+      text: >
+        **Aube** : révolte (2 partisans correspondants) et propagation de la sympathie. **Jour** : artisanat avec la
+        sympathie, mobiliser (carte → partisan), entraîner (carte correspondant à une base → officier). **Crépuscule** : une
+        opération militaire par officier (déplacer, combattre, recruter, organiser), piocher et défausser. Indignation quand
+        d'autres entrent dans une clairière sympathisante ou retirent de la sympathie.
+    vagabond:
+      title: Vagabond
+      tag: Faction
+      text: >
+        **Aube** : rafraîchir 3 objets (+2 par thé), se faufiler une fois. **Jour** : épuiser des objets pour se déplacer,
+        combattre, frapper, explorer, aider, accomplir une quête, fabriquer, réparer ou utiliser l'action spéciale.
+        **Crépuscule** : tout réparer en forêt, piocher (+1 par pièces), défausser à 5, vérifier la capacité d'objets.
+    lizard-cult:
+      title: Culte des Lézards
+      tag: Faction
+      text: >
+        **Aube** : ajuster le Paria, défausser les Âmes perdues, dépenser des acolytes en conspirations (croisade,
+        conversion, sanctification). **Jour** : révéler des cartes pour des rituels (construire, recruter, marquer,
+        sacrifier avec un oiseau). **Crépuscule** : reprendre les cartes révélées, artisanat avec les jardins Paria, piocher
+        et défausser.
+    riverfolk:
+      title: Compagnie de la Rivière
+      tag: Faction
+      text: >
+        **Aube** : protectionnisme, dividendes (1 point par 2 fonds si au moins un comptoir), rassembler les fonds.
+        **Jour** : engager ou dépenser des fonds pour se déplacer, combattre, fabriquer, piocher, recruter ou établir un
+        comptoir. **Crépuscule** : défausser à 5, fixer les prix des services.
+    duchy:
+      title: Duché Souterrain
+      tag: Faction
+      text: >
+        **Aube** : des guerriers dans le Terrier. **Jour** : 2 actions d'assemblée (construire, recruter, déplacer,
+        combattre, creuser), l'action de chaque ministre rallié, puis rallier un ministre. **Crépuscule** : reprendre les
+        cartes révélées, artisanat avec citadelles et marchés, piocher et défausser.
+    corvids:
+      title: Conspiration des Corbeaux
+      tag: Faction
+      text: >
+        **Aube** : artisanat avec les complots, révéler des complots, recruter une fois. **Jour** : 3 actions (déplacer,
+        comploter, combattre, ruser). **Crépuscule** : s'exercer (une action de plus au lieu de piocher), piocher et défausser.
+    hundreds:
+      title: Seigneur des Cent
+      tag: Faction
+      text: >
+        **Aube** : raser avec les foules, recruter, oindre, choisir une nouvelle humeur. **Jour** : artisanat avec les
+        forteresses, actions de Commandement (déplacer, combattre, construire), Prouesse fois avancer le seigneur de guerre.
+        **Crépuscule** : soulever des foules, opprimer, piocher et défausser.
+    keepers:
+      title: Gardiens de Fer
+      tag: Faction
+      text: >
+        **Aube** : camper, lever le camp, recruter aux relais. **Jour** : artisanat avec les relais, agir avec la Suite
+        (déplacer ; combattre puis fouiller ; déplacer ou récupérer). **Crépuscule** : vivre sur le pays, compléter la Suite,
+        piocher et défausser.
+    hirelings:
+      title: Mercenaires
+      tag: Variante
+      text: >
+        Le premier à atteindre 4, 8 ou 12 points gagne un mercenaire à la fin de son tour : lancez le dé pour les marqueurs
+        de contrôle (seulement les points dorés si vous menez). À chaque fin de tour, retirez un marqueur ; sans marqueur,
+        donnez le mercenaire à un autre joueur.
+    bots:
+      title: Bots Clockwork
+      tag: Variante
+      text: >
+        À chaque tour d'un bot, révélez sa carte d'ordre et suivez son plateau (voir le panneau des bots). Les bots
+        fabriquent sans pièces d'artisanat pour 1 point, ne jouent jamais de carte Domination et ne peuvent pas subir
+        d'embuscade. Donner une carte à un bot lui rapporte 1 point.
+
+automa:
+  name: Bots Clockwork
+  intro: >
+    À chaque tour d'un bot, révélez sa carte d'ordre, puis choisissez le bot et la couleur de son ordre. Les bots
+    fabriquent un objet disponible montré sur la carte d'ordre pour **1 point**, sans pièces d'artisanat. Quand un choix
+    reste, ils visent la clairière de **plus haute priorité** (marqueur 1 d'abord) et le joueur de plus haute priorité de
+    mise en place. Appliquez par-dessus la difficulté et les traits du bot.
+  prompt: Quel bot joue son tour ?
+  optionPrompt: "Quelle est la couleur de l'ordre de {card} ?"
+  reactions:
+    mechanical-marquise:
+      options:
+        fox:
+          label: Renard
+          text: &fr-marquise >
+            **Aube** : révélez l'ordre, fabriquez son objet s'il est disponible. **Jour** : combattez dans chaque clairière
+            ordonnée (défenseur : le plus de pièces, puis le plus de points). Recrutez **4 guerriers** répartis équitablement
+            dans les clairières ordonnées contrôlées. Construisez une **scierie** (renard), un **atelier** (lapin) ou un
+            **recruteur** (souris) dans la clairière contrôlée avec le plus de chats. Déplacez tous les guerriers sauf 3 de
+            chaque clairière ordonnée vers la clairière adjacente avec le plus de pièces ennemies. Si vous n'avez rien
+            construit et avez 5 bâtiments ou moins, défaussez l'ordre, révélez-en un nouveau (sans artisanat) et refaites le
+            Jour. **Crépuscule** : marquez la case vide la plus à droite de la piste de Bâtiments ordonnée, puis défaussez l'ordre.
+        rabbit: { label: Lapin, text: *fr-marquise }
+        mouse: { label: Souris, text: *fr-marquise }
+        bird:
+          label: Oiseau
+          text: >
+            **Jour renforcé** : combattez dans **toutes** les clairières (défenseur : le plus de pièces, puis le plus de
+            points). Placez 2 guerriers dans chacune des 2 clairières contrôlées de plus basse priorité. Construisez le type
+            le plus présent sur la carte (égalité : scierie, puis recruteur) dans la clairière contrôlée avec le plus de
+            chats. Déplacez tous les guerriers sauf 3 de chaque clairière vers la clairière adjacente avec le plus de pièces
+            ennemies, puis combattez là où vous êtes entré. **Crépuscule** : marquez la piste de Bâtiments qui rapporte le
+            plus, puis défaussez l'ordre.
+    electric-eyrie:
+      options:
+        fox:
+          label: Renard
+          text: &fr-eyrie >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible, puis ajoutez l'ordre à la colonne du Décret de
+            **sa couleur**. Sans perchoir sur la carte, placez un perchoir et 4 guerriers dans la clairière ordonnée de plus
+            haute priorité. **Jour** : pour chaque colonne non vide, de gauche à droite : recrutez (autant de guerriers que
+            de cartes, à un perchoir correspondant), puis déplacez de même (depuis la clairière correspondante contrôlée avec
+            le plus d'oiseaux vers une clairière adjacente sans perchoir, en laissant de quoi la contrôler), puis combattez
+            (dans une clairière correspondante ; le défenseur a le plus de bâtiments ; la plus grande colonne inflige
+            +1 touche). Construisez ensuite un perchoir dans une clairière contrôlée qui n'en a pas, sinon c'est la
+            **tourmente** (perdez 1 point par carte oiseau du Décret, défaussez tout sauf les Vizirs). **Crépuscule** :
+            marquez la piste des Perchoirs.
+        rabbit: { label: Lapin, text: *fr-eyrie }
+        mouse: { label: Souris, text: *fr-eyrie }
+        bird: { label: Oiseau, text: *fr-eyrie }
+    automated-alliance:
+      options:
+        fox:
+          label: Renard
+          text: &fr-alliance >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible. Si la base ordonnée n'est pas sur la carte,
+            **révoltez-vous** dans la clairière sympathisante ordonnée avec le plus de pièces ennemies : retirez-les toutes
+            et placez cette base. Sans révolte, propagez la sympathie deux fois (0 à 4 jetons sur la carte) ou une fois
+            (5 et plus). **Jour** : propagez la sympathie dans une clairière ordonnée non sympathisante, adjacente à la
+            sympathie, avec le moins de guerriers ennemis (aucune : celle avec le moins de pièces ennemies ; impossible :
+            marquez 5). **Crépuscule** : dans chaque clairière avec une base et 3 guerriers ou plus, retirez-les et propagez
+            la sympathie ; placez 1 guerrier à chaque base ; défaussez l'ordre.
+        rabbit: { label: Lapin, text: *fr-alliance }
+        mouse: { label: Souris, text: *fr-alliance }
+        bird:
+          label: Oiseau
+          text: >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible. Pas de révolte : propagez la sympathie deux fois
+            (0 à 4 jetons sur la carte) ou une fois (5 et plus). **Jour** : propagez la sympathie une fois (toute couleur),
+            puis **révolte surprise** dans la clairière sympathisante avec le plus de pièces ennemies correspondant à une
+            base encore sur le plateau. **Crépuscule** : dans chaque clairière avec une base et 3 guerriers ou plus,
+            retirez-les et propagez la sympathie ; placez 1 guerrier à chaque base ; défaussez l'ordre.
+    vagabot:
+      options:
+        fox:
+          label: Renard
+          text: >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible ; avec 2 objets intacts ou moins, faufilez-vous dans
+            une forêt adjacente au hasard et passez au Crépuscule. **Jour** : **explorer, combattre, spécial**. Chaque action
+            épuise des objets ; allez à la clairière la plus proche où elle est possible (1 objet par déplacement).
+            **Crépuscule** : rafraîchissez 4 objets (6 si aucun endommagé), réparez (tout en forêt, sinon 1), défaussez l'ordre.
+        rabbit:
+          label: Lapin
+          text: >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible ; avec 2 objets intacts ou moins, faufilez-vous dans
+            une forêt adjacente au hasard et passez au Crépuscule. **Jour** : **combattre, réparer, spécial**. Chaque action
+            épuise des objets ; allez à la clairière la plus proche où elle est possible (1 objet par déplacement).
+            **Crépuscule** : rafraîchissez 4 objets (6 si aucun endommagé), réparez (tout en forêt, sinon 1), défaussez l'ordre.
+        mouse:
+          label: Souris
+          text: >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible ; avec 2 objets intacts ou moins, faufilez-vous dans
+            une forêt adjacente au hasard et passez au Crépuscule. **Jour** : **quête, aide, combat, réparation**. Chaque
+            action épuise des objets ; allez à la clairière la plus proche où elle est possible (1 objet par déplacement).
+            **Crépuscule** : rafraîchissez 4 objets (6 si aucun endommagé), réparez (tout en forêt, sinon 1), défaussez l'ordre.
+        bird:
+          label: Oiseau
+          text: >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible ; avec 2 objets intacts ou moins, faufilez-vous dans
+            une forêt adjacente au hasard et passez au Crépuscule. **Jour** : **exploration, quête, aide, combat**. Chaque
+            action épuise des objets ; allez à la clairière la plus proche où elle est possible (1 objet par déplacement).
+            **Crépuscule** : rafraîchissez 4 objets (6 si aucun endommagé), réparez (tout en forêt, sinon 1), défaussez l'ordre.
+    logical-lizards:
+      options:
+        fox:
+          label: Renard
+          text: &fr-lizards >
+            L'ordre est la couleur la plus fréquente dans les Âmes perdues (égalité : oiseau). **Aube** : tant que vous avez
+            des acolytes, avancez le marqueur de Conspiration d'une case vers la droite et réalisez-la dans les clairières
+            ordonnées (convertir un guerrier, croisade avec 2 lézards ou plus, ou sanctifier un bâtiment ; visez le joueur
+            avec le plus de points), en retirant un acolyte chaque fois qu'elle réussit. **Jour** : révélez une à une les
+            4 premières Âmes perdues : une couleur place un guerrier dans une clairière correspondante, puis un jardin si vous
+            la contrôlez ; un oiseau envoie un lézard du plus grand groupe aux Acolytes. **Crépuscule** : marquez la piste de
+            Jardins ordonnée, défaussez les Âmes perdues, remettez-y les cartes révélées, puis révélez la carte du dessus du
+            paquet, fabriquez-la si possible et ajoutez-la sur les Âmes perdues.
+        rabbit: { label: Lapin, text: *fr-lizards }
+        mouse: { label: Souris, text: *fr-lizards }
+        bird: { label: Oiseau, text: *fr-lizards }
+    riverfolk-robots:
+      options:
+        fox:
+          label: Renard
+          text: &fr-riverfolk >
+            **Aube** : complétez le Marché à 5 cartes, fabriquez la première nouvelle carte avec un objet disponible ;
+            l'ordre est la carte la plus à droite du Marché. **Jour** : placez un comptoir et un guerrier dans une clairière
+            ordonnée sans comptoir. Placez 1 guerrier dans chaque clairière ordonnée. Vérifiez le protectionnisme (Paiements
+            vide : bouclier ; réserve vide : épée) ; si oui, marquez 1 et placez 2 guerriers là où vous avez des pièces et le
+            plus d'ennemis. Bouclier : combattez partout et passez au Crépuscule ; épée : combattez dans chaque clairière
+            ordonnée. **Crépuscule** : marquez 1 par guerrier du plus gros payeur et rendez-les ; avec protectionnisme,
+            placez tous les guerriers sauf 2 par clairière dans Paiements ; défaussez la carte la plus à gauche du Marché
+            (deux fois avec le bouclier).
+        rabbit: { label: Lapin, text: *fr-riverfolk }
+        mouse: { label: Souris, text: *fr-riverfolk }
+        bird:
+          label: Oiseau
+          text: >
+            Comme pour une couleur, sauf que le comptoir peut aller dans n'importe quelle clairière et que **le recrutement
+            place 1 guerrier dans chaque clairière de la rivière**. Bouclier : combattez partout et passez au Crépuscule ;
+            épée : combattez dans chaque clairière. **Crépuscule** : marquez 1 par guerrier du plus gros payeur et
+            rendez-les ; avec protectionnisme, placez tous les guerriers sauf 2 par clairière dans Paiements ; défaussez la
+            carte la plus à gauche du Marché (deux fois avec le bouclier).
+    drillbit-duchy:
+      options:
+        fox:
+          label: Renard
+          text: &fr-duchy >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible ; placez 2 guerriers (+1 par icône taupe visible) dans
+            le Terrier. **Jour** : avec 4 guerriers ou plus dans le Terrier, creusez un tunnel dans une clairière ordonnée sans
+            tunnel ni bâtiment du Duché (le plus d'emplacements vides, puis le moins de guerriers) et déplacez-y 4 guerriers.
+            Combattez dans chaque clairière ordonnée. Construisez dans la clairière contrôlée avec le plus de taupes : une
+            citadelle avec 9 guerriers ou plus en réserve, sinon un marché (impossible : marquez 1). Réalisez l'action de
+            chaque ministre rallié, de haut en bas. **Crépuscule** : repliez les clairières ordonnées faibles, renvoyez au
+            Terrier tous les guerriers sauf 4 par clairière contrôlée, marquez 1 par marché, couronnez le ministre ordonné non
+            rallié le plus haut, défaussez l'ordre.
+        rabbit: { label: Lapin, text: *fr-duchy }
+        mouse: { label: Souris, text: *fr-duchy }
+        bird:
+          label: Oiseau
+          text: >
+            Comme pour une couleur, mais le creusement vise la clairière avec le **plus de bâtiments et jetons ennemis**, et au
+            Crépuscule la couronne va sur le ministre sans couronne **le plus bas**.
+    cogwheel-corvids:
+      options:
+        fox:
+          label: Renard
+          text: &fr-corvids >
+            **Aube** : fabriquez l'objet de l'ordre s'il est disponible. Placez 2 guerriers dans chacune de 2 clairières
+            ordonnées (sans complot d'abord, puis le plus de corbeaux). Révélez **tous** les complots face cachée, en marquant
+            1 par complot visible à chaque fois. **Jour** : combattez dans chaque clairière ordonnée avec 2 corbeaux ou plus.
+            Déplacez tous les corbeaux sauf 2 hors de chaque clairière ordonnée avec un complot visible. Complotez dans la
+            clairière ordonnée avec le plus de corbeaux et sans complot. Le complot s'épaissit : toute clairière avec
+            3 corbeaux ou plus et sans complot en reçoit un. **Crépuscule** : marquez 1 par extorsion visible, défaussez l'ordre.
+        rabbit: { label: Lapin, text: *fr-corvids }
+        mouse: { label: Souris, text: *fr-corvids }
+        bird: { label: Oiseau, text: *fr-corvids }

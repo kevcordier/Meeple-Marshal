@@ -1,72 +1,108 @@
 pools:
   spirits:
-    - { id: lightnings-swift-strike, name: "Lightning's Swift Strike", description: "Low complexity. Fast, explosive damage." }
-    - { id: river-surges-in-sunlight, name: River Surges in Sunlight, description: "Low complexity. Moves Invaders and Dahan around." }
-    - { id: vital-strength-of-the-earth, name: Vital Strength of the Earth, description: "Low complexity. Strong defence, protects the land." }
-    - { id: shadows-flicker-like-flame, name: Shadows Flicker Like Flame, description: "Low complexity (the trickiest of the four). Fear and long-range powers." }
-    - { id: thunderspeaker, name: Thunderspeaker, description: "Moderate complexity. Leads the Dahan into battle." }
-    - { id: a-spread-of-rampant-green, name: A Spread of Rampant Green, description: "Moderate complexity. Spreads presence and stops Ravages and Builds." }
-    - { id: oceans-hungry-grasp, name: "Ocean's Hungry Grasp", description: "High complexity. Drowns Invaders in coastal lands." }
-    - { id: bringer-of-dreams-and-nightmares, name: Bringer of Dreams and Nightmares, description: "High complexity. Terrifies Invaders instead of killing them." }
-    - { id: sharp-fangs-behind-the-leaves, name: Sharp Fangs Behind the Leaves, expansion: spirit-island-branch-claw-2017, description: "Uses Beasts tokens." }
-    - { id: keeper-of-the-forbidden-wilds, name: Keeper of the Forbidden Wilds, expansion: spirit-island-branch-claw-2017, description: "Uses Wilds tokens." }
-    - { id: fractured-days-split-the-sky, name: Fractured Days Split the Sky, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules." }
-    - { id: shifting-memory-of-ages, name: Shifting Memory of Ages, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules." }
-    - { id: shroud-of-silent-mist, name: Shroud of Silent Mist, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules." }
-    - { id: starlight-seeks-its-form, name: Starlight Seeks Its Form, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules." }
-    - { id: stones-unyielding-defiance, name: "Stone's Unyielding Defiance", expansion: spirit-island-jagged-earth-2020, description: "Uses Jagged Earth rules only." }
-    - { id: grinning-trickster-stirs-up-trouble, name: Grinning Trickster Stirs Up Trouble, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
-    - { id: lure-of-the-deep-wilderness, name: Lure of the Deep Wilderness, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
-    - { id: many-minds-move-as-one, name: Many Minds Move as One, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
-    - { id: vengeance-as-a-burning-plague, name: Vengeance as a Burning Plague, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
-    - { id: volcano-looming-high, name: Volcano Looming High, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth)." }
-    - { id: heart-of-the-wildfire, name: Heart of the Wildfire, expansion: spirit-island-feather-flame-2022, description: "High complexity. Adds Blight as it grows." }
-    - { id: serpent-slumbering-beneath-the-island, name: Serpent Slumbering Beneath the Island, expansion: spirit-island-feather-flame-2022, description: "High complexity. Picks two Growth options." }
-    - { id: downpour-drenches-the-world, name: Downpour Drenches the World, expansion: spirit-island-feather-flame-2022, description: "Its Presence also counts as Wetland." }
-    - { id: finder-of-paths-unseen, name: Finder of Paths Unseen, expansion: spirit-island-feather-flame-2022, description: "Very high complexity. Moves pieces and reshapes adjacency." }
-    - { id: breath-of-darkness-down-your-spine, name: Breath of Darkness Down Your Spine, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit; uses the Endless Dark tile." }
-    - { id: dances-up-earthquakes, name: Dances Up Earthquakes, expansion: spirit-island-nature-incarnate-2023, description: "Uses Quake tokens and impending Power cards." }
-    - { id: ember-eyed-behemoth, name: Ember-Eyed Behemoth, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit." }
-    - { id: hearth-vigil, name: Hearth-Vigil, expansion: spirit-island-nature-incarnate-2023, description: "Nature Incarnate Spirit." }
-    - { id: relentless-gaze-of-the-sun, name: Relentless Gaze of the Sun, expansion: spirit-island-nature-incarnate-2023, description: "Can repeat Power cards from strong sites." }
-    - { id: towering-roots-of-the-jungle, name: Towering Roots of the Jungle, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit; uses Vitality tokens." }
-    - { id: wandering-voice-keens-delirium, name: Wandering Voice Keens Delirium, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit." }
-    - { id: wounded-waters-bleeding, name: Wounded Waters Bleeding, expansion: spirit-island-nature-incarnate-2023, description: "Uses Healing cards." }
+    - { id: lightnings-swift-strike, name: "Lightning's Swift Strike", description: "Low complexity. Fast, explosive damage.", tags: [low] }
+    - { id: river-surges-in-sunlight, name: River Surges in Sunlight, description: "Low complexity. Moves Invaders and Dahan around.", tags: [low] }
+    - { id: vital-strength-of-the-earth, name: Vital Strength of the Earth, description: "Low complexity. Strong defence, protects the land.", tags: [low] }
+    - { id: shadows-flicker-like-flame, name: Shadows Flicker Like Flame, description: "Low complexity (the trickiest of the four). Fear and long-range powers.", tags: [low] }
+    - { id: thunderspeaker, name: Thunderspeaker, description: "Moderate complexity. Leads the Dahan into battle.", tags: [moderate] }
+    - { id: a-spread-of-rampant-green, name: A Spread of Rampant Green, description: "Moderate complexity. Spreads presence and stops Ravages and Builds.", tags: [moderate] }
+    - { id: oceans-hungry-grasp, name: "Ocean's Hungry Grasp", description: "High complexity. Drowns Invaders in coastal lands.", tags: [high] }
+    - { id: bringer-of-dreams-and-nightmares, name: Bringer of Dreams and Nightmares, description: "High complexity. Terrifies Invaders instead of killing them.", tags: [high] }
+    - { id: sharp-fangs-behind-the-leaves, name: Sharp Fangs Behind the Leaves, expansion: spirit-island-branch-claw-2017, description: "Uses Beasts tokens.", tags: [moderate] }
+    - { id: keeper-of-the-forbidden-wilds, name: Keeper of the Forbidden Wilds, expansion: spirit-island-branch-claw-2017, description: "Uses Wilds tokens.", tags: [moderate] }
+    - { id: fractured-days-split-the-sky, name: Fractured Days Split the Sky, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules.", tags: [very-high] }
+    - { id: shifting-memory-of-ages, name: Shifting Memory of Ages, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules.", tags: [moderate] }
+    - { id: shroud-of-silent-mist, name: Shroud of Silent Mist, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules.", tags: [high] }
+    - { id: starlight-seeks-its-form, name: Starlight Seeks Its Form, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules.", tags: [very-high] }
+    - { id: stones-unyielding-defiance, name: "Stone's Unyielding Defiance", expansion: spirit-island-jagged-earth-2020, description: "Uses Jagged Earth rules only.", tags: [moderate] }
+    - { id: grinning-trickster-stirs-up-trouble, name: Grinning Trickster Stirs Up Trouble, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth).", tags: [moderate] }
+    - { id: lure-of-the-deep-wilderness, name: Lure of the Deep Wilderness, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth).", tags: [moderate] }
+    - { id: many-minds-move-as-one, name: Many Minds Move as One, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth).", tags: [moderate] }
+    - { id: vengeance-as-a-burning-plague, name: Vengeance as a Burning Plague, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth).", tags: [high] }
+    - { id: volcano-looming-high, name: Volcano Looming High, expansion: spirit-island-jagged-earth-2020, description: "Uses the token rules (Branch & Claw rules, included in Jagged Earth).", tags: [moderate] }
+    - { id: heart-of-the-wildfire, name: Heart of the Wildfire, expansion: spirit-island-feather-flame-2022, description: "High complexity. Adds Blight as it grows.", tags: [high] }
+    - { id: serpent-slumbering-beneath-the-island, name: Serpent Slumbering Beneath the Island, expansion: spirit-island-feather-flame-2022, description: "High complexity. Picks two Growth options.", tags: [high] }
+    - { id: downpour-drenches-the-world, name: Downpour Drenches the World, expansion: spirit-island-feather-flame-2022, description: "Its Presence also counts as Wetland.", tags: [high] }
+    - { id: finder-of-paths-unseen, name: Finder of Paths Unseen, expansion: spirit-island-feather-flame-2022, description: "Very high complexity. Moves pieces and reshapes adjacency.", tags: [very-high] }
+    - { id: breath-of-darkness-down-your-spine, name: Breath of Darkness Down Your Spine, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit; uses the Endless Dark tile.", tags: [high] }
+    - { id: dances-up-earthquakes, name: Dances Up Earthquakes, expansion: spirit-island-nature-incarnate-2023, description: "Uses Quake tokens and impending Power cards.", tags: [very-high] }
+    - { id: ember-eyed-behemoth, name: Ember-Eyed Behemoth, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit.", tags: [moderate] }
+    - { id: hearth-vigil, name: Hearth-Vigil, expansion: spirit-island-nature-incarnate-2023, description: "Nature Incarnate Spirit.", tags: [moderate] }
+    - { id: relentless-gaze-of-the-sun, name: Relentless Gaze of the Sun, expansion: spirit-island-nature-incarnate-2023, description: "Can repeat Power cards from strong sites.", tags: [high] }
+    - { id: towering-roots-of-the-jungle, name: Towering Roots of the Jungle, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit; uses Vitality tokens.", tags: [moderate] }
+    - { id: wandering-voice-keens-delirium, name: Wandering Voice Keens Delirium, expansion: spirit-island-nature-incarnate-2023, description: "Incarna Spirit.", tags: [high] }
+    - { id: wounded-waters-bleeding, name: Wounded Waters Bleeding, expansion: spirit-island-nature-incarnate-2023, description: "Uses Healing cards.", tags: [high] }
+  # Difficulty per level (L0..L6). Brandenburg-Prussia, England and Sweden: official (rules/07-variants.md).
+  # France, Habsburg Monarchy, Russia, Scotland, Habsburg Mining Expedition: NOT verified against the panels.
   adversaries:
-    - { id: no-adversary, name: No adversary, description: "Recommended for your first games (difficulty 0)." }
-    - { id: brandenburg-prussia, name: The Kingdom of Brandenburg-Prussia, description: "Best first adversary: mostly changes setup; the Invaders move faster. Difficulty 1 (base) to 10 (level 6)." }
-    - { id: england, name: The Kingdom of England, description: "Builds a lot and spills into unexplored lands. Difficulty 1 (base) to 10 (level 6)." }
-    - { id: sweden, name: The Kingdom of Sweden, description: "More dangerous Ravages; can add Blight during setup. Difficulty 1 (base) to 8 (level 6)." }
-    - { id: france, name: The Kingdom of France (Plantation Colony), expansion: spirit-island-branch-claw-2017, description: "Spreads Towns quickly. Before setup keep only 7 Towns per player: you lose if a Town cannot be placed. Base difficulty 2." }
-    - { id: habsburg-monarchy, name: The Habsburg Monarchy, expansion: spirit-island-jagged-earth-2020, description: "Herders on the move: Towns migrate towards upcoming Ravages. Needs no Branch & Claw rules. See its panel for difficulty." }
-    - { id: russia, name: The Tsardom of Russia, expansion: spirit-island-jagged-earth-2020, description: "Aggressive Explorers. Uses the token rules (included in Jagged Earth). See its panel for difficulty." }
-    - { id: scotland, name: The Kingdom of Scotland, expansion: spirit-island-feather-flame-2022, description: "Coastal trade hub: you lose if too many coastal lands have Cities. Difficulty 1 (base) to 10 (level 6)." }
-    - { id: habsburg-mining-expedition, name: The Habsburg Mining Expedition, expansion: spirit-island-nature-incarnate-2023, description: "Mining lands where Builds become Ravages; you lose if a land holds 8 Invaders/Blight. Difficulty 3 (level 1) to 10 (level 6)." }
+    - { id: no-adversary, name: No adversary, description: "Recommended for your first games (difficulty 0).", difficulty: 0 }
+    - { id: brandenburg-prussia, name: The Kingdom of Brandenburg-Prussia, description: "Best first adversary: mostly changes setup; the Invaders move faster. Difficulty 1 (base) to 10 (level 6).", levels: [1, 2, 4, 6, 7, 9, 10] }
+    - { id: england, name: The Kingdom of England, description: "Builds a lot and spills into unexplored lands. Difficulty 1 (base) to 10 (level 6).", levels: [1, 3, 4, 6, 7, 9, 10] }
+    - { id: sweden, name: The Kingdom of Sweden, description: "More dangerous Ravages; can add Blight during setup. Difficulty 1 (base) to 8 (level 6).", levels: [1, 2, 3, 5, 6, 7, 8] }
+    - { id: france, name: The Kingdom of France (Plantation Colony), expansion: spirit-island-branch-claw-2017, description: "Spreads Towns quickly. Before setup keep only 7 Towns per Spirit: you lose if a Town cannot be placed. Base difficulty 2.", levels: [2, 3, 5, 7, 8, 9, 10] }
+    - { id: habsburg-monarchy, name: The Habsburg Monarchy, expansion: spirit-island-jagged-earth-2020, description: "Herders on the move: Towns migrate towards upcoming Ravages. Needs no Branch & Claw rules. See its panel for difficulty.", levels: [2, 3, 5, 6, 8, 9, 10] }
+    - { id: russia, name: The Tsardom of Russia, expansion: spirit-island-jagged-earth-2020, description: "Aggressive Explorers. Uses the token rules (included in Jagged Earth). See its panel for difficulty.", levels: [1, 3, 4, 6, 7, 9, 11] }
+    - { id: scotland, name: The Kingdom of Scotland, expansion: spirit-island-feather-flame-2022, description: "Coastal trade hub: you lose if too many coastal lands have Cities. Difficulty 1 (base) to 10 (level 6).", levels: [1, 3, 4, 6, 7, 8, 10] }
+    - { id: habsburg-mining-expedition, name: The Habsburg Mining Expedition, expansion: spirit-island-nature-incarnate-2023, description: "Mining lands where Builds become Ravages; you lose if a land holds 8 Invaders/Blight. Difficulty 3 (level 1) to 10 (level 6).", levels: [1, 3, 4, 5, 7, 9, 10] }
   scenarios:
-    - { id: no-scenario, name: No scenario, description: "Standard game." }
-    - { id: blitz, name: Blitz, description: "Difficulty 0." }
-    - { id: guard-the-isles-heart, name: "Guard the Isle's Heart", description: "Difficulty 0." }
-    - { id: rituals-of-terror, name: Rituals of Terror, description: "Difficulty 3." }
-    - { id: dahan-insurrection, name: Dahan Insurrection, description: "Difficulty 4." }
-    - { id: second-wave, name: Second Wave, expansion: spirit-island-branch-claw-2017, description: "Difficulty 0 (±1 depending on the previous game)." }
-    - { id: powers-long-forgotten, name: Powers Long Forgotten, expansion: spirit-island-branch-claw-2017, description: "Difficulty 1 on average, but swingy." }
-    - { id: ward-the-shores, name: Ward the Shores, expansion: spirit-island-branch-claw-2017, description: "Difficulty 2." }
-    - { id: rituals-of-destroying-flame, name: Rituals of Destroying Flame, expansion: spirit-island-branch-claw-2017, description: "Difficulty 3." }
-    - { id: elemental-invocation, name: Elemental Invocation, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules. See its panel for difficulty." }
-    - { id: the-great-river, name: The Great River, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules. See its panel for difficulty." }
-    - { id: despicable-theft, name: Despicable Theft, expansion: spirit-island-jagged-earth-2020, description: "Uses Jagged Earth rules. See its panel for difficulty." }
-    - { id: varied-terrains, name: Varied Terrains, expansion: spirit-island-feather-flame-2022, description: "Harder against adversaries that Build more." }
-    - { id: a-diversity-of-spirits, name: A Diversity of Spirits, expansion: spirit-island-feather-flame-2022, description: "Changes the experience more than the mechanics." }
-    - { id: destiny-unfolds, name: Destiny Unfolds, expansion: spirit-island-nature-incarnate-2023, description: "Gained Powers come from your Destiny cards." }
+    - { id: no-scenario, name: No scenario, description: "Standard game.", difficulty: 0 }
+    - { id: blitz, name: Blitz, description: "Difficulty 0.", difficulty: 0 }
+    - { id: guard-the-isles-heart, name: "Guard the Isle's Heart", description: "Difficulty 0.", difficulty: 0 }
+    - { id: rituals-of-terror, name: Rituals of Terror, description: "Difficulty 3.", difficulty: 3 }
+    - { id: dahan-insurrection, name: Dahan Insurrection, description: "Difficulty 4.", difficulty: 4 }
+    - { id: second-wave, name: Second Wave, expansion: spirit-island-branch-claw-2017, description: "Difficulty 0 (±1 depending on the previous game).", difficulty: 1 }
+    - { id: powers-long-forgotten, name: Powers Long Forgotten, expansion: spirit-island-branch-claw-2017, description: "Difficulty 1 on average, but swingy.", difficulty: 1 }
+    - { id: ward-the-shores, name: Ward the Shores, expansion: spirit-island-branch-claw-2017, description: "Difficulty 2.", difficulty: 2 }
+    - { id: rituals-of-destroying-flame, name: Rituals of Destroying Flame, expansion: spirit-island-branch-claw-2017, description: "Difficulty 3.", difficulty: 3 }
+    - { id: elemental-invocation, name: Elemental Invocation, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules. See its panel for difficulty.", difficulty: 1 }
+    - { id: the-great-river, name: The Great River, expansion: spirit-island-jagged-earth-2020, description: "Needs no Branch & Claw rules. See its panel for difficulty.", difficulty: 3 }
+    - { id: despicable-theft, name: Despicable Theft, expansion: spirit-island-jagged-earth-2020, description: "Uses Jagged Earth rules. See its panel for difficulty.", difficulty: 2 }
+    - { id: varied-terrains, name: Varied Terrains, expansion: spirit-island-feather-flame-2022, description: "Harder against adversaries that Build more.", difficulty: 2 }
+    - { id: a-diversity-of-spirits, name: A Diversity of Spirits, expansion: spirit-island-feather-flame-2022, description: "Changes the experience more than the mechanics.", difficulty: 0 }
+    - { id: destiny-unfolds, name: Destiny Unfolds, expansion: spirit-island-nature-incarnate-2023, description: "Gained Powers come from your Destiny cards.", difficulty: -1 }
+  layouts:
+    - { id: standard-layout, name: Standard layout, description: "Balanced side, the rulebook layout for your board count. Difficulty +0.", difficulty: 0 }
+    - { id: alternate-layout, name: Alternate layout, description: "Balanced side, another layout shown in the rulebooks (Fragment, Coastline, Snake, Snail, Star…). Difficulty +0.", difficulty: 0 }
+    - { id: archipelago-layout, name: Archipelago, description: "Balanced side, boards split into islets. About +1 difficulty.", difficulty: 1 }
+    - { id: thematic-tokens, name: Thematic with tokens, description: "Thematic side with the Branch & Claw / Jagged Earth tokens. +1 difficulty, 4 boards at most.", difficulty: 1 }
+    - { id: thematic-no-tokens, name: Thematic without tokens, description: "Thematic side, no tokens. +3 difficulty, 4 boards at most.", difficulty: 3 }
+  # Yes/no options: the item with a modules/<id>/ folder brings its steps.
+  second-adversary-choice:
+    - { id: no-second-adversary, name: One adversary }
+    - { id: second-adversary, name: Two adversaries, description: "A leading and a supporting adversary." }
+  island-size:
+    - { id: standard-island, name: One board per Spirit, difficulty: 0 }
+    # Larger Island: the rulebook says +2 at difficulty 0 up to +4 at 6; fixed approximation
+    - { id: larger-island, name: Larger Island, description: "One extra island board where no Spirit starts. About +2 to +4 difficulty.", difficulty: 2 }
+  aspects-choice:
+    - { id: no-aspects, name: Without Aspects }
+    - { id: aspects, name: With Aspects, description: "At most one Aspect per Spirit." }
+
+# Player-facing filters on random draws (items tagged with a selected option, or untagged, stay drawable)
+filters:
+  - id: spirit-complexity
+    pool: spirits
+    label: Spirit complexity
+    options:
+      - { id: low, label: Low }
+      - { id: moderate, label: Moderate }
+      - { id: high, label: High }
+      - { id: very-high, label: Very high }
 
 steps:
   - id: adversary
     title: Adversary
     text: >
-      Choose the adversary first: it may change the setup. Pick a level on its panel (levels are cumulative)
-      and place its reminder tiles under the Invader action spaces if needed. Its level also tells how many
+      Choose the adversary first: it may change the setup. A level is drawn with it (levels are cumulative;
+      you may still play another level on its panel) and place its reminder tiles under the Invader action spaces if needed. Its level also tells how many
       Fear cards to use and how to split them.
     choose: { pool: adversaries, count: 1 }
+
+  - id: second-adversary
+    title: Second adversary
+    text: >
+      Optional: face two adversaries at once, a leading one and a supporting one.
+    choose: { pool: second-adversary-choice, count: 1 }
 
   - id: scenario
     title: Scenario
@@ -78,7 +114,7 @@ steps:
   - id: invader-board
     title: Invader board and Fear
     text: >
-      Place the Invader board to one side. Put **4 Fear markers per player** in the Fear pool. Shuffle the
+      Place the Invader board to one side. Put **4 Fear markers per Spirit** in the Fear pool. Shuffle the
       Fear cards and stack **9** on the Fear deck space, with the *Terror Level 3* divider 3 cards from the
       bottom and the *Terror Level 2* divider 3 cards above it (three groups of 3 cards).
 
@@ -138,20 +174,56 @@ steps:
       - Thematic side: add 1 Vitality in lands NW1, NW5, NW6 and E7.
     when: { expansion: spirit-island-nature-incarnate-2023 }
 
+  - id: spirits
+    title: Spirits
+    text: >
+      For each Spirit, take all the Presence and single-turn markers of one colour, its Spirit panel and its
+      4 unique Power cards (the starting hand). A player may play several Spirits: everything counted "per
+      player" in setup and scoring then counts per Spirit. New players take a low-complexity Spirit and its Power
+      Progression card.
+    choose: { pool: spirits, perPlayer: 1, maxPerPlayer: 2 }
+
+  - id: layout
+    title: Island layout
+    text: >
+      Balanced side: the rulebook layout for your board count, another layout the rulebooks show, or an archipelago.
+      Thematic side (back of the boards, 4 boards at most): for experienced players.
+    choose: { pool: layouts, count: 1 }
+
+  - id: island-size
+    title: Island size
+    text: >
+      Optional: add one island board where no Spirit starts, for a larger Island.
+    choose: { pool: island-size, count: 1 }
+
   - id: island
     title: The Island
     text: >
-      Randomly pick **{players} island board(s)** (one per player) and lay them out to form the Island. Each land
-      shows icons: place the matching Invaders, Dahan and Blight from the box (not from the Blight card).
-      Use the balanced side; the thematic side is for experienced players (+3 difficulty).
+      Randomly pick **one island board per Spirit** and lay them out to form the Island, with the side
+      and layout chosen above. Each land shows icons: place the matching Invaders, Dahan and Blight from the box
+      (not from the Blight card).
+
+  - id: archipelago
+    title: Archipelago
+    text: >
+      Split the boards into several islets, each with at least one Ocean side. Targeting a Spirit on another islet
+      costs 1 energy per Ocean crossed.
+    when: { picked: { layout: [archipelago-layout] } }
+
+  - id: thematic-layout
+    title: Thematic side
+    text: >
+      Lay out the thematic boards: 1 board Northeast; 2 boards West and East; 3 boards West, East and Northeast;
+      4 boards West, East, Northwest and Northeast. Without tokens, ignore the Branch & Claw setup icons.
+    when: { picked: { layout: [thematic-tokens, thematic-no-tokens] } }
 
   - id: large-island
-    title: 5 or 6 players
+    title: 5 or 6 Spirits
     text: >
-      Games with 5 or 6 players need the 2 extra island boards of **Jagged Earth** (E and F). Standard balanced
+      Games with 5 or 6 Spirits need the 2 extra island boards of **Jagged Earth** (E and F). Standard balanced
       layouts: "Crab" for 5 boards, "Two Centers" for 6. With 4 boards or fewer, avoid pairing E with B or F with D
       (the small crossed-out letter): it concentrates terrains.
-    when: { players: { min: 5 } }
+    when: { pickCount: { spirits: { min: 5 } } }
 
   - id: starting-tokens
     title: Starting Beasts and Disease
@@ -167,13 +239,12 @@ steps:
       Shuffle the Minor Power and Major Power decks, leaving room for a discard pile next to each. Put energy,
       Explorers, Towns, Cities and Dahan within reach of everyone.
 
-  - id: spirits
-    title: Spirits
+  - id: aspects-choice
+    title: Aspects
     text: >
-      Each player takes all the Presence and single-turn markers of one colour, then their Spirit panel and its
-      4 unique Power cards (the starting hand). New players take a low-complexity Spirit and its Power
-      Progression card.
-    choose: { pool: spirits, perPlayer: 1 }
+      Optional: play some Spirits with an Aspect.
+    choose: { pool: aspects-choice, count: 1 }
+    when: { expansion: [spirit-island-jagged-earth-2020, spirit-island-feather-flame-2022, spirit-island-nature-incarnate-2023] }
 
   - id: presence
     title: Starting Presence
@@ -185,9 +256,9 @@ steps:
   - id: solo
     title: Solo game
     text: >
-      A single island board is the whole Island. Powers that target *another Spirit* may target yourself, but
+      With a single Spirit, a single island board is the whole Island. Powers that target *another Spirit* may target yourself, but
       without their extra bonus for helping another Spirit.
-    when: { players: { max: 1 } }
+    when: { pickCount: { spirits: { max: 1 } } }
 
   - id: first-explore
     title: The Invaders arrive

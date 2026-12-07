@@ -14,6 +14,21 @@ expansions:
   spirit-island-nature-incarnate-2023: Nature Incarnate
 setup:
   pools:
+    layouts:
+      standard-layout: { name: Standardaufbau, description: "Ausgeglichene Seite, der Aufbau aus dem Regelheft für eure Tableauzahl. Schwierigkeit +0." }
+      alternate-layout: { name: Alternativer Aufbau, description: "Ausgeglichene Seite, ein anderer Aufbau aus den Regelheften (Fragment, Küste, Schlange, Schnecke, Stern…). Schwierigkeit +0." }
+      archipelago-layout: { name: Archipel, description: "Ausgeglichene Seite, Tableaus auf mehrere Inselchen verteilt. Etwa +1 Schwierigkeit." }
+      thematic-tokens: { name: Thematisch mit Markern, description: "Thematische Seite mit den Markern aus Branch & Claw / Jagged Earth. +1 Schwierigkeit, höchstens 4 Tableaus." }
+      thematic-no-tokens: { name: Thematisch ohne Marker, description: "Thematische Seite, ohne Marker. +3 Schwierigkeit, höchstens 4 Tableaus." }
+    second-adversary-choice:
+      no-second-adversary: { name: Ein Gegner }
+      second-adversary: { name: Zwei Gegner, description: "Ein führender und ein unterstützender Gegner." }
+    island-size:
+      standard-island: { name: Ein Tableau pro Geist }
+      larger-island: { name: Größere Insel, description: "Ein zusätzliches Inseltableau, auf dem kein Geist beginnt. Etwa +2 bis +4 Schwierigkeit." }
+    aspects-choice:
+      no-aspects: { name: Ohne Aspekte }
+      aspects: { name: Mit Aspekten, description: "Höchstens ein Aspekt pro Geist." }
     spirits:
       lightnings-swift-strike: { name: "Lightning's Swift Strike", description: "Geringe Komplexität. Schneller, explosiver Schaden." }
       river-surges-in-sunlight: { name: River Surges in Sunlight, description: "Geringe Komplexität. Bewegt Invasoren und Dahan umher." }
@@ -52,7 +67,7 @@ setup:
       brandenburg-prussia: { name: Königreich Brandenburg-Preußen, description: "Bester erster Gegner: ändert vor allem den Aufbau; die Invasoren rücken schneller vor. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
       england: { name: Königreich England, description: "Baut sehr viel und breitet sich in unerkundete Gebiete aus. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
       sweden: { name: Königreich Schweden, description: "Gefährlicheres Wüten; kann beim Aufbau Ödnis hinzufügen. Schwierigkeit 1 (Basis) bis 8 (Stufe 6)." }
-      france: { name: Königreich Frankreich (Plantagenkolonie), description: "Verbreitet Dörfer schnell. Behaltet vor dem Aufbau nur 7 Dörfer pro Person: Ihr verliert, wenn ein Dorf nicht platziert werden kann. Basisschwierigkeit 2." }
+      france: { name: Königreich Frankreich (Plantagenkolonie), description: "Verbreitet Dörfer schnell. Behaltet vor dem Aufbau nur 7 Dörfer pro Geist: Ihr verliert, wenn ein Dorf nicht platziert werden kann. Basisschwierigkeit 2." }
       habsburg-monarchy: { name: Habsburgermonarchie, description: "Wandernde Viehhirten: Dörfer ziehen zu bevorstehendem Wüten. Braucht keine Regeln aus Branch & Claw. Schwierigkeit siehe Gegnertafel." }
       russia: { name: Zarentum Russland, description: "Aggressive Entdecker. Nutzt die Markerregeln (in Jagged Earth enthalten). Schwierigkeit siehe Gegnertafel." }
       scotland: { name: Königreich Schottland, description: "Küstenhandelszentrum: Ihr verliert, wenn zu viele Küstengebiete Städte enthalten. Schwierigkeit 1 (Basis) bis 10 (Stufe 6)." }
@@ -73,12 +88,45 @@ setup:
       varied-terrains: { name: Varied Terrains, description: "Schwerer gegen Gegner, die mehr bauen." }
       a-diversity-of-spirits: { name: A Diversity of Spirits, description: "Verändert eher das Spielerlebnis als die Mechanik." }
       destiny-unfolds: { name: Destiny Unfolds, description: "Erhaltene Kräfte stammen aus deinen Bestimmungskarten." }
+  filters:
+    spirit-complexity:
+      label: Komplexität der Geister
+      options:
+        low: Niedrig
+        moderate: Mittel
+        high: Hoch
+        very-high: Sehr hoch
   steps:
+    second-adversary:
+      title: Zweiter Gegner
+      text: "Optional: Tretet gegen zwei Gegner zugleich an, einen führenden und einen unterstützenden."
+    layout:
+      title: Aufbau der Insel
+      text: >
+        Ausgeglichene Seite: der Aufbau aus dem Regelheft für eure Tableauzahl, ein anderer Aufbau aus den
+        Regelheften oder ein Archipel. Thematische Seite (Rückseite der Tableaus, höchstens 4 Tableaus): für Erfahrene.
+    island-size:
+      title: Größe der Insel
+      text: "Optional: Legt ein Inseltableau dazu, auf dem kein Geist beginnt, für eine größere Insel."
+    archipelago:
+      title: Archipel
+      text: >
+        Verteilt die Tableaus auf mehrere Inselchen, jedes mit mindestens einer Ozeanseite. Einen Geist auf einem
+        anderen Inselchen als Ziel zu wählen kostet 1 Energie pro überquertem Ozean.
+    thematic-layout:
+      title: Thematische Seite
+      text: >
+        Legt die thematischen Tableaus aus: 1 Tableau Nordost; 2 Tableaus West und Ost; 3 Tableaus West, Ost und
+        Nordost; 4 Tableaus West, Ost, Nordwest und Nordost. Ohne Marker ignoriert ihr die Aufbausymbole von
+        Branch & Claw.
+    aspects-choice:
+      title: Aspekte
+      text: "Optional: Spielt einige Geister mit einem Aspekt."
     adversary:
       title: Gegner
       text: >
-        Wählt zuerst den Gegner: Er kann den Aufbau verändern. Wählt eine Stufe auf seiner Tafel (die Stufen sind
-        kumulativ) und legt bei Bedarf seine Erinnerungsplättchen unter die Aktionsfelder der Invasoren. Seine Stufe
+        Wählt zuerst den Gegner: Er kann den Aufbau verändern. Mit ihm wird eine Stufe gezogen (die Stufen sind
+        kumulativ; ihr könnt auch eine andere Stufe seiner Tafel spielen) und legt bei Bedarf seine Erinnerungsplättchen unter die Aktionsfelder der Invasoren. Seine Stufe
         legt auch fest, wie viele Furchtkarten ihr verwendet und wie sie aufgeteilt werden.
     scenario:
       title: Szenario
@@ -88,7 +136,7 @@ setup:
     invader-board:
       title: Invasorentableau und Furcht
       text: >
-        Legt das Invasorentableau an den Rand. Legt **4 Furchtmarker pro Person** in den Furchtvorrat. Mischt die
+        Legt das Invasorentableau an den Rand. Legt **4 Furchtmarker pro Geist** in den Furchtvorrat. Mischt die
         Furchtkarten und stapelt **9** davon auf das Feld des Furchtstapels, mit dem Trenner *Schreckensstufe 3*
         3 Karten über dem untersten Ende und dem Trenner *Schreckensstufe 2* 3 Karten darüber (drei Gruppen zu je
         3 Karten).
@@ -146,13 +194,13 @@ setup:
     island:
       title: Die Insel
       text: >
-        Zieht zufällig **{players} Inseltafel(n)** (eine pro Person) und legt daraus die Insel. Jedes Gebiet zeigt
+        Zieht zufällig **eine Inseltafel pro Geist** und legt daraus die Insel. Jedes Gebiet zeigt
         Symbole: Platziert die passenden Invasoren, Dahan und Ödnis aus der Schachtel (nicht von der Ödnis-Karte).
-        Verwendet die ausgeglichene Seite; die thematische Seite ist für Erfahrene (+3 Schwierigkeit).
+        Verwendet die oben gewählte Seite und den oben gewählten Aufbau.
     large-island:
-      title: 5 oder 6 Personen
+      title: 5 oder 6 Geister
       text: >
-        Partien mit 5 oder 6 Personen brauchen die 2 zusätzlichen Inseltafeln aus **Jagged Earth** (E und F).
+        Partien mit 5 oder 6 Geistern brauchen die 2 zusätzlichen Inseltafeln aus **Jagged Earth** (E und F).
         Ausgeglichene Standardanordnungen: „Krabbe“ für 5 Tafeln, „Zwei Zentren“ für 6. Mit 4 Tafeln oder weniger
         vermeidet, E mit B oder F mit D zu kombinieren (der kleine durchgestrichene Buchstabe): Das ballt Gebietstypen.
     starting-tokens:
@@ -169,8 +217,9 @@ setup:
     spirits:
       title: Geister
       text: >
-        Alle nehmen sämtliche Präsenz- und Einrundenmarker einer Farbe, dann ihre Geistertafel und deren 4
-        einzigartige Kräftekarten (die Starthand). Neue Spielende nehmen einen Geist mit geringer Komplexität und
+        Nehmt für jeden Geist sämtliche Präsenz- und Einrundenmarker einer Farbe, seine Geistertafel und deren 4
+        einzigartige Kräftekarten (die Starthand). Eine Person darf mehrere Geister spielen: Alles, was beim Aufbau
+        und bei der Wertung „pro Person“ zählt, zählt dann pro Geist. Neue Spielende nehmen einen Geist mit geringer Komplexität und
         seine Kräfteentwicklungskarte.
     presence:
       title: Startpräsenz
@@ -181,7 +230,7 @@ setup:
     solo:
       title: Solospiel
       text: >
-        Eine einzige Inseltafel bildet die ganze Insel. Kräfte, die *einen anderen Geist* zum Ziel haben, dürfen
+        Mit nur einem Geist bildet eine einzige Inseltafel die ganze Insel. Kräfte, die *einen anderen Geist* zum Ziel haben, dürfen
         dich selbst zum Ziel haben, jedoch ohne ihren Zusatzbonus für das Helfen eines anderen Geistes.
     first-explore:
       title: Die Invasoren kommen
@@ -193,8 +242,8 @@ score:
     victory: { label: Siegbonus, hint: "10, wenn die Geister gewonnen haben, sonst 0" }
     difficulty: { label: Schwierigkeit, hint: "Sieg: 5 × Schwierigkeit. Niederlage: 2 × Schwierigkeit (Gegnerstufe + Szenario)" }
     invader-cards: { label: Invasorenkarten, hint: "Sieg: 2 pro Karte, die noch im Invasorenstapel ist. Niederlage: 1 pro Karte, die nicht mehr im Stapel ist (abgelegt und offen)" }
-    dahan: { label: Dahan, hint: "+1 pro volle Gruppe lebender Dahan in Höhe der Personenzahl (Dahan ÷ Personen, abgerundet)" }
-    blight: { label: Ödnis, hint: "Ödnis auf der Insel ÷ Personenzahl, abgerundet: je -1 Punkt" }
+    dahan: { label: Dahan, hint: "+1 pro volle Gruppe lebender Dahan in Höhe der Zahl der Geister (Dahan ÷ Geister, abgerundet)" }
+    blight: { label: Ödnis, hint: "Ödnis auf der Insel ÷ Zahl der Geister, abgerundet: je -1 Punkt" }
   tiebreakRule: >
     Spirit Island ist kooperativ: Alle teilen dasselbe Ergebnis und dieselbe Punktzahl, es gibt keinen Gleichstand
     aufzulösen.

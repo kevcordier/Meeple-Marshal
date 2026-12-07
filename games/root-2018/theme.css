@@ -1,0 +1,6 @@
+[data-game='root-2018'] {
+  --game-accent: #6e2a12;           /* Marquise rust orange, darkened */
+  --game-accent-contrast: #fbf3e0;
+  --game-surface: #f3ead2;          /* parchment of the Woodland map */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}

@@ -1,0 +1,10 @@
+# French translation of the larger-island module steps.
+steps:
+  extra-board:
+    title: Plateau Île supplémentaire
+    text: >
+      Ajoutez **un plateau Île de plus** que d'Esprits (il faut un plateau disponible : 4 au maximum avec le jeu de
+      base, 6 avec Jagged Earth) ; aucun Esprit n'y commence. Dimensionnez la réserve de Fléau selon le nombre de
+      plateaux et ajoutez 1 marqueur Peur par Esprit. Aucune pièce de mise en place d'Adversaire sur le plateau
+      supplémentaire, et de 1 à 4 Esprits il reçoit moins d'Envahisseurs de départ (voir le tableau du livret).
+      Difficulté : environ +2 à difficulté 0, +3 à 3, +4 à 6.

@@ -1,0 +1,450 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Expansion names from the Spanish editions (BGG); Clockwork bot names are kept in English.
+name: Root
+description: >
+  Un juego de guerra asimétrico en el Bosque: la laboriosa Marquesa de Gato, las orgullosas Dinastías del Nido, la
+  rebelde Alianza del Bosque y el errante Vagabundo luchan por el control, cada uno con sus propias reglas, acciones y
+  formas de puntuar. Gana quien llegue primero a 30 puntos de victoria.
+  De Cole Wehrle (Leder Games, 2018).
+expansions:
+  root-the-riverfolk-expansion-2018: Los Ribereños
+  root-the-underworld-expansion-2020: Los Subterráneos
+  root-the-marauder-expansion-2022: Los Merodeadores
+  root-the-clockwork-expansion-2020: Los Cachivaches
+  root-the-clockwork-expansion-2-2022: Los Cachivaches 2
+
+setup:
+  pools:
+    maps:
+      autumn: { name: Mapa de otoño, description: "Mapa básico con palos impresos. Recomendado para empezar." }
+      winter: { name: Mapa de invierno, description: "Reverso del tablero básico: palos de los claros al azar, y el río separa bosques." }
+      lake: { name: Mapa del lago, description: "Palos al azar, un lago central que une los claros costeros, y el Ferri." }
+      mountain: { name: Mapa de la montaña, description: "Palos al azar, seis caminos cerrados que se pueden abrir, y el Paso con su Torre." }
+    factions:
+      marquise: { name: Marquesa de Gato, description: "Militar · alcance 10. Levanta una economía de madera, aserraderos, talleres y reclutadores." }
+      eyrie: { name: Dinastías del Nido, description: "Militar · alcance 7. Construye nidos, pero debe cumplir un Decreto cada vez más largo." }
+      alliance: { name: Alianza del Bosque, description: "Insurgente · alcance 3. Extiende la simpatía y se rebela con sus seguidores." }
+      vagabond: { name: Vagabundo, description: "Insurgente · alcance 5. Un único peón que explora, cumple misiones, ayuda y lucha con objetos." }
+      second-vagabond: { name: Segundo Vagabundo, description: "Insurgente · alcance 2. Un segundo Vagabundo, solo junto al primero." }
+      lizard-cult: { name: Culto de los Lagartos, description: "Insurgente · alcance 2. Construye jardines revelando cartas y convierte el palo Paria." }
+      riverfolk: { name: Compañía del Río, description: "Insurgente · alcance 5. Vende servicios a los demás y abre puestos comerciales junto al río." }
+      duchy: { name: Ducado Subterráneo, description: "Militar · alcance 8. Excava túneles desde la Madriguera y gana ministros." }
+      corvids: { name: Conspiración de los Cuervos, description: "Insurgente · alcance 3. Esconde fichas de complot y las revela para puntuar." }
+      hundreds: { name: Señor de los Cien, description: "Militar · alcance 9. Acapara objetos, sigue a un caudillo y agita turbas." }
+      keepers: { name: Guardianes de Hierro, description: "Militar · alcance 8. Saca reliquias de los bosques y las recupera en sus puestos." }
+  steps:
+    map:
+      title: Mapa
+      text: Elegid un mapa y colocad el tablero por esa cara. El mapa de otoño es el indicado para aprender.
+    random-suits:
+      title: Palos de claro al azar
+      text: >
+        Barajad los **12 marcadores de palo** boca abajo, colocad uno en cada claro (tapando el palo impreso) y luego dadles
+        la vuelta a todos.
+    lake-ferry:
+      title: El Ferri
+      text: Colocad el **Ferri** en el claro de esquina que toca el lago.
+    mountain-paths:
+      title: Caminos cerrados y Torre
+      text: >
+        Tapad los **6 caminos más oscuros, excavados** con los marcadores de camino cerrado, y colocad la **Torre** en el
+        claro central que muestra dos torres (el Paso).
+    factions:
+      title: Facciones
+      text: >
+        Cada jugador toma una facción: su tablero y todas las piezas indicadas en el dorso. Repartid las facciones como
+        queráis; el sorteo de abajo es solo una sugerencia. La suma de **alcances** debe llegar al menos a **17**
+        (2 jugadores), **18** (3), **21** (4), **25** (5) o **28** (6). Primera partida: Marquesa contra Nido a 2, añadid la
+        Alianza a 3 y el Vagabundo a 4. A 2 jugadores, mejor facciones militares. Después sortead el jugador inicial y el
+        orden de los asientos.
+    bots:
+      title: Bots
+      text: >
+        Para jugar con bots de Los Cachivaches, sustituid cualquier facción por su versión bot. Colocad los **12 marcadores
+        de prioridad** en los claros según el esquema de vuestro mapa en la Ley de los bots. Para cada bot, elegid una
+        dificultad (fácil, normal, desafiante o pesadilla: colocad su carta salvo en normal) y las cartas de rasgo que
+        queráis. Los bots no tienen mano.
+    score-markers:
+      title: Marcadores de puntuación
+      text: Colocad el marcador de puntuación de cada facción en el **0** del marcador.
+    hands:
+      title: Manos iniciales
+      text: >
+        A 2 jugadores (o con solo 1 o 2 humanos contra bots), retirad las **4 cartas de Dominio** del mazo. Barajad el mazo
+        común de 54 cartas y repartid **3 cartas** a cada jugador (los bots no reciben).
+    ruins:
+      title: Ruinas
+      text: Colocad una ruina en cada espacio de edificio marcado con **R** (cuatro en total).
+    items:
+      title: Reserva de objetos
+      text: >
+        Colocad los 12 objetos en sus casillas en la parte superior del mapa: **2 botas, 2 bolsas, 1 ballesta, 1 martillo,
+        2 espadas, 2 tés, 2 monedas**.
+    other-pieces:
+      title: Cartas de ayuda y dados
+      text: Repartid las cartas de ayuda de las facciones y colocad los dos dados de combate junto al mapa.
+    hirelings:
+      title: Mercenarios (opcional)
+      text: >
+        Para jugar con mercenarios, repartid **3 cartas de mercenario** y reunid sus piezas. Poned algunas al azar por su
+        cara Degradada: ninguna a 2 jugadores, una a 3, dos a 4, las tres a 5 o más. Empezando por el último jugador y en
+        sentido antihorario, cada jugador prepara un mercenario repartido según su carta. Colocad los marcadores de
+        mercenario en el **4, 8 y 12** del marcador de puntuación. Una facción no puede jugarse con su mercenario asociado.
+    setup-marquise:
+      title: Marquesa de Gato
+      text: >
+        Reserva de **25 guerreros** y **8 maderas**. Colocad la **fortaleza** en un claro de esquina (vuestro claro
+        inicial). Poned **1 guerrero en cada claro** salvo la esquina opuesta. Colocad 1 aserradero, 1 taller y 1 reclutador
+        entre el claro de la fortaleza y sus claros adyacentes, como queráis. Llenad los registros de Edificios con los otros
+        15 edificios, dejando vacía la casilla izquierda de cada uno.
+    setup-eyrie:
+      title: Dinastías del Nido
+      text: >
+        Reserva de **20 guerreros**. Colocad **1 nido y 6 guerreros** en un claro de esquina que no sea el inicial de nadie,
+        opuesto a otra esquina inicial si es posible. Elegid 1 de los 4 líderes y dejad los demás boca arriba. Meted los
+        2 Visires leales en las columnas del Decreto que indica vuestro líder. Llenad el registro de Nidos con los otros
+        6 nidos, de derecha a izquierda.
+    setup-alliance:
+      title: Alianza del Bosque
+      text: >
+        Reserva de **10 guerreros**. Poned las 3 bases en sus casillas y las 10 fichas de Simpatía en el registro de
+        Simpatía. Robad **3 cartas** boca abajo como primeros seguidores.
+    setup-vagabond:
+      title: Vagabundo
+      text: >
+        Elegid una carta de personaje. Colocad el peón en **cualquier bosque**. Robad **3 misiones** boca arriba. Barajad los
+        4 objetos marcados con **R** (bota, bolsa, martillo, espada) bajo las 4 ruinas. Tomad los objetos **S** de vuestro
+        personaje (tés, monedas y bolsas en sus registros, el resto en la Mochila). Poned un marcador de relación de cada
+        otra facción en **Indiferente**.
+    setup-second-vagabond:
+      title: Dos Vagabundos
+      text: >
+        Usad los dos juegos de objetos **R**: **dos** objetos R al azar bajo cada ruina. Sortead qué Vagabundo se prepara
+        primero. Ambos comparten las mismas 3 misiones boca arriba (no añadáis más).
+    setup-lizard-cult:
+      title: Culto de los Lagartos
+      text: >
+        Reserva de **25 guerreros**. Colocad **4 guerreros y 1 jardín** del palo correspondiente en un claro de esquina libre
+        (opuesto a otra esquina inicial si es posible), y **1 guerrero en cada claro adyacente**. Poned el marcador de Paria
+        en el palo que queráis. Llenad los registros de Jardines con los otros 14 jardines, de derecha a izquierda.
+    setup-riverfolk:
+      title: Compañía del Río
+      text: >
+        Reserva de **15 guerreros**. Colocad **4 guerreros** en claros que toquen el río. Poned los 9 puestos comerciales en
+        sus registros, **3 guerreros** en la casilla de Pagos y 1 marcador de servicio en cualquier casilla de cada registro
+        de Servicios.
+    setup-duchy:
+      title: Ducado Subterráneo
+      text: >
+        Reservas de **20 guerreros** y **3 túneles**; colocad el tablero de la Madriguera junto al mapa. Poned **2 guerreros
+        y 1 túnel** en un claro de esquina libre (opuesto a otra esquina inicial si es posible) y **2 guerreros** en cada
+        claro adyacente. Colocad 3 ciudadelas y 3 mercados en las casillas de Edificios, los 9 ministros boca arriba como pila
+        de Ministros sin ganar, y las 9 coronas en sus casillas.
+    setup-corvids:
+      title: Conspiración de los Cuervos
+      text: >
+        Reservas de **15 guerreros** y **8 fichas de complot** boca abajo. Colocad **1 guerrero** en un claro de cada palo
+        (3 en total).
+    setup-hundreds:
+      title: Señor de los Cien
+      text: >
+        Reservas de **20 guerreros**, el caudillo y **6 bastiones**. Colocad el **caudillo, 4 guerreros y 1 bastión** en un
+        claro de esquina libre (opuesto a otra esquina inicial si es posible). Poned los 4 objetos **R** al azar bajo las
+        ruinas si nadie lo ha hecho aún. Colocad la carta de humor **Terco** en vuestra casilla de Humor.
+    setup-keepers:
+      title: Guardianes de Hierro
+      text: >
+        Barajad las 12 reliquias boca abajo y colocad una en **cada bosque**. Reserva de **15 guerreros**. Colocad
+        **4 guerreros** en un claro de esquina libre (opuesto a otra esquina inicial si es posible) y **4 guerreros** en un
+        claro adyacente del borde del mapa. Repartid las reliquias restantes al azar, lo más equilibradamente posible, en
+        bosques no adyacentes a vuestros guerreros. Meted un Sirviente fiel en cada columna del Séquito y poned los 3 puestos
+        en vuestro tablero.
+
+score:
+  categories:
+    victory: { label: Victoria, hint: "1 si ganaste (30 puntos, tu carta de Dominio o una coalición del Vagabundo con el ganador), 0 si no" }
+    vp: { label: Puntos de victoria, hint: "Tu posición en el marcador al acabar la partida (0 si activaste una carta de Dominio)" }
+  tiebreakRule: >
+    Si varios jugadores llegan a **30 puntos a la vez**, gana el más cercano en sentido horario al jugador en turno (este
+    incluido). Un Vagabundo en **coalición** gana junto a su socio.
+
+play:
+  turn:
+    birdsong: { title: Alba, text: "Preparativos de inicio de turno según vuestro tablero de facción (reunir recursos, preparar el turno)." }
+    daylight: { title: Día, text: "Vuestras acciones principales según vuestro tablero de facción. Podéis fabricar cartas con vuestras piezas de artesanía." }
+    evening: { title: Anochecer, text: "Pasos de fin de turno de vuestra facción; luego robad **1 carta** más 1 por bonificación de robo descubierta y descartad hasta **5 cartas** (la mayoría de facciones)." }
+    win: { title: Comprobar la victoria, text: "Llegar a **30 puntos de victoria** da la victoria al instante. Una carta de Dominio activada gana al inicio de vuestro Alba si se cumple su condición." }
+  actions:
+    rule: { title: Gobierno, tag: Básico, text: "Gobernáis un claro si tenéis allí más **guerreros + edificios** (las fichas y peones no cuentan). En caso de empate, nadie lo gobierna." }
+    move: { title: Mover, tag: Básico, text: "Moved cuantos guerreros queráis por un camino. Debéis gobernar el claro de origen **o** el de destino." }
+    battle:
+      title: Combate
+      tag: Básico
+      text: >
+        En un claro con vuestros guerreros, elegid un defensor. El defensor puede tender una **emboscada** con una carta del
+        palo correspondiente (2 impactos; el atacante puede frustrarla con otra). Tirad ambos dados: el atacante inflige el
+        **mayor**, el defensor el **menor**, cada uno limitado por sus guerreros allí. +1 impacto si el defensor no tiene
+        guerreros (indefenso). Los guerreros se retiran antes que edificios y fichas. Cada edificio o ficha enemigo retirado
+        = **1 punto**.
+    craft: { title: Fabricar, tag: Básico, text: "Activad piezas de artesanía cuyos claros coincidan con el coste de la carta (cada una una vez por turno). Los objetos salen de la reserva y dan los puntos indicados; los efectos persistentes se quedan delante de vosotros. Los pájaros son comodines." }
+    dominance:
+      title: Dominio
+      tag: Básico
+      text: >
+        Con **10 puntos o más**, jugad una carta de Dominio durante el Día y salid del marcador. Ganáis al inicio de vuestro
+        Alba si gobernáis **3 claros** de su palo (pájaro: **2 esquinas opuestas**). Un Vagabundo forma en cambio una
+        coalición con el jugador con menos puntos (4 jugadores o más). Una carta de Dominio gastada puede recuperarse gastando
+        una carta de su palo.
+    marquise:
+      title: Marquesa de Gato
+      tag: Facción
+      text: >
+        **Alba**: 1 madera por aserradero. **Día**: fabricar con talleres, luego 3 acciones (+1 por carta de pájaro gastada):
+        combatir, marchar (2 movimientos), reclutar (una vez), construir (pagar madera a través de claros gobernados, puntuar
+        la casilla descubierta), sobreesfuerzo (carta → 1 madera en un aserradero del palo). **Anochecer**: robar y descartar.
+    eyrie:
+      title: Dinastías del Nido
+      tag: Facción
+      text: >
+        **Alba**: robar si no hay cartas; añadir 1 o 2 cartas al Decreto (como mucho un pájaro); nuevo nido si no hay
+        ninguno. **Día**: fabricar con nidos, luego cumplir todo el Decreto de izquierda a derecha (reclutar, mover,
+        combatir, construir). Fallar una acción = **agitación**. **Anochecer**: puntuar el registro de Nidos, robar y descartar.
+    alliance:
+      title: Alianza del Bosque
+      tag: Facción
+      text: >
+        **Alba**: revuelta (2 seguidores del palo) y extender la simpatía. **Día**: fabricar con simpatía, movilizar (carta →
+        seguidor), entrenar (carta del palo de una base → oficial). **Anochecer**: una operación militar por oficial (mover,
+        combatir, reclutar, organizar), robar y descartar. Indignación cuando otros entran en simpatía o la retiran.
+    vagabond:
+      title: Vagabundo
+      tag: Facción
+      text: >
+        **Alba**: reactivar 3 objetos (+2 por té), escabullirse una vez. **Día**: agotar objetos para mover, combatir,
+        golpear, explorar, ayudar, cumplir misiones, fabricar, reparar o usar la acción especial. **Anochecer**: reparar todo
+        en un bosque, robar (+1 por monedas), descartar hasta 5, comprobar la capacidad de objetos.
+    lizard-cult:
+      title: Culto de los Lagartos
+      tag: Facción
+      text: >
+        **Alba**: ajustar el Paria, descartar las Almas perdidas, gastar acólitos en conspiraciones (cruzada, conversión,
+        santificación). **Día**: revelar cartas para rituales (construir, reclutar, puntuar, sacrificar con un pájaro).
+        **Anochecer**: recuperar las cartas reveladas, fabricar con jardines Paria, robar y descartar.
+    riverfolk:
+      title: Compañía del Río
+      tag: Facción
+      text: >
+        **Alba**: proteccionismo, dividendos (1 punto por cada 2 fondos si hay algún puesto comercial), reunir fondos.
+        **Día**: comprometer o gastar fondos para mover, combatir, fabricar, robar, reclutar o establecer un puesto
+        comercial. **Anochecer**: descartar hasta 5, fijar precios de servicios.
+    duchy:
+      title: Ducado Subterráneo
+      tag: Facción
+      text: >
+        **Alba**: guerreros a la Madriguera. **Día**: 2 acciones de asamblea (construir, reclutar, mover, combatir,
+        excavar), la acción de cada ministro ganado, luego ganar un ministro. **Anochecer**: recuperar las cartas
+        reveladas, fabricar con ciudadelas y mercados, robar y descartar.
+    corvids:
+      title: Conspiración de los Cuervos
+      tag: Facción
+      text: >
+        **Alba**: fabricar con complots, revelar complots, reclutar una vez. **Día**: 3 acciones (mover, conspirar, combatir,
+        engañar). **Anochecer**: esforzarse (una acción más en vez de robar), robar y descartar.
+    hundreds:
+      title: Señor de los Cien
+      tag: Facción
+      text: >
+        **Alba**: arrasar con las turbas, reclutar, ungir, elegir un nuevo humor. **Día**: fabricar con bastiones, acciones
+        de Mando (mover, combatir, construir), tantas veces como Proeza hacer avanzar al caudillo. **Anochecer**: agitar
+        turbas, oprimir, robar y descartar.
+    keepers:
+      title: Guardianes de Hierro
+      tag: Facción
+      text: >
+        **Alba**: acampar, levantar el campamento, reclutar en los puestos. **Día**: fabricar con los puestos, actuar con el
+        Séquito (mover; combatir y luego excavar; mover o recuperar). **Anochecer**: vivir de la tierra, reunir Séquito,
+        robar y descartar.
+    hirelings:
+      title: Mercenarios
+      tag: Variante
+      text: >
+        El primero en llegar a 4, 8 o 12 puntos gana un mercenario al final de su turno: tirad por marcadores de control
+        (solo los puntos dorados si vais en cabeza). Al final de cada turno, retirad un marcador; sin marcadores, dad el
+        mercenario a otro jugador.
+    bots:
+      title: Bots de Los Cachivaches
+      tag: Variante
+      text: >
+        En cada turno de un bot, revelad su carta de orden y seguid su tablero (ver el panel de bots). Los bots fabrican sin
+        piezas de artesanía por 1 punto, nunca juegan cartas de Dominio y no pueden sufrir emboscadas. Dar una carta a un bot
+        le da 1 punto.
+
+automa:
+  name: Bots de Los Cachivaches
+  intro: >
+    En cada turno de un bot, revelad su carta de orden y elegid el bot y el palo de su orden. Los bots fabrican un objeto
+    disponible de la carta de orden por **1 punto**, sin piezas de artesanía. Si queda una elección, apuntan al claro de
+    **mayor prioridad** (marcador 1 primero) y al jugador de mayor prioridad de preparación. Aplicad además la dificultad y
+    los rasgos del bot.
+  prompt: ¿Qué bot juega su turno?
+  optionPrompt: "¿De qué palo es la orden de {card}?"
+  reactions:
+    mechanical-marquise:
+      options:
+        fox:
+          label: Zorro
+          text: &es-marquise >
+            **Alba**: revelad la orden y fabricad su objeto si está disponible. **Día**: combatid en cada claro ordenado
+            (defensor: más piezas, luego más puntos). Reclutad **4 guerreros** repartidos por igual en los claros ordenados
+            gobernados. Construid un **aserradero** (zorro), un **taller** (conejo) o un **reclutador** (ratón) en el claro
+            gobernado con más gatos. Moved todos los guerreros salvo 3 de cada claro ordenado al claro adyacente con más
+            piezas enemigas. Si no habéis construido y tenéis 5 edificios o menos, descartad la orden, revelad otra (sin
+            fabricar) y repetid el Día. **Anochecer**: puntuad la casilla vacía más a la derecha del registro de Edificios
+            ordenado y descartad la orden.
+        rabbit: { label: Conejo, text: *es-marquise }
+        mouse: { label: Ratón, text: *es-marquise }
+        bird:
+          label: Pájaro
+          text: >
+            **Día intensificado**: combatid en **todos** los claros (defensor: más piezas, luego más puntos). Poned
+            2 guerreros en cada uno de los 2 claros gobernados de menor prioridad. Construid el tipo con más piezas en el
+            mapa (empate: aserradero, luego reclutador) en el claro gobernado con más gatos. Moved todos los guerreros salvo
+            3 de cada claro al claro adyacente con más piezas enemigas y combatid donde hayáis entrado. **Anochecer**:
+            puntuad el registro de Edificios que más dé y descartad la orden.
+    electric-eyrie:
+      options:
+        fox:
+          label: Zorro
+          text: &es-eyrie >
+            **Alba**: fabricad el objeto de la orden si está disponible y añadid la orden a la columna del Decreto de **su
+            palo**. Sin nidos en el mapa, poned un nido y 4 guerreros en el claro ordenado de mayor prioridad. **Día**: para
+            cada columna no vacía, de izquierda a derecha: reclutad (tantos guerreros como cartas, en un nido del palo),
+            luego moved igual (desde el claro del palo gobernado con más pájaros a un claro adyacente sin nido, dejando lo
+            justo para gobernarlo), luego combatid (en un claro del palo; defensor con más edificios; la columna más grande
+            inflige +1 impacto). Después construid un nido en un claro gobernado sin nido, o caed en **agitación** (perded
+            1 punto por carta de pájaro del Decreto, descartad todo salvo los Visires). **Anochecer**: puntuad el registro de
+            Nidos.
+        rabbit: { label: Conejo, text: *es-eyrie }
+        mouse: { label: Ratón, text: *es-eyrie }
+        bird: { label: Pájaro, text: *es-eyrie }
+    automated-alliance:
+      options:
+        fox:
+          label: Zorro
+          text: &es-alliance >
+            **Alba**: fabricad el objeto de la orden si está disponible. Si la base ordenada no está en el mapa, **revuelta**
+            en el claro simpatizante ordenado con más piezas enemigas: retiradlas todas y colocad esa base. Sin revuelta,
+            extended la simpatía dos veces (0 a 4 fichas en el mapa) o una (5 o más). **Día**: extended la simpatía a un claro
+            ordenado no simpatizante, adyacente a simpatía, con menos guerreros enemigos (ninguno: el de menos piezas
+            enemigas; imposible: 5 puntos). **Anochecer**: en cada claro con base y 3 guerreros o más, retiradlos y extended la
+            simpatía; poned 1 guerrero en cada base; descartad la orden.
+        rabbit: { label: Conejo, text: *es-alliance }
+        mouse: { label: Ratón, text: *es-alliance }
+        bird:
+          label: Pájaro
+          text: >
+            **Alba**: fabricad el objeto de la orden si está disponible. Sin revuelta: extended la simpatía dos veces (0 a
+            4 fichas en el mapa) o una (5 o más). **Día**: extended la simpatía una vez (cualquier palo) y luego **revuelta
+            sorpresa** en el claro simpatizante con más piezas enemigas que coincida con una base aún en el tablero.
+            **Anochecer**: en cada claro con base y 3 guerreros o más, retiradlos y extended la simpatía; poned 1 guerrero en
+            cada base; descartad la orden.
+    vagabot:
+      options:
+        fox:
+          label: Zorro
+          text: >
+            **Alba**: fabricad el objeto de la orden si está disponible; con 2 objetos intactos o menos, escabullíos a un
+            bosque adyacente al azar y pasad al Anochecer. **Día**: **explorar, combatir, especial**. Cada acción agota
+            objetos; id al claro más cercano donde sea posible (1 objeto por movimiento). **Anochecer**: reactivad 4 objetos
+            (6 si ninguno está dañado), reparad (todo en un bosque, si no 1), descartad la orden.
+        rabbit:
+          label: Conejo
+          text: >
+            **Alba**: fabricad el objeto de la orden si está disponible; con 2 objetos intactos o menos, escabullíos a un
+            bosque adyacente al azar y pasad al Anochecer. **Día**: **combatir, reparar, especial**. Cada acción agota
+            objetos; id al claro más cercano donde sea posible (1 objeto por movimiento). **Anochecer**: reactivad 4 objetos
+            (6 si ninguno está dañado), reparad (todo en un bosque, si no 1), descartad la orden.
+        mouse:
+          label: Ratón
+          text: >
+            **Alba**: fabricad el objeto de la orden si está disponible; con 2 objetos intactos o menos, escabullíos a un
+            bosque adyacente al azar y pasad al Anochecer. **Día**: **misión, ayuda, combate, reparación**. Cada acción agota
+            objetos; id al claro más cercano donde sea posible (1 objeto por movimiento). **Anochecer**: reactivad 4 objetos
+            (6 si ninguno está dañado), reparad (todo en un bosque, si no 1), descartad la orden.
+        bird:
+          label: Pájaro
+          text: >
+            **Alba**: fabricad el objeto de la orden si está disponible; con 2 objetos intactos o menos, escabullíos a un
+            bosque adyacente al azar y pasad al Anochecer. **Día**: **exploración, misión, ayuda, combate**. Cada acción
+            agota objetos; id al claro más cercano donde sea posible (1 objeto por movimiento). **Anochecer**: reactivad
+            4 objetos (6 si ninguno está dañado), reparad (todo en un bosque, si no 1), descartad la orden.
+    logical-lizards:
+      options:
+        fox:
+          label: Zorro
+          text: &es-lizards >
+            La orden es el palo más frecuente en las Almas perdidas (empate: pájaro). **Alba**: mientras tengáis acólitos,
+            avanzad el marcador de Conspiración una casilla a la derecha y realizadla en claros ordenados (convertir un
+            guerrero, cruzada con 2 lagartos o más, o santificar un edificio; objetivo: el jugador con más puntos), retirando
+            un acólito cada vez que tenga éxito. **Día**: revelad una a una las 4 primeras Almas perdidas: un palo pone un
+            guerrero en un claro del palo y luego un jardín si lo gobernáis; un pájaro envía un lagarto del grupo más grande a
+            los Acólitos. **Anochecer**: puntuad el registro de Jardines ordenado, descartad las Almas perdidas, devolved
+            encima las cartas reveladas, luego revelad la carta superior del mazo, fabricadla si es posible y ponedla encima
+            de las Almas perdidas.
+        rabbit: { label: Conejo, text: *es-lizards }
+        mouse: { label: Ratón, text: *es-lizards }
+        bird: { label: Pájaro, text: *es-lizards }
+    riverfolk-robots:
+      options:
+        fox:
+          label: Zorro
+          text: &es-riverfolk >
+            **Alba**: completad el Mercado hasta 5 cartas y fabricad la primera carta nueva con un objeto disponible; la orden
+            es la carta del Mercado más a la derecha. **Día**: poned un puesto comercial y un guerrero en un claro ordenado
+            sin puesto. Poned 1 guerrero en cada claro ordenado. Comprobad el proteccionismo (Pagos vacío: escudo; reserva
+            vacía: espada); si se cumple, puntuad 1 y poned 2 guerreros donde tengáis piezas y más enemigos. Escudo: combatid
+            en todas partes y pasad al Anochecer; espada: combatid en cada claro ordenado. **Anochecer**: puntuad 1 por
+            guerrero del mayor pagador y devolvedlos; con proteccionismo, llevad a Pagos todos los guerreros salvo 2 por claro;
+            descartad la carta del Mercado más a la izquierda (dos veces con escudo).
+        rabbit: { label: Conejo, text: *es-riverfolk }
+        mouse: { label: Ratón, text: *es-riverfolk }
+        bird:
+          label: Pájaro
+          text: >
+            Como con un palo, salvo que el puesto comercial puede ir a cualquier claro y **el reclutamiento pone 1 guerrero en
+            cada claro del río**. Escudo: combatid en todas partes y pasad al Anochecer; espada: combatid en cada claro.
+            **Anochecer**: puntuad 1 por guerrero del mayor pagador y devolvedlos; con proteccionismo, llevad a Pagos todos los
+            guerreros salvo 2 por claro; descartad la carta del Mercado más a la izquierda (dos veces con escudo).
+    drillbit-duchy:
+      options:
+        fox:
+          label: Zorro
+          text: &es-duchy >
+            **Alba**: fabricad el objeto de la orden si está disponible; poned 2 guerreros (+1 por icono de topo visible) en la
+            Madriguera. **Día**: con 4 o más en la Madriguera, excavad un túnel en un claro ordenado sin túnel ni edificio del
+            Ducado (más espacios libres, luego menos guerreros) y moved allí 4 guerreros. Combatid en cada claro ordenado.
+            Construid en el claro gobernado con más topos: una ciudadela con 9 o más guerreros en reserva, si no un mercado
+            (imposible: 1 punto). Realizad la acción de cada ministro ganado, de arriba abajo. **Anochecer**: replegad los
+            claros ordenados débiles, enviad a la Madriguera todos los guerreros salvo 4 por claro gobernado, puntuad 1 por
+            mercado, coronad al ministro ordenado sin ganar más alto y descartad la orden.
+        rabbit: { label: Conejo, text: *es-duchy }
+        mouse: { label: Ratón, text: *es-duchy }
+        bird:
+          label: Pájaro
+          text: >
+            Como con un palo, pero la excavación apunta al claro con **más edificios y fichas enemigos**, y en el Anochecer la
+            corona va al ministro sin corona **más bajo**.
+    cogwheel-corvids:
+      options:
+        fox:
+          label: Zorro
+          text: &es-corvids >
+            **Alba**: fabricad el objeto de la orden si está disponible. Poned 2 guerreros en cada uno de 2 claros ordenados
+            (primero sin complot, luego con más cuervos). Revelad **todos** los complots boca abajo, puntuando cada vez 1 por
+            complot boca arriba. **Día**: combatid en cada claro ordenado con 2 cuervos o más. Sacad todos los cuervos salvo 2
+            de cada claro ordenado con un complot boca arriba. Conspirad en el claro ordenado con más cuervos y sin complot. La
+            trama se complica: todo claro con 3 cuervos o más y sin complot recibe uno. **Anochecer**: puntuad 1 por
+            extorsión boca arriba y descartad la orden.
+        rabbit: { label: Conejo, text: *es-corvids }
+        mouse: { label: Ratón, text: *es-corvids }
+        bird: { label: Pájaro, text: *es-corvids }

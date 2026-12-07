@@ -125,10 +125,13 @@ setup:
     investigators:
       title: Ermittler
       text: >
-        Jeder Spieler wählt einen **anderen** Ermittler und legt dessen Karte in seinen Spielbereich. Erste
+        Jeder Spieler wählt einen Ermittler (ein Spieler darf zwei steuern, jeder mit eigenem Spielbereich und Deck); alle Ermittler müssen **verschieden** sein. Legt jede Ermittlerkarte in ihren Spielbereich. Erste
         Partie: Nehmt das Päckchen des Ermittlers und sein **Starterdeck** (Listen im Lernheft, jeweils mit einer
         festen Basisschwäche). Eigene Decks: 30 Karten, zu Kampagnenbeginn nur Stufe 0, höchstens 2 Exemplare pro
         Titel, dazu die Pflichtkarten des Ermittlers und eine zufällige Basisschwäche.
+    investigator-limit:
+      title: Zu viele Ermittler
+      text: "Gespielt wird mit **höchstens 4 Ermittlern**. Entfernt Ermittler, bis es 4 oder weniger sind."
     expansion-cards:
       title: Ermittler-Erweiterungen
       text: >
@@ -137,7 +140,7 @@ setup:
       title: Solospiel
       text: >
         Spiele einen einzelnen Ermittler (zum Lernen wird Roland Banks empfohlen) oder steuere **zwei Ermittler**
-        selbst: Alles läuft dann wie in einer Partie mit zwei Ermittlern.
+        selbst, jeden mit eigenem Deck und Spielbereich: Alles läuft dann wie in einer Partie mit zwei Ermittlern.
     trauma:
       title: Traumata
       text: >
@@ -150,7 +153,7 @@ setup:
         Gleichstand und klärt Regelzweifel auf die für die Gruppe schlimmste Weise (die Grimmige Regel).
     decks:
       title: Ermittlerdecks
-      text: Jeder Spieler mischt sein Deck.
+      text: Mischt das Deck jedes Ermittlers.
     tokens:
       title: Markervorrat
       text: Legt Schadens-, Horror-, Hinweis-/Verderben- und Ressourcenmarker für alle erreichbar bereit.
@@ -167,7 +170,7 @@ setup:
       title: Starthand
       text: >
         Jeder Ermittler zieht **5 Karten**. Eine jetzt gezogene Schwäche wird beiseitegelegt und ersetzt. In
-        Spielerreihenfolge darf jeder **einmal einen Mulligan** nehmen: beliebig viele dieser Karten beiseitelegen
+        Spielerreihenfolge darf jeder Ermittler **einmal einen Mulligan** nehmen: beliebig viele dieser Karten beiseitelegen
         und ebenso viele ziehen. Danach jede beiseitegelegte Karte in ihr Deck mischen.
     scenario-setup:
       title: Szenarioaufbau

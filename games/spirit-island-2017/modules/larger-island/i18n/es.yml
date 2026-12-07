@@ -1,0 +1,10 @@
+# Spanish translation of the larger-island module steps.
+steps:
+  extra-board:
+    title: Tablero de Isla adicional
+    text: >
+      Añade **un tablero de Isla más** que Espíritus (hace falta un tablero libre: 4 como máximo con el juego base,
+      6 con Jagged Earth); ningún Espíritu empieza en él. Ajusta la reserva de Plaga según el número de tableros y
+      añade 1 marcador de Miedo por Espíritu. No se colocan piezas de preparación del Adversario en el tablero
+      adicional y, de 1 a 4 Espíritus, recibe menos Invasores iniciales (ver la tabla del reglamento). Dificultad:
+      aproximadamente +2 a dificultad 0, +3 a 3, +4 a 6.

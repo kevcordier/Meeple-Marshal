@@ -34,6 +34,8 @@ cada etapa y apila las 12 cartas restantes boca abajo: **3 de Etapa I** arriba, 
 
 - Cada jugador toma toda la Presencia (13) y los marcadores de efecto de un solo turno de un color.
 - Cada jugador elige un Espíritu: su panel y sus **4 cartas de Poder únicas**, que forman la mano inicial.
+- Un jugador puede jugar varios Espíritus: todo lo que se cuenta «por jugador» (marcadores de Miedo, tableros de
+  isla, puntuación…) se cuenta entonces por Espíritu.
 - Cada Espíritu empieza en un tablero de isla distinto y sigue la preparación impresa en el reverso de su panel;
   esta siempre coloca Presencia en su tablero inicial. Después, los Espíritus pueden actuar en cualquier lugar de
   la Isla.

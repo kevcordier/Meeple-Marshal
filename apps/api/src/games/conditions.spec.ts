@@ -6,6 +6,18 @@ import { SetupService } from '../setup/setup.service.js';
 import { GamesService, undeclaredExpansions } from './games.service.js';
 import { seededLibrary, servedList } from '../../test/served.js';
 
+describe('when.pickCount — number of items an earlier step drew', () => {
+  it('holds within the bounds (included), counts random slots, and treats a skipped step as 0', () => {
+    const cond = { pickCount: { spirits: { min: 2, max: 3 } } };
+    expect(matches(cond, 1, [], { spirits: ['a', null] })).toBe(true);
+    expect(matches(cond, 1, [], { spirits: ['a', 'b', 'c'] })).toBe(true);
+    expect(matches(cond, 1, [], { spirits: ['a'] })).toBe(false);
+    expect(matches(cond, 1, [], { spirits: ['a', 'b', 'c', 'd'] })).toBe(false);
+    expect(matches(cond, 1, [], { spirits: [] })).toBe(false);
+    expect(matches(cond, 1, [], {})).toBe(true); // unknown step: not checked
+  });
+});
+
 describe('when.expansion — single id or list (any of)', () => {
   it('matches a single id only when that expansion is in play', () => {
     expect(matches({ expansion: 'a' }, 2, ['a'])).toBe(true);
@@ -136,8 +148,37 @@ describe('GamesService — expansion ids used by the content are declared in gam
     addGame('empty-list-2020', {
       'setup.yml': 'steps:\n  - { id: tokens, title: Tokens, text: Add tokens., when: { expansion: [] } }\n',
     });
+    const heroes = 'pools:\n  heroes:\n    - { id: h1, name: Hero, tags: [easy] }\nsteps:\n  - { id: hero, title: Hero, text: Pick., choose: { pool: heroes } }\n';
+    addGame('filter-ok-2020', {
+      'setup.yml': heroes + 'filters:\n  - { id: level, pool: heroes, label: Level, options: [{ id: easy, label: Easy }] }\n',
+    });
+    addGame('filter-pool-typo-2020', {
+      'setup.yml': heroes + 'filters:\n  - { id: level, pool: villains, label: Level, options: [{ id: easy, label: Easy }] }\n',
+    });
+    addGame('filter-duplicate-option-2020', {
+      'setup.yml': heroes + 'filters:\n  - { id: level, pool: heroes, label: Level, options: [{ id: easy, label: A }, { id: easy, label: B }] }\n',
+    });
+    addGame('automa-pick-count-2020', {
+      'automa.yml': 'name: Rival\ncards:\n  - { id: c1, title: C1, text: Act., when: { pickCount: { hero: { min: 2 } } } }\n',
+    });
+    addGame('pick-count-ok-2020', {
+      'setup.yml': heroes + '  - { id: big, title: Big, text: Big., when: { pickCount: { hero: { min: 2 } } } }\n',
+    });
+    addGame('pick-count-no-draw-2020', {
+      'setup.yml': heroes + '  - { id: rest, title: Rest, text: Rest. }\n  - { id: big, title: Big, text: Big., when: { pickCount: { rest: { min: 1 } } } }\n',
+    });
+    addGame('pick-count-later-2020', {
+      'setup.yml': 'pools:\n  heroes:\n    - { id: h1, name: Hero }\nsteps:\n  - { id: big, title: Big, text: Big., when: { pickCount: { hero: { min: 1 } } } }\n  - { id: hero, title: Hero, text: Pick., choose: { pool: heroes } }\n',
+    });
     games = new GamesService(dir);
     games.reload();
+  });
+
+  it('loads `pickCount` on an earlier drawing step, and rejects it elsewhere or in an automa card', () => {
+    expect(loaded('pick-count-ok-2020')).toBe(true);
+    expect(loaded('pick-count-no-draw-2020')).toBe(false);
+    expect(loaded('pick-count-later-2020')).toBe(false);
+    expect(loaded('automa-pick-count-2020')).toBe(false);
   });
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -189,5 +230,11 @@ describe('GamesService — expansion ids used by the content are declared in gam
 
   it('rejects an empty list', () => {
     expect(loaded('empty-list-2020')).toBe(false);
+  });
+
+  it('validates setup filters: known pool, distinct option ids', () => {
+    expect(loaded('filter-ok-2020')).toBe(true);
+    expect(loaded('filter-pool-typo-2020')).toBe(false);
+    expect(loaded('filter-duplicate-option-2020')).toBe(false);
   });
 });

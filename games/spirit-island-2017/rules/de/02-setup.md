@@ -34,6 +34,8 @@ und **5 Stufe III** unten.
 
 - Alle nehmen sämtliche Präsenz (13) und Einrundenmarker einer Farbe.
 - Alle wählen einen Geist: seine Tafel und seine **4 einzigartigen Kräftekarten**, die die Starthand bilden.
+- Eine Person darf mehrere Geister spielen: Alles, was „pro Person“ zählt (Furchtmarker, Inseltafeln, Wertung…),
+  zählt dann pro Geist.
 - Jeder Geist beginnt auf einer anderen Inseltafel und folgt dem Aufbau auf der Rückseite seiner Tafel; dabei
   kommt immer Präsenz auf seine Startinseltafel. Danach dürfen Geister überall auf der Insel handeln.
 - Dreht die Tafel um und legt die übrige Präsenz auf jeden gestrichelten Kreis der beiden Präsenzleisten. Die

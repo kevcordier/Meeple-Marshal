@@ -9,7 +9,13 @@
 	 * they just played (and the option they chose), the app shows the automa's reaction and rolls its dice.
 	 * The parent keeps `run` (saved with the game session), so a reload shows the last reaction again.
 	 */
-	let { reactions, dice, run = $bindable() }: { reactions: AutomaReaction[]; dice: AutomaDie[]; run?: ReactionRun } = $props();
+	let {
+		reactions,
+		dice,
+		prompt,
+		optionPrompt,
+		run = $bindable(),
+	}: { reactions: AutomaReaction[]; dice: AutomaDie[]; prompt?: string; optionPrompt?: string; run?: ReactionRun } = $props();
 
 	/** Reaction picked whose option is still to choose */
 	let picking = $state<AutomaReaction>();
@@ -51,7 +57,7 @@
 	{/if}
 
 	{#if picking}
-		<p><strong>{t('solo.playedOption', { card: picking.title })}</strong></p>
+		<p><strong>{optionPrompt?.replaceAll('{card}', picking.title) ?? t('solo.playedOption', { card: picking.title })}</strong></p>
 		<div class="row wrap">
 			{#each picking.options ?? [] as o (o.id)}
 				<button onclick={() => resolve(picking!, o.id)}>{o.label}</button>
@@ -59,7 +65,7 @@
 			<button class="ghost" onclick={() => (picking = undefined)}>{t('solo.cancel')}</button>
 		</div>
 	{:else}
-		<p>{t('solo.playedCard')}</p>
+		<p>{prompt ?? t('solo.playedCard')}</p>
 		<div class="row wrap">
 			{#each reactions as r (r.id)}
 				<button class="ghost" onclick={() => pick(r)}>{r.title}</button>

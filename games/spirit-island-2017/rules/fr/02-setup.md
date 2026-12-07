@@ -36,6 +36,8 @@ au milieu et **5 de niveau III** en bas.
 
 - Chaque joueur prend tous les marqueurs Présence (13) et les marqueurs d'effet temporaire d'une couleur.
 - Chaque joueur choisit un Esprit : son panneau et ses **4 cartes Pouvoir uniques**, qui forment sa main de départ.
+- Un joueur peut jouer plusieurs Esprits : tout ce qui se compte « par joueur » (marqueurs Peur, plateaux Île,
+  score…) se compte alors par Esprit.
 - Chaque Esprit commence sur un plateau Île différent et suit la mise en place imprimée au dos de son panneau ;
   celle-ci place toujours de la Présence sur son plateau de départ. Ensuite, les Esprits peuvent agir n'importe où
   sur l'Île.

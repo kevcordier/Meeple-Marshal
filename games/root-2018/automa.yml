@@ -1,0 +1,226 @@
+# Clockwork bots (Law of Rootbotics, The Clockwork Expansion 1 and 2). A bot's turn depends on its order card:
+# a card revealed from the shared deck (or, for some bots, a card from their own piles). Pick the bot, then the
+# order suit, and follow the summary. Difficulty and trait cards modify these rules: see them in front of the bot.
+name: Clockwork bots
+players: { max: 3 }
+intro: >
+  On each bot's turn, reveal its order card, then pick the bot and the suit of its order. Bots craft an available
+  item shown on the order card for **1 point**, without crafting pieces. When a choice remains, they target the
+  clearing of **highest priority** (marker 1 first) and the player of highest setup priority. Apply the bot's
+  difficulty and traits on top.
+prompt: Which bot is taking its turn?
+optionPrompt: "What is the suit of the {card}'s order?"
+reactions:
+  - id: mechanical-marquise
+    title: Mechanical Marquise 2.0
+    expansion: root-the-clockwork-expansion-2020
+    options:
+      - id: fox
+        label: Fox
+        text: &marquise >
+          **Birdsong**: reveal the order, craft its item if available. **Daylight**: battle in each ordered clearing
+          (defender: most pieces, then most points). Recruit **4 warriors** spread evenly in ordered clearings you
+          rule. Build a **sawmill** (fox), **workshop** (rabbit) or **recruiter** (mouse) in the ruled clearing with
+          the most cat warriors. Move all but 3 warriors from each ordered clearing to the adjacent clearing with the
+          most enemy pieces. If you built nothing and have 5 or fewer buildings, discard the order, reveal a new one
+          (no craft) and redo Daylight. **Evening**: score the rightmost empty space of the ordered Buildings track,
+          then discard the order.
+      - id: rabbit
+        label: Rabbit
+        text: *marquise
+      - id: mouse
+        label: Mouse
+        text: *marquise
+      - id: bird
+        label: Bird
+        text: >
+          **Escalated Daylight**: battle in **every** clearing (defender: most pieces, then most points). Place
+          2 warriors in each of the 2 lowest-priority clearings you rule. Build the type with the most pieces on the
+          map (ties: sawmill, then recruiter) in the ruled clearing with the most cat warriors. Move all but 3 warriors
+          from every clearing to the adjacent clearing with the most enemy pieces, then battle where you moved.
+          **Evening**: score the Buildings track worth the most, then discard the order.
+
+  - id: electric-eyrie
+    title: Electric Eyrie
+    expansion: root-the-clockwork-expansion-2020
+    options:
+      - id: fox
+        label: Fox
+        text: &eyrie >
+          **Birdsong**: craft the order's item if available, then add the order to the Decree column of **its suit**.
+          With no roost on the map, place a roost and 4 warriors in the highest-priority ordered clearing.
+          **Daylight**: for each non-empty column, left to right: recruit (as many warriors as cards, at a matching
+          roost), then move the same way (from the ruled matching clearing with the most birds to an adjacent clearing
+          without roost, leaving enough to rule), then battle (in a matching clearing; the defender is the player
+          with the most buildings; the largest column deals +1 hit). Then build a roost in a ruled clearing without
+          one, or fall into **turmoil** (lose 1 point per bird card on the Decree, discard all but the Viziers).
+          **Evening**: score the Roosts track.
+      - id: rabbit
+        label: Rabbit
+        text: *eyrie
+      - id: mouse
+        label: Mouse
+        text: *eyrie
+      - id: bird
+        label: Bird
+        text: *eyrie
+
+  - id: automated-alliance
+    title: Automated Alliance
+    expansion: root-the-clockwork-expansion-2020
+    options:
+      - id: fox
+        label: Fox
+        text: &alliance >
+          **Birdsong**: craft the order's item if available. If the ordered base is off the map, **revolt** in the
+          ordered sympathetic clearing with the most enemy pieces: remove them all and place that base. If no revolt
+          happened, spread sympathy twice (0–4 tokens on the map) or once (5+). **Daylight**: spread sympathy to an
+          ordered unsympathetic clearing adjacent to sympathy with the fewest enemy warriors (no such clearing: the
+          one with the fewest enemy pieces; cannot spread: score 5). **Evening**: in each base clearing with 3+
+          warriors, remove them and spread sympathy; place 1 warrior at each base; discard the order.
+      - id: rabbit
+        label: Rabbit
+        text: *alliance
+      - id: mouse
+        label: Mouse
+        text: *alliance
+      - id: bird
+        label: Bird
+        text: >
+          **Birdsong**: craft the order's item if available. No revolt: spread sympathy twice (0–4 tokens on the map) or
+          once (5+). **Daylight**: spread sympathy once (any suit), then **surprise revolt** in the sympathetic clearing
+          with the most enemy pieces matching a base still on the board. **Evening**: in each base clearing with
+          3+ warriors, remove them and spread sympathy; place 1 warrior at each base; discard the order.
+
+  - id: vagabot
+    title: Vagabot
+    expansion: root-the-clockwork-expansion-2020
+    options:
+      - id: fox
+        label: Fox
+        text: >
+          **Birdsong**: craft the order's item if available; with 2 or fewer undamaged items, slip to a random adjacent
+          forest and skip to Evening. **Daylight**: **explore, battle, special**. Each action exhausts items; move
+          to the nearest clearing where it is possible (1 item per move). **Evening**: refresh 4 items (6 if none damaged),
+          repair (all in a forest, else 1), discard the order.
+      - id: rabbit
+        label: Rabbit
+        text: >
+          **Birdsong**: craft the order's item if available; with 2 or fewer undamaged items, slip to a random adjacent
+          forest and skip to Evening. **Daylight**: **battle, repair, special**. Each action exhausts items; move to
+          the nearest clearing where it is possible (1 item per move). **Evening**: refresh 4 items (6 if none damaged),
+          repair (all in a forest, else 1), discard the order.
+      - id: mouse
+        label: Mouse
+        text: >
+          **Birdsong**: craft the order's item if available; with 2 or fewer undamaged items, slip to a random adjacent
+          forest and skip to Evening. **Daylight**: **quest, aid, battle, repair**. Each action exhausts items; move
+          to the nearest clearing where it is possible (1 item per move). **Evening**: refresh 4 items (6 if none
+          damaged), repair (all in a forest, else 1), discard the order.
+      - id: bird
+        label: Bird
+        text: >
+          **Birdsong**: craft the order's item if available; with 2 or fewer undamaged items, slip to a random adjacent
+          forest and skip to Evening. **Daylight**: **explore, quest, aid, battle**. Each action exhausts items; move
+          to the nearest clearing where it is possible (1 item per move). **Evening**: refresh 4 items (6 if none
+          damaged), repair (all in a forest, else 1), discard the order.
+
+  - id: logical-lizards
+    title: Logical Lizards
+    expansion: root-the-clockwork-expansion-2-2022
+    options:
+      - id: fox
+        label: Fox
+        text: &lizards >
+          The order is the most common suit in the Lost Souls (tie: bird). **Birdsong**: while you have acolytes, move the
+          Conspiracy marker one space right and perform it in ordered clearings (convert a warrior, crusade with 2+ lizards,
+          or sanctify a building; target the player with the most points), removing an acolyte each time it works.
+          **Daylight**: reveal the top 4 Lost Souls one by one: a suit places a warrior in a matching clearing, then a
+          garden if you rule it; a bird moves a lizard from the biggest group to the Acolytes. **Evening**: score the
+          ordered Gardens track, discard the Lost Souls, put the revealed cards back on it, then reveal the top deck card,
+          craft it if possible and add it on top of the Lost Souls.
+      - id: rabbit
+        label: Rabbit
+        text: *lizards
+      - id: mouse
+        label: Mouse
+        text: *lizards
+      - id: bird
+        label: Bird
+        text: *lizards
+
+  - id: riverfolk-robots
+    title: Riverfolk Robots
+    expansion: root-the-clockwork-expansion-2-2022
+    options:
+      - id: fox
+        label: Fox
+        text: &riverfolk >
+          **Birdsong**: refill the Market to 5 cards, craft the first new card with an available item, the order is the
+          rightmost Market card. **Daylight**: place a trade post and a warrior in an ordered clearing without one. Place
+          1 warrior in each ordered clearing. Check protectionism (empty Payments: shield; empty supply: sword); if so,
+          score 1 and place 2 warriors where you have pieces and the most enemies. Shield: battle everywhere and skip to
+          Evening; sword: battle in each ordered clearing. **Evening**: score 1 per warrior of the top payer and return
+          them; with protectionism, move all but 2 warriors per clearing to Payments; discard the leftmost Market card
+          (twice with shield).
+      - id: rabbit
+        label: Rabbit
+        text: *riverfolk
+      - id: mouse
+        label: Mouse
+        text: *riverfolk
+      - id: bird
+        label: Bird
+        text: >
+          As for a suit, except that the trade post may go in any clearing and **recruit places 1 warrior in each
+          clearing on the river**. Shield: battle everywhere and skip to Evening; sword: battle in each clearing.
+          **Evening**: score 1 per warrior of the top payer and return them; with protectionism, move all but 2 warriors
+          per clearing to Payments; discard the leftmost Market card (twice with shield).
+
+  - id: drillbit-duchy
+    title: Drillbit Duchy
+    expansion: root-the-clockwork-expansion-2-2022
+    options:
+      - id: fox
+        label: Fox
+        text: &duchy >
+          **Birdsong**: craft the order's item if available; place 2 warriors (+1 per mole icon showing) in the Burrow.
+          **Daylight**: with 4+ in the Burrow, dig a tunnel in an ordered clearing without tunnel or Duchy building
+          (most empty slots, then fewest warriors) and move 4 warriors there. Battle in each ordered clearing. Build in
+          the ruled clearing with the most moles: a citadel with 9+ warriors in supply, else a market (cannot: score 1).
+          Take each swayed minister's action, top to bottom. **Evening**: rally weak ordered clearings, send all but
+          4 warriors per ruled clearing to the Burrow, score 1 per market, crown the topmost unswayed ordered minister,
+          discard the order.
+      - id: rabbit
+        label: Rabbit
+        text: *duchy
+      - id: mouse
+        label: Mouse
+        text: *duchy
+      - id: bird
+        label: Bird
+        text: >
+          As for a suit, but the dig targets the clearing with the **most enemy buildings and tokens**, and in Evening
+          the crown goes on the **bottommost** minister without one.
+
+  - id: cogwheel-corvids
+    title: Cogwheel Corvids
+    expansion: root-the-clockwork-expansion-2-2022
+    options:
+      - id: fox
+        label: Fox
+        text: &corvids >
+          **Birdsong**: craft the order's item if available. Place 2 warriors in each of 2 ordered clearings (no plot
+          first, then most crows). Flip **every** face-down plot, scoring 1 per face-up plot each time. **Daylight**:
+          battle in each ordered clearing with 2+ crows. Move all but 2 crows out of each ordered clearing with a face-up
+          plot. Plot in the ordered clearing with the most crows and no plot. The Plot Thickens: any clearing with 3+ crows
+          and no plot gets one. **Evening**: score 1 per face-up extortion, discard the order.
+      - id: rabbit
+        label: Rabbit
+        text: *corvids
+      - id: mouse
+        label: Mouse
+        text: *corvids
+      - id: bird
+        label: Bird
+        text: *corvids

@@ -5,8 +5,8 @@ categories:
   - { id: victory, label: Victory bonus, hint: "10 if the Spirits won, 0 otherwise" }
   - { id: difficulty, label: Difficulty, hint: "Victory: 5 × difficulty. Defeat: 2 × difficulty (adversary level + scenario)" }
   - { id: invader-cards, label: Invader cards, hint: "Victory: 2 per card left in the Invader deck. Defeat: 1 per card no longer in the deck (discard and face up)" }
-  - { id: dahan, label: Dahan, hint: "+1 per full group of living Dahan equal to the number of players (Dahan ÷ players, rounded down)" }
-  - { id: blight, label: Blight, multiplier: -1, hint: "Blight on the Island ÷ number of players, rounded down: -1 point each" }
+  - { id: dahan, label: Dahan, hint: "+1 per full group of living Dahan equal to the number of Spirits (Dahan ÷ Spirits, rounded down)" }
+  - { id: blight, label: Blight, multiplier: -1, hint: "Blight on the Island ÷ number of Spirits, rounded down: -1 point each" }
 tiebreakRule: >
   Spirit Island is cooperative: everyone shares the same result and score, there is no tie to break.
 lowestWins: false

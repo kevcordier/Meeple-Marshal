@@ -1,0 +1,141 @@
+# Game aids shown on the "Play" page. Root has no rounds: turns go clockwise until someone wins.
+rotateFirstPlayer: false
+
+turn:
+  - id: birdsong
+    title: Birdsong
+    text: Start-of-turn upkeep, as listed on your faction board (gather resources, set up your turn).
+  - id: daylight
+    title: Daylight
+    text: Your main actions, as listed on your faction board. You may craft cards using your crafting pieces.
+  - id: evening
+    title: Evening
+    text: >
+      End-of-turn steps of your faction, then draw **1 card** plus 1 per uncovered draw bonus and discard down to
+      **5 cards** (most factions).
+  - id: win
+    title: Victory check
+    text: >
+      Reaching **30 victory points** wins at once. An activated dominance card wins at the start of your Birdsong if
+      its condition is met.
+
+actions:
+  - id: rule
+    title: Rule
+    tag: Basics
+    text: >
+      You rule a clearing with the most **warriors + buildings** there (tokens and pawns don't count). A tie means no
+      one rules it.
+  - id: move
+    title: Move
+    tag: Basics
+    text: Move any number of your warriors along one path. You must rule the origin **or** the destination.
+  - id: battle
+    title: Battle
+    tag: Basics
+    text: >
+      In a clearing with your warriors, pick a defender. The defender may **ambush** with a matching card (2 hits,
+      the attacker may foil with another). Roll both dice: the attacker deals the **higher**, the defender the
+      **lower**, each capped by their warriors there. +1 hit if the defender has no warriors (defenseless). Warriors
+      are removed before buildings and tokens. Each enemy building or token removed = **1 point**.
+  - id: craft
+    title: Craft
+    tag: Basics
+    text: >
+      Activate crafting pieces whose clearings match the card's cost (each once per turn). Items come from the
+      supply and score the points shown; persistent effects stay in front of you. Birds are wild.
+  - id: dominance
+    title: Dominance
+    tag: Basics
+    text: >
+      With **10+ points**, play a dominance card in Daylight and leave the score track. Win at the start of your
+      Birdsong by ruling **3 clearings** of its suit (bird: **2 opposite corners**). A Vagabond forms a coalition
+      with the lowest-scoring player instead (4+ players). A spent dominance card can be bought back with a matching card.
+    when: { players: { min: 3 } }
+  - id: marquise
+    title: Marquise de Cat
+    tag: Faction
+    text: >
+      **Birdsong**: 1 wood at each sawmill. **Daylight**: craft with workshops, then 3 actions (+1 per bird card
+      spent): battle, march (2 moves), recruit (once), build (pay wood through ruled clearings, score the uncovered
+      space), overwork (card → 1 wood at a matching sawmill). **Evening**: draw and discard.
+  - id: eyrie
+    title: Eyrie Dynasties
+    tag: Faction
+    text: >
+      **Birdsong**: draw if no cards; add 1–2 cards to the Decree (one bird max); new roost if none. **Daylight**:
+      craft with roosts, then resolve the whole Decree left to right (recruit, move, battle, build). Failing any
+      action = **turmoil**. **Evening**: score the Roosts track, draw and discard.
+  - id: alliance
+    title: Woodland Alliance
+    tag: Faction
+    text: >
+      **Birdsong**: revolt (2 matching supporters) and spread sympathy. **Daylight**: craft with sympathy, mobilize
+      (card → supporter), train (card matching a base → officer). **Evening**: one military operation per officer
+      (move, battle, recruit, organize), draw and discard. Outrage when others enter or clear sympathy.
+  - id: vagabond
+    title: Vagabond
+    tag: Faction
+    text: >
+      **Birdsong**: refresh 3 items (+2 per tea), slip once. **Daylight**: exhaust items to move, battle, strike,
+      explore, aid, quest, craft, repair or use your special action. **Evening**: repair all in a forest, draw (+1 per
+      coins), discard to 5, check item capacity.
+  - id: lizard-cult
+    title: Lizard Cult
+    tag: Faction
+    text: >
+      **Birdsong**: adjust the Outcast, discard Lost Souls, spend acolytes on conspiracies (crusade, convert,
+      sanctify). **Daylight**: reveal cards for rituals (build, recruit, score, sacrifice with a bird). **Evening**:
+      take back revealed cards, craft with Outcast gardens, draw and discard.
+    when: { expansion: root-the-riverfolk-expansion-2018 }
+  - id: riverfolk
+    title: Riverfolk Company
+    tag: Faction
+    text: >
+      **Birdsong**: protectionism, dividends (1 point per 2 funds if any trade post), gather funds. **Daylight**:
+      commit or spend funds to move, battle, craft, draw, recruit or set up a trade post. **Evening**: discard to 5,
+      set service prices.
+    when: { expansion: root-the-riverfolk-expansion-2018 }
+  - id: duchy
+    title: Underground Duchy
+    tag: Faction
+    text: >
+      **Birdsong**: warriors into the Burrow. **Daylight**: 2 assembly actions (build, recruit, move, battle, dig),
+      each swayed minister's action, then sway one minister. **Evening**: take back revealed cards, craft with
+      citadels and markets, draw and discard.
+    when: { expansion: root-the-underworld-expansion-2020 }
+  - id: corvids
+    title: Corvid Conspiracy
+    tag: Faction
+    text: >
+      **Birdsong**: craft with plots, flip plots, recruit once. **Daylight**: 3 actions (move, plot, battle, trick).
+      **Evening**: exert (one more action instead of drawing), draw and discard.
+    when: { expansion: root-the-underworld-expansion-2020 }
+  - id: hundreds
+    title: Lord of the Hundreds
+    tag: Faction
+    text: >
+      **Birdsong**: raze with mobs, recruit, anoint, choose a new mood. **Daylight**: craft with strongholds, Command
+      actions (move, battle, build), Prowess times advance the warlord. **Evening**: incite mobs, oppress, draw and discard.
+    when: { expansion: root-the-marauder-expansion-2022 }
+  - id: keepers
+    title: Keepers in Iron
+    tag: Faction
+    text: >
+      **Birdsong**: encamp, decamp, recruit at waystations. **Daylight**: craft with waystations, act with the
+      Retinue (move; battle then delve; move or recover). **Evening**: live off the land, gather Retinue, draw and discard.
+    when: { expansion: root-the-marauder-expansion-2022 }
+  - id: hirelings
+    title: Hirelings
+    tag: Variant
+    text: >
+      Reaching 4, 8 or 12 points first gains a hireling at the end of your turn: roll for control markers (only the gold
+      pips if you lead). At each end of turn, remove one marker; with none left, give the hireling to another player.
+    when: { expansion: root-the-marauder-expansion-2022 }
+  - id: bots
+    title: Clockwork bots
+    tag: Variant
+    text: >
+      Each bot turn, reveal its order card and follow its board (see the bot panel). Bots craft without crafting pieces
+      for 1 point, never play dominance cards, and cannot be ambushed. Giving a bot a card scores it 1 point.
+    when: { expansion: [root-the-clockwork-expansion-2020, root-the-clockwork-expansion-2-2022] }

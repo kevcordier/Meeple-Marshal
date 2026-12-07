@@ -1,0 +1,10 @@
+# Root has no score pad: the game ends as soon as someone reaches 30 victory points on the score track or
+# fulfils an activated dominance card. These categories record how the game ended.
+categories:
+  - { id: victory, label: Victory, hint: "1 if you won (30 points, your dominance card, or a Vagabond coalition with the winner), 0 otherwise" }
+  - { id: vp, label: Victory points, hint: "Your position on the score track when the game ended (0 if you activated a dominance card)" }
+tiebreakers: [victory, vp]
+tiebreakRule: >
+  If several players reach **30 points at the same time**, the one closest in clockwise order to the player whose
+  turn it is wins (that player included). A Vagabond in a **coalition** wins together with their partner.
+lowestWins: false

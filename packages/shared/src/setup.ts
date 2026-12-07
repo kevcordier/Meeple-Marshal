@@ -1,4 +1,4 @@
-import type { AutomaChoice, Condition, SetupChoice } from './game.js';
+import type { AutomaChoice, Condition, PoolItem, SetupChoice, SetupFilter } from './game.js';
 
 /**
  * Setup rules shared by the API (draw) and the front end (choice form),
@@ -32,6 +32,11 @@ export function matches(
     if (!known.length && got.length) continue; // slots left to chance
     if (!known.some((id) => ids.includes(id))) return false;
   }
+  for (const [step, { min, max }] of Object.entries(cond.pickCount ?? {})) {
+    const got = picks?.[step];
+    if (got === undefined) continue;
+    if ((min !== undefined && got.length < min) || (max !== undefined && got.length > max)) return false;
+  }
   return true;
 }
 
@@ -54,9 +59,40 @@ export const excludedExpansions = (cond: Condition | undefined): string[] =>
 export const available = (item: { expansion?: string }, expansions: string[]) =>
   !item.expansion || expansions.includes(item.expansion);
 
+/**
+ * Can this item of `pool` be drawn at random with these filter selections (filter id → option ids kept)?
+ * An empty or absent selection does not filter; an item tagged with none of a filter's options always stays.
+ */
+export const passesFilters = (
+  item: PoolItem,
+  pool: string,
+  filters: SetupFilter[] | undefined,
+  selected: Record<string, string[]> | undefined,
+) =>
+  (filters ?? []).every((f) => {
+    const keep = selected?.[f.id];
+    if (f.pool !== pool || !keep?.length) return true;
+    const tags = (item.tags ?? []).filter((t) => f.options.some((o) => o.id === t));
+    return !tags.length || tags.some((t) => keep.includes(t));
+  });
+
+/** Does any pool item carry a difficulty (fixed or per level)? */
+export const hasDifficulty = (pools: Record<string, PoolItem[]>) =>
+  Object.values(pools).some((items) => items.some((i) => i.difficulty !== undefined || i.levels));
+
+/** Difficulty of a resolved pick: its level's, else its fixed one, else 0 */
+export const pickDifficulty = (pick: PoolItem) =>
+  (pick.levels && pick.level !== undefined ? pick.levels[pick.level] : pick.difficulty) ?? 0;
+
+/** Items each player takes on a `perPlayer` step: the wanted count, kept between `perPlayer` and `maxPerPlayer` */
+export const playerCounts = (choose: SetupChoice, players: number, counts: number[] = []) => {
+  const min = choose.perPlayer ?? 1;
+  return Array.from({ length: players }, (_, p) => Math.min(Math.max(counts[p] ?? min, min), choose.maxPerPlayer ?? min));
+};
+
 /** Number of items to draw for a `choose` step (perPlayer takes precedence over count). */
-export const choiceSlots = (choose: SetupChoice, players: number) =>
-  choose.perPlayer ? choose.perPlayer * players : (choose.count ?? 1);
+export const choiceSlots = (choose: SetupChoice, players: number, counts?: number[]) =>
+  choose.perPlayer ? playerCounts(choose, players, counts).reduce((a, b) => a + b, 0) : (choose.count ?? 1);
 
 /**
  * Can this automa be played with `players` human players and these expansions? (`automa.yml` → `players`, absent = any

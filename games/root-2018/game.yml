@@ -1,0 +1,27 @@
+name: Root
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 237182
+players: { min: 1, max: 6 }   # base game 2–4; up to 6 with Riverfolk / Underworld / Marauder; 1 human against Clockwork bots
+duration: { min: 60, max: 90 }
+age: 14
+solo: true           # only with the Clockwork bots (The Clockwork Expansion 1 and 2)
+complexity: hard     # BGG weight 3.84
+melodiceUrl: https://melodice.org/playlist/root-2018/
+website: https://ledergames.com/products/root-a-game-of-woodland-might-and-right
+description: >
+  An asymmetric war game in the Woodland: the industrious Marquise de Cat, the proud Eyrie Dynasties,
+  the rebel Woodland Alliance and the wandering Vagabond each fight for control with their own rules,
+  actions and way of scoring. First to 30 victory points wins.
+  By Cole Wehrle (Leder Games, 2018).
+# Facts from the BGG XML API (thing 237182): credits, year, expansions. Publishers: original publisher only.
+released: 2018
+designers: [Cole Wehrle]
+artists: [Kyle Ferrin]
+publishers: [Leder Games]
+tags: [wargame, area-control, strategy, fantasy, animals, hand-management, negotiation, solo]
+expansions:
+  - { slug: root-the-riverfolk-expansion-2018, name: The Riverfolk Expansion, bggId: 241386 }
+  - { slug: root-the-underworld-expansion-2020, name: The Underworld Expansion, bggId: 272637 }
+  - { slug: root-the-marauder-expansion-2022, name: The Marauder Expansion, bggId: 330149 }
+  - { slug: root-the-clockwork-expansion-2020, name: The Clockwork Expansion, bggId: 287220 }
+  - { slug: root-the-clockwork-expansion-2-2022, name: The Clockwork Expansion 2, bggId: 334483 }

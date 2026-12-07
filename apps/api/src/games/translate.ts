@@ -52,6 +52,19 @@ export function applyTranslation(base: GameTexts, tr: TranslationYml, file: stri
       ),
       steps: base.setup.steps.map((step) => ({ ...step, ...tr.setup?.steps?.[step.id] })),
     };
+    if (base.setup.filters) {
+      const filters = tr.setup?.filters;
+      checkIds(`${file} setup.filters`, base.setup.filters.map((f) => f.id), filters, warnings);
+      texts.setup.filters = base.setup.filters.map((f) => {
+        const t = filters?.[f.id];
+        checkIds(`${file} setup.filters.${f.id}.options`, f.options.map((o) => o.id), t?.options, warnings);
+        return {
+          ...f,
+          label: t?.label ?? f.label,
+          options: f.options.map((o) => ({ ...o, label: t?.options?.[o.id] ?? o.label })),
+        };
+      });
+    }
   }
 
   if (base.score) {
@@ -99,6 +112,9 @@ export function translateAutoma(base: AutomaDef, tr: AutomaTexts | undefined, wh
     ...base,
     name: tr.name ?? base.name,
     intro: tr.intro ?? base.intro,
+    // the app's own (translated) question applies when the automa has none
+    ...(base.prompt && { prompt: tr.prompt ?? base.prompt }),
+    ...(base.optionPrompt && { optionPrompt: tr.optionPrompt ?? base.optionPrompt }),
     cards: base.cards.map((c) => {
       const { variants, ...t } = cards?.[c.id] ?? {};
       const title = t.title ?? c.title;

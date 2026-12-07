@@ -2,7 +2,7 @@
 
 ## Game setup
 
-1. **Investigators**: each player chooses a different investigator and places its card in their play area.
+1. **Investigators**: each player chooses an investigator (or two, each with its own play area), all different, and places its card in its play area.
 2. **Trauma** (campaign): each investigator takes 1 damage per physical trauma and 1 horror per mental trauma.
 3. **Lead investigator**: choose one; they take the token and the Campaign Guide.
 4. **Decks**: assemble and shuffle each investigator deck.
@@ -11,8 +11,8 @@
    Hard or Expert); return the others to the box. In a campaign, keep the bag as it was at the end of the
    previous scenario.
 7. **Resources**: each investigator takes 5 resources.
-8. **Opening hands**: each player draws 5 cards. Weaknesses drawn now are set aside and replaced. In player
-   order, each player may mulligan once: set aside any of these cards and draw as many. Then shuffle all
+8. **Opening hands**: each investigator draws 5 cards. Weaknesses drawn now are set aside and replaced. In player
+   order, each investigator may mulligan once: set aside any of these cards and draw as many. Then shuffle all
    set-aside cards back into their decks.
 9. **Scenario**: read the introduction in the Campaign Guide and follow the scenario setup: gather the listed
    encounter sets, put the starting locations into play, set aside the listed cards, place the mini-cards at
@@ -30,7 +30,7 @@ The investigators start in the Study, the only location in play.
 
 ## Building a deck
 
-- Exactly one investigator card per player.
+- Exactly one investigator card per deck.
 - The deck size shown on the back of the investigator (30 cards for the core set investigators), not counting
   weaknesses, investigator-specific cards and scenario cards.
 - Cards chosen according to the investigator's deckbuilding options and requirements.

@@ -204,3 +204,124 @@ describe('SetupService (Dune: Imperium – Uprising, expansion content as option
     expect(rules.some((x) => !x.module && /rise of ix/i.test(x.title))).toBe(false);
   });
 });
+
+describe('SetupService — setup filters (Spirit Island spirit complexity)', () => {
+  const games = new GamesService();
+  games.reload();
+  const setup = new SetupService(games, seededLibrary(games));
+  const slug = 'spirit-island-2017';
+  const je = ['spirit-island-jagged-earth-2020'];
+  const spirits = async (req: Parameters<SetupService['resolve']>[1]) =>
+    (await setup.resolve(slug, req)).steps.find((s) => s.id === 'spirits')!.picks!;
+  const tag = (id: string) => games.get(slug).setup!.pools.spirits.find((i) => i.id === id)!.tags;
+
+  it('only draws spirits tagged with a selected option', async () => {
+    for (const seed of [1, 2, 3]) {
+      const picks = await spirits({ players: 4, expansions: je, seed, filters: { 'spirit-complexity': ['low'] } });
+      expect(picks.every((p) => p.tags?.includes('low'))).toBe(true);
+    }
+  });
+
+  it('treats an empty selection as no filter', async () => {
+    const a = await spirits({ players: 3, expansions: je, seed: 9, filters: { 'spirit-complexity': [] } });
+    const b = await spirits({ players: 3, expansions: je, seed: 9 });
+    expect(a).toEqual(b);
+  });
+
+  it('lets explicit choices bypass the filter', async () => {
+    const picks = await spirits({
+      players: 2,
+      expansions: je,
+      seed: 4,
+      choices: { spirits: ['starlight-seeks-its-form', null] },
+      filters: { 'spirit-complexity': ['low'] },
+    });
+    expect(picks[0].id).toBe('starlight-seeks-its-form');
+    expect(tag(picks[1].id)).toEqual(['low']);
+  });
+
+  it('lets a player take several spirits (`maxPerPlayer`), grouped by player', async () => {
+    const r = await setup.resolve(slug, { players: 2, seed: 5, counts: { spirits: [2, 9] }, choices: { spirits: [null, 'river-surges-in-sunlight'] } });
+    const step = r.steps.find((s) => s.id === 'spirits')!;
+    // 9 is capped at maxPerPlayer (2)
+    expect(step.picksByPlayer!.map((p) => p.length)).toEqual([2, 2]);
+    expect(step.picksByPlayer![0][1].id).toBe('river-surges-in-sunlight');
+    expect(new Set(step.picks!.map((p) => p.id)).size).toBe(4);
+  });
+
+  it('counts Spirits, not players, for the solo and 5-6 Spirits steps (`pickCount`)', async () => {
+    const ids = async (players: number, counts: number[]) =>
+      (await setup.resolve(slug, { players, expansions: je, seed: 1, counts: { spirits: counts } })).steps.map((s) => s.id);
+    expect(await ids(1, [1])).toContain('solo');
+    expect(await ids(1, [2])).not.toContain('solo');
+    expect(await ids(3, [2, 2, 1])).toContain('large-island');
+    expect(await ids(4, [1, 1, 1, 1])).not.toContain('large-island');
+  });
+
+  it('rejects a filtered pool too small for the draw', async () => {
+    await expect(spirits({ players: 4, expansions: je, filters: { 'spirit-complexity': ['very-high'] } })).rejects.toMatchObject({ key: 'poolTooSmall' });
+  });
+
+  it('keeps items with none of the filter options drawable', async () => {
+    // This suite's own GamesService: strip one spirit's tags (in-memory only)
+    const starlight = games.get(slug).setup!.pools.spirits.find((i) => i.id === 'starlight-seeks-its-form')!;
+    starlight.tags = undefined;
+    // Very high in Jagged Earth: Fractured Days (tagged) + Starlight (now untagged)
+    const picks = await spirits({ players: 2, expansions: je, filters: { 'spirit-complexity': ['very-high'] } });
+    expect(picks.map((p) => p.id).sort()).toEqual(['fractured-days-split-the-sky', 'starlight-seeks-its-form']);
+  });
+});
+
+describe('SetupService — difficulty (Spirit Island adversary levels)', () => {
+  const games = new GamesService();
+  games.reload();
+  const setup = new SetupService(games, seededLibrary(games));
+  const slug = 'spirit-island-2017';
+  const picks = (r: { steps: { picks?: { id: string; level?: number; levels?: number[]; difficulty?: number }[] }[] }) =>
+    r.steps.flatMap((s) => s.picks ?? []);
+
+  it('draws a level for an item with levels and reports the total difficulty', async () => {
+    const r = await setup.resolve(slug, { players: 2, seed: 11, choices: { adversary: ['england'] } });
+    const england = picks(r).find((p) => p.id === 'england')!;
+    expect(england.level).toBeGreaterThanOrEqual(0);
+    expect(england.level).toBeLessThanOrEqual(6);
+    const total = picks(r).reduce((sum, p) => sum + ((p.levels ? p.levels[p.level!] : p.difficulty) ?? 0), 0);
+    expect(r.difficulty).toBe(total);
+  });
+
+  it('redraws until the total fits the range, keeping explicit choices', async () => {
+    for (const seed of [1, 2, 3]) {
+      const r = await setup.resolve(slug, { players: 2, seed, choices: { adversary: ['sweden'] }, difficulty: { min: 6, max: 7 } });
+      expect(r.difficulty).toBeGreaterThanOrEqual(6);
+      expect(r.difficulty).toBeLessThanOrEqual(7);
+      expect(picks(r).find((p) => p.id === 'sweden')).toBeDefined();
+    }
+  });
+
+  it('is reproducible with the same seed and range', async () => {
+    const req = { players: 3, seed: 5, difficulty: { min: 4, max: 8 } };
+    expect(await setup.resolve(slug, req)).toEqual(await setup.resolve(slug, req));
+  });
+
+  it('rejects a range no setup can reach', async () => {
+    await expect(setup.resolve(slug, { players: 2, difficulty: { min: 30, max: 32 } })).rejects.toMatchObject({ key: 'difficultyOutOfRange' });
+  });
+
+  it('reports no difficulty for a game without difficulties, and ignores the range there', async () => {
+    const r = await setup.resolve('lost-ruins-of-arnak-2020', { players: 2, difficulty: { min: 30 } });
+    expect(r.difficulty).toBeUndefined();
+  });
+});
+
+describe('SetupService — investigator limit (Arkham Horror LCG revised core set)', () => {
+  const games = new GamesService();
+  games.reload();
+  const setup = new SetupService(games, seededLibrary(games));
+  const ids = async (players: number, counts: number[]) =>
+    (await setup.resolve('arkham-horror-the-card-game-revised-core-set-2021', { players, seed: 1, counts: { investigators: counts } })).steps.map((s) => s.id);
+
+  it('warns past 4 investigators, counting a player with two', async () => {
+    expect(await ids(4, [1, 1, 1, 1])).not.toContain('investigator-limit');
+    expect(await ids(3, [2, 2, 1])).toContain('investigator-limit');
+  });
+});

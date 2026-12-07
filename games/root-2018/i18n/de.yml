@@ -1,0 +1,461 @@
+# German translation: texts only, keyed by the ids of the English files.
+# Expansion names from the German editions (BGG); Clockwork bot names are kept in English.
+name: Root
+description: >
+  Ein asymmetrisches Kriegsspiel im Waldland: die fleißige Marquise de Katz, die stolzen Dynastien des Horsts, die
+  rebellische Waldland-Allianz und der umherziehende Vagabund kämpfen um die Vorherrschaft, jeweils mit eigenen Regeln,
+  Aktionen und Wertungen. Wer zuerst 30 Siegpunkte hat, gewinnt.
+  Von Cole Wehrle (Leder Games, 2018).
+expansions:
+  root-the-riverfolk-expansion-2018: Die Flussvolk-Erweiterung
+  root-the-underworld-expansion-2020: Die Unterwelt-Erweiterung
+  root-the-marauder-expansion-2022: Die Marodeur-Erweiterung
+  root-the-clockwork-expansion-2020: Die Uhrwerk-Erweiterung
+  root-the-clockwork-expansion-2-2022: Die Uhrwerk-Erweiterung 2
+
+setup:
+  pools:
+    maps:
+      autumn: { name: Herbstkarte, description: "Grundkarte mit aufgedruckten Farben. Empfohlen für Einsteiger." }
+      winter: { name: Winterkarte, description: "Rückseite des Grundspielplans: zufällige Lichtungsfarben, der Fluss trennt Wälder." }
+      lake: { name: Seekarte, description: "Zufällige Farben, ein See in der Mitte verbindet die Uferlichtungen, dazu die Fähre." }
+      mountain: { name: Bergkarte, description: "Zufällige Farben, sechs gesperrte Pfade, die man öffnen kann, und der Pass mit dem Turm." }
+    factions:
+      marquise: { name: Marquise de Katz, description: "Militant · Reichweite 10. Baut eine Wirtschaft aus Holz, Sägewerken, Werkstätten und Rekrutierungsposten auf." }
+      eyrie: { name: Dynastien des Horsts, description: "Militant · Reichweite 7. Baut Horste, muss aber einen immer längeren Erlass ausführen." }
+      alliance: { name: Waldland-Allianz, description: "Aufständisch · Reichweite 3. Verbreitet Sympathie und erhebt sich mit ihren Unterstützern." }
+      vagabond: { name: Vagabund, description: "Aufständisch · Reichweite 5. Eine einzelne Figur, die mit Gegenständen erkundet, Aufträge erfüllt, hilft und kämpft." }
+      second-vagabond: { name: Zweiter Vagabund, description: "Aufständisch · Reichweite 2. Ein zweiter Vagabund, nur zusammen mit dem ersten." }
+      lizard-cult: { name: Echsenkult, description: "Aufständisch · Reichweite 2. Baut Gärten, indem er Karten aufdeckt, und bekehrt die Ausgestoßenen-Farbe." }
+      riverfolk: { name: Flussvolk-Kompanie, description: "Aufständisch · Reichweite 5. Verkauft Dienste an andere und eröffnet Handelsposten am Fluss." }
+      duchy: { name: Untergrund-Herzogtum, description: "Militant · Reichweite 8. Gräbt Tunnel aus dem Bau und gewinnt Minister." }
+      corvids: { name: Krähen-Verschwörung, description: "Aufständisch · Reichweite 3. Versteckt Komplottplättchen und deckt sie für Punkte auf." }
+      hundreds: { name: Fürst der Hundertschaft, description: "Militant · Reichweite 9. Hortet Gegenstände, folgt einem Kriegsherrn und wiegelt Mobs auf." }
+      keepers: { name: Hüter in Eisen, description: "Militant · Reichweite 8. Birgt Reliquien aus den Wäldern und sichert sie an Rastplätzen." }
+  steps:
+    map:
+      title: Karte
+      text: Wählt eine Karte und legt den Spielplan mit dieser Seite nach oben aus. Die Herbstkarte ist die zum Lernen.
+    random-suits:
+      title: Zufällige Lichtungsfarben
+      text: >
+        Mischt die **12 Farbmarker** verdeckt, legt je einen auf jede Lichtung (über eine aufgedruckte Farbe) und deckt
+        dann alle auf.
+    lake-ferry:
+      title: Die Fähre
+      text: Stellt die **Fähre** auf die Ecklichtung, die den See berührt.
+    mountain-paths:
+      title: Gesperrte Pfade und Turm
+      text: >
+        Deckt die **6 dunkleren, ausgehobenen Pfade** mit den Sperrmarkern ab und stellt den **Turm** auf die mittlere
+        Lichtung mit zwei Türmen (der Pass).
+    factions:
+      title: Fraktionen
+      text: >
+        Jede Person nimmt eine Fraktion: ihr Tableau und alle auf der Rückseite genannten Teile. Verteilt die Fraktionen
+        nach Belieben; die Ziehung unten ist nur ein Vorschlag. Die **Reichweiten** sollten zusammen mindestens **17**
+        (2 Personen), **18** (3), **21** (4), **25** (5) oder **28** (6) ergeben. Erste Partie: Marquise gegen Horst zu
+        zweit, dazu die Allianz zu dritt und der Vagabund zu viert. Zu zweit besser militante Fraktionen. Bestimmt dann
+        Startspieler und Sitzordnung zufällig.
+    bots:
+      title: Bots
+      text: >
+        Für Uhrwerk-Bots ersetzt beliebige Fraktionen durch ihre Bot-Version. Legt die **12 Prioritätsmarker** auf die
+        Lichtungen, wie es das Schema eurer Karte im Bot-Regelheft zeigt. Wählt für jeden Bot einen Schwierigkeitsgrad
+        (leicht, normal, herausfordernd oder albtraumhaft: legt seine Karte aus, außer bei normal) und beliebig viele
+        Eigenschaftskarten. Bots haben keine Handkarten.
+    score-markers:
+      title: Punktemarker
+      text: Stellt den Punktemarker jeder Fraktion auf **0** der Punkteleiste.
+    hands:
+      title: Starthände
+      text: >
+        Zu zweit (oder mit nur 1 oder 2 Menschen gegen Bots) entfernt die **4 Vorherrschaftskarten** aus dem Stapel. Mischt
+        den gemeinsamen Stapel mit 54 Karten und gebt jeder Person **3 Karten** (Bots erhalten keine).
+    ruins:
+      title: Ruinen
+      text: Legt eine Ruine auf jeden mit **R** markierten Bauplatz (insgesamt vier).
+    items:
+      title: Gegenstandsvorrat
+      text: >
+        Legt die 12 Gegenstände auf ihre Felder oben auf der Karte: **2 Stiefel, 2 Taschen, 1 Armbrust, 1 Hammer,
+        2 Schwerter, 2 Tees, 2 Münzen**.
+    other-pieces:
+      title: Übersichtskarten und Würfel
+      text: Verteilt die Übersichtskarten der Fraktionen und legt die beiden Kampfwürfel neben die Karte.
+    hirelings:
+      title: Söldner (optional)
+      text: >
+        Für Söldner teilt **3 Söldnerkarten** aus und nehmt ihre Teile. Dreht zufällig einige auf ihre Degradiert-Seite:
+        keine zu zweit, eine zu dritt, zwei zu viert, alle drei ab fünf. Beginnend mit der letzten Person und gegen den
+        Uhrzeigersinn baut jede Person einen ausgeteilten Söldner laut Karte auf. Legt die Söldnermarker auf **4, 8 und
+        12** der Punkteleiste. Eine Fraktion darf nicht mit ihrem zugehörigen Söldner gespielt werden.
+    setup-marquise:
+      title: Marquise de Katz
+      text: >
+        Vorrat aus **25 Kriegern** und **8 Holz**. Stellt die **Festung** auf eine Ecklichtung (eure Startlichtung). Stellt
+        **1 Krieger auf jede Lichtung** außer der gegenüberliegenden Ecke. Platziert 1 Sägewerk, 1 Werkstatt und
+        1 Rekrutierungsposten beliebig auf der Festungslichtung und ihren Nachbarlichtungen. Füllt die Gebäudeleisten mit
+        den übrigen 15 Gebäuden und lasst jeweils das linke Feld frei.
+    setup-eyrie:
+      title: Dynastien des Horsts
+      text: >
+        Vorrat aus **20 Kriegern**. Stellt **1 Horst und 6 Krieger** auf eine Ecklichtung, die niemandes Startecke ist,
+        möglichst gegenüber einer anderen Startecke. Wählt 1 der 4 Anführer und legt die anderen offen bereit. Steckt die
+        2 treuen Wesire in die Erlass-Spalten, die euer Anführer zeigt. Füllt die Horstleiste mit den übrigen 6 Horsten von
+        rechts nach links.
+    setup-alliance:
+      title: Waldland-Allianz
+      text: >
+        Vorrat aus **10 Kriegern**. Legt die 3 Stützpunkte auf ihre Felder und die 10 Sympathieplättchen auf die
+        Sympathieleiste. Zieht **3 Karten** verdeckt als erste Unterstützer.
+    setup-vagabond:
+      title: Vagabund
+      text: >
+        Wählt eine Charakterkarte. Stellt die Figur in **einen beliebigen Wald**. Zieht **3 Aufträge** offen. Mischt die
+        4 mit **R** markierten Gegenstände (Stiefel, Tasche, Hammer, Schwert) unter die 4 Ruinen. Nehmt die **S**-
+        Gegenstände eures Charakters (Tees, Münzen und Taschen auf ihre Leisten, den Rest in den Rucksack). Legt für jede
+        andere Fraktion einen Beziehungsmarker auf **Gleichgültig**.
+    setup-second-vagabond:
+      title: Zwei Vagabunden
+      text: >
+        Nutzt beide Sätze **R**-Gegenstände: **zwei** zufällige R-Gegenstände unter jede Ruine. Bestimmt zufällig, welcher
+        Vagabund zuerst aufbaut. Beide teilen sich dieselben 3 offenen Aufträge (keine weiteren dazulegen).
+    setup-lizard-cult:
+      title: Echsenkult
+      text: >
+        Vorrat aus **25 Kriegern**. Stellt **4 Krieger und 1 Garten** der passenden Farbe auf eine freie Ecklichtung
+        (möglichst gegenüber einer anderen Startecke) und **1 Krieger auf jede Nachbarlichtung**. Legt den
+        Ausgestoßenen-Marker auf eine beliebige Farbe. Füllt die Gartenleisten mit den übrigen 14 Gärten von rechts nach links.
+    setup-riverfolk:
+      title: Flussvolk-Kompanie
+      text: >
+        Vorrat aus **15 Kriegern**. Stellt **4 Krieger** auf beliebige Lichtungen am Fluss. Legt die 9 Handelsposten auf
+        ihre Leisten, **3 Krieger** in das Zahlungsfeld und je 1 Dienstmarker auf ein beliebiges Feld jeder Dienstleiste.
+    setup-duchy:
+      title: Untergrund-Herzogtum
+      text: >
+        Vorräte aus **20 Kriegern** und **3 Tunneln**; legt das Bau-Tableau neben die Karte. Stellt **2 Krieger und
+        1 Tunnel** auf eine freie Ecklichtung (möglichst gegenüber einer anderen Startecke) und **2 Krieger** auf jede
+        Nachbarlichtung. Legt 3 Zitadellen und 3 Märkte auf die Gebäudefelder, die 9 Minister offen als Stapel der
+        ungewonnenen Minister und die 9 Kronen auf ihre Felder.
+    setup-corvids:
+      title: Krähen-Verschwörung
+      text: >
+        Vorräte aus **15 Kriegern** und **8 Komplottplättchen** verdeckt. Stellt **1 Krieger** auf je eine Lichtung jeder
+        Farbe (insgesamt 3).
+    setup-hundreds:
+      title: Fürst der Hundertschaft
+      text: >
+        Vorräte aus **20 Kriegern**, dem Kriegsherrn und **6 Bollwerken**. Stellt den **Kriegsherrn, 4 Krieger und
+        1 Bollwerk** auf eine freie Ecklichtung (möglichst gegenüber einer anderen Startecke). Legt die 4 **R**-Gegenstände
+        zufällig unter die Ruinen, falls das noch niemand getan hat. Legt die Stimmungskarte **Stur** in euer Stimmungsfeld.
+    setup-keepers:
+      title: Hüter in Eisen
+      text: >
+        Mischt die 12 Reliquien verdeckt und legt je eine in **jeden Wald**. Vorrat aus **15 Kriegern**. Stellt
+        **4 Krieger** auf eine freie Ecklichtung (möglichst gegenüber einer anderen Startecke) und **4 Krieger** auf eine
+        benachbarte Lichtung am Kartenrand. Verteilt die übrigen Reliquien zufällig und möglichst gleichmäßig auf Wälder,
+        die nicht an eure Krieger grenzen. Steckt je einen treuen Gefolgsmann in jede Gefolgespalte und legt die
+        3 Rastplätze auf euer Tableau.
+
+score:
+  categories:
+    victory: { label: Sieg, hint: "1, wenn ihr gewonnen habt (30 Punkte, eure Vorherrschaftskarte oder eine Koalition des Vagabunden mit dem Sieger), sonst 0" }
+    vp: { label: Siegpunkte, hint: "Eure Position auf der Punkteleiste bei Spielende (0, wenn ihr eine Vorherrschaftskarte aktiviert habt)" }
+  tiebreakRule: >
+    Erreichen mehrere **gleichzeitig 30 Punkte**, gewinnt, wer im Uhrzeigersinn der Person am Zug am nächsten ist (diese
+    eingeschlossen). Ein Vagabund in einer **Koalition** gewinnt zusammen mit seinem Partner.
+
+play:
+  turn:
+    birdsong: { title: Vogelgesang, text: "Vorbereitungen zu Zugbeginn laut eurem Fraktionstableau (Ressourcen sammeln, den Zug vorbereiten)." }
+    daylight: { title: Tageslicht, text: "Eure Hauptaktionen laut eurem Fraktionstableau. Ihr dürft Karten mit euren Handwerksteilen herstellen." }
+    evening: { title: Abend, text: "Schritte am Zugende eurer Fraktion, dann **1 Karte** plus 1 je aufgedecktem Kartenbonus ziehen und auf **5 Karten** abwerfen (die meisten Fraktionen)." }
+    win: { title: Siegprüfung, text: "Wer **30 Siegpunkte** erreicht, gewinnt sofort. Eine aktivierte Vorherrschaftskarte gewinnt zu Beginn eures Vogelgesangs, wenn ihre Bedingung erfüllt ist." }
+  actions:
+    rule: { title: Herrschaft, tag: Grundlagen, text: "Ihr beherrscht eine Lichtung mit den meisten **Kriegern + Gebäuden** dort (Plättchen und Figuren zählen nicht). Bei Gleichstand beherrscht sie niemand." }
+    move: { title: Bewegen, tag: Grundlagen, text: "Bewegt beliebig viele eurer Krieger entlang eines Pfads. Ihr müsst Start- **oder** Ziellichtung beherrschen." }
+    battle:
+      title: Kampf
+      tag: Grundlagen
+      text: >
+        Wählt auf einer Lichtung mit euren Kriegern einen Verteidiger. Er darf mit einer passenden Karte einen **Hinterhalt**
+        legen (2 Treffer, der Angreifer kann ihn mit einer weiteren vereiteln). Würfelt beide Würfel: der Angreifer
+        verursacht den **höheren**, der Verteidiger den **niedrigeren** Wert, jeweils begrenzt durch die eigenen Krieger
+        dort. +1 Treffer, wenn der Verteidiger keine Krieger hat (schutzlos). Krieger werden vor Gebäuden und Plättchen
+        entfernt. Jedes entfernte gegnerische Gebäude oder Plättchen = **1 Punkt**.
+    craft: { title: Herstellen, tag: Grundlagen, text: "Aktiviert Handwerksteile, deren Lichtungen zu den Kosten der Karte passen (jedes einmal pro Zug). Gegenstände kommen aus dem Vorrat und bringen die angegebenen Punkte; Dauereffekte bleiben vor euch liegen. Vögel sind Joker." }
+    dominance:
+      title: Vorherrschaft
+      tag: Grundlagen
+      text: >
+        Mit **10 oder mehr Punkten** spielt im Tageslicht eine Vorherrschaftskarte aus und verlasst die Punkteleiste. Ihr
+        gewinnt zu Beginn eures Vogelgesangs, wenn ihr **3 Lichtungen** ihrer Farbe beherrscht (Vogel: **2 gegenüberliegende
+        Ecken**). Ein Vagabund bildet stattdessen eine Koalition mit der Person mit den wenigsten Punkten (ab 4 Personen).
+        Eine ausgegebene Vorherrschaftskarte kann mit einer Karte ihrer Farbe zurückgekauft werden.
+    marquise:
+      title: Marquise de Katz
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: 1 Holz je Sägewerk. **Tageslicht**: mit Werkstätten herstellen, dann 3 Aktionen (+1 je
+        ausgegebener Vogelkarte): kämpfen, marschieren (2 Bewegungen), rekrutieren (einmal), bauen (Holz über beherrschte
+        Lichtungen bezahlen, aufgedecktes Feld werten), Überstunden (Karte → 1 Holz an einem passenden Sägewerk).
+        **Abend**: ziehen und abwerfen.
+    eyrie:
+      title: Dynastien des Horsts
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: ziehen, falls keine Karten; 1–2 Karten in den Erlass legen (höchstens ein Vogel); neuer Horst, wenn
+        keiner da ist. **Tageslicht**: mit Horsten herstellen, dann den ganzen Erlass von links nach rechts ausführen
+        (rekrutieren, bewegen, kämpfen, bauen). Scheitert eine Aktion = **Aufruhr**. **Abend**: Horstleiste werten, ziehen
+        und abwerfen.
+    alliance:
+      title: Waldland-Allianz
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: Revolte (2 passende Unterstützer) und Sympathie verbreiten. **Tageslicht**: mit Sympathie
+        herstellen, mobilisieren (Karte → Unterstützer), ausbilden (Karte passend zu einem Stützpunkt → Offizier).
+        **Abend**: eine Militäroperation je Offizier (bewegen, kämpfen, rekrutieren, organisieren), ziehen und abwerfen.
+        Empörung, wenn andere Sympathie betreten oder entfernen.
+    vagabond:
+      title: Vagabund
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: 3 Gegenstände auffrischen (+2 je Tee), einmal schleichen. **Tageslicht**: Gegenstände erschöpfen,
+        um zu bewegen, kämpfen, schlagen, erkunden, helfen, Aufträge erfüllen, herstellen, reparieren oder die
+        Spezialaktion zu nutzen. **Abend**: im Wald alles reparieren, ziehen (+1 je Münzen), auf 5 abwerfen,
+        Gegenstandslimit prüfen.
+    lizard-cult:
+      title: Echsenkult
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: Ausgestoßene anpassen, Verlorene Seelen abwerfen, Akolythen für Verschwörungen ausgeben (Kreuzzug,
+        Bekehrung, Weihe). **Tageslicht**: Karten für Rituale aufdecken (bauen, rekrutieren, werten, mit einem Vogel opfern).
+        **Abend**: aufgedeckte Karten zurücknehmen, mit Ausgestoßenen-Gärten herstellen, ziehen und abwerfen.
+    riverfolk:
+      title: Flussvolk-Kompanie
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: Protektionismus, Dividende (1 Punkt je 2 Mittel, wenn ein Handelsposten liegt), Mittel sammeln.
+        **Tageslicht**: Mittel binden oder ausgeben, um zu bewegen, kämpfen, herstellen, ziehen, rekrutieren oder einen
+        Handelsposten zu gründen. **Abend**: auf 5 abwerfen, Dienstpreise festlegen.
+    duchy:
+      title: Untergrund-Herzogtum
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: Krieger in den Bau. **Tageslicht**: 2 Versammlungsaktionen (bauen, rekrutieren, bewegen, kämpfen,
+        graben), die Aktion jedes gewonnenen Ministers, dann einen Minister gewinnen. **Abend**: aufgedeckte Karten
+        zurücknehmen, mit Zitadellen und Märkten herstellen, ziehen und abwerfen.
+    corvids:
+      title: Krähen-Verschwörung
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: mit Komplotten herstellen, Komplotte aufdecken, einmal rekrutieren. **Tageslicht**: 3 Aktionen
+        (bewegen, Komplott schmieden, kämpfen, tricksen). **Abend**: anstrengen (eine Aktion mehr statt zu ziehen), ziehen
+        und abwerfen.
+    hundreds:
+      title: Fürst der Hundertschaft
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: mit Mobs brandschatzen, rekrutieren, salben, neue Stimmung wählen. **Tageslicht**: mit Bollwerken
+        herstellen, Befehlsaktionen (bewegen, kämpfen, bauen), so oft wie Tapferkeit den Kriegsherrn vorrücken lassen.
+        **Abend**: Mobs aufwiegeln, unterdrücken, ziehen und abwerfen.
+    keepers:
+      title: Hüter in Eisen
+      tag: Fraktion
+      text: >
+        **Vogelgesang**: lagern, Lager abbrechen, an Rastplätzen rekrutieren. **Tageslicht**: mit Rastplätzen herstellen,
+        mit dem Gefolge handeln (bewegen; kämpfen, dann bergen; bewegen oder sichern). **Abend**: vom Land leben, Gefolge
+        ergänzen, ziehen und abwerfen.
+    hirelings:
+      title: Söldner
+      tag: Variante
+      text: >
+        Wer zuerst 4, 8 oder 12 Punkte erreicht, erhält am Zugende einen Söldner: würfelt um Kontrollmarker (nur goldene
+        Augen, wenn ihr führt). An jedem Zugende einen Marker entfernen; ohne Marker geht der Söldner an eine andere Person.
+    bots:
+      title: Uhrwerk-Bots
+      tag: Variante
+      text: >
+        In jedem Botzug die Befehlskarte aufdecken und dem Tableau folgen (siehe Bot-Bereich). Bots stellen ohne
+        Handwerksteile für 1 Punkt her, spielen nie Vorherrschaftskarten und können nicht überfallen werden. Wer einem Bot
+        eine Karte gibt, beschert ihm 1 Punkt.
+
+automa:
+  name: Uhrwerk-Bots
+  intro: >
+    Deckt in jedem Botzug seine Befehlskarte auf, wählt dann den Bot und die Farbe seines Befehls. Bots stellen einen
+    verfügbaren Gegenstand der Befehlskarte für **1 Punkt** her, ohne Handwerksteile. Bleibt eine Wahl, zielen sie auf die
+    Lichtung mit der **höchsten Priorität** (Marker 1 zuerst) und die Person mit der höchsten Aufbaupriorität. Wendet
+    Schwierigkeitsgrad und Eigenschaften des Bots zusätzlich an.
+  prompt: Welcher Bot ist am Zug?
+  optionPrompt: "Welche Farbe hat der Befehl von {card}?"
+  reactions:
+    mechanical-marquise:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-marquise >
+            **Vogelgesang**: Befehl aufdecken, seinen Gegenstand herstellen, falls verfügbar. **Tageslicht**: auf jeder
+            befohlenen Lichtung kämpfen (Verteidiger: die meisten Teile, dann die meisten Punkte). **4 Krieger** gleichmäßig
+            auf beherrschte befohlene Lichtungen rekrutieren. Ein **Sägewerk** (Fuchs), eine **Werkstatt** (Hase) oder einen
+            **Rekrutierungsposten** (Maus) auf der beherrschten Lichtung mit den meisten Katzen bauen. Von jeder befohlenen
+            Lichtung alle Krieger bis auf 3 zur Nachbarlichtung mit den meisten gegnerischen Teilen bewegen. Wurde nichts
+            gebaut und liegen 5 oder weniger Gebäude, Befehl abwerfen, einen neuen aufdecken (ohne Herstellen) und das
+            Tageslicht wiederholen. **Abend**: das rechte freie Feld der befohlenen Gebäudeleiste werten, dann den Befehl
+            abwerfen.
+        rabbit: { label: Hase, text: *de-marquise }
+        mouse: { label: Maus, text: *de-marquise }
+        bird:
+          label: Vogel
+          text: >
+            **Verschärftes Tageslicht**: auf **jeder** Lichtung kämpfen (Verteidiger: die meisten Teile, dann die meisten
+            Punkte). Je 2 Krieger auf die 2 beherrschten Lichtungen mit der niedrigsten Priorität. Den häufigsten
+            Gebäudetyp der Karte (Gleichstand: Sägewerk, dann Rekrutierungsposten) auf der beherrschten Lichtung mit den
+            meisten Katzen bauen. Von jeder Lichtung alle Krieger bis auf 3 zur Nachbarlichtung mit den meisten
+            gegnerischen Teilen bewegen, dann dort kämpfen. **Abend**: die ertragreichste Gebäudeleiste werten, dann den
+            Befehl abwerfen.
+    electric-eyrie:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-eyrie >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar, dann den Befehl in die Erlass-Spalte
+            **seiner Farbe** legen. Ohne Horst auf der Karte einen Horst und 4 Krieger auf die befohlene Lichtung mit der
+            höchsten Priorität. **Tageslicht**: für jede nicht leere Spalte von links nach rechts: rekrutieren (so viele
+            Krieger wie Karten, an einem passenden Horst), dann ebenso bewegen (von der beherrschten passenden Lichtung mit
+            den meisten Vögeln zu einer Nachbarlichtung ohne Horst, genug zum Beherrschen zurücklassen), dann kämpfen (auf
+            einer passenden Lichtung; Verteidiger mit den meisten Gebäuden; die größte Spalte verursacht +1 Treffer). Dann
+            einen Horst auf eine beherrschte Lichtung ohne Horst, sonst **Aufruhr** (1 Punkt je Vogelkarte im Erlass
+            verlieren, alles außer den Wesiren abwerfen). **Abend**: Horstleiste werten.
+        rabbit: { label: Hase, text: *de-eyrie }
+        mouse: { label: Maus, text: *de-eyrie }
+        bird: { label: Vogel, text: *de-eyrie }
+    automated-alliance:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-alliance >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar. Ist der befohlene Stützpunkt nicht auf
+            der Karte, **Revolte** auf der befohlenen Sympathielichtung mit den meisten gegnerischen Teilen: alle entfernen
+            und den Stützpunkt platzieren. Ohne Revolte zweimal (0–4 Plättchen auf der Karte) oder einmal (ab 5) Sympathie
+            verbreiten. **Tageslicht**: Sympathie auf eine befohlene Lichtung ohne Sympathie neben Sympathie mit den
+            wenigsten gegnerischen Kriegern verbreiten (keine: die mit den wenigsten gegnerischen Teilen; unmöglich:
+            5 Punkte). **Abend**: auf jeder Stützpunktlichtung mit 3+ Kriegern diese entfernen und Sympathie verbreiten; je
+            1 Krieger an jeden Stützpunkt; Befehl abwerfen.
+        rabbit: { label: Hase, text: *de-alliance }
+        mouse: { label: Maus, text: *de-alliance }
+        bird:
+          label: Vogel
+          text: >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar. Keine Revolte: zweimal (0–4 Plättchen
+            auf der Karte) oder einmal (ab 5) Sympathie verbreiten. **Tageslicht**: einmal Sympathie verbreiten (jede
+            Farbe), dann **Überraschungsrevolte** auf der Sympathielichtung mit den meisten gegnerischen Teilen, passend zu
+            einem noch auf dem Tableau liegenden Stützpunkt. **Abend**: auf jeder Stützpunktlichtung mit 3+ Kriegern diese
+            entfernen und Sympathie verbreiten; je 1 Krieger an jeden Stützpunkt; Befehl abwerfen.
+    vagabot:
+      options:
+        fox:
+          label: Fuchs
+          text: >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar; mit 2 oder weniger unbeschädigten
+            Gegenständen in einen zufälligen Nachbarwald schleichen und zum Abend springen. **Tageslicht**: **erkunden,
+            kämpfen, Spezial**. Jede Aktion erschöpft Gegenstände; zur nächsten Lichtung ziehen, wo sie möglich ist
+            (1 Gegenstand je Bewegung). **Abend**: 4 Gegenstände auffrischen (6, wenn keiner beschädigt ist), reparieren
+            (im Wald alles, sonst 1), Befehl abwerfen.
+        rabbit:
+          label: Hase
+          text: >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar; mit 2 oder weniger unbeschädigten
+            Gegenständen in einen zufälligen Nachbarwald schleichen und zum Abend springen. **Tageslicht**: **kämpfen,
+            reparieren, Spezial**. Jede Aktion erschöpft Gegenstände; zur nächsten Lichtung ziehen, wo sie möglich ist
+            (1 Gegenstand je Bewegung). **Abend**: 4 Gegenstände auffrischen (6, wenn keiner beschädigt ist), reparieren
+            (im Wald alles, sonst 1), Befehl abwerfen.
+        mouse:
+          label: Maus
+          text: >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar; mit 2 oder weniger unbeschädigten
+            Gegenständen in einen zufälligen Nachbarwald schleichen und zum Abend springen. **Tageslicht**: **Auftrag,
+            helfen, kämpfen, reparieren**. Jede Aktion erschöpft Gegenstände; zur nächsten Lichtung ziehen, wo sie möglich
+            ist (1 Gegenstand je Bewegung). **Abend**: 4 Gegenstände auffrischen (6, wenn keiner beschädigt ist),
+            reparieren (im Wald alles, sonst 1), Befehl abwerfen.
+        bird:
+          label: Vogel
+          text: >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar; mit 2 oder weniger unbeschädigten
+            Gegenständen in einen zufälligen Nachbarwald schleichen und zum Abend springen. **Tageslicht**: **erkunden,
+            Auftrag, helfen, kämpfen**. Jede Aktion erschöpft Gegenstände; zur nächsten Lichtung ziehen, wo sie möglich
+            ist (1 Gegenstand je Bewegung). **Abend**: 4 Gegenstände auffrischen (6, wenn keiner beschädigt ist),
+            reparieren (im Wald alles, sonst 1), Befehl abwerfen.
+    logical-lizards:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-lizards >
+            Der Befehl ist die häufigste Farbe in den Verlorenen Seelen (Gleichstand: Vogel). **Vogelgesang**: solange ihr
+            Akolythen habt, den Verschwörungsmarker ein Feld nach rechts rücken und sie auf befohlenen Lichtungen ausführen
+            (einen Krieger bekehren, Kreuzzug mit 2+ Echsen oder ein Gebäude weihen; Ziel: Person mit den meisten Punkten),
+            dabei jedes Mal bei Erfolg einen Akolythen entfernen. **Tageslicht**: die obersten 4 Verlorenen Seelen einzeln
+            aufdecken: eine Farbe setzt einen Krieger auf eine passende Lichtung, dann einen Garten, wenn ihr sie beherrscht;
+            ein Vogel schickt eine Echse aus der größten Gruppe zu den Akolythen. **Abend**: die befohlene Gartenleiste
+            werten, die Verlorenen Seelen abwerfen, die aufgedeckten Karten darauf zurücklegen, dann die oberste
+            Stapelkarte aufdecken, wenn möglich herstellen und oben auf die Verlorenen Seelen legen.
+        rabbit: { label: Hase, text: *de-lizards }
+        mouse: { label: Maus, text: *de-lizards }
+        bird: { label: Vogel, text: *de-lizards }
+    riverfolk-robots:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-riverfolk >
+            **Vogelgesang**: den Markt auf 5 Karten auffüllen, die erste neue Karte mit verfügbarem Gegenstand herstellen;
+            der Befehl ist die Marktkarte ganz rechts. **Tageslicht**: einen Handelsposten und einen Krieger auf eine
+            befohlene Lichtung ohne Posten. 1 Krieger auf jede befohlene Lichtung. Protektionismus prüfen (Zahlungsfeld
+            leer: Schild; Vorrat leer: Schwert); falls ja, 1 Punkt werten und 2 Krieger dorthin, wo ihr Teile und die
+            meisten Gegner habt. Schild: überall kämpfen und zum Abend springen; Schwert: auf jeder befohlenen Lichtung
+            kämpfen. **Abend**: 1 Punkt je Krieger des größten Zahlers werten und sie zurückgeben; mit Protektionismus alle
+            Krieger bis auf 2 je Lichtung ins Zahlungsfeld; die linke Marktkarte abwerfen (mit Schild zweimal).
+        rabbit: { label: Hase, text: *de-riverfolk }
+        mouse: { label: Maus, text: *de-riverfolk }
+        bird:
+          label: Vogel
+          text: >
+            Wie bei einer Farbe, nur darf der Handelsposten auf jede Lichtung und **das Rekrutieren setzt 1 Krieger auf jede
+            Lichtung am Fluss**. Schild: überall kämpfen und zum Abend springen; Schwert: auf jeder Lichtung kämpfen.
+            **Abend**: 1 Punkt je Krieger des größten Zahlers werten und sie zurückgeben; mit Protektionismus alle Krieger
+            bis auf 2 je Lichtung ins Zahlungsfeld; die linke Marktkarte abwerfen (mit Schild zweimal).
+    drillbit-duchy:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-duchy >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar; 2 Krieger (+1 je sichtbarem
+            Maulwurfsymbol) in den Bau. **Tageslicht**: mit 4+ Kriegern im Bau einen Tunnel auf eine befohlene Lichtung
+            ohne Tunnel und Herzogtumsgebäude graben (die meisten freien Bauplätze, dann die wenigsten Krieger) und
+            4 Krieger dorthin bewegen. Auf jeder befohlenen Lichtung kämpfen. Auf der beherrschten Lichtung mit den meisten
+            Maulwürfen bauen: eine Zitadelle mit 9+ Kriegern im Vorrat, sonst einen Markt (unmöglich: 1 Punkt). Die Aktion
+            jedes gewonnenen Ministers von oben nach unten ausführen. **Abend**: schwache befohlene Lichtungen sammeln, alle
+            Krieger bis auf 4 je beherrschter Lichtung in den Bau, 1 Punkt je Markt, den obersten befohlenen ungewonnenen
+            Minister krönen, Befehl abwerfen.
+        rabbit: { label: Hase, text: *de-duchy }
+        mouse: { label: Maus, text: *de-duchy }
+        bird:
+          label: Vogel
+          text: >
+            Wie bei einer Farbe, aber das Graben zielt auf die Lichtung mit den **meisten gegnerischen Gebäuden und
+            Plättchen**, und am Abend kommt die Krone auf den **untersten** Minister ohne Krone.
+    cogwheel-corvids:
+      options:
+        fox:
+          label: Fuchs
+          text: &de-corvids >
+            **Vogelgesang**: den Gegenstand des Befehls herstellen, falls verfügbar. Je 2 Krieger auf 2 befohlene Lichtungen
+            (zuerst ohne Komplott, dann mit den meisten Krähen). **Alle** verdeckten Komplotte aufdecken und jedes Mal
+            1 Punkt je offenem Komplott werten. **Tageslicht**: auf jeder befohlenen Lichtung mit 2+ Krähen kämpfen. Alle
+            Krähen bis auf 2 aus jeder befohlenen Lichtung mit offenem Komplott wegbewegen. Ein Komplott auf der befohlenen
+            Lichtung mit den meisten Krähen und ohne Komplott schmieden. Das Komplott verdichtet sich: jede Lichtung mit
+            3+ Krähen und ohne Komplott bekommt eines. **Abend**: 1 Punkt je offener Erpressung, Befehl abwerfen.
+        rabbit: { label: Hase, text: *de-corvids }
+        mouse: { label: Maus, text: *de-corvids }
+        bird: { label: Vogel, text: *de-corvids }

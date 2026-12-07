@@ -871,3 +871,55 @@
   rules) removes the base chapter. No new syntax, no shared type change.
 - Consequences: + generic, two lines of loader code; − dropping a chapter takes one blank file per language folder
   that has it.
+
+### ADR-058 — Reaction-table questions set by the automa (`prompt`, `optionPrompt`)
+- Context: the reaction-table panel always asked "Which card did you play?" / "What did you do with the {card}?". Root's
+  Clockwork bots need other questions (which bot is playing, then the suit of its order card).
+- Decision: two optional automa-level texts in `automa.yml`, `prompt` and `optionPrompt` (`{card}` = the picked
+  reaction's title, replaced by the web), translatable under `automa:` in `i18n/<lang>.yml` (game or module). They are
+  only valid with `reactions`: the game fails to load otherwise, like `dice` (same validation style). The deck route
+  serves them with the reactions; absent, the web keeps its own i18n strings (`solo.playedCard`, `solo.playedOption`).
+- Consequences: + any "the bot reacts to X" game can word its question; no web i18n key added. − the `{card}`
+  placeholder is the only one supported.
+
+### ADR-059 — Setup filters on random draws (`filters`, pool item `tags`)
+- Context: Spirit Island players want to restrict which Spirits can be drawn at random by complexity (Low → Very
+  high). Hard-coding complexity would be a game special case.
+- Decision: generic setup format extension. Pool items get optional `tags`; `setup.yml` gets optional `filters`
+  (`{ id, pool, label, options: [{ id, label }] }`, shared type `SetupFilter`). `SetupRequest.filters` maps a filter
+  id to the option ids kept. The rule lives in `passesFilters` (`@meeple-marshal/shared`), used by the API draw and by
+  the form's "Randomize" button: an item is kept if it has a selected tag or none of the filter's options; an empty
+  selection does not filter; explicit choices bypass filters; too few items left = `poolTooSmall`. Loading fails on an
+  unknown `pool` or duplicate option ids. Texts translate under `setup.filters.<id>` in `i18n/<lang>.yml`. The web
+  stores the selection in the session's setup progress so a reload redraws identically. No web i18n key added
+  (labels come from game data).
+- Consequences: + any game can filter draws by tags (difficulty, faction type…) with data only. − tags are not
+  validated against filter options (an unknown tag is simply ignored by filters); − the form does not warn when a
+  filter leaves too few items, the API error shows on the setup step instead.
+
+### ADR-060 — Setup difficulty range (pool item `difficulty`, `levels`)
+- Context: Spirit Island players want a random setup within a target difficulty (adversary level + scenario + layout…),
+  like common community randomizers. Must stay generic.
+- Decision: pool items get optional `difficulty` (fixed) or `levels` (difficulty per level, index = level). The API
+  draws a uniform random level for every picked item with `levels` (`level` on the resolved pick, chosen items too:
+  only the item is the players' choice) and returns `ResolvedSetup.difficulty`, the sum over all picks (helpers
+  `hasDifficulty` / `pickDifficulty` in `@meeple-marshal/shared`), only when the game's pools carry difficulties.
+  `SetupRequest.difficulty { min?, max? }`: the whole resolution is re-run with the same rng (so the seed still
+  reproduces the result) up to 50 times until the total fits, else `difficultyOutOfRange`. The web shows the range
+  only for such games (computed from the pools) and keeps it in the session's setup progress.
+- Consequences: + any game with rated components gets a target-difficulty randomizer from data. − rejection sampling:
+  a narrow range that is reachable but rare may still fail after 50 attempts; − the level is drawn even for an item
+  the players chose (they can play another level at the table).
+
+
+### ADR-061 — Several characters per player (`choose.maxPerPlayer`)
+- Context: Spirit Island and Arkham Horror LCG let one player control two Spirits / investigators.
+- Decision: `choose.maxPerPlayer` (needs `perPlayer`, ≥ it). `SetupRequest.counts` (step id → items per player) is
+  clamped by the shared `playerCounts` helper; `choices` stays one flat slot list in player order, and
+  `picksByPlayer` is sliced by those counts. The game form shows +/− in each player's row; counts are kept in the
+  session's setup progress.
+- Consequences: + generic, data-only. − no cap on the total (e.g. Spirit Island's 6 boards): only the usual
+  "pool too small" check; `{players}` still counts players, so step texts must say "per Spirit" where it matters.
+- Follow-up: `when.pickCount: { <step>: { min, max } }` (shared `matches`, validated at load like `picked`: an earlier
+  drawing step; refused on automa cards) lets steps depend on the number of characters, not players (Spirit Island
+  solo / 5-6 Spirits; its `spirits` step moved before `layout` for that).

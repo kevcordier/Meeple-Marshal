@@ -4,7 +4,7 @@
 	import { onLocaleChange, t } from '#lib/i18n/index.svelte.ts';
 	import { md } from '#lib/markdown.ts';
 	import type { SetupProgress } from '#lib/session.ts';
-	import type { GameDetail, ResolvedSetup } from '@meeple-marshal/shared';
+	import type { GameDetail, PoolItem, ResolvedSetup } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**
@@ -47,7 +47,7 @@
 		error = '';
 		loading = true;
 		try {
-			setup = await api().setup(game.slug, { players: players.length, expansions, seed, choices: progress.choices });
+			setup = await api().setup(game.slug, { players: players.length, expansions, seed, choices: progress.choices, counts: progress.counts, filters: progress.filters, difficulty: progress.difficulty });
 			if (setup.seed !== progress.seed) progress.done = [];
 			progress.seed = setup.seed;
 			modules = setup.modules;
@@ -79,6 +79,17 @@
 		if (i >= 0) toggle(setup.steps[i].id);
 	}
 
+	/** ← / → walk through the steps, unless the user is typing or using a shortcut */
+	function onWindowKeydown(e: KeyboardEvent) {
+		if (!setup || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+		const el = e.target as HTMLElement;
+		if (el.isContentEditable || el.closest('textarea, select, dialog[open], input:not([type="checkbox"])')) return;
+		if (e.key === 'ArrowRight' && current >= 0) next();
+		else if (e.key === 'ArrowLeft' && current !== 0) previous();
+		else return;
+		e.preventDefault();
+	}
+
 	const stepEls: HTMLElement[] = [];
 
 	// Keep the current step in view whenever it changes
@@ -90,6 +101,12 @@
 	});
 </script>
 
+<svelte:window onkeydown={onWindowKeydown} />
+
+{#snippet level(pick: PoolItem)}
+	{#if pick.level !== undefined}<span class="badge">{t('setup.level', { n: pick.level })}</span>{/if}
+{/snippet}
+
 <div class="actions card row">
 	<button onclick={onstart}>{t('play.start')}</button>
 	<span class="muted hint">{t('setup.skipHint')}</span>
@@ -98,7 +115,10 @@
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 
 {#if setup}
-	<p class="muted">{t('setup.progress', { done: done.size, total: setup.steps.length })}</p>
+	<p class="muted">
+		{t('setup.progress', { done: done.size, total: setup.steps.length })}
+		{#if setup.difficulty !== undefined}· {t('setup.totalDifficulty', { n: setup.difficulty })}{/if}
+	</p>
 	<ol class="stack steps">
 		{#each setup.steps as step, i (step.id)}
 			<li class="card step" bind:this={stepEls[i]} class:current={i === current} class:done={done.has(step.id)} aria-current={i === current ? 'step' : undefined}>
@@ -114,7 +134,7 @@
 								{#if colors[p]}<span class="dot" style={colorStyle(colors[p])}></span>{/if}
 								<span class="muted">{players[p] ? t('setup.namePicks', { name: players[p] }) : t('setup.playerPicks', { n: p + 1 })}</span>
 								{#each picks as pick, k (pick.id)}
-									<strong>{pick.name}</strong>{#if step.chosen?.[p * picks.length + k]}<span class="badge">{t('setup.chosen')}</span>{/if}{#if pick.description}<span class="muted"> — {pick.description}</span>{/if}
+									<strong>{pick.name}</strong>{@render level(pick)}{#if step.chosen?.[step.picksByPlayer.slice(0, p).flat().length + k]}<span class="badge">{t('setup.chosen')}</span>{/if}{#if pick.description}<span class="muted"> — {pick.description}</span>{/if}
 								{/each}
 							</li>
 						{/each}
@@ -122,7 +142,7 @@
 				{:else if step.picks}
 					<ul class="picks">
 						{#each step.picks as pick, k (pick.id)}
-							<li><strong>{pick.name}</strong>{#if step.chosen?.[k]}<span class="badge">{t('setup.chosen')}</span>{/if}{#if pick.description}<span class="muted"> — {pick.description}</span>{/if}</li>
+							<li><strong>{pick.name}</strong>{@render level(pick)}{#if step.chosen?.[k]}<span class="badge">{t('setup.chosen')}</span>{/if}{#if pick.description}<span class="muted"> — {pick.description}</span>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -134,11 +154,12 @@
 		<button class="ghost" onclick={onback}>{t('setup.backToConfig')}</button>
 	</div>
 	<footer class="nav card row">
-		<button class="ghost" onclick={previous} disabled={current === 0}>{t('setup.previous')}</button>
+		<button class="ghost" onclick={previous} disabled={current === 0} aria-keyshortcuts="ArrowLeft">{t('setup.previous')}</button>
+		<span class="muted hint keys">{t('setup.keysHint')}</span>
 		{#if current === -1}
 			<button onclick={onstart}>{t('play.start')}</button>
 		{:else}
-			<button onclick={next}>{t('setup.next')}</button>
+			<button onclick={next} aria-keyshortcuts="ArrowRight">{t('setup.next')}</button>
 		{/if}
 	</footer>
 {:else if loading}
@@ -186,5 +207,6 @@
 	/* Phones: stay above the fixed bottom tab bar of the layout (48px + safe area) */
 	@media (max-width: 640px) {
 		.nav { bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+		.keys { display: none; }
 	}
 </style>

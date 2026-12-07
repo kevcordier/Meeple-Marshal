@@ -97,11 +97,15 @@ steps:
   - id: investigators
     title: Investigators
     text: >
-      Each player chooses a **different** investigator and places its card in their play area. First game: take
+      Each player chooses an investigator (a player may control two, each with its own play area and deck); all investigators must be **different**. Place each investigator card in its play area. First game: take
       the investigator's pack and its **starter deck** (card lists in the Learn to Play book, each with its own
       basic weakness). Custom decks: 30 cards, level 0 only at the start of a campaign, at most 2 copies by
       title, plus the investigator's required cards and a random basic weakness.
-    choose: { pool: investigators, perPlayer: 1 }
+    choose: { pool: investigators, perPlayer: 1, maxPerPlayer: 2 }
+  - id: investigator-limit
+    title: Too many investigators
+    text: The game is played with **4 investigators at most**. Remove investigators until there are 4 or fewer.
+    when: { pickCount: { investigators: { min: 5 } } }
   - id: expansion-cards
     title: Investigator expansions
     text: >
@@ -113,7 +117,8 @@ steps:
     title: Solo play
     text: >
       Play a single investigator (Roland Banks is the recommended choice to learn), or control **two
-      investigators** yourself: everything then counts as a two-investigator game.
+      investigators** yourself, each with its own deck and play area: everything then counts as a
+      two-investigator game.
     when: { players: { max: 1 } }
   - id: trauma
     title: Trauma
@@ -127,7 +132,7 @@ steps:
       ties and settle rules doubts in the worst way for the group (the Grim Rule).
   - id: decks
     title: Investigator decks
-    text: Each player shuffles their deck.
+    text: Shuffle each investigator's deck.
   - id: tokens
     title: Token pool
     text: Put the damage, horror, clue/doom and resource tokens within easy reach of everyone.
@@ -144,7 +149,7 @@ steps:
     title: Opening hand
     text: >
       Each investigator draws **5 cards**. A weakness drawn now is set aside and replaced. In player order, each
-      player may **mulligan once**: set aside any number of these cards and draw as many. Then shuffle every
+      investigator may **mulligan once**: set aside any number of these cards and draw as many. Then shuffle every
       set-aside card back into its deck.
   - id: scenario-setup
     title: Scenario setup

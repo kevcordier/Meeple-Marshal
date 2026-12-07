@@ -77,6 +77,8 @@ export function dealAutoma(automa: AutomaDef, o: DeckOptions): AutomaDeck {
     ...(automa.reactions && {
       reactions: automa.reactions.filter((r) => available(r, o.expansions) && matches(r.when, o.players ?? 1, o.expansions)),
       dice: automa.dice ?? [],
+      ...(automa.prompt && { prompt: automa.prompt }),
+      ...(automa.optionPrompt && { optionPrompt: automa.optionPrompt }),
     }),
   };
 }

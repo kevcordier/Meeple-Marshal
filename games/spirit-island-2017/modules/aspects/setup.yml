@@ -1,0 +1,8 @@
+# Aspects (Jagged Earth, Feather & Flame, Nature Incarnate): grafted when "With Aspects" is chosen.
+steps:
+  - id: pick-aspects
+    title: Choose Aspects
+    text: >
+      Each Spirit may get **at most one Aspect** among those owned for it; apply its setup
+      changes (shown at the top of the card). Multi-card Aspects are used as a full set. First game with a Spirit:
+      no Aspect, or one that lowers complexity.

@@ -2,7 +2,7 @@
 
 ## Aufbau einer Partie
 
-1. **Ermittler**: Jeder Spieler wählt einen anderen Ermittler und legt dessen Karte in seinen Spielbereich.
+1. **Ermittler**: Jeder Spieler wählt einen Ermittler (oder zwei, jeder mit eigenem Spielbereich), alle verschieden, und legt die Karte in ihren Spielbereich.
 2. **Traumata** (Kampagne): Jeder Ermittler nimmt 1 Schaden pro körperlichem Trauma und 1 Horror pro geistigem
    Trauma.
 3. **Leitender Ermittler**: Bestimmt ihn; er nimmt den Marker und den Kampagnenleitfaden.
@@ -12,8 +12,8 @@
    (Leicht, Normal, Schwer oder Experte); die übrigen kommen zurück in die Schachtel. In einer Kampagne behaltet
    ihr den Beutel so, wie er am Ende des vorigen Szenarios war.
 7. **Ressourcen**: Jeder Ermittler nimmt 5 Ressourcen.
-8. **Starthände**: Jeder Spieler zieht 5 Karten. Jetzt gezogene Schwächen werden beiseitegelegt und ersetzt. In
-   Spielerreihenfolge darf jeder einmal einen Mulligan nehmen: beliebige dieser Karten beiseitelegen und ebenso
+8. **Starthände**: Jeder Ermittler zieht 5 Karten. Jetzt gezogene Schwächen werden beiseitegelegt und ersetzt. In
+   Spielerreihenfolge darf jeder Ermittler einmal einen Mulligan nehmen: beliebige dieser Karten beiseitelegen und ebenso
    viele ziehen. Danach alle beiseitegelegten Karten in ihre Decks mischen.
 9. **Szenario**: Lest die Einleitung im Kampagnenleitfaden und folgt dem Szenarioaufbau: Sucht die genannten
    Begegnungssets heraus, bringt die Startorte ins Spiel, legt die genannten Karten beiseite, stellt die
@@ -32,7 +32,7 @@ Arbeitszimmer, dem einzigen Ort im Spiel.
 
 ## Ein Deck bauen
 
-- Genau eine Ermittlerkarte pro Spieler.
+- Genau eine Ermittlerkarte pro Deck.
 - Die Deckgröße auf der Rückseite des Ermittlers (30 Karten bei den Ermittlern des Grundspiels), ohne Schwächen,
   ermittlerspezifische Karten und Szenariokarten.
 - Karten gemäß den Deckbau-Optionen und -Voraussetzungen des Ermittlers.

@@ -16,6 +16,21 @@ expansions:
 
 setup:
   pools:
+    layouts:
+      standard-layout: { name: Disposition standard, description: "Face équilibrée, la disposition du livret pour votre nombre de plateaux. Difficulté +0." }
+      alternate-layout: { name: Disposition alternative, description: "Face équilibrée, une autre disposition montrée dans les livrets (Fragment, Côte, Serpent, Escargot, Étoile…). Difficulté +0." }
+      archipelago-layout: { name: Archipel, description: "Face équilibrée, plateaux répartis en îlots. Environ +1 de difficulté." }
+      thematic-tokens: { name: Thématique avec jetons, description: "Face thématique avec les jetons de Branch & Claw / Jagged Earth. +1 de difficulté, 4 plateaux au maximum." }
+      thematic-no-tokens: { name: Thématique sans jetons, description: "Face thématique, sans jetons. +3 de difficulté, 4 plateaux au maximum." }
+    second-adversary-choice:
+      no-second-adversary: { name: Un Adversaire }
+      second-adversary: { name: Deux Adversaires, description: "Un Adversaire principal et un Adversaire en soutien." }
+    island-size:
+      standard-island: { name: Un plateau par Esprit }
+      larger-island: { name: Île agrandie, description: "Un plateau Île supplémentaire où aucun Esprit ne commence. Environ +2 à +4 de difficulté." }
+    aspects-choice:
+      no-aspects: { name: Sans Aspects }
+      aspects: { name: Avec Aspects, description: "Au plus un Aspect par Esprit." }
     spirits:
       lightnings-swift-strike: { name: "Lightning's Swift Strike", description: "Complexité faible. Dégâts rapides et explosifs." }
       river-surges-in-sunlight: { name: River Surges in Sunlight, description: "Complexité faible. Déplace les Envahisseurs et les Dahan." }
@@ -54,7 +69,7 @@ setup:
       brandenburg-prussia: { name: Le Royaume de Brandebourg-Prusse, description: "Le meilleur premier Adversaire : modifie surtout la mise en place ; les Envahisseurs avancent plus vite. Difficulté 1 (base) à 10 (niveau 6)." }
       england: { name: Le Royaume d'Angleterre, description: "Bâtit beaucoup et déborde sur les terres inexplorées. Difficulté 1 (base) à 10 (niveau 6)." }
       sweden: { name: Le Royaume de Suède, description: "Ravages plus dangereux ; peut ajouter du Fléau pendant la mise en place. Difficulté 1 (base) à 8 (niveau 6)." }
-      france: { name: Le Royaume de France (Colonie de plantation), description: "Répand rapidement les Villages. Avant la mise en place, ne gardez que 7 Villages par joueur : vous perdez si un Village ne peut pas être placé. Difficulté de base 2." }
+      france: { name: Le Royaume de France (Colonie de plantation), description: "Répand rapidement les Villages. Avant la mise en place, ne gardez que 7 Villages par Esprit : vous perdez si un Village ne peut pas être placé. Difficulté de base 2." }
       habsburg-monarchy: { name: La Monarchie des Habsbourg, description: "Éleveurs en mouvement : les Villages migrent vers les Ravages à venir. Ne nécessite pas les règles de Branch & Claw. Voir son panneau pour la difficulté." }
       russia: { name: Le Tsarat de Russie, description: "Explorateurs agressifs. Utilise les règles des jetons (incluses dans Jagged Earth). Voir son panneau pour la difficulté." }
       scotland: { name: Le Royaume d'Écosse, description: "Plaque tournante du commerce côtier : vous perdez si trop de terres côtières contiennent des Villes. Difficulté 1 (base) à 10 (niveau 6)." }
@@ -75,12 +90,46 @@ setup:
       varied-terrains: { name: Varied Terrains, description: "Plus difficile contre les Adversaires qui Bâtissent davantage." }
       a-diversity-of-spirits: { name: A Diversity of Spirits, description: "Modifie l'expérience plus que les mécanismes." }
       destiny-unfolds: { name: Destiny Unfolds, description: "Les Pouvoirs gagnés proviennent de vos cartes Destin." }
+  filters:
+    spirit-complexity:
+      label: Complexité des Esprits
+      options:
+        low: Faible
+        moderate: Modérée
+        high: Élevée
+        very-high: Très élevée
   steps:
+    second-adversary:
+      title: Second Adversaire
+      text: "Facultatif : affrontez deux Adversaires à la fois, un principal et un en soutien."
+    layout:
+      title: Disposition de l'Île
+      text: >
+        Face équilibrée : la disposition du livret pour votre nombre de plateaux, une autre disposition montrée dans
+        les livrets, ou un archipel. Face thématique (dos des plateaux, 4 plateaux au maximum) : pour les joueurs
+        expérimentés.
+    island-size:
+      title: Taille de l'Île
+      text: "Facultatif : ajoutez un plateau Île où aucun Esprit ne commence, pour une Île plus grande."
+    archipelago:
+      title: Archipel
+      text: >
+        Répartissez les plateaux en plusieurs îlots, chacun avec au moins un côté Océan. Cibler un Esprit sur un
+        autre îlot coûte 1 énergie par Océan traversé.
+    thematic-layout:
+      title: Face thématique
+      text: >
+        Disposez les plateaux thématiques : 1 plateau Nord-Est ; 2 plateaux Ouest et Est ; 3 plateaux Ouest, Est et
+        Nord-Est ; 4 plateaux Ouest, Est, Nord-Ouest et Nord-Est. Sans jetons, ignorez les icônes de mise en place de
+        Branch & Claw.
+    aspects-choice:
+      title: Aspects
+      text: "Facultatif : jouez certains Esprits avec un Aspect."
     adversary:
       title: Adversaire
       text: >
-        Choisissez d'abord l'Adversaire : il peut modifier la mise en place. Choisissez un niveau sur son panneau
-        (les niveaux sont cumulatifs) et placez si besoin ses tuiles de rappel sous les cases d'action des
+        Choisissez d'abord l'Adversaire : il peut modifier la mise en place. Un niveau est tiré avec lui (les niveaux
+        sont cumulatifs ; vous pouvez jouer un autre niveau de son panneau) et placez si besoin ses tuiles de rappel sous les cases d'action des
         Envahisseurs. Son niveau indique aussi combien de cartes Peur utiliser et comment les répartir.
     scenario:
       title: Scénario
@@ -90,7 +139,7 @@ setup:
     invader-board:
       title: Plateau Envahisseur et Peur
       text: >
-        Placez le plateau Envahisseur sur le côté. Mettez **4 marqueurs Peur par joueur** dans la réserve de Peur.
+        Placez le plateau Envahisseur sur le côté. Mettez **4 marqueurs Peur par Esprit** dans la réserve de Peur.
         Mélangez les cartes Peur et empilez-en **9** sur l'emplacement de la pioche Peur, avec l'intercalaire
         *Niveau de Terreur 3* à 3 cartes du bas et l'intercalaire *Niveau de Terreur 2* 3 cartes au-dessus
         (trois groupes de 3 cartes).
@@ -147,14 +196,13 @@ setup:
     island:
       title: L'Île
       text: >
-        Tirez au hasard **{players} plateau(x) Île** (un par joueur) et assemblez-les pour former l'Île. Chaque
+        Tirez au hasard **un plateau Île par Esprit** et assemblez-les pour former l'Île. Chaque
         terre porte des icônes : placez les Envahisseurs, Dahan et Fléau correspondants, pris dans la boîte (pas
-        sur la carte Fléau). Utilisez la face équilibrée ; la face thématique est réservée aux joueurs
-        expérimentés (+3 de difficulté).
+        sur la carte Fléau). Utilisez la face et la disposition choisies plus haut.
     large-island:
-      title: 5 ou 6 joueurs
+      title: 5 ou 6 Esprits
       text: >
-        Les parties à 5 ou 6 joueurs nécessitent les 2 plateaux Île supplémentaires de **Jagged Earth** (E et F).
+        Les parties à 5 ou 6 Esprits nécessitent les 2 plateaux Île supplémentaires de **Jagged Earth** (E et F).
         Dispositions équilibrées standard : « Crabe » pour 5 plateaux, « Deux centres » pour 6. Avec 4 plateaux ou
         moins, évitez d'associer E avec B ou F avec D (la petite lettre barrée) : cela concentre les terrains.
     starting-tokens:
@@ -171,8 +219,9 @@ setup:
     spirits:
       title: Esprits
       text: >
-        Chaque joueur prend tous les marqueurs Présence et les marqueurs d'effet temporaire d'une couleur, puis son
-        panneau Esprit et ses 4 cartes Pouvoir uniques (sa main de départ). Les nouveaux joueurs prennent un Esprit
+        Pour chaque Esprit, prenez tous les marqueurs Présence et les marqueurs d'effet temporaire d'une couleur, son
+        panneau Esprit et ses 4 cartes Pouvoir uniques (sa main de départ). Un joueur peut jouer plusieurs Esprits :
+        tout ce qui se compte « par joueur » à la mise en place et au score se compte alors par Esprit. Les nouveaux joueurs prennent un Esprit
         de complexité faible et sa carte Progression des Pouvoirs.
     presence:
       title: Présence de départ
@@ -184,7 +233,7 @@ setup:
     solo:
       title: Partie en solo
       text: >
-        Un seul plateau Île constitue toute l'Île. Les Pouvoirs qui ciblent *un autre Esprit* peuvent vous cibler
+        Avec un seul Esprit, un seul plateau Île constitue toute l'Île. Les Pouvoirs qui ciblent *un autre Esprit* peuvent vous cibler
         vous-même, mais sans le bonus supplémentaire prévu pour l'aide à un autre Esprit.
     first-explore:
       title: L'arrivée des Envahisseurs
@@ -198,8 +247,8 @@ score:
     victory: { label: Bonus de victoire, hint: "10 si les Esprits ont gagné, 0 sinon" }
     difficulty: { label: Difficulté, hint: "Victoire : 5 × difficulté. Défaite : 2 × difficulté (niveau de l'Adversaire + Scénario)" }
     invader-cards: { label: Cartes Envahisseur, hint: "Victoire : 2 par carte restant dans la pioche Envahisseur. Défaite : 1 par carte qui n'est plus dans la pioche (défaussée ou face visible)" }
-    dahan: { label: Dahan, hint: "+1 par groupe complet de Dahan vivants égal au nombre de joueurs (Dahan ÷ joueurs, arrondi à l'inférieur)" }
-    blight: { label: Fléau, hint: "Fléau sur l'Île ÷ nombre de joueurs, arrondi à l'inférieur : -1 point chacun" }
+    dahan: { label: Dahan, hint: "+1 par groupe complet de Dahan vivants égal au nombre d'Esprits (Dahan ÷ Esprits, arrondi à l'inférieur)" }
+    blight: { label: Fléau, hint: "Fléau sur l'Île ÷ nombre d'Esprits, arrondi à l'inférieur : -1 point chacun" }
   tiebreakRule: >
     Spirit Island est coopératif : tout le monde partage le même résultat et le même score, il n'y a pas
     d'égalité à départager.

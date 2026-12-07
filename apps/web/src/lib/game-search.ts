@@ -37,13 +37,29 @@ export function matchRank(name: string, q: string): number {
 /** Supported games before BGG-only games, then games before expansions */
 const weight = (s: GameSuggestion) => (s.supported ? 0 : 1) + (s.expansion ? 2 : 0);
 
-/** The best `max` suggestions for `query` (every one, in that order, when the query is empty) */
-export function suggest(all: GameSuggestion[], query: string, locale: string, max = 8): GameSuggestion[] {
+/**
+ * The best `max` suggestions for `query` (every one, in that order, when the query is empty). `popularity` (score by
+ * game id) puts the most popular games first among equal matches.
+ */
+export function suggest(
+	all: GameSuggestion[],
+	query: string,
+	locale: string,
+	max = 8,
+	popularity?: Map<string, number>
+): GameSuggestion[] {
 	const q = fold(query.trim());
+	const score = (s: GameSuggestion) => (s.id && popularity?.get(s.id)) || 0;
 	return all
 		.map((s) => ({ s, r: q ? matchRank(s.name, q) : 0 }))
 		.filter((x) => x.r >= 0)
-		.sort((a, b) => a.r - b.r || weight(a.s) - weight(b.s) || a.s.name.localeCompare(b.s.name, locale))
+		.sort(
+			(a, b) =>
+				a.r - b.r ||
+				score(b.s) - score(a.s) ||
+				weight(a.s) - weight(b.s) ||
+				a.s.name.localeCompare(b.s.name, locale)
+		)
 		.slice(0, max)
 		.map((x) => x.s);
 }

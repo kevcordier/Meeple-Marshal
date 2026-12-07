@@ -88,11 +88,14 @@ const condition = z.object({
   withoutExpansion: z.union([id, z.array(id).min(1)]).optional(),
   /** Previous step id → accepted item ids */
   picked: z.record(id, z.array(id).min(1)).optional(),
+  /** Previous step id → bounds on the number of items it drew */
+  pickCount: z.record(id, range.partial()).optional(),
 });
 
 /** `when:` of an automa card: a condition without `picked` (the deck does not depend on setup draws), rejected if set */
 const cardCondition = condition.extend({
   picked: z.undefined({ error: 'automa cards cannot use `picked` (the deck does not depend on setup draws)' }).optional(),
+  pickCount: z.undefined({ error: 'automa cards cannot use `pickCount` (the deck does not depend on setup draws)' }).optional(),
 });
 
 const poolItem = z.object({
@@ -100,7 +103,14 @@ const poolItem = z.object({
   name: z.string(),
   expansion: id.optional(),
   description: z.string().optional(),
+  tags: z.array(id).optional(),
+  difficulty: z.number().optional(),
+  levels: z.array(z.number()).min(1).optional(),
 });
+
+const setupFilter = z
+  .object({ id, pool: z.string(), label: z.string(), options: z.array(z.object({ id, label: z.string() })).min(1) })
+  .refine((f) => new Set(f.options.map((o) => o.id)).size === f.options.length, 'filter option ids must be distinct');
 
 const step = z.object({
   id,
@@ -112,13 +122,22 @@ const step = z.object({
       pool: z.string(),
       count: z.number().int().positive().optional(),
       perPlayer: z.number().int().positive().optional(),
+      maxPerPlayer: z.number().int().positive().optional(),
     })
+    .refine(
+      (c) => c.maxPerPlayer === undefined || (c.perPlayer !== undefined && c.maxPerPlayer >= c.perPlayer),
+      'maxPerPlayer needs perPlayer and must not be below it',
+    )
     .optional(),
 });
 
 export const setupYml = z.object({
   pools: z.record(z.string(), z.array(poolItem)).nullish().transform((x) => x ?? {}),
   steps: z.array(step),
+  filters: z
+    .array(setupFilter)
+    .optional()
+    .refine((fs) => !fs || new Set(fs.map((f) => f.id)).size === fs.length, 'filter ids must be distinct'),
 });
 
 /** `modules/<id>/setup.yml`: steps grafted onto the setup when the module is drawn. */
@@ -357,6 +376,10 @@ export const automaYml = z
     /** Reaction-table automa: one reaction per card the human can play */
     reactions: z.array(automaReaction).min(1).optional(),
     dice: z.array(automaDie).min(1).optional(),
+    /** Reaction table: replaces "Which card did you play?" */
+    prompt: z.string().optional(),
+    /** Reaction table: replaces "What did you do with the {card}?" (`{card}` = the picked reaction's title) */
+    optionPrompt: z.string().optional(),
   })
   .refine((a) => a.cards.length > 0 || a.flipDeck || a.reactions, 'automa.yml needs cards, a flipDeck or reactions')
   .refine((a) => !a.setAside || a.setAside < a.cards.length, 'automa.yml: setAside must leave at least one card')
@@ -386,6 +409,9 @@ export const automaYml = z
       ctx.addIssue({ code: 'custom', message: '`reactions` cannot be combined with cards, flipDeck, difficulty, tiebreaker, roundDraw, setAside or extendsGame', path: ['reactions'] });
     }
     if (a.dice && !a.reactions) ctx.addIssue({ code: 'custom', message: '`dice` are only rolled by `reactions`', path: ['dice'] });
+    for (const key of ['prompt', 'optionPrompt'] as const) {
+      if (a[key] !== undefined && !a.reactions) ctx.addIssue({ code: 'custom', message: `\`${key}\` is only used by \`reactions\``, path: [key] });
+    }
     const dice = new Set<string>();
     a.dice?.forEach((d, i) => {
       if (dice.has(d.id)) ctx.addIssue({ code: 'custom', message: `duplicate die id "${d.id}"`, path: ['dice', i, 'id'] });
@@ -436,6 +462,8 @@ const automaTexts = z
   .object({
     name: z.string(),
     intro: z.string(),
+    prompt: z.string(),
+    optionPrompt: z.string(),
     cards: texts({
       title: z.string(),
       text: z.string(),
@@ -488,6 +516,8 @@ export const translationYml = z
         /** Pool id → item id → texts */
         pools: z.record(z.string(), texts({ name: z.string(), description: z.string() })),
         steps: texts({ title: z.string(), text: z.string() }),
+        /** Filter id → label and option id → label */
+        filters: z.record(z.string(), z.object({ label: z.string(), options: z.record(z.string(), z.string()) }).partial()),
       })
       .partial(),
     score: z

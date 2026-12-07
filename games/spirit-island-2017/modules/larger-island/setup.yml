@@ -1,0 +1,10 @@
+# Larger Island (Jagged Earth play option): grafted when "Larger Island" is chosen.
+steps:
+  - id: extra-board
+    title: Extra island board
+    text: >
+      Add **one more island board** than Spirits (a spare board is needed: 4 at most with the base game, 6 with
+      Jagged Earth); no Spirit starts there. Size the Blight pool by boards and add 1 Fear marker per Spirit. No
+      adversary setup pieces go on the extra board, and with 1 to 4 Spirits it gets fewer starting Invaders (see the
+      rulebook table). Difficulty: about +2 at difficulty 0, +3 at 3, +4 at 6.
+    after: island

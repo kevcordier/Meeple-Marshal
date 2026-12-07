@@ -1,0 +1,8 @@
+# German translation of the aspects module steps.
+steps:
+  pick-aspects:
+    title: Aspekte wählen
+    text: >
+      Jeder Geist darf **höchstens einen Aspekt** aus den vorhandenen für ihn erhalten; wendet dessen
+      Aufbauänderungen an (oben auf der Karte). Aspekte aus mehreren Karten werden vollständig verwendet. Erste
+      Partie mit einem Geist: kein Aspekt oder einer, der die Komplexität senkt.

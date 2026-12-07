@@ -44,6 +44,12 @@ export interface SetupProgress {
 	seed?: number;
 	/** Players' choices sent to the setup API (one id per slot, null = random) */
 	choices: Record<string, (string | null)[]>;
+	/** Items each player takes on a `maxPerPlayer` step (step id → count per player); absent = the minimum */
+	counts?: Record<string, number[]>;
+	/** Setup filters sent to the setup API (filter id → option ids kept); absent = no filtering */
+	filters?: Record<string, string[]>;
+	/** Wanted total difficulty sent to the setup API; absent bound = none */
+	difficulty?: { min?: number; max?: number };
 	/** Ids of the setup steps already done */
 	done: string[];
 }

@@ -121,6 +121,11 @@ export interface Condition {
    * the referenced step drew at least one of these items (e.g. `{ board: [bird, snake] }`).
    */
   picked?: Record<string, string[]>;
+  /**
+   * Number of items drawn by previous steps: step id → bounds (included). A skipped step drew 0
+   * (e.g. `{ spirits: { min: 5 } }` with several Spirits per player).
+   */
+  pickCount?: Record<string, Partial<Range>>;
 }
 
 /** Item of a drawable pool: character, module, board… */
@@ -129,6 +134,26 @@ export interface PoolItem {
   name: string;
   expansion?: string;
   description?: string;
+  /** Free tags matched by the setup filters (e.g. a complexity level) */
+  tags?: string[];
+  /** Fixed difficulty added to the setup total when drawn */
+  difficulty?: number;
+  /** Difficulty per level (index = level, 0 = base): a level is drawn with the item (takes precedence over `difficulty`) */
+  levels?: number[];
+  /** Level drawn, on a resolved pick of an item with `levels` */
+  level?: number;
+}
+
+/**
+ * Player-facing filter on a pool: only items tagged with one of the selected options
+ * (or tagged with none of the filter's options) can be drawn at random.
+ */
+export interface SetupFilter {
+  id: string;
+  /** Pool id in setup.yml (`pools`) */
+  pool: string;
+  label: string;
+  options: { id: string; label: string }[];
 }
 
 export interface SetupChoice {
@@ -138,6 +163,8 @@ export interface SetupChoice {
   count?: number;
   /** Number to draw per player (takes precedence over count) */
   perPlayer?: number;
+  /** Most items a player may take (several characters for one player); `perPlayer` is then the least */
+  maxPerPlayer?: number;
 }
 
 export interface SetupStepDef {
@@ -170,6 +197,7 @@ export interface ModuleDef {
 export interface SetupDef {
   pools: Record<string, PoolItem[]>;
   steps: SetupStepDef[];
+  filters?: SetupFilter[];
   /** Modules by pool item id */
   modules?: Record<string, ModuleDef>;
 }
@@ -195,6 +223,8 @@ export interface ResolvedSetup {
   steps: ResolvedSetupStep[];
   /** Drawn modules, in order (to show only their rules) */
   modules: string[];
+  /** Total difficulty of the picks, when the game's pools carry difficulties */
+  difficulty?: number;
 }
 
 export interface ScoreCategory {
@@ -344,6 +374,10 @@ export interface AutomaDeck {
   /** Reaction-table automa: its reactions available with these players and expansions (`cards` is then empty) */
   reactions?: AutomaReaction[];
   dice?: AutomaDie[];
+  /** Reaction table: question above the reactions (default: the app's "Which card did you play?") */
+  prompt?: string;
+  /** Reaction table: question above a reaction's options, `{card}` = the reaction's title (default: the app's own) */
+  optionPrompt?: string;
 }
 
 export interface AutomaDef {
@@ -372,6 +406,10 @@ export interface AutomaDef {
   /** Reaction-table automa: it reacts to the card the human played (no deck), see `rollDice` */
   reactions?: AutomaReaction[];
   dice?: AutomaDie[];
+  /** Reaction table only: question above the reactions */
+  prompt?: string;
+  /** Reaction table only: question above a reaction's options, may contain `{card}` */
+  optionPrompt?: string;
 }
 
 /** Step of the sequence of a turn or a round (`play.yml` → `turn`). */

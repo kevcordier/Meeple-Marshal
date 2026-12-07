@@ -1,0 +1,165 @@
+pools:
+  investigators:
+    - { id: roland-banks, name: Roland Banks, description: "Guardian. Federal agent: strong fighter who discovers clues by defeating enemies. Low sanity. Recommended for a first solo game." }
+    - { id: daisy-walker, name: Daisy Walker, description: "Seeker. Librarian: high intellect, gathers clues and supports the team with Tomes and Spells. Weak at combat and agility." }
+    - { id: skids-otoole, name: "\"Skids\" O'Toole", description: "Rogue. Ex-con: generates resources and spends them for extra actions. Can fight or evade." }
+    - { id: agnes-baker, name: Agnes Baker, description: "Mystic. Waitress and budding sorceress: high willpower, turns the horror she takes into damage." }
+    - { id: wendy-adams, name: Wendy Adams, description: "Survivor. Orphan: excellent at evading, can cancel and redraw chaos tokens by discarding cards." }
+    - { id: zoey-samaras, name: "Zoey Samaras", description: "Guardian. The Chef. Willpower 4 · Intellect 2 · Combat 4 · Agility 2 · Health 9 · Sanity 6", expansion: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022 }
+    - { id: rex-murphy, name: "Rex Murphy", description: "Seeker. The Reporter. Willpower 3 · Intellect 4 · Combat 2 · Agility 3 · Health 6 · Sanity 9", expansion: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022 }
+    - { id: jenny-barnes, name: "Jenny Barnes", description: "Rogue. The Dilettante. Willpower 3 · Intellect 3 · Combat 3 · Agility 3 · Health 8 · Sanity 7", expansion: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022 }
+    - { id: jim-culver, name: "Jim Culver", description: "Mystic. The Musician. Willpower 4 · Intellect 3 · Combat 3 · Agility 2 · Health 7 · Sanity 8", expansion: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022 }
+    - { id: ashcan-pete, name: "\"Ashcan\" Pete", description: "Survivor. The Drifter. Willpower 4 · Intellect 2 · Combat 2 · Agility 3 · Health 6 · Sanity 5", expansion: arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022 }
+    - { id: mark-harrigan, name: "Mark Harrigan", description: "Guardian. The Soldier. Willpower 3 · Intellect 2 · Combat 5 · Agility 3 · Health 9 · Sanity 5", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: minh-thi-phan, name: "Minh Thi Phan", description: "Seeker. The Secretary. Willpower 4 · Intellect 4 · Combat 2 · Agility 2 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: sefina-rousseau, name: "Sefina Rousseau", description: "Rogue. The Painter. Willpower 4 · Intellect 2 · Combat 2 · Agility 4 · Health 5 · Sanity 9", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: akachi-onyele, name: "Akachi Onyele", description: "Mystic. The Shaman. Willpower 5 · Intellect 2 · Combat 3 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: william-yorick, name: "William Yorick", description: "Survivor. The Gravedigger. Willpower 3 · Intellect 2 · Combat 4 · Agility 3 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: lola-hayes, name: "Lola Hayes", description: "Neutral. The Actress. Willpower 3 · Intellect 3 · Combat 3 · Agility 3 · Health 6 · Sanity 6", expansion: arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022 }
+    - { id: leo-anderson, name: "Leo Anderson", description: "Guardian. The Expedition Leader. Willpower 4 · Intellect 3 · Combat 4 · Agility 1 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023 }
+    - { id: ursula-downs, name: "Ursula Downs", description: "Seeker. The Explorer. Willpower 3 · Intellect 4 · Combat 1 · Agility 4 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023 }
+    - { id: finn-edwards, name: "Finn Edwards", description: "Rogue. The Bootlegger. Willpower 1 · Intellect 4 · Combat 3 · Agility 4 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023 }
+    - { id: father-mateo, name: "Father Mateo", description: "Mystic. The Priest. Willpower 4 · Intellect 3 · Combat 2 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023 }
+    - { id: calvin-wright, name: "Calvin Wright", description: "Survivor. The Haunted. Willpower 0 · Intellect 0 · Combat 0 · Agility 0 · Health 6 · Sanity 6", expansion: arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023 }
+    - { id: carolyn-fern, name: "Carolyn Fern", description: "Guardian. The Psychologist. Willpower 3 · Intellect 4 · Combat 2 · Agility 2 · Health 6 · Sanity 9", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: joe-diamond, name: "Joe Diamond", description: "Seeker. The Private Investigator. Willpower 2 · Intellect 4 · Combat 4 · Agility 2 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: preston-fairmont, name: "Preston Fairmont", description: "Rogue. The Millionaire. Willpower 1 · Intellect 1 · Combat 1 · Agility 1 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: diana-stanley, name: "Diana Stanley", description: "Mystic. The Redeemed Cultist. Willpower 1 · Intellect 3 · Combat 3 · Agility 3 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: rita-young, name: "Rita Young", description: "Survivor. The Athlete. Willpower 3 · Intellect 2 · Combat 3 · Agility 5 · Health 9 · Sanity 5", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: marie-lambeau, name: "Marie Lambeau", description: "Mystic. The Entertainer. Willpower 4 · Intellect 4 · Combat 1 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023 }
+    - { id: tommy-muldoon, name: "Tommy Muldoon", description: "Guardian. The Rookie Cop. Willpower 3 · Intellect 3 · Combat 4 · Agility 2 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024 }
+    - { id: mandy-thompson, name: "Mandy Thompson", description: "Seeker. The Researcher. Willpower 3 · Intellect 5 · Combat 1 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024 }
+    - { id: tony-morgan, name: "Tony Morgan", description: "Rogue. The Bounty Hunter. Willpower 2 · Intellect 3 · Combat 5 · Agility 2 · Health 9 · Sanity 5", expansion: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024 }
+    - { id: luke-robinson, name: "Luke Robinson", description: "Mystic. The Dreamer. Willpower 4 · Intellect 3 · Combat 2 · Agility 3 · Health 5 · Sanity 9", expansion: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024 }
+    - { id: patrice-hathaway, name: "Patrice Hathaway", description: "Survivor. The Violinist. Willpower 4 · Intellect 2 · Combat 2 · Agility 2 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024 }
+    - { id: sister-mary, name: "Sister Mary", description: "Guardian. The Nun. Willpower 4 · Intellect 2 · Combat 3 · Agility 3 · Health 5 · Sanity 9", expansion: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024 }
+    - { id: amanda-sharpe, name: "Amanda Sharpe", description: "Seeker. The Student. Willpower 2 · Intellect 2 · Combat 2 · Agility 2 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024 }
+    - { id: trish-scarborough, name: "Trish Scarborough", description: "Rogue. The Spy. Willpower 2 · Intellect 4 · Combat 2 · Agility 4 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024 }
+    - { id: dexter-drake, name: "Dexter Drake", description: "Mystic. The Magician. Willpower 5 · Intellect 2 · Combat 3 · Agility 2 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024 }
+    - { id: silas-marsh, name: "Silas Marsh", description: "Survivor. The Sailor. Willpower 2 · Intellect 2 · Combat 4 · Agility 4 · Health 9 · Sanity 5", expansion: arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024 }
+    - { id: daniela-reyes, name: "Daniela Reyes", description: "Guardian. The Mechanic. Willpower 4 · Intellect 1 · Combat 5 · Agility 2 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021 }
+    - { id: norman-withers, name: "Norman Withers", description: "Seeker. The Astronomer. Willpower 4 · Intellect 5 · Combat 2 · Agility 1 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021 }
+    - { id: monterey-jack, name: "Monterey Jack", description: "Rogue. The Archaeologist. Willpower 1 · Intellect 4 · Combat 2 · Agility 5 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021 }
+    - { id: lily-chen, name: "Lily Chen", description: "Mystic. The Martial Artist. Willpower 3 · Intellect 2 · Combat 4 · Agility 3 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021 }
+    - { id: bob-jenkins, name: "Bob Jenkins", description: "Survivor. The Salesman. Willpower 2 · Intellect 4 · Combat 3 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021 }
+    - { id: carson-sinclair, name: "Carson Sinclair", description: "Guardian. The Butler. Willpower 2 · Intellect 2 · Combat 2 · Agility 2 · Health 6 · Sanity 6", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: vincent-lee, name: "Vincent Lee", description: "Seeker. The Doctor. Willpower 3 · Intellect 4 · Combat 3 · Agility 1 · Health 9 · Sanity 6", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: kymani-jones, name: "Kymani Jones", description: "Rogue. The Security Consultant. Willpower 3 · Intellect 2 · Combat 2 · Agility 5 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: amina-zidane, name: "Amina Zidane", description: "Mystic. The Operator. Willpower 3 · Intellect 3 · Combat 3 · Agility 3 · Health 5 · Sanity 9", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: darrell-simmons, name: "Darrell Simmons", description: "Survivor. The Photographer. Willpower 2 · Intellect 5 · Combat 2 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: charlie-kane, name: "Charlie Kane", description: "Neutral. The Politician. Willpower 1 · Intellect 1 · Combat 1 · Agility 1 · Health 6 · Sanity 6", expansion: arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022 }
+    - { id: wilson-richards, name: "Wilson Richards", description: "Guardian. The Handyman. Willpower 3 · Intellect 3 · Combat 3 · Agility 3 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024 }
+    - { id: kate-winthrop, name: "Kate Winthrop", description: "Seeker. The Scientist. Willpower 2 · Intellect 4 · Combat 2 · Agility 4 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024 }
+    - { id: alessandra-zorzi, name: "Alessandra Zorzi", description: "Rogue. The Countess. Willpower 3 · Intellect 4 · Combat 2 · Agility 4 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024 }
+    - { id: kohaku-narukami, name: "Kōhaku Narukami", description: "Mystic. The Folklorist. Willpower 4 · Intellect 4 · Combat 3 · Agility 1 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024 }
+    - { id: hank-samson, name: "Hank Samson", description: "Survivor. The Farmhand. Willpower 3 · Intellect 1 · Combat 5 · Agility 3 · Health 5 · Sanity 5", expansion: arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024 }
+    - { id: marion-tavares, name: "Marion Tavares", description: "Guardian. The Trawler. Willpower 2 · Intellect 3 · Combat 4 · Agility 3 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: lucius-galloway, name: "Lucius Galloway", description: "Seeker. The Poet. Willpower 2 · Intellect 4 · Combat 1 · Agility 5 · Health 8 · Sanity 6", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: agatha-crane, name: "Agatha Crane", description: "Seeker or Mystic. The Parapsychologist. Willpower 4 · Intellect 4 · Combat 1 · Agility 3 · Health 6 · Sanity 8", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: michael-mcglen, name: "Michael McGlen", description: "Rogue. The Gangster. Willpower 3 · Intellect 1 · Combat 5 · Agility 3 · Health 9 · Sanity 5", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: gloria-goldberg, name: "Gloria Goldberg", description: "Mystic. The Writer. Willpower 5 · Intellect 4 · Combat 2 · Agility 1 · Health 5 · Sanity 9", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: george-barnaby, name: "George Barnaby", description: "Survivor. The Lawyer. Willpower 2 · Intellect 4 · Combat 3 · Agility 3 · Health 7 · Sanity 7", expansion: arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025 }
+    - { id: nathaniel-cho, name: "Nathaniel Cho", description: "Guardian. The Boxer. Willpower 3 · Intellect 2 · Combat 5 · Agility 2 · Health 9 · Sanity 6", expansion: arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020 }
+    - { id: harvey-walters, name: "Harvey Walters", description: "Seeker. The Professor. Willpower 4 · Intellect 5 · Combat 1 · Agility 2 · Health 7 · Sanity 8", expansion: arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020 }
+    - { id: winifred-habbamock, name: "Winifred Habbamock", description: "Rogue. The Aviatrix. Willpower 1 · Intellect 3 · Combat 3 · Agility 5 · Health 8 · Sanity 7", expansion: arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020 }
+    - { id: jacqueline-fine, name: "Jacqueline Fine", description: "Mystic. The Psychic. Willpower 5 · Intellect 3 · Combat 2 · Agility 2 · Health 6 · Sanity 9", expansion: arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020 }
+    - { id: stella-clark, name: "Stella Clark", description: "Survivor. The Letter Carrier. Willpower 3 · Intellect 2 · Combat 3 · Agility 4 · Health 8 · Sanity 8", expansion: arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020 }
+    - { id: tommy-muldoon-2026, name: "Tommy Muldoon", description: "Chapter Two deck (2026). Guardian. The Officer. Willpower 3 · Intellect 3 · Combat 4 · Agility 2 · Health 9 · Sanity 6", expansion: arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026 }
+    - { id: carolyn-fern-2026, name: "Carolyn Fern", description: "Chapter Two deck (2026). Seeker. The Psychologist. Willpower 3 · Intellect 5 · Combat 1 · Agility 3 · Health 6 · Sanity 9", expansion: arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026 }
+    - { id: andre-patel-2026, name: "André Patel", description: "Chapter Two deck (2026). Rogue. The Film Star. Willpower 2 · Intellect 3 · Combat 2 · Agility 5 · Health 7 · Sanity 8", expansion: arkham-horror-the-card-game-andre-patel-investigator-deck-2026 }
+    - { id: marie-lambeau-2026, name: "Marie Lambeau", description: "Chapter Two deck (2026). Mystic. The Entertainer. Willpower 4 · Intellect 4 · Combat 1 · Agility 3 · Health 8 · Sanity 7", expansion: arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026 }
+    - { id: miguel-de-la-cruz-2026, name: "Miguel de la Cruz", description: "Chapter Two deck (2026). Survivor. The Rancher. Willpower 3 · Intellect 2 · Combat 3 · Agility 4 · Health 8 · Sanity 8", expansion: arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026 }
+  scenarios:
+    - { id: the-gathering, name: "1. The Gathering", description: "First scenario of Night of the Zealot, used to learn the game. Start in the Study." }
+    - { id: the-midnight-masks, name: "2. The Midnight Masks", description: "Second scenario: hunt down the cultists hidden across Arkham before midnight." }
+    - { id: the-devourer-below, name: "3. The Devourer Below", description: "Final scenario: stop the ritual in the woods before something ancient awakens." }
+  difficulty:
+    - { id: easy, name: Easy }
+    - { id: standard, name: Standard }
+    - { id: hard, name: Hard }
+    - { id: expert, name: Expert }
+
+steps:
+  - id: scenario
+    title: Scenario
+    text: >
+      Play the **Night of the Zealot** campaign in order, or one of its scenarios as a standalone game. New
+      group? Start with **The Gathering**, following the Learn to Play book and the Campaign Guide. Before the
+      second scenario, read the expanded campaign rules in the Campaign Guide.
+    choose: { pool: scenarios, count: 1 }
+  - id: difficulty
+    title: Difficulty
+    text: >
+      At the start of a campaign (or a standalone scenario), agree on a difficulty level. It sets which chaos
+      tokens go into the bag (see the campaign setup in the Campaign Guide). First game: use the 16 tokens shown
+      in the Learn to Play book.
+    choose: { pool: difficulty, count: 1 }
+  - id: investigators
+    title: Investigators
+    text: >
+      Each player chooses an investigator (a player may control two, each with its own play area and deck); all investigators must be **different**. Place each investigator card in its play area. First game: take
+      the investigator's pack and its **starter deck** (card lists in the Learn to Play book). Custom decks: 30 cards, level 0 only at the start of a campaign, at most 2 copies by
+      title, plus the investigator's required cards and a random basic weakness.
+      A single core set has only one copy of most player cards: two starter decks that use the same class cannot
+      be played together, and 3 or 4 investigators need a second core set.
+    choose: { pool: investigators, perPlayer: 1, maxPerPlayer: 2 }
+  - id: expansion-cards
+    title: Investigator expansions
+    text: >
+      Investigators from an investigator expansion use the same rules. Add the player cards of every investigator
+      expansion you own to the pool you build decks from (their deckbuilding options are on the back of each
+      investigator card). Two versions of the same investigator (same name) cannot play in the same game.
+    when: { expansion: [arkham-horror-the-card-game-the-dunwich-legacy-investigator-expansion-2022, arkham-horror-the-card-game-the-path-to-carcosa-investigator-expansion-2022, arkham-horror-the-card-game-the-forgotten-age-investigator-expansion-2023, arkham-horror-the-card-game-the-circle-undone-investigator-expansion-2023, arkham-horror-the-card-game-the-dream-eaters-investigator-expansion-2024, arkham-horror-the-card-game-the-innsmouth-conspiracy-investigator-expansion-2024, arkham-horror-the-card-game-edge-of-the-earth-investigator-expansion-2021, arkham-horror-the-card-game-the-scarlet-keys-investigator-expansion-2022, arkham-horror-the-card-game-the-feast-of-hemlock-vale-investigator-expansion-2024, arkham-horror-the-card-game-the-drowned-city-investigator-expansion-2025, arkham-horror-the-card-game-nathaniel-cho-investigator-starter-deck-2020, arkham-horror-the-card-game-harvey-walters-investigator-starter-deck-2020, arkham-horror-the-card-game-winifred-habbamock-investigator-starter-deck-2020, arkham-horror-the-card-game-jacqueline-fine-investigator-starter-deck-2020, arkham-horror-the-card-game-stella-clark-investigator-starter-deck-2020, arkham-horror-the-card-game-tommy-muldoon-investigator-deck-2026, arkham-horror-the-card-game-carolyn-fern-investigator-deck-2026, arkham-horror-the-card-game-andre-patel-investigator-deck-2026, arkham-horror-the-card-game-marie-lambeau-investigator-deck-2026, arkham-horror-the-card-game-miguel-de-la-cruz-investigator-deck-2026] }
+  - id: solo
+    title: Solo play
+    text: >
+      Play a single investigator (Roland Banks is the recommended choice to learn), or control **two
+      investigators** yourself, each with its own deck and play area: everything then counts as a
+      two-investigator game.
+    when: { players: { max: 1 } }
+  - id: trauma
+    title: Trauma
+    text: >
+      Campaign play: each investigator starts with **1 damage per physical trauma** and **1 horror per mental
+      trauma** recorded in the campaign log.
+  - id: lead
+    title: Lead investigator
+    text: >
+      Choose a lead investigator and give them the lead investigator token and the Campaign Guide. They break
+      ties and settle rules doubts in the worst way for the group (the Grim Rule).
+  - id: decks
+    title: Investigator decks
+    text: Shuffle each investigator's deck.
+  - id: tokens
+    title: Token pool
+    text: Put the damage, horror, clue/doom and resource tokens within easy reach of everyone.
+  - id: chaos-bag
+    title: Chaos bag
+    text: >
+      Put the chaos tokens of the chosen difficulty into the bag and return the others to the box. Later
+      scenarios of a campaign keep the bag as it was at the end of the previous one (with any tokens added or
+      removed by resolutions).
+  - id: resources
+    title: Starting resources
+    text: Each investigator takes **5 resources**.
+  - id: opening-hand
+    title: Opening hand
+    text: >
+      Each investigator draws **5 cards**. A weakness drawn now is set aside and replaced. In player order, each
+      investigator may **mulligan once**: set aside any number of these cards and draw as many. Then shuffle every
+      set-aside card back into its deck.
+  - id: scenario-setup
+    title: Scenario setup
+    text: >
+      Read the scenario introduction in the Campaign Guide, then follow its setup: gather the listed encounter
+      sets, put the starting locations into play (unrevealed side up), set aside the listed cards, place the
+      mini-cards at the starting location (it is revealed and gets its clues) and shuffle the remaining
+      encounter cards into the encounter deck.
+  - id: act-agenda
+    title: Agenda, act and reference card
+    text: >
+      Stack the agenda cards in order (1a on top) and the act cards in order (1a on top), then read their story
+      text. Put the scenario reference card next to the agenda deck.
+  - id: first-round
+    title: First round
+    text: Skip the **Mythos phase** of the first round and start with the Investigation phase.
