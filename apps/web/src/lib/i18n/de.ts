@@ -240,6 +240,8 @@ const de: Messages = {
 	'game.complexity.hard': "Anspruchsvoll",
 	'game.facts.tags': "Schlagwörter",
 	'game.expansions.title': "Erweiterungen",
+	'game.expansions.showAll': 'Alle {count} Erweiterungen anzeigen',
+	'game.expansions.showLess': 'Weniger anzeigen',
 	'game.baseGames': { one: "Grundspiel:", other: "Grundspiele:" },
 	'game.relations.title': "Verwandte Spiele",
 	'game.relations.sequel': "Fortsetzung von",

@@ -240,6 +240,8 @@ const fr: Messages = {
 	'game.complexity.hard': "Expert",
 	'game.facts.tags': "Tags",
 	'game.expansions.title': "Extensions",
+	'game.expansions.showAll': 'Voir les {count} extensions',
+	'game.expansions.showLess': 'Voir moins',
 	'game.baseGames': { one: "Jeu de base :", other: "Jeux de base :" },
 	'game.relations.title': "Jeux liés",
 	'game.relations.sequel': "Suite de",

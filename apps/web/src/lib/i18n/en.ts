@@ -243,6 +243,8 @@ const en = {
 	'game.complexity.hard': "Hard",
 	'game.facts.tags': "Tags",
 	'game.expansions.title': "Expansions",
+	'game.expansions.showAll': 'Show all {count} expansions',
+	'game.expansions.showLess': 'Show fewer',
 	'game.baseGames': { one: "Base game:", other: "Base games:" },
 	'game.relations.title': "Related games",
 	'game.relations.sequel': "Sequel to",
