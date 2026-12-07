@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.5.0 - 2026-12-07
+
+### Features
+- Setup: filter random draws (e.g. Spirit Island spirits by complexity).
+- Setup: ask for a target difficulty range; adversary levels and total difficulty are shown.
+- Setup: a player can control several characters (two Spirits or two investigators).
+- Solo: reaction-table bots can ask their own questions.
+- Search: the most popular games of the week come first.
+- Admin: sync a game with BoardGameGeek from its detail page.
+
+### Games
+- Added Root, with its Clockwork bots.
+- Added Arkham Horror: The Card Game (2016 edition).
+- Spirit Island: aspects, larger island and second adversary modules.
+
 ## v0.4.0 - 2026-12-06
 
 ### Fixes
