@@ -1,0 +1,49 @@
+# Game aids for the Play page. No fixed number of rounds: the episode ends when its objectives are met (win) or
+# fail; in campaign mode the loss of a single Hero ends the game.
+rotateFirstPlayer: false
+
+turn:
+  - id: player-turn
+    title: Player turn
+    text: >
+      Clockwise, each player spends **3 Actions** per Hero they control. After every Action, resolve its noise
+      (Creatures in range move toward it, roll the Biohazard die for each board-tile entrance in range) or the
+      reaction to a missed silent attack.
+  - id: hero-activation
+    title: End of a player's turn
+    text: >
+      Every Creature that saw the Hero at any point of the turn moves toward them, then makes its close or ranged
+      attack if the Hero is in reach.
+  - id: creature-spawn
+    title: "Creatures' turn: spawn"
+    text: >
+      Once every player has played: roll the Biohazard die for the **Biohazard sign** and place that many Creatures
+      there; if the Morgue is revealed, roll again for it (Creatures already inside step out into the street).
+  - id: hordes
+    title: "Creatures' turn: hordes"
+    text: >
+      Only **Hordes** move (5+ Creatures on 1 to 3 adjacent squares), in priority toward: the last noise, a vehicle
+      that just moved, a Hero fighting, a Hero who moved, a still Hero in sight, else straight ahead. Ties: the Hero
+      with the least Health.
+
+actions:
+  - { id: move, title: Move, tag: Action, text: "1 to 5 squares, no diagonals. Stops on a square with a Creature, or on a Threshold / Grapple square to enter or climb. Only 2 squares while carrying an object or body." }
+  - { id: sewers, title: Sewer shortcut, tag: Action, text: "From a manhole, roll a Combat die: even, go to another manhole; odd, a Creature comes out and you must fight it if you have Actions left." }
+  - { id: building, title: Enter or leave a building, tag: Action, text: "From the Threshold. First visit: place the building tile, roll the Biohazard die and place the Creatures (free)." }
+  - { id: room, title: Change room or floor, tag: Action, text: "Flip the tile to change floor. An unexplored part: roll the Biohazard die for Creatures (free)." }
+  - { id: roof, title: Climb or leave a roof, tag: Action, text: "Via a Grapple square. Jumping down without one: lose the Health shown on a Combat die. Adjacent roofs: 1 Action to cross." }
+  - { id: carry, title: Carry or drop, tag: Action, text: "Pick up or drop a 3D object or a body on your square. While carrying: 2-square moves, no weapons." }
+  - { id: search, title: Search, tag: Action, text: "Room cleared of Creatures first. Roll the Search die (weapon, bonus, Creature, care & food, alarm, ammo), or flip a Container." }
+  - { id: trade, title: Trade, tag: Action, text: "Give or swap equipment and ammo with a Hero on your square (personal weapons excepted)." }
+  - { id: use-card, title: Use a card, tag: Action, text: "Care & Food or Bonus card. Free: energy drink, gas mask, combat reroll." }
+  - { id: hq, title: HQ storage, tag: Action, text: "In the HQ, drop and/or pick up equipment in one Action." }
+  - { id: regenerate, title: Regenerate, tag: Action, text: "In the HQ, +2 Health. Once per game per player." }
+  - { id: airdrop, title: Supply drop, tag: Action, text: "Once per game, in episodes showing the drop logo: each player picks a card for the drop pile, roll for each crate's landing zone." }
+  - { id: loot, title: Loot a zombified Hero, tag: Action, text: "Right after killing them, on their square: take their cards and ammo as room allows." }
+  - { id: vehicle, title: Board or leave a vehicle, tag: Action, text: "From the same or an adjacent square. Heroes inside the Rhino are safe from ranged attacks." }
+  - { id: drive, title: Drive, tag: Action, text: "First Hero aboard drives. Rhino: 1 to 3 board tiles per full round, 1 fuel per tile, silent; stuns Creatures in street squares it crosses." }
+  - { id: load, title: Load or unload, tag: Action, text: "Put a carried 3D object on the vehicle dashboard, or take one off." }
+  - { id: refuel, title: Refuel, tag: Action, text: "Jerrican card: +4 fuel. Gas station (once per episode): +2 Combat dice of fuel." }
+  - { id: fight, title: Fight, tag: Action, text: "Roll 2 Combat dice: kill if ≥ the target's value for your weapon type; the weapon breaks on ≤ the break number. Creatures on your square must be fought first." }
+  - { id: switch-weapon, title: Change weapon, tag: Action, text: "Put the chosen weapon on top of your stack (max 3 weapons)." }
+  - { id: flee, title: Flee, tag: Action, text: "After a failed first attack against Creatures on your square: move 1 to 5 squares to a clear path." }

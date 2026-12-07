@@ -1,0 +1,23 @@
+name: "Z First Impact: Opus 1 Chapter 1"
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 172707
+players: { min: 1, max: 4 }
+duration: { min: 120, max: 120 }
+age: 14
+solo: true           # cooperative; one player may run several Heroes. Creatures follow the core rules (no automa)
+complexity: medium   # BGG weight not verified (BGG blocks automated fetches); dense miniatures rules
+melodiceUrl: null
+description: >
+  A cooperative zombie miniatures game: 1 to 4 players lead the four Heroes of the Urban Squad through the city
+  episodes of the mission booklet, exploring buildings, scavenging weapons and ammo and driving the Rhino armoured
+  vehicle while hordes of mutating Creatures react to every noise. By Hervé Sagnier and Laurent Vincent
+  (Z OR ALIVE CIE, 2014).
+# Facts from the BGG credits page (pasted by the user). Players, duration and age: BGG listing data, not re-checked.
+# Rules source: official French rulebook v2 (BGG file "ZFIv2.pdf"), rephrased. The mission booklet (8 episodes)
+# is not available and is not reproduced: setup is generic. Chapter 2 (separate box, combined play) is not covered.
+released: 2014
+designers: [Hervé Sagnier, Laurent Vincent]
+publishers: [Z OR ALIVE CIE]
+tags: [cooperative, solo, horror, dice, exploration, campaign]
+relations: []
+expansions: []

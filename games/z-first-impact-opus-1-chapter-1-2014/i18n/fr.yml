@@ -1,0 +1,112 @@
+# Traduction française : uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+# Termes repris du livret de règles officiel (français).
+name: "Z First Impact : Opus 1 Chapitre 1"
+description: >
+  Un jeu coopératif de figurines dans un monde envahi par les zombies : de 1 à 4 joueurs incarnent les quatre Héros
+  de l'Escadron Urbain dans les épisodes du livret de missions, explorent les bâtiments, récupèrent armes et munitions
+  et pilotent le blindé Rhino, pendant que des hordes de Créatures en mutation réagissent au moindre bruit. De Hervé
+  Sagnier et Laurent Vincent (Z OR ALIVE CIE, 2014).
+
+setup:
+  pools:
+    heroes:
+      arthur: { name: Arthur, description: "Vision thermique, roulettes amovibles (déplacement de 6 cases), +1 en esquive. Armes : faux télescopique, shotgun court." }
+      kaos: { name: Kaos, description: "+1 en combat dans les bâtiments, répare et pilote tous les véhicules. Armes : pistolet arbalète, pistolet silencieux." }
+      yuri: { name: Yuri, description: "Masque à gaz, +1 point de Santé avec les cartes Soins et Nourriture, analyse les patients zéro. Armes : lance-flammes, katana." }
+      sun: { name: Sun, description: "Transporte une 3e carte Soins et Nourriture, monte sur les toits depuis toute case adjacente. Armes : double disques, couteaux de lancer." }
+  steps:
+    episode:
+      title: Épisode
+      text: >
+        Choisissez un épisode dans le livret de missions. Son descriptif donne les objectifs, les bâtiments déjà
+        révélés, les décors 3D et les Créatures à retirer de la pioche. Le mode campagne enchaîne les 8 épisodes, à
+        4 joueurs.
+    board:
+      title: Plateau
+      text: >
+        Assemblez les 9 dalles numérotées dans leur disposition fixe. Placez les décors 3D (Barrages, Barils Toxiques,
+        Containers, Caisses de ravitaillement, panneau Biohazard…) et les bâtiments déjà révélés, comme l'indique
+        l'épisode.
+    heroes:
+      title: Héros
+      text: >
+        Choisissez les Héros dont l'épisode a besoin et répartissez-les entre les joueurs (un joueur peut en contrôler
+        plusieurs). Chacun prend la tablette de gestion de son Héros, Santé réglée sur **20**.
+    starting-weapons:
+      title: Armes de départ
+      text: >
+        Donnez à chaque Héros ses 2 armes personnelles. Pour chaque arme à Munitions, lancez un dé Combat et réglez son
+        curseur sur le résultat. Le lance-flammes de Yuri commence toujours plein et ne se recharge jamais.
+    decks:
+      title: Pioches
+      text: >
+        Formez 5 pioches face cachée : **Créatures** (sans les cartes Gargouilles, ni les Créatures que l'épisode
+        retire), **Armes** (sans les armes personnelles des Héros absents), **Munitions**, **Soins et Nourriture** et
+        **Bonus**.
+    care-food:
+      title: Soins et Nourriture
+      text: >
+        Distribuez au hasard 1 carte Soins et Nourriture à chaque Héros. Si la carte Biohazard sort, remettez-la dans
+        la pioche et tirez-en une autre.
+    creatures:
+      title: Créatures de départ
+      text: >
+        Pour chaque entrée de dalle (flèches vertes) non condamnée par un Barrage : lancez **2 fois** le dé Biohazard,
+        tirez autant de cartes Créatures et placez les figurines sur l'entrée. Les figurines en trop avancent sur la
+        case suivante. Les cartes tirées restent de côté jusqu'à l'élimination de la Créature.
+    placement:
+      title: Position de départ
+      text: >
+        Placez les Héros dans le Q.G., ou dans le véhicule blindé Rhino si le Q.G. n'est pas découvert en début
+        d'épisode.
+    first-player:
+      title: Premier joueur
+      text: >
+        Organisez l'inventaire de chaque Héros, choisissez le premier joueur, discutez stratégie et partez à l'assaut.
+
+play:
+  turn:
+    player-turn:
+      title: Tour d'un joueur
+      text: >
+        Dans le sens horaire, chaque joueur dépense **3 actions** par Héros contrôlé. Après chaque action, résolvez son
+        bruit (les Créatures à portée se dirigent vers lui, lancez le dé Biohazard pour chaque entrée de dalle à portée)
+        ou la réaction à une attaque ratée avec une arme silencieuse.
+    hero-activation:
+      title: Fin du tour d'un joueur
+      text: >
+        Toutes les Créatures qui ont vu le Héros pendant le tour se déplacent vers lui, puis déclenchent leur attaque
+        rapprochée ou à distance s'il est à portée.
+    creature-spawn:
+      title: "Tour des Créatures : apparition"
+      text: >
+        Quand tous les joueurs ont joué : lancez le dé Biohazard pour le **panneau Biohazard** et placez-y autant de
+        Créatures ; si la Morgue est découverte, lancez-le aussi pour elle (les Créatures déjà dedans sortent dans la
+        rue).
+    hordes:
+      title: "Tour des Créatures : hordes"
+      text: >
+        Seules les **Hordes** bougent (5 Créatures ou plus sur 1 à 3 cases mitoyennes), en priorité vers : le dernier
+        bruit, un véhicule qui vient de bouger, un Héros en combat, un Héros qui a bougé, un Héros immobile en vue,
+        sinon tout droit. Égalité : le Héros qui a le moins de points de vie.
+  actions:
+    move: { title: Se déplacer, tag: Action, text: "1 à 5 cases, pas de diagonale. S'arrête sur une case avec une Créature, ou sur une case Seuil / Grappin pour entrer ou grimper. Seulement 2 cases en portant un objet ou un corps." }
+    sewers: { title: Raccourci par les égouts, tag: Action, text: "Depuis une bouche d'égout, lancez un dé Combat : pair, allez à une autre bouche ; impair, une Créature sort et vous devez la combattre s'il vous reste des actions." }
+    building: { title: Entrer ou sortir d'un bâtiment, tag: Action, text: "Depuis le Seuil. Première visite : posez la tuile bâtiment, lancez le dé Biohazard et placez les Créatures (gratuit)." }
+    room: { title: Changer de pièce ou d'étage, tag: Action, text: "Retournez la tuile pour changer d'étage. Partie inexplorée : dé Biohazard pour les Créatures (gratuit)." }
+    roof: { title: Monter sur un toit ou en descendre, tag: Action, text: "Par une case Grappin. Sauter sans grappin : perdez les points de vie indiqués par un dé Combat. Toits mitoyens : 1 action pour passer." }
+    carry: { title: Porter ou déposer, tag: Action, text: "Prenez ou déposez un objet 3D ou un corps sur votre case. En le portant : déplacements de 2 cases, pas d'armes." }
+    search: { title: Fouiller, tag: Action, text: "La pièce doit être vidée de ses Créatures. Lancez le dé de Fouille (arme, bonus, Créature, soins et nourriture, alarme, munitions), ou retournez un Container." }
+    trade: { title: Échanger, tag: Action, text: "Donnez ou échangez équipement et munitions avec un Héros sur votre case (sauf armes personnelles)." }
+    use-card: { title: Utiliser une carte, tag: Action, text: "Carte Soins et Nourriture ou Bonus. Gratuit : boisson énergétique, masque à gaz, bonus combat." }
+    hq: { title: Dépôt au Q.G., tag: Action, text: "Dans le Q.G., déposez et/ou récupérez de l'équipement en une seule action." }
+    regenerate: { title: Se régénérer, tag: Action, text: "Dans le Q.G., +2 points de vie. Une fois par partie et par joueur." }
+    airdrop: { title: Largage de ravitaillement, tag: Action, text: "Une fois par partie, dans les épisodes avec le logo de largage : chaque joueur choisit une carte pour la pioche Parachutage, un dé par caisse pour sa zone d'atterrissage." }
+    loot: { title: Fouiller un Héros zombifié, tag: Action, text: "Juste après l'avoir éliminé, sur sa case : prenez ses cartes et munitions dans la limite de la place." }
+    vehicle: { title: Monter ou descendre d'un véhicule, tag: Action, text: "Depuis la même case ou une case mitoyenne. Dans le Rhino, les Héros sont à l'abri des attaques à distance." }
+    drive: { title: Conduire, tag: Action, text: "Le premier Héros à bord conduit. Rhino : 1 à 3 dalles par tour complet, 1 carburant par dalle, silencieux ; étourdit les Créatures des cases de rue traversées." }
+    load: { title: Charger ou décharger, tag: Action, text: "Placez un objet 3D porté sur le tableau de bord du véhicule, ou reprenez-en un." }
+    refuel: { title: Remettre du carburant, tag: Action, text: "Carte Jerrican : +4 carburant. Station-service (une fois par épisode) : 2 dés Combat de carburant." }
+    fight: { title: Combattre, tag: Action, text: "Lancez 2 dés Combat : la cible est éliminée si le total ≥ sa valeur pour votre type d'arme ; l'arme casse si ≤ chiffre de casse. Les Créatures de votre case doivent être combattues d'abord." }
+    switch-weapon: { title: Changer d'arme, tag: Action, text: "Placez l'arme choisie au sommet de votre pile (3 armes max)." }
+    flee: { title: Fuir un combat, tag: Action, text: "Après une première attaque ratée contre les Créatures de votre case : déplacez-vous de 1 à 5 cases vers un passage dégagé." }

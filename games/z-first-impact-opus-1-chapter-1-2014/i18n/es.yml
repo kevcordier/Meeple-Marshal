@@ -1,0 +1,109 @@
+# Traducción al español: solo los textos, por id de los archivos originales (en inglés).
+# No se conoce edición oficial en español: nombre y términos traducidos libremente.
+name: "Z First Impact: Opus 1 Chapter 1"
+description: >
+  Un juego cooperativo de miniaturas en un mundo invadido por zombis: de 1 a 4 jugadores dirigen a los cuatro Héroes
+  del Escuadrón Urbano en los episodios del libro de misiones, exploran edificios, consiguen armas y munición y
+  conducen el blindado Rhino mientras hordas de Criaturas mutantes reaccionan a cada ruido. De Hervé Sagnier y
+  Laurent Vincent (Z OR ALIVE CIE, 2014).
+
+setup:
+  pools:
+    heroes:
+      arthur: { name: Arthur, description: "Visión térmica, ruedas retráctiles (se mueve 6 casillas), +1 al esquivar. Armas: guadaña telescópica, escopeta corta." }
+      kaos: { name: Kaos, description: "+1 en combate dentro de edificios, repara y conduce todos los vehículos. Armas: pistola ballesta, pistola silenciada." }
+      yuri: { name: Yuri, description: "Máscara de gas, +1 de Salud con las cartas de Cuidados y Comida, analiza a los pacientes cero. Armas: lanzallamas, katana." }
+      sun: { name: Sun, description: "Lleva una 3.ª carta de Cuidados y Comida, sube a los tejados desde cualquier casilla adyacente. Armas: discos dobles, cuchillos arrojadizos." }
+  steps:
+    episode:
+      title: Episodio
+      text: >
+        Elegid un episodio del libro de misiones. Su descripción indica los objetivos, los edificios ya revelados, los
+        elementos 3D y las Criaturas que se retiran del mazo. El modo campaña encadena los 8 episodios, con 4 jugadores.
+    board:
+      title: Tablero
+      text: >
+        Montad las 9 losetas de tablero numeradas en su disposición fija. Colocad los elementos 3D (Barricadas,
+        Barriles Tóxicos, Contenedores, Cajas de suministros, señal Biohazard…) y los edificios ya revelados, como
+        indica el episodio.
+    heroes:
+      title: Héroes
+      text: >
+        Elegid los Héroes que necesita el episodio y repartidlos entre los jugadores (un jugador puede llevar varios).
+        Cada uno toma la tablilla de gestión de su Héroe, con la Salud en **20**.
+    starting-weapons:
+      title: Armas iniciales
+      text: >
+        Dad a cada Héroe sus 2 armas personales. Por cada arma con munición, tirad un dado de Combate y ajustad su
+        cursor al resultado. El lanzallamas de Yuri empieza siempre lleno y nunca se recarga.
+    decks:
+      title: Mazos
+      text: >
+        Formad 5 mazos boca abajo: **Criaturas** (sin las cartas de Gárgola ni las Criaturas que retira el episodio),
+        **Armas** (sin las armas personales de los Héroes ausentes), **Munición**, **Cuidados y Comida** y **Bonus**.
+    care-food:
+      title: Cuidados y Comida
+      text: >
+        Repartid al azar 1 carta de Cuidados y Comida a cada Héroe. Si sale la carta Biohazard, devolvedla al mazo y
+        robad otra.
+    creatures:
+      title: Criaturas iniciales
+      text: >
+        Por cada entrada de loseta (flechas verdes) no bloqueada por una Barricada: tirad **dos veces** el dado
+        Biohazard, robad tantas cartas de Criatura y colocad las miniaturas en la entrada. Las sobrantes avanzan a la
+        casilla siguiente. Las cartas robadas quedan aparte hasta que la Criatura muere.
+    placement:
+      title: Posición inicial
+      text: >
+        Colocad a los Héroes en el Cuartel General, o dentro del blindado Rhino si el Cuartel General no está revelado
+        al inicio del episodio.
+    first-player:
+      title: Jugador inicial
+      text: >
+        Organizad el inventario de cada Héroe, elegid al jugador inicial, hablad de estrategia y adelante.
+
+play:
+  turn:
+    player-turn:
+      title: Turno de un jugador
+      text: >
+        En el sentido de las agujas del reloj, cada jugador gasta **3 acciones** por Héroe que controla. Tras cada
+        acción, resolved su ruido (las Criaturas a su alcance se dirigen hacia él, dado Biohazard por cada entrada de
+        loseta a su alcance) o la reacción a un ataque silencioso fallido.
+    hero-activation:
+      title: Fin del turno de un jugador
+      text: >
+        Cada Criatura que vio al Héroe durante el turno se mueve hacia él y luego ataca cuerpo a cuerpo o a distancia
+        si está a su alcance.
+    creature-spawn:
+      title: "Turno de las Criaturas: aparición"
+      text: >
+        Cuando todos han jugado: tirad el dado Biohazard por la **señal Biohazard** y colocad allí tantas Criaturas; si
+        la Morgue está revelada, tirad también por ella (las Criaturas que ya estaban salen a la calle).
+    hordes:
+      title: "Turno de las Criaturas: hordas"
+      text: >
+        Solo se mueven las **Hordas** (5 o más Criaturas en 1 a 3 casillas contiguas), con prioridad hacia: el último
+        ruido, un vehículo que acaba de moverse, un Héroe en combate, un Héroe que se movió, un Héroe quieto a la
+        vista, si no en línea recta. Empate: el Héroe con menos Salud.
+  actions:
+    move: { title: Moverse, tag: Acción, text: "1 a 5 casillas, sin diagonales. Se detiene en una casilla con una Criatura, o en una casilla Umbral / Gancho para entrar o trepar. Solo 2 casillas cargando un objeto o un cuerpo." }
+    sewers: { title: Atajo por las alcantarillas, tag: Acción, text: "Desde una alcantarilla, tira un dado de Combate: par, ve a otra alcantarilla; impar, sale una Criatura y debes combatirla si te quedan acciones." }
+    building: { title: Entrar o salir de un edificio, tag: Acción, text: "Desde el Umbral. Primera visita: coloca la loseta de edificio, tira el dado Biohazard y coloca las Criaturas (gratis)." }
+    room: { title: Cambiar de sala o de planta, tag: Acción, text: "Da la vuelta a la loseta para cambiar de planta. Zona sin explorar: dado Biohazard para las Criaturas (gratis)." }
+    roof: { title: Subir o bajar de un tejado, tag: Acción, text: "Por una casilla Gancho. Saltar sin gancho: pierdes la Salud que indique un dado de Combate. Tejados contiguos: 1 acción para pasar." }
+    carry: { title: Cargar o soltar, tag: Acción, text: "Coge o suelta un objeto 3D o un cuerpo en tu casilla. Cargando: movimientos de 2 casillas, sin armas." }
+    search: { title: Registrar, tag: Acción, text: "La sala debe estar libre de Criaturas. Tira el dado de Registro (arma, bonus, Criatura, cuidados y comida, alarma, munición), o da la vuelta a un Contenedor." }
+    trade: { title: Intercambiar, tag: Acción, text: "Da o intercambia equipo y munición con un Héroe en tu casilla (salvo armas personales)." }
+    use-card: { title: Usar una carta, tag: Acción, text: "Carta de Cuidados y Comida o de Bonus. Gratis: bebida energética, máscara de gas, bonus de combate." }
+    hq: { title: Almacén del Cuartel General, tag: Acción, text: "En el Cuartel General, deja y/o recoge equipo en una sola acción." }
+    regenerate: { title: Regenerarse, tag: Acción, text: "En el Cuartel General, +2 de Salud. Una vez por partida y jugador." }
+    airdrop: { title: Lanzamiento de suministros, tag: Acción, text: "Una vez por partida, en episodios con el logo de lanzamiento: cada jugador elige una carta para el mazo de lanzamiento, un dado por caja para su zona de caída." }
+    loot: { title: Saquear a un Héroe zombificado, tag: Acción, text: "Justo después de matarlo, en su casilla: toma sus cartas y munición según el espacio." }
+    vehicle: { title: Subir o bajar de un vehículo, tag: Acción, text: "Desde la misma casilla o una adyacente. Dentro del Rhino, los Héroes están a salvo de ataques a distancia." }
+    drive: { title: Conducir, tag: Acción, text: "Conduce el primer Héroe a bordo. Rhino: 1 a 3 losetas por ronda completa, 1 de combustible por loseta, silencioso; aturde a las Criaturas de las casillas de calle que cruza." }
+    load: { title: Cargar o descargar, tag: Acción, text: "Pon un objeto 3D que lleves en el salpicadero del vehículo, o retira uno." }
+    refuel: { title: Repostar, tag: Acción, text: "Carta de Bidón: +4 de combustible. Gasolinera (una vez por episodio): 2 dados de Combate de combustible." }
+    fight: { title: Combatir, tag: Acción, text: "Tira 2 dados de Combate: muere si el total ≥ su valor para tu tipo de arma; el arma se rompe si ≤ el número de rotura. Primero hay que combatir a las Criaturas de tu casilla." }
+    switch-weapon: { title: Cambiar de arma, tag: Acción, text: "Pon el arma elegida encima de tu pila (máx. 3 armas)." }
+    flee: { title: Huir, tag: Acción, text: "Tras un primer ataque fallido contra las Criaturas de tu casilla: muévete 1 a 5 casillas hacia un paso libre." }

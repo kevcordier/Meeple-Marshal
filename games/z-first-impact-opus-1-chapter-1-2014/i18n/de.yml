@@ -1,0 +1,111 @@
+# Deutsche Übersetzung: nur Texte, nach den IDs der (englischen) Originaldateien.
+# Keine offizielle deutsche Ausgabe bekannt: Name und Begriffe frei übersetzt.
+name: "Z First Impact: Opus 1 Chapter 1"
+description: >
+  Ein kooperatives Miniaturenspiel in einer von Zombies überrannten Welt: 1 bis 4 Spieler führen die vier Helden der
+  Stadtschwadron durch die Episoden des Missionshefts, erkunden Gebäude, sammeln Waffen und Munition und steuern den
+  Panzerwagen Rhino, während Horden mutierender Kreaturen auf jedes Geräusch reagieren. Von Hervé Sagnier und
+  Laurent Vincent (Z OR ALIVE CIE, 2014).
+
+setup:
+  pools:
+    heroes:
+      arthur: { name: Arthur, description: "Wärmesicht, Rollschuhe (bewegt sich 6 Felder), +1 beim Ausweichen. Waffen: Teleskopsense, kurze Schrotflinte." }
+      kaos: { name: Kaos, description: "+1 im Kampf in Gebäuden, repariert und fährt alle Fahrzeuge. Waffen: Armbrustpistole, schallgedämpfte Pistole." }
+      yuri: { name: Yuri, description: "Gasmaske, +1 Gesundheit durch Pflege-&-Nahrung-Karten, analysiert Patienten null. Waffen: Flammenwerfer, Katana." }
+      sun: { name: Sun, description: "Trägt eine 3. Pflege-&-Nahrung-Karte, klettert von jedem angrenzenden Feld auf Dächer. Waffen: Doppelscheiben, Wurfmesser." }
+  steps:
+    episode:
+      title: Episode
+      text: >
+        Wählt eine Episode im Missionsheft. Ihre Beschreibung nennt die Ziele, die bereits aufgedeckten Gebäude, die
+        3D-Elemente und die Kreaturen, die aus dem Stapel entfernt werden. Im Kampagnenmodus spielt ihr die 8 Episoden
+        nacheinander, zu viert.
+    board:
+      title: Spielplan
+      text: >
+        Legt die 9 nummerierten Spielplanteile in ihrer festen Anordnung aus. Stellt die 3D-Elemente (Barrikaden,
+        Giftfässer, Container, Versorgungskisten, Biohazard-Schild…) und die bereits aufgedeckten Gebäude auf, wie die
+        Episode es zeigt.
+    heroes:
+      title: Helden
+      text: >
+        Wählt die Helden, die die Episode braucht, und verteilt sie auf die Spieler (ein Spieler kann mehrere führen).
+        Jeder nimmt das Verwaltungstablett seines Helden, Gesundheit auf **20**.
+    starting-weapons:
+      title: Startwaffen
+      text: >
+        Gebt jedem Helden seine 2 persönlichen Waffen. Würfelt für jede Waffe mit Munition einen Kampfwürfel und stellt
+        ihren Schieber auf das Ergebnis. Yuris Flammenwerfer startet immer voll und kann nie nachgeladen werden.
+    decks:
+      title: Stapel
+      text: >
+        Bildet 5 verdeckte Stapel: **Kreaturen** (ohne Gargoyle-Karten und ohne die von der Episode entfernten
+        Kreaturen), **Waffen** (ohne die persönlichen Waffen nicht beteiligter Helden), **Munition**,
+        **Pflege & Nahrung** und **Bonus**.
+    care-food:
+      title: Pflege & Nahrung
+      text: >
+        Teilt jedem Helden zufällig 1 Pflege-&-Nahrung-Karte aus. Kommt die Biohazard-Karte, legt sie zurück und zieht
+        eine andere.
+    creatures:
+      title: Startkreaturen
+      text: >
+        Für jeden Planteil-Eingang (grüne Pfeile), der nicht durch eine Barrikade gesperrt ist: würfelt **zweimal** den
+        Biohazard-Würfel, zieht so viele Kreaturenkarten und stellt die Figuren auf den Eingang. Überzählige Figuren
+        rücken auf das nächste Feld. Gezogene Karten bleiben beiseite, bis die Kreatur getötet ist.
+    placement:
+      title: Startposition
+      text: >
+        Stellt die Helden ins HQ, oder in den Panzerwagen Rhino, wenn das HQ zu Beginn der Episode nicht aufgedeckt ist.
+    first-player:
+      title: Startspieler
+      text: >
+        Ordnet das Inventar jedes Helden, bestimmt den Startspieler, besprecht eure Strategie und los geht's.
+
+play:
+  turn:
+    player-turn:
+      title: Spielerzug
+      text: >
+        Im Uhrzeigersinn gibt jeder Spieler **3 Aktionen** pro geführtem Helden aus. Nach jeder Aktion wird ihr Lärm
+        abgehandelt (Kreaturen in Reichweite bewegen sich darauf zu, Biohazard-Würfel für jeden Planteil-Eingang in
+        Reichweite) oder die Reaktion auf einen verfehlten lautlosen Angriff.
+    hero-activation:
+      title: Ende eines Spielerzugs
+      text: >
+        Jede Kreatur, die den Helden im Lauf des Zuges gesehen hat, bewegt sich auf ihn zu und greift dann im Nah- oder
+        Fernkampf an, wenn er in Reichweite ist.
+    creature-spawn:
+      title: "Kreaturenzug: Erscheinen"
+      text: >
+        Wenn alle gespielt haben: würfelt den Biohazard-Würfel für das **Biohazard-Schild** und stellt so viele
+        Kreaturen dorthin; ist die Leichenhalle aufgedeckt, würfelt auch für sie (Kreaturen darin treten auf die
+        Straße).
+    hordes:
+      title: "Kreaturenzug: Horden"
+      text: >
+        Nur **Horden** bewegen sich (5+ Kreaturen auf 1 bis 3 benachbarten Feldern), vorrangig zu: dem letzten Lärm,
+        einem gerade bewegten Fahrzeug, einem kämpfenden Helden, einem bewegten Helden, einem stillstehenden Helden in
+        Sicht, sonst geradeaus. Gleichstand: der Held mit der wenigsten Gesundheit.
+  actions:
+    move: { title: Bewegen, tag: Aktion, text: "1 bis 5 Felder, nicht diagonal. Endet auf einem Feld mit Kreatur oder auf einem Schwellen-/Enterhaken-Feld zum Betreten oder Klettern. Nur 2 Felder beim Tragen eines Objekts oder Körpers." }
+    sewers: { title: Abkürzung durch die Kanalisation, tag: Aktion, text: "Von einem Kanaldeckel einen Kampfwürfel werfen: gerade, zu einem anderen Deckel; ungerade, eine Kreatur kommt heraus und muss bekämpft werden, wenn Aktionen übrig sind." }
+    building: { title: Gebäude betreten oder verlassen, tag: Aktion, text: "Von der Schwelle aus. Erster Besuch: Gebäudeplättchen legen, Biohazard-Würfel werfen und Kreaturen aufstellen (kostenlos)." }
+    room: { title: Raum oder Stockwerk wechseln, tag: Aktion, text: "Plättchen umdrehen, um das Stockwerk zu wechseln. Unerkundeter Teil: Biohazard-Würfel für Kreaturen (kostenlos)." }
+    roof: { title: Aufs Dach oder herunter, tag: Aktion, text: "Über ein Enterhaken-Feld. Ohne springen: Gesundheit laut Kampfwürfel verlieren. Angrenzende Dächer: 1 Aktion zum Wechseln." }
+    carry: { title: Tragen oder ablegen, tag: Aktion, text: "Ein 3D-Objekt oder einen Körper auf deinem Feld aufnehmen oder ablegen. Beim Tragen: 2 Felder Bewegung, keine Waffen." }
+    search: { title: Durchsuchen, tag: Aktion, text: "Raum zuerst von Kreaturen befreien. Suchwürfel werfen (Waffe, Bonus, Kreatur, Pflege & Nahrung, Alarm, Munition) oder einen Container umdrehen." }
+    trade: { title: Tauschen, tag: Aktion, text: "Ausrüstung und Munition mit einem Helden auf deinem Feld geben oder tauschen (außer persönlichen Waffen)." }
+    use-card: { title: Karte nutzen, tag: Aktion, text: "Pflege-&-Nahrung- oder Bonuskarte. Kostenlos: Energydrink, Gasmaske, Kampfbonus." }
+    hq: { title: HQ-Lager, tag: Aktion, text: "Im HQ Ausrüstung ablegen und/oder abholen, in einer Aktion." }
+    regenerate: { title: Regenerieren, tag: Aktion, text: "Im HQ +2 Gesundheit. Einmal pro Partie und Spieler." }
+    airdrop: { title: Versorgungsabwurf, tag: Aktion, text: "Einmal pro Partie, in Episoden mit dem Abwurf-Logo: jeder Spieler wählt eine Karte für den Abwurfstapel, ein Würfel pro Kiste für ihre Landezone." }
+    loot: { title: Zombifizierten Helden plündern, tag: Aktion, text: "Direkt nach seinem Tod, auf seinem Feld: seine Karten und Munition nehmen, soweit Platz ist." }
+    vehicle: { title: Ein- oder aussteigen, tag: Aktion, text: "Vom selben oder einem angrenzenden Feld. Im Rhino sind Helden vor Fernangriffen geschützt." }
+    drive: { title: Fahren, tag: Aktion, text: "Der erste Held an Bord fährt. Rhino: 1 bis 3 Planteile pro voller Runde, 1 Treibstoff pro Teil, lautlos; betäubt Kreaturen auf durchfahrenen Straßenfeldern." }
+    load: { title: Ein- oder ausladen, tag: Aktion, text: "Ein getragenes 3D-Objekt auf das Armaturenbrett des Fahrzeugs legen oder eines herunternehmen." }
+    refuel: { title: Tanken, tag: Aktion, text: "Kanister-Karte: +4 Treibstoff. Tankstelle (einmal pro Episode): 2 Kampfwürfel Treibstoff." }
+    fight: { title: Kämpfen, tag: Aktion, text: "2 Kampfwürfel: getötet bei ≥ dem Wert des Ziels für deinen Waffentyp; die Waffe bricht bei ≤ der Bruchzahl. Kreaturen auf deinem Feld zuerst bekämpfen." }
+    switch-weapon: { title: Waffe wechseln, tag: Aktion, text: "Die gewählte Waffe oben auf deinen Stapel legen (max. 3 Waffen)." }
+    flee: { title: Fliehen, tag: Aktion, text: "Nach einem verfehlten ersten Angriff gegen Kreaturen auf deinem Feld: 1 bis 5 Felder zu einem freien Weg bewegen." }

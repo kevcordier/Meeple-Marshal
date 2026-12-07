@@ -1,0 +1,65 @@
+# Generic setup from the rulebook (chapter 03). Each episode of the mission booklet gives its own map details,
+# objectives and Creature removals, which are not reproduced here.
+pools:
+  heroes:
+    - { id: arthur, name: Arthur, description: "Thermal vision, wheeled boots (moves 6 squares), +1 to dodge. Weapons: telescopic scythe, short shotgun." }
+    - { id: kaos, name: Kaos, description: "+1 in combat inside buildings, repairs and drives every vehicle. Weapons: crossbow pistol, silenced pistol." }
+    - { id: yuri, name: Yuri, description: "Gas mask, +1 Health from Care & Food cards, analyses patients zero. Weapons: flamethrower, katana." }
+    - { id: sun, name: Sun, description: "Carries a 3rd Care & Food card, climbs roofs from any adjacent square. Weapons: twin discs, throwing knives." }
+
+steps:
+  - id: episode
+    title: Episode
+    text: >
+      Choose an episode in the mission booklet. Its description lists the objectives, the buildings already revealed,
+      the 3D scenery and any Creatures to remove from the deck. Campaign mode plays the 8 episodes in a row, with
+      4 players.
+
+  - id: board
+    title: Board
+    text: >
+      Assemble the 9 numbered board tiles in their fixed layout. Place the 3D scenery (Barricades, Toxic Barrels,
+      Containers, supply crates, Biohazard sign…) and the buildings already revealed, as the episode shows.
+
+  - id: heroes
+    title: Heroes
+    text: >
+      Pick the Heroes the episode needs and share them among the players (a player may run several Heroes). Each
+      takes the Hero's management tablet, with Health set to **20**.
+    choose: { pool: heroes, perPlayer: 1, maxPerPlayer: 4 }
+
+  - id: starting-weapons
+    title: Starting weapons
+    text: >
+      Give each Hero their 2 personal weapons. For every weapon that needs ammo, roll a Combat die and set its ammo
+      slider to the result. Yuri's flamethrower always starts full and can never be reloaded.
+
+  - id: decks
+    title: Decks
+    text: >
+      Form 5 face-down decks: **Creatures** (Gargoyle cards set apart, and any Creatures the episode removes),
+      **Weapons** (without the personal weapons of Heroes not in play), **Ammo**, **Care & Food** and **Bonus**.
+
+  - id: care-food
+    title: Care & Food
+    text: >
+      Deal 1 random Care & Food card to each Hero. If the Biohazard card comes up, put it back in the deck and deal
+      another.
+
+  - id: creatures
+    title: Starting Creatures
+    text: >
+      For each board-tile entrance (green arrows) not blocked by a Barricade: roll the Biohazard die **twice**, draw
+      that many Creature cards and put the miniatures on the entrance. Extra figures spill onto the next square.
+      Drawn Creature cards stay aside until the Creature is killed.
+
+  - id: placement
+    title: Starting position
+    text: >
+      Put the Heroes in the HQ, or inside the Rhino armoured vehicle if the HQ is not revealed at the start of the
+      episode.
+
+  - id: first-player
+    title: First player
+    text: >
+      Organise each Hero's inventory, choose the first player, discuss your strategy and go.
