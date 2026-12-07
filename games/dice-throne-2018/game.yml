@@ -1,0 +1,27 @@
+name: Dice Throne
+lang: en             # language of these files: en, fr, de or es (translations: i18n/<lang>.yml, rules/<lang>/)
+bggId: 268201        # BGG "game system" entry covering every Dice Throne box (heroes are cross-compatible)
+players: { min: 2, max: 6 }
+duration: { min: 20, max: 40 }
+age: 8
+solo: false          # no official solo mode nor automa
+complexity: medium   # BGG weight 2.14 (rule of thumb in games/README.md)
+melodiceUrl: null
+description: >
+  A fast dice duel between asymmetric heroes. Roll your hero's five dice up to three times to trigger
+  attacks, spend combat points on upgrades and action cards that bend the dice, and bring your opponents
+  to 0 health. Plays 1v1, in teams (2v2, 3v3, 2v2v2) or free-for-all. By Nate Chatellier, Manny Trembley
+  and Aaron Hein (Roxley, 2018).
+# Facts from the BGG XML API (thing 268201, the game system entry; first release: Season One, 2018).
+# Rules source: the standard rulebook of Season Two (rulespal.com/dice-throne-season-two/rulebook, shared by
+# Season One Rerolled and the Marvel sets) and the official variants sheet (variants.dicethrone.com,
+# Roxley 2018-12-04) for 5-6 players. Hero boxes are standalone products, modelled as a filter on the hero
+# pool, not as expansions. Promo card packs and single-hero packs are left out on purpose.
+released: 2018
+designers: [Nate Chatellier, Manny Trembley, Aaron Hein]
+artists: [Gavan Brown, Manny Trembley]
+publishers: [Roxley]
+tags: [dice, fantasy, card-game, hand-management]
+relations: []
+expansions:
+  - { slug: marvel-dice-throne-deadpool-2025, name: "Marvel Dice Throne: Deadpool", bggId: 403511 }

@@ -1,0 +1,160 @@
+pools:
+  heroes:
+    # Season Two (Battle Chest, 2019)
+    - { id: gunslinger, name: Gunslinger, tags: [season-two] }
+    - { id: samurai, name: Samurai, tags: [season-two] }
+    - { id: tactician, name: Tactician, tags: [season-two] }
+    - { id: huntress, name: Huntress, tags: [season-two] }
+    - { id: cursed-pirate, name: Cursed Pirate, tags: [season-two] }
+    - { id: artificer, name: Artificer, tags: [season-two] }
+    - { id: seraph, name: Seraph, tags: [season-two] }
+    - { id: vampire-lord, name: Vampire Lord, tags: [season-two] }
+    # Season One Rerolled (2020)
+    - { id: barbarian, name: Barbarian, tags: [season-one-rerolled] }
+    - { id: moon-elf, name: Moon Elf, tags: [season-one-rerolled] }
+    - { id: monk, name: Monk, tags: [season-one-rerolled] }
+    - { id: paladin, name: Paladin, tags: [season-one-rerolled] }
+    - { id: pyromancer, name: Pyromancer, tags: [season-one-rerolled] }
+    - { id: shadow-thief, name: Shadow Thief, tags: [season-one-rerolled] }
+    - { id: treant, name: Treant, tags: [season-one-rerolled] }
+    - { id: ninja, name: Ninja, tags: [season-one-rerolled] }
+    # Marvel Dice Throne (2022)
+    - { id: black-panther, name: Black Panther, tags: [marvel] }
+    - { id: captain-marvel, name: Captain Marvel, tags: [marvel] }
+    - { id: black-widow, name: Black Widow, tags: [marvel] }
+    - { id: scarlet-witch, name: Scarlet Witch, tags: [marvel] }
+    - { id: loki, name: Loki, tags: [marvel] }
+    - { id: thor, name: Thor, tags: [marvel] }
+    - { id: doctor-strange, name: Doctor Strange, tags: [marvel] }
+    - { id: spider-man, name: Spider-Man, tags: [marvel] }
+    - { id: deadpool, name: Deadpool, tags: [marvel], expansion: marvel-dice-throne-deadpool-2025 }
+    # Marvel Dice Throne: X-Men (2025)
+    - { id: wolverine, name: Wolverine, tags: [x-men] }
+    - { id: storm, name: Storm, tags: [x-men] }
+    - { id: cyclops, name: Cyclops, tags: [x-men] }
+    - { id: rogue, name: Rogue, tags: [x-men] }
+    - { id: gambit, name: Gambit, tags: [x-men] }
+    - { id: psylocke, name: Psylocke, tags: [x-men] }
+    - { id: iceman, name: Iceman, tags: [x-men] }
+    - { id: jean-grey, name: Jean Grey, tags: [x-men] }
+    # Dice Throne: Outcasts (2025)
+    - { id: pale-lady, name: Pale Lady, tags: [outcasts] }
+    - { id: headless-horseman, name: Headless Horseman, tags: [outcasts] }
+    - { id: raveness, name: Raveness, tags: [outcasts] }
+    - { id: necromancer, name: Necromancer, tags: [outcasts] }
+    # Dice Throne: Santa v. Krampus (2022)
+    - { id: santa, name: Santa, tags: [santa-v-krampus] }
+    - { id: krampus, name: Krampus, tags: [santa-v-krampus] }
+  mode-4:
+    - { id: team-2v2, name: 2v2 team game, description: "Two teams of two sharing a Health dial. The recommended 4-player mode." }
+    - { id: king-of-the-hill-4, name: King of the Hill, description: "Free-for-all, 35 Health each." }
+  mode-6:
+    - { id: team-3v3, name: 3v3 team game, description: "Two teams of three sharing a Health dial." }
+    - { id: team-2v2v2, name: 2v2v2 team game, description: "Three teams of two sharing a Health dial." }
+    - { id: king-of-the-hill-6, name: King of the Hill, description: "Free-for-all, 35 Health each." }
+
+# Random hero draws only use the boxes you own
+filters:
+  - id: hero-box
+    pool: heroes
+    label: Hero boxes
+    options:
+      - { id: season-two, label: Season Two }
+      - { id: season-one-rerolled, label: Season One Rerolled }
+      - { id: marvel, label: Marvel Dice Throne }
+      - { id: x-men, label: "Marvel Dice Throne: X-Men" }
+      - { id: outcasts, label: Outcasts }
+      - { id: santa-v-krampus, label: Santa v. Krampus }
+
+steps:
+  - id: experienced-players
+    title: A big game
+    text: >
+      5 and 6-player games are meant for players who already know Dice Throne: they drag on with newcomers.
+      With 6 new players, start with three separate 1v1 games instead.
+    when: { players: { min: 5 } }
+
+  - id: mode-4
+    title: Game mode
+    text: With 4 players, play two teams of two (recommended) or a King of the Hill free-for-all.
+    choose: { pool: mode-4, count: 1 }
+    when: { players: { min: 4, max: 4 } }
+
+  - id: mode-6
+    title: Game mode
+    text: With 6 players, play two teams of three, three teams of two, or a King of the Hill free-for-all.
+    choose: { pool: mode-6, count: 1 }
+    when: { players: { min: 6, max: 6 } }
+
+  - id: heroes
+    title: Heroes
+    text: >
+      Each player takes one hero. Every hero is compatible with every other, whatever the box. A hero may
+      even face itself in a mirror match if you own two copies.
+    choose: { pool: heroes, perPlayer: 1 }
+
+  - id: duel
+    title: 1v1 duel
+    text: Set your Health dial to **50**.
+    when: { players: { max: 2 } }
+
+  - id: king-of-the-hill-3
+    title: King of the Hill
+    text: Free-for-all. Everyone sits around the table and sets their Health dial to **35**.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: king-of-the-hill-5
+    title: King of the Hill
+    text: Free-for-all. Everyone sits around the table and sets their Health dial to **35**.
+    when: { players: { min: 5, max: 5 } }
+
+  - id: king-of-the-hill-4
+    title: King of the Hill
+    text: Free-for-all. Everyone sits around the table and sets their Health dial to **35**.
+    when: { picked: { mode-4: [king-of-the-hill-4] } }
+
+  - id: king-of-the-hill-6
+    title: King of the Hill
+    text: Free-for-all. Everyone sits around the table and sets their Health dial to **35**.
+    when: { picked: { mode-6: [king-of-the-hill-6] } }
+
+  - id: team-2v2
+    title: Teams of two
+    text: >
+      Form two teams of two. Teammates sit next to each other and may look at each other's hand. Each team
+      shares **one Health dial set to 50**; each player keeps their own CP dial.
+    when: { picked: { mode-4: [team-2v2] } }
+
+  - id: team-3v3
+    title: Teams of three
+    text: >
+      Form two teams of three. Teammates sit next to each other and may look at each other's hand. Each team
+      shares **one Health dial set to 50**; each player keeps their own CP dial.
+    when: { picked: { mode-6: [team-3v3] } }
+
+  - id: team-2v2v2
+    title: Three teams of two
+    text: >
+      Form three teams of two. Teammates sit **3 seats apart** (opposite each other) and may look at each
+      other's hand. Each team shares **one Health dial set to 50**; each player keeps their own CP dial.
+    when: { picked: { mode-6: [team-2v2v2] } }
+
+  - id: hero-components
+    title: Hero board and tokens
+    text: >
+      Place your hero board and leaflet in front of you. Stack your Status Effect and Companion tokens on their
+      spaces of the leaflet, and keep your five dice at hand.
+  - id: combat-points
+    title: Combat points
+    text: Set your CP dial to **2**.
+  - id: hand
+    title: Deck and starting hand
+    text: Shuffle your hero's cards into a deck and draw **4** cards.
+  - id: hero-setup
+    title: Hero setup
+    text: Some heroes have extra setup steps; follow those printed on your hero leaflet.
+  - id: start-player
+    title: Start player
+    text: >
+      Everyone rolls 1 die; the highest roll goes first. The start player skips the Income phase (no CP, no card)
+      of their first turn.

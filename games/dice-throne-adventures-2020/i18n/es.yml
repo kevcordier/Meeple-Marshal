@@ -1,0 +1,78 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# The game is sold under its English name; DTA-specific terms (Ungüento, Mano del Rey, Esbirro…) are not checked
+# against a Spanish edition.
+name: Dice Throne Adventures
+description: >
+  Una campaña cooperativa para los héroes de Dice Throne. En 8 sesiones, tu equipo alterna Exploraciones del
+  portal, en las que explora losetas, combate Esbirros y reúne Botín, con Batallas contra jefes caídos, mejorando su
+  mazo camino del trono del Rey Loco. Hace falta al menos un héroe de Dice Throne por jugador. De Gavan Brown, Nate
+  Chatellier y Manny Trembley (Roxley, 2020).
+setup:
+  pools:
+    modes:
+      portal-crawl: { name: "Campaña: Exploración del portal", description: "Escenarios 1, 3, 5 y 7: explorad el mapa, combatid Esbirros y reunid los 3 Fragmentos de portal." }
+      boss-battle: { name: "Campaña: Batalla contra el jefe", description: "Escenarios 2, 4, 6 y 8: el equipo se enfrenta a un Jefe con una reserva de Vida común. Leed sus reglas solo después de vuestra primera Exploración." }
+      boss-vs-many: { name: Jefe contra todos, description: "De 3 a 5 jugadores: un jugador dirige a un Jefe contra todos los demás." }
+      boss-vs-boss: { name: Jefe contra Jefe, description: "2 jugadores: un duelo entre dos Jefes." }
+    heroes:
+      barbarian: { name: Bárbaro }
+      moon-elf: { name: Elfa lunar }
+      pyromancer: { name: Piromántico }
+      shadow-thief: { name: Ladrón de las sombras }
+      monk: { name: Monje }
+      paladin: { name: Paladín }
+      treant: { name: Ent }
+      ninja: { name: Ninja }
+      gunslinger: { name: Pistolero }
+      samurai: { name: Samurái }
+      tactician: { name: Estratega }
+      huntress: { name: Cazadora }
+      cursed-pirate: { name: Pirata maldito }
+      artificer: { name: Artífice }
+      seraph: { name: Serafín }
+      vampire-lord: { name: Señor vampiro }
+    bosses:
+      fallen-barbarian: { name: Bárbaro caído }
+      fallen-gunslinger: { name: Pistolero caído }
+      fallen-monk: { name: Monje caído }
+      mad-king: { name: Rey Loco }
+  steps:
+    mode: { title: Sesión, text: "Elegid la sesión que vais a jugar. En la campaña, jugad el siguiente escenario de vuestra hoja de puntuación de campaña." }
+    campaign-sheet: { title: Nueva campaña, text: "**Solo en la primera sesión.** Elegid una carta de Nivel de dificultad (se recomienda Normal para una primera campaña). En la hoja de puntuación de campaña, anotad la dificultad, el nombre del equipo, vuestros nombres, vuestros Héroes y la Puntuación de escenario de la carta de Dificultad." }
+    heroes: { title: Héroes, text: "Cada jugador juega con un héroe de Dice Throne que tenga, **el mismo Héroe durante toda la campaña** (sesiones siguientes: conservad vuestro Héroe). La caja incluye una peana para cada uno de estos héroes." }
+    game-area: { title: Zona de juego, text: "Dejad al alcance la bandeja de fichas, la tabla de Botín y el Card Caddy. Separad las cartas de Botín en 4 mazos según su icono de rareza (Común, Rara, Épica, Legendaria) y barajad cada mazo." }
+    minion-decks: { title: Mazos de Esbirros, text: "Separad las cartas de Esbirro en un mazo por nivel (I a IV) y barajad cada mazo." }
+    scenario-card-crawl: { title: Carta de escenario, text: "Cada escenario de Exploración tiene 4 cartas de escenario: tomad **al azar** una de las 4 cartas de vuestro número de escenario. Muestra el mapa, los valores iniciales y los detalles de la Mano del Rey." }
+    scenario-card-boss: { title: Carta de escenario, text: "Tomad la carta de escenario de vuestra Batalla contra el jefe." }
+    hero-components: { title: Componentes de los Héroes, text: "Cada jugador pone su dial de Vida en la Vida inicial que indica la carta de escenario para {players} Héroe(s) (Batalla contra el jefe: el equipo usa en su lugar un único dial común, ver abajo), toma 1 dado de Botín y 1 carta de Orden de turno, y prepara su Héroe como en una partida normal de Dice Throne: **gana 2 PC y roba 4 cartas**." }
+    salves: { title: Ungüentos iniciales, text: "Primera sesión: tomad los Ungüentos iniciales de la carta de escenario. Sesiones siguientes: tomad el número anotado en la casilla Ungüentos iniciales de la hoja de puntuación. Repartid las fichas de Ungüento en el equipo como queráis." }
+    crawl-components: { title: Componentes enemigos, text: "Dejad al alcance los 4 mazos de Esbirros, los 4 diales de Enemigo, 2 juegos de 5 dados del Caos y el dial de Oro del equipo." }
+    crawl-map: { title: Mapa, text: "Construid el mapa que muestra la izquierda de la carta de escenario: la loseta inicial de las Arenas Carmesí boca arriba, el Portal del jefe boca abajo y losetas de Entorno robadas al azar de los niveles indicados, boca abajo." }
+    crawl-items: { title: Fragmentos, cofres y Ungüentos, text: "Colocad los **3 Fragmentos de portal**, los Cofres de botín y las fichas de Ungüento en las losetas que indica la carta de escenario." }
+    crawl-start: { title: Héroes y Oro, text: "Colocad todas las peanas de los Héroes en las Arenas Carmesí. Poned el dial de Oro en el Oro inicial de la carta de escenario (depende del número de Héroes)." }
+    crawl-first-player: { title: Jugador inicial, text: "Todos tiran su dado de Botín; el resultado más alto empieza y se juega en el sentido de las agujas del reloj." }
+    boss-team-health: { title: Vida del equipo, text: "Usad **un solo** dial de Vida para todo el equipo, ajustado a la Vida inicial de los Héroes de la carta de escenario: contra un Jefe, el equipo comparte una sola reserva de Vida." }
+    boss-components: { title: Componentes del Jefe, text: "En el centro de la mesa, preparad al Jefe como a un jugador de Dice Throne: su tablero, su folleto y su mazo, un dial de Enemigo por la cara de Vida y otro por la de PC, 5 dados del Caos y las fichas de Mano del Rey que indica la carta de escenario." }
+    boss-decks: { title: Mazos del Jefe, text: "Separad las cartas del Jefe en el **mazo de Mejora** (flecha de mejora a la izquierda de la carta) y el **mazo de Acción** (estrella de acción), y barajad cada uno." }
+    boss-upgrades: { title: Mejoras del Jefe, text: "Poned el dial de PC del Jefe en los PC de mejora de la carta de escenario. Revelad las cartas de Mejora de una en una y colocad cada una sobre su habilidad pagando su coste en PC (de nivel 2 a nivel 3, pagad solo la diferencia). Una carta de nivel 2 cuyo nivel 3 ya está colocado se descarta y se sustituye por la siguiente, gratis. Parad en la primera carta que el Jefe no pueda pagar (descartadla). Guardad las cartas de Mejora restantes." }
+    boss-dials: { title: Diales del Jefe, text: "Poned los diales de Enemigo del Jefe en los PC iniciales y la Vida que indica la carta de escenario." }
+    bvm-players: { title: Jefe contra todos, text: "De 3 a 5 jugadores: uno juega con el Jefe y los demás con un héroe de Dice Throne. Se aplican las reglas normales de Dice Throne, con los cambios del capítulo «Otros modos de juego»." }
+    bvm-boss: { title: El Jefe, text: "El jugador Jefe toma este Jefe, baraja **juntos** sus mazos de Mejora y de Acción, roba 4 cartas y gana 2 PC. Vida del Jefe: **10, más 20 por Héroe**. El Jefe siempre es el jugador inicial." }
+    bvm-heroes: { title: Héroes, text: "Los demás preparan sus héroes como siempre (2 PC, 4 cartas), pero los Héroes comparten **un solo dial de Vida en 50**." }
+    bvb-bosses: { title: Jefes, text: "Cada uno de los 2 jugadores toma uno de estos Jefes, baraja **juntos** sus mazos de Mejora y de Acción, empieza con **70 de Vida**, roba 4 cartas y gana 2 PC. Determinad el jugador inicial como en Dice Throne." }
+play:
+  turn:
+    salves: { title: Gastar Ungüentos, text: "Opcional, tantos como queráis. Cada Ungüento cura la cantidad indicada abajo en la carta de escenario (Batalla contra el jefe: en el dial de Vida común). Solo antes de moverte, antes de que empiece un combate o antes de tu fase de mantenimiento." }
+    move: { title: "Exploración: moverse", text: "Si no estás enfrascado en combate, **debes** moverte tanto como quieras por losetas exploradas (nunca en diagonal, nunca a través de losetas sin explorar ni de compañeros en combate), hasta una **loseta sin explorar** o hasta el **combate en curso** de un compañero (te unes a él)." }
+    explore: { title: "Exploración: explorar", text: "Recoge lo que haya en la loseta boca abajo (Fragmento al Portal del jefe, Ungüento a tu tablero, Cofre: todos tiran su dado de Botín). Dale la vuelta y resuelve en orden: Vida, Oro, acciones o elecciones y, por último, roba y combate un Esbirro del nivel indicado." }
+    first-strike: { title: Primer golpe, text: "Un Esbirro con Primer golpe hace su paso de Esbirro **antes** de tu paso de Héroe." }
+    hero-step: { title: Paso del Héroe, text: "Un turno completo de Dice Throne: mantenimiento, ingresos (1 PC, 1 carta), fase principal, tirada ofensiva (hasta 3 intentos), objetivo (tu Esbirro o el Jefe), tirada defensiva (el enemigo se defiende), fase principal, descartar hasta 6 cartas." }
+    enemy-step: { title: Paso del Esbirro / Jefe, text: "El compañero **anterior a ti** maneja al enemigo, que siempre te ataca a ti. Esbirro: sin ingresos ni fase principal. Jefe: +1 PC (máx. 15), revela una carta de Acción (ganas su Bonificación de héroe) y la juega si puede." }
+  actions:
+    enemy-roll: { title: Tirar por un enemigo, tag: Esbirro y Jefe, text: "Tira los 5 dados del Caos y vuelve a tirar los que no encajen con el Objetivo de tirada (o sobren de un símbolo), hasta 3 intentos. Escaleras: quédate con un solo 2, 3, 4 y 5; quédate con un 1 o un 6 solo si ya completa una escalera. Después usa la mejor habilidad cumplida (Jefe: el número de prioridad más alto)." }
+    kings-hand: { title: Mano del Rey, tag: Esbirro y Jefe, text: "Se gasta automáticamente. **Ninguna habilidad activada**: retira los efectos negativos no persistentes que terminan con la fase de tirada y tira 1 dado del Caos; éxito = otra fase de tirada ofensiva. **Objetivo de un Definitivo**: tira 1 dado del Caos; éxito = vuelves a tirar 1 dado. Valores de éxito y límites en la carta de escenario." }
+    minion-defeated: { title: Esbirro derrotado, tag: Exploración, text: "El jugador activo recibe sus recompensas, salvo los Cofres de botín, que recompensan a todos los Héroes. Coloca la carta bajo su mazo." }
+    hero-down: { title: Héroe a 0 de Vida, tag: Exploración, text: "Un compañero debe gastar de inmediato un Ungüento para devolverte a 1 de Vida (no puedes revivirte a ti mismo; tus efectos de estado se mantienen). Si nadie puede, el equipo pierde el escenario." }
+    crawl-victory: { title: Exploración superada, tag: Exploración, text: "Con los 3 Fragmentos en el Portal del jefe, exploradlo y derrotad a su Esbirro de nivel IV; ganáis cuando ningún Héroe sigue en combate." }
+    boss-end: { title: Fin de una Batalla contra el jefe, tag: Batalla contra el jefe, text: "Aquí los Ungüentos no reviven a nadie. La batalla termina cuando el Jefe o la Vida común del equipo llega a 0; si ambos llegan a 0 a la vez, gana el equipo. Con victoria o derrota, tomad vuestro Botín de jefe." }
+    conclusion: { title: Conclusión de la sesión, tag: Campaña, text: "Recoged (guardad el Botín sin identificar), luego Tienda (tras una Exploración) o Botín de jefe (tras una Batalla), anotad la sesión en la hoja de puntuación y avanzad (victoria) o repetid el escenario con 3 Ungüentos más (derrota)." }

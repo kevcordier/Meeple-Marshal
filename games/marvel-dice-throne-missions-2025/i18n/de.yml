@@ -1,0 +1,169 @@
+# Hero, Mission and Ally names stay in English, as printed on the components.
+name: "Marvel Dice Throne: Missions"
+description: >
+  Eine Solo- oder Koop-Kampagne für Dice Throne: Bis zu 4 Helden kämpfen sich über einen doppelseitigen
+  Missionsplan, besiegen Handlanger und rekrutieren Marvel-Verbündete, bevor sie sich in einem Bosskampf einem
+  Marvel-Schurken stellen. Perk-Bögen halten euren Fortschritt von Mission zu Mission fest. Die Helden stammen aus
+  beliebigen Dice-Throne-Boxen. Von Gavan Brown und Nate Chatellier (Roxley, 2025).
+expansions:
+  marvel-dice-throne-2022: Marvel Dice Throne
+  marvel-dice-throne-x-men-2025: "Marvel Dice Throne: X-Men"
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne: Deadpool"
+  dice-throne-season-one-rerolled-2020: "Dice Throne: Season One ReRolled"
+  dice-throne-season-two-battle-chest-2019: "Dice Throne: Season Two – Battle Chest"
+  dice-throne-vanguard-2026: "Dice Throne: Vanguard"
+setup:
+  steps:
+    heroes:
+      title: Helden
+      text: >
+        Jeder baut einen Dice-Throne-Helden wie in einer normalen Partie auf (Tableau, Würfel, Karten). Niemand beginnt
+        mit einer Mythischen Fähigkeit, außer sein Perk-Bogen erlaubt es.
+    heroes-any:
+      title: Helden
+      text: >
+        Die Missions-Box enthält keine Helden: Jeder wählt einen eigenen Dice-Throne-Helden und baut ihn wie in einer
+        normalen Partie auf (Tableau, Würfel, Karten). Niemand beginnt mit einer Mythischen Fähigkeit, außer sein
+        Perk-Bogen erlaubt es. Kreuzt eure Dice-Throne-Boxen in den Spieloptionen an, um Helden zufällig zu ziehen.
+    health-1: { title: Leben, text: "Stelle dein Lebensrad auf **45** (maximales Leben 55)." }
+    health-2: { title: Leben, text: "Jeder Held stellt sein Lebensrad auf **30** (maximales Leben 40)." }
+    health-3: { title: Leben, text: "Jeder Held stellt sein Lebensrad auf **25** (maximales Leben 35)." }
+    health-4: { title: Leben, text: "Jeder Held stellt sein Lebensrad auf **20** (maximales Leben 30)." }
+    resources:
+      title: Startressourcen
+      text: >
+        Jeder Held nimmt 2 KP und zieht 4 Karten, stellt ein Momentum-Rad auf 0 und nimmt eine Übersichtskarte sowie die
+        Momentum-Karte seines höchsten Momentum-Perks (zu Beginn Stufe 1).
+    mission:
+      title: Mission
+      text: >
+        Wählt eine Mission (der farbige Würfel oben links auf jeder Karte zeigt ihre Schwierigkeit) und legt sie mit
+        **Seite 1** nach oben aus. Spielt in der ersten Partie **Ock Knocks Knox**. Legt das Marker-Tablett in
+        Reichweite aller.
+    ally-hq:
+      title: Verbündeten-HQ
+      text: "Mischt die Verbündetenkarten zu einem verdeckten Stapel und deckt 3 davon in einer Reihe daneben auf: das Verbündeten-HQ."
+    enemy-dice-1: { title: Gegnerwürfel, text: "Der Gegnerwürfel-Vorrat besteht aus **2 roten** und **2 schwarzen** Würfeln." }
+    enemy-dice-2: { title: Gegnerwürfel, text: "Der Gegnerwürfel-Vorrat besteht aus **2 roten** und **3 schwarzen** Würfeln." }
+    enemy-dice-3: { title: Gegnerwürfel, text: "Der Gegnerwürfel-Vorrat besteht aus **2 roten** und **4 schwarzen** Würfeln." }
+    enemy-dice-4: { title: Gegnerwürfel, text: "Der Gegnerwürfel-Vorrat besteht aus **2 roten** und **5 schwarzen** Würfeln." }
+    start-player:
+      title: Startspieler
+      text: Alle würfeln; der höchste Wurf erhält den Startspieler-Marker.
+    start-player-solo:
+      title: Startspieler
+      text: Nimm den Startspieler-Marker.
+    pawns:
+      title: Heldenfiguren
+      text: Jeder stellt die Figur seines Helden neben die Karte. Die Figuren betreten die Karte in der ersten Bewegungsphase.
+    crisis-clock:
+      title: Krisenuhr
+      text: >
+        Richtet den Zeiger der Krisenuhr senkrecht nach oben, würfelt 1 Würfel und dreht den Zeiger so viele Segmente
+        im Uhrzeigersinn weiter. Benutzt die normale Seite des Zeigers, nicht die „+1“-Seite (nur für eine schwerere
+        Partie).
+    enemies:
+      title: Handlanger oder Boss
+      text: >
+        **Missionslauf:** Gebt jedem Handlanger die Lebens- und Schildmarker, die auf seiner Infotafel am unteren
+        Kartenrand stehen (Lebensmarker sind zweiseitig, z. B. 1/2 oder 3/4). **Bosskampf:** Führt den Boss-Aufbau der
+        Karte durch, falls vorhanden.
+    boost-tiles:
+      title: Boost-Plättchen
+      text: >
+        Mischt die Boost-Plättchen zu einem Stapel neben dem Plan, legt je eines zufällig auf jedes Feld mit
+        Boost-Symbol und dreht dann alle offen.
+    additional-setup:
+      title: Zusätzlicher Aufbau
+      text: Hat die Karte einen Abschnitt *Zusätzlicher Aufbau*, führt ihn jetzt durch (Ock Knocks Knox hat keinen).
+    perks:
+      title: Perk-Bögen
+      text: >
+        Jeder wendet die Aufbau-Effekte seiner freigeschalteten Perks an und schiebt seinen Perk-Bogen so unter sein
+        Heldentableau, dass die Zeile *Taten* sichtbar bleibt (legt einen Plot-Marker auf jede freigeschaltete Tat).
+    difficulty:
+      title: Schwerer oder leichter (optional)
+      text: >
+        **Schwerer**, je zusätzlicher Stufe: +1 schwarzer Gegnerwürfel, jeder Held erhält 1 Unterdrückung (max. 4),
+        Handlanger starten mit +2 Leben (max. +8), und benutzt die „+1“-Seite des Krisenuhr-Zeigers. **Leichter**,
+        beliebig: Perk-Punkte verdoppeln, jeder Held startet mit +10 Leben, jeder Held startet mit 5 Momentum.
+play:
+  turn:
+    pass: { title: 1. Weitergeben, text: "Gebt den Startspieler-Marker im Uhrzeigersinn weiter (nicht in der allerersten Runde von Seite 1)." }
+    movement:
+      title: 2. Bewegung
+      text: >
+        Alle Helden ziehen gleichzeitig beliebig viele Felder (auch null) und enden auf einem Sechseck. Neue Figuren
+        kommen über das Eingangsfeld. Dunkle Felder sind gesperrt, bis ein Besiegt-Plättchen sie bedeckt. Helden dürfen
+        einander durchqueren, aber nicht auf demselben Feld enden. Sammelt alle Boost-Plättchen auf eurem Zielfeld ein.
+    hero-part-1:
+      title: 3. Heldenphase, Teil 1
+      text: >
+        Alle Helden gleichzeitig: Unterhalt, Einkommen (in der ersten Runde übersprungen), Hauptphase 1 und alle
+        Angriffswurfversuche. Sagt „Bereit zum Angriff!“, wenn ihr fertig seid.
+    target-resolve:
+      title: 4. Ziel & Abhandlung
+      text: >
+        In Spielreihenfolge handelt jeder Held seine Angriffsfähigkeit ab. Ein Angriff ist **Nahkampf** (ein
+        angrenzender Gegner), außer ihr erhaltet vorher **Reichweite**. Ein Boss antwortet auf jeden abwehrbaren
+        Angriff mit seiner Boss-Verteidigung.
+    hero-part-2: { title: 5. Heldenphase, Teil 2, text: "Alle Helden spielen gleichzeitig Hauptphase 2, dann ihre Abwurfphase." }
+    enemy-upkeep: { title: 6. Gegner-Unterhalt, text: "Handelt die Unterhalt-Statuseffekte der Gegner in beliebiger Reihenfolge ab." }
+    enemy-roll:
+      title: 7. Gegnerwurf
+      text: >
+        Würfelt den ganzen Gegnerwürfel-Vorrat **einmal**. Handlanger: Jede Infotafel, deren Wurfziel erfüllt ist,
+        wird von links nach rechts aktiviert; ihre Handlanger greifen in Leserichtung an, danach die Unaufhaltsame
+        Bedrohung, falls ihr Ziel erfüllt ist. Boss: Jeder rote Würfel legt ein verdecktes Boost-Plättchen auf das
+        passende nummerierte Feld, dann löst nur der **erste** passende Angriff aus. Helden verteidigen sich frei gegen
+        angrenzende Angriffe, gegen andere mit Reichweite.
+    crisis-clock:
+      title: 8. Krisenuhr
+      text: >
+        Dreht den Zeiger ein Segment pro Held im Uhrzeigersinn. Jedes durchlaufene oder erreichte Segment (nicht das
+        Startsegment) löst aus: Gedruckte Effekte treffen alle Helden, ein Gegnersymbol lässt jeden unbesiegten Gegner
+        dieses Typs seine Krisenfähigkeit einsetzen. Schaden wird addiert und am Ende der Phase zugefügt.
+  actions:
+    gain-range: { title: Reichweite erhalten, tag: Momentum, text: "Gib 1 Momentum aus, bevor du einen Angriff oder eine Verteidigung gegen einen nicht angrenzenden Gegner abhandelst." }
+    recruit-ally:
+      title: Verbündeten rekrutieren
+      tag: Momentum
+      text: >
+        Zahle in einer Hauptphase die Momentum-Kosten des Verbündeten, nimm ihn aus dem HQ und fülle das HQ auf. Nur 1
+        Verbündeter gleichzeitig (mehr mit Perks); du darfst einen unter den Verbündetenstapel legen, um Platz zu
+        machen.
+    draw-card: { title: Karte ziehen, tag: Momentum, text: "Gib in einer Hauptphase 3 Momentum aus, um 1 Karte zu ziehen (falls deine Momentum-Karte das erlaubt)." }
+    momentum:
+      title: Momentum
+      tag: Erinnerung
+      text: >
+        Maximal 15 auf deinem Rad. Du erhältst es für besiegte Handlanger, Boost-Plättchen, Ziele… Statt einem Gegner
+        einen Statuseffekt zu geben, darfst du Momentum nehmen.
+    defeat-henchman:
+      title: Handlanger besiegen
+      tag: Erinnerung
+      text: >
+        Bei 0 Leben bedeckt ihr seine schattierten Felder mit Besiegt-Plättchen (sie werden frei); der Startspieler
+        verteilt das gewonnene Momentum auf die Helden.
+    shield:
+      title: Schilde der Handlanger
+      tag: Erinnerung
+      text: >
+        Handlanger würfeln keine Verteidigung: Sie geben Schildmarker aus (je 3 Schaden verhindert) gegen abwehrbaren
+        Schaden, mit oder ohne Reichweite. Unabwehrbarer, Kollateral-, reiner und Ultimativer Schaden ignorieren
+        Schilde.
+    enemy-dice: { title: Seiten der Gegnerwürfel, tag: Erinnerung, text: "1–3 Schlag, 4–5 Vortex, 6 Hedron." }
+    next-side:
+      title: Seite 1 geschafft
+      tag: Erinnerung
+      text: >
+        Behaltet Leben, Karten und Momentum. Behaltet verdeckte Boost-Plättchen, werft die anderen ab, wendet
+        übertragene Effekte an, dreht die Karte auf Seite 2 und wiederholt die Aufbauschritte von der Krisenuhr bis zum
+        Zusätzlichen Aufbau.
+    end:
+      title: Sieg und Niederlage
+      tag: Erinnerung
+      text: >
+        Ihr gewinnt, wenn ihr das Hauptziel beider Seiten erfüllt. Ihr verliert, wenn ein Held auf 0 Leben fällt, am
+        Ende dieser Rundenphase (außer Seite 2 wird darin erfüllt). Danach gibt es Perk-Punkte: 0, 1 (Seite 1),
+        2 (beide Seiten) oder 3 (beide Seiten + Perfekte Belohnung von Seite 1).

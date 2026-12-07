@@ -1,0 +1,69 @@
+# Traducción al español: solo textos, por id. Los nombres de los héroes se quedan en inglés.
+description: >
+  Un duelo de dados trepidante entre héroes asimétricos. Tira los cinco dados de tu héroe hasta tres veces
+  para desencadenar ataques, gasta puntos de combate en mejoras y cartas de acción que alteran los dados, y
+  deja a tus rivales a 0 de vida. Se juega 1 contra 1, por equipos (2c2, 3c3, 2c2c2) o todos contra todos.
+  De Nate Chatellier, Manny Trembley y Aaron Hein (Roxley, 2018).
+expansions:
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne: Deadpool"
+
+setup:
+  pools:
+    mode-4:
+      team-2v2: { name: Equipos 2c2, description: "Dos equipos de dos que comparten un dial de vida. El modo recomendado a 4." }
+      king-of-the-hill-4: { name: Rey de la colina, description: "Todos contra todos, 35 de vida cada uno." }
+    mode-6:
+      team-3v3: { name: Equipos 3c3, description: "Dos equipos de tres que comparten un dial de vida." }
+      team-2v2v2: { name: Equipos 2c2c2, description: "Tres equipos de dos que comparten un dial de vida." }
+      king-of-the-hill-6: { name: Rey de la colina, description: "Todos contra todos, 35 de vida cada uno." }
+  filters:
+    hero-box:
+      label: Cajas de héroes
+      options:
+        season-two: Temporada 2
+        season-one-rerolled: Temporada 1 Rerolled
+        marvel: Marvel Dice Throne
+        x-men: "Marvel Dice Throne: X-Men"
+        outcasts: Outcasts
+        santa-v-krampus: Santa v. Krampus
+  steps:
+    experienced-players: { title: Una partida grande, text: "Las partidas de 5 y 6 jugadores son para quienes ya conocen Dice Throne: con novatos se alargan demasiado. Con 6 jugadores nuevos, empezad mejor con tres duelos 1c1 por separado." }
+    mode-4: { title: Modo de juego, text: "A 4 jugadores, jugad dos equipos de dos (recomendado) o un Rey de la colina todos contra todos." }
+    mode-6: { title: Modo de juego, text: "A 6 jugadores, jugad dos equipos de tres, tres equipos de dos o un Rey de la colina todos contra todos." }
+    heroes: { title: Héroes, text: "Cada jugador toma un héroe. Todos los héroes son compatibles entre sí, sea cual sea su caja. Un héroe puede incluso enfrentarse a sí mismo (partida espejo) si tenéis dos copias." }
+    duel: { title: Duelo 1c1, text: "Pon tu dial de vida en **50**." }
+    king-of-the-hill-3: { title: Rey de la colina, text: "Todos contra todos. Todos se sientan alrededor de la mesa y ponen su dial de vida en **35**." }
+    king-of-the-hill-5: { title: Rey de la colina, text: "Todos contra todos. Todos se sientan alrededor de la mesa y ponen su dial de vida en **35**." }
+    king-of-the-hill-4: { title: Rey de la colina, text: "Todos contra todos. Todos se sientan alrededor de la mesa y ponen su dial de vida en **35**." }
+    king-of-the-hill-6: { title: Rey de la colina, text: "Todos contra todos. Todos se sientan alrededor de la mesa y ponen su dial de vida en **35**." }
+    team-2v2: { title: Equipos de dos, text: "Formad dos equipos de dos. Los compañeros se sientan juntos y pueden ver la mano del otro. Cada equipo comparte **un dial de vida en 50**; cada jugador conserva su propio dial de PC." }
+    team-3v3: { title: Equipos de tres, text: "Formad dos equipos de tres. Los compañeros se sientan juntos y pueden ver la mano de los demás. Cada equipo comparte **un dial de vida en 50**; cada jugador conserva su propio dial de PC." }
+    team-2v2v2: { title: Tres equipos de dos, text: "Formad tres equipos de dos. Los compañeros se sientan **a 3 asientos de distancia** (enfrente) y pueden ver la mano del otro. Cada equipo comparte **un dial de vida en 50**; cada jugador conserva su propio dial de PC." }
+    hero-components: { title: Tablero de héroe y fichas, text: "Coloca delante de ti el tablero y el folleto de tu héroe. Apila tus fichas de efectos de estado y de compañeros en sus espacios del folleto y ten a mano tus cinco dados." }
+    combat-points: { title: Puntos de combate, text: "Pon tu dial de PC (puntos de combate) en **2**." }
+    hand: { title: Mazo y mano inicial, text: "Baraja las cartas de tu héroe para formar tu mazo y roba **4** cartas." }
+    hero-setup: { title: Preparación del héroe, text: "Algunos héroes tienen pasos de preparación adicionales; sigue los indicados en su folleto." }
+    start-player: { title: Jugador inicial, text: "Todos tiran 1 dado; el resultado más alto empieza. El jugador inicial se salta la fase de ingresos (ni PC ni carta) de su primer turno." }
+
+play:
+  turn:
+    upkeep: { title: 1. Mantenimiento, text: "Resuelve, en el orden que quieras, tus efectos de estado y habilidades que se activan en el mantenimiento. Daño y curación se aplican juntos al final de la fase." }
+    income: { title: 2. Ingresos, text: "Gana **1 PC** (15 máx.) y roba **1 carta** (baraja tu descarte si el mazo está vacío). El jugador inicial se salta esta fase en su primer turno." }
+    main-1: { title: 3. Fase principal (1), text: "En cualquier orden y tantas veces como quieras: vende cartas, juega cartas de acción de fase principal y mejoras de héroe." }
+    offensive-roll: { title: 4. Tirada ofensiva, text: "Tira tus 5 dados y vuelve a tirar los que quieras, hasta dos veces. Anuncia la habilidad ofensiva que activa tu resultado final (o ninguna). Si alguien altera después tus dados, puedes elegir otra habilidad o usar las repeticiones que te queden." }
+    targeting-roll: { title: 5. Tirada de objetivo, text: "Se omite en 1c1. Con varios rivales, elige o tira tu objetivo (ver las ayudas de objetivo)." }
+    defensive-roll: { title: 6. Tirada defensiva, text: "Si atacaste con daño defendible, el defensor tira una vez los dados de su habilidad defensiva. Última ocasión para que todos gasten efectos de estado y jueguen cartas; después daño, prevención y curación se aplican a la vez." }
+    main-2: { title: 7. Fase principal (2), text: "Igual que la fase principal (1)." }
+    discard: { title: 8. Descarte, text: "Vende cartas hasta tener **6 o menos** en la mano." }
+  actions:
+    sell: { title: Vender una carta, tag: Fase principal, text: "Descarta una carta de tu mano para ganar **1 PC**, cueste lo que cueste." }
+    upgrade: { title: Jugar una mejora de héroe, tag: Fase principal, text: "Paga su coste en PC y colócala en el espacio correspondiente de tu tablero. Pasar del nivel II al III cuesta solo la diferencia; el nivel III puede jugarse directamente." }
+    main-action: { title: Carta de acción de fase principal (azul), tag: Tu turno, text: "Paga su coste, resuélvela y descártala. Solo en tus propias fases principales." }
+    roll-action: { title: Carta de acción de fase de tirada (naranja), tag: Cualquier turno, text: "Jugable durante la tirada ofensiva, de objetivo o defensiva de cualquier jugador." }
+    instant-action: { title: Carta de acción instantánea (roja), tag: En cualquier momento, text: "Jugable en cualquier momento, incluso para interrumpir una acción o habilidad (pero no otra carta instantánea); el efecto interrumpido termina después." }
+    spend-status: { title: Gastar un efecto de estado, tag: En cualquier momento, text: "Salvo que se indique lo contrario, los efectos de estado gastables pueden gastarse en cualquier momento; su efecto es inmediato y no puede interrumpirse." }
+    ultimate: { title: Habilidad definitiva, tag: Recordatorio, text: "Una vez activada, nada puede reducirla, impedirla ni interrumpirla; aún puede potenciarse. Solo alterar los dados antes de su activación la detiene." }
+    king-of-the-hill: { title: Objetivo en Rey de la colina, tag: Todos contra todos, text: "Ataca al rival que quieras. Si apuntas a un líder (más vida, empates incluidos), roba 1 carta de inmediato; no hay carta extra mientras seas el único líder." }
+    targeting-2v2: { title: Tirada de objetivo 2c2, tag: Equipos, text: "Tira 1 dado: **1–2** el rival a tu izquierda, **3–4** el de tu derecha, **5** tus rivales eligen, **6** eliges tú. El dado puede alterarse, salvo tras una definitiva." }
+    targeting-3v3: { title: Tirada de objetivo 3c3, tag: Equipos, text: "Tira 1 dado: **1–2** el rival de la izquierda, **3–4** el del centro, **5–6** el de la derecha." }
+    targeting-2v2v2: { title: Tirada de objetivo 2c2c2, tag: Equipos, text: "Tira 1 dado: con **1–4**, cuenta los rivales en sentido horario empezando por el más cercano a tu izquierda; con **5–6**, elige tu objetivo." }

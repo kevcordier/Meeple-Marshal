@@ -1,0 +1,6 @@
+[data-game='dice-throne-adventures-2020'] {
+  --game-accent: #4b1d6e;           /* royal purple of the rulebook banners */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f7f1e8;          /* parchment of the rulebook pages */
+  --game-font-title: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}

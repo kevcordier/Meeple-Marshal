@@ -1,0 +1,29 @@
+name: Dice Throne Adventures
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 281332
+players: { min: 1, max: 4 }   # campaign: 1 to 4 Heroes (Boss vs Many goes up to 5, Boss vs Boss is 2 players)
+duration: { min: 90, max: 120 }
+age: 8
+solo: true           # one Hero can play the campaign alone; no automa: Minions and Bosses are run by the players
+complexity: medium   # BGG weight 2.63 (rule of thumb in games/README.md)
+melodiceUrl: null
+description: >
+  A cooperative campaign for the heroes of Dice Throne. Over 8 sessions your team alternates Portal Crawls,
+  exploring tiles, fighting Minions and gathering Loot, with Boss Battles against fallen heroes, upgrading your
+  deck on the way to the Mad King's throne. Needs at least one Dice Throne hero per player. By Gavan Brown,
+  Nate Chatellier and Manny Trembley (Roxley, 2020).
+# Facts from the BGG XML API (thing 281332, listed on BGG as an expansion of Dice Throne). Developers from the
+# rulebook credits. Publishers: original publisher only.
+# Rules source: official rulebook v1.2 (2022-02-28, the PDF linked from dtarules.dicethrone.com), cross-checked with
+# rulespal.com/dice-throne-adventures/rulebook. Scenario-card values (Health and Gold per Hero count, Salves,
+# King's Hand) are printed on the cards only and are not transcribed.
+# Expansions left out on purpose (base game only): Unchained (431993), Four Horsemen Promo Pack (330150),
+# DTA Promo Pack 2020 (291819), Santa's Workshop Promo Pack (373288).
+released: 2020
+designers: [Gavan Brown, Nate Chatellier, Manny Trembley]
+developers: [Gavan Brown, Manny Trembley, John Heidrich, Aaron Waltmann]
+artists: [Gavan Brown, Damien Mammoliti, Manny Trembley]
+publishers: [Roxley]
+tags: [cooperative, campaign, dice, fantasy, adventure, exploration, legacy]
+relations: []
+expansions: []

@@ -1,0 +1,32 @@
+name: "Marvel Dice Throne: Missions"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 403495
+players: { min: 1, max: 4 }
+duration: { min: 75, max: 75 }
+age: 8
+solo: true           # one Hero against the Mission; no automa (enemy dice and the Crisis Clock run the enemies at every count)
+complexity: medium   # BGG weight 2.27 (rule of thumb in games/README.md)
+melodiceUrl: null
+description: >
+  A solo or cooperative campaign for Dice Throne: up to 4 Heroes fight their way across a double-sided Mission
+  board, battling Henchmen and recruiting Marvel Allies, before facing a Marvel villain in a Boss Fight. Perk
+  Sheets carry your progress from one Mission to the next. Heroes come from any Dice Throne box. By Gavan Brown
+  and Nate Chatellier (Roxley, 2025).
+# Facts from the BGG XML API (thing 403495). Publishers: original publisher only.
+# Rules source: rulespal.com/marvel-dice-throne-missions/rulebook (Roxley rulebook, 2025 edition).
+# Mission boards, Henchmen panels, Bosses and Ally cards are printed on the components and not transcribed.
+released: 2025
+designers: [Gavan Brown, Nate Chatellier]
+artists: [Patrick Spaziante, Manny Trembley]
+publishers: [Roxley]
+tags: [cooperative, solo, dice, campaign, hand-management]
+relations: []
+# Heroes are not in the Missions box: each Dice Throne collection is declared as an expansion that brings its
+# Heroes. The two-hero and four-hero retail boxes of a collection count as that collection.
+expansions:
+  - { slug: marvel-dice-throne-2022, name: Marvel Dice Throne, bggId: 348406 }
+  - { slug: marvel-dice-throne-x-men-2025, name: "Marvel Dice Throne: X-Men", bggId: 403494 }
+  - { slug: marvel-dice-throne-deadpool-2025, name: "Marvel Dice Throne: Deadpool", bggId: 403511 }
+  - { slug: dice-throne-season-one-rerolled-2020, name: "Dice Throne: Season One Rerolled", bggId: 291794 }
+  - { slug: dice-throne-season-two-battle-chest-2019, name: "Dice Throne: Season Two – Battle Chest", bggId: 244271 }
+  - { slug: dice-throne-vanguard-2026, name: "Dice Throne: Vanguard", bggId: 453942 }

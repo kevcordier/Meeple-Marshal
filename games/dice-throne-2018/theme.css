@@ -1,0 +1,6 @@
+[data-game='dice-throne-2018'] {
+  --game-accent: #7a1418;           /* crimson of the box banners */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f8f3ea;          /* parchment */
+  --game-font-title: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}

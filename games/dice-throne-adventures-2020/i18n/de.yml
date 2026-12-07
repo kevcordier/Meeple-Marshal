@@ -1,0 +1,78 @@
+# German translation: texts only, keyed by the ids of the English files.
+# The game is sold under its English name; DTA-specific terms (Salbe, Hand des Königs, Scherge…) are not checked
+# against a German edition.
+name: Dice Throne Adventures
+description: >
+  Eine kooperative Kampagne für die Helden von Dice Throne. In 8 Sitzungen wechselt euer Team zwischen
+  Portal-Erkundungen, in denen ihr Plättchen erkundet, Schergen bekämpft und Beute sammelt, und Bosskämpfen gegen
+  gefallene Helden, und verbessert dabei euer Deck auf dem Weg zum Thron des Wahnsinnigen Königs. Pro Person wird
+  mindestens ein Dice-Throne-Held benötigt. Von Gavan Brown, Nate Chatellier und Manny Trembley (Roxley, 2020).
+setup:
+  pools:
+    modes:
+      portal-crawl: { name: "Kampagne: Portal-Erkundung", description: "Szenarien 1, 3, 5 und 7: Karte erkunden, Schergen bekämpfen, die 3 Portalsplitter sammeln." }
+      boss-battle: { name: "Kampagne: Bosskampf", description: "Szenarien 2, 4, 6 und 8: Das Team kämpft mit gemeinsamer Lebensenergie gegen einen Boss. Lest die Regeln erst nach eurer ersten Portal-Erkundung." }
+      boss-vs-many: { name: Boss gegen alle, description: "3 bis 5 Personen: Eine Person führt einen Boss gegen alle anderen." }
+      boss-vs-boss: { name: Boss gegen Boss, description: "2 Personen: ein Duell zwischen zwei Bossen." }
+    heroes:
+      barbarian: { name: Barbar }
+      moon-elf: { name: Mondelfe }
+      pyromancer: { name: Pyromant }
+      shadow-thief: { name: Schattendieb }
+      monk: { name: Mönch }
+      paladin: { name: Paladin }
+      treant: { name: Baumhirte }
+      ninja: { name: Ninja }
+      gunslinger: { name: Revolverheld }
+      samurai: { name: Samurai }
+      tactician: { name: Taktiker }
+      huntress: { name: Jägerin }
+      cursed-pirate: { name: Verfluchter Pirat }
+      artificer: { name: Artefaktschmied }
+      seraph: { name: Seraph }
+      vampire-lord: { name: Vampirfürst }
+    bosses:
+      fallen-barbarian: { name: Gefallener Barbar }
+      fallen-gunslinger: { name: Gefallener Revolverheld }
+      fallen-monk: { name: Gefallener Mönch }
+      mad-king: { name: Wahnsinniger König }
+  steps:
+    mode: { title: Sitzung, text: "Wählt die Sitzung. In der Kampagne spielt ihr das nächste Szenario eures Kampagnen-Wertungsbogens." }
+    campaign-sheet: { title: Neue Kampagne, text: "**Nur in der ersten Sitzung.** Wählt eine Schwierigkeitskarte (Normal wird für die erste Kampagne empfohlen). Tragt auf dem Kampagnen-Wertungsbogen die Schwierigkeit, euren Teamnamen, eure Namen, eure Helden und die Szenariowertung der Schwierigkeitskarte ein." }
+    heroes: { title: Helden, text: "Jede Person spielt einen eigenen Dice-Throne-Helden, **die ganze Kampagne über denselben** (spätere Sitzungen: behaltet euren Helden). Die Schachtel enthält einen Aufsteller für jeden dieser Helden." }
+    game-area: { title: Spielbereich, text: "Legt das Markertablett, die Beutetabelle und den Card Caddy bereit. Sortiert die Beutekarten nach Seltenheitssymbol in 4 Stapel (Gewöhnlich, Selten, Episch, Legendär) und mischt jeden Stapel." }
+    minion-decks: { title: Schergenstapel, text: "Sortiert die Schergenkarten in einen Stapel pro Stufe (I bis IV) und mischt jeden Stapel." }
+    scenario-card-crawl: { title: Szenariokarte, text: "Jedes Portal-Erkundungs-Szenario hat 4 Szenariokarten: Nehmt **zufällig** eine der 4 Karten eurer Szenarionummer. Sie zeigt die Karte, die Startwerte und die Details zur Hand des Königs." }
+    scenario-card-boss: { title: Szenariokarte, text: "Nehmt die Szenariokarte eures Bosskampfs." }
+    hero-components: { title: Heldenmaterial, text: "Jede Person stellt ihr Lebensrad auf die Start-Lebensenergie der Szenariokarte für {players} Held(en) (Bosskampf: Das Team nutzt stattdessen ein gemeinsames Rad, siehe unten), nimmt 1 Beutewürfel und 1 Zugreihenfolge-Karte und baut ihren Helden wie in einer normalen Dice-Throne-Partie auf: **2 KP erhalten und 4 Karten ziehen**." }
+    salves: { title: Start-Salben, text: "Erste Sitzung: Nehmt die Start-Salben der Szenariokarte. Spätere Sitzungen: Nehmt die Zahl im Feld Start-Salben des Kampagnen-Wertungsbogens. Verteilt die Salbe-Marker beliebig im Team." }
+    crawl-components: { title: Gegnermaterial, text: "Legt die 4 Schergenstapel, die 4 Gegnerräder, 2 Sätze mit je 5 Chaoswürfeln und das Goldrad des Teams bereit." }
+    crawl-map: { title: Karte, text: "Baut die Karte links auf der Szenariokarte auf: das Startplättchen Purpursand offen, das Bossportal verdeckt und zufällig gezogene Umgebungsplättchen der angegebenen Stufen verdeckt." }
+    crawl-items: { title: Splitter, Truhen und Salben, text: "Legt die **3 Portalsplitter**, die Beutetruhen und die Salbe-Marker auf die von der Szenariokarte angegebenen Plättchen." }
+    crawl-start: { title: Helden und Gold, text: "Stellt alle Heldenaufsteller auf den Purpursand. Stellt das Goldrad auf das Startgold der Szenariokarte (es hängt von der Zahl der Helden ab)." }
+    crawl-first-player: { title: Startperson, text: "Alle werfen ihren Beutewürfel; das höchste Ergebnis beginnt, danach geht es im Uhrzeigersinn weiter." }
+    boss-team-health: { title: Lebensenergie des Teams, text: "Nutzt **ein einziges** Lebensrad für das ganze Team, eingestellt auf die Start-Lebensenergie der Helden laut Szenariokarte: Gegen einen Boss teilt sich das Team einen Lebensvorrat." }
+    boss-components: { title: Bossmaterial, text: "Baut den Boss in der Tischmitte wie eine Dice-Throne-Person auf: Tableau, Faltblatt und Deck, ein Gegnerrad auf der Lebensseite und eines auf der KP-Seite, 5 Chaoswürfel und die Hand-des-Königs-Marker laut Szenariokarte." }
+    boss-decks: { title: Bossstapel, text: "Teilt die Bosskarten in den **Verbesserungsstapel** (Verbesserungspfeil links auf der Karte) und den **Aktionsstapel** (Aktionsstern) und mischt beide." }
+    boss-upgrades: { title: Bossverbesserungen, text: "Stellt das KP-Rad des Bosses auf die Verbesserungs-KP der Szenariokarte. Deckt Verbesserungskarten einzeln auf und legt jede auf ihre Fähigkeit, indem ihr ihre KP-Kosten zahlt (von Stufe 2 auf Stufe 3 nur die Differenz). Eine Stufe-2-Karte, deren Stufe 3 schon liegt, wird kostenlos abgeworfen und durch die nächste ersetzt. Hört bei der ersten Karte auf, die sich der Boss nicht leisten kann (werft sie ab). Legt die restlichen Verbesserungskarten weg." }
+    boss-dials: { title: Bossräder, text: "Stellt die Gegnerräder des Bosses auf die Start-KP und die Lebensenergie der Szenariokarte." }
+    bvm-players: { title: Boss gegen alle, text: "3 bis 5 Personen: Eine spielt den Boss, alle anderen spielen einen Dice-Throne-Helden. Es gelten die normalen Dice-Throne-Regeln mit den Änderungen des Kapitels „Weitere Spielmodi“." }
+    bvm-boss: { title: Der Boss, text: "Die Bossperson nimmt diesen Boss, mischt seinen Verbesserungs- und Aktionsstapel **zusammen**, zieht 4 Karten und erhält 2 KP. Lebensenergie des Bosses: **10 plus 20 pro Held**. Der Boss beginnt immer." }
+    bvm-heroes: { title: Helden, text: "Die anderen bauen ihre Helden wie gewohnt auf (2 KP, 4 Karten), aber die Helden teilen sich **ein Lebensrad, eingestellt auf 50**." }
+    bvb-bosses: { title: Bosse, text: "Beide Personen nehmen je einen dieser Bosse, mischen seinen Verbesserungs- und Aktionsstapel **zusammen**, beginnen mit **70 Lebensenergie**, ziehen 4 Karten und erhalten 2 KP. Bestimmt die Startperson wie in Dice Throne." }
+play:
+  turn:
+    salves: { title: Salben ausgeben, text: "Freiwillig, beliebig viele. Jede Salbe heilt den Wert unten auf der Szenariokarte (Bosskampf: auf dem gemeinsamen Lebensrad). Nur vor dem Bewegen, vor Kampfbeginn oder vor eurer Unterhaltsphase." }
+    move: { title: "Portal-Erkundung: bewegen", text: "Nicht im Kampf gebunden: Ihr **müsst** euch beliebig weit über erkundete Plättchen bewegen (nie diagonal, nie durch unerkundete Plättchen oder gebundene Teammitglieder), bis zu einem **unerkundeten Plättchen** oder zum **laufenden Schergenkampf** eines Teammitglieds (ihr schließt euch an)." }
+    explore: { title: "Portal-Erkundung: erkunden", text: "Sammelt ein, was auf dem verdeckten Plättchen liegt (Splitter aufs Bossportal, Salbe auf euer Tableau, Beutetruhe: alle werfen ihren Beutewürfel). Dreht es um und handelt in dieser Reihenfolge ab: Lebensenergie, Gold, Aktionen oder Entscheidungen, dann einen Schergen der angegebenen Stufe ziehen und bekämpfen." }
+    first-strike: { title: Erstschlag, text: "Ein Scherge mit Erstschlag führt seinen Schergenschritt **vor** eurem Heldenschritt aus." }
+    hero-step: { title: Heldenschritt, text: "Ein vollständiger Dice-Throne-Zug: Unterhalt, Einkommen (1 KP, 1 Karte), Hauptphase, offensive Wurfphase (bis zu 3 Versuche), Zielphase (euer Scherge oder der Boss), defensive Wurfphase (der Gegner verteidigt sich), Hauptphase, Abwerfen auf 6 Karten." }
+    enemy-step: { title: Schergen-/Bossschritt, text: "Das Teammitglied **vor euch** führt den Gegner, der immer euch angreift. Scherge: weder Einkommen noch Hauptphase. Boss: +1 KP (max. 15), deckt eine Aktionskarte auf (ihr erhaltet ihren Heldenbonus) und spielt sie, wenn möglich." }
+  actions:
+    enemy-roll: { title: Für einen Gegner würfeln, tag: Scherge & Boss, text: "Werft die 5 Chaoswürfel und werft die Würfel neu, die nicht zum Wurfziel passen (oder zu viele eines Symbols sind), bis zu 3 Versuche. Straßen: Behaltet genau eine 2, 3, 4 und 5; eine 1 oder 6 nur, wenn sie schon eine Straße vervollständigt. Dann die beste erfüllte Fähigkeit nutzen (Boss: die höchste Prioritätszahl)." }
+    kings-hand: { title: Hand des Königs, tag: Scherge & Boss, text: "Wird automatisch ausgegeben. **Keine Fähigkeit aktiviert**: Nicht dauerhafte negative Effekte, die mit der Wurfphase enden, entfernen, 1 Chaoswürfel werfen; Erfolg = eine weitere offensive Wurfphase. **Ziel eines Ultimates**: 1 Chaoswürfel werfen; Erfolg = ihr werft 1 Würfel neu. Erfolgswerte und Grenzen stehen auf der Szenariokarte." }
+    minion-defeated: { title: Scherge besiegt, tag: Portal-Erkundung, text: "Die aktive Person erhält seine Belohnungen, außer Beutetruhen: Die belohnen alle Helden. Legt die Karte unter ihren Stapel." }
+    hero-down: { title: Held auf 0 Lebensenergie, tag: Portal-Erkundung, text: "Ein Teammitglied muss sofort eine Salbe ausgeben, um euch mit 1 Lebensenergie zurückzuholen (ihr könnt euch nicht selbst wiederbeleben; Statuseffekte bleiben). Kann das niemand, verliert das Team das Szenario." }
+    crawl-victory: { title: Portal-Erkundung gewonnen, tag: Portal-Erkundung, text: "Liegen alle 3 Splitter auf dem Bossportal, erkundet es und besiegt seinen Schergen der Stufe IV; ihr gewinnt, sobald kein Held mehr im Kampf gebunden ist." }
+    boss-end: { title: Ende eines Bosskampfs, tag: Bosskampf, text: "Salben können hier niemanden wiederbeleben. Der Kampf endet, wenn der Boss oder die gemeinsame Lebensenergie des Teams 0 erreicht; erreichen beide gleichzeitig 0, gewinnt das Team. Ob Sieg oder Niederlage: Nehmt eure Bossbeute." }
+    conclusion: { title: Abschluss der Sitzung, tag: Kampagne, text: "Räumt auf (unidentifizierte Beute behalten), dann Laden (nach einer Portal-Erkundung) oder Bossbeute (nach einem Bosskampf), tragt die Sitzung auf dem Kampagnen-Wertungsbogen ein und rückt vor (Sieg) oder spielt das Szenario mit 3 Salben mehr erneut (Niederlage)." }

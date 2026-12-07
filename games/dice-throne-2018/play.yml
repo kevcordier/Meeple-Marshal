@@ -1,0 +1,85 @@
+rotateFirstPlayer: false   # turns simply pass around the table (zigzag between teams in team games)
+
+turn:
+  - id: upkeep
+    title: 1. Upkeep
+    text: Resolve your Status Effects and abilities that trigger in Upkeep, in the order you choose. Damage and healing apply together at the end of the phase.
+  - id: income
+    title: 2. Income
+    text: Gain **1 CP** (15 max) and draw **1 card** (reshuffle your discard pile if your deck is empty). The start player skips this phase on their first turn.
+  - id: main-1
+    title: 3. Main phase (1)
+    text: In any order, as often as you like, sell cards, play Main Phase action cards and Hero Upgrades.
+  - id: offensive-roll
+    title: 4. Offensive roll
+    text: >
+      Roll your 5 dice, then reroll any of them up to twice. Announce one Offensive Ability your final result
+      activates (or none). If someone alters your dice afterwards, you may pick another ability or use your
+      remaining rerolls.
+  - id: targeting-roll
+    title: 5. Targeting roll
+    text: Skip it in a 1v1 game. With several opponents, pick or roll your target (see the targeting aids).
+    when: { players: { min: 3 } }
+  - id: defensive-roll
+    title: 6. Defensive roll
+    text: >
+      If you attacked with defendable damage, the defender rolls their Defensive Ability dice once. Last chance
+      for everyone to spend Status Effects and play cards; then all damage, prevention and healing apply at once.
+  - id: main-2
+    title: 7. Main phase (2)
+    text: Same as Main phase (1).
+  - id: discard
+    title: 8. Discard
+    text: Sell cards until you hold **6 or fewer**.
+
+actions:
+  - id: sell
+    title: Sell a card
+    tag: Main phase
+    text: Discard any card from your hand to gain **1 CP**, whatever its cost.
+  - id: upgrade
+    title: Play a Hero Upgrade
+    tag: Main phase
+    text: Pay its CP cost and place it on the matching space of your hero board. Going from level II to III costs only the difference; level III can be played directly.
+  - id: main-action
+    title: Main Phase action card (blue)
+    tag: Your turn
+    text: Pay its cost, resolve it, discard it. Only in your own Main phases.
+  - id: roll-action
+    title: Roll Phase action card (orange)
+    tag: Any turn
+    text: Playable during any player's Offensive, Targeting or Defensive roll.
+  - id: instant-action
+    title: Instant action card (red)
+    tag: Any time
+    text: Playable at any moment, even to interrupt an action or ability (but not another Instant card); the interrupted effect then finishes.
+  - id: spend-status
+    title: Spend a Status Effect
+    tag: Any time
+    text: Spendable Status Effects can be spent at any moment unless stated otherwise; their effect is immediate and cannot be interrupted.
+  - id: ultimate
+    title: Ultimate Ability
+    tag: Reminder
+    text: Once activated nothing can reduce, prevent or interrupt it; it can still be enhanced. Only altering the dice before it activates stops it.
+  - id: king-of-the-hill
+    title: King of the Hill targeting
+    tag: Free-for-all
+    text: >
+      Attack any opponent. If you target a Leader (most Health, ties included), draw 1 card right away; you get
+      no bonus card while you are the only Leader.
+    when: { players: { min: 3 } }
+  - id: targeting-2v2
+    title: 2v2 targeting roll
+    tag: Teams
+    text: "Roll 1 die: **1–2** opponent on your left, **3–4** on your right, **5** your opponents choose, **6** you choose. The die can be altered, except after an Ultimate."
+    when: { players: { min: 4, max: 4 } }
+  - id: targeting-3v3
+    title: 3v3 targeting roll
+    tag: Teams
+    text: "Roll 1 die: **1–2** opponent on the left, **3–4** in the middle, **5–6** on the right."
+    when: { players: { min: 6 } }
+  - id: targeting-2v2v2
+    title: 2v2v2 targeting roll
+    tag: Teams
+    text: "Roll 1 die: on **1–4**, count opponents clockwise starting with the closest one on your left; on **5–6**, choose your target."
+    when: { players: { min: 6 } }

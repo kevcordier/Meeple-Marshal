@@ -1,0 +1,7 @@
+/* Deep villain purple of the Missions box; contrasts ≥ 7:1 (accent 11.6 on surface, 12.8 on white, --muted 8.1). */
+[data-game='marvel-dice-throne-missions-2025'] {
+  --game-accent: #4a1670;
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f6f2fa;
+  --game-font-title: 'Impact', 'Arial Narrow', sans-serif;
+}

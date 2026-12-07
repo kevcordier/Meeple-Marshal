@@ -1,0 +1,173 @@
+# Hero, Mission and Ally names stay in English, as printed on the components.
+name: "Marvel Dice Throne : Missions"
+description: >
+  Une campagne solo ou coopérative pour Dice Throne : jusqu'à 4 Héros traversent un plateau Mission recto verso,
+  combattent des Sbires et recrutent des Alliés Marvel, avant d'affronter un méchant Marvel lors d'un Combat de Boss.
+  Les feuilles d'Atouts conservent votre progression d'une Mission à l'autre. Les Héros viennent de n'importe quelle
+  boîte Dice Throne. De Gavan Brown et Nate Chatellier (Roxley, 2025).
+expansions:
+  marvel-dice-throne-2022: Marvel Dice Throne
+  marvel-dice-throne-x-men-2025: "Marvel Dice Throne : X-Men"
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne : Deadpool"
+  dice-throne-season-one-rerolled-2020: "Dice Throne : Saison 1 ReRolled"
+  dice-throne-season-two-battle-chest-2019: "Dice Throne : Saison 2 – Battle Chest"
+  dice-throne-vanguard-2026: "Dice Throne : Vanguard"
+setup:
+  steps:
+    heroes:
+      title: Héros
+      text: >
+        Chaque joueur installe un Héros Dice Throne comme dans une partie normale (plateau, dés, cartes). Personne ne
+        commence avec une Capacité Mythique, sauf si sa feuille d'Atouts le permet.
+    heroes-any:
+      title: Héros
+      text: >
+        La boîte Missions ne contient aucun Héros : chaque joueur choisit un Héros Dice Throne qu'il possède et
+        l'installe comme dans une partie normale (plateau, dés, cartes). Personne ne commence avec une Capacité
+        Mythique, sauf si sa feuille d'Atouts le permet. Cochez vos boîtes Dice Throne dans les options de partie pour
+        tirer les Héros au hasard.
+    health-1: { title: Santé, text: "Réglez votre cadran de Santé sur **45** (Santé maximale 55)." }
+    health-2: { title: Santé, text: "Chaque Héros règle son cadran de Santé sur **30** (Santé maximale 40)." }
+    health-3: { title: Santé, text: "Chaque Héros règle son cadran de Santé sur **25** (Santé maximale 35)." }
+    health-4: { title: Santé, text: "Chaque Héros règle son cadran de Santé sur **20** (Santé maximale 30)." }
+    resources:
+      title: Ressources de départ
+      text: >
+        Chaque Héros prend 2 PC et pioche 4 cartes, règle un cadran d'Élan sur 0 et prend une carte Aide de jeu ainsi
+        que la carte Élan correspondant à son meilleur Atout d'Élan (Niveau 1 au début).
+    mission:
+      title: Mission
+      text: >
+        Choisissez une Mission (le dé coloré dans le coin supérieur gauche de chaque carte indique sa difficulté) et
+        posez-la **face 1** visible. Pour une première partie, jouez **Ock Knocks Knox**. Placez le plateau à jetons à
+        portée de tous.
+    ally-hq:
+      title: QG des Alliés
+      text: Mélangez les cartes Allié en une pioche face cachée, puis révélez-en 3 en ligne à côté pour former le QG des Alliés.
+    enemy-dice-1: { title: Dés Ennemis, text: "La réserve de Dés Ennemis compte **2 rouges** et **2 noirs**." }
+    enemy-dice-2: { title: Dés Ennemis, text: "La réserve de Dés Ennemis compte **2 rouges** et **3 noirs**." }
+    enemy-dice-3: { title: Dés Ennemis, text: "La réserve de Dés Ennemis compte **2 rouges** et **4 noirs**." }
+    enemy-dice-4: { title: Dés Ennemis, text: "La réserve de Dés Ennemis compte **2 rouges** et **5 noirs**." }
+    start-player:
+      title: Premier joueur
+      text: Chacun lance un dé ; le plus haut résultat prend le jeton Premier joueur.
+    start-player-solo:
+      title: Premier joueur
+      text: Prenez le jeton Premier joueur.
+    pawns:
+      title: Pions des Héros
+      text: Chaque joueur pose le pion de son Héros à côté de la carte. Les pions entrent sur la carte lors de la première phase de Mouvement.
+    crisis-clock:
+      title: Horloge de Crise
+      text: >
+        Pointez l'aiguille de l'Horloge de Crise vers le haut, lancez 1 dé et tournez l'aiguille d'autant de segments
+        dans le sens horaire. Utilisez la face normale de l'aiguille, pas la face « +1 » (réservée à une partie plus
+        difficile).
+    enemies:
+      title: Sbires ou Boss
+      text: >
+        **Parcours de Mission :** donnez à chaque Sbire les jetons Santé et Bouclier indiqués sur son panneau en bas
+        de la carte (les jetons Santé ont deux faces, par ex. 1/2 ou 3/4). **Combat de Boss :** suivez la mise en place
+        du Boss indiquée sur la carte, s'il y en a une.
+    boost-tiles:
+      title: Tuiles Boost
+      text: >
+        Mélangez les tuiles Boost en une pile à côté du plateau, posez-en une au hasard sur chaque case portant le
+        symbole Boost, puis retournez-les toutes face visible.
+    additional-setup:
+      title: Mise en place supplémentaire
+      text: Si la carte a une section *Mise en place supplémentaire*, appliquez-la maintenant (Ock Knocks Knox n'en a pas).
+    perks:
+      title: Feuilles d'Atouts
+      text: >
+        Chaque joueur applique les effets de mise en place de ses Atouts débloqués, puis glisse sa feuille d'Atouts
+        sous son plateau de Héros en laissant visible la ligne *Exploits* (posez un jeton Complot sur chaque Exploit
+        débloqué).
+    difficulty:
+      title: Plus difficile ou plus facile (optionnel)
+      text: >
+        **Plus difficile**, par niveau supplémentaire : +1 Dé Ennemi noir, chaque Héros reçoit 1 Oppression (max 4),
+        les Sbires commencent avec +2 Santé (max +8), et utilisez la face « +1 » de l'aiguille de l'Horloge de Crise.
+        **Plus facile**, au choix : doublez les points d'Atout gagnés, chaque Héros commence avec +10 Santé, chaque
+        Héros commence avec 5 Élan.
+play:
+  turn:
+    pass: { title: 1. Passe, text: "Passez le jeton Premier joueur dans le sens horaire (sauf au tout premier tour de la face 1)." }
+    movement:
+      title: 2. Mouvement
+      text: >
+        Tous les Héros se déplacent en même temps, d'autant de cases qu'ils veulent (zéro compris), et s'arrêtent sur
+        un hexagone. Les nouveaux pions entrent par la case d'Entrée. Les cases sombres sont bloquées tant qu'aucune
+        tuile Défaite ne les couvre. Les Héros peuvent se traverser mais pas finir sur la même case. Ramassez toutes
+        les tuiles Boost de la case où vous vous arrêtez.
+    hero-part-1:
+      title: 3. Phase des Héros, partie 1
+      text: >
+        Tous les Héros en même temps : Entretien, Revenu (sauté au premier tour), Phase principale 1 et tous leurs
+        lancers offensifs. Annoncez « Prêt à attaquer ! » quand vous avez fini.
+    target-resolve:
+      title: 4. Cible et résolution
+      text: >
+        Dans l'ordre du tour, chaque Héros résout sa Capacité offensive. Une Attaque est **au contact** (un ennemi
+        adjacent) sauf si vous gagnez d'abord la **Portée**. Un Boss répond à chaque Attaque défendable par sa
+        Défense de Boss.
+    hero-part-2: { title: 5. Phase des Héros, partie 2, text: "Tous les Héros jouent en même temps leur Phase principale 2, puis leur phase de Défausse." }
+    enemy-upkeep: { title: 6. Entretien des ennemis, text: "Résolvez les effets de statut d'Entretien des ennemis, dans l'ordre choisi par les joueurs." }
+    enemy-roll:
+      title: 7. Lancer des ennemis
+      text: >
+        Lancez **une seule fois** toute la réserve de Dés Ennemis. Sbires : chaque panneau dont l'objectif de lancer
+        est atteint s'active, de gauche à droite ; ses Sbires attaquent dans le sens de la lecture, puis la Menace
+        imparable si son objectif est atteint. Boss : chaque dé rouge pose une tuile Boost face cachée sur la case
+        numérotée correspondante, puis seule la **première** Attaque correspondante se déclenche. Les Héros se
+        défendent librement contre les Attaques adjacentes, et avec la Portée contre les autres.
+    crisis-clock:
+      title: 8. Horloge de Crise
+      text: >
+        Tournez l'aiguille d'un segment par Héros dans le sens horaire. Chaque segment traversé ou atteint (pas celui de
+        départ) se déclenche : un effet imprimé touche tous les Héros, une icône d'ennemi fait utiliser sa Capacité de
+        Crise à chaque ennemi invaincu de ce type. Les dégâts sont additionnés et infligés à la fin de la phase.
+  actions:
+    gain-range: { title: Gagner la Portée, tag: Élan, text: "Dépensez 1 Élan avant de résoudre une Attaque ou une Capacité défensive contre un ennemi non adjacent." }
+    recruit-ally:
+      title: Recruter un Allié
+      tag: Élan
+      text: >
+        Pendant une Phase principale, payez le coût en Élan de l'Allié et prenez-le dans le QG, puis complétez le QG.
+        Un seul Allié à la fois (plus avec les Atouts) ; vous pouvez en remettre un sous la pioche Allié pour faire de
+        la place.
+    draw-card: { title: Piocher une carte, tag: Élan, text: "Pendant une Phase principale, dépensez 3 Élan pour piocher 1 carte (si votre carte Élan le permet)." }
+    momentum:
+      title: Élan
+      tag: Rappel
+      text: >
+        15 au maximum sur votre cadran. Gagné en battant des Sbires, avec les tuiles Boost, les objectifs… Au lieu de
+        placer un effet de statut sur un ennemi, vous pouvez gagner de l'Élan.
+    defeat-henchman:
+      title: Vaincre un Sbire
+      tag: Rappel
+      text: >
+        À 0 Santé, couvrez ses cases ombrées de tuiles Défaite (elles deviennent libres) ; le Premier joueur répartit
+        l'Élan gagné entre les Héros.
+    shield:
+      title: Boucliers des Sbires
+      tag: Rappel
+      text: >
+        Les Sbires ne font pas de jet de Défense : ils dépensent des jetons Bouclier (3 dégâts évités chacun) contre
+        les dégâts défendables, avec ou sans Portée. Les dégâts indéfendables, collatéraux, purs et Ultimes ignorent
+        les Boucliers.
+    enemy-dice: { title: Faces des Dés Ennemis, tag: Rappel, text: "1–3 Frappe, 4–5 Vortex, 6 Hédron." }
+    next-side:
+      title: Face 1 terminée
+      tag: Rappel
+      text: >
+        Gardez Santé, cartes et Élan. Gardez les tuiles Boost face cachée, défaussez les autres, appliquez les effets
+        qui se reportent, retournez la carte sur la face 2 et refaites les étapes de mise en place de l'Horloge de Crise
+        à la Mise en place supplémentaire.
+    end:
+      title: Victoire et défaite
+      tag: Rappel
+      text: >
+        Gagnez en réussissant l'Objectif principal des deux faces. Perdez si un Héros tombe à 0 Santé, à la fin de
+        cette phase du tour (sauf si la face 2 est réussie pendant celle-ci). Marquez ensuite les points d'Atout : 0,
+        1 (face 1), 2 (les deux faces) ou 3 (les deux faces + Récompense parfaite de la face 1).

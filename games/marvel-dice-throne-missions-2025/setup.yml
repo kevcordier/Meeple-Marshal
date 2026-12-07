@@ -1,0 +1,156 @@
+# Missions are not a pool: the 20 double-sided Mission boards are chosen by difficulty (see the rules).
+pools:
+  heroes:
+    - { id: black-panther, name: Black Panther, expansion: marvel-dice-throne-2022 }
+    - { id: black-widow, name: Black Widow, expansion: marvel-dice-throne-2022 }
+    - { id: captain-marvel, name: Captain Marvel, expansion: marvel-dice-throne-2022 }
+    - { id: doctor-strange, name: Doctor Strange, expansion: marvel-dice-throne-2022 }
+    - { id: loki, name: Loki, expansion: marvel-dice-throne-2022 }
+    - { id: scarlet-witch, name: Scarlet Witch, expansion: marvel-dice-throne-2022 }
+    - { id: spider-man, name: Spider-Man (Miles Morales), expansion: marvel-dice-throne-2022 }
+    - { id: thor, name: Thor, expansion: marvel-dice-throne-2022 }
+    - { id: cyclops, name: Cyclops, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: gambit, name: Gambit, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: iceman, name: Iceman, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: jean-grey, name: Jean Grey, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: psylocke, name: Psylocke, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: rogue, name: Rogue, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: storm, name: Storm, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: wolverine, name: Wolverine, expansion: marvel-dice-throne-x-men-2025 }
+    - { id: deadpool, name: Deadpool, expansion: marvel-dice-throne-deadpool-2025 }
+    - { id: barbarian, name: Barbarian, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: moon-elf, name: Moon Elf, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: monk, name: Monk, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: ninja, name: Ninja, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: paladin, name: Paladin, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: pyromancer, name: Pyromancer, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: shadow-thief, name: Shadow Thief, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: treant, name: Treant, expansion: dice-throne-season-one-rerolled-2020 }
+    - { id: artificer, name: Artificer, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: cursed-pirate, name: Cursed Pirate, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: gunslinger, name: Gunslinger, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: huntress, name: Huntress, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: samurai, name: Samurai, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: seraph, name: Seraph, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: tactician, name: Tactician, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: vampire-lord, name: Vampire Lord, expansion: dice-throne-season-two-battle-chest-2019 }
+    - { id: druid, name: Druid, expansion: dice-throne-vanguard-2026 }
+    - { id: duelist, name: Duelist, expansion: dice-throne-vanguard-2026 }
+    - { id: forgemaster, name: Forgemaster, expansion: dice-throne-vanguard-2026 }
+    - { id: sun-elf, name: Sun Elf, expansion: dice-throne-vanguard-2026 }
+
+steps:
+  - id: heroes
+    title: Heroes
+    when:
+      expansion:
+        - marvel-dice-throne-2022
+        - marvel-dice-throne-x-men-2025
+        - marvel-dice-throne-deadpool-2025
+        - dice-throne-season-one-rerolled-2020
+        - dice-throne-season-two-battle-chest-2019
+        - dice-throne-vanguard-2026
+    text: >
+      Each player sets up a Dice Throne Hero as in a normal Dice Throne game (board, dice, cards). No one may start
+      with a Mythic Ability unless their Perk Sheet allows it.
+    choose: { pool: heroes, perPlayer: 1 }
+  - id: heroes-any
+    title: Heroes
+    when:
+      withoutExpansion:
+        - marvel-dice-throne-2022
+        - marvel-dice-throne-x-men-2025
+        - marvel-dice-throne-deadpool-2025
+        - dice-throne-season-one-rerolled-2020
+        - dice-throne-season-two-battle-chest-2019
+        - dice-throne-vanguard-2026
+    text: >
+      The Missions box has no Heroes: each player picks any Dice Throne Hero they own and sets it up as in a normal
+      Dice Throne game (board, dice, cards). No one may start with a Mythic Ability unless their Perk Sheet allows
+      it. Tick your Dice Throne boxes in the game options to draw Heroes at random.
+  - id: health-1
+    title: Health
+    when: { players: { max: 1 } }
+    text: Set your Health dial to **45** (maximum Health 55).
+  - id: health-2
+    title: Health
+    when: { players: { min: 2, max: 2 } }
+    text: Each Hero sets their Health dial to **30** (maximum Health 40).
+  - id: health-3
+    title: Health
+    when: { players: { min: 3, max: 3 } }
+    text: Each Hero sets their Health dial to **25** (maximum Health 35).
+  - id: health-4
+    title: Health
+    when: { players: { min: 4 } }
+    text: Each Hero sets their Health dial to **20** (maximum Health 30).
+  - id: resources
+    title: Starting resources
+    text: >
+      Each Hero takes 2 CP and draws 4 cards, sets a Momentum Dial to 0 and takes a Player Aid card and the Momentum
+      card matching the highest Momentum Perk on their Perk Sheet (Level 1 at first).
+  - id: mission
+    title: Mission
+    text: >
+      Choose a Mission (the colored die in the top-left corner of each map shows its difficulty) and lay it **Side
+      1** up. For a first game, play **Ock Knocks Knox**. Put the token tray within everyone's reach.
+  - id: ally-hq
+    title: Ally Headquarters
+    text: Shuffle the Ally cards into a face-down deck, then reveal 3 in a row next to it to form the Ally HQ.
+  - id: enemy-dice-1
+    title: Enemy Dice
+    when: { players: { max: 1 } }
+    text: The Enemy Dice pool is **2 red** and **2 black** dice.
+  - id: enemy-dice-2
+    title: Enemy Dice
+    when: { players: { min: 2, max: 2 } }
+    text: The Enemy Dice pool is **2 red** and **3 black** dice.
+  - id: enemy-dice-3
+    title: Enemy Dice
+    when: { players: { min: 3, max: 3 } }
+    text: The Enemy Dice pool is **2 red** and **4 black** dice.
+  - id: enemy-dice-4
+    title: Enemy Dice
+    when: { players: { min: 4 } }
+    text: The Enemy Dice pool is **2 red** and **5 black** dice.
+  - id: start-player
+    title: Start Player
+    when: { players: { min: 2 } }
+    text: Everyone rolls a die; the highest roll takes the Start Player token.
+  - id: start-player-solo
+    title: Start Player
+    when: { players: { max: 1 } }
+    text: Take the Start Player token.
+  - id: pawns
+    title: Hero pawns
+    text: Each player puts their Hero's pawn next to the map. Pawns enter the map during the first Movement Phase.
+  - id: crisis-clock
+    title: Crisis Clock
+    text: >
+      Point the Crisis Clock hand straight up, roll 1 die and turn the hand clockwise that many segments. Use the
+      normal side of the hand, not the "+1" side (that one is only for a harder game).
+  - id: enemies
+    title: Henchmen or Boss
+    text: >
+      **Mission Run:** give each Henchman the Health and Shield tokens shown on its info panel along the bottom of
+      the map (Health tokens are two-sided, e.g. 1/2 or 3/4). **Boss Fight:** follow the map's Boss Setup, if any.
+  - id: boost-tiles
+    title: Boost Tiles
+    text: >
+      Shuffle the Boost Tiles into a pile beside the board, put one at random on each space showing the Boost symbol,
+      then turn them all face up.
+  - id: additional-setup
+    title: Additional Setup
+    text: >
+      If the map has an *Additional Setup* section, carry it out now (Ock Knocks Knox has none).
+  - id: perks
+    title: Perk Sheets
+    text: >
+      Each player applies the setup effects of the Perks they have unlocked, then tucks their Perk Sheet under their
+      Hero board with the *Feats* row showing (put a Plot token on each unlocked Feat).
+  - id: difficulty
+    title: Harder or easier (optional)
+    text: >
+      **Harder**, per extra level: +1 black Enemy Die, each Hero gains 1 Oppression (max 4), Henchmen start with +2
+      Health (max +8), and use the "+1" side of the Crisis Clock hand. **Easier**, pick any: double the Perk Points
+      earned, every Hero starts with +10 Health, every Hero starts with 5 Momentum.

@@ -1,0 +1,69 @@
+# Traduction française : uniquement les textes, par id. Les noms des héros restent en anglais.
+description: >
+  Un duel de dés nerveux entre héros asymétriques. Lancez les cinq dés de votre héros jusqu'à trois fois
+  pour déclencher vos attaques, dépensez vos points de combat en améliorations et en cartes action qui
+  tordent les dés, et réduisez la santé de vos adversaires à 0. Se joue en 1c1, en équipes (2c2, 3c3, 2c2c2)
+  ou en chacun pour soi. De Nate Chatellier, Manny Trembley et Aaron Hein (Roxley, 2018).
+expansions:
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne : Deadpool"
+
+setup:
+  pools:
+    mode-4:
+      team-2v2: { name: Équipes 2c2, description: "Deux équipes de deux partageant un cadran de santé. Le mode conseillé à 4." }
+      king-of-the-hill-4: { name: Roi de la colline, description: "Chacun pour soi, 35 de santé chacun." }
+    mode-6:
+      team-3v3: { name: Équipes 3c3, description: "Deux équipes de trois partageant un cadran de santé." }
+      team-2v2v2: { name: Équipes 2c2c2, description: "Trois équipes de deux partageant un cadran de santé." }
+      king-of-the-hill-6: { name: Roi de la colline, description: "Chacun pour soi, 35 de santé chacun." }
+  filters:
+    hero-box:
+      label: Boîtes de héros
+      options:
+        season-two: Saison 2
+        season-one-rerolled: Saison 1 Rerolled
+        marvel: Marvel Dice Throne
+        x-men: "Marvel Dice Throne : X-Men"
+        outcasts: Outcasts
+        santa-v-krampus: Santa v. Krampus
+  steps:
+    experienced-players: { title: Une grande partie, text: "Les parties à 5 et 6 joueurs sont réservées à ceux qui connaissent déjà Dice Throne : avec des débutants, elles traînent en longueur. À 6 nouveaux joueurs, commencez plutôt par trois duels 1c1 séparés." }
+    mode-4: { title: Mode de jeu, text: "À 4 joueurs, jouez deux équipes de deux (conseillé) ou un Roi de la colline en chacun pour soi." }
+    mode-6: { title: Mode de jeu, text: "À 6 joueurs, jouez deux équipes de trois, trois équipes de deux ou un Roi de la colline en chacun pour soi." }
+    heroes: { title: Héros, text: "Chaque joueur prend un héros. Tous les héros sont compatibles entre eux, quelle que soit leur boîte. Un héros peut même s'affronter lui-même (match miroir) si vous en avez deux exemplaires." }
+    duel: { title: Duel 1c1, text: "Réglez votre cadran de santé sur **50**." }
+    king-of-the-hill-3: { title: Roi de la colline, text: "Chacun pour soi. Tout le monde s'installe autour de la table et règle son cadran de santé sur **35**." }
+    king-of-the-hill-5: { title: Roi de la colline, text: "Chacun pour soi. Tout le monde s'installe autour de la table et règle son cadran de santé sur **35**." }
+    king-of-the-hill-4: { title: Roi de la colline, text: "Chacun pour soi. Tout le monde s'installe autour de la table et règle son cadran de santé sur **35**." }
+    king-of-the-hill-6: { title: Roi de la colline, text: "Chacun pour soi. Tout le monde s'installe autour de la table et règle son cadran de santé sur **35**." }
+    team-2v2: { title: Équipes de deux, text: "Formez deux équipes de deux. Les coéquipiers s'assoient côte à côte et peuvent regarder la main de l'autre. Chaque équipe partage **un cadran de santé réglé sur 50** ; chaque joueur garde son propre cadran de PC." }
+    team-3v3: { title: Équipes de trois, text: "Formez deux équipes de trois. Les coéquipiers s'assoient côte à côte et peuvent regarder la main des autres. Chaque équipe partage **un cadran de santé réglé sur 50** ; chaque joueur garde son propre cadran de PC." }
+    team-2v2v2: { title: Trois équipes de deux, text: "Formez trois équipes de deux. Les coéquipiers s'assoient **à 3 places d'écart** (face à face) et peuvent regarder la main de l'autre. Chaque équipe partage **un cadran de santé réglé sur 50** ; chaque joueur garde son propre cadran de PC." }
+    hero-components: { title: Plateau de héros et jetons, text: "Placez devant vous le plateau et le livret de votre héros. Empilez vos jetons d'effets de statut et de compagnons sur leurs emplacements du livret, et gardez vos cinq dés à portée de main." }
+    combat-points: { title: Points de combat, text: "Réglez votre cadran de PC (points de combat) sur **2**." }
+    hand: { title: Pioche et main de départ, text: "Mélangez les cartes de votre héros pour former votre pioche et piochez **4** cartes." }
+    hero-setup: { title: Mise en place du héros, text: "Certains héros ont des étapes de mise en place supplémentaires ; suivez celles indiquées sur leur livret." }
+    start-player: { title: Premier joueur, text: "Chacun lance 1 dé ; le plus haut résultat commence. Le premier joueur saute la phase de revenu (ni PC ni carte) de son premier tour." }
+
+play:
+  turn:
+    upkeep: { title: 1. Entretien, text: "Résolvez, dans l'ordre de votre choix, vos effets de statut et capacités qui se déclenchent à l'entretien. Dégâts et soins s'appliquent ensemble en fin de phase." }
+    income: { title: 2. Revenu, text: "Gagnez **1 PC** (15 max) et piochez **1 carte** (mélangez votre défausse si la pioche est vide). Le premier joueur saute cette phase à son premier tour." }
+    main-1: { title: 3. Phase principale (1), text: "Dans l'ordre voulu et autant de fois que souhaité : vendez des cartes, jouez des cartes action de phase principale et des améliorations de héros." }
+    offensive-roll: { title: 4. Jet offensif, text: "Lancez vos 5 dés, puis relancez-en autant que voulu, deux fois au plus. Annoncez la capacité offensive que votre résultat final active (ou aucune). Si quelqu'un modifie ensuite vos dés, vous pouvez choisir une autre capacité ou utiliser vos relances restantes." }
+    targeting-roll: { title: 5. Jet de ciblage, text: "Sautez-la en 1c1. Avec plusieurs adversaires, choisissez ou tirez votre cible (voir les aides de ciblage)." }
+    defensive-roll: { title: 6. Jet défensif, text: "Si vous avez attaqué avec des dégâts parables, le défenseur lance une fois les dés de sa capacité défensive. Dernière occasion pour tous de dépenser des effets de statut et de jouer des cartes ; puis dégâts, préventions et soins s'appliquent en même temps." }
+    main-2: { title: 7. Phase principale (2), text: "Comme la phase principale (1)." }
+    discard: { title: 8. Défausse, text: "Vendez des cartes jusqu'à en avoir **6 ou moins** en main." }
+  actions:
+    sell: { title: Vendre une carte, tag: Phase principale, text: "Défaussez une carte de votre main pour gagner **1 PC**, quel que soit son coût." }
+    upgrade: { title: Jouer une amélioration de héros, tag: Phase principale, text: "Payez son coût en PC et posez-la sur l'emplacement correspondant de votre plateau. Passer du niveau II au III ne coûte que la différence ; le niveau III peut être joué directement." }
+    main-action: { title: Carte action de phase principale (bleue), tag: Votre tour, text: "Payez son coût, résolvez-la, défaussez-la. Uniquement pendant vos propres phases principales." }
+    roll-action: { title: Carte action de phase de jet (orange), tag: Tout tour, text: "Jouable pendant le jet offensif, de ciblage ou défensif de n'importe quel joueur." }
+    instant-action: { title: Carte action instantanée (rouge), tag: À tout moment, text: "Jouable à tout moment, même pour interrompre une action ou une capacité (mais pas une autre carte instantanée) ; l'effet interrompu se termine ensuite." }
+    spend-status: { title: Dépenser un effet de statut, tag: À tout moment, text: "Sauf mention contraire, les effets de statut dépensables peuvent être dépensés à tout moment ; leur effet est immédiat et ne peut pas être interrompu." }
+    ultimate: { title: Capacité ultime, tag: Rappel, text: "Une fois activée, rien ne peut la réduire, l'empêcher ni l'interrompre ; elle peut encore être renforcée. Seule une modification des dés avant son activation l'arrête." }
+    king-of-the-hill: { title: Ciblage du Roi de la colline, tag: Chacun pour soi, text: "Attaquez l'adversaire de votre choix. Si vous ciblez un meneur (le plus de santé, égalités comprises), piochez aussitôt 1 carte ; pas de carte bonus tant que vous êtes le seul meneur." }
+    targeting-2v2: { title: Jet de ciblage 2c2, tag: Équipes, text: "Lancez 1 dé : **1–2** l'adversaire à votre gauche, **3–4** celui à votre droite, **5** vos adversaires choisissent, **6** vous choisissez. Le dé peut être modifié, sauf après une ultime." }
+    targeting-3v3: { title: Jet de ciblage 3c3, tag: Équipes, text: "Lancez 1 dé : **1–2** l'adversaire de gauche, **3–4** celui du milieu, **5–6** celui de droite." }
+    targeting-2v2v2: { title: Jet de ciblage 2c2c2, tag: Équipes, text: "Lancez 1 dé : sur **1–4**, comptez les adversaires dans le sens horaire en partant du plus proche à votre gauche ; sur **5–6**, choisissez votre cible." }

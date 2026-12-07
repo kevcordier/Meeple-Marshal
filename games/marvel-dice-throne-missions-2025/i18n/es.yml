@@ -1,0 +1,168 @@
+# Hero, Mission and Ally names stay in English, as printed on the components.
+name: "Marvel Dice Throne: Missions"
+description: >
+  Una campaña en solitario o cooperativa para Dice Throne: hasta 4 Héroes se abren paso por un tablero de Misión de
+  doble cara, luchan contra Secuaces y reclutan Aliados de Marvel antes de enfrentarse a un villano de Marvel en un
+  Combate contra el Jefe. Las hojas de Ventajas guardan vuestro progreso de una Misión a otra. Los Héroes salen de
+  cualquier caja de Dice Throne. De Gavan Brown y Nate Chatellier (Roxley, 2025).
+expansions:
+  marvel-dice-throne-2022: Marvel Dice Throne
+  marvel-dice-throne-x-men-2025: "Marvel Dice Throne: X-Men"
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne: Deadpool"
+  dice-throne-season-one-rerolled-2020: "Dice Throne: Season One ReRolled"
+  dice-throne-season-two-battle-chest-2019: "Dice Throne: Season Two – Battle Chest"
+  dice-throne-vanguard-2026: "Dice Throne: Vanguard"
+setup:
+  steps:
+    heroes:
+      title: Héroes
+      text: >
+        Cada jugador prepara un Héroe de Dice Throne como en una partida normal (tablero, dados, cartas). Nadie empieza
+        con una Habilidad Mítica salvo que su hoja de Ventajas lo permita.
+    heroes-any:
+      title: Héroes
+      text: >
+        La caja de Missions no trae Héroes: cada jugador elige un Héroe de Dice Throne que tenga y lo prepara como en
+        una partida normal (tablero, dados, cartas). Nadie empieza con una Habilidad Mítica salvo que su hoja de
+        Ventajas lo permita. Marcad vuestras cajas de Dice Throne en las opciones de partida para sortear los Héroes.
+    health-1: { title: Salud, text: "Pon tu dial de Salud en **45** (Salud máxima 55)." }
+    health-2: { title: Salud, text: "Cada Héroe pone su dial de Salud en **30** (Salud máxima 40)." }
+    health-3: { title: Salud, text: "Cada Héroe pone su dial de Salud en **25** (Salud máxima 35)." }
+    health-4: { title: Salud, text: "Cada Héroe pone su dial de Salud en **20** (Salud máxima 30)." }
+    resources:
+      title: Recursos iniciales
+      text: >
+        Cada Héroe toma 2 PC y roba 4 cartas, pone un dial de Impulso a 0 y toma una carta de Ayuda y la carta de
+        Impulso de su mejor Ventaja de Impulso (Nivel 1 al principio).
+    mission:
+      title: Misión
+      text: >
+        Elegid una Misión (el dado de color de la esquina superior izquierda de cada mapa indica su dificultad) y
+        colocadla con la **cara 1** hacia arriba. En la primera partida, jugad **Ock Knocks Knox**. Dejad la bandeja de
+        fichas al alcance de todos.
+    ally-hq:
+      title: Cuartel de Aliados
+      text: Barajad las cartas de Aliado en un mazo boca abajo y revelad 3 en fila a su lado para formar el Cuartel de Aliados.
+    enemy-dice-1: { title: Dados Enemigos, text: "La reserva de Dados Enemigos es de **2 rojos** y **2 negros**." }
+    enemy-dice-2: { title: Dados Enemigos, text: "La reserva de Dados Enemigos es de **2 rojos** y **3 negros**." }
+    enemy-dice-3: { title: Dados Enemigos, text: "La reserva de Dados Enemigos es de **2 rojos** y **4 negros**." }
+    enemy-dice-4: { title: Dados Enemigos, text: "La reserva de Dados Enemigos es de **2 rojos** y **5 negros**." }
+    start-player:
+      title: Jugador inicial
+      text: Todos tiran un dado; la tirada más alta toma la ficha de Jugador inicial.
+    start-player-solo:
+      title: Jugador inicial
+      text: Toma la ficha de Jugador inicial.
+    pawns:
+      title: Peones de Héroe
+      text: Cada jugador deja el peón de su Héroe junto al mapa. Los peones entran en el mapa en la primera fase de Movimiento.
+    crisis-clock:
+      title: Reloj de Crisis
+      text: >
+        Apuntad la aguja del Reloj de Crisis hacia arriba, tirad 1 dado y girad la aguja ese número de segmentos en el
+        sentido de las agujas del reloj. Usad la cara normal de la aguja, no la cara «+1» (solo para una partida más
+        difícil).
+    enemies:
+      title: Secuaces o Jefe
+      text: >
+        **Recorrido de Misión:** dad a cada Secuaz las fichas de Salud y Escudo que indica su panel en el borde inferior
+        del mapa (las fichas de Salud tienen dos caras, p. ej. 1/2 o 3/4). **Combate contra el Jefe:** seguid la
+        preparación del Jefe del mapa, si la hay.
+    boost-tiles:
+      title: Losetas Boost
+      text: >
+        Barajad las losetas Boost en una pila junto al tablero, poned una al azar en cada casilla con el símbolo Boost y
+        luego dadles la vuelta boca arriba.
+    additional-setup:
+      title: Preparación adicional
+      text: Si el mapa tiene una sección de *Preparación adicional*, completadla ahora (Ock Knocks Knox no tiene).
+    perks:
+      title: Hojas de Ventajas
+      text: >
+        Cada jugador aplica los efectos de preparación de sus Ventajas desbloqueadas y mete su hoja de Ventajas bajo su
+        tablero de Héroe dejando visible la fila de *Hazañas* (pon una ficha de Trama en cada Hazaña desbloqueada).
+    difficulty:
+      title: Más difícil o más fácil (opcional)
+      text: >
+        **Más difícil**, por cada nivel extra: +1 Dado Enemigo negro, cada Héroe recibe 1 Opresión (máx. 4), los
+        Secuaces empiezan con +2 de Salud (máx. +8), y usad la cara «+1» de la aguja del Reloj de Crisis. **Más
+        fácil**, a elegir: duplicad los puntos de Ventaja ganados, cada Héroe empieza con +10 de Salud, cada Héroe
+        empieza con 5 de Impulso.
+play:
+  turn:
+    pass: { title: 1. Pasar, text: "Pasad la ficha de Jugador inicial en el sentido de las agujas del reloj (no en la primerísima ronda de la cara 1)." }
+    movement:
+      title: 2. Movimiento
+      text: >
+        Todos los Héroes se mueven a la vez las casillas que quieran (cero incluido) y acaban en un hexágono. Los peones
+        nuevos entran por la casilla de Entrada. Las casillas oscuras están bloqueadas hasta que una loseta de Derrota
+        las cubra. Los Héroes pueden atravesarse pero no acabar en la misma casilla. Recoged todas las losetas Boost de
+        la casilla donde os paréis.
+    hero-part-1:
+      title: 3. Fase de Héroes, parte 1
+      text: >
+        Todos los Héroes a la vez: Mantenimiento, Ingresos (se salta en la primera ronda), Fase principal 1 y todos sus
+        intentos de tirada ofensiva. Decid «¡Listo para atacar!» al terminar.
+    target-resolve:
+      title: 4. Objetivo y resolución
+      text: >
+        En orden de turno, cada Héroe resuelve su Habilidad ofensiva. Un Ataque es **cuerpo a cuerpo** (un enemigo
+        adyacente) salvo que antes ganes **Alcance**. Un Jefe responde a cada Ataque defendible con su Defensa de Jefe.
+    hero-part-2: { title: 5. Fase de Héroes, parte 2, text: "Todos los Héroes juegan a la vez su Fase principal 2 y luego su fase de Descarte." }
+    enemy-upkeep: { title: 6. Mantenimiento enemigo, text: "Resolved los efectos de estado de Mantenimiento de los enemigos en el orden que elijan los jugadores." }
+    enemy-roll:
+      title: 7. Tirada enemiga
+      text: >
+        Tirad **una sola vez** toda la reserva de Dados Enemigos. Secuaces: cada panel cuyo objetivo de tirada se
+        cumpla se activa, de izquierda a derecha; sus Secuaces atacan en orden de lectura, y después la Amenaza
+        imparable si se cumple su objetivo. Jefe: cada dado rojo pone una loseta Boost boca abajo en la casilla
+        numerada que coincide, y luego solo se activa el **primer** Ataque que coincida. Los Héroes se defienden
+        libremente de los Ataques adyacentes, y con Alcance de los demás.
+    crisis-clock:
+      title: 8. Reloj de Crisis
+      text: >
+        Girad la aguja un segmento por Héroe en el sentido de las agujas del reloj. Cada segmento recorrido o alcanzado
+        (no el de partida) se activa: un efecto impreso afecta a todos los Héroes, un icono de enemigo hace que cada
+        enemigo no derrotado de ese tipo use su Habilidad de Crisis. El daño se suma y se inflige al final de la fase.
+  actions:
+    gain-range: { title: Ganar Alcance, tag: Impulso, text: "Gasta 1 de Impulso antes de resolver un Ataque o una Habilidad defensiva contra un enemigo no adyacente." }
+    recruit-ally:
+      title: Reclutar un Aliado
+      tag: Impulso
+      text: >
+        En una Fase principal, paga el coste de Impulso del Aliado, tómalo del Cuartel y rellena el Cuartel. Un solo
+        Aliado a la vez (más con Ventajas); puedes devolver uno bajo el mazo de Aliados para hacer sitio.
+    draw-card: { title: Robar una carta, tag: Impulso, text: "En una Fase principal, gasta 3 de Impulso para robar 1 carta (si tu carta de Impulso lo permite)." }
+    momentum:
+      title: Impulso
+      tag: Recordatorio
+      text: >
+        Máximo 15 en tu dial. Se gana derrotando Secuaces, con losetas Boost, objetivos… En lugar de poner un efecto
+        de estado a un enemigo, puedes ganar Impulso.
+    defeat-henchman:
+      title: Derrotar a un Secuaz
+      tag: Recordatorio
+      text: >
+        A 0 de Salud, cubre sus casillas sombreadas con losetas de Derrota (quedan libres); el Jugador inicial reparte
+        el Impulso ganado entre los Héroes.
+    shield:
+      title: Escudos de los Secuaces
+      tag: Recordatorio
+      text: >
+        Los Secuaces no hacen tiradas de Defensa: gastan fichas de Escudo (3 de daño evitado cada una) contra el daño
+        defendible, con o sin Alcance. El daño indefendible, colateral, puro y Definitivo ignora los Escudos.
+    enemy-dice: { title: Caras de los Dados Enemigos, tag: Recordatorio, text: "1–3 Golpe, 4–5 Vórtice, 6 Hedrón." }
+    next-side:
+      title: Cara 1 superada
+      tag: Recordatorio
+      text: >
+        Conservad Salud, cartas e Impulso. Conservad las losetas Boost boca abajo, descartad las demás, aplicad los
+        efectos que se trasladan, dad la vuelta al mapa a la cara 2 y repetid los pasos de preparación del Reloj de
+        Crisis a la Preparación adicional.
+    end:
+      title: Victoria y derrota
+      tag: Recordatorio
+      text: >
+        Ganáis al cumplir el Objetivo principal de las dos caras. Perdéis si un Héroe llega a 0 de Salud, al final de
+        esa fase de la ronda (salvo que la cara 2 se cumpla en ella). Después se ganan puntos de Ventaja: 0, 1 (cara 1),
+        2 (las dos caras) o 3 (las dos caras + Recompensa perfecta de la cara 1).

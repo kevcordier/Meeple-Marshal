@@ -1,0 +1,175 @@
+# One setup per game session. The campaign alternates Portal Crawls (scenarios 1, 3, 5, 7) and
+# Boss Battles (scenarios 2, 4, 6, 8); Boss vs Many and Boss vs Boss are the rulebook's competitive modes.
+pools:
+  modes:
+    - { id: portal-crawl, name: "Campaign: Portal Crawl", description: "Scenarios 1, 3, 5 and 7: explore the map, fight Minions, collect the 3 Portal Shards." }
+    - { id: boss-battle, name: "Campaign: Boss Battle", description: "Scenarios 2, 4, 6 and 8: the team fights a Boss with a shared Health dial. Read its rules only after your first Portal Crawl." }
+    - { id: boss-vs-many, name: Boss vs Many, description: "3 to 5 players: one player runs a Boss against all the others." }
+    - { id: boss-vs-boss, name: Boss vs Boss, description: "2 players: a one-on-one duel between two Bosses." }
+  # The 16 Hero standees of the box; any Dice Throne hero you own can be played.
+  heroes:
+    - { id: barbarian, name: Barbarian }
+    - { id: moon-elf, name: Moon Elf }
+    - { id: pyromancer, name: Pyromancer }
+    - { id: shadow-thief, name: Shadow Thief }
+    - { id: monk, name: Monk }
+    - { id: paladin, name: Paladin }
+    - { id: treant, name: Treant }
+    - { id: ninja, name: Ninja }
+    - { id: gunslinger, name: Gunslinger }
+    - { id: samurai, name: Samurai }
+    - { id: tactician, name: Tactician }
+    - { id: huntress, name: Huntress }
+    - { id: cursed-pirate, name: Cursed Pirate }
+    - { id: artificer, name: Artificer }
+    - { id: seraph, name: Seraph }
+    - { id: vampire-lord, name: Vampire Lord }
+  bosses:
+    - { id: fallen-barbarian, name: Fallen Barbarian }
+    - { id: fallen-gunslinger, name: Fallen Gunslinger }
+    - { id: fallen-monk, name: Fallen Monk }
+    - { id: mad-king, name: Mad King }
+
+steps:
+  - id: mode
+    title: Session
+    text: Pick the session to play. In the campaign, play the next scenario on your Campaign Scoring sheet.
+    choose: { pool: modes, count: 1 }
+
+  # --- Campaign (Portal Crawl and Boss Battle) ---
+  - id: campaign-sheet
+    title: New campaign
+    text: >
+      **First session only.** Choose a Difficulty Level card (Normal is recommended for a first campaign). On the
+      Campaign Scoring sheet, write the difficulty, your team name, your names, your Heroes and the Scenario Score
+      shown on the Difficulty card.
+    when: { picked: { mode: [portal-crawl, boss-battle] } }
+  - id: heroes
+    title: Heroes
+    text: >
+      Each player plays one Dice Throne hero they own, **the same Hero for the whole campaign** (later sessions:
+      keep your Hero). The box has a standee for each of these heroes.
+    choose: { pool: heroes, perPlayer: 1 }
+    when: { picked: { mode: [portal-crawl, boss-battle] } }
+  - id: game-area
+    title: Game area
+    text: >
+      Put the token tray and the Loot table within reach, and the Card Caddy. Sort the Loot cards into 4 decks by
+      rarity icon (Common, Rare, Epic, Legendary) and shuffle each deck.
+    when: { picked: { mode: [portal-crawl, boss-battle] } }
+  - id: minion-decks
+    title: Minion decks
+    text: Sort the Minion cards into one deck per level (I to IV) and shuffle each deck.
+    when: { picked: { mode: [portal-crawl] } }
+  - id: scenario-card-crawl
+    title: Scenario card
+    text: >
+      Each Portal Crawl scenario has 4 Scenario cards: take one of the 4 cards of your scenario number **at
+      random**. It shows the map, the starting values and the King's Hand details.
+    when: { picked: { mode: [portal-crawl] } }
+  - id: scenario-card-boss
+    title: Scenario card
+    text: Take the Scenario card of your Boss Battle scenario.
+    when: { picked: { mode: [boss-battle] } }
+  - id: hero-components
+    title: Hero components
+    text: >
+      Each player sets their Health dial to the starting Health given by the Scenario card for {players} Hero(es)
+      (Boss Battle: the team uses one shared dial instead, see below), takes 1 Loot die and 1 Turn Order card, then sets up their Hero as in a normal Dice Throne match:
+      **gain 2 CP and draw 4 cards**.
+    when: { picked: { mode: [portal-crawl, boss-battle] } }
+  - id: salves
+    title: Starting Salves
+    text: >
+      First session: take the Starting Salves shown on the Scenario card. Later sessions: take the number written
+      in the Starting Salves box of the Campaign Scoring sheet. Share the Salve tokens among the team as you like.
+    when: { picked: { mode: [portal-crawl, boss-battle] } }
+
+  # --- Portal Crawl ---
+  - id: crawl-components
+    title: Enemy components
+    text: Put within reach the 4 Minion decks, the 4 Enemy dials, 2 sets of 5 Chaos dice and the team's Gold dial.
+    when: { picked: { mode: [portal-crawl] } }
+  - id: crawl-map
+    title: Map
+    text: >
+      Build the map shown on the left of the Scenario card: the Crimson Sands starting tile face up, the Boss
+      Portal face down, and Environment tiles drawn at random from the levels shown, face down.
+    when: { picked: { mode: [portal-crawl] } }
+  - id: crawl-items
+    title: Shards, chests and Salves
+    text: Place the **3 Portal Shards**, the Loot Chests and the Salve tokens on the tiles shown by the Scenario card.
+    when: { picked: { mode: [portal-crawl] } }
+  - id: crawl-start
+    title: Heroes and Gold
+    text: >
+      Place all Hero standees on the Crimson Sands. Set the Gold dial to the Starting Gold of the Scenario card
+      (it depends on the number of Heroes).
+    when: { picked: { mode: [portal-crawl] } }
+  - id: crawl-first-player
+    title: First player
+    text: Everyone rolls their Loot die; the highest roll goes first, then play goes clockwise.
+    when: { picked: { mode: [portal-crawl] } }
+
+  # --- Boss Battle ---
+  - id: boss-team-health
+    title: Team Health
+    text: >
+      Use **one** Health dial for the whole team, set to the Hero starting Health of the Scenario card: the team
+      shares a single Health pool against a Boss.
+    when: { picked: { mode: [boss-battle] } }
+  - id: boss-components
+    title: Boss components
+    text: >
+      In the middle of the table, set up the Boss like a Dice Throne player: its board, leaflet and deck, one Enemy
+      dial on its Health side and one on its CP side, 5 Chaos dice and the King's Hand tokens shown on the
+      Scenario card.
+    when: { picked: { mode: [boss-battle] } }
+  - id: boss-decks
+    title: Boss decks
+    text: >
+      Split the Boss cards into the **Upgrade deck** (upgrade arrow on the left of the card) and the **Action
+      deck** (action star), and shuffle each.
+    when: { picked: { mode: [boss-battle] } }
+  - id: boss-upgrades
+    title: Boss upgrades
+    text: >
+      Set the Boss CP dial to the Upgrade CP of the Scenario card. Reveal Upgrade cards one at a time and place
+      each on its ability, paying its CP cost (from level 2 to level 3, pay only the difference). A level 2 card
+      whose level 3 is already placed is discarded and replaced by the next card, for free. Stop at the first card
+      the Boss cannot afford (discard it). Put the remaining Upgrade cards away.
+    when: { picked: { mode: [boss-battle] } }
+  - id: boss-dials
+    title: Boss dials
+    text: Set the Boss Enemy dials to the Starting CP and the Health shown on the Scenario card.
+    when: { picked: { mode: [boss-battle] } }
+
+  # --- Boss vs Many ---
+  - id: bvm-players
+    title: Boss vs Many
+    text: >
+      Needs 3 to 5 players: one plays the Boss, everyone else plays a Dice Throne hero. Normal Dice Throne rules
+      apply, with the changes of the "Other game modes" chapter.
+    when: { picked: { mode: [boss-vs-many] } }
+  - id: bvm-boss
+    title: The Boss
+    text: >
+      The Boss player takes this Boss, shuffles its Upgrade and Action decks **together**, draws 4 cards and gains
+      2 CP. Boss Health: **10, plus 20 per Hero**. The Boss is always the first player.
+    choose: { pool: bosses, count: 1 }
+    when: { picked: { mode: [boss-vs-many] } }
+  - id: bvm-heroes
+    title: Heroes
+    text: >
+      The other players set up their heroes as usual (2 CP, 4 cards), but the Heroes share **one Health dial set
+      to 50**.
+    when: { picked: { mode: [boss-vs-many] } }
+
+  # --- Boss vs Boss ---
+  - id: bvb-bosses
+    title: Bosses
+    text: >
+      Each of the 2 players takes one of these Bosses, shuffles its Upgrade and Action decks **together**, starts
+      with **70 Health**, draws 4 cards and gains 2 CP. Choose the first player as in Dice Throne.
+    choose: { pool: bosses, count: 2 }
+    when: { picked: { mode: [boss-vs-boss] } }

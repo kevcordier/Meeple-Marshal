@@ -1,0 +1,69 @@
+# Deutsche Übersetzung: nur Texte, nach id. Die Heldennamen bleiben auf Englisch.
+description: >
+  Ein rasantes Würfelduell zwischen asymmetrischen Helden. Würfle bis zu dreimal mit den fünf Würfeln deines
+  Helden, um Angriffe auszulösen, gib Kampfpunkte für Verbesserungen und Aktionskarten aus, die die Würfel
+  verändern, und bring die Lebenspunkte deiner Gegner auf 0. Spielbar als 1-gegen-1, in Teams (2v2, 3v3,
+  2v2v2) oder jeder gegen jeden. Von Nate Chatellier, Manny Trembley und Aaron Hein (Roxley, 2018).
+expansions:
+  marvel-dice-throne-deadpool-2025: "Marvel Dice Throne: Deadpool"
+
+setup:
+  pools:
+    mode-4:
+      team-2v2: { name: Teamspiel 2v2, description: "Zwei Zweierteams mit gemeinsamer Lebensanzeige. Der empfohlene Modus zu viert." }
+      king-of-the-hill-4: { name: King of the Hill, description: "Jeder gegen jeden, je 35 Lebenspunkte." }
+    mode-6:
+      team-3v3: { name: Teamspiel 3v3, description: "Zwei Dreierteams mit gemeinsamer Lebensanzeige." }
+      team-2v2v2: { name: Teamspiel 2v2v2, description: "Drei Zweierteams mit gemeinsamer Lebensanzeige." }
+      king-of-the-hill-6: { name: King of the Hill, description: "Jeder gegen jeden, je 35 Lebenspunkte." }
+  filters:
+    hero-box:
+      label: Heldenboxen
+      options:
+        season-two: Season Two
+        season-one-rerolled: Season One Rerolled
+        marvel: Marvel Dice Throne
+        x-men: "Marvel Dice Throne: X-Men"
+        outcasts: Outcasts
+        santa-v-krampus: Santa v. Krampus
+  steps:
+    experienced-players: { title: Eine große Partie, text: "Partien zu fünft und zu sechst sind für Spieler gedacht, die Dice Throne schon kennen: Mit Neulingen ziehen sie sich in die Länge. Mit 6 neuen Spielern spielt ihr besser zuerst drei getrennte 1-gegen-1-Partien." }
+    mode-4: { title: Spielmodus, text: "Zu viert spielt ihr zwei Zweierteams (empfohlen) oder King of the Hill, jeder gegen jeden." }
+    mode-6: { title: Spielmodus, text: "Zu sechst spielt ihr zwei Dreierteams, drei Zweierteams oder King of the Hill, jeder gegen jeden." }
+    heroes: { title: Helden, text: "Jeder Spieler nimmt einen Helden. Alle Helden sind untereinander kompatibel, egal aus welcher Box. Mit zwei Exemplaren kann ein Held sogar gegen sich selbst antreten (Spiegelmatch)." }
+    duel: { title: Duell 1-gegen-1, text: "Stelle deine Lebensanzeige auf **50**." }
+    king-of-the-hill-3: { title: King of the Hill, text: "Jeder gegen jeden. Alle sitzen um den Tisch und stellen ihre Lebensanzeige auf **35**." }
+    king-of-the-hill-5: { title: King of the Hill, text: "Jeder gegen jeden. Alle sitzen um den Tisch und stellen ihre Lebensanzeige auf **35**." }
+    king-of-the-hill-4: { title: King of the Hill, text: "Jeder gegen jeden. Alle sitzen um den Tisch und stellen ihre Lebensanzeige auf **35**." }
+    king-of-the-hill-6: { title: King of the Hill, text: "Jeder gegen jeden. Alle sitzen um den Tisch und stellen ihre Lebensanzeige auf **35**." }
+    team-2v2: { title: Zweierteams, text: "Bildet zwei Zweierteams. Teammitglieder sitzen nebeneinander und dürfen sich gegenseitig in die Hand schauen. Jedes Team teilt sich **eine Lebensanzeige auf 50**; jeder Spieler behält seine eigene KP-Anzeige." }
+    team-3v3: { title: Dreierteams, text: "Bildet zwei Dreierteams. Teammitglieder sitzen nebeneinander und dürfen sich gegenseitig in die Hand schauen. Jedes Team teilt sich **eine Lebensanzeige auf 50**; jeder Spieler behält seine eigene KP-Anzeige." }
+    team-2v2v2: { title: Drei Zweierteams, text: "Bildet drei Zweierteams. Teammitglieder sitzen **3 Plätze auseinander** (gegenüber) und dürfen sich gegenseitig in die Hand schauen. Jedes Team teilt sich **eine Lebensanzeige auf 50**; jeder Spieler behält seine eigene KP-Anzeige." }
+    hero-components: { title: Heldentableau und Marker, text: "Lege Heldentableau und Heldenheft vor dich. Staple deine Statuseffekt- und Begleitermarker auf ihre Felder im Heft und halte deine fünf Würfel bereit." }
+    combat-points: { title: Kampfpunkte, text: "Stelle deine KP-Anzeige (Kampfpunkte) auf **2**." }
+    hand: { title: Stapel und Starthand, text: "Mische die Karten deines Helden zu einem Nachziehstapel und ziehe **4** Karten." }
+    hero-setup: { title: Heldenaufbau, text: "Manche Helden haben zusätzliche Aufbauschritte; folge den Angaben in ihrem Heldenheft." }
+    start-player: { title: Startspieler, text: "Alle werfen 1 Würfel; der höchste Wurf beginnt. Der Startspieler überspringt in seinem ersten Zug die Einkommensphase (keine KP, keine Karte)." }
+
+play:
+  turn:
+    upkeep: { title: 1. Unterhalt, text: "Handle deine Statuseffekte und Fähigkeiten, die im Unterhalt auslösen, in beliebiger Reihenfolge ab. Schaden und Heilung gelten gemeinsam am Ende der Phase." }
+    income: { title: 2. Einkommen, text: "Erhalte **1 KP** (max. 15) und ziehe **1 Karte** (mische deinen Ablagestapel, wenn der Stapel leer ist). Der Startspieler überspringt diese Phase in seinem ersten Zug." }
+    main-1: { title: 3. Hauptphase (1), text: "In beliebiger Reihenfolge und beliebig oft: Karten verkaufen, Hauptphasen-Aktionskarten und Heldenverbesserungen spielen." }
+    offensive-roll: { title: 4. Angriffswurf, text: "Wirf deine 5 Würfel und würfle beliebige davon bis zu zweimal neu. Sage die Angriffsfähigkeit an, die dein Endergebnis aktiviert (oder keine). Verändert danach jemand deine Würfel, darfst du eine andere Fähigkeit wählen oder deine übrigen Neuwürfe nutzen." }
+    targeting-roll: { title: 5. Zielwurf, text: "Entfällt im 1-gegen-1. Bei mehreren Gegnern wählst oder erwürfelst du dein Ziel (siehe Zielhilfen)." }
+    defensive-roll: { title: 6. Verteidigungswurf, text: "Hast du mit abwehrbarem Schaden angegriffen, wirft der Verteidiger einmal die Würfel seiner Verteidigungsfähigkeit. Letzte Gelegenheit für alle, Statuseffekte auszugeben und Karten zu spielen; dann gelten Schaden, Verhinderung und Heilung gleichzeitig." }
+    main-2: { title: 7. Hauptphase (2), text: "Wie Hauptphase (1)." }
+    discard: { title: 8. Abwerfen, text: "Verkaufe Karten, bis du **6 oder weniger** auf der Hand hast." }
+  actions:
+    sell: { title: Karte verkaufen, tag: Hauptphase, text: "Wirf eine Handkarte ab und erhalte **1 KP**, egal was sie kostet." }
+    upgrade: { title: Heldenverbesserung spielen, tag: Hauptphase, text: "Zahle ihre KP-Kosten und lege sie auf das passende Feld deines Tableaus. Von Stufe II auf III zahlst du nur die Differenz; Stufe III kann direkt gespielt werden." }
+    main-action: { title: Hauptphasen-Aktionskarte (blau), tag: Dein Zug, text: "Kosten zahlen, ausführen, abwerfen. Nur in deinen eigenen Hauptphasen." }
+    roll-action: { title: Wurfphasen-Aktionskarte (orange), tag: Jeder Zug, text: "Spielbar während des Angriffs-, Ziel- oder Verteidigungswurfs jedes Spielers." }
+    instant-action: { title: Sofort-Aktionskarte (rot), tag: Jederzeit, text: "Jederzeit spielbar, auch um eine Aktion oder Fähigkeit zu unterbrechen (aber keine andere Sofortkarte); der unterbrochene Effekt wird danach beendet." }
+    spend-status: { title: Statuseffekt ausgeben, tag: Jederzeit, text: "Ausgebbare Statuseffekte dürfen, falls nicht anders angegeben, jederzeit ausgegeben werden; ihr Effekt ist sofort und kann nicht unterbrochen werden." }
+    ultimate: { title: Ultimative Fähigkeit, tag: Erinnerung, text: "Einmal aktiviert, kann nichts sie verringern, verhindern oder unterbrechen; sie kann aber noch verstärkt werden. Nur ein Verändern der Würfel vor der Aktivierung stoppt sie." }
+    king-of-the-hill: { title: Zielwahl bei King of the Hill, tag: Jeder gegen jeden, text: "Greife einen beliebigen Gegner an. Zielst du auf einen Anführer (die meisten Lebenspunkte, Gleichstand inklusive), ziehst du sofort 1 Karte; solange du allein Anführer bist, gibt es keine Bonuskarte." }
+    targeting-2v2: { title: Zielwurf 2v2, tag: Teams, text: "Wirf 1 Würfel: **1–2** der Gegner links von dir, **3–4** der rechts von dir, **5** deine Gegner wählen, **6** du wählst. Der Würfel darf verändert werden, außer nach einer Ultimativen Fähigkeit." }
+    targeting-3v3: { title: Zielwurf 3v3, tag: Teams, text: "Wirf 1 Würfel: **1–2** der linke Gegner, **3–4** der mittlere, **5–6** der rechte." }
+    targeting-2v2v2: { title: Zielwurf 2v2v2, tag: Teams, text: "Wirf 1 Würfel: Bei **1–4** zählst du die Gegner im Uhrzeigersinn ab, beginnend mit dem nächsten links von dir; bei **5–6** wählst du dein Ziel." }

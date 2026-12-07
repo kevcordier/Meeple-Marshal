@@ -1,0 +1,79 @@
+# French translation: texts only, keyed by the ids of the English files.
+# The game is sold in French under its English name; in-game terms follow the French Dice Throne vocabulary
+# where known (PC, phases); DTA-specific terms (Onguent, Main du Roi, Sbire…) are not checked against the
+# French edition.
+name: Dice Throne Adventures
+description: >
+  Une campagne coopérative pour les héros de Dice Throne. En 8 sessions, votre équipe alterne les Explorations de
+  portail, où elle explore des tuiles, affronte des Sbires et ramasse du Butin, et les Combats de boss contre des
+  héros déchus, en améliorant son paquet jusqu'au trône du Roi Fou. Il faut au moins un héros de Dice Throne par
+  joueur. Par Gavan Brown, Nate Chatellier et Manny Trembley (Roxley, 2020).
+setup:
+  pools:
+    modes:
+      portal-crawl: { name: "Campagne : Exploration de portail", description: "Scénarios 1, 3, 5 et 7 : explorez la carte, combattez les Sbires, réunissez les 3 Éclats de portail." }
+      boss-battle: { name: "Campagne : Combat de boss", description: "Scénarios 2, 4, 6 et 8 : l'équipe affronte un Boss avec une réserve de Santé commune. N'en lisez les règles qu'après votre première Exploration de portail." }
+      boss-vs-many: { name: Boss contre tous, description: "3 à 5 joueurs : un joueur dirige un Boss contre tous les autres." }
+      boss-vs-boss: { name: Boss contre Boss, description: "2 joueurs : un duel entre deux Boss." }
+    heroes:
+      barbarian: { name: Barbare }
+      moon-elf: { name: Elfe de lune }
+      pyromancer: { name: Pyromancien }
+      shadow-thief: { name: Voleur de l'ombre }
+      monk: { name: Moine }
+      paladin: { name: Paladin }
+      treant: { name: Tréant }
+      ninja: { name: Ninja }
+      gunslinger: { name: Pistolero }
+      samurai: { name: Samouraï }
+      tactician: { name: Tacticien }
+      huntress: { name: Chasseresse }
+      cursed-pirate: { name: Pirate maudit }
+      artificer: { name: Artificier }
+      seraph: { name: Séraphin }
+      vampire-lord: { name: Seigneur vampire }
+    bosses:
+      fallen-barbarian: { name: Barbare déchu }
+      fallen-gunslinger: { name: Pistolero déchu }
+      fallen-monk: { name: Moine déchu }
+      mad-king: { name: Roi Fou }
+  steps:
+    mode: { title: Session, text: "Choisissez la session à jouer. En campagne, jouez le scénario suivant de votre feuille de score de campagne." }
+    campaign-sheet: { title: Nouvelle campagne, text: "**Première session uniquement.** Choisissez une carte Niveau de difficulté (Normal est conseillé pour une première campagne). Sur la feuille de score de campagne, notez la difficulté, le nom de votre équipe, vos noms, vos Héros et le Score de scénario indiqué sur la carte Difficulté." }
+    heroes: { title: Héros, text: "Chaque joueur joue un héros de Dice Throne qu'il possède, **le même Héros pendant toute la campagne** (sessions suivantes : gardez votre Héros). La boîte contient un socle pour chacun de ces héros." }
+    game-area: { title: Zone de jeu, text: "Placez à portée la réserve de jetons, la table de Butin et le Card Caddy. Triez les cartes Butin en 4 paquets selon leur icône de rareté (Commun, Rare, Épique, Légendaire) et mélangez chaque paquet." }
+    minion-decks: { title: Paquets de Sbires, text: "Triez les cartes Sbire en un paquet par niveau (I à IV) et mélangez chaque paquet." }
+    scenario-card-crawl: { title: Carte Scénario, text: "Chaque scénario d'Exploration de portail a 4 cartes Scénario : prenez **au hasard** l'une des 4 cartes du numéro de votre scénario. Elle montre la carte, les valeurs de départ et le détail de la Main du Roi." }
+    scenario-card-boss: { title: Carte Scénario, text: "Prenez la carte Scénario de votre Combat de boss." }
+    hero-components: { title: Matériel des Héros, text: "Chaque joueur règle son cadran de Santé sur la Santé de départ indiquée par la carte Scénario pour {players} Héros (Combat de boss : l'équipe utilise plutôt un seul cadran commun, voir plus bas), prend 1 dé de Butin et 1 carte Ordre du tour, puis installe son Héros comme pour une partie normale de Dice Throne : **gagnez 2 PC et piochez 4 cartes**." }
+    salves: { title: Onguents de départ, text: "Première session : prenez les Onguents de départ indiqués sur la carte Scénario. Sessions suivantes : prenez le nombre noté dans la case Onguents de départ de la feuille de score de campagne. Répartissez les jetons Onguent dans l'équipe comme vous le souhaitez." }
+    crawl-components: { title: Matériel des ennemis, text: "Placez à portée les 4 paquets de Sbires, les 4 cadrans Ennemi, 2 jeux de 5 dés du Chaos et le cadran d'Or de l'équipe." }
+    crawl-map: { title: Carte, text: "Construisez la carte montrée à gauche de la carte Scénario : la tuile de départ des Sables Pourpres face visible, le Portail du boss face cachée et des tuiles Environnement tirées au hasard dans les niveaux indiqués, face cachée." }
+    crawl-items: { title: Éclats, coffres et Onguents, text: "Placez les **3 Éclats de portail**, les Coffres à butin et les jetons Onguent sur les tuiles indiquées par la carte Scénario." }
+    crawl-start: { title: Héros et Or, text: "Placez tous les socles des Héros sur les Sables Pourpres. Réglez le cadran d'Or sur l'Or de départ de la carte Scénario (il dépend du nombre de Héros)." }
+    crawl-first-player: { title: Premier joueur, text: "Chacun lance son dé de Butin ; le plus haut résultat commence, puis on joue dans le sens horaire." }
+    boss-team-health: { title: Santé de l'équipe, text: "Utilisez **un seul** cadran de Santé pour toute l'équipe, réglé sur la Santé de départ des Héros de la carte Scénario : face à un Boss, l'équipe partage une seule réserve de Santé." }
+    boss-components: { title: Matériel du Boss, text: "Au centre de la table, installez le Boss comme un joueur de Dice Throne : son plateau, son livret et son paquet, un cadran Ennemi côté Santé et un côté PC, 5 dés du Chaos et les jetons Main du Roi indiqués sur la carte Scénario." }
+    boss-decks: { title: Paquets du Boss, text: "Séparez les cartes du Boss en **paquet Amélioration** (flèche d'amélioration à gauche de la carte) et **paquet Action** (étoile d'action), et mélangez chacun." }
+    boss-upgrades: { title: Améliorations du Boss, text: "Réglez le cadran PC du Boss sur les PC d'amélioration de la carte Scénario. Révélez les cartes Amélioration une à une et placez chacune sur sa capacité en payant son coût en PC (du niveau 2 au niveau 3, payez seulement la différence). Une carte de niveau 2 dont le niveau 3 est déjà en place est défaussée et remplacée par la suivante, gratuitement. Arrêtez-vous à la première carte que le Boss ne peut pas payer (défaussez-la). Rangez les cartes Amélioration restantes." }
+    boss-dials: { title: Cadrans du Boss, text: "Réglez les cadrans Ennemi du Boss sur les PC de départ et la Santé indiqués sur la carte Scénario." }
+    bvm-players: { title: Boss contre tous, text: "De 3 à 5 joueurs : l'un joue le Boss, tous les autres jouent un héros de Dice Throne. Les règles normales de Dice Throne s'appliquent, avec les changements du chapitre « Autres modes de jeu »." }
+    bvm-boss: { title: Le Boss, text: "Le joueur Boss prend ce Boss, mélange **ensemble** ses paquets Amélioration et Action, pioche 4 cartes et gagne 2 PC. Santé du Boss : **10, plus 20 par Héros**. Le Boss est toujours le premier joueur." }
+    bvm-heroes: { title: Héros, text: "Les autres joueurs installent leurs héros comme d'habitude (2 PC, 4 cartes), mais les Héros partagent **un seul cadran de Santé réglé sur 50**." }
+    bvb-bosses: { title: Boss, text: "Chacun des 2 joueurs prend l'un de ces Boss, mélange **ensemble** ses paquets Amélioration et Action, commence avec **70 de Santé**, pioche 4 cartes et gagne 2 PC. Déterminez le premier joueur comme dans Dice Throne." }
+play:
+  turn:
+    salves: { title: Dépenser des Onguents, text: "Facultatif, autant que voulu. Chaque Onguent soigne la valeur indiquée en bas de la carte Scénario (Combat de boss : sur le cadran de Santé commun). Seulement avant de vous déplacer, avant le début d'un combat ou avant votre phase d'entretien." }
+    move: { title: "Exploration : déplacement", text: "Si vous n'êtes pas engagé, vous **devez** vous déplacer, d'autant de tuiles explorées que voulu (jamais en diagonale, jamais à travers une tuile inexplorée ou un coéquipier engagé), jusqu'à une **tuile inexplorée** ou jusqu'au **combat en cours** d'un coéquipier (vous le rejoignez)." }
+    explore: { title: "Exploration : explorer", text: "Ramassez ce qui se trouve sur la tuile face cachée (Éclat sur le Portail du boss, Onguent sur votre plateau, Coffre : chacun lance son dé de Butin). Retournez-la et résolvez dans l'ordre : Santé, Or, actions ou choix, puis piochez et engagez un Sbire du niveau indiqué." }
+    first-strike: { title: Frappe en premier, text: "Un Sbire avec Frappe en premier joue son tour de Sbire **avant** votre tour de Héros." }
+    hero-step: { title: Tour du Héros, text: "Un tour complet de Dice Throne : entretien, revenus (1 PC, 1 carte), phase principale, lancer offensif (jusqu'à 3 tentatives), ciblage (votre Sbire ou le Boss), lancer défensif (l'ennemi se défend), phase principale, défausse jusqu'à 6 cartes." }
+    enemy-step: { title: Tour du Sbire / du Boss, text: "Le coéquipier **avant vous** fait jouer l'ennemi, qui vous cible toujours. Sbire : ni revenus ni phase principale. Boss : +1 PC (15 max), révèle une carte Action (vous gagnez son Bonus de Héros) et la joue s'il le peut." }
+  actions:
+    enemy-roll: { title: Lancer pour un ennemi, tag: Sbire et Boss, text: "Lancez les 5 dés du Chaos et relancez ceux qui ne correspondent pas à l'Objectif de lancer (ou dépassent les symboles requis), jusqu'à 3 tentatives. Suites : gardez un seul 2, 3, 4 et 5 ; gardez un 1 ou un 6 seulement s'il complète déjà une suite. Puis utilisez la meilleure capacité remplie (Boss : le plus haut numéro de priorité)." }
+    kings-hand: { title: Main du Roi, tag: Sbire et Boss, text: "Dépensée automatiquement. **Aucune capacité activée** : retirez les effets négatifs non persistants qui finissent avec la phase de lancer, lancez 1 dé du Chaos ; réussite = une nouvelle phase de lancer offensif. **Visé par un Ultime** : lancez 1 dé du Chaos ; réussite = vous relancez 1 dé. Valeurs de réussite et limites sur la carte Scénario." }
+    minion-defeated: { title: Sbire vaincu, tag: Exploration, text: "Le joueur actif prend ses récompenses, sauf les Coffres à butin, qui récompensent tous les Héros. Placez la carte sous son paquet." }
+    hero-down: { title: Héros à 0 de Santé, tag: Exploration, text: "Un coéquipier doit aussitôt dépenser un Onguent pour vous ramener à 1 de Santé (vous ne pouvez pas vous ranimer vous-même ; vos effets de statut restent). Si personne ne peut, l'équipe perd le scénario." }
+    crawl-victory: { title: Exploration réussie, tag: Exploration, text: "Une fois les 3 Éclats sur le Portail du boss, explorez-le et battez son Sbire de niveau IV ; vous gagnez quand plus aucun Héros n'est engagé." }
+    boss-end: { title: Fin d'un Combat de boss, tag: Combat de boss, text: "Les Onguents ne peuvent ranimer personne ici. Le combat s'arrête quand le Boss ou la Santé commune de l'équipe tombe à 0 ; si les deux tombent à 0 en même temps, l'équipe gagne. Victoire ou défaite, prenez votre Butin de boss." }
+    conclusion: { title: Conclusion de la session, tag: Campagne, text: "Rangez (gardez le Butin non identifié), puis Boutique (après une Exploration) ou Butin de boss (après un Combat de boss), notez la session sur la feuille de score de campagne, et avancez (victoire) ou rejouez le scénario avec 3 Onguents de plus (défaite)." }

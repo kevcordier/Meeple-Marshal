@@ -1,0 +1,94 @@
+# No fixed number of rounds: play until both sides of the Mission are cleared or a Hero falls.
+rotateFirstPlayer: true   # the Start Player token passes clockwise each round (not in the first round of Side 1)
+
+turn:
+  - id: pass
+    title: 1. Pass
+    text: Pass the Start Player token clockwise (skip this in the very first round of Side 1).
+    when: { players: { min: 2 } }
+  - id: movement
+    title: 2. Movement
+    text: >
+      All Heroes move at once, any number of spaces (zero included), ending on a hex. New pawns enter from the
+      Entry space. Dark spaces are blocked until a Defeat Tile covers them. Heroes may pass through each other but
+      not share a final space. Collect every Boost Tile on the space where you stop.
+  - id: hero-part-1
+    title: 3. Hero Phase, part 1
+    text: >
+      All Heroes at once: Upkeep, Income (skipped in the first round), Main Phase 1 and every Offensive roll
+      attempt. Say "Ready to attack!" when done.
+  - id: target-resolve
+    title: 4. Target & Resolve
+    text: >
+      In turn order, each Hero resolves their Offensive Ability. An Attack is **Melee** (one adjacent enemy)
+      unless you gain **Range** first. A Boss answers each defendable Attack with its Boss Defense.
+  - id: hero-part-2
+    title: 5. Hero Phase, part 2
+    text: All Heroes at once play Main Phase 2, then their Discard Phase.
+  - id: enemy-upkeep
+    title: 6. Enemy Upkeep
+    text: Resolve the enemies' Upkeep status effects, in any order the players choose.
+  - id: enemy-roll
+    title: 7. Enemy Roll
+    text: >
+      Roll the whole Enemy Dice pool **once**. Henchmen: each info panel whose roll objective is met activates,
+      left to right; its Henchmen attack in reading order, then the Unstoppable Threat if its objective is met.
+      Boss: each red die drops a face-down Boost Tile on the matching numbered space, then only the **first**
+      matching Attack fires. Heroes defend adjacent Attacks freely, non-adjacent ones with Range.
+  - id: crisis-clock
+    title: 8. Crisis Clock
+    text: >
+      Turn the hand clockwise one segment per Hero. Every segment it passes or stops on (not the starting one)
+      triggers: printed effects hit all Heroes, an enemy icon makes each undefeated enemy of that type use its Crisis
+      Ability. Damage is added up and dealt at the end of the phase.
+
+actions:
+  - id: gain-range
+    title: Gain Range
+    tag: Momentum
+    text: Spend 1 Momentum before resolving an Attack or Defensive Ability against a non-adjacent enemy.
+  - id: recruit-ally
+    title: Recruit an Ally
+    tag: Momentum
+    text: >
+      In a Main Phase, pay the Ally's Momentum cost and take it from the Ally HQ, then refill the HQ. One Ally at a
+      time (more with Perks); you may send one back under the Ally deck to make room.
+  - id: draw-card
+    title: Draw a card
+    tag: Momentum
+    text: In a Main Phase, spend 3 Momentum to draw 1 card (if your Momentum card lists it).
+  - id: momentum
+    title: Momentum
+    tag: Reminder
+    text: >
+      Max 15 on your dial. Earned by defeating Henchmen, Boost Tiles, objectives… Instead of placing a status effect
+      on an enemy, you may gain Momentum.
+  - id: defeat-henchman
+    title: Defeat a Henchman
+    tag: Reminder
+    text: >
+      At 0 Health, cover its shaded spaces with Defeat Tiles (they become open spaces); the Start Player shares out
+      the Momentum it gives among the Heroes.
+  - id: shield
+    title: Henchman Shields
+    tag: Reminder
+    text: >
+      Henchmen have no Defense Roll: they spend Shield tokens (3 dmg prevented each) against defendable damage,
+      Range or not. Undefendable, collateral, pure and Ultimate damage ignore Shields.
+  - id: enemy-dice
+    title: Enemy Dice faces
+    tag: Reminder
+    text: 1–3 Strike, 4–5 Vortex, 6 Hedron.
+  - id: next-side
+    title: Side 1 cleared
+    tag: Reminder
+    text: >
+      Keep Health, cards and Momentum. Keep face-down Boost Tiles, discard the others, apply carry-over effects,
+      flip the map to Side 2 and redo setup steps Crisis Clock to Additional Setup.
+  - id: end
+    title: Winning and losing
+    tag: Reminder
+    text: >
+      Win by completing the Main Objective of both sides. Lose if any Hero drops to 0 Health, at the end of that
+      round phase (unless Side 2 is completed during it). Then score Perk Points: 0, 1 (Side 1), 2 (both sides) or
+      3 (both sides + Side 1 Perfect Reward).

@@ -1,0 +1,82 @@
+# Campaign turn (clockwise). Portal Crawl: steps 1-3 only when not engaged with a Minion, steps 4-7 when engaged.
+# Boss Battle: Salves, Hero Step, Boss Step. The aids cannot depend on the session picked at setup, so both
+# scenario types are shown, labelled.
+rotateFirstPlayer: false
+
+turn:
+  - id: salves
+    title: Spend Salves
+    text: >
+      Optional, any number. Each Salve heals the amount shown at the bottom of the Scenario card (Boss Battle: on the
+      shared Health dial). Only before you move, before a battle starts or before your Upkeep Phase.
+  - id: move
+    title: "Portal Crawl: move"
+    text: >
+      Not engaged: you **must** move, any distance across explored tiles (never diagonally, never through an
+      unexplored tile or an engaged teammate), to an **unexplored tile** or to a teammate's **ongoing Minion
+      battle** (you join it).
+  - id: explore
+    title: "Portal Crawl: explore"
+    text: >
+      Collect the items on the face-down tile (Shard to the Boss Portal, Salve to your board, Loot Chest: everyone
+      rolls their Loot die). Flip it and resolve in order: Health, Gold, actions or choices, then draw and engage a
+      Minion of the level shown.
+  - id: first-strike
+    title: First Strike
+    text: A Minion with First Strike takes its Minion Step **before** your Hero Step.
+  - id: hero-step
+    title: Hero Step
+    text: >
+      A full Dice Throne turn: Upkeep, Income (1 CP, 1 card), Main Phase, Offensive Roll (up to 3 attempts),
+      Targeting (your Minion or the Boss), Defensive Roll (the enemy defends), Main Phase, Discard down to 6.
+  - id: enemy-step
+    title: Minion / Boss Step
+    text: >
+      The teammate **before you** runs the enemy, which always targets you. Minion: no Income nor Main Phases.
+      Boss: +1 CP (max 15), reveals an Action card (you gain its Hero Bonus), plays it if it can.
+
+actions:
+  - id: enemy-roll
+    title: Rolling for an enemy
+    tag: Minion & Boss
+    text: >
+      Roll the 5 Chaos dice and reroll the dice that do not fit the Roll Objective (or exceed the symbols needed),
+      up to 3 attempts. Straights: keep one each of 2, 3, 4 and 5; keep a 1 or a 6 only if it already completes a
+      straight. Then use the best ability fulfilled (Boss: the highest priority number).
+  - id: kings-hand
+    title: King's Hand
+    tag: Minion & Boss
+    text: >
+      Spent automatically. **No ability activated**: remove non-persistent negative effects ending with the Roll
+      Phase, roll 1 Chaos die; success = another Offensive Roll Phase. **Hit by an Ultimate**: roll 1 Chaos die;
+      success = you reroll 1 die. Success values and limits are on the Scenario card.
+  - id: minion-defeated
+    title: Minion defeated
+    tag: Portal Crawl
+    text: >
+      The Active Player takes its rewards, except Loot Chests, which reward every Hero. Put the card at the bottom of
+      its deck.
+  - id: hero-down
+    title: Hero at 0 Health
+    tag: Portal Crawl
+    text: >
+      A teammate must spend a Salve at once to bring you back to 1 Health (you cannot revive yourself; your
+      status effects stay). Nobody can: the team loses the scenario.
+  - id: crawl-victory
+    title: Portal Crawl won
+    tag: Portal Crawl
+    text: >
+      Once the 3 Shards are on the Boss Portal, explore it and defeat its level IV Minion; you win when no Hero is
+      still engaged.
+  - id: boss-end
+    title: End of a Boss Battle
+    tag: Boss Battle
+    text: >
+      Salves cannot revive Heroes here. The battle ends when the Boss or the team's shared Health reaches 0; if both
+      reach 0 at the same time, the team wins. Win or lose, take your Boss Loot.
+  - id: conclusion
+    title: Session conclusion
+    tag: Campaign
+    text: >
+      Clean up (keep unidentified Loot), then Shop (after a Portal Crawl) or Boss Loot (after a Boss Battle), record
+      the session on the Campaign Scoring sheet, and advance (won) or replay the scenario with 3 more Salves (lost).
