@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.0 - 2026-12-07
+
+### Features
+- A welcome modal introduces the app on first visit.
+- A "back to top" link makes long pages easier to navigate.
+
+### Games
+- Added Orléans, with the Invasion, Trade & Intrigue and The Plague expansions.
+
 ## v0.5.0 - 2026-12-07
 
 ### Features
