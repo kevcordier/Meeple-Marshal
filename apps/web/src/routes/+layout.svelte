@@ -6,6 +6,7 @@
 	import { onMount, untrack } from 'svelte';
 	import GlobalSearch from '#lib/components/GlobalSearch.svelte';
 	import LoadingBar from '#lib/components/LoadingBar.svelte';
+	import WelcomeDialog from '#lib/components/WelcomeDialog.svelte';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { alternates, LANG_PARAM, localeUrl, OG_LOCALES } from '#lib/seo.ts';
 	import { activeSession, clearSession, SESSION_EVENT, type GameSession } from '#lib/session.ts';
@@ -59,6 +60,8 @@
 		if (active && confirm(t('gameMenu.confirmEnd'))) clearSession(active.slug);
 	}
 	const activeHref = $derived(active && `/games/${encodeURIComponent(active.slug)}/play`);
+
+	let welcome = $state<WelcomeDialog>();
 
 	let scrollY = $state(0);
 	function backToTop(e: MouseEvent) {
@@ -123,6 +126,7 @@
 	<li><a href="#footer">{t('nav.skipFooter')}</a></li>
 </ul>
 <LoadingBar />
+<WelcomeDialog bind:this={welcome} />
 
 <header>
 	<a class="brand" href="/" aria-label="Meeple Marshal"><img src={logo} alt="" width="32" height="32" /><span>Meeple Marshal</span></a>
@@ -174,6 +178,7 @@
 	<p>{t('footer.rights')}</p>
 	<!-- Importing BGG games is for admins only (the API refuses the others) -->
 	{#if user.account?.role === 'admin'}<p><a href="/import">{t('nav.import')}</a></p>{/if}
+	<p><button type="button" class="tour" onclick={() => welcome?.open()}>{t('footer.tour')}</button></p>
 	<p><a href="https://ko-fi.com/frisoty" target="_blank" rel="noopener noreferrer">{t('footer.support')}</a></p>
 	<p>© {new Date().getFullYear()} {t('app.title')}</p>
 	<!-- The header has no room for the language selector on narrow screens: it moves here -->
@@ -227,6 +232,7 @@
 		justify-items: start;
 	}
 	footer p { margin: 0; }
+	.tour { padding: 0; border: none; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
 	.back-to-top {
 		position: fixed;
 		right: 1rem;
