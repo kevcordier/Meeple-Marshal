@@ -2,10 +2,19 @@ pools:
   board-side:
     - { id: side-a, name: "Side A: the River", description: "Water scores your longest river. Recommended for your first games." }
     - { id: side-b, name: "Side B: the Islands", description: "Water scores 5 points per island separated by blue tokens." }
+    - { id: side-c, name: "Side C: no centre", description: "No central space; Buildings need 4 different colours around them but score 8.", expansion: harmonies-crescendo-2026 }
+    - { id: side-d, name: "Side D: dry spaces", description: "Trees and Fields score more, but nothing on spaces still dry at the end.", expansion: harmonies-crescendo-2026 }
   # The Nature's Spirit cards are in the base box: an optional yes/no module.
   natures-spirits-choice:
     - { id: no-natures-spirits, name: Without Nature's Spirits, description: "Recommended for your first games." }
     - { id: natures-spirits, name: With Nature's Spirits, description: "Each player keeps a secret Spirit card that scores extra points for some landscapes." }
+  # Crescendo: two combinable yes/no modules (the third, sides C/D, is a board-side choice).
+  sanctuaries-choice:
+    - { id: no-sanctuaries, name: Without Sanctuaries }
+    - { id: sanctuaries, name: With Sanctuaries, description: "Build special stacks to complete Sanctuary tiles that host animals and score with 2 colours." }
+  whispers-choice:
+    - { id: no-whispers, name: Without Whispers }
+    - { id: whispers, name: With Whispers, description: "Whisper cards mixed into the Animal deck; their cubes score more when they share a space with an animal." }
 
 steps:
   - id: central-board
@@ -38,11 +47,19 @@ steps:
       Keep the Animal cubes within reach.
     when: { players: { max: 1 } }
 
+  - id: pulse-cards
+    title: "Pulse: new Animal cards"
+    text: >
+      Before shuffling, add the **10 Pulse Animal cards** to the Animal deck, and keep the Symmetry Reminder card in
+      view: with Pulse, an Animal card's pattern may also be **mirrored**, not only rotated.
+    when: { expansion: harmonies-pulse-2026 }
+
   - id: board-side
     title: Personal board side
     text: >
       Each player takes a Personal board. Everyone plays the **same side**, which only changes how water scores.
       Also take the Reminder card showing that side.
+      With Crescendo, sides C and D are on its 4 extra boards.
     choose: { pool: board-side, count: 1 }
 
   - id: natures-spirits-choice
@@ -51,6 +68,18 @@ steps:
       Optional variant included in the box. The rulebook advises playing a few games before adding it; otherwise
       leave the 10 Spirit cards and their 4 cubes in the box.
     choose: { pool: natures-spirits-choice, count: 1 }
+
+  - id: sanctuaries-choice
+    title: "Crescendo: Sanctuaries"
+    text: Optional Crescendo module; it combines freely with the other modules.
+    choose: { pool: sanctuaries-choice, count: 1 }
+    when: { expansion: harmonies-crescendo-2026 }
+
+  - id: whispers-choice
+    title: "Crescendo: Whispers"
+    text: Optional Crescendo module; it combines freely with the other modules.
+    choose: { pool: whispers-choice, count: 1 }
+    when: { expansion: harmonies-crescendo-2026 }
 
   - id: first-player
     title: First player

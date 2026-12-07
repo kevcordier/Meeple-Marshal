@@ -1,0 +1,7 @@
+# French translation of the Whispers module steps.
+steps:
+  whisper-cards:
+    title: Cartes Murmure
+    text: >
+      Mélangez les **10 cartes Murmure** dans la pioche Animal avant de poser les cartes face visible, et placez les
+      20 cubes Murmure à côté des cubes Animal.

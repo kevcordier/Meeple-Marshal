@@ -47,3 +47,25 @@ actions:
     text: >
       When the card's habitat appears on your board (any rotation, exact tree and mountain heights), move the
       card's lowest cube onto the marked, cube-free token. A placed cube stays even if the habitat later changes.
+
+  - id: take-sanctuary
+    title: Take 1 Sanctuary tile
+    tag: Optional
+    text: >
+      Take 1 of the 3 visible Sanctuary tiles and put it above your board (cards and tiles: 4 at most). It allows one
+      otherwise illegal stack; complete its pattern to flip it next to your board. Refill from the pile at the end of
+      your turn if you took one beside it.
+    when: { expansion: harmonies-crescendo-2026 }
+  - id: whisper-cubes
+    title: Whisper cards and cubes
+    tag: Crescendo
+    text: >
+      Take a Whisper card instead of an Animal card, with 1 Whisper cube on each of its 2 spaces. When its habitat
+      is on your board, move a cube onto a matching token without a Whisper cube; it may share the space with an
+      Animal or Spirit cube.
+    when: { expansion: harmonies-crescendo-2026 }
+  - id: symmetry
+    title: Mirrored patterns
+    tag: Pulse
+    text: An Animal card's pattern may be mirrored as well as rotated when you check its habitat.
+    when: { expansion: harmonies-pulse-2026 }

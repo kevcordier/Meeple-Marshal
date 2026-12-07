@@ -1,0 +1,7 @@
+# Spanish translation of the Whispers module steps.
+steps:
+  whisper-cards:
+    title: Cartas de Susurro
+    text: >
+      Baraja las **10 cartas de Susurro** en el mazo de Animales antes de colocar las cartas bocarriba, y pon los 20
+      cubos de Susurro junto a los cubos de Animal.

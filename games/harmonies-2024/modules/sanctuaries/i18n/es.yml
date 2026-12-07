@@ -1,0 +1,7 @@
+# Spanish translation of the Sanctuaries module steps.
+steps:
+  sanctuary-tiles:
+    title: Losetas de Santuario
+    text: >
+      Baraja las 10 losetas de Santuario en un mazo en el centro de la mesa, con la cara **En construcción** hacia
+      arriba. Roba 2 y colócalas junto al mazo, de modo que haya 3 losetas visibles.

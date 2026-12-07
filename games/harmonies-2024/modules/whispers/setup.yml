@@ -1,0 +1,7 @@
+# Crescendo, Whispers module: step grafted into the setup when the module is chosen.
+steps:
+  - id: whisper-cards
+    title: Whisper cards
+    text: >
+      Shuffle the **10 Whisper cards** into the Animal deck before laying out the face-up cards, and put the 20
+      Whisper cubes next to the Animal cubes.

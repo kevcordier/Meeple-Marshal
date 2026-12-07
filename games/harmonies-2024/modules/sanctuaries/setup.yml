@@ -1,0 +1,7 @@
+# Crescendo, Sanctuaries module: step grafted into the setup when the module is chosen.
+steps:
+  - id: sanctuary-tiles
+    title: Sanctuary tiles
+    text: >
+      Shuffle the 10 Sanctuary tiles into a pile in the middle of the table, **In-Progress** side up. Draw 2 and lay
+      them beside the pile, so that 3 tiles are visible.

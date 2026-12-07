@@ -1,0 +1,7 @@
+# French translation of the Sanctuaries module steps.
+steps:
+  sanctuary-tiles:
+    title: Tuiles Sanctuaire
+    text: >
+      Mélangez les 10 tuiles Sanctuaire en une pile au milieu de la table, côté **En cours** visible. Piochez-en 2 et
+      posez-les à côté de la pile, de façon à avoir 3 tuiles visibles.

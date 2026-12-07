@@ -7,14 +7,25 @@ description: >
   pour 1 à 4 joueurs.
   De Johan Benvenuto (Libellud, 2024).
 website: https://www.libellud.com/jeu/harmonies/
+expansions:
+  harmonies-crescendo-2026: "Harmonies : Crescendo"
+  harmonies-pulse-2026: "Harmonies : Pulse"
 setup:
   pools:
     board-side:
       side-a: { name: "Face A : la Rivière", description: "L'eau rapporte selon votre plus longue rivière. Conseillée pour vos premières parties." }
       side-b: { name: "Face B : les Îles", description: "L'eau rapporte 5 points par île séparée par des jetons bleus." }
+      side-c: { name: "Face C : sans centre", description: "Pas de case centrale ; les Bâtiments exigent 4 couleurs différentes autour d'eux mais rapportent 8 points." }
+      side-d: { name: "Face D : cases sèches", description: "Les Arbres et les Champs rapportent plus, mais rien sur les cases encore sèches en fin de partie." }
     natures-spirits-choice:
       no-natures-spirits: { name: Sans Esprits de la Nature, description: "Conseillé pour vos premières parties." }
       natures-spirits: { name: Avec les Esprits de la Nature, description: "Chaque joueur garde une carte Esprit secrète qui rapporte des points pour certains paysages." }
+    sanctuaries-choice:
+      no-sanctuaries: { name: Sans Sanctuaires }
+      sanctuaries: { name: Avec les Sanctuaires, description: "Construisez des piles spéciales pour compléter des tuiles Sanctuaire qui accueillent des animaux et rapportent avec 2 couleurs." }
+    whispers-choice:
+      no-whispers: { name: Sans Murmures }
+      whispers: { name: Avec les Murmures, description: "Des cartes Murmure mélangées à la pioche Animal ; leurs cubes rapportent plus lorsqu'ils partagent une case avec un animal." }
   steps:
     central-board:
       title: Plateau central
@@ -37,16 +48,29 @@ setup:
       text: >
         Mélangez les 32 cartes Animal et posez-en seulement **3** face visible à côté du plateau central ; le reste
         forme la pioche. Gardez les cubes Animal à portée de main.
+    pulse-cards:
+      title: "Pulse : nouvelles cartes Animal"
+      text: >
+        Avant de mélanger, ajoutez les **10 cartes Animal Pulse** à la pioche Animal et gardez la carte Rappel de
+        symétrie en vue : avec Pulse, le motif d'une carte Animal peut aussi être **inversé en miroir**, et pas
+        seulement pivoté.
     board-side:
       title: Face du plateau personnel
       text: >
         Chaque joueur prend un plateau personnel. Tout le monde joue sur la **même face**, qui ne change que le
         décompte de l'eau. Prenez aussi la carte Aide-mémoire de cette face.
+        Avec Crescendo, les faces C et D se trouvent sur ses 4 plateaux supplémentaires.
     natures-spirits-choice:
       title: Esprits de la Nature
       text: >
         Variante facultative incluse dans la boîte. La règle conseille de faire quelques parties avant de l'ajouter ;
         sinon, laissez les 10 cartes Esprit et leurs 4 cubes dans la boîte.
+    sanctuaries-choice:
+      title: "Crescendo : Sanctuaires"
+      text: Module facultatif de Crescendo ; il se combine librement avec les autres modules.
+    whispers-choice:
+      title: "Crescendo : Murmures"
+      text: Module facultatif de Crescendo ; il se combine librement avec les autres modules.
     first-player:
       title: Premier joueur
       text: >
@@ -61,6 +85,12 @@ score:
     river: { label: "Eau : Rivière (face A)", hint: "Longueur de votre plus longue rivière, comptée par le chemin le plus court, extrémités incluses" }
     islands: { label: "Eau : Îles (face B)", hint: "Nombre d'îles séparées par des jetons bleus (au moins 1), 5 points chacune" }
     animals: { label: Animaux, hint: "Somme de la plus haute valeur découverte de chaque carte Animal (une carte avec tous ses cubes vaut 0)" }
+    buildings-side-c: { label: "Bâtiments (face C)", hint: "Face C uniquement, à la place des Bâtiments : nombre de bâtiments entourés d'au moins 4 couleurs différentes en surface (8 points chacun)" }
+    trees-side-d: { label: "Arbres (face D)", hint: "Face D uniquement, à la place des Arbres : par arbre sur une case ordinaire, les 4 piles de la plus basse à la plus haute rapportent 0, 2, 4, 9 ; 0 sur une case sèche" }
+    fields-side-d: { label: "Champs (face D)", hint: "Face D uniquement, à la place des Champs : nombre de champs d'au moins 2 jetons jaunes dont un au moins sur une case ordinaire (6 points chacun)" }
+    sanctuaries: { label: Sanctuaires, hint: "Par Sanctuaire terminé, nombre de cases adjacentes dont le jeton du dessus est de l'une de ses 2 couleurs (3 points chacune)" }
+    whispers-alone: { label: "Murmures (seuls)", hint: "Nombre de cases avec un cube Murmure sans cube Animal ni Esprit (2 points chacune)" }
+    whispers-shared: { label: "Murmures (avec un animal)", hint: "Nombre de cases avec un cube Murmure et un cube Animal ou Esprit (5 points chacune)" }
     natures-spirit: { label: Esprit de la Nature, hint: "Points de votre carte Esprit si son cube a été placé (variante uniquement)" }
   tiebreakRule: >
     Le joueur à égalité qui a placé le plus de **cubes Animal** sur son plateau personnel l'emporte. Nouvelle égalité :
@@ -110,3 +140,21 @@ play:
         Quand l'habitat de la carte figure sur votre plateau (dans n'importe quel sens, hauteurs d'arbres et de
         montagnes exactes), déplacez le cube le plus bas de la carte sur le jeton indiqué, libre de cube. Un cube posé
         reste, même si l'habitat change ensuite.
+    take-sanctuary:
+      title: Prendre 1 tuile Sanctuaire
+      tag: Facultatif
+      text: >
+        Prenez 1 des 3 tuiles Sanctuaire visibles et placez-la au-dessus de votre plateau (cartes et tuiles : 4 au
+        plus). Elle autorise une pile normalement interdite ; complétez son motif pour la retourner à côté de votre
+        plateau. Complétez avec la pile en fin de tour si vous en avez pris une à côté d'elle.
+    whisper-cubes:
+      title: Cartes et cubes Murmure
+      tag: Crescendo
+      text: >
+        Prenez une carte Murmure à la place d'une carte Animal, avec 1 cube Murmure sur chacune de ses 2 cases. Quand
+        son habitat figure sur votre plateau, déplacez un cube sur un jeton correspondant sans cube Murmure ; il peut
+        partager la case avec un cube Animal ou Esprit.
+    symmetry:
+      title: Motifs en miroir
+      tag: Pulse
+      text: Le motif d'une carte Animal peut être inversé en miroir comme pivoté quand vous vérifiez son habitat.

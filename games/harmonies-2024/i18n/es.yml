@@ -5,14 +5,25 @@ description: >
   fichas de colores y, después, acoge animales en los hábitats que has creado.
   Un juego de colocación y patrones, tipo rompecabezas, para 1 a 4 jugadores.
   De Johan Benvenuto (Libellud, 2024).
+expansions:
+  harmonies-crescendo-2026: "Harmonies: Crescendo"
+  harmonies-pulse-2026: "Harmonies: Pulse"
 setup:
   pools:
     board-side:
       side-a: { name: "Cara A: el Río", description: "El agua puntúa tu río más largo. Recomendada para las primeras partidas." }
       side-b: { name: "Cara B: las Islas", description: "El agua da 5 puntos por cada isla separada por fichas azules." }
+      side-c: { name: "Cara C: sin centro", description: "Sin espacio central; los Edificios necesitan 4 colores distintos a su alrededor, pero puntúan 8." }
+      side-d: { name: "Cara D: espacios secos", description: "Árboles y Campos puntúan más, pero nada en los espacios que sigan secos al final." }
     natures-spirits-choice:
       no-natures-spirits: { name: Sin Espíritus de la Naturaleza, description: "Recomendado para las primeras partidas." }
       natures-spirits: { name: Con Espíritus de la Naturaleza, description: "Cada jugador guarda una carta de Espíritu secreta que puntúa extra por ciertos paisajes." }
+    sanctuaries-choice:
+      no-sanctuaries: { name: Sin Santuarios }
+      sanctuaries: { name: Con Santuarios, description: "Construye pilas especiales para completar losetas de Santuario que acogen animales y puntúan con 2 colores." }
+    whispers-choice:
+      no-whispers: { name: Sin Susurros }
+      whispers: { name: Con Susurros, description: "Cartas de Susurro mezcladas en el mazo de Animales; sus cubos puntúan más cuando comparten espacio con un animal." }
   steps:
     central-board:
       title: Tablero central
@@ -35,16 +46,29 @@ setup:
       text: >
         Baraja las 32 cartas de Animal y coloca solo **3** bocarriba junto al tablero central; el resto forma el
         mazo. Deja los cubos de Animal a mano.
+    pulse-cards:
+      title: "Pulse: nuevas cartas de Animal"
+      text: >
+        Antes de barajar, añade las **10 cartas de Animal de Pulse** al mazo de Animales y ten a la vista la carta de
+        recordatorio de Simetría: con Pulse, el patrón de una carta de Animal también puede **reflejarse**, no solo
+        girarse.
     board-side:
       title: Cara del tablero personal
       text: >
         Cada jugador toma un tablero personal. Todos juegan con la **misma cara**, que solo cambia cómo puntúa el
         agua. Toma también la carta de ayuda de esa cara.
+        Con Crescendo, las caras C y D están en sus 4 tableros adicionales.
     natures-spirits-choice:
       title: Espíritus de la Naturaleza
       text: >
         Variante opcional incluida en la caja. El reglamento aconseja jugar algunas partidas antes de añadirla; si no,
         deja las 10 cartas de Espíritu y sus 4 cubos en la caja.
+    sanctuaries-choice:
+      title: "Crescendo: Santuarios"
+      text: Módulo opcional de Crescendo; se combina libremente con los demás módulos.
+    whispers-choice:
+      title: "Crescendo: Susurros"
+      text: Módulo opcional de Crescendo; se combina libremente con los demás módulos.
     first-player:
       title: Jugador inicial
       text: >
@@ -60,6 +84,12 @@ score:
     islands: { label: "Agua: Islas (cara B)", hint: "Número de islas separadas por fichas azules (al menos 1), 5 puntos cada una" }
     animals: { label: Animales, hint: "Suma del valor descubierto más alto de cada carta de Animal (una carta con todos sus cubos vale 0)" }
     natures-spirit: { label: Espíritu de la Naturaleza, hint: "Puntos de tu carta de Espíritu si su cubo se colocó (solo variante)" }
+    buildings-side-c: { label: "Edificios (cara C)", hint: "Solo cara C, en lugar de Edificios: número de edificios rodeados de al menos 4 colores superiores distintos (8 puntos cada uno)" }
+    trees-side-d: { label: "Árboles (cara D)", hint: "Solo cara D, en lugar de Árboles: por árbol en un espacio ordinario, las 4 pilas de la más baja a la más alta puntúan 0, 2, 4, 9; 0 en un espacio seco" }
+    fields-side-d: { label: "Campos (cara D)", hint: "Solo cara D, en lugar de Campos: número de campos de 2 o más fichas amarillas con al menos una en un espacio ordinario (6 puntos cada uno)" }
+    sanctuaries: { label: Santuarios, hint: "Por Santuario completado, número de espacios adyacentes cuya ficha superior es uno de sus 2 colores (3 puntos cada uno)" }
+    whispers-alone: { label: "Susurros (solos)", hint: "Número de espacios con un cubo de Susurro sin cubo de Animal ni de Espíritu (2 puntos cada uno)" }
+    whispers-shared: { label: "Susurros (con un animal)", hint: "Número de espacios con un cubo de Susurro junto a un cubo de Animal o de Espíritu (5 puntos cada uno)" }
   tiebreakRule: >
     Entre los empatados, gana quien haya colocado más **cubos de Animal** en su tablero personal. Si persiste el empate,
     comparten la victoria.
@@ -107,3 +137,21 @@ play:
         Cuando el hábitat de la carta aparece en tu tablero (en cualquier orientación, con alturas exactas de árboles
         y montañas), mueve el cubo más bajo de la carta a la ficha indicada, libre de cubos. Un cubo colocado se
         queda aunque el hábitat cambie después.
+    take-sanctuary:
+      title: Tomar 1 loseta de Santuario
+      tag: Opcional
+      text: >
+        Toma 1 de las 3 losetas de Santuario visibles y colócala sobre tu tablero (cartas y losetas: 4 como máximo).
+        Permite una pila que de otro modo sería ilegal; completa su patrón para darle la vuelta junto a tu tablero.
+        Al final de tu turno, repón desde el mazo si tomaste una de las que están junto a él.
+    whisper-cubes:
+      title: Cartas y cubos de Susurro
+      tag: Crescendo
+      text: >
+        Toma una carta de Susurro en lugar de una carta de Animal, con 1 cubo de Susurro en cada uno de sus 2 espacios.
+        Cuando su hábitat aparece en tu tablero, mueve un cubo a una ficha correspondiente sin cubo de Susurro; puede
+        compartir el espacio con un cubo de Animal o de Espíritu.
+    symmetry:
+      title: Patrones reflejados
+      tag: Pulse
+      text: El patrón de una carta de Animal puede reflejarse además de girarse cuando compruebas su hábitat.

@@ -24,5 +24,8 @@ publishers: [Libellud]
 tags: [abstract, puzzle, animals, tile-placement, drafting, set-collection, solo]
 # Rules source: Libellud rulebook (2024, EN), via rulespal.com/harmonies/rulebook and its linked PDF.
 # The Nature's Spirit cards ship in the base box: modelled as an optional module (modules/natures-spirits/).
-# Published expansions (Crescendo, Pulse, mini expansion) are not covered yet.
-expansions: []
+# Crescendo and Pulse rules: rulespal.com/harmonies-crescendo/rulebook and /harmonies-pulse/rulebook (2026).
+# The Mini Expansion promo (BGG 419336, T-Rex spirit) is not covered.
+expansions:
+  - { slug: harmonies-crescendo-2026, name: "Harmonies: Crescendo", bggId: 472690 }
+  - { slug: harmonies-pulse-2026, name: "Harmonies: Pulse", bggId: 466234 }

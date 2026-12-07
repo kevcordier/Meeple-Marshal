@@ -11,6 +11,12 @@ categories:
     table: { "0": 0, "1": 0, "2": 2, "3": 5, "4": 8, "5": 11, "6": 15, "7": 19, "8": 23, "9": 27, "10": 31, "11": 35, "12": 39, "13": 43, "14": 47, "15": 51, "16": 55, "17": 59, "18": 63, "19": 67, "20": 71, "21": 75, "22": 79, "23": 83 }
   - { id: islands, label: "Water: Islands (side B)", multiplier: 5, hint: "Number of islands separated by blue tokens (at least 1), 5 points each" }
   - { id: animals, label: Animals, hint: "Sum of the topmost uncovered value of each Animal card (a card with all its cubes scores 0)" }
+  - { id: buildings-side-c, label: "Buildings (side C)", multiplier: 8, expansion: harmonies-crescendo-2026, hint: "Side C only, instead of Buildings: number of buildings surrounded by at least 4 different top colours (8 points each)" }
+  - { id: trees-side-d, label: "Trees (side D)", expansion: harmonies-crescendo-2026, hint: "Side D only, instead of Trees: per tree on an ordinary space, the 4 stacks from shortest to tallest score 0, 2, 4, 9; 0 on a dry space" }
+  - { id: fields-side-d, label: "Fields (side D)", multiplier: 6, expansion: harmonies-crescendo-2026, hint: "Side D only, instead of Fields: number of fields of 2+ yellow tokens with at least one on an ordinary space (6 points each)" }
+  - { id: sanctuaries, label: Sanctuaries, multiplier: 3, expansion: harmonies-crescendo-2026, hint: "Per Completed Sanctuary, number of adjacent spaces whose top token is one of its 2 colours (3 points each)" }
+  - { id: whispers-alone, label: "Whispers (alone)", multiplier: 2, expansion: harmonies-crescendo-2026, hint: "Number of spaces holding a Whisper cube without an Animal or Spirit cube (2 points each)" }
+  - { id: whispers-shared, label: "Whispers (with an animal)", multiplier: 5, expansion: harmonies-crescendo-2026, hint: "Number of spaces holding a Whisper cube together with an Animal or Spirit cube (5 points each)" }
   - { id: natures-spirit, label: "Nature's Spirit", hint: "Points of your Spirit card if its cube was placed (variant only)" }
 tiebreakRule: >
   The tied player who placed the most **Animal cubes** on their Personal board wins. Still tied: the players share

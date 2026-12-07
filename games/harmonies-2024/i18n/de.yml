@@ -6,14 +6,25 @@ description: >
   an, die ihr geschaffen habt. Ein knobeliges Lege- und Musterspiel für 1 bis
   4 Personen.
   Von Johan Benvenuto (Libellud, 2024).
+expansions:
+  harmonies-crescendo-2026: "Harmonies: Crescendo"
+  harmonies-pulse-2026: "Harmonies: Pulse"
 setup:
   pools:
     board-side:
       side-a: { name: "Seite A: der Fluss", description: "Wasser zählt euren längsten Fluss. Empfohlen für die ersten Partien." }
       side-b: { name: "Seite B: die Inseln", description: "Wasser bringt 5 Punkte pro Insel, die durch blaue Plättchen getrennt ist." }
+      side-c: { name: "Seite C: ohne Mitte", description: "Kein zentrales Feld; Gebäude brauchen 4 verschiedene Farben ringsum, bringen aber 8 Punkte." }
+      side-d: { name: "Seite D: trockene Felder", description: "Bäume und Felder bringen mehr Punkte, aber nichts auf Feldern, die am Ende noch trocken sind." }
     natures-spirits-choice:
       no-natures-spirits: { name: Ohne Naturgeister, description: "Empfohlen für die ersten Partien." }
       natures-spirits: { name: Mit Naturgeistern, description: "Jede Person behält eine geheime Geisterkarte, die für bestimmte Landschaften Extrapunkte bringt." }
+    sanctuaries-choice:
+      no-sanctuaries: { name: Ohne Heiligtümer }
+      sanctuaries: { name: Mit Heiligtümern, description: "Baut besondere Stapel, um Heiligtum-Plättchen zu vervollständigen, die Tiere beherbergen und mit 2 Farben punkten." }
+    whispers-choice:
+      no-whispers: { name: Ohne Flüstern }
+      whispers: { name: Mit Flüstern, description: "Flüsterkarten werden unter die Tierkarten gemischt; ihre Würfel bringen mehr Punkte, wenn sie ein Feld mit einem Tier teilen." }
   steps:
     central-board:
       title: Zentrale Tafel
@@ -41,11 +52,23 @@ setup:
       text: >
         Jede Person nimmt eine persönliche Tafel. Alle spielen mit **derselben Seite**, die nur die Wertung des
         Wassers ändert. Nehmt auch die Übersichtskarte dieser Seite.
+        Mit Crescendo liegen die Seiten C und D auf den 4 zusätzlichen Tafeln.
     natures-spirits-choice:
       title: Naturgeister
       text: >
         Optionale Variante aus der Grundbox. Die Regel empfiehlt, erst ein paar Partien ohne sie zu spielen; lasst
         sonst die 10 Geisterkarten und ihre 4 Würfel in der Schachtel.
+    pulse-cards:
+      title: "Pulse: neue Tierkarten"
+      text: >
+        Mischt vor dem Austeilen die **10 Pulse-Tierkarten** unter die Tierkarten und legt die Symmetrie-Erinnerungskarte
+        gut sichtbar bereit: Mit Pulse darf das Muster einer Tierkarte auch **gespiegelt** werden, nicht nur gedreht.
+    sanctuaries-choice:
+      title: "Crescendo: Heiligtümer"
+      text: Optionales Crescendo-Modul; es lässt sich frei mit den anderen Modulen kombinieren.
+    whispers-choice:
+      title: "Crescendo: Flüstern"
+      text: Optionales Crescendo-Modul; es lässt sich frei mit den anderen Modulen kombinieren.
     first-player:
       title: Startperson
       text: >
@@ -61,6 +84,12 @@ score:
     islands: { label: "Wasser: Inseln (Seite B)", hint: "Anzahl der durch blaue Plättchen getrennten Inseln (mindestens 1), je 5 Punkte" }
     animals: { label: Tiere, hint: "Summe des höchsten freien Werts jeder Tierkarte (eine Karte mit allen Würfeln zählt 0)" }
     natures-spirit: { label: Naturgeist, hint: "Punkte eurer Geisterkarte, falls ihr Würfel platziert wurde (nur Variante)" }
+    buildings-side-c: { label: "Gebäude (Seite C)", hint: "Nur Seite C, statt Gebäude: Anzahl der Gebäude mit mindestens 4 verschiedenen obersten Farben ringsum (je 8 Punkte)" }
+    trees-side-d: { label: "Bäume (Seite D)", hint: "Nur Seite D, statt Bäume: pro Baum auf einem normalen Feld bringen die 4 Stapel vom kleinsten zum größten 0, 2, 4, 9 Punkte; 0 auf einem trockenen Feld" }
+    fields-side-d: { label: "Felder (Seite D)", hint: "Nur Seite D, statt Felder: Anzahl der Felder aus mindestens 2 gelben Plättchen, von denen mindestens eines auf einem normalen Feld liegt (je 6 Punkte)" }
+    sanctuaries: { label: Heiligtümer, hint: "Pro vervollständigtem Heiligtum: Anzahl der angrenzenden Felder, deren oberstes Plättchen eine seiner 2 Farben hat (je 3 Punkte)" }
+    whispers-alone: { label: "Flüstern (allein)", hint: "Anzahl der Felder mit einem Flüsterwürfel ohne Tier- oder Geisterwürfel (je 2 Punkte)" }
+    whispers-shared: { label: "Flüstern (mit Tier)", hint: "Anzahl der Felder mit einem Flüsterwürfel zusammen mit einem Tier- oder Geisterwürfel (je 5 Punkte)" }
   tiebreakRule: >
     Bei Gleichstand gewinnt, wer die meisten **Tierwürfel** auf der persönlichen Tafel platziert hat. Besteht weiterhin
     Gleichstand, teilen sich die Beteiligten den Sieg.
@@ -109,3 +138,21 @@ play:
         Ist der Lebensraum der Karte auf eurer Tafel vorhanden (beliebig gedreht, exakte Baum- und Berghöhen), setzt
         den untersten Würfel der Karte auf das markierte, würfelfreie Plättchen. Ein platzierter Würfel bleibt, auch
         wenn sich der Lebensraum später ändert.
+    take-sanctuary:
+      title: 1 Heiligtum-Plättchen nehmen
+      tag: Optional
+      text: >
+        Nehmt 1 der 3 offenen Heiligtum-Plättchen und legt es über eure Tafel (Karten und Plättchen zusammen: höchstens
+        4). Es erlaubt einen sonst unzulässigen Stapel; vervollständigt sein Muster, um es neben eure Tafel zu drehen.
+        Füllt am Ende eures Zuges vom Stapel auf, wenn ihr eines neben dem Stapel genommen habt.
+    whisper-cubes:
+      title: Flüsterkarten und -würfel
+      tag: Crescendo
+      text: >
+        Nehmt eine Flüsterkarte statt einer Tierkarte und setzt auf jedes ihrer 2 Felder 1 Flüsterwürfel. Ist ihr
+        Lebensraum auf eurer Tafel vorhanden, setzt einen Würfel auf ein passendes Plättchen ohne Flüsterwürfel; er darf
+        sich das Feld mit einem Tier- oder Geisterwürfel teilen.
+    symmetry:
+      title: Gespiegelte Muster
+      tag: Pulse
+      text: Das Muster einer Tierkarte darf beim Prüfen des Lebensraums auch gespiegelt, nicht nur gedreht werden.
