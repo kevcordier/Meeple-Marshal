@@ -1,0 +1,7 @@
+categories:
+  - { id: coins, label: Coins, hint: Total value of your coins after the third round. }
+tiebreakers: []
+tiebreakRule: >
+  Among the tied players, the one holding the **First Player pawn** wins. If none of them holds it, the tied
+  player sitting closest to the pawn holder, going clockwise, wins.
+lowestWins: false

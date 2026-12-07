@@ -1,0 +1,111 @@
+name: Emblems
+description: >
+  Tres rondas para llenar tu bolsa en el Castillo, la Aldea y el Puerto.
+  Todos eligen en secreto un personaje y lo colocan por turnos: las cartas más
+  altas se llevan las monedas, pero el Rey teme al Ladrón y la Bruja silencia a
+  los débiles. De Adrien Bonnard y Romaric Galonnier (SAVANA, 2025).
+expansions:
+  emblemes-l-ombre-de-la-reine-2026: "Emblèmes: L'Ombre de la Reine"
+setup:
+  pools:
+    location-set:
+      set-a: { name: Conjunto A, description: Recomendado para tu primera partida. }
+      set-b: { name: Conjunto B }
+      set-c: { name: Conjunto C }
+  steps:
+    locations:
+      title: Lugares
+      text: >
+        Toma las 3 cartas de Lugar de un conjunto y colócalas en una columna: Castillo arriba, luego Aldea y
+        después Puerto. Déjalas a la izquierda: los personajes jugados se alinearán a su derecha.
+    location-side:
+      title: Cara de los Lugares (3–4 jugadores)
+      text: Gira todas las cartas de Lugar por su cara de 3–4 jugadores.
+    location-side-5:
+      title: Cara de los Lugares (5 jugadores)
+      text: Gira todas las cartas de Lugar por su cara de 5 jugadores.
+    families:
+      title: Familias
+      text: >
+        Cada jugador toma las 15 cartas de Personaje de una familia (un color y un emblema), las baraja boca abajo
+        formando un mazo de robo y roba 6 cartas.
+    coins:
+      title: Monedas
+      text: >
+        Cada jugador toma 3 monedas y las mantiene a la vista. Deja el resto de las monedas en una reserva común.
+        *Variante:* mantén tus monedas ocultas.
+    first-player:
+      title: Primer jugador
+      text: Entrega el peón de Primer jugador al más astuto de la mesa.
+    event-deck:
+      title: Mazo de Eventos
+      text: >
+        Baraja las 12 cartas de Evento y apílalas boca abajo sobre las 3 cartas de Lugar de la expansión: este es
+        el mazo de Eventos. Coloca junto a él la carta de Reina y el token de Reina.
+score:
+  categories:
+    coins:
+      label: Monedas
+      hint: Valor total de tus monedas tras la tercera ronda.
+  tiebreakRule: >
+    Entre los jugadores empatados, gana quien tenga el **peón de Primer jugador**. Si ninguno lo tiene, gana el
+    jugador empatado sentado más cerca del poseedor del peón, siguiendo el sentido horario.
+play:
+  turn:
+    event:
+      title: Inicio de la ronda – Evento y Reina
+      text: >
+        Revela la carta de Evento superior: se aplica durante toda la ronda. Gira el token de Reina (cetro:
+        benévola, daga: malévola) y coloca la carta de Reina en el Puerto (ronda 1), la Aldea (ronda 2) o el
+        Castillo (ronda 3).
+    turns-3p:
+      title: 4 turnos por ronda
+      text: Con 3 jugadores, una ronda dura 4 turnos.
+    turns-4p:
+      title: 3 turnos por ronda
+      text: Con 4 o 5 jugadores, una ronda dura 3 turnos.
+    select:
+      title: Elegir una carta
+      text: Todos eligen en secreto una carta de su mano y la colocan boca abajo frente a sí.
+    place:
+      title: Revelar y colocar
+      text: >
+        Empezando por el primer jugador y siguiendo el sentido horario, cada jugador revela su carta y la coloca
+        en un lugar, manteniendo la fila en orden descendente de valor (la más alta junto a la carta de Lugar).
+        En caso de igualdad de valor, su dueño elige el lado. Aplica de inmediato cualquier efecto inmediato
+        (rayo).
+    pass-pawn:
+      title: Pasar el peón
+      text: El peón de Primer jugador pasa a la izquierda y comienza un nuevo turno.
+    end-of-round:
+      title: Fin de la ronda
+      text: >
+        Lugar por lugar: aplica los efectos de fin de ronda (reloj de arena) de la carta más alta a la más baja y
+        luego paga las recompensas de cada lugar por rango (carta más alta = 1.ª). Descarta todas las cartas que
+        hayan obtenido una recompensa; las demás se quedan. Todos roban hasta tener de nuevo 6 cartas.
+    event-cleanup:
+      title: Limpieza de Evento y Reina
+      text: >
+        Tras las recompensas, descarta la carta de Evento y deja a la Reina junto al mazo de Eventos. Las monedas
+        ganadas por la Reina vuelven a la reserva.
+    game-end:
+      title: Fin de la partida
+      text: Tras la tercera ronda, gana el jugador más rico.
+  actions:
+    king: { title: 15 – Rey, tag: Fin de ronda, text: Se descarta si hay un Ladrón en el mismo lugar. }
+    princess: { title: 14 – Princesa, tag: Fin de ronda, text: Cada otra carta de este lugar gana 1 moneda (incluidas otras Princesas). }
+    witch: { title: 13 – Bruja, tag: Fin de ronda, text: Anula los efectos de fin de ronda de todas las cartas de aquí con valor inferior a 13. }
+    guard: { title: 12 – Guardia, tag: Inmediato, text: Mueve una carta adyacente a otro lugar. }
+    thief: { title: 11 – Ladrón, tag: Inmediato, text: Roba 2 monedas al dueño de una carta adyacente. }
+    alchemist: { title: 10 – Alquimista, tag: Inmediato, text: Copia el efecto inmediato de una carta adyacente (no el de otro Alquimista). }
+    courtesan: { title: 9 – Cortesana, tag: Inmediato, text: "Cambia la carta elegida de otro jugador por una carta al azar de su mano. Sin efecto si colocas el último en este turno." }
+    strategist: { title: 8 – Estratega, tag: Inmediato, text: "Elige dónde debe colocar otro jugador su carta elegida. Sin efecto si colocas el último en este turno." }
+    traitor: { title: 7 – Traidor, tag: Fin de ronda, text: "Las recompensas de aquí se pagan al revés (carta más baja = 1.ª). Varios Traidores invierten el orden solo una vez." }
+    merchant: { title: 6 – Mercader, tag: Fin de ronda, text: Gana 1 moneda por cada carta de aquí con valor inferior a 6. }
+    warrior: { title: 5 – Guerrero, tag: Inmediato, text: Descarta una carta adyacente. }
+    bard: { title: 4 – Bardo, tag: Inmediato, text: Trae una carta de otro lugar a este. }
+    spy: { title: 3 – Espía, tag: Fin de ronda, text: Gana 2 monedas si es tu única carta en este lugar. }
+    sailor: { title: 2 – Marinero, tag: Fin de ronda, text: "En el Puerto, su recompensa se duplica (también si es negativa)." }
+    hunter: { title: 1 – Cazador, tag: Inmediato, text: "Descarta la carta más alta de este lugar (la de más a la izquierda en caso de empate)." }
+    queen-benevolent: { title: 16 – Reina benévola, tag: Fin de ronda, text: Cada recompensa de su lugar vale 2 monedas más. Sus propias monedas vuelven a la reserva. }
+    queen-malevolent: { title: 0 – Reina malévola, tag: Permanente, text: Mientras permanezca en un lugar, los efectos inmediatos jugados allí no se aplican. }

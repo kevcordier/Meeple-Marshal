@@ -1,0 +1,72 @@
+rounds: 3
+rotateFirstPlayer: false   # the pawn passes left after every turn, not every round
+
+turn:
+  - id: event
+    title: Start of the round – Event and Queen
+    text: >
+      Reveal the top Event card: it applies for the whole round. Flip the Queen token (sceptre: benevolent,
+      dagger: malevolent) and put the Queen card in the Port (round 1), the Village (round 2) or the Castle (round 3).
+    when: { expansion: emblemes-l-ombre-de-la-reine-2026 }
+  - id: turns-3p
+    title: 4 turns per round
+    text: With 3 players, a round lasts 4 turns.
+    when: { players: { max: 3 } }
+  - id: turns-4p
+    title: 3 turns per round
+    text: With 4 or 5 players, a round lasts 3 turns.
+    when: { players: { min: 4 } }
+  - id: select
+    title: Select a card
+    text: Everyone secretly chooses a card from their hand and lays it face down in front of them.
+  - id: place
+    title: Reveal and place
+    text: >
+      Starting with the first player and going clockwise, each player reveals their card and places it at a
+      location, keeping the row in descending value (highest next to the Location card). On an equal value, its
+      owner picks the side. Apply an immediate effect (lightning) right away.
+  - id: pass-pawn
+    title: Pass the pawn
+    text: The First Player pawn passes to the left, then a new turn starts.
+  - id: end-of-round
+    title: End of the round
+    text: >
+      Location by location: apply the end-of-round effects (hourglass) from the highest card to the lowest, then
+      pay each location's rewards by rank (highest card = 1st). Discard every card that earned a reward; the
+      others stay. Everyone draws back up to 6 cards.
+  - id: event-cleanup
+    title: Event and Queen cleanup
+    text: >
+      After the rewards, discard the Event card and put the Queen back next to the Event deck. Coins won by the
+      Queen go back to the supply.
+    when: { expansion: emblemes-l-ombre-de-la-reine-2026 }
+  - id: game-end
+    title: End of the game
+    text: After the third round, the richest player wins.
+
+actions:
+  - { id: king, title: 15 – King, tag: End of round, text: Discarded if a Thief is in the same location. }
+  - { id: princess, title: 14 – Princess, tag: End of round, text: Every other card in this location earns 1 coin (other Princesses included). }
+  - { id: witch, title: 13 – Witch, tag: End of round, text: Cancels the end-of-round effects of every card here valued below 13. }
+  - { id: guard, title: 12 – Guard, tag: Immediate, text: Move an adjacent card to another location. }
+  - { id: thief, title: 11 – Thief, tag: Immediate, text: Steal 2 coins from the owner of an adjacent card. }
+  - { id: alchemist, title: 10 – Alchemist, tag: Immediate, text: Copy the immediate effect of an adjacent card (not another Alchemist). }
+  - { id: courtesan, title: 9 – Courtesan, tag: Immediate, text: "Swap another player's selected card for a random card from their hand. No effect if you place last this turn." }
+  - { id: strategist, title: 8 – Strategist, tag: Immediate, text: "Choose where another player must place their selected card. No effect if you place last this turn." }
+  - { id: traitor, title: 7 – Traitor, tag: End of round, text: "Rewards here are paid in reverse (lowest card = 1st). Several Traitors still reverse only once." }
+  - { id: merchant, title: 6 – Merchant, tag: End of round, text: Earn 1 coin per card here valued below 6. }
+  - { id: warrior, title: 5 – Warrior, tag: Immediate, text: Discard an adjacent card. }
+  - { id: bard, title: 4 – Bard, tag: Immediate, text: Bring a card from another location into this one. }
+  - { id: spy, title: 3 – Spy, tag: End of round, text: Earn 2 coins if it is your only card in this location. }
+  - { id: sailor, title: 2 – Sailor, tag: End of round, text: "In the Port, its reward is doubled (a negative reward too)." }
+  - { id: hunter, title: 1 – Hunter, tag: Immediate, text: "Discard the highest card in this location (leftmost on a tie)." }
+  - id: queen-benevolent
+    title: 16 – Benevolent Queen
+    tag: End of round
+    text: Each reward of her location is worth 2 more coins. Her own coins go back to the supply.
+    when: { expansion: emblemes-l-ombre-de-la-reine-2026 }
+  - id: queen-malevolent
+    title: 0 – Malevolent Queen
+    tag: Permanent
+    text: While she stays in a location, immediate effects played there do not apply.
+    when: { expansion: emblemes-l-ombre-de-la-reine-2026 }

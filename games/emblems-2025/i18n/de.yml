@@ -1,0 +1,111 @@
+name: Emblems
+description: >
+  Drei Runden, um deine Börse in der Burg, im Dorf und im Hafen zu füllen.
+  Alle wählen heimlich eine Figur und legen sie nacheinander aus: Die höchsten
+  Karten kassieren die Münzen, doch der König fürchtet den Dieb und die Hexe
+  bringt die Schwachen zum Schweigen. Von Adrien Bonnard und Romaric Galonnier
+  (SAVANA, 2025).
+expansions:
+  emblemes-l-ombre-de-la-reine-2026: "Emblèmes: L'Ombre de la Reine"
+setup:
+  pools:
+    location-set:
+      set-a: { name: Set A, description: Für deine erste Partie empfohlen. }
+      set-b: { name: Set B }
+      set-c: { name: Set C }
+  steps:
+    locations:
+      title: Orte
+      text: >
+        Nimm die 3 Ortskarten eines Sets und lege sie in einer Spalte aus: oben die Burg, dann das Dorf, dann der
+        Hafen. Lass sie links liegen: Die ausgespielten Figuren reihen sich rechts daneben auf.
+    location-side:
+      title: Seite der Ortskarten (3–4 Spieler)
+      text: Drehe alle Ortskarten auf ihre Seite für 3–4 Spieler.
+    location-side-5:
+      title: Seite der Ortskarten (5 Spieler)
+      text: Drehe alle Ortskarten auf ihre Seite für 5 Spieler.
+    families:
+      title: Familien
+      text: >
+        Jeder Spieler nimmt die 15 Figurenkarten einer Familie (eine Farbe und ein Emblem), mischt sie zu einem
+        verdeckten Nachziehstapel und zieht 6 Karten.
+    coins:
+      title: Münzen
+      text: >
+        Jeder Spieler nimmt 3 Münzen und legt sie offen vor sich. Die übrigen Münzen bilden den allgemeinen Vorrat.
+        *Variante:* Halte deine Münzen verdeckt.
+    first-player:
+      title: Startspieler
+      text: Gib die Startspielerfigur an den gerissensten Spieler am Tisch.
+    event-deck:
+      title: Ereignisstapel
+      text: >
+        Mische die 12 Ereigniskarten und lege sie verdeckt auf die 3 Ortskarten der Erweiterung: Das ist der
+        Ereignisstapel. Lege die Königinkarte und den Königinmarker daneben.
+score:
+  categories:
+    coins:
+      label: Münzen
+      hint: Gesamtwert deiner Münzen nach der dritten Runde.
+  tiebreakRule: >
+    Unter den punktgleichen Spielern gewinnt, wer die **Startspielerfigur** hält. Hält keiner von ihnen sie,
+    gewinnt der punktgleiche Spieler, der im Uhrzeigersinn am nächsten beim Besitzer der Figur sitzt.
+play:
+  turn:
+    event:
+      title: Rundenbeginn – Ereignis und Königin
+      text: >
+        Decke die oberste Ereigniskarte auf: Sie gilt für die ganze Runde. Drehe den Königinmarker um (Zepter:
+        wohlwollend, Dolch: bösartig) und lege die Königinkarte in den Hafen (Runde 1), das Dorf (Runde 2) oder
+        die Burg (Runde 3).
+    turns-3p:
+      title: 4 Züge pro Runde
+      text: Bei 3 Spielern dauert eine Runde 4 Züge.
+    turns-4p:
+      title: 3 Züge pro Runde
+      text: Bei 4 oder 5 Spielern dauert eine Runde 3 Züge.
+    select:
+      title: Eine Karte wählen
+      text: Alle wählen heimlich eine Karte aus ihrer Hand und legen sie verdeckt vor sich ab.
+    place:
+      title: Aufdecken und platzieren
+      text: >
+        Beginnend beim Startspieler und im Uhrzeigersinn deckt jeder seine Karte auf und legt sie an einem Ort an,
+        wobei die Reihe nach absteigendem Wert geordnet bleibt (der höchste neben der Ortskarte). Bei gleichem
+        Wert wählt der Besitzer die Seite. Wende einen Sofort-Effekt (Blitz) sofort an.
+    pass-pawn:
+      title: Figur weitergeben
+      text: Die Startspielerfigur wandert nach links, dann beginnt ein neuer Zug.
+    end-of-round:
+      title: Rundenende
+      text: >
+        Ort für Ort: Wende die Rundenende-Effekte (Sanduhr) von der höchsten bis zur niedrigsten Karte an, dann
+        zahle die Belohnungen des Ortes nach Rang aus (höchste Karte = 1.). Lege jede Karte ab, die eine
+        Belohnung eingebracht hat; die anderen bleiben liegen. Alle ziehen wieder auf 6 Karten nach.
+    event-cleanup:
+      title: Ereignis und Königin aufräumen
+      text: >
+        Lege nach den Belohnungen die Ereigniskarte ab und die Königin zurück neben den Ereignisstapel. Von der
+        Königin gewonnene Münzen gehen zurück in den Vorrat.
+    game-end:
+      title: Spielende
+      text: Nach der dritten Runde gewinnt der reichste Spieler.
+  actions:
+    king: { title: 15 – König, tag: Rundenende, text: "Wird abgelegt, wenn ein Dieb am selben Ort liegt." }
+    princess: { title: 14 – Prinzessin, tag: Rundenende, text: Jede andere Karte an diesem Ort bringt 1 Münze ein (auch andere Prinzessinnen). }
+    witch: { title: 13 – Hexe, tag: Rundenende, text: Hebt die Rundenende-Effekte aller Karten hier mit Wert unter 13 auf. }
+    guard: { title: 12 – Wache, tag: Sofort, text: Verschiebe eine benachbarte Karte an einen anderen Ort. }
+    thief: { title: 11 – Dieb, tag: Sofort, text: Stiehl 2 Münzen vom Besitzer einer benachbarten Karte. }
+    alchemist: { title: 10 – Alchemist, tag: Sofort, text: Kopiere den Sofort-Effekt einer benachbarten Karte (nicht den eines anderen Alchemisten). }
+    courtesan: { title: 9 – Kurtisane, tag: Sofort, text: "Tausche die gewählte Karte eines anderen Spielers gegen eine zufällige Karte aus seiner Hand. Kein Effekt, wenn du in diesem Zug als Letzter platzierst." }
+    strategist: { title: 8 – Stratege, tag: Sofort, text: "Bestimme, wo ein anderer Spieler seine gewählte Karte platzieren muss. Kein Effekt, wenn du in diesem Zug als Letzter platzierst." }
+    traitor: { title: 7 – Verräter, tag: Rundenende, text: "Die Belohnungen hier werden umgekehrt ausgezahlt (niedrigste Karte = 1.). Mehrere Verräter kehren trotzdem nur einmal um." }
+    merchant: { title: 6 – Händler, tag: Rundenende, text: Erhalte 1 Münze pro Karte hier mit Wert unter 6. }
+    warrior: { title: 5 – Krieger, tag: Sofort, text: Lege eine benachbarte Karte ab. }
+    bard: { title: 4 – Barde, tag: Sofort, text: Hole eine Karte von einem anderen Ort an diesen Ort. }
+    spy: { title: 3 – Spion, tag: Rundenende, text: "Erhalte 2 Münzen, wenn es deine einzige Karte an diesem Ort ist." }
+    sailor: { title: 2 – Seefahrer, tag: Rundenende, text: "Im Hafen wird seine Belohnung verdoppelt (auch eine negative)." }
+    hunter: { title: 1 – Jäger, tag: Sofort, text: "Lege die höchste Karte an diesem Ort ab (bei Gleichstand die am weitesten links liegende)." }
+    queen-benevolent: { title: 16 – Wohlwollende Königin, tag: Rundenende, text: Jede Belohnung ihres Ortes ist 2 Münzen mehr wert. Ihre eigenen Münzen gehen zurück in den Vorrat. }
+    queen-malevolent: { title: 0 – Bösartige Königin, tag: Dauerhaft, text: "Solange sie an einem Ort liegt, gelten die dort gespielten Sofort-Effekte nicht." }

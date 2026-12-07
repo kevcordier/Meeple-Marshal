@@ -1,0 +1,22 @@
+name: Emblems
+lang: en
+bggId: 451304
+players: { min: 3, max: 5 }
+duration: { min: 15, max: 30 }
+age: 10
+solo: false
+complexity: light
+melodiceUrl: null
+description: >
+  Three rounds to fill your purse at the Castle, the Village and the Port.
+  Everyone secretly picks a character, then places it in turn: the highest
+  cards take the coins, but the King fears the Thief and the Witch silences
+  the weak. By Adrien Bonnard and Romaric Galonnier (SAVANA, 2025).
+# Credits from retailer listings (BGG credits page not reachable); artists left out (unverified).
+released: "2025-10-17"
+designers: [Adrien Bonnard, Romaric Galonnier]
+publishers: [SAVANA]
+tags: [card-game, area-control, hand-management, family, bluffing]
+relations: []
+expansions:
+  - { slug: emblemes-l-ombre-de-la-reine-2026, name: "Emblèmes: L'Ombre de la Reine", bggId: null }

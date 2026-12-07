@@ -1,0 +1,40 @@
+pools:
+  location-set:
+    - { id: set-a, name: Set A, description: Recommended for your first game. }
+    - { id: set-b, name: Set B }
+    - { id: set-c, name: Set C }
+
+steps:
+  - id: locations
+    title: Locations
+    text: >
+      Take the 3 Location cards of one set and lay them in a column: Castle on top, then Village, then Port.
+      Keep them on the left: played characters will line up to their right.
+    choose: { pool: location-set, count: 1 }
+  - id: location-side
+    title: Location side (3–4 players)
+    text: Turn every Location card to its 3–4 players side.
+    when: { players: { max: 4 } }
+  - id: location-side-5
+    title: Location side (5 players)
+    text: Turn every Location card to its 5 players side.
+    when: { players: { min: 5 } }
+  - id: families
+    title: Families
+    text: >
+      Each player takes the 15 Character cards of one family (one colour and emblem), shuffles them into a
+      face-down draw pile and draws 6 cards.
+  - id: coins
+    title: Coins
+    text: >
+      Each player takes 3 coins and keeps them in sight. Put the rest of the coins in a common supply.
+      *Variant:* keep your coins hidden.
+  - id: first-player
+    title: First player
+    text: Give the First Player pawn to the craftiest player at the table.
+  - id: event-deck
+    title: Event deck
+    text: >
+      Shuffle the 12 Event cards and stack them face down on top of the expansion's 3 Location cards: this is
+      the Event deck. Put the Queen card and the Queen token next to it.
+    when: { expansion: emblemes-l-ombre-de-la-reine-2026 }

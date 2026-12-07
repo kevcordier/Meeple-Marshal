@@ -1,0 +1,111 @@
+name: Emblèmes
+description: >
+  Trois manches pour remplir votre bourse au Château, au Village et au Port.
+  Chacun choisit secrètement un personnage, puis le place à son tour : les
+  cartes les plus fortes remportent les pièces, mais le Roi craint le Voleur
+  et la Sorcière réduit les faibles au silence. D'Adrien Bonnard et Romaric
+  Galonnier (SAVANA, 2025).
+expansions:
+  emblemes-l-ombre-de-la-reine-2026: "Emblèmes : L'Ombre de la Reine"
+setup:
+  pools:
+    location-set:
+      set-a: { name: Set A, description: Recommandé pour votre première partie. }
+      set-b: { name: Set B }
+      set-c: { name: Set C }
+  steps:
+    locations:
+      title: Lieux
+      text: >
+        Prenez les 3 cartes Lieu d'un même set et disposez-les en colonne : le Château en haut, puis le Village,
+        puis le Port. Gardez-les à gauche : les personnages joués s'aligneront à leur droite.
+    location-side:
+      title: Face des Lieux (3-4 joueurs)
+      text: Retournez chaque carte Lieu sur sa face 3-4 joueurs.
+    location-side-5:
+      title: Face des Lieux (5 joueurs)
+      text: Retournez chaque carte Lieu sur sa face 5 joueurs.
+    families:
+      title: Familles
+      text: >
+        Chaque joueur prend les 15 cartes Personnage d'une famille (une couleur et un emblème), les mélange en
+        une pioche face cachée et pioche 6 cartes.
+    coins:
+      title: Pièces
+      text: >
+        Chaque joueur prend 3 pièces et les garde bien visibles. Placez les autres pièces dans une réserve
+        commune. *Variante :* gardez vos pièces cachées.
+    first-player:
+      title: Premier joueur
+      text: Donnez le pion Premier joueur au plus rusé de la table.
+    event-deck:
+      title: Pioche Événement
+      text: >
+        Mélangez les 12 cartes Événement et empilez-les face cachée sur les 3 cartes Lieu de l'extension : c'est
+        la pioche Événement. Placez la carte Reine et le jeton Reine à côté.
+score:
+  categories:
+    coins:
+      label: Pièces
+      hint: Valeur totale de vos pièces après la troisième manche.
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui possède le **pion Premier joueur** l'emporte. Si aucun ne l'a, le joueur
+    à égalité le plus proche du détenteur du pion, dans le sens horaire, l'emporte.
+play:
+  turn:
+    event:
+      title: Début de manche – Événement et Reine
+      text: >
+        Révélez la carte Événement du dessus : elle s'applique pendant toute la manche. Retournez le jeton Reine
+        (sceptre : bienveillante, dague : malveillante) et placez la carte Reine au Port (manche 1), au Village
+        (manche 2) ou au Château (manche 3).
+    turns-3p:
+      title: 4 tours par manche
+      text: À 3 joueurs, une manche dure 4 tours.
+    turns-4p:
+      title: 3 tours par manche
+      text: À 4 ou 5 joueurs, une manche dure 3 tours.
+    select:
+      title: Choisir une carte
+      text: Chacun choisit secrètement une carte de sa main et la pose face cachée devant soi.
+    place:
+      title: Révéler et placer
+      text: >
+        En commençant par le premier joueur et dans le sens horaire, chaque joueur révèle sa carte et la place
+        à un Lieu, en gardant la rangée par valeur décroissante (la plus haute près de la carte Lieu). En cas
+        d'égalité, son propriétaire choisit le côté. Appliquez tout de suite un effet immédiat (éclair).
+    pass-pawn:
+      title: Passer le pion
+      text: Le pion Premier joueur passe à gauche, puis un nouveau tour commence.
+    end-of-round:
+      title: Fin de la manche
+      text: >
+        Lieu par Lieu : appliquez les effets de fin de manche (sablier) de la carte la plus haute à la plus
+        basse, puis versez les récompenses de chaque Lieu selon le rang (carte la plus haute = 1re). Défaussez
+        chaque carte qui a rapporté une récompense ; les autres restent. Chacun repioche jusqu'à 6 cartes.
+    event-cleanup:
+      title: Nettoyage Événement et Reine
+      text: >
+        Après les récompenses, défaussez la carte Événement et remettez la Reine à côté de la pioche Événement.
+        Les pièces gagnées par la Reine retournent dans la réserve.
+    game-end:
+      title: Fin de la partie
+      text: Après la troisième manche, le joueur le plus riche l'emporte.
+  actions:
+    king: { title: 15 – Roi, tag: Fin de manche, text: Défaussé si un Voleur se trouve dans le même Lieu. }
+    princess: { title: 14 – Princesse, tag: Fin de manche, text: Chaque autre carte de ce Lieu rapporte 1 pièce (autres Princesses comprises). }
+    witch: { title: 13 – Sorcière, tag: Fin de manche, text: Annule les effets de fin de manche de toutes les cartes de valeur inférieure à 13 ici. }
+    guard: { title: 12 – Garde, tag: Immédiat, text: Déplacez une carte adjacente vers un autre Lieu. }
+    thief: { title: 11 – Voleur, tag: Immédiat, text: Volez 2 pièces au propriétaire d'une carte adjacente. }
+    alchemist: { title: 10 – Alchimiste, tag: Immédiat, text: "Copiez l'effet immédiat d'une carte adjacente (pas un autre Alchimiste)." }
+    courtesan: { title: 9 – Courtisane, tag: Immédiat, text: "Remplacez la carte choisie d'un autre joueur par une carte au hasard de sa main. Sans effet si vous placez en dernier ce tour-ci." }
+    strategist: { title: 8 – Stratège, tag: Immédiat, text: "Choisissez où un autre joueur doit placer sa carte choisie. Sans effet si vous placez en dernier ce tour-ci." }
+    traitor: { title: 7 – Traître, tag: Fin de manche, text: "Les récompenses ici sont versées à l'envers (carte la plus basse = 1re). Plusieurs Traîtres n'inversent qu'une seule fois." }
+    merchant: { title: 6 – Marchand, tag: Fin de manche, text: Gagnez 1 pièce par carte de valeur inférieure à 6 dans ce Lieu. }
+    warrior: { title: 5 – Guerrier, tag: Immédiat, text: Défaussez une carte adjacente. }
+    bard: { title: 4 – Barde, tag: Immédiat, text: Amenez dans ce Lieu une carte d'un autre Lieu. }
+    spy: { title: 3 – Espion, tag: Fin de manche, text: Gagnez 2 pièces si c'est votre seule carte dans ce Lieu. }
+    sailor: { title: 2 – Marin, tag: Fin de manche, text: "Au Port, sa récompense est doublée (une récompense négative aussi)." }
+    hunter: { title: 1 – Chasseur, tag: Immédiat, text: "Défaussez la carte la plus haute de ce Lieu (la plus à gauche en cas d'égalité)." }
+    queen-benevolent: { title: 16 – Reine bienveillante, tag: Fin de manche, text: Chaque récompense de son Lieu vaut 2 pièces de plus. Ses propres pièces retournent dans la réserve. }
+    queen-malevolent: { title: 0 – Reine malveillante, tag: Permanent, text: Tant qu'elle reste dans un Lieu, les effets immédiats joués là ne s'appliquent pas. }
