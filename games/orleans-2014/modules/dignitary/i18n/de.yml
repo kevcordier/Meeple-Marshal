@@ -1,0 +1,27 @@
+steps:
+  dignitary-boards:
+    title: Spielpläne
+    text: >
+      Legt den großen Spielplan, den Plan der segensreichen Werke und den Szenarioplan Würdenträger aus, mit einem
+      neutralen Würfel als Rundenzähler auf Ereignis 1. Waren- und Stundenglaskarten werden nicht verwendet.
+  dignitary-player:
+    title: Dein Material
+    text: >
+      Nimm einen Beutel, ein Spielertableau und das Material einer Farbe. Stelle deine 4 Gefolgsleute auf den Markt,
+      einen Würfel auf das erste Feld jeder Leiste und deine Händlerfigur nach Orléans. Nimm die Ortskarte
+      Postkutsche, ab Spielbeginn nutzbar. Du beginnst ohne Münzen.
+  dignitary-citizens:
+    title: Bürgerplättchen
+    text: >
+      Lege je ein Bürgerplättchen nach Vendôme, Tours, Vierzon, Sancerre, Argenton-sur-Creuse und
+      Saint-Amand-Montrond: Du nimmst es, sobald deine Händlerfigur dort ankommt. Lege die übrigen 7 auf markierte
+      Felder deiner Wahl (Leisten, segensreiche Werke …): Manche Felder bleiben leer.
+  dignitary-place-tiles:
+    title: Ortskarten
+    text: >
+      Entferne alle Ortskarten, die Waren erzeugen oder benötigen, sowie Depot, Pferdewagen, Sakristei, Weinberg und
+      Taverne. Mische die Kategorien I und II getrennt und lege je 5 zufällige Karten aus; der Rest kommt in die
+      Schachtel.
+  dignitary-characters:
+    title: Personen- und Technikplättchen
+    text: Lege je 4 neutrale Personenplättchen jeder Art auf ihre Gebäude und 6 Technikplättchen neben die Handwerkerleiste.

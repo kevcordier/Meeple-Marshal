@@ -1,0 +1,29 @@
+steps:
+  prosperity-board:
+    title: Plateau Prospérité
+    text: >
+      Utilisez le plateau de scénario Prospérité à la place du plateau des bonnes œuvres et rangez les tuiles Sablier :
+      le plateau montre les 16 événements de la partie. Posez un cube neutre sur l'événement 1 comme compteur de manches.
+  prosperity-goods:
+    title: Marchandises cachées
+    text: >
+      Les tuiles Marchandise des routes et voies navigables restent face cachée toute la partie, jusqu'à ce qu'on les
+      ramasse. Triez le reste face visible sur le marché aux marchandises comme d'habitude.
+  prosperity-citizens:
+    title: Tuiles Citoyen
+    text: >
+      Posez une tuile Citoyen sur les pistes des Bateliers et des Chevaliers et 3 sur les bonnes œuvres du plateau de
+      scénario. Aucune sur la piste de Développement ni sur la carte : les autres forment une réserve.
+  prosperity-place-tiles:
+    title: Tuiles Lieu
+    text: >
+      N'utilisez que ces tuiles Lieu, dans leurs catégories I et II : Marché noir, Brasserie, Cellier, Fromagerie,
+      Entrepôt, Tour à poudre, Meule de foin, Jardin d'herbes, Charrette, Hôpital, Laboratoire, Bibliothèque, Bureau,
+      Pharmacie, Sacristie, École, Compagnie maritime, Diligence, Atelier de tailleur, Taverne, Vignoble, Moulin,
+      Cave à vin, Manufacture de laine.
+  prosperity-carpenter:
+    title: Charpentier et Édifices
+    text: >
+      Posez le Charpentier à Orléans. Chaque joueur prend une extension Charpentier pour son plateau, un cache pour
+      son Scriptorium et un cube neutre (les Édifices achevés vont dessous). Mélangez les cartes Édifice et donnez-en
+      2 à chacun : gardez-en une, l'autre va sous la pioche.

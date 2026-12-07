@@ -1,0 +1,4 @@
+steps:
+  order-cards:
+    title: Auftragskarten
+    text: Mischt die Auftragskarten zu einem verdeckten Stapel neben dem Plan und legt die obersten 5 offen in einer Reihe aus.

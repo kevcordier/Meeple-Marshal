@@ -1,0 +1,28 @@
+# Travelling Salesman (Invasion): solo, 15 rounds, 5 deliveries.
+steps:
+  - id: salesman-boards
+    title: Boards
+    text: >
+      Lay out the large game board, the Beneficial Deeds board and the Travelling Salesman scenario board, with a
+      neutral cube on event 1 as the round counter. Keep 5 neutral cubes to mark objectives (or put one in
+      Chartres, Vendôme, Tours, Bourges and Argenton-sur-Creuse as a reminder). Citizen tiles, Hour Glass tiles and
+      Trading Stations are not used.
+  - id: salesman-player
+    title: Your components
+    text: >
+      Take a bag, a player board and the pieces of one colour. Put your 4 Followers on the Market, plus a Knight and
+      a Scholar, a cube on the first space of each track and your Merchant in Orléans. Take 10 coins and the Market
+      Stand Place tile, usable from the start.
+  - id: salesman-goods
+    title: Goods tiles
+    text: Set up the Goods tiles as in a 4-player game (every Road and Waterway space).
+  - id: salesman-characters
+    title: Character and Technology tiles
+    text: >
+      Put on their buildings 3 each of Craftsmen, Traders, Boatmen, Knights and Scholars, 4 Monks and 5 Farmers;
+      put 8 Technology tiles next to the Craftsmen track.
+  - id: salesman-place-tiles
+    title: Place tiles
+    text: >
+      Lay out only Bathhouse, Cellar, Cheese Factory, Hayrick, Herb Garden, Horse Wagon, Laboratory, Tailor Shop,
+      Winery and Wool Manufacturer.

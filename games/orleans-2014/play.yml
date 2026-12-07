@@ -1,0 +1,145 @@
+# Game aids shown on the "Play" page while a game is in progress.
+rounds: 18
+rotateFirstPlayer: true
+
+turn:
+  - id: hour-glass
+    title: 1. Hour Glass
+    text: >
+      The start player reveals the top Hour Glass tile: it sets this round's event, resolved in phase 6 (Pilgrimage
+      applies during the actions). The game ends after the round of the 18th tile.
+    when: { players: { min: 2 } }
+  - id: scenario-event
+    title: 1. Scenario event
+    text: "Move the round counter of the scenario board: its event applies this round. There is no Census in scenarios."
+    when: { players: { max: 1 } }
+  - id: census
+    title: 2. Census
+    text: >
+      Furthest on the Farmers track: +1 coin. Last on it: -1 coin (not at 2 players). No one on a tie.
+    when: { players: { min: 2 } }
+  - id: followers
+    title: 3. Followers
+    text: >
+      Draw from your bag up to the number shown by your Knights track (4 at the start) and put them on your Market,
+      as long as there is room. For each tile you decline to draw, you may move a tile from an action space back to
+      your Market.
+  - id: planning
+    title: 4. Planning
+    text: >
+      Everyone at once moves Followers from their Market to action spaces. A place is activated when all its spaces
+      are filled, possibly over several rounds. Monks replace anyone; nothing replaces a Monk.
+  - id: actions
+    title: 5. Actions
+    text: >
+      From the start player, clockwise: carry out one activated action, or pass for the round. After an action, its
+      Followers go back to your bag (Technology tiles stay).
+  - id: event
+    title: 6. Event
+    text: Resolve the round's event for everyone. Anyone who cannot pay undergoes torture.
+  - id: start-player
+    title: 7. Start player
+    text: The Start Player token passes to the left.
+    when: { players: { min: 2 } }
+  - id: corpses
+    title: Corpses (The Plague)
+    text: >
+      At the end of phase 6, everyone adds the Corpse tokens shown by the event to their bag. Then you may throw
+      all Corpse tokens of your Market back into your bag (all or none). Before drawing, with 6 or more on your
+      Market you may bring them down to 5.
+    when: { expansion: orleans-the-plague-2023 }
+
+actions:
+  - id: farm-house
+    title: Farm House
+    tag: Board
+    text: Take a Farmer, advance on the Farmers track and take the good shown.
+  - id: village
+    title: Village
+    tag: Board
+    text: >
+      Take a Boatman (track: coins), a Craftsman (track: a Technology tile) or a Trader (track: a Place tile, only
+      category I the first time).
+  - id: university
+    title: University
+    tag: Board
+    text: Take a Scholar, advance on the Scholars track and gain the Development points shown.
+  - id: castle
+    title: Castle
+    tag: Board
+    text: "Take a Knight and advance on the Knights track: you draw more Followers each round (up to 7)."
+  - id: monastery
+    title: Monastery
+    tag: Board
+    text: Take a Monk, a joker for any Character tile (not for Beneficial Deeds).
+  - id: ship-wagon
+    title: Ship / Wagon
+    tag: Board
+    text: Move your Merchant to an adjacent town by Waterway (Ship) or Road (Wagon), taking one good on the way.
+  - id: guildhall
+    title: Guildhall
+    tag: Board
+    text: Build a Trading Station where your Merchant is, if the town has none yet (in Orléans, one per player).
+  - id: scriptorium
+    title: Scriptorium
+    tag: Board
+    text: Gain 1 Development point.
+  - id: town-hall
+    title: Town Hall
+    tag: Board
+    text: >
+      Move the 1 or 2 tiles from your Town Hall to matching spaces of the Beneficial Deeds and take the reward
+      shown; completing a Deed gives its Citizen tile. Never your own coloured Followers, no jokers.
+  - id: technology
+    title: Technology tiles
+    tag: Rule
+    text: >
+      A Technology tile permanently replaces a Character tile on an action space. The first must replace a Farmer;
+      never a Monk, never on a one-space place, at most one per place.
+  - id: torture
+    title: Torture
+    tag: Rule
+    text: >
+      Each coin you cannot pay costs one item: a Trading Station, a random Follower (not your coloured ones), a
+      Development point, a good, a Place tile or a Technology tile.
+  - id: development
+    title: Development track
+    tag: Rule
+    text: >
+      Passing a coin space pays those coins; the first to reach a Citizen space takes it. Your Development Status
+      sets Income, the Hospital and the final value of your Trading Stations and Citizens.
+  - id: orders
+    title: Orders
+    tag: Trade & Intrigue
+    text: >
+      After one of your actions, if your Merchant is in the town of an Order, pay its goods (out of the game) and
+      take the card. Then you must pass for the round.
+    when: { expansion: orleans-trade-intrigue-2016 }
+  - id: intrigue
+    title: Intrigue
+    tag: Trade & Intrigue
+    text: >
+      Send Followers to the nefarious characters through the Town Hall, like Beneficial Deeds. A targeted player may
+      offer a bribe in coins or goods to escape the effect.
+    when: { expansion: orleans-trade-intrigue-2016 }
+  - id: plague-doctor
+    title: Plague Doctor
+    tag: The Plague
+    text: >
+      From round 2, a joker that replaces any Character, even a Monk, in addition to your drawn tiles. After its
+      action it returns to your Infirmary. Never on a Beneficial Deed.
+    when: { expansion: orleans-the-plague-2023 }
+  - id: indulgence
+    title: Indulgence cards
+    tag: The Plague
+    text: >
+      Reveal a card at the moment you actively fulfil its condition: put all Corpses of your Market back in the
+      supply. The Infirmary (Monk or Plague Doctor) gives a new card.
+    when: { expansion: orleans-the-plague-2023 }
+  - id: carpenter
+    title: Carpenter
+    tag: Invasion
+    text: >
+      Prosperity: up to 3 Traders or Boatmen move the Carpenter by Road or Waterway; in a town of your Structure
+      card, build it with a Trading Station on a Goods tile next to that town.
+    when: { expansion: orleans-invasion-2015 }

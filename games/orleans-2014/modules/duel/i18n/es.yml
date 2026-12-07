@@ -1,0 +1,21 @@
+steps:
+  duel-board:
+    title: Tablero del Duelo
+    text: >
+      Usad solo el tablero grande: guardad el tablero de buenas obras y las losetas de Reloj de arena. Colocad el
+      tablero de escenario del Duelo (16 eventos, 4 objetivos, 4 buenas obras) con un cubo neutral en el evento 1 y una
+      loseta de Ciudadano en cada buena obra, y el tablero Casa burguesa compartido. Cada jugador toma 4 cubos neutrales
+      para marcar sus objetivos; el amarillo y el verde coinciden con los colores impresos.
+  duel-technology:
+    title: Losetas de Tecnología
+    text: Solo se usan 8 losetas de Tecnología, junto al marcador de Artesanos.
+  duel-place-tiles:
+    title: Selección de losetas de Lugar
+    text: >
+      Elegid las 20 losetas de Lugar de la partida: el jugador inicial toma 5 de categoría I, el otro 5 de I y 5 de II,
+      y luego el jugador inicial 5 de II. El resto vuelve a la caja.
+  duel-merchants:
+    title: Mercaderes
+    text: >
+      Empezando por el jugador inicial, cada uno pone su mercader en la ciudad que quiera (no necesariamente Orléans).
+      No se ponen losetas de Ciudadano en el tablero grande.

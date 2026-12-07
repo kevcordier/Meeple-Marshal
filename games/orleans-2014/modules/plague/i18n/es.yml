@@ -1,0 +1,29 @@
+steps:
+  plague-deeds:
+    title: Buenas obras de La Peste
+    text: >
+      Usad el tablero de buenas obras de La Peste en lugar del del juego base. Con 2 y 3 jugadores, solo se usan las
+      obras de la zona superior.
+  plague-hour-glass:
+    title: Losetas de Reloj de arena de La Peste
+    text: >
+      Usad las 26 losetas de Reloj de arena de La Peste en lugar de las del juego base. Apartad Brote y Victoria sobre
+      la peste, separad las demás por letra (A a D) y barajad cada letra. Apilad 18 boca abajo: Victoria sobre la peste
+      abajo, luego 4 losetas D, 4 C, 4 B, 4 A y Brote arriba.
+  plague-cards:
+    title: Cadáveres, Indulgencias y cartas de Peste
+    text: >
+      Dejad las fichas de Cadáver a mano. Dad a cada jugador al azar 1 carta de Indulgencia con reverso A y 1 con
+      reverso B, boca abajo y en secreto; las demás cartas A y B vuelven a la caja. Barajad las cartas C en un mazo boca
+      abajo y poned 2 boca arriba al lado. Barajad las cartas de Peste y revelad 3; el resto vuelve a la caja.
+  plague-place-tiles:
+    title: Losetas de Lugar
+    text: >
+      Sacristía, Torre de pólvora y Mesón no se usan nunca. Añadid las 3 nuevas losetas de Lugar. Con solo las
+      losetas del juego base, colocadlas todas por categoría; con más losetas, colocad 10 al azar de cada categoría (12
+      con 5 jugadores).
+  plague-infirmary:
+    title: Enfermería y Médico de la peste
+    text: >
+      Cada jugador une una loseta de Lugar Enfermería de su color a su tablero y aparta su Médico de la peste: llega con
+      el Brote, en la ronda 1.

@@ -1,0 +1,28 @@
+steps:
+  vierzon-boards:
+    title: Spielpläne
+    text: >
+      Lege den großen Spielplan und den Szenarioplan Hauptstadt Vierzon aus (14 Ereignisse, 5 Ziele, 2 segensreiche
+      Werke), mit einem neutralen Würfel als Rundenzähler auf Ereignis 1. Halte die übrigen neutralen Würfel für die
+      Ziele bereit. Plan der segensreichen Werke und Stundenglaskarten werden nicht verwendet.
+  vierzon-player:
+    title: Dein Material
+    text: >
+      Nimm einen Beutel, ein Spielertableau und das Material einer Farbe. Stelle deine 4 Gefolgsleute auf den Markt,
+      einen Würfel auf das erste Feld jeder Leiste und deine Händlerfigur nach Orléans. Nimm die Ortskarte Marktstand,
+      ab Spielbeginn nutzbar. Du beginnst ohne Münzen.
+  vierzon-goods:
+    title: Warenplättchen
+    text: >
+      Ziehe 40 zufällige Warenplättchen verdeckt; die übrigen verlassen das Spiel. Lege je eines auf jeden Land- und
+      Wasserweg, der nach Orléans, Blois, Tours, Loches, Montrichard, Vierzon, Bourges und Sancerre führt (nie auf mit
+      3 oder 4 markierte Felder), decke sie auf und sortiere den Rest auf den Warenmarkt.
+  vierzon-citizens:
+    title: Bürgerplättchen
+    text: "Lege 7 Bürgerplättchen auf ihre Felder: 5 auf den Spielplan und 2 auf die segensreichen Werke des Szenarioplans."
+  vierzon-place-tiles:
+    title: Ortskarten
+    text: Mische die Kategorien I und II getrennt und lege je 5 zufällige Karten aus; der Rest kommt in die Schachtel.
+  vierzon-characters:
+    title: Personen- und Technikplättchen
+    text: Lege je 4 neutrale Personenplättchen jeder Art auf ihre Gebäude und 4 Technikplättchen neben die Handwerkerleiste.

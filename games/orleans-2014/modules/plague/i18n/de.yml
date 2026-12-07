@@ -1,0 +1,30 @@
+steps:
+  plague-deeds:
+    title: Segensreiche Werke der Pest
+    text: >
+      Verwendet den Plan der segensreichen Werke aus Die Pest statt des alten. Zu zweit und zu dritt werden nur die
+      Werke im oberen Bereich verwendet.
+  plague-hour-glass:
+    title: Stundenglaskarten der Pest
+    text: >
+      Verwendet die 26 Stundenglaskarten aus Die Pest statt der des Grundspiels. Legt Ausbruch und Sieg über die Pest
+      beiseite, sortiert die übrigen nach Buchstaben (A bis D) und mischt jeden Buchstaben. Stapelt 18 verdeckt: Sieg
+      über die Pest unten, darauf 4 Karten D, 4 C, 4 B, 4 A und Ausbruch obenauf.
+  plague-cards:
+    title: Leichen, Ablass- und Pestkarten
+    text: >
+      Legt die Leichenplättchen griffbereit. Gebt jeder Person zufällig 1 Ablasskarte mit A-Rückseite und 1 mit
+      B-Rückseite, verdeckt und geheim; die übrigen A- und B-Karten kommen in die Schachtel. Mischt die C-Karten zu
+      einem verdeckten Stapel und legt 2 offen daneben. Mischt die Pestkarten und deckt 3 auf; der Rest kommt in die
+      Schachtel.
+  plague-place-tiles:
+    title: Ortskarten
+    text: >
+      Sakristei, Pulverturm und Brasserie werden nie verwendet. Nehmt die 3 neuen Ortskarten dazu. Mit nur den Karten
+      des Grundspiels legt ihr alle nach Kategorie aus; mit mehr Karten legt ihr je 10 zufällige Karten jeder Kategorie
+      aus (12 zu fünft).
+  plague-infirmary:
+    title: Siechenhaus und Pestdoktor
+    text: >
+      Jede Person legt eine Ortskarte Siechenhaus ihrer Farbe an ihr Tableau und stellt ihren Pestdoktor beiseite: Er
+      kommt mit dem Ausbruch in Runde 1 ins Spiel.

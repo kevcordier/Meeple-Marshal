@@ -1,0 +1,9 @@
+steps:
+  - id: new-hour-glass
+    title: New Hour Glass tiles
+    text: >
+      Use the 34 new Hour Glass tiles instead of the base ones. Set the 2 Silentium tiles aside, sort the others by
+      the letter on their back (A to D) and shuffle each letter. Build a stack of 18 face down: a Silentium at the
+      bottom, then 4 tiles of D, 4 of C, 4 of B, 4 of A, and the second Silentium on top. Variant: put the Peasant
+      Uprising tile at the bottom instead of a Silentium.
+    after: hour-glass

@@ -1,0 +1,6 @@
+steps:
+  intrigue-board:
+    title: Tablero de Intriga
+    text: >
+      Usad el tablero de Intriga en lugar del tablero de buenas obras del juego base. Con 2 y 3 jugadores, cubrid la
+      casilla de más a la derecha de cada personaje malvado; con 2 jugadores, el Incendiario y el Espía no se usan.

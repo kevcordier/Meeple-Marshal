@@ -1,0 +1,295 @@
+name: Orléans
+description: >
+  La France médiévale : piochez des partisans dans votre sac, placez-les sur les lieux de votre plateau pour
+  recruter de nouveaux partisans, parcourez le pays en ramassant des marchandises, bâtissez des comptoirs et
+  contribuez aux bonnes œuvres de la ville, tandis que les événements du sablier vous éprouvent à chaque manche.
+  De Reiner Stockhausen (dlp games, 2014).
+expansions:
+  orleans-invasion-2015: "Orléans : Invasion"
+  orleans-trade-intrigue-2016: "Orléans : Commerce & Intrigue"
+  orleans-the-plague-2023: "Orléans : La Peste"
+setup:
+  pools:
+    scenarios:
+      standard: { name: Partie standard, description: "Le jeu de base d'Orléans, sans scénario." }
+      prosperity: { name: Prospérité, description: "Compétitif, 16 manches : un Charpentier construit des Édifices qui rapportent des points de victoire." }
+      invasion-coop: { name: Invasion, description: "Coopératif : remplissez les objectifs communs et personnels avant l'invasion." }
+    scenarios-duo:
+      standard: { name: Partie standard, description: "Le jeu de base d'Orléans, sans scénario." }
+      prosperity: { name: Prospérité, description: "Compétitif, 16 manches : un Charpentier construit des Édifices qui rapportent des points de victoire." }
+      invasion-coop: { name: Invasion, description: "Coopératif : remplissez les objectifs communs et personnels avant l'invasion." }
+      duel: { name: Le Duel, description: "Course : soyez le premier à remplir 4 objectifs." }
+    solo-scenarios:
+      dignitary: { name: Le Dignitaire, description: "Difficulté I-II : réunissez 8 tuiles Citoyen en 16 manches." }
+      capital-vierzon: { name: Vierzon capitale, description: "Difficulté II-III : remplissez 5 objectifs pour Vierzon en 14 manches." }
+      travelling-salesman: { name: Le Colporteur, description: "Difficulté II-III : livrez des marchandises dans 5 villes en 15 manches." }
+    orders-choice:
+      no-orders: { name: Sans les Commandes }
+      orders: { name: Avec les Commandes, description: "Livrez des marchandises dans des villes contre des points de victoire." }
+    new-events-choice:
+      no-new-events: { name: Tuiles Sablier de base }
+      new-events: { name: Avec les Nouveaux événements, description: "34 nouvelles tuiles Sablier en 4 étapes (A à D)." }
+    new-deeds-choice:
+      no-new-deeds: { name: Bonnes œuvres de base }
+      new-deeds: { name: Avec les Nouvelles bonnes œuvres, description: "Un nouveau plateau de bonnes œuvres aux récompenses inédites." }
+    intrigue-choice:
+      no-intrigue: { name: Sans l'Intrigue }
+      intrigue: { name: Avec l'Intrigue, description: "Des personnages malfaisants qui nuisent à vos adversaires." }
+    plague-choice:
+      no-plague: { name: Sans La Peste }
+      plague: { name: Avec La Peste, description: "Des jetons Cadavre encombrent votre sac ; cartes Peste, cartes Indulgence et Médecin de peste." }
+  steps:
+    solo-without-invasion:
+      title: Partie en solo
+      text: >
+        Le jeu de base n'a pas de mode solo. Les trois scénarios solo (Le Dignitaire, Vierzon capitale, Le
+        Colporteur) sont fournis avec l'extension Invasion.
+    solo-scenario:
+      title: Scénario solo
+      text: >
+        Choisissez un scénario solo. Chacun se joue en un nombre fixe de manches, avec des événements imprimés au
+        lieu des tuiles Sablier ; vous gagnez si vous atteignez son but à temps.
+    scenario:
+      title: Scénario (Invasion)
+      text: Jouez une partie standard ou l'un des scénarios multijoueurs de l'extension Invasion.
+    scenario-duo:
+      title: Scénario (Invasion)
+      text: Jouez une partie standard ou l'un des scénarios de l'extension Invasion, dont le Duel à 2 joueurs.
+    orders-choice:
+      title: Commandes (Commerce & Intrigue)
+      text: Les modules de Commerce & Intrigue se combinent librement. Ajoutez les Commandes ou non.
+    new-events-choice:
+      title: Nouveaux événements (Commerce & Intrigue)
+      text: Remplacez les tuiles Sablier de base par les nouveaux événements, ou non. À ne pas combiner avec La Peste, qui apporte ses propres tuiles Sablier.
+    new-deeds-choice:
+      title: Nouvelles bonnes œuvres (Commerce & Intrigue)
+      text: Remplacez le plateau des bonnes œuvres de base par le nouveau, ou non.
+    intrigue-choice:
+      title: Intrigue (Commerce & Intrigue)
+      text: Jouez avec le plateau Intrigue, ou non.
+    plague-choice:
+      title: La Peste
+      text: Jouez avec La Peste, ou non. Elle remplace les tuiles Sablier et le plateau des bonnes œuvres.
+    boards:
+      title: Plateaux
+      text: >
+        Disposez le grand plateau (lieux et paysage) et le plateau des bonnes œuvres. Empilez les tuiles
+        Technologie sur leur emplacement du grand plateau et gardez les pièces à portée de main.
+    hour-glass:
+      title: Tuiles Sablier
+      text: >
+        Mettez de côté la tuile de départ Pèlerinage, plus claire. Triez les 17 autres tuiles Sablier selon la
+        lettre de leur dos et mélangez chaque lettre séparément. Empilez-les face cachée sur l'emplacement du
+        sablier : C en dessous, puis B, puis A, et le Pèlerinage au sommet.
+    character-tiles:
+      title: Tuiles Personnage
+      text: >
+        Triez les tuiles Personnage neutres (sans marque de couleur) par métier et posez chaque pile sur son
+        bâtiment du plateau : Paysans, Bateliers, Artisans, Marchands, Érudits, Chevaliers et Moines.
+    remove-tiles-4:
+      title: Moins de tuiles à 4 joueurs
+      text: >
+        Retirez du jeu 2 tuiles de chaque Paysan, Batelier, Artisan et Marchand, 3 de chaque Chevalier, Érudit et
+        Moine, et 4 tuiles Technologie.
+    remove-tiles-3:
+      title: Moins de tuiles à 3 joueurs
+      text: >
+        Retirez du jeu 4 tuiles de chaque Paysan, Batelier, Artisan et Marchand, 6 de chaque Chevalier, Érudit et
+        Moine, 4 tuiles Technologie et 6 tuiles Marchandise au hasard.
+    remove-tiles-2:
+      title: Moins de tuiles à 2 joueurs
+      text: >
+        Retirez du jeu 6 tuiles de chaque Paysan, Batelier, Artisan et Marchand, 9 de chaque Chevalier, Érudit et
+        Moine, 4 tuiles Technologie et 12 tuiles Marchandise au hasard.
+    tracks:
+      title: Pistes
+      text: >
+        Chaque joueur place un de ses cubes sur la première case de chaque piste de Personnage et de la piste de
+        Développement.
+    citizens:
+      title: Tuiles Citoyen
+      text: >
+        Posez 13 tuiles Citoyen sur les cases prévues des pistes et des bonnes œuvres. La 14e attend à côté du
+        plateau : en fin de partie, elle revient au joueur qui a le plus de comptoirs.
+    goods:
+      title: Tuiles Marchandise
+      text: >
+        Mélangez les tuiles Marchandise face cachée, posez-en une sur chaque case de route et de voie navigable,
+        puis retournez-les. Triez le reste face visible sur le marché aux marchandises, à gauche du plateau.
+    goods-empty-spaces:
+      title: Cases de marchandises vides
+      text: "Laissez vides les cases marquées 4 à 3 joueurs, et celles marquées 3 et 4 à 2 joueurs."
+    place-tiles:
+      title: Tuiles Lieu
+      text: >
+        Triez les tuiles Lieu selon le chiffre romain de leur dos (I et II) en deux piles face visible à côté du
+        plateau. Les joueurs peuvent les consulter à tout moment.
+    place-tiles-expansions:
+      title: Davantage de tuiles Lieu
+      text: >
+        Avec les tuiles Lieu des extensions, mélangez chaque catégorie (I et II) séparément et n'utilisez que 13
+        tuiles au hasard de chacune (toutes celles de la catégorie II s'il y en a moins).
+    player-components:
+      title: Matériel des joueurs
+      text: >
+        Chaque joueur prend un sac de partisans, 5 pièces et, dans sa couleur, un plateau individuel, 7 cubes, un
+        marchand et 10 comptoirs. Placez vos 4 partisans (Paysan, Batelier, Artisan, Marchand) sur le marché de
+        votre plateau et votre marchand à Orléans. Les partisans des couleurs inutilisées retournent dans la boîte.
+    start-player:
+      title: Premier joueur
+      text: Le joueur le plus jeune prend le jeton Premier joueur.
+score:
+  categories:
+    coins: { label: Pièces, hint: "1 PV par pièce" }
+    brocade: { label: Brocart, hint: "Nombre de tuiles Brocart : 5 PV chacune" }
+    wool: { label: Laine, hint: "Nombre de tuiles Laine : 4 PV chacune" }
+    wine: { label: Vin, hint: "Nombre de tuiles Vin : 3 PV chacune" }
+    cheese: { label: Fromage, hint: "Nombre de tuiles Fromage : 2 PV chacune" }
+    grain: { label: Céréales, hint: "Nombre de tuiles Céréales : 1 PV chacune" }
+    development:
+      label: Comptoirs et Citoyens
+      hint: "(Comptoirs bâtis + tuiles Citoyen) x votre niveau de Développement. Le 14e Citoyen va d'abord au joueur qui a le plus de comptoirs (personne en cas d'égalité)."
+    structures: { label: Édifices, hint: "Prospérité : PV de vos cartes Édifice achevées" }
+    depot: { label: Entrepôt, hint: "Tuile Lieu Entrepôt : nombre de séries complètes des 5 marchandises, 5 PV chacune" }
+    orders: { label: Commandes, hint: "PV imprimés sur vos cartes Commande remplies" }
+    merchant-house: { label: Maison de commerce, hint: "Tuile Lieu Maison de commerce : nombre de types de marchandises dont vous avez le plus, 4 PV chacun" }
+    indulgences: { label: Cartes Indulgence, hint: "PV des cartes Indulgence que vous avez remplies" }
+    corpses: { label: Cadavres, hint: "Jetons Cadavre sur votre marché et dans votre sac : -1 PV chacun" }
+  tiebreakRule: >
+    Le joueur à égalité le plus avancé sur la **piste de Développement** l'emporte. En cas de nouvelle égalité, ils
+    se partagent la victoire.
+play:
+  turn:
+    hour-glass:
+      title: 1. Sablier
+      text: >
+        Le premier joueur révèle la tuile Sablier du dessus : elle fixe l'événement de la manche, résolu en phase 6
+        (le Pèlerinage s'applique pendant les actions). La partie s'arrête après la manche de la 18e tuile.
+    scenario-event:
+      title: 1. Événement du scénario
+      text: "Avancez le compteur de manches du plateau de scénario : son événement s'applique à cette manche. Les scénarios n'ont pas de recensement."
+    census:
+      title: 2. Recensement
+      text: >
+        Le plus avancé sur la piste des Paysans : +1 pièce. Le dernier : -1 pièce (pas à 2 joueurs). Personne en
+        cas d'égalité.
+    followers:
+      title: 3. Partisans
+      text: >
+        Piochez dans votre sac jusqu'au nombre indiqué par votre piste des Chevaliers (4 au départ) et posez-les sur
+        votre marché, dans la limite de la place. Pour chaque tuile que vous renoncez à piocher, vous pouvez ramener
+        une tuile d'une case action sur votre marché.
+    planning:
+      title: 4. Planification
+      text: >
+        Tous en même temps, déplacez des partisans de votre marché vers des cases action. Un lieu est activé quand
+        toutes ses cases sont remplies, éventuellement sur plusieurs manches. Le Moine remplace n'importe qui ; rien
+        ne remplace un Moine.
+    actions:
+      title: 5. Actions
+      text: >
+        À partir du premier joueur, dans le sens horaire : effectuez une action activée, ou passez pour la manche.
+        Après une action, ses partisans retournent dans votre sac (les tuiles Technologie restent).
+    event:
+      title: 6. Événement
+      text: Résolvez l'événement de la manche pour tous. Qui ne peut pas payer subit la torture.
+    start-player:
+      title: 7. Premier joueur
+      text: Le jeton Premier joueur passe à gauche.
+    corpses:
+      title: Cadavres (La Peste)
+      text: >
+        À la fin de la phase 6, chacun ajoute à son sac les jetons Cadavre indiqués par l'événement. Vous pouvez
+        ensuite remettre tous les Cadavres de votre marché dans votre sac (tous ou aucun). Avant de piocher, avec 6
+        Cadavres ou plus sur votre marché, vous pouvez les ramener à 5.
+  actions:
+    farm-house:
+      title: Ferme
+      tag: Plateau
+      text: Prenez un Paysan, avancez sur la piste des Paysans et prenez la marchandise indiquée.
+    village:
+      title: Village
+      tag: Plateau
+      text: >
+        Prenez un Batelier (piste : des pièces), un Artisan (piste : une tuile Technologie) ou un Marchand (piste :
+        une tuile Lieu, de catégorie I seulement la première fois).
+    university:
+      title: Université
+      tag: Plateau
+      text: Prenez un Érudit, avancez sur la piste des Érudits et gagnez les points de Développement indiqués.
+    castle:
+      title: Château
+      tag: Plateau
+      text: "Prenez un Chevalier et avancez sur la piste des Chevaliers : vous piochez davantage de partisans à chaque manche (jusqu'à 7)."
+    monastery:
+      title: Monastère
+      tag: Plateau
+      text: Prenez un Moine, joker pour n'importe quelle tuile Personnage (pas pour les bonnes œuvres).
+    ship-wagon:
+      title: Navire / Chariot
+      tag: Plateau
+      text: Déplacez votre marchand vers une ville voisine par voie navigable (Navire) ou par route (Chariot), en prenant une marchandise au passage.
+    guildhall:
+      title: Maison de guilde
+      tag: Plateau
+      text: Bâtissez un comptoir dans la ville de votre marchand si elle n'en a pas encore (à Orléans, un par joueur).
+    scriptorium:
+      title: Scriptorium
+      tag: Plateau
+      text: Gagnez 1 point de Développement.
+    town-hall:
+      title: Hôtel de ville
+      tag: Plateau
+      text: >
+        Déplacez les 1 ou 2 tuiles de votre Hôtel de ville vers des cases correspondantes des bonnes œuvres et
+        prenez la récompense indiquée ; achever une œuvre rapporte sa tuile Citoyen. Jamais vos partisans de
+        couleur, pas de jokers.
+    technology:
+      title: Tuiles Technologie
+      tag: Règle
+      text: >
+        Une tuile Technologie remplace définitivement une tuile Personnage sur une case action. La première doit
+        remplacer un Paysan ; jamais un Moine, jamais sur un lieu à une seule case, au plus une par lieu.
+    torture:
+      title: Torture
+      tag: Règle
+      text: >
+        Chaque pièce que vous ne pouvez pas payer coûte un élément : un comptoir, un partisan tiré au hasard (pas vos
+        partisans de couleur), un point de Développement, une marchandise, une tuile Lieu ou une tuile Technologie.
+    development:
+      title: Piste de Développement
+      tag: Règle
+      text: >
+        Passer une case pièces rapporte ces pièces ; le premier à atteindre une case Citoyen la prend. Votre niveau
+        de Développement fixe le Revenu, l'Hôpital et la valeur finale de vos comptoirs et Citoyens.
+    orders:
+      title: Commandes
+      tag: Commerce & Intrigue
+      text: >
+        Après une de vos actions, si votre marchand est dans la ville d'une Commande, payez ses marchandises (hors
+        jeu) et prenez la carte. Vous devez ensuite passer pour la manche.
+    intrigue:
+      title: Intrigue
+      tag: Commerce & Intrigue
+      text: >
+        Envoyez des partisans aux personnages malfaisants via l'Hôtel de ville, comme pour les bonnes œuvres. Un
+        joueur visé peut offrir un pot-de-vin en pièces ou marchandises pour échapper à l'effet.
+    plague-doctor:
+      title: Médecin de peste
+      tag: La Peste
+      text: >
+        À partir de la manche 2, un joker qui remplace n'importe quel Personnage, même un Moine, en plus des tuiles
+        piochées. Après son action, il retourne à votre Infirmerie. Jamais sur une bonne œuvre.
+    indulgence:
+      title: Cartes Indulgence
+      tag: La Peste
+      text: >
+        Révélez une carte au moment où vous remplissez activement sa condition : remettez tous les Cadavres de votre
+        marché dans la réserve. L'Infirmerie (Moine ou Médecin de peste) donne une nouvelle carte.
+    carpenter:
+      title: Charpentier
+      tag: Invasion
+      text: >
+        Prospérité : jusqu'à 3 Marchands ou Bateliers déplacent le Charpentier par route ou voie navigable ; dans
+        une ville de votre carte Édifice, construisez-le avec un comptoir sur une tuile Marchandise voisine de cette
+        ville.

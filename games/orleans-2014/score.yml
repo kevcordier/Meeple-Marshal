@@ -1,0 +1,21 @@
+# Final scoring of the base game, plus the extra sources of points of the expansions.
+categories:
+  - { id: coins, label: Coins, hint: "1 VP per coin" }
+  - { id: brocade, label: Brocade, multiplier: 5, hint: "Number of Brocade tiles: 5 VP each" }
+  - { id: wool, label: Wool, multiplier: 4, hint: "Number of Wool tiles: 4 VP each" }
+  - { id: wine, label: Wine, multiplier: 3, hint: "Number of Wine tiles: 3 VP each" }
+  - { id: cheese, label: Cheese, multiplier: 2, hint: "Number of Cheese tiles: 2 VP each" }
+  - { id: grain, label: Grain, hint: "Number of Grain tiles: 1 VP each" }
+  - id: development
+    label: Trading Stations and Citizens
+    hint: "(Trading Stations built + Citizen tiles) x your Development Status. The 14th Citizen goes first to the player with the most Trading Stations (none on a tie)."
+  - { id: structures, label: Structures, expansion: orleans-invasion-2015, hint: "Prosperity: VP of your completed Structure cards" }
+  - { id: depot, label: Depot, expansion: orleans-invasion-2015, multiplier: 5, hint: "Depot Place tile: number of complete sets of the 5 goods, 5 VP each" }
+  - { id: orders, label: Orders, expansion: orleans-trade-intrigue-2016, hint: "VP printed on your fulfilled Order cards" }
+  - { id: merchant-house, label: Merchant House, expansion: orleans-trade-intrigue-2016, multiplier: 4, hint: "Merchant House Place tile: number of goods types you have the most of, 4 VP each" }
+  - { id: indulgences, label: Indulgence cards, expansion: orleans-the-plague-2023, hint: "VP of the Indulgence cards you fulfilled" }
+  - { id: corpses, label: Corpses, expansion: orleans-the-plague-2023, multiplier: -1, hint: "Corpse tokens on your Market and in your bag: -1 VP each" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player further ahead on the **Development track** wins. If still tied, they share the victory.
+lowestWins: false

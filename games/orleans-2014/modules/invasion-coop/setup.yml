@@ -1,0 +1,43 @@
+# Invasion (Invasion): cooperative scenario for 2-5 players.
+steps:
+  - id: city-board
+    title: City Defense board
+    text: >
+      Put the two-part City Defense board beside the game board, and put the base Hour Glass tiles and Beneficial
+      Deeds board back in the box. Each player takes a Support action board.
+    after: boards
+  - id: coop-events
+    title: Cooperative events
+    text: >
+      Shuffle the new A and B Hour Glass tiles separately and draw, unseen, 9 A and 8 B at 2-3 players, or 8 A and
+      7 B at 4-5 players. Stack them face down: the Invasion tile (C) at the bottom, the B tiles on it, the A tiles
+      on top. Tiles marked as extra mean may be left out for an easier game.
+    after: hour-glass
+  - id: coop-citizens
+    title: Citizen tiles
+    text: >
+      Put a Citizen tile on each marked space of the game board except the one for the most Trading Stations, one on
+      each Achievement of the City board, one next to the Grain, Cheese and Wine supply spaces, one above the last
+      space of the Farmers track, and one on Le Blanc.
+    after: citizens
+  - id: coop-special-buildings
+    title: Special buildings
+    text: >
+      Put a Special Building tile on each outer town of the map (the towns with paths leading off the board).
+      At 3 players, put a Trading Station of an unused colour as a Fortified Tower on La Châtre, Briare and Tours;
+      at 2 players also on Étampes, Montargis, Saint-Amand-Montrond and Chinon.
+    after: goods
+  - id: coop-place-tiles
+    title: Place tiles
+    text: >
+      Use only these Place tiles, in their categories I and II: Black Market, Cellar, Cheese Factory, Gunpowder
+      Tower, Hayrick, Herb Garden, Horse Wagon, Laboratory, Library, Market Stand, Pharmacy, School, Shipping Line,
+      Stage Coach, Tailor Shop, Tavern, Vineyard, Well, Windmill, Winery, Wool Manufacturer.
+    after: place-tiles
+  - id: coop-characters
+    title: Character cards
+    text: >
+      Shuffle the 9 Character cards and deal one face up to each player: it shows their personal objective. The
+      Councilman also takes the Assembly Hall board. Easier: pick among Councilman, Fisherman, General, Innkeeper
+      and Librarian; harder: Estate Manager, Mayor, Merchant and Scholar.
+    after: player-components

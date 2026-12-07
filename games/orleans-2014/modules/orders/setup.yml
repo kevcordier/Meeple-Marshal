@@ -1,0 +1,5 @@
+steps:
+  - id: order-cards
+    title: Order cards
+    text: Shuffle the Order cards into a face-down pile beside the board and turn the top 5 face up in a row.
+    after: goods

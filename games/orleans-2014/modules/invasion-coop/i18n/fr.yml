@@ -1,0 +1,36 @@
+steps:
+  city-board:
+    title: Plateau Défense de la ville
+    text: >
+      Posez le plateau Défense de la ville en deux parties à côté du plateau, et rangez les tuiles Sablier et le
+      plateau des bonnes œuvres de base. Chaque joueur prend un plateau d'actions Soutien.
+  coop-events:
+    title: Événements coopératifs
+    text: >
+      Mélangez séparément les nouvelles tuiles Sablier A et B et tirez-en sans les regarder 9 A et 8 B à 2-3 joueurs,
+      ou 8 A et 7 B à 4-5 joueurs. Empilez-les face cachée : la tuile Invasion (C) en dessous, les B dessus, les A au
+      sommet. Les tuiles marquées comme particulièrement dures peuvent être retirées pour une partie plus facile.
+  coop-citizens:
+    title: Tuiles Citoyen
+    text: >
+      Posez une tuile Citoyen sur chaque case prévue du plateau sauf celle du plus grand nombre de comptoirs, une sur
+      chaque Réalisation du plateau Ville, une à côté des réserves de céréales, fromage et vin, une au-dessus de la
+      dernière case de la piste des Paysans et une sur Le Blanc.
+  coop-special-buildings:
+    title: Bâtiments spéciaux
+    text: >
+      Posez une tuile Bâtiment spécial sur chaque ville extérieure de la carte (celles d'où partent des chemins vers
+      l'extérieur). À 3 joueurs, posez un comptoir d'une couleur inutilisée comme tour fortifiée sur La Châtre, Briare
+      et Tours ; à 2 joueurs, aussi sur Étampes, Montargis, Saint-Amand-Montrond et Chinon.
+  coop-place-tiles:
+    title: Tuiles Lieu
+    text: >
+      N'utilisez que ces tuiles Lieu, dans leurs catégories I et II : Marché noir, Cellier, Fromagerie, Tour à poudre,
+      Meule de foin, Jardin d'herbes, Charrette, Laboratoire, Bibliothèque, Étal, Pharmacie, École, Compagnie
+      maritime, Diligence, Atelier de tailleur, Taverne, Vignoble, Puits, Moulin, Cave à vin, Manufacture de laine.
+  coop-characters:
+    title: Cartes Personnage
+    text: >
+      Mélangez les 9 cartes Personnage et donnez-en une face visible à chaque joueur : elle indique son objectif
+      personnel. Le Conseiller prend aussi le plateau Salle d'assemblée. Plus facile : choisissez parmi Conseiller,
+      Pêcheur, Général, Aubergiste et Bibliothécaire ; plus difficile : Intendant, Maire, Négociant et Érudit.

@@ -1,0 +1,36 @@
+steps:
+  city-board:
+    title: Plan Stadtverteidigung
+    text: >
+      Legt den zweiteiligen Plan Stadtverteidigung neben den Spielplan und legt die Stundenglaskarten und den Plan der
+      segensreichen Werke des Grundspiels in die Schachtel. Jede Person nimmt ein Aktionstableau Unterstützung.
+  coop-events:
+    title: Kooperative Ereignisse
+    text: >
+      Mischt die neuen Stundenglaskarten A und B getrennt und zieht ungesehen 9 A und 8 B bei 2-3 Personen oder 8 A und
+      7 B bei 4-5 Personen. Stapelt sie verdeckt: die Karte Invasion (C) unten, darauf die B, obenauf die A. Als
+      besonders gemein markierte Karten dürfen für ein leichteres Spiel aussortiert werden.
+  coop-citizens:
+    title: Bürgerplättchen
+    text: >
+      Legt ein Bürgerplättchen auf jedes markierte Feld des Spielplans außer dem für die meisten Kontore, eines auf
+      jede Errungenschaft des Stadtplans, je eines neben die Vorräte von Getreide, Käse und Wein, eines über das letzte
+      Feld der Bauernleiste und eines auf Le Blanc.
+  coop-special-buildings:
+    title: Sondergebäude
+    text: >
+      Legt ein Sondergebäude auf jede äußere Stadt der Karte (die Städte, von denen Wege aus dem Plan führen). Zu
+      dritt stellt ein Kontor einer unbenutzten Farbe als Wehrturm nach La Châtre, Briare und Tours; zu zweit auch nach
+      Étampes, Montargis, Saint-Amand-Montrond und Chinon.
+  coop-place-tiles:
+    title: Ortskarten
+    text: >
+      Verwendet nur diese Ortskarten, in ihren Kategorien I und II: Schwarzmarkt, Ratskeller, Käserei, Pulverturm,
+      Heuschober, Kräutergarten, Pferdewagen, Laboratorium, Bibliothek, Marktstand, Apotheke, Schule, Reederei,
+      Postkutsche, Schneiderei, Taverne, Weinberg, Brunnen, Windmühle, Winzerei, Wollmanufaktur.
+  coop-characters:
+    title: Charakterkarten
+    text: >
+      Mischt die 9 Charakterkarten und gebt jeder Person eine offen: Sie zeigt ihr persönliches Ziel. Der Ratsherr
+      nimmt zusätzlich den Plan Versammlungssaal. Leichter: Wählt aus Ratsherr, Fischer, General, Wirt und
+      Bibliothekar; schwerer: Gutsverwalter, Bürgermeister, Kaufmann und Gelehrter.

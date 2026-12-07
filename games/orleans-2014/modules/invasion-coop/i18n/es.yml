@@ -1,0 +1,36 @@
+steps:
+  city-board:
+    title: Tablero Defensa de la ciudad
+    text: >
+      Poned el tablero Defensa de la ciudad, en dos partes, junto al tablero, y guardad las losetas de Reloj de arena y
+      el tablero de buenas obras del juego base. Cada jugador toma un tablero de acciones Apoyo.
+  coop-events:
+    title: Eventos cooperativos
+    text: >
+      Barajad por separado las nuevas losetas de Reloj de arena A y B y sacad sin mirar 9 A y 8 B con 2-3 jugadores, u
+      8 A y 7 B con 4-5 jugadores. Apiladlas boca abajo: la loseta Invasión (C) abajo, las B encima y las A arriba. Las
+      losetas marcadas como especialmente duras pueden retirarse para una partida más fácil.
+  coop-citizens:
+    title: Losetas de Ciudadano
+    text: >
+      Poned una loseta de Ciudadano en cada casilla marcada del tablero salvo la de más casas de comercio, una en cada
+      Logro del tablero Ciudad, una junto a las reservas de grano, queso y vino, una sobre la última casilla del
+      marcador de Granjeros y una en Le Blanc.
+  coop-special-buildings:
+    title: Edificios especiales
+    text: >
+      Poned una loseta de Edificio especial en cada ciudad exterior del mapa (aquellas de las que salen caminos hacia
+      fuera). Con 3 jugadores, poned una casa de comercio de un color sin usar como torre fortificada en La Châtre,
+      Briare y Tours; con 2 jugadores, también en Étampes, Montargis, Saint-Amand-Montrond y Chinon.
+  coop-place-tiles:
+    title: Losetas de Lugar
+    text: >
+      Usad solo estas losetas de Lugar, en sus categorías I y II: Mercado negro, Bodega, Quesería, Torre de pólvora,
+      Almiar, Jardín de hierbas, Carreta, Laboratorio, Biblioteca, Puesto de mercado, Farmacia, Escuela, Naviera,
+      Diligencia, Sastrería, Taberna, Viñedo, Pozo, Molino, Lagar, Manufactura de lana.
+  coop-characters:
+    title: Cartas de Personaje
+    text: >
+      Barajad las 9 cartas de Personaje y dad una boca arriba a cada jugador: indica su objetivo personal. El Concejal
+      toma además el tablero Sala de asambleas. Más fácil: elegid entre Concejal, Pescador, General, Posadero y
+      Bibliotecario; más difícil: Administrador, Alcalde, Mercader y Erudito.

@@ -1,0 +1,28 @@
+steps:
+  vierzon-boards:
+    title: Plateaux
+    text: >
+      Disposez le grand plateau et le plateau de scénario Vierzon capitale (14 événements, 5 objectifs, 2 bonnes
+      œuvres), avec un cube neutre sur l'événement 1 comme compteur de manches. Gardez les autres cubes neutres pour
+      marquer les objectifs. Le plateau des bonnes œuvres et les tuiles Sablier ne servent pas.
+  vierzon-player:
+    title: Votre matériel
+    text: >
+      Prenez un sac, un plateau individuel et les pièces d'une couleur. Posez vos 4 partisans sur le marché, un cube
+      sur la première case de chaque piste et votre marchand à Orléans. Prenez la tuile Lieu Étal, utilisable dès le
+      départ. Vous commencez sans pièces.
+  vierzon-goods:
+    title: Tuiles Marchandise
+    text: >
+      Tirez 40 tuiles Marchandise au hasard face cachée ; les autres quittent le jeu. Posez-en une sur chaque route et
+      voie navigable menant à Orléans, Blois, Tours, Loches, Montrichard, Vierzon, Bourges et Sancerre (jamais sur les
+      cases marquées 3 ou 4), retournez-les et triez le reste sur le marché aux marchandises.
+  vierzon-citizens:
+    title: Tuiles Citoyen
+    text: "Posez 7 tuiles Citoyen sur leurs cases : 5 sur le grand plateau et 2 sur les bonnes œuvres du plateau de scénario."
+  vierzon-place-tiles:
+    title: Tuiles Lieu
+    text: Mélangez séparément les catégories I et II et disposez 5 tuiles au hasard de chacune ; le reste retourne dans la boîte.
+  vierzon-characters:
+    title: Tuiles Personnage et Technologie
+    text: Posez 4 tuiles Personnage neutres de chaque type sur leurs bâtiments, et 4 tuiles Technologie à côté de la piste des Artisans.

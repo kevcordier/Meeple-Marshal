@@ -1,0 +1,27 @@
+steps:
+  dignitary-boards:
+    title: Plateaux
+    text: >
+      Disposez le grand plateau, le plateau des bonnes œuvres et le plateau de scénario du Dignitaire, avec un cube
+      neutre sur l'événement 1 comme compteur de manches. Les tuiles Marchandise et Sablier ne servent pas.
+  dignitary-player:
+    title: Votre matériel
+    text: >
+      Prenez un sac, un plateau individuel et les pièces d'une couleur. Posez vos 4 partisans sur le marché, un cube
+      sur la première case de chaque piste et votre marchand à Orléans. Prenez la tuile Lieu Diligence, utilisable dès
+      le départ. Vous commencez sans pièces.
+  dignitary-citizens:
+    title: Tuiles Citoyen
+    text: >
+      Posez une tuile Citoyen à Vendôme, Tours, Vierzon, Sancerre, Argenton-sur-Creuse et Saint-Amand-Montrond : vous
+      la prenez dès que votre marchand y arrive. Posez les 7 autres sur des cases prévues de votre choix (pistes,
+      bonnes œuvres…) : certaines restent vides.
+  dignitary-place-tiles:
+    title: Tuiles Lieu
+    text: >
+      Retirez toutes les tuiles Lieu qui produisent ou demandent des marchandises, plus Entrepôt, Charrette, Sacristie,
+      Vignoble et Taverne. Mélangez séparément les catégories I et II et disposez 5 tuiles au hasard de chacune ; le
+      reste retourne dans la boîte.
+  dignitary-characters:
+    title: Tuiles Personnage et Technologie
+    text: Posez 4 tuiles Personnage neutres de chaque type sur leurs bâtiments, et 6 tuiles Technologie à côté de la piste des Artisans.

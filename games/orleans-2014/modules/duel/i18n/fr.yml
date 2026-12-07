@@ -1,0 +1,21 @@
+steps:
+  duel-board:
+    title: Plateau du Duel
+    text: >
+      Utilisez seulement le grand plateau : rangez le plateau des bonnes œuvres et les tuiles Sablier. Disposez le
+      plateau de scénario du Duel (16 événements, 4 objectifs, 4 bonnes œuvres) avec un cube neutre sur l'événement 1
+      et une tuile Citoyen sur chaque bonne œuvre, ainsi que le plateau Maison bourgeoise partagé. Chaque joueur prend
+      4 cubes neutres pour marquer ses objectifs ; le jaune et le vert correspondent aux couleurs imprimées.
+  duel-technology:
+    title: Tuiles Technologie
+    text: Seules 8 tuiles Technologie sont utilisées, à côté de la piste des Artisans.
+  duel-place-tiles:
+    title: Draft des tuiles Lieu
+    text: >
+      Choisissez les 20 tuiles Lieu de la partie : le premier joueur en prend 5 de catégorie I, l'autre 5 de I et 5 de
+      II, puis le premier joueur 5 de II. Le reste retourne dans la boîte.
+  duel-merchants:
+    title: Marchands
+    text: >
+      En commençant par le premier joueur, chacun pose son marchand dans la ville de son choix (pas forcément
+      Orléans). Aucune tuile Citoyen ne va sur le grand plateau.

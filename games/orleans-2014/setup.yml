@@ -1,0 +1,190 @@
+# Sources: Orléans rulebook (dlp games, 8th printing 2023), Orléans: Invasion rules (2026 printing),
+# Orléans: Trade & Intrigue rules (2016), Orléans: The Plague rules (2023).
+pools:
+  # Invasion scenarios. One pool per player-count bracket (the Duel is 2 players only, the others 2-5).
+  # Each scenario item has a modules/<id>/ folder with its setup changes and rules; "standard" is the base game.
+  scenarios:
+    - { id: standard, name: Standard game, description: "The base game of Orléans, without a scenario." }
+    - { id: prosperity, name: Prosperity, expansion: orleans-invasion-2015, description: "Competitive, 16 rounds: a Carpenter builds Structures worth extra victory points." }
+    - { id: invasion-coop, name: Invasion, expansion: orleans-invasion-2015, description: "Cooperative: complete the common and personal objectives before the invasion." }
+  scenarios-duo:
+    - { id: standard, name: Standard game, description: "The base game of Orléans, without a scenario." }
+    - { id: prosperity, name: Prosperity, expansion: orleans-invasion-2015, description: "Competitive, 16 rounds: a Carpenter builds Structures worth extra victory points." }
+    - { id: invasion-coop, name: Invasion, expansion: orleans-invasion-2015, description: "Cooperative: complete the common and personal objectives before the invasion." }
+    - { id: duel, name: The Duel, expansion: orleans-invasion-2015, description: "Race: be the first to complete 4 objectives." }
+  solo-scenarios:
+    - { id: dignitary, name: The Dignitary, expansion: orleans-invasion-2015, description: "Difficulty I-II: collect 8 Citizen tiles in 16 rounds." }
+    - { id: capital-vierzon, name: Capital Vierzon, expansion: orleans-invasion-2015, description: "Difficulty II-III: complete 5 objectives for Vierzon in 14 rounds." }
+    - { id: travelling-salesman, name: Travelling Salesman, expansion: orleans-invasion-2015, description: "Difficulty II-III: deliver goods to 5 towns in 15 rounds." }
+  # Trade & Intrigue: four modules that can be combined, each a yes/no choice.
+  orders-choice:
+    - { id: no-orders, name: Without Orders, expansion: orleans-trade-intrigue-2016 }
+    - { id: orders, name: With Orders, expansion: orleans-trade-intrigue-2016, description: "Deliver goods to towns for victory points." }
+  new-events-choice:
+    - { id: no-new-events, name: Base Hour Glass tiles, expansion: orleans-trade-intrigue-2016 }
+    - { id: new-events, name: With the New Events, expansion: orleans-trade-intrigue-2016, description: "34 new Hour Glass tiles in 4 stages (A to D)." }
+  new-deeds-choice:
+    - { id: no-new-deeds, name: Base Beneficial Deeds, expansion: orleans-trade-intrigue-2016 }
+    - { id: new-deeds, name: With the New Beneficial Deeds, expansion: orleans-trade-intrigue-2016, description: "A new Beneficial Deeds board with new rewards." }
+  intrigue-choice:
+    - { id: no-intrigue, name: Without Intrigue, expansion: orleans-trade-intrigue-2016 }
+    - { id: intrigue, name: With Intrigue, expansion: orleans-trade-intrigue-2016, description: "Nefarious characters that harm your opponents." }
+  plague-choice:
+    - { id: no-plague, name: Without The Plague, expansion: orleans-the-plague-2023 }
+    - { id: plague, name: With The Plague, expansion: orleans-the-plague-2023, description: "Corpse tokens clog your bag; Plague cards, Indulgence cards and the Plague Doctor." }
+
+steps:
+  # --- Choices (modules) first, so that their steps can be grafted after the game steps below ---
+  - id: solo-without-invasion
+    title: Solo play
+    text: >
+      The base game has no solo mode. The three solo scenarios (The Dignitary, Capital Vierzon, Travelling
+      Salesman) come with the Invasion expansion.
+    when: { players: { max: 1 }, withoutExpansion: orleans-invasion-2015 }
+
+  - id: solo-scenario
+    title: Solo scenario
+    text: >
+      Pick a solo scenario. Each one is played over a fixed number of rounds with printed events instead of Hour
+      Glass tiles; win by meeting its goal in time.
+    choose: { pool: solo-scenarios, count: 1 }
+    when: { players: { max: 1 }, expansion: orleans-invasion-2015 }
+
+  - id: scenario
+    title: Scenario (Invasion)
+    text: Play a standard game, or one of the multiplayer scenarios of the Invasion expansion.
+    choose: { pool: scenarios, count: 1 }
+    when: { players: { min: 3 }, expansion: orleans-invasion-2015 }
+
+  - id: scenario-duo
+    title: Scenario (Invasion)
+    text: Play a standard game, or one of the scenarios of the Invasion expansion, including the 2-player Duel.
+    choose: { pool: scenarios-duo, count: 1 }
+    when: { players: { min: 2, max: 2 }, expansion: orleans-invasion-2015 }
+
+  - id: orders-choice
+    title: Orders (Trade & Intrigue)
+    text: Trade & Intrigue modules can be combined freely. Add the Orders or not.
+    choose: { pool: orders-choice, count: 1 }
+    when: { players: { min: 2 }, expansion: orleans-trade-intrigue-2016 }
+
+  - id: new-events-choice
+    title: New Events (Trade & Intrigue)
+    text: Replace the base Hour Glass tiles with the new events, or not. Do not combine with The Plague, which brings its own Hour Glass tiles.
+    choose: { pool: new-events-choice, count: 1 }
+    when: { players: { min: 2 }, expansion: orleans-trade-intrigue-2016 }
+
+  - id: new-deeds-choice
+    title: New Beneficial Deeds (Trade & Intrigue)
+    text: Replace the base Beneficial Deeds board with the new one, or not.
+    choose: { pool: new-deeds-choice, count: 1 }
+    when: { players: { min: 2 }, expansion: orleans-trade-intrigue-2016 }
+
+  - id: intrigue-choice
+    title: Intrigue (Trade & Intrigue)
+    text: Play with the Intrigue board, or not.
+    choose: { pool: intrigue-choice, count: 1 }
+    when: { players: { min: 2 }, expansion: orleans-trade-intrigue-2016 }
+
+  - id: plague-choice
+    title: The Plague
+    text: Play with The Plague, or not. It replaces the Hour Glass tiles and the Beneficial Deeds board.
+    choose: { pool: plague-choice, count: 1 }
+    when: { players: { min: 2 }, expansion: orleans-the-plague-2023 }
+
+  # --- Base game ---
+  - id: boards
+    title: Game boards
+    text: >
+      Lay out the large game board (places and landscape) and the Beneficial Deeds board. Stack the Technology
+      tiles on their space of the large board and keep the coins within reach.
+    when: { players: { min: 2 } }
+
+  - id: hour-glass
+    title: Hour Glass tiles
+    text: >
+      Set the lighter Pilgrimage start tile aside. Sort the other 17 Hour Glass tiles by the letter on their back
+      and shuffle each letter separately. Stack them face down on the Hour Glass space: C at the bottom, then B,
+      then A, with the Pilgrimage tile on top.
+    when: { players: { min: 2 } }
+
+  - id: character-tiles
+    title: Character tiles
+    text: >
+      Sort the neutral Character tiles (no player-colour marking) by profession and put each pile on its building
+      of the game board: Farmers, Boatmen, Craftsmen, Traders, Scholars, Knights and Monks.
+    when: { players: { min: 2 } }
+
+  - id: remove-tiles-4
+    title: Fewer tiles at 4 players
+    text: >
+      Remove from the game 2 each of the Farmer, Boatman, Craftsman and Trader tiles, 3 each of the Knight,
+      Scholar and Monk tiles, and 4 Technology tiles.
+    when: { players: { min: 4, max: 4 } }
+
+  - id: remove-tiles-3
+    title: Fewer tiles at 3 players
+    text: >
+      Remove from the game 4 each of the Farmer, Boatman, Craftsman and Trader tiles, 6 each of the Knight,
+      Scholar and Monk tiles, 4 Technology tiles, and 6 random Goods tiles.
+    when: { players: { min: 3, max: 3 } }
+
+  - id: remove-tiles-2
+    title: Fewer tiles at 2 players
+    text: >
+      Remove from the game 6 each of the Farmer, Boatman, Craftsman and Trader tiles, 9 each of the Knight,
+      Scholar and Monk tiles, 4 Technology tiles, and 12 random Goods tiles.
+    when: { players: { min: 2, max: 2 } }
+
+  - id: tracks
+    title: Tracks
+    text: >
+      Each player puts one of their cubes on the first space of every Character track and of the Development
+      track.
+    when: { players: { min: 2 } }
+
+  - id: citizens
+    title: Citizen tiles
+    text: >
+      Put 13 Citizen tiles on the spaces marked for them on the tracks and the Beneficial Deeds. The 14th tile
+      waits beside the board: at the end of the game it goes to the player with the most Trading Stations.
+    when: { players: { min: 2 } }
+
+  - id: goods
+    title: Goods tiles
+    text: >
+      Shuffle the Goods tiles face down, put one on each Road and Waterway space, then turn them face up. Sort the
+      rest face up on the Goods Market at the left of the board.
+    when: { players: { min: 2 } }
+
+  - id: goods-empty-spaces
+    title: Empty goods spaces
+    text: "Leave the spaces marked 4 empty at 3 players, and the spaces marked 3 and 4 empty at 2 players."
+    when: { players: { min: 2, max: 3 } }
+
+  - id: place-tiles
+    title: Place tiles
+    text: >
+      Sort the Place tiles by the Roman numeral on their back (I and II) into two face-up piles beside the board.
+      Players may look through them at any time.
+    when: { players: { min: 2 } }
+
+  - id: place-tiles-expansions
+    title: More Place tiles
+    text: >
+      With the Place tiles of the expansions, shuffle each category (I and II) separately and use only 13 random
+      tiles of each (all of category II if there are fewer).
+    when: { players: { min: 2 }, expansion: [orleans-invasion-2015, orleans-trade-intrigue-2016] }
+
+  - id: player-components
+    title: Player components
+    text: >
+      Each player takes a Followers bag, 5 coins, and in their colour a player board, 7 cubes, a Merchant and 10
+      Trading Stations. Put your 4 Followers (Farmer, Boatman, Craftsman, Trader) on the Market of your board and
+      your Merchant in Orléans. Followers of unused colours go back in the box.
+    when: { players: { min: 2 } }
+
+  - id: start-player
+    title: Start player
+    text: The youngest player takes the Start Player token.
+    when: { players: { min: 2 } }

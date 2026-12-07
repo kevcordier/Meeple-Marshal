@@ -1,0 +1,27 @@
+# The Dignitary (Invasion): solo, 16 rounds, collect 8 Citizen tiles.
+steps:
+  - id: dignitary-boards
+    title: Boards
+    text: >
+      Lay out the large game board, the Beneficial Deeds board and the Dignitary scenario board, with a neutral cube
+      on event 1 as the round counter. Goods tiles and Hour Glass tiles are not used.
+  - id: dignitary-player
+    title: Your components
+    text: >
+      Take a bag, a player board and the pieces of one colour. Put your 4 Followers on the Market, a cube on the
+      first space of each track and your Merchant in Orléans. Take the Stage Coach Place tile, usable from the
+      start. You start with no coins.
+  - id: dignitary-citizens
+    title: Citizen tiles
+    text: >
+      Put a Citizen tile in Vendôme, Tours, Vierzon, Sancerre, Argenton-sur-Creuse and Saint-Amand-Montrond: you
+      take each one when your Merchant arrives there. Put the other 7 on marked spaces of your choice (tracks,
+      Beneficial Deeds…): some spaces stay empty.
+  - id: dignitary-place-tiles
+    title: Place tiles
+    text: >
+      Remove every Place tile that produces or needs goods, plus Depot, Horse Wagon, Sacristy, Vineyard and Tavern.
+      Shuffle categories I and II separately and lay out 5 random tiles of each; the rest go back in the box.
+  - id: dignitary-characters
+    title: Character and Technology tiles
+    text: Put 4 neutral Character tiles of each type on their buildings, and 6 Technology tiles next to the Craftsmen track.

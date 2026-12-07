@@ -1,0 +1,27 @@
+steps:
+  salesman-boards:
+    title: Tableros
+    text: >
+      Coloca el tablero grande, el tablero de buenas obras y el tablero de escenario del Viajante, con un cubo neutral
+      en el evento 1 como contador de rondas. Guarda 5 cubos neutrales para marcar los objetivos (o pon uno en Chartres,
+      Vendôme, Tours, Bourges y Argenton-sur-Creuse como recordatorio). No se usan las losetas de Ciudadano, las de
+      Reloj de arena ni las casas de comercio.
+  salesman-player:
+    title: Tu material
+    text: >
+      Toma una bolsa, un tablero de jugador y las piezas de un color. Pon en el mercado tus 4 seguidores, además de un
+      Caballero y un Erudito, un cubo en la primera casilla de cada marcador y tu mercader en Orléans. Toma 10 monedas
+      y la loseta de Lugar Puesto de mercado, utilizable desde el principio.
+  salesman-goods:
+    title: Losetas de Mercancía
+    text: Coloca las losetas de Mercancía como en una partida de 4 jugadores (todas las casillas de camino y vía fluvial).
+  salesman-characters:
+    title: Losetas de Personaje y Tecnología
+    text: >
+      Pon en sus edificios 3 Artesanos, 3 Comerciantes, 3 Barqueros, 3 Caballeros y 3 Eruditos, 4 Monjes y 5
+      Granjeros; pon 8 losetas de Tecnología junto al marcador de Artesanos.
+  salesman-place-tiles:
+    title: Losetas de Lugar
+    text: >
+      Coloca solo Baños, Bodega, Quesería, Almiar, Jardín de hierbas, Carreta, Laboratorio, Sastrería, Lagar y
+      Manufactura de lana.

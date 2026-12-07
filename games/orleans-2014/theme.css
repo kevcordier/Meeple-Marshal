@@ -1,0 +1,6 @@
+[data-game='orleans-2014'] {
+  --game-accent: #1f3a5c;           /* royal blue of the box */
+  --game-accent-contrast: #fbf7ec;
+  --game-surface: #f4eedd;          /* parchment */
+  --game-font-title: 'Cinzel', 'Georgia', 'Times New Roman', serif;
+}

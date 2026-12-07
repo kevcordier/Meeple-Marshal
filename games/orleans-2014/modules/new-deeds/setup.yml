@@ -1,0 +1,9 @@
+steps:
+  - id: new-deeds-board
+    title: New Beneficial Deeds board
+    text: >
+      Use the new Beneficial Deeds board instead of the base one. At 2 and 3 players, cover the rightmost space of
+      each Deed with a cover tile; at 2 players, Research and Court of Lay Assessors are not used at all. Put the
+      goods shown under Thanksgiving and Sheep Farming on their spaces, and one Technology tile per free space next to
+      Navigation.
+    after: boards

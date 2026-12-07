@@ -1,0 +1,27 @@
+steps:
+  salesman-boards:
+    title: Plateaux
+    text: >
+      Disposez le grand plateau, le plateau des bonnes œuvres et le plateau de scénario du Colporteur, avec un cube
+      neutre sur l'événement 1 comme compteur de manches. Gardez 5 cubes neutres pour marquer les objectifs (ou posez-en
+      un à Chartres, Vendôme, Tours, Bourges et Argenton-sur-Creuse comme aide-mémoire). Les tuiles Citoyen, les tuiles
+      Sablier et les comptoirs ne servent pas.
+  salesman-player:
+    title: Votre matériel
+    text: >
+      Prenez un sac, un plateau individuel et les pièces d'une couleur. Posez sur le marché vos 4 partisans, plus un
+      Chevalier et un Érudit, un cube sur la première case de chaque piste et votre marchand à Orléans. Prenez 10
+      pièces et la tuile Lieu Étal, utilisable dès le départ.
+  salesman-goods:
+    title: Tuiles Marchandise
+    text: Installez les tuiles Marchandise comme pour une partie à 4 joueurs (toutes les cases de route et de voie navigable).
+  salesman-characters:
+    title: Tuiles Personnage et Technologie
+    text: >
+      Posez sur leurs bâtiments 3 Artisans, 3 Marchands, 3 Bateliers, 3 Chevaliers et 3 Érudits, 4 Moines et 5
+      Paysans ; posez 8 tuiles Technologie à côté de la piste des Artisans.
+  salesman-place-tiles:
+    title: Tuiles Lieu
+    text: >
+      Disposez seulement Bains, Cellier, Fromagerie, Meule de foin, Jardin d'herbes, Charrette, Laboratoire, Atelier de
+      tailleur, Cave à vin et Manufacture de laine.

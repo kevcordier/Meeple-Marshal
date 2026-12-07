@@ -1,0 +1,292 @@
+name: Orléans
+description: >
+  Frankreich im Mittelalter: Zieht Gefolgsleute aus eurem Beutel, setzt sie auf die Orte eures Tableaus, um neue
+  Gefolgsleute anzuwerben, bereist das Land und sammelt Waren, errichtet Kontore und unterstützt die
+  segensreichen Werke der Stadt, während euch die Ereignisse des Stundenglases jede Runde prüfen. Von Reiner
+  Stockhausen (dlp games, 2014).
+expansions:
+  orleans-invasion-2015: "Orléans: Invasion"
+  orleans-trade-intrigue-2016: "Orléans: Handel & Intrige"
+  orleans-the-plague-2023: "Orléans: Die Pest"
+setup:
+  pools:
+    scenarios:
+      standard: { name: Standardspiel, description: "Das Grundspiel Orléans, ohne Szenario." }
+      prosperity: { name: Wohlstand, description: "Kompetitiv, 16 Runden: Ein Zimmermann errichtet Bauwerke, die zusätzliche Siegpunkte bringen." }
+      invasion-coop: { name: Invasion, description: "Kooperativ: Erfüllt die gemeinsamen und persönlichen Ziele vor der Invasion." }
+    scenarios-duo:
+      standard: { name: Standardspiel, description: "Das Grundspiel Orléans, ohne Szenario." }
+      prosperity: { name: Wohlstand, description: "Kompetitiv, 16 Runden: Ein Zimmermann errichtet Bauwerke, die zusätzliche Siegpunkte bringen." }
+      invasion-coop: { name: Invasion, description: "Kooperativ: Erfüllt die gemeinsamen und persönlichen Ziele vor der Invasion." }
+      duel: { name: Das Duell, description: "Wettlauf: Erfüllt als Erste 4 Ziele." }
+    solo-scenarios:
+      dignitary: { name: Der Würdenträger, description: "Schwierigkeit I-II: Sammle 8 Bürgerplättchen in 16 Runden." }
+      capital-vierzon: { name: Hauptstadt Vierzon, description: "Schwierigkeit II-III: Erfülle 5 Ziele für Vierzon in 14 Runden." }
+      travelling-salesman: { name: Der Handlungsreisende, description: "Schwierigkeit II-III: Liefere Waren in 5 Städte in 15 Runden." }
+    orders-choice:
+      no-orders: { name: Ohne Aufträge }
+      orders: { name: Mit Aufträgen, description: "Liefert Waren in Städte gegen Siegpunkte." }
+    new-events-choice:
+      no-new-events: { name: Stundenglaskarten des Grundspiels }
+      new-events: { name: Mit den neuen Ereignissen, description: "34 neue Stundenglaskarten in 4 Stufen (A bis D)." }
+    new-deeds-choice:
+      no-new-deeds: { name: Segensreiche Werke des Grundspiels }
+      new-deeds: { name: Mit den neuen segensreichen Werken, description: "Ein neuer Plan der segensreichen Werke mit neuen Belohnungen." }
+    intrigue-choice:
+      no-intrigue: { name: Ohne Intrige }
+      intrigue: { name: Mit Intrige, description: "Finstere Gestalten, die euren Mitspielern schaden." }
+    plague-choice:
+      no-plague: { name: Ohne Die Pest }
+      plague: { name: Mit Die Pest, description: "Leichenplättchen verstopfen euren Beutel; Pestkarten, Ablasskarten und Pestdoktor." }
+  steps:
+    solo-without-invasion:
+      title: Solospiel
+      text: >
+        Das Grundspiel hat keinen Solomodus. Die drei Soloszenarien (Der Würdenträger, Hauptstadt Vierzon, Der
+        Handlungsreisende) liegen der Erweiterung Invasion bei.
+    solo-scenario:
+      title: Soloszenario
+      text: >
+        Wähle ein Soloszenario. Jedes wird über eine feste Zahl von Runden gespielt, mit aufgedruckten Ereignissen
+        statt Stundenglaskarten; du gewinnst, wenn du sein Ziel rechtzeitig erreichst.
+    scenario:
+      title: Szenario (Invasion)
+      text: Spielt ein Standardspiel oder eines der Mehrspielerszenarien der Erweiterung Invasion.
+    scenario-duo:
+      title: Szenario (Invasion)
+      text: Spielt ein Standardspiel oder eines der Szenarien der Erweiterung Invasion, darunter das Duell für 2 Personen.
+    orders-choice:
+      title: Aufträge (Handel & Intrige)
+      text: Die Module von Handel & Intrige lassen sich frei kombinieren. Nehmt die Aufträge dazu oder nicht.
+    new-events-choice:
+      title: Neue Ereignisse (Handel & Intrige)
+      text: Ersetzt die Stundenglaskarten des Grundspiels durch die neuen Ereignisse oder nicht. Nicht mit Die Pest kombinieren, die eigene Stundenglaskarten mitbringt.
+    new-deeds-choice:
+      title: Neue segensreiche Werke (Handel & Intrige)
+      text: Ersetzt den Plan der segensreichen Werke durch den neuen oder nicht.
+    intrigue-choice:
+      title: Intrige (Handel & Intrige)
+      text: Spielt mit dem Intrigenplan oder nicht.
+    plague-choice:
+      title: Die Pest
+      text: Spielt mit Die Pest oder nicht. Sie ersetzt die Stundenglaskarten und den Plan der segensreichen Werke.
+    boards:
+      title: Spielpläne
+      text: >
+        Legt den großen Spielplan (Orte und Landschaft) und den Plan der segensreichen Werke aus. Stapelt die
+        Technikplättchen auf ihr Feld des großen Plans und legt die Münzen griffbereit.
+    hour-glass:
+      title: Stundenglaskarten
+      text: >
+        Legt die hellere Startkarte Wallfahrt beiseite. Sortiert die übrigen 17 Stundenglaskarten nach dem
+        Buchstaben auf ihrer Rückseite und mischt jeden Buchstaben getrennt. Stapelt sie verdeckt auf das
+        Stundenglasfeld: C unten, darauf B, dann A und die Wallfahrt obenauf.
+    character-tiles:
+      title: Personenplättchen
+      text: >
+        Sortiert die neutralen Personenplättchen (ohne Farbmarkierung) nach Berufsstand und legt jeden Stapel auf
+        sein Gebäude des Spielplans: Bauern, Schiffer, Handwerker, Händler, Gelehrte, Ritter und Mönche.
+    remove-tiles-4:
+      title: Weniger Plättchen zu viert
+      text: >
+        Entfernt je 2 Bauern, Schiffer, Handwerker und Händler, je 3 Ritter, Gelehrte und Mönche sowie 4
+        Technikplättchen aus dem Spiel.
+    remove-tiles-3:
+      title: Weniger Plättchen zu dritt
+      text: >
+        Entfernt je 4 Bauern, Schiffer, Handwerker und Händler, je 6 Ritter, Gelehrte und Mönche, 4
+        Technikplättchen und 6 zufällige Warenplättchen aus dem Spiel.
+    remove-tiles-2:
+      title: Weniger Plättchen zu zweit
+      text: >
+        Entfernt je 6 Bauern, Schiffer, Handwerker und Händler, je 9 Ritter, Gelehrte und Mönche, 4
+        Technikplättchen und 12 zufällige Warenplättchen aus dem Spiel.
+    tracks:
+      title: Leisten
+      text: >
+        Jede Person stellt einen ihrer Würfel auf das erste Feld jeder Personenleiste und der Entwicklungsleiste.
+    citizens:
+      title: Bürgerplättchen
+      text: >
+        Legt 13 Bürgerplättchen auf die markierten Felder der Leisten und der segensreichen Werke. Das 14. wartet
+        neben dem Plan: Bei Spielende erhält es, wer die meisten Kontore hat.
+    goods:
+      title: Warenplättchen
+      text: >
+        Mischt die Warenplättchen verdeckt, legt je eines auf jedes Feld der Land- und Wasserwege und deckt sie auf.
+        Sortiert den Rest offen auf den Warenmarkt links auf dem Plan.
+    goods-empty-spaces:
+      title: Leere Warenfelder
+      text: "Zu dritt bleiben die mit 4 markierten Felder frei, zu zweit die mit 3 und 4 markierten."
+    place-tiles:
+      title: Ortskarten
+      text: >
+        Sortiert die Ortskarten nach der römischen Ziffer auf ihrer Rückseite (I und II) in zwei offene Stapel neben
+        dem Plan. Alle dürfen sie jederzeit durchsehen.
+    place-tiles-expansions:
+      title: Mehr Ortskarten
+      text: >
+        Mit den Ortskarten der Erweiterungen mischt ihr jede Kategorie (I und II) getrennt und verwendet nur 13
+        zufällige Karten pro Kategorie (alle der Kategorie II, falls es weniger sind).
+    player-components:
+      title: Spielermaterial
+      text: >
+        Jede Person nimmt einen Gefolgsleutebeutel, 5 Münzen und in ihrer Farbe ein Spielertableau, 7 Würfel, eine
+        Händlerfigur und 10 Kontore. Stellt eure 4 Gefolgsleute (Bauer, Schiffer, Handwerker, Händler) auf den Markt
+        eures Tableaus und eure Händlerfigur nach Orléans. Gefolgsleute nicht genutzter Farben kommen in die Schachtel.
+    start-player:
+      title: Startspieler
+      text: Die jüngste Person erhält den Startspielerstein.
+score:
+  categories:
+    coins: { label: Münzen, hint: "1 SP pro Münze" }
+    brocade: { label: Brokat, hint: "Anzahl Brokatplättchen: je 5 SP" }
+    wool: { label: Wolle, hint: "Anzahl Wollplättchen: je 4 SP" }
+    wine: { label: Wein, hint: "Anzahl Weinplättchen: je 3 SP" }
+    cheese: { label: Käse, hint: "Anzahl Käseplättchen: je 2 SP" }
+    grain: { label: Getreide, hint: "Anzahl Getreideplättchen: je 1 SP" }
+    development:
+      label: Kontore und Bürger
+      hint: "(gebaute Kontore + Bürgerplättchen) x dein Entwicklungsstand. Das 14. Bürgerplättchen geht zuerst an die Person mit den meisten Kontoren (bei Gleichstand an niemanden)."
+    structures: { label: Bauwerke, hint: "Wohlstand: SP deiner vollendeten Bauwerkskarten" }
+    depot: { label: Depot, hint: "Ortskarte Depot: Anzahl vollständiger Sätze der 5 Waren, je 5 SP" }
+    orders: { label: Aufträge, hint: "SP auf deinen erfüllten Auftragskarten" }
+    merchant-house: { label: Handelshaus, hint: "Ortskarte Handelshaus: Anzahl Warenarten, von denen du am meisten hast, je 4 SP" }
+    indulgences: { label: Ablasskarten, hint: "SP der Ablasskarten, die du erfüllt hast" }
+    corpses: { label: Leichen, hint: "Leichenplättchen auf deinem Markt und im Beutel: je -1 SP" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer auf der **Entwicklungsleiste** weiter vorne steht. Herrscht weiter Gleichstand,
+    teilen sie sich den Sieg.
+play:
+  turn:
+    hour-glass:
+      title: 1. Stundenglas
+      text: >
+        Der Startspieler deckt die oberste Stundenglaskarte auf: Sie bestimmt das Ereignis der Runde, das in Phase 6
+        abgehandelt wird (die Wallfahrt wirkt während der Aktionen). Das Spiel endet nach der Runde der 18. Karte.
+    scenario-event:
+      title: 1. Szenarioereignis
+      text: "Rückt den Rundenzähler des Szenarioplans vor: Sein Ereignis gilt in dieser Runde. In Szenarien gibt es keine Volkszählung."
+    census:
+      title: 2. Volkszählung
+      text: >
+        Am weitesten auf der Bauernleiste: +1 Münze. Am weitesten hinten: -1 Münze (nicht zu zweit). Bei
+        Gleichstand niemand.
+    followers:
+      title: 3. Gefolgsleute
+      text: >
+        Zieht aus eurem Beutel bis zur Zahl eurer Ritterleiste (anfangs 4) und stellt sie auf euren Markt, soweit
+        Platz ist. Für jedes Plättchen, auf das ihr verzichtet, dürft ihr ein Plättchen von einem Aktionsfeld auf
+        euren Markt zurückholen.
+    planning:
+      title: 4. Planung
+      text: >
+        Alle gleichzeitig setzen Gefolgsleute vom Markt auf Aktionsfelder. Ein Ort ist aktiviert, wenn alle seine
+        Felder belegt sind, auch über mehrere Runden. Mönche ersetzen jede Person; nichts ersetzt einen Mönch.
+    actions:
+      title: 5. Aktionen
+      text: >
+        Ab dem Startspieler im Uhrzeigersinn: Führt eine aktivierte Aktion aus oder passt für die Runde. Nach einer
+        Aktion kommen ihre Gefolgsleute in euren Beutel zurück (Technikplättchen bleiben).
+    event:
+      title: 6. Ereignis
+      text: Handelt das Ereignis der Runde für alle ab. Wer nicht zahlen kann, wird gefoltert.
+    start-player:
+      title: 7. Startspieler
+      text: Der Startspielerstein wandert nach links.
+    corpses:
+      title: Leichen (Die Pest)
+      text: >
+        Am Ende von Phase 6 legt jede Person die vom Ereignis gezeigten Leichenplättchen in ihren Beutel. Danach
+        dürft ihr alle Leichen eures Marktes in den Beutel zurückwerfen (alle oder keine). Mit 6 oder mehr Leichen
+        auf dem Markt dürft ihr vor dem Ziehen auf 5 reduzieren.
+  actions:
+    farm-house:
+      title: Bauernhaus
+      tag: Spielplan
+      text: Nimm einen Bauern, rücke auf der Bauernleiste vor und nimm die abgebildete Ware.
+    village:
+      title: Dorf
+      tag: Spielplan
+      text: >
+        Nimm einen Schiffer (Leiste: Münzen), einen Handwerker (Leiste: ein Technikplättchen) oder einen Händler
+        (Leiste: eine Ortskarte, beim ersten Mal nur Kategorie I).
+    university:
+      title: Universität
+      tag: Spielplan
+      text: Nimm einen Gelehrten, rücke auf der Gelehrtenleiste vor und erhalte die abgebildeten Entwicklungspunkte.
+    castle:
+      title: Burg
+      tag: Spielplan
+      text: "Nimm einen Ritter und rücke auf der Ritterleiste vor: Du ziehst jede Runde mehr Gefolgsleute (bis 7)."
+    monastery:
+      title: Kloster
+      tag: Spielplan
+      text: Nimm einen Mönch, Joker für jedes Personenplättchen (nicht für segensreiche Werke).
+    ship-wagon:
+      title: Schiff / Wagen
+      tag: Spielplan
+      text: Ziehe deine Händlerfigur über einen Wasserweg (Schiff) oder Landweg (Wagen) in eine Nachbarstadt und nimm unterwegs eine Ware.
+    guildhall:
+      title: Gildenhaus
+      tag: Spielplan
+      text: Baue ein Kontor in der Stadt deiner Händlerfigur, falls dort noch keines steht (in Orléans eines pro Person).
+    scriptorium:
+      title: Scriptorium
+      tag: Spielplan
+      text: Erhalte 1 Entwicklungspunkt.
+    town-hall:
+      title: Rathaus
+      tag: Spielplan
+      text: >
+        Versetze die 1 oder 2 Plättchen aus deinem Rathaus auf passende Felder der segensreichen Werke und nimm die
+        abgebildete Belohnung; wer ein Werk vollendet, erhält dessen Bürgerplättchen. Nie deine farbigen
+        Gefolgsleute, keine Joker.
+    technology:
+      title: Technikplättchen
+      tag: Regel
+      text: >
+        Ein Technikplättchen ersetzt dauerhaft ein Personenplättchen auf einem Aktionsfeld. Das erste muss einen
+        Bauern ersetzen; nie einen Mönch, nie an einem Ort mit nur einem Feld, höchstens eines pro Ort.
+    torture:
+      title: Folter
+      tag: Regel
+      text: >
+        Jede Münze, die du nicht zahlen kannst, kostet ein Teil: ein Kontor, eine zufällig gezogene Person (nicht
+        deine farbigen), einen Entwicklungspunkt, eine Ware, eine Ortskarte oder ein Technikplättchen.
+    development:
+      title: Entwicklungsleiste
+      tag: Regel
+      text: >
+        Wer ein Münzfeld überschreitet, erhält diese Münzen; wer zuerst ein Bürgerfeld erreicht, nimmt es. Dein
+        Entwicklungsstand bestimmt Einkommen, Hospital und den Endwert deiner Kontore und Bürger.
+    orders:
+      title: Aufträge
+      tag: Handel & Intrige
+      text: >
+        Steht deine Händlerfigur nach einer deiner Aktionen in der Stadt eines Auftrags, zahle dessen Waren (aus dem
+        Spiel) und nimm die Karte. Danach musst du für die Runde passen.
+    intrigue:
+      title: Intrige
+      tag: Handel & Intrige
+      text: >
+        Schickt Gefolgsleute wie zu segensreichen Werken über das Rathaus zu den finsteren Gestalten. Wer betroffen
+        ist, darf Bestechung in Münzen oder Waren anbieten, um der Wirkung zu entgehen.
+    plague-doctor:
+      title: Pestdoktor
+      tag: Die Pest
+      text: >
+        Ab Runde 2 ein Joker, der jede Person ersetzt, auch einen Mönch, zusätzlich zu den gezogenen Plättchen. Nach
+        seiner Aktion kehrt er in dein Siechenhaus zurück. Nie zu segensreichen Werken.
+    indulgence:
+      title: Ablasskarten
+      tag: Die Pest
+      text: >
+        Decke eine Karte in dem Moment auf, in dem du ihre Bedingung aktiv erfüllst: Lege alle Leichen deines
+        Marktes in den Vorrat zurück. Das Siechenhaus (Mönch oder Pestdoktor) bringt eine neue Karte.
+    carpenter:
+      title: Zimmermann
+      tag: Invasion
+      text: >
+        Wohlstand: Bis zu 3 Händler oder Schiffer ziehen den Zimmermann über Land- oder Wasserwege; in einer Stadt
+        deiner Bauwerkskarte errichtest du es mit einem Kontor auf einem angrenzenden Warenplättchen.

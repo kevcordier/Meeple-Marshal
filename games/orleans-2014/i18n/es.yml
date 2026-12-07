@@ -1,0 +1,297 @@
+name: Orléans
+description: >
+  La Francia medieval: saca seguidores de tu bolsa, colócalos en los lugares de tu tablero para reclutar nuevos
+  seguidores, recorre el país recogiendo mercancías, construye casas de comercio y contribuye a las buenas obras de
+  la ciudad, mientras los eventos del reloj de arena te ponen a prueba cada ronda. De Reiner Stockhausen (dlp
+  games, 2014).
+expansions:
+  orleans-invasion-2015: "Orléans: Invasión"
+  orleans-trade-intrigue-2016: "Orléans: Comercio e Intriga"
+  orleans-the-plague-2023: "Orléans: La Peste"
+setup:
+  pools:
+    scenarios:
+      standard: { name: Partida estándar, description: "El juego base de Orléans, sin escenario." }
+      prosperity: { name: Prosperidad, description: "Competitivo, 16 rondas: un Carpintero levanta Construcciones que dan puntos de victoria extra." }
+      invasion-coop: { name: Invasión, description: "Cooperativo: cumplid los objetivos comunes y personales antes de la invasión." }
+    scenarios-duo:
+      standard: { name: Partida estándar, description: "El juego base de Orléans, sin escenario." }
+      prosperity: { name: Prosperidad, description: "Competitivo, 16 rondas: un Carpintero levanta Construcciones que dan puntos de victoria extra." }
+      invasion-coop: { name: Invasión, description: "Cooperativo: cumplid los objetivos comunes y personales antes de la invasión." }
+      duel: { name: El Duelo, description: "Carrera: sé el primero en cumplir 4 objetivos." }
+    solo-scenarios:
+      dignitary: { name: El Dignatario, description: "Dificultad I-II: reúne 8 losetas de Ciudadano en 16 rondas." }
+      capital-vierzon: { name: Vierzon capital, description: "Dificultad II-III: cumple 5 objetivos para Vierzon en 14 rondas." }
+      travelling-salesman: { name: El Viajante, description: "Dificultad II-III: entrega mercancías en 5 ciudades en 15 rondas." }
+    orders-choice:
+      no-orders: { name: Sin Pedidos }
+      orders: { name: Con Pedidos, description: "Entrega mercancías en ciudades a cambio de puntos de victoria." }
+    new-events-choice:
+      no-new-events: { name: Losetas de Reloj de arena del juego base }
+      new-events: { name: Con los Nuevos eventos, description: "34 nuevas losetas de Reloj de arena en 4 etapas (A a D)." }
+    new-deeds-choice:
+      no-new-deeds: { name: Buenas obras del juego base }
+      new-deeds: { name: Con las Nuevas buenas obras, description: "Un nuevo tablero de buenas obras con recompensas nuevas." }
+    intrigue-choice:
+      no-intrigue: { name: Sin Intriga }
+      intrigue: { name: Con Intriga, description: "Personajes malvados que perjudican a tus rivales." }
+    plague-choice:
+      no-plague: { name: Sin La Peste }
+      plague: { name: Con La Peste, description: "Fichas de Cadáver atascan tu bolsa; cartas de Peste, cartas de Indulgencia y Médico de la peste." }
+  steps:
+    solo-without-invasion:
+      title: Partida en solitario
+      text: >
+        El juego base no tiene modo en solitario. Los tres escenarios en solitario (El Dignatario, Vierzon capital,
+        El Viajante) vienen con la expansión Invasión.
+    solo-scenario:
+      title: Escenario en solitario
+      text: >
+        Elige un escenario en solitario. Cada uno se juega en un número fijo de rondas, con eventos impresos en lugar
+        de losetas de Reloj de arena; ganas si alcanzas su meta a tiempo.
+    scenario:
+      title: Escenario (Invasión)
+      text: Jugad una partida estándar o uno de los escenarios multijugador de la expansión Invasión.
+    scenario-duo:
+      title: Escenario (Invasión)
+      text: Jugad una partida estándar o uno de los escenarios de la expansión Invasión, incluido el Duelo para 2 jugadores.
+    orders-choice:
+      title: Pedidos (Comercio e Intriga)
+      text: Los módulos de Comercio e Intriga se combinan libremente. Añadid los Pedidos o no.
+    new-events-choice:
+      title: Nuevos eventos (Comercio e Intriga)
+      text: Sustituid las losetas de Reloj de arena del juego base por los nuevos eventos, o no. No lo combinéis con La Peste, que trae sus propias losetas de Reloj de arena.
+    new-deeds-choice:
+      title: Nuevas buenas obras (Comercio e Intriga)
+      text: Sustituid el tablero de buenas obras del juego base por el nuevo, o no.
+    intrigue-choice:
+      title: Intriga (Comercio e Intriga)
+      text: Jugad con el tablero de Intriga, o no.
+    plague-choice:
+      title: La Peste
+      text: Jugad con La Peste, o no. Sustituye las losetas de Reloj de arena y el tablero de buenas obras.
+    boards:
+      title: Tableros
+      text: >
+        Colocad el tablero grande (lugares y paisaje) y el tablero de buenas obras. Apilad las losetas de Tecnología
+        en su espacio del tablero grande y dejad las monedas a mano.
+    hour-glass:
+      title: Losetas de Reloj de arena
+      text: >
+        Apartad la loseta inicial Peregrinación, de tono más claro. Separad las otras 17 losetas de Reloj de arena
+        por la letra de su reverso y barajad cada letra por separado. Apiladlas boca abajo en el espacio del reloj
+        de arena: C abajo, luego B, luego A, y la Peregrinación encima.
+    character-tiles:
+      title: Losetas de Personaje
+      text: >
+        Separad las losetas de Personaje neutrales (sin marca de color) por oficio y poned cada pila en su edificio
+        del tablero: Granjeros, Barqueros, Artesanos, Comerciantes, Eruditos, Caballeros y Monjes.
+    remove-tiles-4:
+      title: Menos losetas con 4 jugadores
+      text: >
+        Retirad del juego 2 losetas de cada Granjero, Barquero, Artesano y Comerciante, 3 de cada Caballero, Erudito
+        y Monje, y 4 losetas de Tecnología.
+    remove-tiles-3:
+      title: Menos losetas con 3 jugadores
+      text: >
+        Retirad del juego 4 losetas de cada Granjero, Barquero, Artesano y Comerciante, 6 de cada Caballero, Erudito
+        y Monje, 4 losetas de Tecnología y 6 losetas de Mercancía al azar.
+    remove-tiles-2:
+      title: Menos losetas con 2 jugadores
+      text: >
+        Retirad del juego 6 losetas de cada Granjero, Barquero, Artesano y Comerciante, 9 de cada Caballero, Erudito
+        y Monje, 4 losetas de Tecnología y 12 losetas de Mercancía al azar.
+    tracks:
+      title: Marcadores
+      text: >
+        Cada jugador pone uno de sus cubos en la primera casilla de cada marcador de Personaje y del marcador de
+        Desarrollo.
+    citizens:
+      title: Losetas de Ciudadano
+      text: >
+        Poned 13 losetas de Ciudadano en las casillas marcadas de los marcadores y de las buenas obras. La 14.ª
+        espera junto al tablero: al final de la partida será para quien tenga más casas de comercio.
+    goods:
+      title: Losetas de Mercancía
+      text: >
+        Barajad las losetas de Mercancía boca abajo, poned una en cada casilla de camino y de vía fluvial y dadles la
+        vuelta. Ordenad el resto boca arriba en el mercado de mercancías, a la izquierda del tablero.
+    goods-empty-spaces:
+      title: Casillas de mercancía vacías
+      text: "Con 3 jugadores las casillas marcadas con 4 quedan vacías; con 2 jugadores, las marcadas con 3 y 4."
+    place-tiles:
+      title: Losetas de Lugar
+      text: >
+        Separad las losetas de Lugar por el número romano de su reverso (I y II) en dos pilas boca arriba junto al
+        tablero. Los jugadores pueden consultarlas en cualquier momento.
+    place-tiles-expansions:
+      title: Más losetas de Lugar
+      text: >
+        Con las losetas de Lugar de las expansiones, barajad cada categoría (I y II) por separado y usad solo 13
+        losetas al azar de cada una (todas las de la categoría II si hay menos).
+    player-components:
+      title: Material de los jugadores
+      text: >
+        Cada jugador toma una bolsa de seguidores, 5 monedas y, de su color, un tablero de jugador, 7 cubos, un
+        mercader y 10 casas de comercio. Poned vuestros 4 seguidores (Granjero, Barquero, Artesano, Comerciante) en
+        el mercado de vuestro tablero y vuestro mercader en Orléans. Los seguidores de colores sin usar vuelven a la
+        caja.
+    start-player:
+      title: Jugador inicial
+      text: El jugador más joven toma la ficha de Jugador inicial.
+score:
+  categories:
+    coins: { label: Monedas, hint: "1 PV por moneda" }
+    brocade: { label: Brocado, hint: "Número de losetas de Brocado: 5 PV cada una" }
+    wool: { label: Lana, hint: "Número de losetas de Lana: 4 PV cada una" }
+    wine: { label: Vino, hint: "Número de losetas de Vino: 3 PV cada una" }
+    cheese: { label: Queso, hint: "Número de losetas de Queso: 2 PV cada una" }
+    grain: { label: Grano, hint: "Número de losetas de Grano: 1 PV cada una" }
+    development:
+      label: Casas de comercio y Ciudadanos
+      hint: "(Casas de comercio construidas + losetas de Ciudadano) x tu nivel de Desarrollo. El 14.º Ciudadano va antes a quien tenga más casas de comercio (nadie en caso de empate)."
+    structures: { label: Construcciones, hint: "Prosperidad: PV de tus cartas de Construcción completadas" }
+    depot: { label: Depósito, hint: "Loseta de Lugar Depósito: número de juegos completos de las 5 mercancías, 5 PV cada uno" }
+    orders: { label: Pedidos, hint: "PV impresos en tus cartas de Pedido cumplidas" }
+    merchant-house: { label: Casa mercantil, hint: "Loseta de Lugar Casa mercantil: número de tipos de mercancía de los que tienes más, 4 PV cada uno" }
+    indulgences: { label: Cartas de Indulgencia, hint: "PV de las cartas de Indulgencia que has cumplido" }
+    corpses: { label: Cadáveres, hint: "Fichas de Cadáver en tu mercado y en tu bolsa: -1 PV cada una" }
+  tiebreakRule: >
+    Gana el jugador empatado más avanzado en el **marcador de Desarrollo**. Si persiste el empate, comparten la
+    victoria.
+play:
+  turn:
+    hour-glass:
+      title: 1. Reloj de arena
+      text: >
+        El jugador inicial revela la loseta de Reloj de arena superior: fija el evento de la ronda, que se resuelve
+        en la fase 6 (la Peregrinación se aplica durante las acciones). La partida termina tras la ronda de la 18.ª
+        loseta.
+    scenario-event:
+      title: 1. Evento del escenario
+      text: "Avanzad el contador de rondas del tablero de escenario: su evento se aplica en esta ronda. Los escenarios no tienen censo."
+    census:
+      title: 2. Censo
+      text: >
+        El más avanzado en el marcador de Granjeros: +1 moneda. El último: -1 moneda (no con 2 jugadores). Nadie en
+        caso de empate.
+    followers:
+      title: 3. Seguidores
+      text: >
+        Saca de tu bolsa hasta el número que indica tu marcador de Caballeros (4 al principio) y ponlos en tu
+        mercado, si caben. Por cada loseta que renuncies a sacar, puedes devolver una loseta de una casilla de
+        acción a tu mercado.
+    planning:
+      title: 4. Planificación
+      text: >
+        Todos a la vez movéis seguidores del mercado a casillas de acción. Un lugar se activa cuando todas sus
+        casillas están ocupadas, incluso a lo largo de varias rondas. El Monje sustituye a cualquiera; nada sustituye
+        a un Monje.
+    actions:
+      title: 5. Acciones
+      text: >
+        Desde el jugador inicial, en sentido horario: realiza una acción activada o pasa durante la ronda. Tras una
+        acción, sus seguidores vuelven a tu bolsa (las losetas de Tecnología se quedan).
+    event:
+      title: 6. Evento
+      text: Resolved el evento de la ronda para todos. Quien no pueda pagar sufre tortura.
+    start-player:
+      title: 7. Jugador inicial
+      text: La ficha de Jugador inicial pasa a la izquierda.
+    corpses:
+      title: Cadáveres (La Peste)
+      text: >
+        Al final de la fase 6, cada jugador mete en su bolsa las fichas de Cadáver que indique el evento. Después
+        puedes devolver todos los Cadáveres de tu mercado a tu bolsa (todos o ninguno). Antes de sacar, con 6
+        Cadáveres o más en tu mercado puedes reducirlos a 5.
+  actions:
+    farm-house:
+      title: Granja
+      tag: Tablero
+      text: Toma un Granjero, avanza en el marcador de Granjeros y toma la mercancía indicada.
+    village:
+      title: Aldea
+      tag: Tablero
+      text: >
+        Toma un Barquero (marcador: monedas), un Artesano (marcador: una loseta de Tecnología) o un Comerciante
+        (marcador: una loseta de Lugar, solo de categoría I la primera vez).
+    university:
+      title: Universidad
+      tag: Tablero
+      text: Toma un Erudito, avanza en el marcador de Eruditos y gana los puntos de Desarrollo indicados.
+    castle:
+      title: Castillo
+      tag: Tablero
+      text: "Toma un Caballero y avanza en el marcador de Caballeros: sacas más seguidores cada ronda (hasta 7)."
+    monastery:
+      title: Monasterio
+      tag: Tablero
+      text: Toma un Monje, comodín para cualquier loseta de Personaje (no para las buenas obras).
+    ship-wagon:
+      title: Barco / Carro
+      tag: Tablero
+      text: Mueve tu mercader a una ciudad vecina por vía fluvial (Barco) o por camino (Carro), tomando una mercancía de paso.
+    guildhall:
+      title: Casa gremial
+      tag: Tablero
+      text: Construye una casa de comercio en la ciudad de tu mercader si aún no tiene ninguna (en Orléans, una por jugador).
+    scriptorium:
+      title: Scriptorium
+      tag: Tablero
+      text: Gana 1 punto de Desarrollo.
+    town-hall:
+      title: Ayuntamiento
+      tag: Tablero
+      text: >
+        Mueve las 1 o 2 losetas de tu Ayuntamiento a casillas correspondientes de las buenas obras y toma la
+        recompensa indicada; completar una obra da su loseta de Ciudadano. Nunca tus seguidores de color, sin
+        comodines.
+    technology:
+      title: Losetas de Tecnología
+      tag: Regla
+      text: >
+        Una loseta de Tecnología sustituye para siempre a una loseta de Personaje en una casilla de acción. La
+        primera debe sustituir a un Granjero; nunca a un Monje, nunca en un lugar de una sola casilla, como mucho una
+        por lugar.
+    torture:
+      title: Tortura
+      tag: Regla
+      text: >
+        Cada moneda que no puedas pagar cuesta un elemento: una casa de comercio, un seguidor sacado al azar (no tus
+        seguidores de color), un punto de Desarrollo, una mercancía, una loseta de Lugar o una loseta de Tecnología.
+    development:
+      title: Marcador de Desarrollo
+      tag: Regla
+      text: >
+        Pasar una casilla con monedas da esas monedas; el primero en llegar a una casilla de Ciudadano se la queda.
+        Tu nivel de Desarrollo fija los Ingresos, el Hospital y el valor final de tus casas de comercio y Ciudadanos.
+    orders:
+      title: Pedidos
+      tag: Comercio e Intriga
+      text: >
+        Tras una de tus acciones, si tu mercader está en la ciudad de un Pedido, paga sus mercancías (fuera del
+        juego) y toma la carta. Después debes pasar durante la ronda.
+    intrigue:
+      title: Intriga
+      tag: Comercio e Intriga
+      text: >
+        Envía seguidores a los personajes malvados mediante el Ayuntamiento, como a las buenas obras. Un jugador
+        afectado puede ofrecer un soborno en monedas o mercancías para librarse del efecto.
+    plague-doctor:
+      title: Médico de la peste
+      tag: La Peste
+      text: >
+        Desde la ronda 2, un comodín que sustituye a cualquier Personaje, incluso a un Monje, además de las losetas
+        sacadas. Tras su acción vuelve a tu Enfermería. Nunca a una buena obra.
+    indulgence:
+      title: Cartas de Indulgencia
+      tag: La Peste
+      text: >
+        Revela una carta en el momento en que cumples activamente su condición: devuelve todos los Cadáveres de tu
+        mercado a la reserva. La Enfermería (Monje o Médico de la peste) da una carta nueva.
+    carpenter:
+      title: Carpintero
+      tag: Invasión
+      text: >
+        Prosperidad: hasta 3 Comerciantes o Barqueros mueven al Carpintero por camino o vía fluvial; en una ciudad de
+        tu carta de Construcción, levántala con una casa de comercio sobre una loseta de Mercancía vecina.

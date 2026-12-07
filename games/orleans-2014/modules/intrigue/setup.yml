@@ -1,0 +1,7 @@
+steps:
+  - id: intrigue-board
+    title: Intrigue board
+    text: >
+      Use the Intrigue board instead of the base Beneficial Deeds board. At 2 and 3 players, cover the rightmost
+      space of each nefarious character; at 2 players, the Arsonist and the Spy are not used at all.
+    after: boards

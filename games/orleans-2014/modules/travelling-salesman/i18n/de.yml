@@ -1,0 +1,27 @@
+steps:
+  salesman-boards:
+    title: Spielpläne
+    text: >
+      Lege den großen Spielplan, den Plan der segensreichen Werke und den Szenarioplan Handlungsreisender aus, mit
+      einem neutralen Würfel als Rundenzähler auf Ereignis 1. Halte 5 neutrale Würfel für die Ziele bereit (oder lege
+      zur Erinnerung je einen nach Chartres, Vendôme, Tours, Bourges und Argenton-sur-Creuse). Bürgerplättchen,
+      Stundenglaskarten und Kontore werden nicht verwendet.
+  salesman-player:
+    title: Dein Material
+    text: >
+      Nimm einen Beutel, ein Spielertableau und das Material einer Farbe. Stelle deine 4 Gefolgsleute sowie einen
+      Ritter und einen Gelehrten auf den Markt, einen Würfel auf das erste Feld jeder Leiste und deine Händlerfigur
+      nach Orléans. Nimm 10 Münzen und die Ortskarte Marktstand, ab Spielbeginn nutzbar.
+  salesman-goods:
+    title: Warenplättchen
+    text: Lege die Warenplättchen wie im Spiel zu viert aus (alle Felder der Land- und Wasserwege).
+  salesman-characters:
+    title: Personen- und Technikplättchen
+    text: >
+      Lege je 3 Handwerker, Händler, Schiffer, Ritter und Gelehrte, 4 Mönche und 5 Bauern auf ihre Gebäude; lege 8
+      Technikplättchen neben die Handwerkerleiste.
+  salesman-place-tiles:
+    title: Ortskarten
+    text: >
+      Lege nur Badehaus, Ratskeller, Käserei, Heuschober, Kräutergarten, Pferdewagen, Laboratorium, Schneiderei,
+      Winzerei und Wollmanufaktur aus.

@@ -1,0 +1,25 @@
+name: Orléans
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 164928
+players: { min: 1, max: 5 }   # base game 2-5 (5th player in the current box); solo with the Invasion scenarios
+duration: { min: 90, max: 90 }
+age: 12
+solo: true                    # with the Invasion expansion only (3 solo scenarios)
+complexity: medium   # BGG weight 3.01
+melodiceUrl: null
+website: https://www.dlp-games.de/en/orleans
+description: >
+  Medieval France: draw followers from your bag, place them on the places of your board to recruit new
+  followers, travel the land collecting goods, build trading stations and contribute to the town's beneficial
+  deeds, while hour glass events test you every round. By Reiner Stockhausen (dlp games, 2014).
+# Facts from the BGG data of the game (boardgamegeek.com/boardgame/164928/orleans).
+released: 2014
+designers: [Reiner Stockhausen]
+artists: [Klemens Franz]
+publishers: [dlp games]
+tags: [worker-placement, deck-building, economic, historical, strategy, route-building, solo, cooperative]
+relations: []
+expansions:
+  - { slug: orleans-invasion-2015, name: "Orléans: Invasion", bggId: 183682 }
+  - { slug: orleans-trade-intrigue-2016, name: "Orléans: Trade & Intrigue", bggId: 204814 }
+  - { slug: orleans-the-plague-2023, name: "Orléans: The Plague", bggId: 398047 }

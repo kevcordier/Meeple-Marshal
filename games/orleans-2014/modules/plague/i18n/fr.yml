@@ -1,0 +1,30 @@
+steps:
+  plague-deeds:
+    title: Bonnes œuvres de La Peste
+    text: >
+      Utilisez le plateau des bonnes œuvres de La Peste à la place de celui de base. À 2 et 3 joueurs, seules les
+      œuvres de la partie supérieure sont utilisées.
+  plague-hour-glass:
+    title: Tuiles Sablier de La Peste
+    text: >
+      Utilisez les 26 tuiles Sablier de La Peste à la place de celles de base. Mettez de côté Épidémie et Victoire sur
+      la peste, triez les autres par lettre (A à D) et mélangez chaque lettre. Empilez-en 18 face cachée : Victoire sur
+      la peste en dessous, puis 4 tuiles D, 4 C, 4 B, 4 A, et Épidémie au sommet.
+  plague-cards:
+    title: Cadavres, Indulgences et cartes Peste
+    text: >
+      Posez les jetons Cadavre à portée de main. Donnez à chaque joueur 1 carte Indulgence au dos A et 1 au dos B, au
+      hasard, gardées secrètes face cachée ; les autres cartes A et B retournent dans la boîte. Mélangez les cartes C en
+      une pioche face cachée et retournez-en 2 à côté. Mélangez les cartes Peste et révélez-en 3 ; le reste retourne
+      dans la boîte.
+  plague-place-tiles:
+    title: Tuiles Lieu
+    text: >
+      Sacristie, Tour à poudre et Estaminet ne servent jamais. Ajoutez les 3 nouvelles tuiles Lieu. Avec seulement les
+      tuiles du jeu de base, disposez-les toutes par catégorie ; avec davantage de tuiles, disposez 10 tuiles au hasard
+      de chaque catégorie (12 à 5 joueurs).
+  plague-infirmary:
+    title: Infirmerie et Médecin de peste
+    text: >
+      Chaque joueur attache une tuile Lieu Infirmerie de sa couleur à son plateau et met son Médecin de peste de côté :
+      il arrive avec l'Épidémie, à la manche 1.

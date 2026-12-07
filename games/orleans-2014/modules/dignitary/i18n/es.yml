@@ -1,0 +1,27 @@
+steps:
+  dignitary-boards:
+    title: Tableros
+    text: >
+      Coloca el tablero grande, el tablero de buenas obras y el tablero de escenario del Dignatario, con un cubo
+      neutral en el evento 1 como contador de rondas. No se usan las losetas de Mercancía ni de Reloj de arena.
+  dignitary-player:
+    title: Tu material
+    text: >
+      Toma una bolsa, un tablero de jugador y las piezas de un color. Pon tus 4 seguidores en el mercado, un cubo en la
+      primera casilla de cada marcador y tu mercader en Orléans. Toma la loseta de Lugar Diligencia, utilizable desde
+      el principio. Empiezas sin monedas.
+  dignitary-citizens:
+    title: Losetas de Ciudadano
+    text: >
+      Pon una loseta de Ciudadano en Vendôme, Tours, Vierzon, Sancerre, Argenton-sur-Creuse y Saint-Amand-Montrond: la
+      tomas en cuanto tu mercader llega allí. Pon las otras 7 en casillas marcadas a tu elección (marcadores, buenas
+      obras…): algunas quedan vacías.
+  dignitary-place-tiles:
+    title: Losetas de Lugar
+    text: >
+      Retira todas las losetas de Lugar que producen o requieren mercancías, además de Depósito, Carreta, Sacristía,
+      Viñedo y Taberna. Baraja por separado las categorías I y II y coloca 5 losetas al azar de cada una; el resto
+      vuelve a la caja.
+  dignitary-characters:
+    title: Losetas de Personaje y Tecnología
+    text: Pon 4 losetas de Personaje neutrales de cada tipo en sus edificios, y 6 losetas de Tecnología junto al marcador de Artesanos.

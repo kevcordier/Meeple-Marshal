@@ -1,0 +1,35 @@
+# Prosperity (Invasion): competitive scenario for 2-5 players, 16 rounds.
+steps:
+  - id: prosperity-board
+    title: Prosperity board
+    text: >
+      Use the Prosperity scenario board instead of the Beneficial Deeds board, and put the Hour Glass tiles back in
+      the box: the board shows the 16 events of the game. Put a neutral cube on event 1 as the round counter.
+    after: boards
+  - id: prosperity-goods
+    title: Hidden goods
+    text: >
+      The Goods tiles on Roads and Waterways stay face down for the whole game, until someone picks them up. Sort
+      the remaining tiles face up on the Goods Market as usual.
+    after: goods
+  - id: prosperity-citizens
+    title: Citizen tiles
+    text: >
+      Put a Citizen tile on the Boatmen and Knights tracks and 3 on the Beneficial Deeds of the scenario board.
+      None on the Development track or the map: the others form a supply beside the board.
+    after: citizens
+  - id: prosperity-place-tiles
+    title: Place tiles
+    text: >
+      Use only these Place tiles, in their categories I and II: Black Market, Brewery, Cellar, Cheese Factory,
+      Depot, Gunpowder Tower, Hayrick, Herb Garden, Horse Wagon, Hospital, Laboratory, Library, Office, Pharmacy,
+      Sacristy, School, Shipping Line, Stage Coach, Tailor Shop, Tavern, Vineyard, Windmill, Winery, Wool
+      Manufacturer.
+    after: place-tiles
+  - id: prosperity-carpenter
+    title: Carpenter and Structures
+    text: >
+      Put the Carpenter token in Orléans. Each player takes a Carpenter extension for their board, a cover tile for
+      their Scriptorium and a neutral cube (completed Structures go under it). Shuffle the Structure cards, deal 2
+      to each player: keep one and put the other at the bottom of the pile.
+    after: player-components

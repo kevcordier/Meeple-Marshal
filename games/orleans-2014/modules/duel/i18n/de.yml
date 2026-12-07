@@ -1,0 +1,21 @@
+steps:
+  duel-board:
+    title: Duellplan
+    text: >
+      Verwendet nur den großen Spielplan: Legt den Plan der segensreichen Werke und die Stundenglaskarten in die
+      Schachtel. Legt den Szenarioplan Duell (16 Ereignisse, 4 Ziele, 4 segensreiche Werke) mit einem neutralen Würfel
+      auf Ereignis 1 und einem Bürgerplättchen auf jedem segensreichen Werk aus, dazu das gemeinsame Tableau
+      Bürgerhaus. Jede Person nimmt 4 neutrale Würfel für ihre Ziele; Gelb und Grün passen zu den aufgedruckten Farben.
+  duel-technology:
+    title: Technikplättchen
+    text: Es werden nur 8 Technikplättchen neben der Handwerkerleiste verwendet.
+  duel-place-tiles:
+    title: Ortskarten wählen
+    text: >
+      Wählt die 20 Ortskarten der Partie: Der Startspieler nimmt 5 der Kategorie I, die andere Person 5 von I und 5 von
+      II, dann der Startspieler 5 von II. Der Rest kommt in die Schachtel.
+  duel-merchants:
+    title: Händlerfiguren
+    text: >
+      Beginnend mit dem Startspieler stellt jede Person ihre Händlerfigur in eine Stadt ihrer Wahl (nicht unbedingt
+      Orléans). Auf den Spielplan kommen keine Bürgerplättchen.

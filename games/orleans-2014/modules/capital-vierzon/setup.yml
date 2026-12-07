@@ -1,0 +1,29 @@
+# Capital Vierzon (Invasion): solo, 14 rounds, 5 objectives.
+steps:
+  - id: vierzon-boards
+    title: Boards
+    text: >
+      Lay out the large game board and the Capital Vierzon scenario board (14 events, 5 objectives, 2 Beneficial
+      Deeds), with a neutral cube on event 1 as the round counter. Keep the other neutral cubes to mark objectives.
+      The Beneficial Deeds board and the Hour Glass tiles are not used.
+  - id: vierzon-player
+    title: Your components
+    text: >
+      Take a bag, a player board and the pieces of one colour. Put your 4 Followers on the Market, a cube on the
+      first space of each track and your Merchant in Orléans. Take the Market Stand Place tile, usable from the
+      start. You start with no coins.
+  - id: vierzon-goods
+    title: Goods tiles
+    text: >
+      Draw 40 random Goods tiles face down; the others leave the game. Put one on each Road and Waterway leading to
+      Orléans, Blois, Tours, Loches, Montrichard, Vierzon, Bourges and Sancerre (never on spaces marked 3 or 4),
+      turn them face up and sort the rest on the Goods Market.
+  - id: vierzon-citizens
+    title: Citizen tiles
+    text: Put 7 Citizen tiles on their marked spaces, 5 on the game board and 2 on the Beneficial Deeds of the scenario board.
+  - id: vierzon-place-tiles
+    title: Place tiles
+    text: Shuffle categories I and II separately and lay out 5 random tiles of each; the rest go back in the box.
+  - id: vierzon-characters
+    title: Character and Technology tiles
+    text: Put 4 neutral Character tiles of each type on their buildings, and 4 Technology tiles next to the Craftsmen track.

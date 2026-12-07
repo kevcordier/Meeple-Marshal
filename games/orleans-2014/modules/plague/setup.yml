@@ -1,0 +1,33 @@
+steps:
+  - id: plague-deeds
+    title: Plague Beneficial Deeds
+    text: >
+      Use the Beneficial Deeds board of The Plague instead of the base one. At 2 and 3 players only the deeds of the
+      upper area are used.
+    after: boards
+  - id: plague-hour-glass
+    title: Plague Hour Glass tiles
+    text: >
+      Use the 26 Hour Glass tiles of The Plague instead of the base ones. Set aside Outbreak and Victory over
+      Plague, sort the others by letter (A to D) and shuffle each letter. Stack 18 face down: Victory over Plague at
+      the bottom, then 4 tiles of D, 4 of C, 4 of B, 4 of A, and Outbreak on top.
+    after: hour-glass
+  - id: plague-cards
+    title: Corpses, Indulgence and Plague cards
+    text: >
+      Put the Corpse tokens within reach. Deal each player 1 random Indulgence card with an A back and 1 with a B
+      back, kept secret face down; the other A and B cards go back in the box. Shuffle the C cards into a face-down
+      pile and turn 2 face up beside it. Shuffle the Plague cards and reveal 3; the rest go back in the box.
+    after: goods
+  - id: plague-place-tiles
+    title: Place tiles
+    text: >
+      Sacristy, Gunpowder Tower and Brasserie are never used. Add the 3 new Place tiles. With only the base game tiles,
+      lay them all out by category; with more tiles, lay out 10 random tiles of each category (12 at 5 players).
+    after: place-tiles
+  - id: plague-infirmary
+    title: Infirmary and Plague Doctor
+    text: >
+      Each player attaches an Infirmary Place tile of their colour to their board and puts their Plague Doctor
+      aside: it arrives with the Outbreak in round 1.
+    after: player-components

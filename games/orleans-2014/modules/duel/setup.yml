@@ -1,0 +1,26 @@
+# The Duel (Invasion): 2 players, race to 4 objectives.
+steps:
+  - id: duel-board
+    title: Duel board
+    text: >
+      Use only the large game board: put the Beneficial Deeds board and the Hour Glass tiles back in the box. Lay
+      out the Duel scenario board (16 events, 4 objectives, 4 Beneficial Deeds) with a neutral cube on event 1 and
+      a Citizen tile on each Beneficial Deed, and the Bourgeois House board that both players share. Each player
+      takes 4 neutral cubes to mark their objectives; yellow and green match the colours printed on the boards.
+    after: boards
+  - id: duel-technology
+    title: Technology tiles
+    text: Only 8 Technology tiles are used, next to the Craftsmen track.
+    after: remove-tiles-2
+  - id: duel-place-tiles
+    title: Place tile draft
+    text: >
+      Choose the 20 Place tiles of the game: the start player picks 5 of category I, the other player 5 of I and 5
+      of II, then the start player 5 of II. The rest go back in the box.
+    after: place-tiles
+  - id: duel-merchants
+    title: Merchants
+    text: >
+      Starting with the start player, each player puts their Merchant in any town (not necessarily Orléans). No
+      Citizen tiles go on the game board.
+    after: player-components

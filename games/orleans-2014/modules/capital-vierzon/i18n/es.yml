@@ -1,0 +1,28 @@
+steps:
+  vierzon-boards:
+    title: Tableros
+    text: >
+      Coloca el tablero grande y el tablero de escenario Vierzon capital (14 eventos, 5 objetivos, 2 buenas obras), con
+      un cubo neutral en el evento 1 como contador de rondas. Guarda los demás cubos neutrales para marcar los
+      objetivos. No se usan el tablero de buenas obras ni las losetas de Reloj de arena.
+  vierzon-player:
+    title: Tu material
+    text: >
+      Toma una bolsa, un tablero de jugador y las piezas de un color. Pon tus 4 seguidores en el mercado, un cubo en la
+      primera casilla de cada marcador y tu mercader en Orléans. Toma la loseta de Lugar Puesto de mercado, utilizable
+      desde el principio. Empiezas sin monedas.
+  vierzon-goods:
+    title: Losetas de Mercancía
+    text: >
+      Saca 40 losetas de Mercancía al azar boca abajo; las demás salen del juego. Pon una en cada camino y vía fluvial
+      que lleve a Orléans, Blois, Tours, Loches, Montrichard, Vierzon, Bourges y Sancerre (nunca en casillas marcadas
+      con 3 o 4), dales la vuelta y ordena el resto en el mercado de mercancías.
+  vierzon-citizens:
+    title: Losetas de Ciudadano
+    text: "Pon 7 losetas de Ciudadano en sus casillas: 5 en el tablero grande y 2 en las buenas obras del tablero de escenario."
+  vierzon-place-tiles:
+    title: Losetas de Lugar
+    text: Baraja por separado las categorías I y II y coloca 5 losetas al azar de cada una; el resto vuelve a la caja.
+  vierzon-characters:
+    title: Losetas de Personaje y Tecnología
+    text: Pon 4 losetas de Personaje neutrales de cada tipo en sus edificios, y 4 losetas de Tecnología junto al marcador de Artesanos.

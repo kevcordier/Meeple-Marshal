@@ -1,0 +1,29 @@
+steps:
+  prosperity-board:
+    title: Plan Wohlstand
+    text: >
+      Verwendet den Szenarioplan Wohlstand statt des Plans der segensreichen Werke und legt die Stundenglaskarten in
+      die Schachtel: Der Plan zeigt die 16 Ereignisse der Partie. Stellt einen neutralen Würfel als Rundenzähler auf
+      Ereignis 1.
+  prosperity-goods:
+    title: Verdeckte Waren
+    text: >
+      Die Warenplättchen auf Land- und Wasserwegen bleiben die ganze Partie verdeckt, bis jemand sie einsammelt.
+      Sortiert den Rest wie gewohnt offen auf den Warenmarkt.
+  prosperity-citizens:
+    title: Bürgerplättchen
+    text: >
+      Legt ein Bürgerplättchen auf die Schiffer- und die Ritterleiste und 3 auf die segensreichen Werke des
+      Szenarioplans. Keines auf die Entwicklungsleiste oder die Karte: Die übrigen bilden einen Vorrat.
+  prosperity-place-tiles:
+    title: Ortskarten
+    text: >
+      Verwendet nur diese Ortskarten, in ihren Kategorien I und II: Schwarzmarkt, Brauerei, Ratskeller, Käserei, Depot,
+      Pulverturm, Heuschober, Kräutergarten, Pferdewagen, Hospital, Laboratorium, Bibliothek, Kämmerei, Apotheke,
+      Sakristei, Schule, Reederei, Postkutsche, Schneiderei, Taverne, Weinberg, Windmühle, Winzerei, Wollmanufaktur.
+  prosperity-carpenter:
+    title: Zimmermann und Bauwerke
+    text: >
+      Stellt den Zimmermann nach Orléans. Jede Person nimmt eine Zimmermann-Erweiterung für ihr Tableau, ein
+      Abdeckplättchen für ihr Scriptorium und einen neutralen Würfel (vollendete Bauwerke kommen darunter). Mischt die
+      Bauwerkskarten und gebt jeder Person 2: eine behalten, die andere unter den Stapel.

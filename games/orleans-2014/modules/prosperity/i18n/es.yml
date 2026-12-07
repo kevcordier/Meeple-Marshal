@@ -1,0 +1,30 @@
+steps:
+  prosperity-board:
+    title: Tablero Prosperidad
+    text: >
+      Usad el tablero de escenario Prosperidad en lugar del tablero de buenas obras y guardad las losetas de Reloj de
+      arena: el tablero muestra los 16 eventos de la partida. Poned un cubo neutral en el evento 1 como contador de
+      rondas.
+  prosperity-goods:
+    title: Mercancías ocultas
+    text: >
+      Las losetas de Mercancía de caminos y vías fluviales quedan boca abajo toda la partida, hasta que alguien las
+      recoja. Ordenad el resto boca arriba en el mercado de mercancías como siempre.
+  prosperity-citizens:
+    title: Losetas de Ciudadano
+    text: >
+      Poned una loseta de Ciudadano en los marcadores de Barqueros y Caballeros y 3 en las buenas obras del tablero de
+      escenario. Ninguna en el marcador de Desarrollo ni en el mapa: las demás forman una reserva.
+  prosperity-place-tiles:
+    title: Losetas de Lugar
+    text: >
+      Usad solo estas losetas de Lugar, en sus categorías I y II: Mercado negro, Cervecería, Bodega, Quesería,
+      Depósito, Torre de pólvora, Almiar, Jardín de hierbas, Carreta, Hospital, Laboratorio, Biblioteca, Oficina,
+      Farmacia, Sacristía, Escuela, Naviera, Diligencia, Sastrería, Taberna, Viñedo, Molino, Lagar, Manufactura de
+      lana.
+  prosperity-carpenter:
+    title: Carpintero y Construcciones
+    text: >
+      Poned al Carpintero en Orléans. Cada jugador toma una ampliación Carpintero para su tablero, una loseta para
+      cubrir su Scriptorium y un cubo neutral (las Construcciones completadas van debajo). Barajad las cartas de
+      Construcción y repartid 2 a cada uno: quedaos una y poned la otra bajo el mazo.
