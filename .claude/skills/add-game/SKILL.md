@@ -9,9 +9,24 @@ argument-hint: "<Game name> [bgg id or url] [rulebook path]"
 Goal: a new `games/<slug>/` folder that the API loads without errors, with content in English and translations
 in fr / de / es. Game content is **data only**: no code change is expected. The format reference is
 [games/README.md](../../../games/README.md); the most complete example is
-[games/lost-ruins-of-arnak-2020/](../../../games/lost-ruins-of-arnak-2020/). Read both before writing anything.
+[games/lost-ruins-of-arnak-2020/](../../../games/lost-ruins-of-arnak-2020/).
 
 Arguments: `$ARGUMENTS`
+
+## Token budget
+
+Everything read into this context is re-read on every later turn, so keep it lean:
+
+- **Read only what you need.** Start from `games/_template/` (every file and key) and the README sections the game
+  uses: list them with `grep -n '^## ' games/README.md`, then read one with `sed -n '<start>,<end>p'`. Open an
+  Arnak file only to check a syntax you are unsure of (e.g. `automa.yml`, `modules/`), never the whole folder.
+- **Delegate bulk reading and writing to subagents** (rules extraction in step 1, translations in step 4): their
+  input and output stay out of this context; only their short report comes back.
+- **Filter command output**: `| tail -20` on builds, `grep` for failures, `jq` to count or pick JSON fields
+  instead of printing whole responses.
+- **Do not re-read a file you just wrote.**
+- **One game per session.** When asked for several games, finish one, then suggest `/compact` or a new session
+  before the next.
 
 ## 0. Intake: ask everything up front
 
@@ -77,9 +92,16 @@ the same as ours, but check it):
 
 How to use it:
 
+- **Do not read the rulebook in this context.** Spawn one `general-purpose` agent (`model: "sonnet"`) with the
+  rules URLs (base + included expansions) and the scope of step 0. It writes a compact notes file to the session
+  scratchpad (`<scratchpad>/<slug>-notes.md`) and replies only with its path and any doubts. In the notes:
+  components, setup steps, turn structure, actions, end-game trigger, scoring (every value and tiebreak), solo/automa
+  rules, expansion changes, useful FAQ clarifications. Facts and numbers only, in its own words, no copied text,
+  each section tagged with its source URL. Work from that file; fetch a page yourself only for a single
+  doubtful fact.
 - Rulebook pages are long (60k+ characters) and a single fetch gets truncated, with the rest summarized by a
-  model, which can be wrong. Read the rulebook **section by section** (ask for one chapter per fetch, verbatim
-  facts only) or work from the linked PDF, and never rely on the summarized part for numbers or rules.
+  model, which can be wrong. The agent must read the rulebook **section by section** (one chapter per fetch,
+  verbatim facts only) or work from the linked PDF, and never rely on the summarized part for numbers or rules.
 - Use the FAQ to settle ambiguities and to write `hint` texts and clarifications in the rules (e.g. a
   "Common questions" section), rephrased.
 - The text on RulesPal is the publisher's copyrighted rulebook: it is a **source to read, never to copy**.
@@ -136,7 +158,14 @@ the `orchestrator` agent and gets an ADR entry.
 
 ## 4. Translations (fr, de, es)
 
-For each of `fr`, `de`, `es`:
+Do not write translations in this context: once the English files are final, spawn **three agents in parallel**
+(one message, one per language, `subagent_type: "general-purpose"`, `model: "sonnet"`). Brief each with: the
+game folder path, its language, the rules below, `games/_template/i18n/fr.yml` as the key reference, the official
+localized names you know (game, expansions), and the instruction to reply only with the list of files written
+(no file content). Then check their work without reading it: the API validation of step 5 flags unknown ids,
+and `ls games/<slug>/rules/<lang>/` must match `ls games/<slug>/rules/*.md`.
+
+Rules for each of `fr`, `de`, `es`:
 
 - `i18n/<lang>.yml`: texts only, keyed by the ids of the English files (see `_template/i18n/fr.yml` for every
   available key: `name`, `description`, `expansions`, `setup.pools`, `setup.steps`, `score.categories`, `score.tiebreakRule`, `play`,
@@ -153,14 +182,14 @@ Never add ids, conditions or numbers in translation files — only texts.
 A malformed game is **silently skipped** by the API (only logged), so check explicitly:
 
 ```sh
-pnpm --filter @meeple-marshal/shared build && pnpm --filter api build
+pnpm --filter @meeple-marshal/shared build 2>&1 | tail -5 && pnpm --filter api build 2>&1 | tail -5
 P=$(( 4000 + RANDOM % 1000 ))   # a port of your own: other sessions may be validating games at the same time
 lsof -ti tcp:$P -sTCP:LISTEN && echo "port $P taken, pick another"   # must print nothing
 PORT=$P DATABASE_URL= GAMES_WATCH=false node apps/api/dist/main > /tmp/meeple-marshal-api.log 2>&1 &
 # wait until it listens, then:
 curl -sf localhost:$P/api/games | grep -o '"slug":"<slug>"'
 for l in en fr de es; do curl -sf "localhost:$P/api/games/<slug>?lang=$l" > /dev/null && echo "$l ok"; done
-curl -sf "localhost:$P/api/games/<slug>/rules/search?q=<a rule keyword>&lang=en"
+curl -sf "localhost:$P/api/games/<slug>/rules/search?q=<a rule keyword>&lang=en" | head -c 500
 curl -sfI localhost:$P/api/games/<slug>/cover   # only if the game has a cover: 200 + image Content-Type
 grep -E "WARN|ERROR" /tmp/meeple-marshal-api.log | grep "<slug>"   # must print nothing: load errors, unknown translation ids
 kill $(lsof -ti tcp:$P -sTCP:LISTEN)   # stop only your own server, never `pkill -f`: it kills other sessions' servers
@@ -169,7 +198,8 @@ kill $(lsof -ti tcp:$P -sTCP:LISTEN)   # stop only your own server, never `pkill
 Use the session scratchpad instead of `/tmp` when one is available. Shell variables may not survive between tool
 calls: write the chosen port down and reuse the number. If the server log shows `EADDRINUSE` or the process exits
 early, `curl` is reading someone else's API: pick another port. Fix every error or warning, then re-run.
-Also check in the JSON that setup steps, pools, score categories and play aids appear as expected, and that
+Also check in the JSON that setup steps, pools, score categories and play aids appear as expected (with `jq`
+on the fields you need, e.g. `jq '[.setup.steps[].id]'`, not the whole response), and that
 expansion-only content only shows with the expansion (`POST /api/games/<slug>/setup`).
 
 Optionally, run `pnpm dev` and look at the game pages (library, setup, rules, score, play) in each language.
@@ -177,8 +207,10 @@ Optionally, run `pnpm dev` and look at the game pages (library, setup, rules, sc
 ## 6. Golden rule checks
 
 ```sh
-pnpm build && pnpm test && pnpm check
+pnpm build 2>&1 | tail -15 && pnpm test 2>&1 | tail -25 && pnpm check 2>&1 | tail -10
 ```
+
+If a command fails, re-run only that one without the filter to read the full error.
 
 Add `pnpm --filter api test:e2e` if any API code was touched (it should not have been). Report each result; if one
 fails or cannot run, say so with the output — never "it should work".
