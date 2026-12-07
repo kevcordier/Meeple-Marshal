@@ -211,8 +211,9 @@
 			{#each order as i, pos (i)}
 				{@const name = session.players[i]}
 				{@const passed = session.passed.includes(i)}
-				<li class:current={i === session.current && !allPassed && !session.endedAt} class:passed>
-					<button class="ghost who" onclick={() => (session.current = i)} aria-label={t('play.turnOf', { name })}>
+				{@const current = i === session.current && !allPassed && !session.endedAt}
+				<li class:current class:passed>
+					<button class="ghost who" onclick={() => (session.current = i)} aria-current={current ? 'true' : undefined}>
 						<span class="pos" style={colorStyle(session.colors?.[i])}>{pos + 1}</span>
 						<span class="name">{#if session.bots?.[i]}<span class="bot" title={t('play.automaSeat')}>🤖</span>{/if}{name}</span>
 						{#if pos === 0}<span class="badge">{t('play.firstPlayer')}</span>{/if}
@@ -230,10 +231,10 @@
 		</ol>
 		{#if !session.endedAt}
 			{#if allPassed}
-				<p class="muted">{lastRound ? t('play.allPassedLast') : t('play.allPassed')}</p>
+				<p class="muted" role="status">{lastRound ? t('play.allPassedLast') : t('play.allPassed')}</p>
 			{:else}
 				<div class="row">
-					<strong>{t('play.turnOf', { name: session.players[session.current] })}</strong>
+					<strong role="status">{t('play.turnOf', { name: session.players[session.current] })}</strong>
 					<button onclick={nextTurn}>{t('play.nextPlayer')}</button>
 					<button class="ghost" onclick={pass}>{t('play.pass')}</button>
 				</div>
