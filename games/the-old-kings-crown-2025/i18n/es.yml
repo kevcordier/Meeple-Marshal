@@ -1,0 +1,342 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: La Corona del Viejo Rey
+description: >
+  El viejo rey ha desaparecido y la corona espera dueño. Dirige una de cuatro facciones en una lucha
+  guiada por cartas por un reino invadido por la maleza: puja por cartas de Reino, envía a tu Heraldo a
+  una Ubicación y juega en secreto cartas junto a las tres Regiones para revelarlas en Enfrentamientos.
+  Los vencedores reclaman recompensas e Influencia; tras cinco años, quien tenga más Influencia se
+  hace con la corona.
+  De Pablo Clark (Eerie Idol Games, 2025).
+expansions:
+  the-old-kings-crown-waking-kingdom-2025: Waking Kingdom
+setup:
+  pools:
+    factions:
+      nobility: { name: La Nobleza, description: "Defensa sólida, aguante y control." }
+      clans: { name: Los Clanes, description: "Movilidad, impulso y fuerza abrumadora." }
+      uprising: { name: La Insurrección, description: "Intrigas, fintas y eliminación de cartas rivales." }
+      gathering: { name: La Congregación, description: "Manipulación de cartas, subversión y una lenta acumulación de poder." }
+    advanced-setup-choice:
+      no-advanced-setup: { name: Preparación estándar }
+      advanced-setup: { name: Preparación avanzada, description: "Cada jugador empieza con una carta de Reino y puede repetir su mano inicial. Para jugadores con experiencia." }
+    aeronauts-choice:
+      no-aeronauts: { name: Sin los Aeronautas }
+      aeronauts: { name: Aeronautas, description: "Complejidad 2. Cartas de Aliado neutrales y el dirigible Near & Far." }
+    legendary-creatures-choice:
+      no-legendary-creatures: { name: Sin Criaturas Legendarias }
+      legendary-creatures: { name: Criaturas Legendarias, description: "Complejidad 2. Un segundo Heraldo y una poderosa carta de criatura por facción." }
+    negotiating-table-choice:
+      no-negotiating-table: { name: Sin la Mesa de Negociación }
+      negotiating-table: { name: Mesa de Negociación, description: "Complejidad 3. Trueques, Acuerdos Comerciales y Alianzas (3-4 jugadores)." }
+    night-map-choice:
+      no-night-map: { name: Sin el Mapa Nocturno }
+      night-map: { name: Mapa Nocturno, description: "Complejidad 1. Las seis Ubicaciones se redistribuyen entre las Regiones." }
+    travelling-town-choice:
+      no-travelling-town: { name: Sin la Ciudad Errante }
+      travelling-town: { name: Ciudad Errante, description: "Complejidad 2. Una ciudad ambulante donde se acumulan cartas de Reino adicionales e Influencia." }
+    whispering-tower-choice:
+      no-whispering-tower: { name: Sin la Torre de los Susurros }
+      whispering-tower: { name: Torre de los Susurros, description: "Complejidad 3. Dones ocultos que potencian tus cartas." }
+    wild-kingdom-cards-choice:
+      no-wild-kingdom-cards: { name: Sin cartas de Reino Salvaje }
+      wild-kingdom-cards: { name: Cartas de Reino Salvaje, description: "Complejidad 1-3. Hasta 15 nuevas y poderosas cartas de Reino." }
+  steps:
+    aeronauts-choice:
+      title: Aeronautas (Waking Kingdom)
+      text: Módulo opcional. El reglamento aconseja usar uno o dos módulos a la vez, sumando sus niveles de complejidad.
+    legendary-creatures-choice:
+      title: Criaturas Legendarias (Waking Kingdom)
+      text: Módulo opcional.
+    negotiating-table-choice:
+      title: Mesa de Negociación (Waking Kingdom)
+      text: Módulo opcional, solo para 3 o 4 jugadores.
+    night-map-choice:
+      title: Mapa Nocturno (Waking Kingdom)
+      text: Módulo opcional.
+    travelling-town-choice:
+      title: Ciudad Errante (Waking Kingdom)
+      text: Módulo opcional.
+    whispering-tower-choice:
+      title: Torre de los Susurros (Waking Kingdom)
+      text: Módulo opcional.
+    wild-kingdom-cards-choice:
+      title: Cartas de Reino Salvaje (Waking Kingdom)
+      text: Módulo opcional.
+    game-length:
+      title: Duración de la partida
+      text: >
+        Acordad el número de rondas antes de preparar la partida: **5** (estándar, recomendada), 4 (corta) o
+        6 (larga).
+    advanced-setup-choice:
+      title: Variante de preparación
+      text: La Preparación avanzada se puede combinar con cualquier duración de partida.
+    central-area:
+      title: Zona de juego central
+      text: Coloca el tablero del Reino al alcance de todos y la loseta de Consejos justo encima.
+    wild-kingdom-deck:
+      title: Mazo del Reino con cartas de Reino Salvaje
+      text: >
+        Decidid cuántas cartas de Reino Salvaje usar (1-5: complejidad 1, 6-10: 2, 11-15: 3) y robadlas al azar.
+        Añadid cartas de Reino básicas al azar hasta que el mazo tenga **30 cartas**, barajadlo y devolved a la caja
+        el resto de cartas de Reino.
+    advanced-deal:
+      title: Cartas de Reino iniciales (Preparación avanzada)
+      text: >
+        Reparte **5 cartas de Reino boca abajo** a cada jugador. Podéis mirar las vuestras y hablar de ellas, pero
+        no enseñarlas.
+    great-road:
+      title: El Gran Camino
+      text: >
+        Baraja las cartas de Reino boca abajo en la casilla situada más a la izquierda del Gran Camino: es el mazo
+        del Reino. Llena las tres casillas con cartas boca arriba, empezando por la derecha, y luego gira boca arriba
+        la carta superior del mazo: hay **cuatro** cartas visibles.
+    reserve:
+      title: Reserva y marcadores
+      text: >
+        Pon todas las fichas de Influencia y de Saber junto al tablero como Reserva. Coloca el Favor del Reino en el
+        Campo de Cosecha, el marcador de Estación en Primavera, el marcador de Ronda en la casilla 1 y apila los
+        marcadores de Enfrentamiento (III abajo, I arriba) en su casilla.
+    night-map:
+      title: Mapa Nocturno
+      text: >
+        Antes de los demás módulos, cubre las seis Ubicaciones impresas con las losetas del Mapa Nocturno: elegid la
+        disposición juntos o sacad una a una las seis fichas de Ubicación de la bolsa y llenad las Regiones de arriba
+        abajo, de izquierda a derecha (dos Ubicaciones por Región).
+    starting-locations:
+      title: Fichas de Ubicación
+      text: >
+        Mete las seis fichas de Ubicación en la bolsa. Cada pieza de módulo de abajo (Near & Far, Ciudad Errante,
+        Torre de los Susurros) empieza en la Ubicación de una ficha sacada de la bolsa; las fichas sacadas quedan
+        fuera, así que las piezas empiezan en Ubicaciones distintas. Vacía la bolsa al terminar.
+    aeronauts:
+      title: Aeronautas
+      text: >
+        Saca una ficha de Ubicación y pon allí el Near & Far. Baraja las 4 cartas de Aeronauta boca abajo, devuelve
+        una a la caja sin mirarla y deja las otras 3 al alcance como mazo de Aeronautas.
+    travelling-town:
+      title: Ciudad Errante
+      text: Saca una ficha de Ubicación y pon allí la Ciudad Errante. Deja la carta de la Ciudad Errante al alcance de todos.
+    whispering-tower:
+      title: Torre de los Susurros
+      text: >
+        Saca una ficha de Ubicación y pon allí la Torre de los Susurros. Baraja todos los Dones boca abajo en un
+        montón encima de la loseta de la Torre de los Susurros y coloca Dones boca abajo sobre ella: **3** en la
+        Cúspide, **2** en el Laberinto y **1** en la Entrada.
+    negotiating-table:
+      title: Mesa de Negociación
+      text: >
+        Coloca la loseta de la Mesa de Negociación en su casilla del tablero del Reino. Cada jugador guarda **2**
+        cartas de doble cara Acuerdo Comercial / Alianza en su Suministro.
+    factions:
+      title: Facciones
+      text: Elegid vuestras facciones o sorteadlas, y coged el tablero de jugador correspondiente.
+    player-pieces:
+      title: Tu zona de juego
+      text: >
+        Pon tu Heraldo y tus 5 Partidarios en sus huecos y ajusta el indicador de Tamaño de mano a su valor inicial
+        frente a la flecha. Desliza tus 4 losetas de Táctica, por la cara sin agotar, en la ranura inferior y sigue
+        el texto de PREPARACIÓN que tengan. Ten cerca tus fichas de Facción. Coloca tu loseta de Lugar de Poder junto
+        a tu tablero, saca de tu mazo de Facción las 5 cartas con coste de Saber (cartas de Facción Avanzadas y
+        cartas de Cuartel General) y apílalas boca arriba sobre ella.
+    legendary-creatures:
+      title: Criaturas Legendarias
+      text: >
+        Cada jugador pone su pieza de Criatura Legendaria junto a su Heraldo y su carta de Criatura Legendaria en su
+        Suministro.
+    starting-hand:
+      title: Mano inicial
+      text: >
+        Aparta a tu Heredero, baraja el resto de tu mazo de Facción boca abajo a la izquierda de tu tablero, luego
+        coge al Heredero y roba hasta tener **6 cartas**.
+    advanced-hand:
+      title: Repetir mano y carta de Reino inicial (Preparación avanzada)
+      text: >
+        Cada jugador puede repetir su mano una vez: devuelve al mazo todas las cartas salvo el Heredero, baraja y roba
+        hasta tu Tamaño de mano. Después elige una de tus 5 cartas de Reino, colócala boca abajo en tu tablero con una
+        carta de tu mano boca abajo encima, y baraja las otras 4 de vuelta en el mazo del Reino (mientras tanto,
+        aparta su carta superior boca arriba).
+    starting-order:
+      title: Orden inicial
+      text: >
+        Coloca las fichas de Orden en el marcador de Orden empezando por el jugador de más edad (o al azar). El
+        primer jugador coge la ficha de Jugador Activo.
+    simulacrum-board:
+      title: El Simulacro
+      text: >
+        Omite los pasos O y P de la preparación básica. Coloca el tablero del Simulacro dejando espacio alrededor para
+        su Suministro, pon su Heraldo y **3** Partidarios en sus huecos y los otros 7 Partidarios en la Pila de
+        Perdidos. Ten cerca sus fichas de Facción y su loseta de Lugar de Poder junto al tablero. No tiene cartas de
+        Cuartel General.
+    simulacrum-cards:
+      title: Cartas del Simulacro
+      text: >
+        Roba al azar **3** de sus 8 cartas de Facción Avanzadas y apílalas boca abajo sobre su Lugar de Poder
+        (devuelve el resto). Baraja sus 12 cartas de Facción Básicas y pasa cartas de arriba abajo del mazo hasta que
+        haya una carta con dorso de Oro encima: es su mazo, a la izquierda del tablero.
+    simulacrum-decks:
+      title: Fichas de Puja y mazos de Ambición e Intriga
+      text: >
+        Baraja sus 8 fichas de Puja en un montón boca abajo bajo el tablero. Baraja las 12 cartas de Ambición y las
+        12 cartas de Intriga en dos mazos boca abajo bajo el tablero.
+    simulacrum-fog:
+      title: Mazo de Niebla y primera Amenaza
+      text: >
+        Baraja las 24 cartas de Niebla (con la cara en blanco hacia arriba) y quédate **6** al azar boca abajo como
+        mazo de Niebla; devuelve el resto. Revela la superior y colócala en el espacio de Amenaza Principal encima
+        del tablero.
+    simulacrum-order:
+      title: Orden de turno en solitario
+      text: >
+        Pon la ficha de Puja superior, sin revelar, en el primer puesto del marcador de Orden: es la ficha de Orden
+        del Simulacro durante toda la partida. Tu ficha de Orden va segunda.
+    simulacrum-advanced:
+      title: La carta de Reino del Simulacro (Preparación avanzada)
+      text: >
+        Pon la carta inferior del mazo del Reino boca arriba en la casilla situada más a la izquierda del tablero del
+        Simulacro y Ocúpala con la ficha de Puja superior, boca arriba.
+    advanced-reveal:
+      title: Revelar las cartas de Reino iniciales (Preparación avanzada)
+      text: >
+        Una vez fijado el orden, revelad las cartas de Reino boca abajo y las cartas que tienen encima: cada carta
+        Ocupa ahora su carta de Reino. Resolved las instrucciones en negrita en orden de turno y luego robad hasta
+        vuestro Tamaño de mano.
+score:
+  categories:
+    influence: { label: Influencia, hint: "Fichas de Influencia en tu Suministro al final de la última ronda" }
+    lore: { label: Saber convertido, hint: "Solo si tu Lugar de Poder está vacío: 1 Influencia por cada 2 de Saber que queden en tu Suministro" }
+    trade-agreements: { label: Acuerdos Comerciales, hint: "Mesa de Negociación: 0 cartas -6, 1 carta -3, 2 cartas 0, 3 cartas +3, 4 o más +6" }
+  tiebreakRule: >
+    Gana el jugador empatado que tenga el **Favor del Reino**. Si ninguno lo tiene, gana el jugador empatado
+    **más alto en el marcador de Orden**. En solitario se aplica la misma regla entre tú y el Simulacro.
+play:
+  turn:
+    start-of-year:
+      title: Inicio del Año
+      text: >
+        Se omite en la ronda 1. Roba hasta tu Tamaño de mano (mazo vacío: **Desgaste**, baraja tu descarte, Tamaño
+        de mano -1, nunca por debajo de 3). Reordena el marcador de Orden por Influencia, de más a menos; los
+        jugadores empatados invierten su orden anterior.
+    simulacrum-start:
+      title: El año del Simulacro
+      text: Revela la carta superior de Niebla como su nueva Amenaza Principal (desde la ronda 2). No roba cartas.
+    bids:
+      title: Primavera - Pujas
+      text: >
+        Todos pujan a la vez con una carta boca abajo y luego se revelan. De mayor a menor Fuerza (empates: más alto
+        en el marcador de Orden): coge una carta del Gran Camino y Ocúpala, roba una carta de Reino de un rival con
+        más Fuerza que su ocupante, o recupera tu carta. Después rellena el Gran Camino.
+    simulacrum-bid:
+      title: La puja del Simulacro
+      text: >
+        Puja con su ficha de Puja superior. Al resolverla: revela una carta de Ambición; si muestra el icono de robo y
+        su Fuerza supera a uno de tus ocupantes, roba según la prioridad de Palo; si no, coge una carta del Gran
+        Camino según la prioridad de Palo (la flecha decide los empates). Luego obtiene una bonificación por cada
+        carta de Reino que Ocupa.
+    negotiation:
+      title: Paso de Negociación
+      text: Haced trueques, Acuerdos Comerciales y Alianzas, todos a la vez, antes de colocar los Heraldos.
+    heralds-cards:
+      title: Primavera - Heraldos y cartas
+      text: >
+        En orden de turno, coloca tu Heraldo en cualquier Ubicación. Después todos colocan a la vez **una carta boca
+        abajo junto a cada Región** (los Aliados se declaran antes, en orden de turno).
+    spring-actions:
+      title: Paso de Acción de Primavera
+      text: En orden de turno, activa tus Acciones y Órdenes de Primavera, como colocar Partidarios en las Regiones.
+    summer:
+      title: Verano - Enfrentamientos
+      text: >
+        El último jugador del marcador de Orden fija el orden de los Enfrentamientos con los marcadores de
+        Enfrentamiento. En cada Región: revelar, Paso de Acción de Día, Efectos de Noche, sumar la Fuerza (cartas + 1
+        por Partidario + bonificaciones). Los empates pueden iniciar un nuevo Enfrentamiento. El ganador elige una
+        Ubicación: recompensa de Heraldo (+1, roba 1 a cada Heraldo allí) y luego la recompensa de la Ubicación.
+    autumn:
+      title: Paso de Acción de Otoño
+      text: En orden de turno, Gobierna una vez, Viaja una vez y activa las Acciones y Órdenes de Otoño, en cualquier orden.
+    winter:
+      title: Invierno
+      text: >
+        Resuelve los Efectos de Invierno. Limpieza: los Heraldos vuelven a casa, los Partidarios del Mapa van a la
+        Pila de Perdidos, los marcadores de Enfrentamiento vuelven, las cartas Activas van al descarte (las cartas
+        con Influencia pierden 1 en su lugar). Avanza el marcador de Ronda.
+    simulacrum-winter:
+      title: La limpieza del Simulacro
+      text: >
+        3 de sus Partidarios del Mapa vuelven a su tablero y el resto van a la Pila de Perdidos. Las Amenazas y la
+        Niebla van bajo el mazo de Niebla; las cartas de Ambición y de Intriga van bajo sus mazos.
+    game-end:
+      title: Fin de la partida
+      text: >
+        Tras la última ronda, un Lugar de Poder vacío convierte 2 de Saber en 1 de Influencia. Gana quien tenga más
+        Influencia; los empates se resuelven por el Favor del Reino y después por el marcador de Orden.
+  actions:
+    place-supporters:
+      title: Colocar Partidarios
+      tag: Primavera
+      text: Mueve cualquier número de tus Partidarios de tu tablero a cualquier Región. Cada uno suma 1 de Fuerza al primer Enfrentamiento allí.
+    govern:
+      title: Gobernar
+      tag: Otoño
+      text: Pon una carta con Votos de tu mano en un Consejo. La recompensa del Castillo también te deja Gobernar, vaciando ese Consejo.
+    journey:
+      title: Viajar
+      tag: Otoño
+      text: Envía una carta con iconos de Saber de tu mano a la Pila de Perdidos y gana esa cantidad de Saber. Las cartas Rastreador van a tu descarte.
+    site-of-power:
+      title: Comprar en tu Lugar de Poder
+      tag: Saber
+      text: Cada vez que ganes Saber, puedes gastarlo en costes de Saber. Las cartas Avanzadas van a tu mano (o encima del mazo), las de Cuartel General a tu Suministro.
+    council-relics:
+      title: Consejo de Reliquias
+      tag: Recompensa de Heraldo
+      text: Al reclamar una recompensa de Heraldo, retira tus cartas o fichas de este Consejo para ganar 1 de Influencia por cada Voto retirado.
+    council-secrets:
+      title: Consejo de Secretos
+      tag: Acción
+      text: Coloca una ficha de Facción por cada Voto aquí en Ubicaciones. 4 de tus fichas en una Ubicación reclaman su recompensa (sin Influencia).
+    council-oaths:
+      title: Consejo de Juramentos
+      tag: Acción
+      text: Devuelve un Partidario por cada Voto aquí del Mapa o de la Pila de Perdidos a tu tablero, más uno si tienes más Votos.
+    kingdoms-favour:
+      title: Favor del Reino
+      tag: Acción
+      text: Usa la Acción de Favor de tu facción y gira el disco hacia abajo; tras su tercer uso vuelve al Campo de Cosecha.
+    ambush:
+      title: Emboscada
+      tag: Orden
+      text: Acción de Día, una vez por Enfrentamiento y carta. Añade al Enfrentamiento una carta boca abajo de tu mano; se revela tras el Paso de Acción.
+    retreat:
+      title: Retirada
+      tag: Orden
+      text: Acción de Día, una vez por Enfrentamiento. Devuelve a tu mano cualquiera de tus cartas Activas aquí, y tu Heraldo y Partidarios a tu tablero.
+    flank:
+      title: Flanquear
+      tag: Orden
+      text: Acción de Día, una vez por Enfrentamiento. Mueve esta carta a una Región aún no resuelta.
+    rally:
+      title: Reagrupar
+      tag: Orden
+      text: Devuelve a tu mano esta carta (Propia) o hasta X cartas Activas (Cualquiera X), una vez por cada Paso indicado.
+    deploy:
+      title: Desplegar
+      tag: Orden
+      text: Juega esta carta de tu mano boca arriba junto a una Región, con X de Influencia de la Reserva encima.
+    deadly:
+      title: Letal
+      tag: Orden
+      text: Efecto de Noche, obligatorio. Elimina todas las cartas Activas rivales del Enfrentamiento (a la Pila de Perdidos), salvo las Invulnerables.
+    simulacrum-round:
+      title: La ronda del Simulacro
+      tag: Solitario
+      text: |
+        1. **Inicio del Año**: revela una carta de Niebla como Amenaza Principal (+1 Secundaria si tiene el Favor del Reino). No roba nada.
+        2. **Pujas**: ficha de Puja superior; revela una carta de Ambición y luego roba (icono de robo) o toma una carta del Gran Camino según la prioridad de Palo.
+        3. **Bonificación de cartas de Reino** por carta Ocupada: Reliquias +1 de Influencia; Secretos 1 de Influencia en un Consejo y +1 de Saber; Juramentos 1 Partidario de vuelta.
+        4. **Heraldo y cartas**: Heraldo a su Región principal (Ubicación según la flecha); roba 3 cartas, mejor Rango primero, en el orden de la Ambición.
+        5. **Primavera**: revela una carta de Intriga; coloca Niebla y Partidarios en el orden de la Intriga; usa sus Acciones de Primavera.
+        6. **Verano**: marcadores de Enfrentamiento en el orden de la Intriga si es el último; Fuerza de la Amenaza donde haya Niebla; en un empate juega su carta superior.
+        7. **Otoño**: 1 de Influencia en el Consejo de su Palo principal, resuelve Secretos y Juramentos, +1 de Saber, Acciones de Otoño.
+        8. **Invierno**: 3 Partidarios vuelven a su tablero y el resto a la Pila de Perdidos; Niebla, Ambición e Intriga bajo sus mazos.
+
+        En cualquier momento: 3 de Saber compran la carta superior de su Lugar de Poder (Lugar vacío: 2 de Saber → 1 de Influencia).

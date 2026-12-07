@@ -1,0 +1,27 @@
+name: The Old King's Crown
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 357873
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }
+age: 12
+solo: true           # official solo mode against the Simulacrum (separate solo rulebook, rules/07-solo.md)
+complexity: hard     # BGG weight 3.72
+melodiceUrl: null    # no verified playlist
+description: >
+  The old king is gone and the crown lies unclaimed. Lead one of four factions in a card-driven
+  struggle for an overgrown kingdom: bid for Kingdom Cards, send your Herald to a Location, then
+  secretly play cards next to the three Regions and reveal them in Clashes. Winners claim rewards
+  and Influence; after five years, the most Influence takes the crown.
+  By Pablo Clark (Eerie Idol Games, 2025).
+# Facts from BoardGameGeek (thing 357873) and the rulebook credits.
+# Publishers: original publisher only (localized editions are listed on BGG).
+released: 2025
+designers: [Pablo Clark]
+developers: [Pablo Clark, Andrew McKelvey, Neo Teng Whay]
+artists: [Pablo Clark]
+publishers: [Eerie Idol Games]
+tags: [card-game, fantasy, strategy, bluffing, hand-management, deck-building, area-control, solo]
+relations: []
+# Songs of Home (BGG 463981, 2026) is left out: no rulebook source available yet.
+expansions:
+  - { slug: the-old-kings-crown-waking-kingdom-2025, name: Waking Kingdom, bggId: 404385 }

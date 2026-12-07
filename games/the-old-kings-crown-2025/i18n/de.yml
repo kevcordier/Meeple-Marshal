@@ -1,0 +1,341 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: "The Old King's Crown"
+description: >
+  Der alte König ist fort, und die Krone hat keinen Träger. Führe eine von vier Fraktionen in einem
+  kartengetriebenen Ringen um ein überwuchertes Königreich: Biete auf Königreichskarten, schicke deinen
+  Herold an einen Schauplatz, lege dann verdeckt Karten an die drei Regionen und decke sie in Konflikten auf.
+  Wer siegt, erhält Belohnungen und Einfluss; nach fünf Jahren nimmt sich, wer den meisten Einfluss hat,
+  die Krone.
+  Von Pablo Clark (Eerie Idol Games, 2025).
+expansions:
+  the-old-kings-crown-waking-kingdom-2025: Waking Kingdom
+setup:
+  pools:
+    factions:
+      nobility: { name: Der Adel, description: "Starke Verteidigung, Durchhaltevermögen und Kontrolle." }
+      clans: { name: Die Clans, description: "Beweglichkeit, Schwung und überwältigende Kraft." }
+      uprising: { name: Der Aufstand, description: "Ränke, Finten und das Ausschalten gegnerischer Karten." }
+      gathering: { name: Die Versammlung, description: "Kartenmanipulation, Unterwanderung und langsamer Machtaufbau." }
+    advanced-setup-choice:
+      no-advanced-setup: { name: Normaler Aufbau }
+      advanced-setup: { name: Fortgeschrittener Aufbau, description: "Alle beginnen mit einer Königreichskarte und dürfen einen Mulligan nehmen. Für Erfahrene." }
+    aeronauts-choice:
+      no-aeronauts: { name: Ohne die Aeronauten }
+      aeronauts: { name: Aeronauten, description: "Komplexität 2. Neutrale Verbündeten-Karten und das Luftschiff Near & Far." }
+    legendary-creatures-choice:
+      no-legendary-creatures: { name: Ohne Legendäre Kreaturen }
+      legendary-creatures: { name: Legendäre Kreaturen, description: "Komplexität 2. Ein zweiter Herold und eine mächtige Kreaturenkarte pro Fraktion." }
+    negotiating-table-choice:
+      no-negotiating-table: { name: Ohne den Verhandlungstisch }
+      negotiating-table: { name: Verhandlungstisch, description: "Komplexität 3. Tauschhandel, Handelsabkommen und Bündnisse (3–4 Personen)." }
+    night-map-choice:
+      no-night-map: { name: Ohne die Nachtkarte }
+      night-map: { name: Nachtkarte, description: "Komplexität 1. Die sechs Schauplätze werden neu auf die Regionen verteilt." }
+    travelling-town-choice:
+      no-travelling-town: { name: Ohne die Wandernde Stadt }
+      travelling-town: { name: Wandernde Stadt, description: "Komplexität 2. Eine wandernde Stadt, in der sich zusätzliche Königreichskarten und Einfluss ansammeln." }
+    whispering-tower-choice:
+      no-whispering-tower: { name: Ohne den Flüsternden Turm }
+      whispering-tower: { name: Flüsternder Turm, description: "Komplexität 3. Verborgene Gaben, die deine Karten stärken." }
+    wild-kingdom-cards-choice:
+      no-wild-kingdom-cards: { name: Ohne Wilde Königreichskarten }
+      wild-kingdom-cards: { name: Wilde Königreichskarten, description: "Komplexität 1–3. Bis zu 15 mächtige neue Königreichskarten." }
+  steps:
+    aeronauts-choice:
+      title: Aeronauten (Waking Kingdom)
+      text: Optionales Modul. Die Regel empfiehlt ein oder zwei Module gleichzeitig; addiert dabei ihre Komplexitätswerte.
+    legendary-creatures-choice:
+      title: Legendäre Kreaturen (Waking Kingdom)
+      text: Optionales Modul.
+    negotiating-table-choice:
+      title: Verhandlungstisch (Waking Kingdom)
+      text: Optionales Modul, nur für 3 oder 4 Personen.
+    night-map-choice:
+      title: Nachtkarte (Waking Kingdom)
+      text: Optionales Modul.
+    travelling-town-choice:
+      title: Wandernde Stadt (Waking Kingdom)
+      text: Optionales Modul.
+    whispering-tower-choice:
+      title: Flüsternder Turm (Waking Kingdom)
+      text: Optionales Modul.
+    wild-kingdom-cards-choice:
+      title: Wilde Königreichskarten (Waking Kingdom)
+      text: Optionales Modul.
+    game-length:
+      title: Spieldauer
+      text: >
+        Legt vor dem Aufbau die Anzahl der Runden fest: **5** (normal, empfohlen), 4 (kurz) oder 6 (lang).
+    advanced-setup-choice:
+      title: Aufbauvariante
+      text: Der Fortgeschrittene Aufbau lässt sich mit jeder Spieldauer kombinieren.
+    central-area:
+      title: Zentraler Spielbereich
+      text: Legt den Königreichsplan in die Reichweite aller und das Räteplättchen direkt darüber.
+    wild-kingdom-deck:
+      title: Königreichsstapel mit Wilden Königreichskarten
+      text: >
+        Legt fest, wie viele Wilde Königreichskarten ihr verwendet (1–5: Komplexität 1, 6–10: 2, 11–15: 3), und
+        zieht sie zufällig. Ergänzt zufällige Königreichskarten des Grundspiels, bis der Stapel **30 Karten**
+        umfasst, mischt ihn und legt alle übrigen Königreichskarten in die Schachtel zurück.
+    advanced-deal:
+      title: Start-Königreichskarten (Fortgeschrittener Aufbau)
+      text: >
+        Teilt allen **5 verdeckte Königreichskarten** aus. Du darfst deine ansehen und über sie sprechen, sie aber
+        nicht zeigen.
+    great-road:
+      title: Die Große Straße
+      text: >
+        Mischt die Königreichskarten verdeckt auf das Feld ganz links der Großen Straße: Das ist der
+        Königreichsstapel. Füllt die drei Felder von rechts beginnend mit offenen Karten auf und dreht dann die
+        oberste Karte des Stapels um: **Vier** Karten sind sichtbar.
+    reserve:
+      title: Reserve und Marker
+      text: >
+        Legt alle Einfluss- und Wissensplättchen als Reserve neben den Plan. Legt die Gunst des Königreichs auf das
+        Erntefeld, den Jahreszeitenmarker auf Frühling, den Rundenmarker auf Feld 1 und stapelt die Konfliktmarker
+        (III unten, I oben) auf ihr Feld.
+    night-map:
+      title: Nachtkarte
+      text: >
+        Deckt vor den anderen Modulen die sechs aufgedruckten Schauplätze mit den Plättchen der Nachtkarte ab: Wählt
+        die Anordnung gemeinsam oder zieht die sechs Schauplatzplättchen nacheinander aus dem Beutel und füllt die
+        Regionen von oben nach unten, erst links, dann rechts (zwei Schauplätze pro Region).
+    starting-locations:
+      title: Schauplatzplättchen
+      text: >
+        Legt die sechs Schauplatzplättchen in den Beutel. Jedes Modulteil unten (Near & Far, Wandernde Stadt,
+        Flüsternder Turm) beginnt auf dem Schauplatz eines daraus gezogenen Plättchens; gezogene Plättchen bleiben
+        draußen, die Teile beginnen also auf verschiedenen Schauplätzen. Leert den Beutel am Ende.
+    aeronauts:
+      title: Aeronauten
+      text: >
+        Zieht ein Schauplatzplättchen und stellt die Near & Far dorthin. Mischt die 4 Aeronautenkarten verdeckt, legt
+        eine ungesehen in die Schachtel zurück und legt die anderen 3 als Aeronautenstapel in Reichweite.
+    travelling-town:
+      title: Wandernde Stadt
+      text: Zieht ein Schauplatzplättchen und stellt die Wandernde Stadt dorthin. Legt die Karte der Wandernden Stadt in die Reichweite aller.
+    whispering-tower:
+      title: Flüsternder Turm
+      text: >
+        Zieht ein Schauplatzplättchen und stellt den Flüsternden Turm dorthin. Mischt alle Gaben verdeckt zu einem
+        Stapel über dem Plättchen des Flüsternden Turms und legt verdeckte Gaben darauf: **3** auf die Spitze,
+        **2** auf das Labyrinth und **1** auf den Eingang.
+    negotiating-table:
+      title: Verhandlungstisch
+      text: >
+        Legt das Plättchen des Verhandlungstischs auf sein Feld des Königreichsplans. Alle behalten **2**
+        doppelseitige Karten Handelsabkommen / Bündnis in ihrem Vorrat.
+    factions:
+      title: Fraktionen
+      text: Wählt eure Fraktionen oder lost sie aus und nehmt das passende Spielertableau.
+    player-pieces:
+      title: Dein Spielbereich
+      text: >
+        Setze deinen Herold und deine 5 Anhänger in ihre Felder und stelle den Handkartenmarker mit seinem Startwert
+        an den Pfeil. Schiebe deine 4 Taktikplättchen mit der unerschöpften Seite nach oben in den unteren Schlitz
+        und befolge jeden AUFBAU-Text darauf. Halte deine Fraktionsmarker bereit. Lege dein Plättchen Ort der Macht
+        neben dein Tableau, nimm dann die 5 Karten mit Wissenskosten (Fortgeschrittene Fraktionskarten und
+        HQ-Karten) aus deinem Fraktionsdeck und staple sie offen darauf.
+    legendary-creatures:
+      title: Legendäre Kreaturen
+      text: >
+        Alle stellen ihre Figur der Legendären Kreatur neben ihren Herold und legen ihre Karte der Legendären Kreatur
+        in ihren Vorrat.
+    starting-hand:
+      title: Starthand
+      text: >
+        Lege deinen Erben beiseite, mische den Rest deines Fraktionsdecks verdeckt links neben dein Tableau, nimm
+        dann den Erben und ziehe, bis du **6 Karten** hast.
+    advanced-hand:
+      title: Mulligan und Start-Königreichskarte (Fortgeschrittener Aufbau)
+      text: >
+        Alle dürfen einmal neu ziehen: Lege alle Karten außer dem Erben zurück aufs Deck, mische und ziehe bis zu
+        deinem Handkartenlimit. Wähle dann eine deiner 5 Königreichskarten, lege sie verdeckt auf dein Tableau, eine
+        Handkarte verdeckt obendrauf, und mische die 4 anderen zurück in den Königreichsstapel (lege seine offene
+        oberste Karte so lange beiseite).
+    starting-order:
+      title: Startreihenfolge
+      text: >
+        Legt die Reihenfolgemarker von der ältesten Person abwärts (oder zufällig) auf die Reihenfolgeleiste. Wer
+        zuerst dran ist, nimmt den Aktivmarker.
+    simulacrum-board:
+      title: Das Simulakrum
+      text: >
+        Überspringe die Schritte O und P des normalen Aufbaus. Lege das Simulakrum-Tableau mit Platz für seinen
+        Vorrat aus, setze seinen Herold und **3** Anhänger in ihre Felder und die anderen 7 Anhänger auf die
+        Verlustablage. Halte seine Fraktionsmarker bereit und lege sein Plättchen Ort der Macht neben das Tableau.
+        Es hat keine HQ-Karten.
+    simulacrum-cards:
+      title: Karten des Simulakrums
+      text: >
+        Ziehe zufällig **3** seiner 8 Fortgeschrittenen Fraktionskarten und staple sie verdeckt auf seinen Ort der
+        Macht (der Rest kommt zurück). Mische seine 12 Basis-Fraktionskarten und lege dann oberste Karten nach unten,
+        bis eine Karte mit goldener Rückseite oben liegt: Das ist sein Deck, links neben dem Tableau.
+    simulacrum-decks:
+      title: Gebotsplättchen, Ambitions- und Intrigenstapel
+      text: >
+        Mische seine 8 Gebotsplättchen zu einem verdeckten Stapel unter dem Tableau. Mische die 12 Ambitionskarten
+        und die 12 Intrigenkarten zu zwei verdeckten Stapeln unter dem Tableau.
+    simulacrum-fog:
+      title: Nebelstapel und erste Bedrohung
+      text: >
+        Mische die 24 Nebelkarten (leere Seite oben) und behalte zufällig **6** verdeckt als Nebelstapel; der Rest
+        kommt zurück. Decke die oberste auf und lege sie auf das Feld Hauptbedrohung über dem Tableau.
+    simulacrum-order:
+      title: Solo-Reihenfolge
+      text: >
+        Lege das oberste Gebotsplättchen unaufgedeckt auf den ersten Platz der Reihenfolgeleiste: Es ist für die
+        ganze Partie der Reihenfolgemarker des Simulakrums. Dein Reihenfolgemarker kommt auf Platz zwei.
+    simulacrum-advanced:
+      title: Königreichskarte des Simulakrums (Fortgeschrittener Aufbau)
+      text: >
+        Lege die unterste Karte des Königreichsstapels offen auf das Feld ganz links des Simulakrum-Tableaus und
+        besetze sie mit dem obersten Gebotsplättchen, offen.
+    advanced-reveal:
+      title: Start-Königreichskarten aufdecken (Fortgeschrittener Aufbau)
+      text: >
+        Sobald die Reihenfolge steht, deckt die verdeckten Königreichskarten und die Karten darauf auf: Jede Karte
+        besetzt nun ihre Königreichskarte. Handelt fettgedruckte Anweisungen in Zugreihenfolge ab und zieht dann bis
+        zu eurem Handkartenlimit.
+score:
+  categories:
+    influence: { label: Einfluss, hint: "Einflussplättchen in deinem Vorrat am Ende der letzten Runde" }
+    lore: { label: Umgewandeltes Wissen, hint: "Nur wenn dein Ort der Macht leer ist: 1 Einfluss je 2 Wissen in deinem Vorrat" }
+    trade-agreements: { label: Handelsabkommen, hint: "Verhandlungstisch: 0 Karten -6, 1 Karte -3, 2 Karten 0, 3 Karten +3, 4 oder mehr +6" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die **Gunst des Königreichs** hält. Hält sie niemand davon, gewinnt, wer
+    **auf der Reihenfolgeleiste weiter oben** steht. Solo: Dieselbe Regel gilt zwischen dir und dem Simulakrum.
+play:
+  turn:
+    start-of-year:
+      title: Jahresbeginn
+      text: >
+        Entfällt in Runde 1. Ziehe bis zu deinem Handkartenlimit (Deck leer: **Zermürbung**, mische deinen
+        Ablagestapel, Handkartenlimit -1, nie unter 3). Ordnet die Reihenfolgeleiste nach Einfluss neu, die meisten
+        zuerst; Gleichstehende tauschen ihre bisherige Reihenfolge.
+    simulacrum-start:
+      title: Das Jahr des Simulakrums
+      text: Decke die oberste Nebelkarte als neue Hauptbedrohung auf (ab Runde 2). Es zieht keine Karten.
+    bids:
+      title: Frühling – Gebote
+      text: >
+        Alle bieten gleichzeitig eine verdeckte Karte, dann aufdecken. Von der höchsten Stärke abwärts (Gleichstand:
+        höher auf der Reihenfolgeleiste): Nimm eine Karte der Großen Straße und besetze sie, stiehl eine
+        Königreichskarte eines Gegners, deren besetzende Karte schwächer ist, oder nimm deine Karte zurück. Füllt
+        dann die Große Straße auf.
+    simulacrum-bid:
+      title: Gebot des Simulakrums
+      text: >
+        Es bietet sein oberstes Gebotsplättchen. Beim Abhandeln: Decke eine Ambitionskarte auf; zeigt sie das
+        Diebstahlsymbol und schlägt ihre Stärke eine deiner besetzenden Karten, stiehlt es nach Farbpriorität;
+        sonst nimmt es eine Karte der Großen Straße nach Farbpriorität (Pfeil bei Gleichstand). Danach erhält es
+        einen Bonus pro besetzter Königreichskarte.
+    negotiation:
+      title: Verhandlungsschritt
+      text: Tauschhandel, Handelsabkommen und Bündnisse, alle gleichzeitig, bevor die Herolde platziert werden.
+    heralds-cards:
+      title: Frühling – Herolde und Karten
+      text: >
+        Stelle in Zugreihenfolge deinen Herold auf einen beliebigen Schauplatz. Dann legen alle gleichzeitig **eine
+        verdeckte Karte an jede Region** (Verbündete werden zuerst in Zugreihenfolge angesagt).
+    spring-actions:
+      title: Frühlings-Aktionsschritt
+      text: Aktiviere in Zugreihenfolge deine Frühlingsaktionen und Befehle, etwa das Platzieren von Anhängern in Regionen.
+    summer:
+      title: Sommer – Konflikte
+      text: >
+        Wer auf der Reihenfolgeleiste zuletzt steht, legt mit den Konfliktmarkern die Konfliktreihenfolge fest. In
+        jeder Region: aufdecken, Tag-Aktionsschritt, Nacht-Effekte, Stärke zählen (Karten + 1 pro Anhänger + Boni).
+        Ein Gleichstand kann einen neuen Konflikt auslösen. Wer siegt, wählt einen Schauplatz: Herold-Belohnung (+1,
+        stiehl 1 von jedem Herold dort), dann die Schauplatz-Belohnung.
+    autumn:
+      title: Herbst-Aktionsschritt
+      text: Regiere in Zugreihenfolge einmal, reise einmal und aktiviere beliebige Herbstaktionen und Befehle, in beliebiger Reihenfolge.
+    winter:
+      title: Winter
+      text: >
+        Handelt die Wintereffekte ab. Aufräumen: Herolde nach Hause, Anhänger auf der Landkarte auf die Verlustablage,
+        Konfliktmarker zurück, aktive Karten auf den Ablagestapel (Karten mit Einfluss verlieren stattdessen 1).
+        Rückt den Rundenmarker vor.
+    simulacrum-winter:
+      title: Aufräumen des Simulakrums
+      text: >
+        3 seiner Anhänger auf der Landkarte kehren auf sein Tableau zurück, der Rest kommt auf die Verlustablage.
+        Bedrohungen und Nebel kommen unter den Nebelstapel; Ambitions- und Intrigenkarten unter ihre Stapel.
+    game-end:
+      title: Spielende
+      text: >
+        Nach der letzten Runde wandelt ein leerer Ort der Macht 2 Wissen in 1 Einfluss um. Der meiste Einfluss
+        gewinnt; bei Gleichstand entscheidet die Gunst des Königreichs, dann die Reihenfolgeleiste.
+  actions:
+    place-supporters:
+      title: Anhänger platzieren
+      tag: Frühling
+      text: Bewege beliebig viele deiner Anhänger von deinem Tableau in beliebige Regionen. Jeder gibt im ersten Konflikt dort +1 Stärke.
+    govern:
+      title: Regieren
+      tag: Herbst
+      text: Lege eine Karte mit Stimmen aus deiner Hand in einen Rat. Auch die Belohnung der Burg lässt dich regieren und räumt diesen Rat.
+    journey:
+      title: Reisen
+      tag: Herbst
+      text: Lege eine Karte mit Wissenssymbolen aus deiner Hand auf die Verlustablage und erhalte so viel Wissen. Pfadfinder-Karten kommen auf deinen Ablagestapel.
+    site-of-power:
+      title: Von deinem Ort der Macht kaufen
+      tag: Wissen
+      text: Immer wenn du Wissen erhältst, darfst du es für Wissenskosten ausgeben. Fortgeschrittene Karten kommen auf deine Hand (oder oben aufs Deck), HQ-Karten in deinen Vorrat.
+    council-relics:
+      title: Rat der Reliquien
+      tag: Herold-Belohnung
+      text: Erhältst du eine Herold-Belohnung, entferne deine Karten oder Marker aus diesem Rat und erhalte 1 Einfluss pro entfernter Stimme.
+    council-secrets:
+      title: Rat der Geheimnisse
+      tag: Aktion
+      text: Platziere pro Stimme hier einen Fraktionsmarker auf Schauplätzen. 4 deiner Marker auf einem Schauplatz bringen dir seine Belohnung (ohne Einfluss).
+    council-oaths:
+      title: Rat der Eide
+      tag: Aktion
+      text: Hole pro Stimme hier einen Anhänger von der Landkarte oder der Verlustablage auf dein Tableau zurück, einen mehr, wenn du die meisten Stimmen hast.
+    kingdoms-favour:
+      title: Gunst des Königreichs
+      tag: Aktion
+      text: Nutze die Gunstaktion deiner Fraktion und drehe die Scheibe herunter; nach dem dritten Einsatz kehrt sie aufs Erntefeld zurück.
+    ambush:
+      title: Hinterhalt
+      tag: Befehl
+      text: Tag-Aktion, einmal pro Konflikt und Karte. Füge dem Konflikt eine verdeckte Karte aus deiner Hand hinzu; sie wird nach dem Aktionsschritt aufgedeckt.
+    retreat:
+      title: Rückzug
+      tag: Befehl
+      text: Tag-Aktion, einmal pro Konflikt. Nimm beliebige deiner aktiven Karten hier auf die Hand zurück, deinen Herold und deine Anhänger zurück auf dein Tableau.
+    flank:
+      title: Flankieren
+      tag: Befehl
+      text: Tag-Aktion, einmal pro Konflikt. Bewege diese Karte in eine noch nicht abgehandelte Region.
+    rally:
+      title: Sammeln
+      tag: Befehl
+      text: Nimm diese Karte (Selbst) oder bis zu X aktive Karten (Beliebige X) auf die Hand zurück, einmal pro angegebenem Schritt.
+    deploy:
+      title: Entsenden
+      tag: Befehl
+      text: Spiele diese Karte aus deiner Hand offen an eine Region, mit X Einfluss aus der Reserve darauf.
+    deadly:
+      title: Tödlich
+      tag: Befehl
+      text: Nacht-Effekt, verpflichtend. Eliminiert jede aktive gegnerische Karte im Konflikt (auf die Verlustablage), außer unverwundbaren.
+    simulacrum-round:
+      title: Die Runde des Simulakrums
+      tag: Solo
+      text: |
+        1. **Jahresbeginn**: Decke eine Nebelkarte als Hauptbedrohung auf (+1 Nebenbedrohung, wenn es die Gunst des Königreichs hält). Es zieht nichts.
+        2. **Gebote**: oberstes Gebotsplättchen; decke eine Ambitionskarte auf, dann stiehlt es (Diebstahl-Symbol) oder nimmt eine Karte der Großen Straße nach Farbpriorität.
+        3. **Königreichskarten-Bonus** pro besetzter Karte: Reliquien +1 Einfluss; Geheimnisse 1 Einfluss in einen Rat und +1 Wissen; Eide 1 Anhänger zurück.
+        4. **Herold und Karten**: Herold in seine oberste Region (Schauplatz nach Pfeil); ziehe 3 Karten, bester Rang zuerst, in Ambitionsreihenfolge.
+        5. **Frühling**: Decke eine Intrigenkarte auf; platziere Nebel und Anhänger in Intrigenreihenfolge; es nutzt seine Frühlingsaktionen.
+        6. **Sommer**: Konfliktmarker in Intrigenreihenfolge, wenn es Letztes ist; Bedrohungsstärke, wo Nebel liegt; bei Gleichstand spielt es seine oberste Karte.
+        7. **Herbst**: 1 Einfluss in den Rat seiner obersten Farbe, Geheimnisse und Eide abhandeln, +1 Wissen, Herbstaktionen.
+        8. **Winter**: 3 Anhänger zurück auf sein Tableau, der Rest auf die Verlustablage; Nebel-, Ambitions- und Intrigenkarten unter ihre Stapel.
+
+        Jederzeit: 3 Wissen kaufen die oberste Karte seines Orts der Macht (leerer Ort: 2 Wissen → 1 Einfluss).

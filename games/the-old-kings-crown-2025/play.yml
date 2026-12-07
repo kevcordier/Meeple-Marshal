@@ -1,0 +1,137 @@
+# Game aids shown on the "Play" page. Standard game: 5 rounds (4 short, 6 extended).
+rounds: 5
+rotateFirstPlayer: false   # turn order follows Influence on the Order Track (Start of the Year)
+
+turn:
+  - id: start-of-year
+    title: Start of the Year
+    text: >
+      Skipped in round 1. Draw up to your Hand Size (empty deck: **Attrition**, shuffle your discard, Hand Size -1,
+      never below 3). Re-sort the Order Track by Influence, most first; tied players swap their previous order.
+  - id: simulacrum-start
+    title: The Simulacrum's year
+    text: Reveal the top Fog card as its new Principal Threat (from round 2). It draws no cards.
+    when: { players: { max: 1 } }
+  - id: bids
+    title: Spring - Bids
+    text: >
+      Everyone bids a face-down card at once, then reveal. From the highest Strength down (ties: higher on the Order
+      Track): take a Great Road card and Occupy it, steal an opponent's Kingdom Card with a higher Strength than its
+      occupier, or take your card back. Then refill the Great Road.
+  - id: simulacrum-bid
+    title: The Simulacrum's bid
+    text: >
+      It bids its top Bidding Token. When resolving: reveal an Ambition Card; if it shows the steal icon and its
+      Strength beats one of your occupiers, it steals by Suit priority; otherwise it takes a Great Road card by Suit
+      priority (arrow for ties). It then gains a bonus per Kingdom Card it Occupies.
+    when: { players: { max: 1 } }
+  - id: negotiation
+    title: Negotiation Step
+    text: Barter, make Trade Agreements and form Alliances, all at once, before Heralds are placed.
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025, players: { min: 3 } }
+  - id: heralds-cards
+    title: Spring - Heralds and cards
+    text: >
+      In turn order, place your Herald on any Location. Then everyone at once places **one face-down card next to
+      each Region** (Allies are declared first, in turn order).
+  - id: spring-actions
+    title: Spring Action Step
+    text: In turn order, activate your Spring Actions and Commands, such as placing Supporters on Regions.
+  - id: summer
+    title: Summer - Clashes
+    text: >
+      The last player on the Order Track sets the Clash order with the Clash Markers. In each Region: reveal, Day
+      Action Step, Night Effects, tally Strength (cards + 1 per Supporter + bonuses). Ties may start a new Clash.
+      The winner picks a Location: Herald reward (+1, steal 1 from each Herald there), then the Location reward.
+  - id: autumn
+    title: Autumn Action Step
+    text: In turn order, Govern once, Journey once and activate any Autumn Actions and Commands, in any order.
+  - id: winter
+    title: Winter
+    text: >
+      Resolve Winter Effects. Cleanup: Heralds home, Supporters on the Map to the Lost Pile, Clash Markers back,
+      Active cards to the discard (cards with Influence lose 1 instead). Advance the Round Marker.
+  - id: simulacrum-winter
+    title: The Simulacrum's cleanup
+    text: >
+      3 of its Supporters on the Map return to its board, the rest go to the Lost Pile. Threats and Fog go under the
+      Fog Deck; Ambition and Scheme cards go under their decks.
+    when: { players: { max: 1 } }
+  - id: game-end
+    title: End of the game
+    text: >
+      After the last round, an empty Site of Power converts 2 Lore into 1 Influence. Most Influence wins; ties go
+      to the Kingdom's Favour, then to the Order Track.
+
+actions:
+  - id: place-supporters
+    title: Place Supporters
+    tag: Spring
+    text: Move any of your Supporters from your board to any Regions. Each adds 1 Strength to the first Clash there.
+  - id: govern
+    title: Govern
+    tag: Autumn
+    text: Put a card with Votes from your hand into a Council. Castle reward also lets you Govern, clearing that Council.
+  - id: journey
+    title: Journey
+    tag: Autumn
+    text: Send a card with Lore icons from your hand to the Lost Pile and gain that much Lore. Pathfinder cards go to your discard.
+  - id: site-of-power
+    title: Buy from your Site of Power
+    tag: Lore
+    text: Whenever you gain Lore, you may spend it on Lore Costs. Advanced cards go to your hand (or deck top), HQ Cards to your Supply.
+  - id: council-relics
+    title: Council of Relics
+    tag: Herald reward
+    text: When you claim a Herald reward, remove your cards or markers from this Council to gain 1 Influence per Vote removed.
+  - id: council-secrets
+    title: Council of Secrets
+    tag: Action
+    text: Place one Faction Marker per Vote here on Locations. 4 of your markers on a Location claim its reward (no Influence).
+  - id: council-oaths
+    title: Council of Oaths
+    tag: Action
+    text: Return one Supporter per Vote here from the Map or Lost Pile to your board, plus one if you have the most Votes.
+  - id: kingdoms-favour
+    title: Kingdom's Favour
+    tag: Action
+    text: Use your faction's Favour Action and turn the disc down; after its third use it goes back to the Harvest Field.
+  - id: ambush
+    title: Ambush
+    tag: Command
+    text: Day Action, once per Clash per card. Add a face-down card from your hand to the Clash; it is revealed after the Action Step.
+  - id: retreat
+    title: Retreat
+    tag: Command
+    text: Day Action, once per Clash. Take any of your Active cards here back to hand, and your Herald and Supporters back to your board.
+  - id: flank
+    title: Flank
+    tag: Command
+    text: Day Action, once per Clash. Move this card to a Region not resolved yet.
+  - id: rally
+    title: Rally
+    tag: Command
+    text: Move this card (Self) or up to X Active cards (Any X) back to your hand, once per listed Step.
+  - id: deploy
+    title: Deploy
+    tag: Command
+    text: Play this card from your hand face up next to a Region, with X Influence from the Reserve on it.
+  - id: deadly
+    title: Deadly
+    tag: Command
+    text: Night Effect, mandatory. Eliminates every opponent's Active card in the Clash (to the Lost Pile), except Invulnerable ones.
+  - id: simulacrum-round
+    title: The Simulacrum's round
+    tag: Solo
+    when: { players: { max: 1 } }
+    text: |
+      1. **Start of the Year**: reveal a Fog card as its Principal Threat (+1 Secondary if it holds the Kingdom's Favour). It draws nothing.
+      2. **Bids**: top Bidding Token; reveal an Ambition Card, then steal (steal icon) or take a Great Road card by Suit priority.
+      3. **Kingdom Card bonus** per Occupied card: Relics +1 Influence; Secrets 1 Influence on a Council and +1 Lore; Oaths 1 Supporter back.
+      4. **Herald and cards**: Herald to its top Region (Location by arrow); draw 3, best Tier first, in Ambition order.
+      5. **Spring**: reveal a Scheme Card; place Fog and Supporters in Scheme order; use its Spring Actions.
+      6. **Summer**: Clash Markers in Scheme order if last; Threat Strength where Fog lies; on a tie it plays its top card.
+      7. **Autumn**: 1 Influence on its top Suit's Council, resolve Secrets and Oaths, +1 Lore, Autumn Actions.
+      8. **Winter**: 3 Supporters back to its board, the rest to the Lost Pile; Fog, Ambition and Scheme cards under their decks.
+
+      Any time: 3 Lore buys its top Site of Power card (empty Site: 2 Lore → 1 Influence).

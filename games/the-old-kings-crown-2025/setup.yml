@@ -1,0 +1,228 @@
+# Setup of The Old King's Crown (rulebook steps A-P), the Simulacrum solo setup and the Waking Kingdom modules.
+pools:
+  factions:
+    - { id: nobility, name: The Nobility, description: "Strong defence, staying power and control." }
+    - { id: clans, name: The Clans, description: "Mobility, momentum and overwhelming force." }
+    - { id: uprising, name: The Uprising, description: "Scheming, feints and eliminating rival cards." }
+    - { id: gathering, name: The Gathering, description: "Card manipulation, subversion and a slow build-up of power." }
+  advanced-setup-choice:
+    - { id: no-advanced-setup, name: Standard setup }
+    - { id: advanced-setup, name: Advanced setup, description: "Each player starts with a Kingdom Card and may mulligan. For experienced players." }
+  # Waking Kingdom modules: all can be combined, so each one gets its own yes/no pool and step.
+  # The item with a modules/<id>/ folder brings that module's rules.
+  aeronauts-choice:
+    - { id: no-aeronauts, name: Without the Aeronauts, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: aeronauts, name: Aeronauts, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 2. Neutral Ally cards and the Near & Far airship." }
+  legendary-creatures-choice:
+    - { id: no-legendary-creatures, name: Without Legendary Creatures, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: legendary-creatures, name: Legendary Creatures, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 2. A second Herald and a powerful creature card per faction." }
+  negotiating-table-choice:
+    - { id: no-negotiating-table, name: Without the Negotiating Table, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: negotiating-table, name: Negotiating Table, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 3. Bartering, Trade Agreements and Alliances (3-4 players)." }
+  night-map-choice:
+    - { id: no-night-map, name: Without the Night Map, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: night-map, name: Night Map, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 1. The six Locations are rearranged across the Regions." }
+  travelling-town-choice:
+    - { id: no-travelling-town, name: Without the Travelling Town, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: travelling-town, name: Travelling Town, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 2. A wandering town where extra Kingdom Cards and Influence pile up." }
+  whispering-tower-choice:
+    - { id: no-whispering-tower, name: Without the Whispering Tower, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: whispering-tower, name: Whispering Tower, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 3. Hidden Boons that empower your cards." }
+  wild-kingdom-cards-choice:
+    - { id: no-wild-kingdom-cards, name: Without Wild Kingdom Cards, expansion: the-old-kings-crown-waking-kingdom-2025 }
+    - { id: wild-kingdom-cards, name: Wild Kingdom Cards, expansion: the-old-kings-crown-waking-kingdom-2025, description: "Complexity 1-3. Up to 15 powerful new Kingdom Cards." }
+
+steps:
+  # Waking Kingdom module choices first: later game steps depend on them.
+  - id: aeronauts-choice
+    title: Aeronauts (Waking Kingdom)
+    text: Optional module. The rulebook advises one or two modules at a time, adding up their complexity ratings.
+    choose: { pool: aeronauts-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: legendary-creatures-choice
+    title: Legendary Creatures (Waking Kingdom)
+    text: Optional module.
+    choose: { pool: legendary-creatures-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: negotiating-table-choice
+    title: Negotiating Table (Waking Kingdom)
+    text: Optional module, for 3 or 4 players only.
+    choose: { pool: negotiating-table-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025, players: { min: 3 } }
+  - id: night-map-choice
+    title: Night Map (Waking Kingdom)
+    text: Optional module.
+    choose: { pool: night-map-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: travelling-town-choice
+    title: Travelling Town (Waking Kingdom)
+    text: Optional module.
+    choose: { pool: travelling-town-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: whispering-tower-choice
+    title: Whispering Tower (Waking Kingdom)
+    text: Optional module.
+    choose: { pool: whispering-tower-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: wild-kingdom-cards-choice
+    title: Wild Kingdom Cards (Waking Kingdom)
+    text: Optional module.
+    choose: { pool: wild-kingdom-cards-choice, count: 1 }
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+
+  - id: game-length
+    title: Game length
+    text: >
+      Agree on the number of rounds before setting up: **5** (standard, recommended), 4 (short) or 6 (extended).
+  - id: advanced-setup-choice
+    title: Setup variant
+    text: The Advanced Setup can be combined with any game length.
+    choose: { pool: advanced-setup-choice, count: 1 }
+
+  - id: central-area
+    title: Central play area
+    text: Put the Kingdom Board within everyone's reach and the Councils tile just above it.
+  - id: wild-kingdom-deck
+    title: Kingdom Deck with Wild Kingdom Cards
+    text: >
+      Decide how many Wild Kingdom Cards to use (1-5: complexity 1, 6-10: 2, 11-15: 3) and draw them at random.
+      Add random base Kingdom Cards until the deck holds **30 cards**, shuffle it and put every other Kingdom Card
+      back in the box.
+    when: { picked: { wild-kingdom-cards-choice: [wild-kingdom-cards] } }
+  - id: advanced-deal
+    title: Starting Kingdom Cards (Advanced Setup)
+    text: >
+      Deal **5 face-down Kingdom Cards** to each player. You may look at yours and talk about them, but not show them.
+    when: { picked: { advanced-setup-choice: [advanced-setup] } }
+  - id: great-road
+    title: The Great Road
+    text: >
+      Shuffle the Kingdom Cards face down on the leftmost space of the Great Road: this is the Kingdom Deck. Fill the
+      three spaces with face-up cards, starting from the right, then turn the top card of the deck face up: **four**
+      cards are visible.
+  - id: reserve
+    title: Reserve and markers
+    text: >
+      Put all Influence and Lore tokens next to the board as the Reserve. Place the Kingdom's Favour on the Harvest
+      Field, the Season Marker on Spring, the Round Marker on slot 1, and stack the Clash Markers (III at the bottom,
+      I on top) on their slot.
+  - id: night-map
+    title: Night Map
+    text: >
+      Before the other modules, cover the six printed Locations with the Night Map tiles: choose the layout together,
+      or draw the six Location tokens from the bag one by one and fill the Regions top to bottom, left then right
+      (two Locations per Region).
+    when: { picked: { night-map-choice: [night-map] } }
+  - id: starting-locations
+    title: Location tokens
+    text: >
+      Put the six Location tokens in the bag. Each module piece below (Near & Far, Travelling Town, Whispering
+      Tower) starts on the Location of a token drawn from it; drawn tokens stay out, so the pieces start on
+      different Locations. Empty the bag at the end.
+    when: { expansion: the-old-kings-crown-waking-kingdom-2025 }
+  - id: aeronauts
+    title: Aeronauts
+    text: >
+      Draw a Location token and put the Near & Far there. Shuffle the 4 Aeronaut cards face down, return one to the box unseen and leave the other 3 within reach as
+      the Aeronaut Deck.
+    when: { picked: { aeronauts-choice: [aeronauts] } }
+  - id: travelling-town
+    title: Travelling Town
+    text: Draw a Location token and put the Travelling Town there. Put the Travelling Town card within reach of everyone.
+    when: { picked: { travelling-town-choice: [travelling-town] } }
+  - id: whispering-tower
+    title: Whispering Tower
+    text: >
+      Draw a Location token and put the Whispering Tower there. Shuffle all Boons face down into a stack above the Whispering Tower tile, then place face-down Boons on it:
+      **3** on the Pinnacle, **2** on the Labyrinth and **1** on the Entrance.
+    when: { picked: { whispering-tower-choice: [whispering-tower] } }
+  - id: negotiating-table
+    title: Negotiating Table
+    text: >
+      Place the Negotiating Table tile on its space of the Kingdom Board. Each player keeps **2** double-sided Trade
+      Agreement / Alliance cards in their Supply.
+    when: { picked: { negotiating-table-choice: [negotiating-table] } }
+
+  - id: factions
+    title: Factions
+    text: Choose your factions or draw them at random, and take the matching Player Board.
+    choose: { pool: factions, perPlayer: 1 }
+  - id: player-pieces
+    title: Your play area
+    text: >
+      Put your Herald and your 5 Supporters in their slots and set the Hand Size Marker with its starting value
+      against the arrow. Slide your 4 Tactic Tiles, unexhausted side up, into the lower slot and follow any SETUP
+      text on them. Keep your Faction Markers nearby. Place your Site of Power tile beside your board, then take the
+      5 cards with a Lore Cost (Advanced Faction Cards and HQ Cards) out of your Faction Deck and stack them face up
+      on it.
+  - id: legendary-creatures
+    title: Legendary Creatures
+    text: >
+      Each player puts their Legendary Creature piece next to their Herald and their Legendary Creature card in
+      their Supply.
+    when: { picked: { legendary-creatures-choice: [legendary-creatures] } }
+  - id: starting-hand
+    title: Starting hand
+    text: >
+      Set your Heir aside, shuffle the rest of your Faction Deck face down to the left of your board, then take the
+      Heir and draw until you hold **6 cards**.
+  - id: advanced-hand
+    title: Mulligan and starting Kingdom Card (Advanced Setup)
+    text: >
+      Each player may redraw once: put every card except the Heir back on the deck, shuffle and draw up to your Hand
+      Size. Then choose one of your 5 Kingdom Cards, place it face down on your board with a card from your hand face
+      down on top, and shuffle the 4 others back into the Kingdom Deck (keep its face-up top card aside meanwhile).
+    when: { picked: { advanced-setup-choice: [advanced-setup] } }
+  - id: starting-order
+    title: Starting order
+    text: >
+      Place the Order Markers on the Order Track from the oldest player down (or at random). The first player
+      takes the Active Player Marker.
+    when: { players: { min: 2 } }
+
+  # Solo: the Simulacrum (solo rulebook, Standard Simulacrum).
+  - id: simulacrum-board
+    title: The Simulacrum
+    text: >
+      Skip steps O and P of the base setup. Place the Simulacrum Board with room around it for its Supply, put its
+      Herald and **3** Supporters in their slots and the other 7 Supporters in the Lost Pile. Keep its Faction Markers
+      nearby and its Site of Power tile next to the board. It has no HQ Cards.
+    when: { players: { max: 1 } }
+  - id: simulacrum-cards
+    title: Simulacrum cards
+    text: >
+      Draw **3** of its 8 Advanced Faction Cards at random and stack them face down on its Site of Power (return the
+      rest). Shuffle its 12 Basic Faction Cards, then move top cards to the bottom until a Gold-backed card is on top:
+      this is its Deck, left of the board.
+    when: { players: { max: 1 } }
+  - id: simulacrum-decks
+    title: Bidding Tokens, Ambition and Scheme Decks
+    text: >
+      Shuffle its 8 Bidding Tokens into a face-down stack under the board. Shuffle the 12 Ambition Cards and the
+      12 Scheme Cards into two face-down decks under the board.
+    when: { players: { max: 1 } }
+  - id: simulacrum-fog
+    title: Fog Deck and first Threat
+    text: >
+      Shuffle the 24 Fog Cards (blank side up) and keep **6** at random face down as the Fog Deck; return the rest.
+      Reveal the top one and place it in the Principal Threat space above the board.
+    when: { players: { max: 1 } }
+  - id: simulacrum-order
+    title: Solo turn order
+    text: >
+      Put the top Bidding Token, unrevealed, in first place on the Order Track: it is the Simulacrum's Order Marker
+      for the whole game. Your Order Marker goes second.
+    when: { players: { max: 1 } }
+  - id: simulacrum-advanced
+    title: The Simulacrum's Kingdom Card (Advanced Setup)
+    text: >
+      Put the bottom card of the Kingdom Deck face up on the leftmost slot of the Simulacrum Board and Occupy it
+      with the top Bidding Token, face up.
+    when: { players: { max: 1 }, picked: { advanced-setup-choice: [advanced-setup] } }
+
+  - id: advanced-reveal
+    title: Reveal starting Kingdom Cards (Advanced Setup)
+    text: >
+      Once the order is set, reveal the face-down Kingdom Cards and the cards on them: each card now Occupies its
+      Kingdom Card. Resolve any bold instructions in turn order, then draw up to your Hand Size.
+    when: { picked: { advanced-setup-choice: [advanced-setup] } }

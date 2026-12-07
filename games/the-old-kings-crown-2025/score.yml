@@ -1,0 +1,10 @@
+# No printed score pad: Influence (i) in your Supply decides the winner; these rows follow the end-of-game steps.
+categories:
+  - { id: influence, label: Influence, hint: "Influence tokens in your Supply at the end of the final round" }
+  - { id: lore, label: Lore converted, hint: "Only if your Site of Power is empty: 1 Influence per 2 Lore left in your Supply" }
+  - { id: trade-agreements, label: Trade Agreements, expansion: the-old-kings-crown-waking-kingdom-2025, hint: "Negotiating Table: 0 cards -6, 1 card -3, 2 cards 0, 3 cards +3, 4 or more +6" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player holding the **Kingdom's Favour** wins. If none of them holds it, the tied player **highest on the
+  Order Track** wins. Solo: the same rule applies between you and the Simulacrum.
+lowestWins: false

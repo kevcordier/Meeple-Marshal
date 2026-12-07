@@ -1,0 +1,6 @@
+[data-game='the-old-kings-crown-2025'] {
+  --game-accent: #3b2a55;           /* royal violet */
+  --game-accent-contrast: #f6efdc;
+  --game-surface: #f3ecdb;          /* old parchment */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}

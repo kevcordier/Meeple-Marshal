@@ -1,0 +1,343 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: "The Old King's Crown"
+description: >
+  Le vieux roi n'est plus et la couronne n'a pas de maître. Menez l'une des quatre
+  factions dans une lutte à base de cartes pour un royaume envahi par la végétation :
+  enchérissez pour des cartes Royaume, envoyez votre Héraut sur un Lieu, puis jouez
+  vos cartes face cachée près des trois Régions et révélez-les lors des Affrontements.
+  Les vainqueurs remportent récompenses et Influence ; au bout de cinq années, celui
+  qui a le plus d'Influence ceint la couronne.
+  De Pablo Clark (Eerie Idol Games, 2025).
+expansions:
+  the-old-kings-crown-waking-kingdom-2025: "Waking Kingdom"
+setup:
+  pools:
+    factions:
+      nobility: { name: "La Noblesse", description: "Défense solide, endurance et contrôle." }
+      clans: { name: "Les Clans", description: "Mobilité, élan et force écrasante." }
+      uprising: { name: "Le Soulèvement", description: "Intrigues, feintes et élimination des cartes adverses." }
+      gathering: { name: "Le Rassemblement", description: "Manipulation de cartes, subversion et montée en puissance progressive." }
+    advanced-setup-choice:
+      no-advanced-setup: { name: "Mise en place standard" }
+      advanced-setup: { name: "Mise en place avancée", description: "Chaque joueur commence avec une carte Royaume et peut repiocher sa main. Pour joueurs expérimentés." }
+    aeronauts-choice:
+      no-aeronauts: { name: "Sans les Aéronautes" }
+      aeronauts: { name: "Aéronautes", description: "Complexité 2. Cartes Allié neutres et le dirigeable Near & Far." }
+    legendary-creatures-choice:
+      no-legendary-creatures: { name: "Sans les Créatures légendaires" }
+      legendary-creatures: { name: "Créatures légendaires", description: "Complexité 2. Un second Héraut et une puissante carte créature par faction." }
+    negotiating-table-choice:
+      no-negotiating-table: { name: "Sans la Table des négociations" }
+      negotiating-table: { name: "Table des négociations", description: "Complexité 3. Troc, Accords commerciaux et Alliances (3-4 joueurs)." }
+    night-map-choice:
+      no-night-map: { name: "Sans la Carte de nuit" }
+      night-map: { name: "Carte de nuit", description: "Complexité 1. Les six Lieux sont réarrangés entre les Régions." }
+    travelling-town-choice:
+      no-travelling-town: { name: "Sans la Ville itinérante" }
+      travelling-town: { name: "Ville itinérante", description: "Complexité 2. Une ville vagabonde où s'accumulent des cartes Royaume supplémentaires et de l'Influence." }
+    whispering-tower-choice:
+      no-whispering-tower: { name: "Sans la Tour des murmures" }
+      whispering-tower: { name: "Tour des murmures", description: "Complexité 3. Des Bienfaits cachés qui renforcent vos cartes." }
+    wild-kingdom-cards-choice:
+      no-wild-kingdom-cards: { name: "Sans les cartes Royaume sauvage" }
+      wild-kingdom-cards: { name: "Cartes Royaume sauvage", description: "Complexité 1-3. Jusqu'à 15 nouvelles cartes Royaume puissantes." }
+  steps:
+    aeronauts-choice:
+      title: "Aéronautes (Waking Kingdom)"
+      text: "Module optionnel. Le livret de règles conseille un ou deux modules à la fois, en additionnant leurs niveaux de complexité."
+    legendary-creatures-choice:
+      title: "Créatures légendaires (Waking Kingdom)"
+      text: "Module optionnel."
+    negotiating-table-choice:
+      title: "Table des négociations (Waking Kingdom)"
+      text: "Module optionnel, uniquement à 3 ou 4 joueurs."
+    night-map-choice:
+      title: "Carte de nuit (Waking Kingdom)"
+      text: "Module optionnel."
+    travelling-town-choice:
+      title: "Ville itinérante (Waking Kingdom)"
+      text: "Module optionnel."
+    whispering-tower-choice:
+      title: "Tour des murmures (Waking Kingdom)"
+      text: "Module optionnel."
+    wild-kingdom-cards-choice:
+      title: "Cartes Royaume sauvage (Waking Kingdom)"
+      text: "Module optionnel."
+    game-length:
+      title: "Durée de la partie"
+      text: >
+        Convenez du nombre de manches avant la mise en place : **5** (standard, recommandé), 4 (courte) ou 6 (longue).
+    advanced-setup-choice:
+      title: "Variante de mise en place"
+      text: "La Mise en place avancée peut se combiner avec n'importe quelle durée de partie."
+    central-area:
+      title: "Zone de jeu centrale"
+      text: "Placez le plateau Royaume à portée de tous et la tuile Conseils juste au-dessus."
+    wild-kingdom-deck:
+      title: "Pioche Royaume avec les cartes Royaume sauvage"
+      text: >
+        Décidez combien de cartes Royaume sauvage utiliser (1-5 : complexité 1, 6-10 : 2, 11-15 : 3) et tirez-les au
+        hasard. Ajoutez des cartes Royaume de base au hasard jusqu'à ce que la pioche compte **30 cartes**, mélangez-la
+        et rangez toutes les autres cartes Royaume dans la boîte.
+    advanced-deal:
+      title: "Cartes Royaume de départ (Mise en place avancée)"
+      text: >
+        Distribuez **5 cartes Royaume face cachée** à chaque joueur. Vous pouvez regarder les vôtres et en parler,
+        mais pas les montrer.
+    great-road:
+      title: "La Grande Route"
+      text: >
+        Mélangez les cartes Royaume face cachée sur l'emplacement le plus à gauche de la Grande Route : c'est la
+        pioche Royaume. Remplissez les trois emplacements avec des cartes face visible, en commençant par la droite,
+        puis retournez face visible la carte du dessus de la pioche : **quatre** cartes sont visibles.
+    reserve:
+      title: "Réserve et marqueurs"
+      text: >
+        Placez tous les jetons Influence et Savoir à côté du plateau : c'est la Réserve. Placez la Faveur du Royaume
+        sur le Champ des moissons, le marqueur de Saison sur le Printemps, le marqueur de Manche sur la case 1, et
+        empilez les marqueurs d'Affrontement (III en dessous, I au-dessus) sur leur emplacement.
+    night-map:
+      title: "Carte de nuit"
+      text: >
+        Avant les autres modules, recouvrez les six Lieux imprimés avec les tuiles de la Carte de nuit : choisissez
+        la disposition ensemble, ou tirez un par un les six jetons Lieu du sac et remplissez les Régions de haut en
+        bas, de gauche à droite (deux Lieux par Région).
+    starting-locations:
+      title: "Jetons Lieu"
+      text: >
+        Mettez les six jetons Lieu dans le sac. Chaque élément de module ci-dessous (Near & Far, Ville itinérante,
+        Tour des murmures) commence sur le Lieu d'un jeton tiré du sac ; les jetons tirés restent dehors, donc les
+        éléments commencent sur des Lieux différents. Videz le sac à la fin.
+    aeronauts:
+      title: "Aéronautes"
+      text: >
+        Tirez un jeton Lieu et placez-y le Near & Far. Mélangez les 4 cartes Aéronaute face cachée, remettez-en une
+        dans la boîte sans la regarder et laissez les 3 autres à portée de main : c'est la pioche Aéronautes.
+    travelling-town:
+      title: "Ville itinérante"
+      text: "Tirez un jeton Lieu et placez-y la Ville itinérante. Placez la carte Ville itinérante à portée de tous."
+    whispering-tower:
+      title: "Tour des murmures"
+      text: >
+        Tirez un jeton Lieu et placez-y la Tour des murmures. Mélangez tous les Bienfaits face cachée en une pile
+        au-dessus de la tuile Tour des murmures, puis placez-y des Bienfaits face cachée : **3** sur le Sommet,
+        **2** sur le Labyrinthe et **1** sur l'Entrée.
+    negotiating-table:
+      title: "Table des négociations"
+      text: >
+        Placez la tuile Table des négociations sur son emplacement du plateau Royaume. Chaque joueur garde **2**
+        cartes recto verso Accord commercial / Alliance dans son Stock.
+    factions:
+      title: "Factions"
+      text: "Choisissez vos factions ou tirez-les au hasard, et prenez le plateau Joueur correspondant."
+    player-pieces:
+      title: "Votre zone de jeu"
+      text: >
+        Placez votre Héraut et vos 5 Partisans dans leurs emplacements et réglez le marqueur de Taille de main sur sa
+        valeur de départ, face à la flèche. Glissez vos 4 tuiles Tactique, face non épuisée visible, dans
+        l'emplacement inférieur et suivez le texte SETUP éventuel qu'elles portent. Gardez vos marqueurs de Faction à
+        proximité. Placez votre tuile Lieu de Pouvoir à côté de votre plateau, puis retirez de votre paquet de Faction
+        les 5 cartes ayant un coût en Savoir (cartes Faction avancées et cartes QG) et empilez-les face visible dessus.
+    legendary-creatures:
+      title: "Créatures légendaires"
+      text: >
+        Chaque joueur place sa figurine de Créature légendaire à côté de son Héraut et sa carte Créature légendaire
+        dans son Stock.
+    starting-hand:
+      title: "Main de départ"
+      text: >
+        Mettez votre Héritier de côté, mélangez le reste de votre paquet de Faction face cachée à gauche de votre
+        plateau, puis prenez l'Héritier et piochez jusqu'à avoir **6 cartes** en main.
+    advanced-hand:
+      title: "Repioche et carte Royaume de départ (Mise en place avancée)"
+      text: >
+        Chaque joueur peut repiocher une fois : remettez toutes vos cartes sauf l'Héritier sur votre pioche,
+        mélangez et piochez jusqu'à votre Taille de main. Choisissez ensuite l'une de vos 5 cartes Royaume, placez-la
+        face cachée sur votre plateau avec une carte de votre main face cachée par-dessus, et remélangez les 4 autres
+        dans la pioche Royaume (en mettant de côté sa carte du dessus face visible pendant ce temps).
+    starting-order:
+      title: "Ordre de départ"
+      text: >
+        Placez les marqueurs d'Ordre sur la piste d'Ordre du joueur le plus âgé au plus jeune (ou au hasard). Le
+        premier joueur prend le marqueur de Joueur actif.
+    simulacrum-board:
+      title: "Le Simulacre"
+      text: >
+        Sautez les étapes O et P de la mise en place de base. Placez le plateau Simulacre en laissant de la place
+        autour pour son Stock, placez son Héraut et **3** Partisans dans leurs emplacements et les 7 autres Partisans
+        dans la pile des Perdus. Gardez ses marqueurs de Faction à proximité et sa tuile Lieu de Pouvoir à côté du
+        plateau. Il n'a pas de cartes QG.
+    simulacrum-cards:
+      title: "Cartes du Simulacre"
+      text: >
+        Tirez au hasard **3** de ses 8 cartes Faction avancées et empilez-les face cachée sur son Lieu de Pouvoir
+        (rangez les autres). Mélangez ses 12 cartes Faction de base, puis déplacez les cartes du dessus en dessous
+        jusqu'à ce qu'une carte à dos Or soit au-dessus : c'est sa pioche, à gauche du plateau.
+    simulacrum-decks:
+      title: "Jetons d'Enchère, pioches Ambition et Machination"
+      text: >
+        Mélangez ses 8 jetons d'Enchère en une pile face cachée sous le plateau. Mélangez les 12 cartes Ambition et
+        les 12 cartes Machination en deux pioches face cachée sous le plateau.
+    simulacrum-fog:
+      title: "Pioche Brume et première Menace"
+      text: >
+        Mélangez les 24 cartes Brume (face vierge visible) et gardez-en **6** au hasard face cachée : c'est la pioche
+        Brume ; rangez les autres. Révélez celle du dessus et placez-la sur l'emplacement Menace principale au-dessus
+        du plateau.
+    simulacrum-order:
+      title: "Ordre du tour en solo"
+      text: >
+        Placez le jeton d'Enchère du dessus, sans le révéler, en première place sur la piste d'Ordre : c'est le
+        marqueur d'Ordre du Simulacre pour toute la partie. Votre marqueur d'Ordre se place en deuxième position.
+    simulacrum-advanced:
+      title: "La carte Royaume du Simulacre (Mise en place avancée)"
+      text: >
+        Placez la carte du dessous de la pioche Royaume face visible sur l'emplacement le plus à gauche du plateau
+        Simulacre et Occupez-la avec le jeton d'Enchère du dessus, face visible.
+    advanced-reveal:
+      title: "Révélation des cartes Royaume de départ (Mise en place avancée)"
+      text: >
+        Une fois l'ordre établi, révélez les cartes Royaume face cachée et les cartes posées dessus : chaque carte
+        Occupe désormais sa carte Royaume. Résolvez les instructions en gras dans l'ordre du tour, puis piochez
+        jusqu'à votre Taille de main.
+score:
+  categories:
+    influence: { label: "Influence", hint: "Jetons Influence dans votre Stock à la fin de la dernière manche" }
+    lore: { label: "Savoir converti", hint: "Uniquement si votre Lieu de Pouvoir est vide : 1 Influence pour 2 Savoir restant dans votre Stock" }
+    trade-agreements: { label: "Accords commerciaux", hint: "Table des négociations : 0 carte -6, 1 carte -3, 2 cartes 0, 3 cartes +3, 4 ou plus +6" }
+  tiebreakRule: >
+    Le joueur à égalité qui détient la **Faveur du Royaume** l'emporte. Si aucun ne la détient, le joueur à égalité
+    **le plus haut sur la piste d'Ordre** l'emporte. En solo, la même règle s'applique entre vous et le Simulacre.
+play:
+  turn:
+    start-of-year:
+      title: "Début de l'Année"
+      text: >
+        Sauté à la manche 1. Piochez jusqu'à votre Taille de main (pioche vide : **Usure**, mélangez votre défausse,
+        Taille de main -1, jamais sous 3). Réordonnez la piste d'Ordre selon l'Influence, la plus haute en premier ;
+        les joueurs à égalité inversent leur ordre précédent.
+    simulacrum-start:
+      title: "L'année du Simulacre"
+      text: "Révélez la carte Brume du dessus comme nouvelle Menace principale (dès la manche 2). Il ne pioche aucune carte."
+    bids:
+      title: "Printemps - Enchères"
+      text: >
+        Chacun mise une carte face cachée en même temps, puis révélez. De la plus haute Force à la plus basse
+        (égalité : le plus haut sur la piste d'Ordre) : prenez une carte de la Grande Route et Occupez-la, volez une
+        carte Royaume adverse dont l'occupant a une Force inférieure à la vôtre, ou reprenez votre carte. Puis
+        réapprovisionnez la Grande Route.
+    simulacrum-bid:
+      title: "L'enchère du Simulacre"
+      text: >
+        Il mise son jeton d'Enchère du dessus. À la résolution : révélez une carte Ambition ; si elle montre l'icône
+        de vol et que sa Force bat l'un de vos occupants, il vole selon la priorité de Famille ; sinon il prend une
+        carte de la Grande Route selon la priorité de Famille (flèche en cas d'égalité). Il gagne ensuite un bonus
+        par carte Royaume qu'il Occupe.
+    negotiation:
+      title: "Étape de Négociation"
+      text: "Troquez, concluez des Accords commerciaux et formez des Alliances, tous en même temps, avant de placer les Hérauts."
+    heralds-cards:
+      title: "Printemps - Hérauts et cartes"
+      text: >
+        Dans l'ordre du tour, placez votre Héraut sur n'importe quel Lieu. Puis tous en même temps placent **une
+        carte face cachée près de chaque Région** (les Alliés sont déclarés d'abord, dans l'ordre du tour).
+    spring-actions:
+      title: "Étape d'Action du Printemps"
+      text: "Dans l'ordre du tour, activez vos Actions et Commandements de Printemps, comme placer des Partisans sur les Régions."
+    summer:
+      title: "Été - Affrontements"
+      text: >
+        Le dernier joueur sur la piste d'Ordre fixe l'ordre des Affrontements avec les marqueurs d'Affrontement.
+        Dans chaque Région : révélation, étape d'Action de Jour, Effets de Nuit, total de Force (cartes + 1 par
+        Partisan + bonus). Une égalité peut déclencher un nouvel Affrontement. Le vainqueur choisit un Lieu :
+        récompense de Héraut (+1, vol de 1 à chaque Héraut présent), puis récompense du Lieu.
+    autumn:
+      title: "Étape d'Action d'Automne"
+      text: "Dans l'ordre du tour, Gouvernez une fois, Voyagez une fois et activez vos Actions et Commandements d'Automne, dans l'ordre de votre choix."
+    winter:
+      title: "Hiver"
+      text: >
+        Résolvez les Effets d'Hiver. Nettoyage : les Hérauts rentrent, les Partisans sur la Carte vont dans la pile
+        des Perdus, les marqueurs d'Affrontement reviennent, les cartes Actives vont à la défausse (les cartes
+        portant de l'Influence en perdent 1 à la place). Avancez le marqueur de Manche.
+    simulacrum-winter:
+      title: "Le nettoyage du Simulacre"
+      text: >
+        3 de ses Partisans sur la Carte reviennent sur son plateau, les autres vont dans la pile des Perdus. Menaces
+        et Brume vont sous la pioche Brume ; les cartes Ambition et Machination vont sous leurs pioches.
+    game-end:
+      title: "Fin de la partie"
+      text: >
+        Après la dernière manche, un Lieu de Pouvoir vide convertit 2 Savoir en 1 Influence. Le plus d'Influence
+        l'emporte ; en cas d'égalité, la Faveur du Royaume départage, puis la piste d'Ordre.
+  actions:
+    place-supporters:
+      title: "Placer des Partisans"
+      tag: "Printemps"
+      text: "Déplacez n'importe lesquels de vos Partisans de votre plateau vers n'importe quelles Régions. Chacun ajoute 1 Force au premier Affrontement de sa Région."
+    govern:
+      title: "Gouverner"
+      tag: "Automne"
+      text: "Placez une carte de votre main portant des Voix dans un Conseil. La récompense du Château permet aussi de Gouverner, en vidant ce Conseil."
+    journey:
+      title: "Voyager"
+      tag: "Automne"
+      text: "Envoyez une carte de votre main portant des icônes Savoir dans la pile des Perdus et gagnez autant de Savoir. Les cartes Éclaireur vont dans votre défausse."
+    site-of-power:
+      title: "Acheter sur votre Lieu de Pouvoir"
+      tag: "Savoir"
+      text: "Chaque fois que vous gagnez du Savoir, vous pouvez le dépenser pour payer des coûts en Savoir. Les cartes avancées vont dans votre main (ou sur votre pioche), les cartes QG dans votre Stock."
+    council-relics:
+      title: "Conseil des Reliques"
+      tag: "Récompense de Héraut"
+      text: "Quand vous obtenez une récompense de Héraut, retirez vos cartes ou marqueurs de ce Conseil pour gagner 1 Influence par Voix retirée."
+    council-secrets:
+      title: "Conseil des Secrets"
+      tag: "Action"
+      text: "Placez un marqueur de Faction par Voix ici sur des Lieux. 4 de vos marqueurs sur un Lieu obtiennent sa récompense (sans Influence)."
+    council-oaths:
+      title: "Conseil des Serments"
+      tag: "Action"
+      text: "Ramenez un Partisan par Voix ici depuis la Carte ou la pile des Perdus vers votre plateau, plus un si vous avez le plus de Voix."
+    kingdoms-favour:
+      title: "Faveur du Royaume"
+      tag: "Action"
+      text: "Utilisez l'Action de Faveur de votre faction et tournez le disque d'un cran ; après sa troisième utilisation, il retourne sur le Champ des moissons."
+    ambush:
+      title: "Embuscade"
+      tag: "Commandement"
+      text: "Action de Jour, une fois par Affrontement et par carte. Ajoutez une carte face cachée de votre main à l'Affrontement ; elle est révélée après l'étape d'Action."
+    retreat:
+      title: "Retraite"
+      tag: "Commandement"
+      text: "Action de Jour, une fois par Affrontement. Reprenez en main n'importe lesquelles de vos cartes Actives ici, et ramenez votre Héraut et vos Partisans sur votre plateau."
+    flank:
+      title: "Débordement"
+      tag: "Commandement"
+      text: "Action de Jour, une fois par Affrontement. Déplacez cette carte vers une Région pas encore résolue."
+    rally:
+      title: "Ralliement"
+      tag: "Commandement"
+      text: "Reprenez cette carte en main (Soi) ou jusqu'à X cartes Actives (N'importe quelles X), une fois par étape indiquée."
+    deploy:
+      title: "Déploiement"
+      tag: "Commandement"
+      text: "Jouez cette carte de votre main face visible près d'une Région, avec X Influence de la Réserve posée dessus."
+    deadly:
+      title: "Mortel"
+      tag: "Commandement"
+      text: "Effet de Nuit, obligatoire. Élimine toutes les cartes Actives adverses de l'Affrontement (vers la pile des Perdus), sauf les Invulnérables."
+    simulacrum-round:
+      title: "La manche du Simulacre"
+      tag: "Solo"
+      text: |
+        1. **Début de l'Année** : révélez une carte Brume comme Menace principale (+1 Secondaire s'il détient la Faveur du Royaume). Il ne pioche rien.
+        2. **Enchères** : jeton d'Enchère du dessus ; révélez une carte Ambition, puis il vole (icône de vol) ou prend une carte de la Grande Route selon la priorité de Famille.
+        3. **Bonus de carte Royaume** par carte Occupée : Reliques +1 Influence ; Secrets 1 Influence sur un Conseil et +1 Savoir ; Serments 1 Partisan récupéré.
+        4. **Héraut et cartes** : Héraut dans sa Région prioritaire (Lieu selon la flèche) ; piochez 3 cartes, meilleur Rang d'abord, dans l'ordre de l'Ambition.
+        5. **Printemps** : révélez une carte Machination ; placez Brume et Partisans dans l'ordre de la Machination ; il utilise ses Actions de Printemps.
+        6. **Été** : marqueurs d'Affrontement dans l'ordre de la Machination s'il est dernier ; Force de la Menace là où il y a de la Brume ; en cas d'égalité il joue sa carte du dessus.
+        7. **Automne** : 1 Influence sur le Conseil de sa Famille prioritaire, résolution des Secrets et des Serments, +1 Savoir, Actions d'Automne.
+        8. **Hiver** : 3 Partisans reviennent sur son plateau, les autres vont dans la pile des Perdus ; Brume, cartes Ambition et Machination sous leurs pioches.
+
+        À tout moment : 3 Savoir achètent la carte du dessus de son Lieu de Pouvoir (Lieu vide : 2 Savoir → 1 Influence).
