@@ -1,0 +1,9 @@
+steps:
+  duet-map:
+    title: Duett-Karte
+    text: >
+      Legt die **Duett-Karte** statt des Zielbretts aus. Mischt die 6 Duett-Zielplättchen und legt 4 davon, mit
+      zufälliger Seite nach oben, auf die runden Felder der Karte.
+  duet-tokens:
+    title: Duett-Marker
+    text: Alle legen **1 Duett-Marker** ihrer Farbe auf jeden der 15 Vogelplätze ihres Tableaus.

@@ -1,0 +1,29 @@
+name: Wingspan
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 266192
+players: { min: 1, max: 7 }   # 1-5 with the base game; 6-7 (Flock mode) needs Wingspan Asia
+duration: { min: 40, max: 70 }
+age: 10
+solo: true           # official Automa (separate solo rulebook); its icon-only cards are played from the box
+complexity: medium   # BGG weight 2.48
+melodiceUrl: null
+website: https://stonemaiergames.com/games/wingspan/
+description: >
+  Bird enthusiasts attract birds to their wildlife preserves: gain food, lay eggs and draw cards, and each new bird
+  makes those actions stronger. Four rounds of shrinking turns, round goals and secret bonus cards decide who built
+  the best engine. By Elizabeth Hargrave (Stonemaier Games, 2019).
+# Facts from the BGG XML API (thing 266192). Rules source: rulebook r24 (2023) via rulespal.com/wingspan/rulebook,
+# Automa rules r5, European r4, Oceania r9 (+ Oceania Automa r2), Asia r9, from Stonemaier's rules page.
+# No automa.yml: the Automa cards are icon-only and their content is not available as text (only 1 of 11 cards
+# could be read from the rulebook); the solo chapter explains how to run the physical deck.
+# Wingspan Asia is a stand-alone Duet game and an expansion; it is declared as an expansion here.
+released: 2019
+designers: [Elizabeth Hargrave]
+artists: [Ana Maria Martinez Jaramillo, Natalia Rojas, Beth Sobel]
+publishers: [Stonemaier Games]
+tags: [engine-building, card-game, hand-management, set-collection, dice, animals, solo]
+relations: []
+expansions:
+  - { slug: wingspan-european-expansion-2019, name: "Wingspan: European Expansion", bggId: 290448 }
+  - { slug: wingspan-oceania-expansion-2020, name: "Wingspan: Oceania Expansion", bggId: 300580 }
+  - { slug: wingspan-asia-2022, name: Wingspan Asia, bggId: 366161 }

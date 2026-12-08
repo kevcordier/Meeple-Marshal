@@ -1,0 +1,212 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Flügelschlag
+description: >
+  Vogelfreunde locken Vögel in ihre Schutzgebiete: Sie sammeln Futter, legen Eier und ziehen Karten, und jeder neue
+  Vogel macht diese Aktionen stärker. Vier Runden mit immer weniger Zügen, Rundenziele und geheime Bonuskarten
+  entscheiden, wer die beste Engine gebaut hat. Von Elizabeth Hargrave (Stonemaier Games, 2019).
+expansions:
+  wingspan-european-expansion-2019: "Flügelschlag: Europa-Erweiterung"
+  wingspan-oceania-expansion-2020: "Flügelschlag: Ozeanien-Erweiterung"
+  wingspan-asia-2022: "Flügelschlag: Asien"
+setup:
+  pools:
+    duet-choice:
+      no-duet: { name: Normales Spiel }
+      duet: { name: Duett-Modus }
+    goal-side:
+      green: { name: "Grüne Seite (1., 2. und 3. Platz)" }
+      blue: { name: "Blaue Seite (1 Punkt pro Objekt, bis zu 5)" }
+  steps:
+    duet-choice:
+      title: Duett-Modus
+      text: "Der Zweipersonen-Modus von Flügelschlag: Asien, gespielt auf der Duett-Karte statt auf dem Zielbrett."
+    bird-deck:
+      title: Vogelstapel und Vogelauslage
+      text: >
+        Mischt alle Vogelkarten zu einem verdeckten Stapel und deckt **3** davon in der Vogelauslage auf.
+    european-cards:
+      title: Europäische Karten
+      text: >
+        Mischt die europäischen Vögel, Bonuskarten und Zielplättchen unter die des Grundspiels; legt die Eier und das
+        Futter der Erweiterung in den Vorrat. Legt das Übersichtsplättchen neben das Zielbrett.
+    oceania-cards:
+      title: Ozeanien-Karten
+      text: >
+        Mischt die Ozeanien-Vögel, -Bonuskarten und -Zielplättchen unter die des Grundspiels. Legt die
+        **Nektar**-Marker und die Ozeanien-Eier in den Vorrat.
+    asia-cards:
+      title: Asien-Karten
+      text: >
+        Mischt die Asien-Vögel und -Bonuskarten unter die des Grundspiels (die 3 neu aufgelegten Bonuskarten des
+        Grundspiels kommen in die Schachtel zurück).
+    supply:
+      title: Vorrat
+      text: Legt die Futtermarker und die Eier in Reichweite aller bereit.
+    birdfeeder:
+      title: Futterhäuschen
+      text: Werft die **5** Futterwürfel in das Futterhäuschen.
+    birdfeeder-oceania:
+      title: Futterhäuschen (Ozeanien)
+      text: >
+        Ersetzt die Würfel des Grundspiels durch die **5 Ozeanien-Würfel** (sie zeigen Nektar) und werft sie in das
+        Futterhäuschen.
+    goal-board:
+      title: Zielbrett
+      text: >
+        Legt das Zielbrett mit der ausgelosten Seite nach oben aus (grün ist das normale Spiel, blau ist für Neulinge
+        leichter). Im Duett-Modus entfällt dieser Schritt: Stattdessen wird die Duett-Karte verwendet.
+    goal-tiles:
+      title: Rundenziele
+      text: >
+        Mischt die Zielplättchen und legt je eines, mit zufälliger Seite nach oben, auf jedes der **4** Rundenfelder
+        des Zielbretts. Die übrigen kommen in die Schachtel zurück (nicht im Duett-Modus).
+    bonus-deck:
+      title: Bonuskartenstapel
+      text: Mischt die Bonuskarten zu einem verdeckten Stapel.
+    flock-setup:
+      title: Schwarm-Modus (6-7 Personen)
+      text: >
+        Verwendet das Schwarm-Zielbrett (Rückseite der Duett-Karte). Teilt die Spielenden in zwei Gruppen (3 + 3 oder
+        3 + 4), die nebeneinander sitzen; jede Gruppe hat ihre eigene Vogelauslage und ihr eigenes Futterhäuschen,
+        der Vogelstapel wird halbiert. Stellt die Zugreihenfolge-Scheibe auf die Seite für 6 oder 7 Personen. Nehmt
+        die Bonuskarte **Historiker** heraus.
+    player-mats:
+      title: Spielertableaus
+      text: Alle nehmen sich ein Spielertableau und die **8** Aktionswürfel einer Farbe.
+    player-mats-oceania:
+      title: Spielertableaus (Ozeanien)
+      text: >
+        Alle nehmen sich ein **Ozeanien**-Spielertableau (es ersetzt das Tableau des Grundspiels) und die **8**
+        Aktionswürfel einer Farbe.
+    starting-hand:
+      title: Startausstattung
+      text: >
+        Alle ziehen **5** Vogelkarten und **2** Bonuskarten und nehmen **je 1** Futter der 5 Futtersorten. Behaltet bis
+        zu 5 Vögel und gebt für jeden behaltenen Vogel 1 Futter ab; behaltet dann **1** Bonuskarte.
+    starting-nectar:
+      title: Start-Nektar
+      text: Sobald Startkarten und Futter gewählt sind, erhalten alle **1 Nektar**.
+    first-player:
+      title: Startperson
+      text: Bestimmt die Startperson zufällig; sie nimmt den Startspielermarker.
+    automa:
+      title: Automa
+      text: >
+        Gebt dem Automa die 8 Würfel einer anderen Farbe. Nehmt die Karte **Automubon Society** heraus (außer ihr
+        wollt einen stärkeren Automa), mischt die übrigen Automa-Karten verdeckt und stellt den Rundenzähler auf
+        Runde 1. Deckt **vor** dem Austeilen eurer eigenen eine Bonuskarte für ihn auf: Zieht neu, wenn es Breeding
+        Manager oder Backyard Birder ist oder die Karte keine Zeile „(X % der Karten)“ hat, und mischt dann den
+        Bonuskartenstapel. Legt die Wertungskarte der Runde 1 neben das erste Ziel. Ihr spielt in jeder Runde zuerst.
+        Siehe die Solo-Regeln.
+    automa-nectar:
+      title: Nektar des Automa
+      text: >
+        Legt **3 / 4 / 5** Nektar (Jungadler / Adler / Adlerauge) in jedes Lebensraumfeld der Karte „Ausgegebener
+        Nektar“ des Automa.
+score:
+  categories:
+    birds: { label: Vögel, hint: "Auf deine Vögel gedruckte Punkte (Automa: aufgedruckte Punkte ihrer offenen Vögel, plus 3 / 4 / 5 pro verdecktem Vogel je nach Schwierigkeit)" }
+    bonus-cards: { label: Bonuskarten, hint: "Punkte deiner Bonuskarten (der Automa erhält keine)" }
+    round-goals: { label: Rundenziele, hint: Auf dem Zielbrett (oder der Duett-Karte) über die 4 Runden erzielte Punkte }
+    eggs: { label: Eier, hint: 1 Punkt pro Ei auf deinen Vögeln }
+    cached-food: { label: Futter auf Karten, hint: 1 Punkt pro Futtermarker, der auf deinen Vögeln gelagert ist }
+    tucked-cards: { label: Untergeschobene Karten, hint: 1 Punkt pro Karte, die hinter deinen Vögeln untergeschoben ist }
+    nectar: { label: Nektar, hint: "Pro Lebensraum: wer am meisten Nektar ausgegeben hat: 5 Punkte, am zweitmeisten: 2 Punkte (mindestens 1 Nektar; bei Gleichstand teilen sich die Beteiligten die Punkte, abgerundet)" }
+    duet-tokens: { label: Duett-Marker, hint: "Duett-Modus: 1 Punkt pro Marker in deiner größten Gruppe verbundener Kartenfelder" }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt, wer die meisten **ungenutzten Futtermarker** hat (im eigenen Vorrat, nicht auf Vögeln
+    gelagert). Herrscht weiterhin Gleichstand, teilen sich die Beteiligten den Sieg. Solo: Der Automa gewinnt bei
+    Gleichstand.
+play:
+  turn:
+    turn:
+      title: Dein Zug
+      text: >
+        Setze einen Aktionswürfel ein und führe **eine** der vier Aktionen aus. Züge pro Person: **8 / 7 / 6 / 5** in
+        den Runden 1 bis 4. Du darfst eine Aktion wiederholen, aber nicht passen.
+    flock-turn:
+      title: Schwarm-Züge
+      text: >
+        Die Scheibe zeigt zwei aktive Personen, eine pro Gruppe: Sie spielen gleichzeitig, danach dreht sich die
+        Scheibe im Uhrzeigersinn. Bei 7 Personen macht in den Runden 2 und 4 die Person rechts vom Startspielermarker
+        den letzten Zug allein.
+    pink:
+      title: Zwischen deinen Zügen
+      text: >
+        Jede rosa Fähigkeit kann einmal zwischen zwei eigenen Zügen ausgelöst werden, und zwar im Zug einer anderen
+        Person.
+    automa-turn:
+      title: Zug des Automa
+      text: >
+        Dreh die oberste Automa-Karte um und führe nur den Abschnitt der aktuellen Runde aus, Symbole von links nach
+        rechts. Sie macht genauso viele Züge wie du.
+    round-end-teal:
+      title: Fähigkeiten am Rundenende
+      text: >
+        Nach dem letzten Zug führen alle ihre türkisen Rundenende-Fähigkeiten aus, beginnend mit der Startperson dieser
+        Runde.
+    round-end-nectar:
+      title: Ungenutzter Nektar
+      text: Wirf allen nicht ausgegebenen Nektar in deinem Vorrat ab.
+    round-end:
+      title: Ende der Runde
+      text: >
+        Wertet das Rundenziel (legt einen Würfel auf das Zielbrett, auch bei 0), nehmt eure Würfel zurück, werft die
+        Vogelauslage ab und füllt sie mit 3 neuen Vögeln auf, und gebt den Startspielermarker im Uhrzeigersinn weiter.
+    automa-round-end:
+      title: Automa am Rundenende
+      text: >
+        Ihr Zielwert = Grundwert auf der Wertungskarte + ihre Würfel auf dem Zielplättchen. Entfernt dann die für
+        diese Runde markierte Karte, mischt alle anderen zu einem neuen Stapel und dreht den Rundenzähler weiter.
+    game-end-yellow:
+      title: Fähigkeiten am Spielende
+      text: >
+        Nach Runde 4 führst du deine gelben Spielende-Fähigkeiten in beliebiger Reihenfolge aus, dann folgt die
+        Wertung.
+  actions:
+    play-bird:
+      title: Einen Vogel ausspielen
+      tag: Aktion
+      text: >
+        Setze deinen Würfel oben auf die Spalte, zahle die Eierkosten (**0 / 1 / 1 / 2 / 2** je nach Spalte) und das
+        Futter des Vogels (2 beliebige Futter dürfen 1 Futter ersetzen). Lege ihn auf den ersten freien Platz von links
+        in einem Lebensraum, in dem er leben kann; nur seine weiße Fähigkeit wird ausgelöst.
+    gain-food:
+      title: Futter nehmen
+      tag: Wald
+      text: >
+        Nimm Würfel aus dem Futterhäuschen (je 1 Futter), wie das erste freie Feld von links es zeigt, und aktiviere
+        dann die braunen Fähigkeiten deines Waldes von rechts nach links. Bonusfeld: Wirf 1 Karte ab für 1 weiteren
+        Würfel.
+    lay-eggs:
+      title: Eier legen
+      tag: Grasland
+      text: >
+        Lege Eier auf deine Vögel (im Rahmen ihrer Eierlimits), wie das erste freie Feld von links es zeigt, und
+        aktiviere dann die braunen Fähigkeiten deines Graslands von rechts nach links. Bonusfeld: Zahle 1 Futter für
+        1 weiteres Ei.
+    draw-cards:
+      title: Karten ziehen
+      tag: Feuchtgebiet
+      text: >
+        Ziehe Vögel aus der Auslage oder vom Stapel, wie das erste freie Feld von links es zeigt, und aktiviere dann
+        die braunen Fähigkeiten deines Feuchtgebiets von rechts nach links. Bonusfeld: Wirf 1 Ei ab für 1 weitere
+        Karte. Die Auslage wird am Ende deines Zuges aufgefüllt.
+    reroll-feeder:
+      title: Futterhäuschen neu würfeln
+      tag: Gratis
+      text: >
+        Bevor du Futter nimmst: Zeigen alle Würfel im Häuschen dieselbe Seite (auch ein einzelner Würfel), darfst du
+        alle 5 neu würfeln.
+    nectar:
+      title: Nektar ausgeben
+      tag: Ozeanien
+      text: >
+        Nektar zählt als beliebiges Futter, um die Kosten eines Vogels, eine „beliebiges Futter“-Fähigkeit oder
+        Tableaukosten zu bezahlen. Lege ihn in das Feld für ausgegebenen Nektar der genutzten Reihe.
+    duet-token:
+      title: Duett-Marker setzen
+      tag: Duett
+      text: >
+        Jedes Mal, wenn du einen Vogel ausspielst, setze einen Duett-Marker auf ein passendes freies Kartenfeld des
+        Lebensraums dieses Vogels oder auf das Reset-Feld.

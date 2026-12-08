@@ -1,0 +1,9 @@
+steps:
+  duet-map:
+    title: Mapa Dúo
+    text: >
+      Colocad el **mapa Dúo** en lugar del tablero de objetivos. Barajad las 6 losetas de objetivo Dúo y poned 4 de
+      ellas, con la cara al azar, en los espacios de ronda del mapa.
+  duet-tokens:
+    title: Fichas Dúo
+    text: Cada jugador pone **1 ficha Dúo** de su color en cada una de las 15 casillas de ave de su tablero.

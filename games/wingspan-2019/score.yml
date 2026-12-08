@@ -1,0 +1,15 @@
+# Columns of the official score pad (base), plus Oceania's nectar row and Asia's Duet tokens row.
+categories:
+  - { id: birds, label: Birds, hint: "Points printed on your birds (Automa: printed points of her face-up birds, plus 3 / 4 / 5 per face-down bird by difficulty)" }
+  - { id: bonus-cards, label: Bonus cards, hint: "Points from your bonus cards (the Automa scores none)" }
+  - { id: round-goals, label: End-of-round goals, hint: Points earned on the goal board (or Duet map) over the 4 rounds }
+  - { id: eggs, label: Eggs, hint: 1 point per egg on your birds }
+  - { id: cached-food, label: Food on cards, hint: 1 point per food token cached on your birds }
+  - { id: tucked-cards, label: Tucked cards, hint: 1 point per card tucked behind your birds }
+  - { id: nectar, label: Nectar, hint: "Per habitat: most spent nectar 5 points, second 2 points (at least 1 nectar; tied players split the points, rounded down)", expansion: wingspan-oceania-expansion-2020 }
+  - { id: duet-tokens, label: Duet tokens, hint: "Duet mode: 1 point per token in your largest group of linked map spaces", expansion: wingspan-asia-2022 }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the most **unused food tokens** (in their supply, not cached on birds) wins. Still tied: they
+  share the victory. Solo: the Automa wins a tie.
+lowestWins: false

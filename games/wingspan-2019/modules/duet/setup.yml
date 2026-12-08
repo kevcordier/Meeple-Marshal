@@ -1,0 +1,11 @@
+steps:
+  - id: duet-map
+    title: Duet map
+    text: >
+      Place the **Duet map** instead of the goal board. Shuffle the 6 Duet goal tiles and put 4 of them, random side
+      up, on the map's round spaces.
+    after: goal-board
+  - id: duet-tokens
+    title: Duet tokens
+    text: Each player puts **1 Duet token** of their color on each of the 15 bird slots of their mat.
+    after: starting-hand

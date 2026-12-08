@@ -1,0 +1,6 @@
+[data-game='wingspan-2019'] {
+  --game-accent: #1d4a5c;           /* deep blue-teal of the box's sky and water */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f6f3ea;          /* pale watercolor card stock */
+  --game-font-title: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}

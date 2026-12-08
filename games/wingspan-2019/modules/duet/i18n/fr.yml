@@ -1,0 +1,9 @@
+steps:
+  duet-map:
+    title: Plateau Duo
+    text: >
+      Placez le **plateau Duo** à la place du plateau d'objectifs. Mélangez les 6 tuiles Objectif Duo et posez-en 4,
+      face au hasard, sur les emplacements ronds du plateau.
+  duet-tokens:
+    title: Jetons Duo
+    text: Chaque joueur pose **1 jeton Duo** de sa couleur sur chacun des 15 emplacements d'oiseau de son plateau.

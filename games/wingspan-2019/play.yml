@@ -1,0 +1,93 @@
+rounds: 4
+rotateFirstPlayer: true
+
+turn:
+  - id: turn
+    title: Your turn
+    text: >
+      Place an action cube and take **one** of the four actions. Turns per player: **8 / 7 / 6 / 5** in rounds
+      1 to 4. You may repeat an action; you may not pass.
+  - id: flock-turn
+    title: Flock turns
+    text: >
+      The dial shows two active players, one per group: they play at the same time, then the dial turns clockwise.
+      At 7 players, in rounds 2 and 4 the player right of the first-player token takes the last turn alone.
+    when: { players: { min: 6 }, expansion: wingspan-asia-2022 }
+  - id: pink
+    title: Between your turns
+    text: Each pink power may trigger once between two of your own turns, on another player's turn.
+  - id: automa-turn
+    title: Automa turn
+    text: >
+      Flip the top Automa card and resolve only the current round's section, icons from left to right. She takes as
+      many turns as you.
+    when: { players: { max: 1 } }
+  - id: round-end-teal
+    title: Round-end powers
+    text: >
+      After the last turn, players resolve their teal round-end powers, starting with this round's first player.
+    when: { expansion: [wingspan-european-expansion-2019, wingspan-asia-2022] }
+  - id: round-end-nectar
+    title: Unused nectar
+    text: Discard every unspent nectar in your supply.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: round-end
+    title: End of the round
+    text: >
+      Score the round's goal (place a cube on the goal board, even on 0), take back your cubes, discard the bird
+      tray and refill it with 3 new birds, and pass the first-player token clockwise.
+  - id: automa-round-end
+    title: Automa at round end
+    text: >
+      Her goal count = the base value on the goal-scoring card + her cubes on the goal tile. Then remove the card
+      marked for this round, shuffle all the others into a new deck and turn the round tracker.
+    when: { players: { max: 1 } }
+  - id: game-end-yellow
+    title: Game-end powers
+    text: After round 4, resolve your yellow game-end powers in any order, then score.
+    when: { expansion: [wingspan-oceania-expansion-2020, wingspan-asia-2022] }
+
+actions:
+  - id: play-bird
+    title: Play a bird
+    tag: Action
+    text: >
+      Put your cube at the top of the column, pay the egg cost (**0 / 1 / 1 / 2 / 2** by column) and the bird's
+      food (2 food of any kind may replace 1). Place it in the leftmost free slot of a habitat it can live in; only
+      its white power triggers.
+  - id: gain-food
+    title: Gain food
+    tag: Forest
+    text: >
+      Take dice from the birdfeeder (1 food each) as shown by the leftmost exposed slot, then activate your forest
+      brown powers from right to left. Bonus slot: discard 1 card for 1 more die.
+  - id: lay-eggs
+    title: Lay eggs
+    tag: Grassland
+    text: >
+      Lay eggs on your birds (within their egg limits) as shown by the leftmost exposed slot, then activate your
+      grassland brown powers from right to left. Bonus slot: pay 1 food for 1 more egg.
+  - id: draw-cards
+    title: Draw cards
+    tag: Wetland
+    text: >
+      Draw birds from the tray or the deck as shown by the leftmost exposed slot, then activate your wetland brown
+      powers from right to left. Bonus slot: discard 1 egg for 1 more card. The tray is refilled at the end of your turn.
+  - id: reroll-feeder
+    title: Reroll the birdfeeder
+    tag: Free
+    text: Before taking food, if every die in the feeder shows the same face (even a single die), you may reroll all 5.
+  - id: nectar
+    title: Spend nectar
+    tag: Oceania
+    text: >
+      Nectar counts as any food to pay a bird's cost, an "any food" power or a mat cost. Put it in the spent nectar
+      box of the row used.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: duet-token
+    title: Place a Duet token
+    tag: Duet
+    text: >
+      Each time you play a bird, put a Duet token on a free map space of that bird's habitat that matches it, or on
+      the reset space.
+    when: { players: { min: 2, max: 2 }, expansion: wingspan-asia-2022 }

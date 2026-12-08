@@ -1,0 +1,225 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Wingspan
+description: >
+  Aficionados a las aves atraen pájaros a sus reservas naturales: consiguen comida, ponen huevos y roban cartas, y
+  cada nueva ave hace esas acciones más potentes. Cuatro rondas con cada vez menos turnos, objetivos de ronda y
+  cartas de bonificación secretas deciden quién ha construido el mejor motor. De Elizabeth Hargrave (Stonemaier
+  Games, 2019).
+expansions:
+  wingspan-european-expansion-2019: "Wingspan: Expansión Europea"
+  wingspan-oceania-expansion-2020: "Wingspan: Expansión Oceanía"
+  wingspan-asia-2022: Wingspan Asia
+setup:
+  pools:
+    duet-choice:
+      no-duet: { name: Partida estándar }
+      duet: { name: Modo Dúo }
+    goal-side:
+      green: { name: "Cara verde (1.º, 2.º y 3.er puesto)" }
+      blue: { name: "Cara azul (1 punto por elemento, hasta 5)" }
+  steps:
+    duet-choice:
+      title: Modo Dúo
+      text: El modo para dos jugadores de Wingspan Asia, que se juega en el mapa Dúo en lugar del tablero de objetivos.
+    bird-deck:
+      title: Mazo de aves y bandeja
+      text: >
+        Barajad todas las cartas de ave en un único mazo boca abajo y revelad **3** en la bandeja de aves.
+    european-cards:
+      title: Cartas europeas
+      text: >
+        Mezclad las aves, las cartas de bonificación y las losetas de objetivo europeas con las del juego base; añadid
+        sus huevos y su comida a la reserva. Dejad la loseta de referencia junto al tablero de objetivos.
+    oceania-cards:
+      title: Cartas de Oceanía
+      text: >
+        Mezclad las aves, las cartas de bonificación y las losetas de objetivo de Oceanía con las del juego base.
+        Añadid a la reserva las fichas de **néctar** y los huevos de Oceanía.
+    asia-cards:
+      title: Cartas de Asia
+      text: >
+        Mezclad las aves y las cartas de bonificación de Asia con las del juego base (devolved a la caja las 3 cartas
+        de bonificación base que se han reimpreso).
+    supply:
+      title: Reserva
+      text: Dejad las fichas de comida y los huevos al alcance de todos.
+    birdfeeder:
+      title: Comedero
+      text: Lanzad los **5** dados de comida al comedero.
+    birdfeeder-oceania:
+      title: Comedero (Oceanía)
+      text: Sustituid los dados del juego base por los **5 dados de Oceanía** (muestran néctar) y lanzadlos al comedero.
+    goal-board:
+      title: Tablero de objetivos
+      text: >
+        Colocad el tablero de objetivos por la cara que salga (la verde es la partida estándar, la azul es más fácil
+        para quien empieza). En el modo Dúo, saltad este paso: se usa el mapa Dúo.
+    goal-tiles:
+      title: Objetivos de ronda
+      text: >
+        Barajad las losetas de objetivo y poned una, con la cara al azar, en cada uno de los **4** espacios de ronda
+        del tablero de objetivos. Devolved las demás a la caja (no en el modo Dúo).
+    bonus-deck:
+      title: Mazo de bonificación
+      text: Barajad las cartas de bonificación en un mazo boca abajo.
+    flock-setup:
+      title: Modo Bandada (6-7 jugadores)
+      text: >
+        Usad el tablero de objetivos de Bandada (el reverso del mapa Dúo). Dividid a los jugadores en dos grupos
+        (3 + 3 o 3 + 4) sentados uno al lado del otro; cada grupo tiene su propia bandeja de aves y su comedero, y el
+        mazo de aves se divide por la mitad. Poned el dial de orden de turno por su lado de 6 o de 7 jugadores.
+        Retirad la carta de bonificación **Historian**.
+    player-mats:
+      title: Tableros individuales
+      text: Cada jugador toma un tablero individual y los **8** cubos de acción de un color.
+    player-mats-oceania:
+      title: Tableros individuales (Oceanía)
+      text: >
+        Cada jugador toma un tablero individual de **Oceanía** (sustituye al del juego base) y los **8** cubos de
+        acción de un color.
+    starting-hand:
+      title: Recursos iniciales
+      text: >
+        Cada jugador roba **5** cartas de ave y **2** cartas de bonificación, y toma **1** ficha de cada uno de los
+        5 tipos de comida. Conservad hasta 5 aves, descartando 1 comida por cada ave que os quedéis, y después
+        conservad **1** carta de bonificación.
+    starting-nectar:
+      title: Néctar inicial
+      text: Cuando ya hayáis elegido las cartas y la comida iniciales, cada jugador gana **1 néctar**.
+    first-player:
+      title: Jugador inicial
+      text: Elegid un jugador inicial al azar; toma la ficha de jugador inicial.
+    automa:
+      title: Automa
+      text: >
+        Dad al Automa los 8 cubos de otro color. Retirad la carta **Automubon Society** (salvo que queráis un Automa
+        más fuerte), barajad las demás cartas del Automa boca abajo y poned el marcador de ronda en la ronda 1.
+        Revelad una carta de bonificación para ella **antes** de repartir la vuestra: repetid si es Breeding Manager,
+        Backyard Birder o no tiene la línea "(X % de las cartas)", y volved a barajar el mazo de bonificación. Poned
+        la carta de puntuación de objetivo de la ronda 1 junto al primer objetivo. Vosotros jugáis primero en cada
+        ronda. Consultad las reglas en solitario.
+    automa-nectar:
+      title: Néctar del Automa
+      text: >
+        Poned **3 / 4 / 5** néctares (Aguilucho / Águila / Águila de ojo agudo) en cada casilla de hábitat de la carta
+        Néctar gastado del Automa.
+score:
+  categories:
+    birds:
+      label: Aves
+      hint: "Puntos impresos en tus aves (Automa: puntos impresos de sus aves boca arriba, más 3 / 4 / 5 por cada ave boca abajo según la dificultad)"
+    bonus-cards:
+      label: Cartas de bonificación
+      hint: "Puntos de tus cartas de bonificación (el Automa no puntúa ninguna)"
+    round-goals:
+      label: Objetivos de final de ronda
+      hint: Puntos obtenidos en el tablero de objetivos (o el mapa Dúo) a lo largo de las 4 rondas
+    eggs:
+      label: Huevos
+      hint: 1 punto por huevo en tus aves
+    cached-food:
+      label: Comida en cartas
+      hint: 1 punto por ficha de comida guardada en tus aves
+    tucked-cards:
+      label: Cartas metidas
+      hint: 1 punto por carta metida debajo de tus aves
+    nectar:
+      label: Néctar
+      hint: "Por hábitat: quien más néctar haya gastado 5 puntos, el segundo 2 puntos (hace falta al menos 1 néctar; los empatados se reparten los puntos, redondeando hacia abajo)"
+    duet-tokens:
+      label: Fichas Dúo
+      hint: "Modo Dúo: 1 punto por ficha en tu mayor grupo de espacios enlazados del mapa"
+  tiebreakRule: >
+    Gana el jugador empatado con más **fichas de comida sin usar** (en su reserva, no guardadas en aves). Si persiste
+    el empate, comparten la victoria. En solitario: el Automa gana los empates.
+play:
+  turn:
+    turn:
+      title: Tu turno
+      text: >
+        Coloca un cubo de acción y realiza **una** de las cuatro acciones. Turnos por jugador: **8 / 7 / 6 / 5** en las
+        rondas 1 a 4. Puedes repetir una acción; no puedes pasar.
+    flock-turn:
+      title: Turnos de Bandada
+      text: >
+        El dial muestra a dos jugadores activos, uno por grupo: juegan a la vez y después el dial gira en sentido
+        horario. Con 7 jugadores, en las rondas 2 y 4 el jugador a la derecha de la ficha de jugador inicial hace el
+        último turno solo.
+    pink:
+      title: Entre tus turnos
+      text: Cada poder rosa puede activarse una vez entre dos turnos tuyos, durante el turno de otro jugador.
+    automa-turn:
+      title: Turno del Automa
+      text: >
+        Voltea la carta superior del Automa y resuelve solo la sección de la ronda actual, con los iconos de izquierda
+        a derecha. Hace tantos turnos como tú.
+    round-end-teal:
+      title: Poderes de final de ronda
+      text: >
+        Tras el último turno, los jugadores resuelven sus poderes turquesa de final de ronda, empezando por el
+        jugador inicial de esta ronda.
+    round-end-nectar:
+      title: Néctar sin usar
+      text: Descarta todo el néctar que no hayas gastado de tu reserva.
+    round-end:
+      title: Fin de la ronda
+      text: >
+        Puntúa el objetivo de la ronda (coloca un cubo en el tablero de objetivos, incluso con 0), recupera tus cubos,
+        descarta la bandeja de aves y rellénala con 3 aves nuevas, y pasa la ficha de jugador inicial en sentido
+        horario.
+    automa-round-end:
+      title: Automa al final de la ronda
+      text: >
+        Su recuento de objetivo = el valor base de la carta de puntuación de objetivo + sus cubos en la loseta de
+        objetivo. Después retira la carta marcada para esta ronda, baraja todas las demás en un mazo nuevo y gira el
+        marcador de ronda.
+    game-end-yellow:
+      title: Poderes de final de partida
+      text: Tras la ronda 4, resuelve tus poderes amarillos de final de partida en el orden que quieras y luego puntúa.
+  actions:
+    play-bird:
+      title: Jugar un ave
+      tag: Acción
+      text: >
+        Pon tu cubo en la parte superior de la columna, paga el coste en huevos (**0 / 1 / 1 / 2 / 2** según la
+        columna) y la comida del ave (2 comidas de cualquier tipo pueden sustituir a 1). Colócala en la casilla libre
+        más a la izquierda de un hábitat en el que pueda vivir; solo se activa su poder blanco.
+    gain-food:
+      title: Conseguir comida
+      tag: Bosque
+      text: >
+        Toma dados del comedero (1 comida cada uno) según indique la casilla descubierta más a la izquierda y después
+        activa tus poderes marrones del bosque de derecha a izquierda. Casilla de bonificación: descarta 1 carta para
+        tomar 1 dado más.
+    lay-eggs:
+      title: Poner huevos
+      tag: Pradera
+      text: >
+        Pon huevos en tus aves (respetando su límite de huevos) según indique la casilla descubierta más a la
+        izquierda y después activa tus poderes marrones de la pradera de derecha a izquierda. Casilla de bonificación:
+        paga 1 comida para poner 1 huevo más.
+    draw-cards:
+      title: Robar cartas
+      tag: Humedal
+      text: >
+        Roba aves de la bandeja o del mazo según indique la casilla descubierta más a la izquierda y después activa
+        tus poderes marrones del humedal de derecha a izquierda. Casilla de bonificación: descarta 1 huevo para robar
+        1 carta más. La bandeja se rellena al final de tu turno.
+    reroll-feeder:
+      title: Relanzar el comedero
+      tag: Gratis
+      text: >
+        Antes de tomar comida, si todos los dados del comedero muestran la misma cara (incluso un solo dado), puedes
+        relanzar los 5.
+    nectar:
+      title: Gastar néctar
+      tag: Oceanía
+      text: >
+        El néctar cuenta como cualquier comida para pagar el coste de un ave, un poder de "cualquier comida" o un
+        coste del tablero. Ponlo en la casilla de néctar gastado de la fila utilizada.
+    duet-token:
+      title: Colocar una ficha Dúo
+      tag: Dúo
+      text: >
+        Cada vez que juegues un ave, pon una ficha Dúo en un espacio libre del mapa del hábitat de esa ave que
+        coincida con ella, o en el espacio de reinicio.

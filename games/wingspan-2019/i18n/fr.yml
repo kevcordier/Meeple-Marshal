@@ -1,0 +1,210 @@
+# French translation: texts only, keyed by the ids of the English files.
+name: Wingspan
+description: >
+  Des passionnés d'ornithologie attirent des oiseaux dans leur réserve naturelle : ils gagnent de la nourriture,
+  pondent des œufs et piochent des cartes, et chaque nouvel oiseau renforce ces actions. Quatre manches aux tours de
+  plus en plus rares, des objectifs de fin de manche et des cartes Bonus secrètes désignent celui qui a bâti le
+  meilleur moteur. D'Elizabeth Hargrave (Stonemaier Games, 2019).
+expansions:
+  wingspan-european-expansion-2019: "Wingspan : Extension Europe"
+  wingspan-oceania-expansion-2020: "Wingspan : Extension Océanie"
+  wingspan-asia-2022: Wingspan Asie
+setup:
+  pools:
+    duet-choice:
+      no-duet: { name: Partie standard }
+      duet: { name: Mode Duo }
+    goal-side:
+      green: { name: "Face verte (1re, 2e et 3e place)" }
+      blue: { name: "Face bleue (1 point par élément, jusqu'à 5)" }
+  steps:
+    duet-choice:
+      title: Mode Duo
+      text: Le mode à deux joueurs de Wingspan Asie, joué sur le plateau Duo à la place du plateau d'objectifs.
+    bird-deck:
+      title: Pioche et présentoir d'oiseaux
+      text: >
+        Mélangez toutes les cartes Oiseau en une seule pioche face cachée et révélez-en **3** dans le présentoir
+        d'oiseaux.
+    european-cards:
+      title: Cartes Europe
+      text: >
+        Mélangez les oiseaux, cartes Bonus et tuiles Objectif européens avec ceux du jeu de base ; ajoutez ses œufs
+        et sa nourriture à la réserve. Posez la tuile de référence à côté du plateau d'objectifs.
+    oceania-cards:
+      title: Cartes Océanie
+      text: >
+        Mélangez les oiseaux, cartes Bonus et tuiles Objectif d'Océanie avec ceux du jeu de base. Ajoutez les
+        jetons **nectar** et les œufs d'Océanie à la réserve.
+    asia-cards:
+      title: Cartes Asie
+      text: >
+        Mélangez les oiseaux et cartes Bonus d'Asie avec ceux du jeu de base (remettez dans la boîte les 3 cartes
+        Bonus du jeu de base qui ont été rééditées).
+    supply:
+      title: Réserve
+      text: Placez les jetons nourriture et les œufs à portée de tous.
+    birdfeeder:
+      title: Mangeoire
+      text: Lancez les **5** dés nourriture dans la mangeoire.
+    birdfeeder-oceania:
+      title: Mangeoire (Océanie)
+      text: Remplacez les dés de base par les **5 dés Océanie** (ils montrent du nectar) et lancez-les dans la mangeoire.
+    goal-board:
+      title: Plateau d'objectifs
+      text: >
+        Posez le plateau d'objectifs sur la face tirée au sort (la verte est la partie standard, la bleue est plus
+        simple pour les débutants). En mode Duo, passez cette étape : on utilise le plateau Duo.
+    goal-tiles:
+      title: Objectifs de fin de manche
+      text: >
+        Mélangez les tuiles Objectif et posez-en une, face au hasard, sur chacun des **4** emplacements de manche du
+        plateau d'objectifs. Remettez les autres dans la boîte (pas en mode Duo).
+    bonus-deck:
+      title: Pioche Bonus
+      text: Mélangez les cartes Bonus en une pioche face cachée.
+    flock-setup:
+      title: Mode Volée (6-7 joueurs)
+      text: >
+        Utilisez le plateau d'objectifs Volée (le verso du plateau Duo). Répartissez les joueurs en deux groupes
+        (3 + 3 ou 3 + 4) assis côte à côte ; chaque groupe a son propre présentoir d'oiseaux et sa mangeoire, et la
+        pioche d'oiseaux est coupée en deux. Réglez le cadran d'ordre du tour sur sa face 6 ou 7 joueurs. Retirez la
+        carte Bonus **Historien**.
+    player-mats:
+      title: Plateaux joueur
+      text: Chaque joueur prend un plateau joueur et les **8** cubes d'action d'une couleur.
+    player-mats-oceania:
+      title: Plateaux joueur (Océanie)
+      text: >
+        Chaque joueur prend un plateau joueur **Océanie** (il remplace celui du jeu de base) et les **8** cubes
+        d'action d'une couleur.
+    starting-hand:
+      title: Ressources de départ
+      text: >
+        Chaque joueur pioche **5** cartes Oiseau et **2** cartes Bonus, et prend **1** jeton de chacun des 5 types de
+        nourriture. Gardez jusqu'à 5 oiseaux en défaussant 1 nourriture pour chaque oiseau gardé, puis gardez **1**
+        carte Bonus.
+    starting-nectar:
+      title: Nectar de départ
+      text: Une fois les cartes et la nourriture de départ choisies, chaque joueur gagne **1 nectar**.
+    first-player:
+      title: Premier joueur
+      text: Désignez un premier joueur au hasard ; il prend le jeton Premier joueur.
+    automa:
+      title: Automa
+      text: >
+        Donnez à l'Automa les 8 cubes d'une autre couleur. Retirez la carte **Société Automubon** (sauf si vous voulez
+        une Automa plus forte), mélangez les autres cartes Automa face cachée et placez le marqueur de manche sur la
+        manche 1. Révélez une carte Bonus pour elle **avant** de distribuer la vôtre : piochez-en une autre s'il
+        s'agit de Gestionnaire d'élevage (Breeding Manager) ou d'Observateur de jardin (Backyard Birder), ou si elle n'a
+        pas de ligne « (X % des cartes) », puis remélangez la pioche Bonus. Posez la carte de décompte de l'objectif
+        de la manche 1 à côté du premier objectif. Vous jouez en premier à chaque manche. Voir les règles solo.
+    automa-nectar:
+      title: Nectar de l'Automa
+      text: >
+        Placez **3 / 4 / 5** nectars (Aiglon / Aigle / Aigle aux yeux d'aigle) dans chaque case d'habitat de la carte
+        Nectar dépensé de l'Automa.
+score:
+  categories:
+    birds: { label: Oiseaux, hint: "Points imprimés sur vos oiseaux (Automa : points imprimés de ses oiseaux face visible, plus 3 / 4 / 5 par oiseau face cachée selon la difficulté)" }
+    bonus-cards: { label: Cartes Bonus, hint: "Points de vos cartes Bonus (l'Automa n'en marque pas)" }
+    round-goals: { label: Objectifs de fin de manche, hint: "Points gagnés sur le plateau d'objectifs (ou le plateau Duo) pendant les 4 manches" }
+    eggs: { label: Œufs, hint: 1 point par œuf sur vos oiseaux }
+    cached-food: { label: Nourriture sur les cartes, hint: 1 point par jeton nourriture mis en réserve sur vos oiseaux }
+    tucked-cards: { label: Cartes glissées, hint: 1 point par carte glissée sous vos oiseaux }
+    nectar: { label: Nectar, hint: "Par habitat : le plus de nectar dépensé 5 points, le deuxième 2 points (au moins 1 nectar ; les joueurs à égalité se partagent les points, arrondis à l'inférieur)" }
+    duet-tokens: { label: Jetons Duo, hint: "Mode Duo : 1 point par jeton dans votre plus grand groupe de cases reliées du plateau" }
+  tiebreakRule: >
+    Le joueur à égalité qui a le plus de **jetons nourriture inutilisés** (dans sa réserve, pas sur des oiseaux)
+    l'emporte. Nouvelle égalité : ils partagent la victoire. En solo, l'Automa gagne les égalités.
+play:
+  turn:
+    turn:
+      title: Votre tour
+      text: >
+        Placez un cube d'action et effectuez **une** des quatre actions. Tours par joueur : **8 / 7 / 6 / 5** aux
+        manches 1 à 4. Vous pouvez répéter une action ; vous ne pouvez pas passer.
+    flock-turn:
+      title: Tours en mode Volée
+      text: >
+        Le cadran désigne deux joueurs actifs, un par groupe : ils jouent en même temps, puis le cadran tourne dans le
+        sens horaire. À 7 joueurs, aux manches 2 et 4, le joueur à droite du jeton Premier joueur joue seul le dernier
+        tour.
+    pink:
+      title: Entre vos tours
+      text: Chaque pouvoir rose peut se déclencher une fois entre deux de vos propres tours, pendant le tour d'un autre joueur.
+    automa-turn:
+      title: Tour de l'Automa
+      text: >
+        Retournez la première carte Automa et résolvez uniquement la section de la manche en cours, icônes de gauche à
+        droite. Elle joue autant de tours que vous.
+    round-end-teal:
+      title: Pouvoirs de fin de manche
+      text: >
+        Après le dernier tour, les joueurs résolvent leurs pouvoirs turquoise de fin de manche, en commençant par le
+        premier joueur de la manche.
+    round-end-nectar:
+      title: Nectar inutilisé
+      text: Défaussez tout le nectar non dépensé de votre réserve.
+    round-end:
+      title: Fin de la manche
+      text: >
+        Marquez l'objectif de la manche (posez un cube sur le plateau d'objectifs, même pour 0), reprenez vos cubes,
+        défaussez les oiseaux du présentoir et remplissez-le avec 3 nouveaux oiseaux, puis passez le jeton Premier
+        joueur dans le sens horaire.
+    automa-round-end:
+      title: Automa en fin de manche
+      text: >
+        Son total pour l'objectif = la valeur de base de la carte de décompte + ses cubes sur la tuile Objectif.
+        Retirez ensuite la carte marquée pour cette manche, mélangez toutes les autres en une nouvelle pioche et
+        tournez le marqueur de manche.
+    game-end-yellow:
+      title: Pouvoirs de fin de partie
+      text: Après la manche 4, résolvez vos pouvoirs jaunes de fin de partie dans l'ordre de votre choix, puis comptez les points.
+  actions:
+    play-bird:
+      title: Jouer un oiseau
+      tag: Action
+      text: >
+        Posez votre cube en haut de la colonne, payez le coût en œufs (**0 / 1 / 1 / 2 / 2** selon la colonne) et la
+        nourriture de l'oiseau (2 nourritures au choix peuvent remplacer 1 nourriture). Placez-le sur l'emplacement libre
+        le plus à gauche d'un habitat où il peut vivre ; seul son pouvoir blanc se déclenche.
+    gain-food:
+      title: Gagner de la nourriture
+      tag: Forêt
+      text: >
+        Prenez des dés dans la mangeoire (1 nourriture chacun) selon l'emplacement découvert le plus à gauche, puis
+        activez vos pouvoirs marron de la forêt de droite à gauche. Emplacement bonus : défaussez 1 carte pour 1 dé de
+        plus.
+    lay-eggs:
+      title: Pondre des œufs
+      tag: Prairie
+      text: >
+        Pondez des œufs sur vos oiseaux (dans la limite de leur capacité) selon l'emplacement découvert le plus à
+        gauche, puis activez vos pouvoirs marron de la prairie de droite à gauche. Emplacement bonus : payez 1
+        nourriture pour 1 œuf de plus.
+    draw-cards:
+      title: Piocher des cartes
+      tag: Zone humide
+      text: >
+        Piochez des oiseaux dans le présentoir ou la pioche selon l'emplacement découvert le plus à gauche, puis
+        activez vos pouvoirs marron de la zone humide de droite à gauche. Emplacement bonus : défaussez 1 œuf pour 1
+        carte de plus. Le présentoir est complété à la fin de votre tour.
+    reroll-feeder:
+      title: Relancer la mangeoire
+      tag: Gratuit
+      text: >
+        Avant de prendre de la nourriture, si tous les dés de la mangeoire montrent la même face (même un seul dé),
+        vous pouvez relancer les 5.
+    nectar:
+      title: Dépenser du nectar
+      tag: Océanie
+      text: >
+        Le nectar compte comme n'importe quelle nourriture pour payer le coût d'un oiseau, un pouvoir « n'importe quelle
+        nourriture » ou un coût du plateau. Placez-le dans la case de nectar dépensé de la rangée utilisée.
+    duet-token:
+      title: Poser un jeton Duo
+      tag: Duo
+      text: >
+        Chaque fois que vous jouez un oiseau, posez un jeton Duo sur une case libre du plateau, dans l'habitat de cet
+        oiseau, qui lui correspond, ou sur la case de réinitialisation.

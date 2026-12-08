@@ -1,0 +1,104 @@
+# European: shuffled in, no choice. Oceania: new dice and mats replace the base ones. Asia: Duet mode is an optional
+# module at exactly 2 players (modules/duet/); Flock mode is played at 6-7 players.
+pools:
+  duet-choice:
+    - { id: no-duet, name: Standard game }
+    - { id: duet, name: Duet mode }
+  goal-side:
+    - { id: green, name: "Green side (1st, 2nd and 3rd place)" }
+    - { id: blue, name: "Blue side (1 point per item, up to 5)" }
+
+steps:
+  - id: duet-choice
+    title: Duet mode
+    text: Wingspan Asia's two-player mode, played on the Duet map instead of the goal board.
+    choose: { pool: duet-choice, count: 1 }
+    when: { players: { min: 2, max: 2 }, expansion: wingspan-asia-2022 }
+  - id: bird-deck
+    title: Bird deck and tray
+    text: >
+      Shuffle all the bird cards into one face-down deck and reveal **3** of them in the bird tray.
+  - id: european-cards
+    title: European cards
+    text: >
+      Shuffle the European birds, bonus cards and goal tiles into the base ones; add its eggs and food to the supply.
+      Put the reference tile next to the goal board.
+    when: { expansion: wingspan-european-expansion-2019 }
+  - id: oceania-cards
+    title: Oceania cards
+    text: >
+      Shuffle the Oceania birds, bonus cards and goal tiles into the base ones. Add the **nectar** tokens and the
+      Oceania eggs to the supply.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: asia-cards
+    title: Asia cards
+    text: Shuffle the Asia birds and bonus cards into the base ones (return the 3 reprinted base bonus cards).
+    when: { expansion: wingspan-asia-2022 }
+  - id: supply
+    title: Supply
+    text: Put the food tokens and the eggs within reach of everyone.
+  - id: birdfeeder
+    title: Birdfeeder
+    text: Toss the **5** food dice into the birdfeeder.
+    when: { withoutExpansion: wingspan-oceania-expansion-2020 }
+  - id: birdfeeder-oceania
+    title: Birdfeeder (Oceania)
+    text: Replace the base dice with the **5 Oceania dice** (they show nectar) and toss them into the birdfeeder.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: goal-board
+    title: Goal board
+    text: >
+      Place the goal board on the side drawn (green is the standard game, blue is easier for new players). In Duet
+      mode, skip this step: the Duet map is used instead.
+    choose: { pool: goal-side, count: 1 }
+  - id: goal-tiles
+    title: Round goals
+    text: >
+      Shuffle the goal tiles and put one, random side up, on each of the **4** round spaces of the goal board. Return
+      the others to the box (not in Duet mode).
+  - id: bonus-deck
+    title: Bonus deck
+    text: Shuffle the bonus cards into a face-down deck.
+  - id: flock-setup
+    title: Flock mode (6-7 players)
+    text: >
+      Use the Flock goal board (back of the Duet map). Split the players into two groups (3 + 3 or 3 + 4) seated
+      side by side; each group gets its own bird tray and birdfeeder, the bird deck is split in half. Set the
+      turn-order dial to its 6- or 7-player side. Remove the **Historian** bonus card.
+    when: { players: { min: 6 }, expansion: wingspan-asia-2022 }
+  - id: player-mats
+    title: Player mats
+    text: Each player takes a player mat and the **8** action cubes of one color.
+    when: { withoutExpansion: wingspan-oceania-expansion-2020 }
+  - id: player-mats-oceania
+    title: Player mats (Oceania)
+    text: >
+      Each player takes an **Oceania** player mat (it replaces the base mat) and the **8** action cubes of one color.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: starting-hand
+    title: Starting resources
+    text: >
+      Each player draws **5** bird cards and **2** bonus cards, and takes **1** of each of the 5 food types. Keep up
+      to 5 birds, discarding 1 food for each bird kept, then keep **1** bonus card.
+  - id: starting-nectar
+    title: Starting nectar
+    text: Once the starting cards and food are chosen, each player gains **1 nectar**.
+    when: { expansion: wingspan-oceania-expansion-2020 }
+  - id: first-player
+    title: First player
+    text: Pick a first player at random; they take the first-player token.
+  - id: automa
+    title: Automa
+    text: >
+      Give the Automa the 8 cubes of another color. Remove the **Automubon Society** card (unless you want a
+      stronger Automa), shuffle the other Automa cards face down and put the round tracker on Round 1. Reveal a bonus
+      card for her **before** dealing yours: redraw if it is Breeding Manager, Backyard Birder or has no
+      "(X% of cards)" line, then reshuffle the bonus deck. Put the round 1 goal-scoring card next to the first goal.
+      You play first in every round. See the solo rules.
+    when: { players: { max: 1 } }
+  - id: automa-nectar
+    title: Automa nectar
+    text: >
+      Put **3 / 4 / 5** nectar (Eaglet / Eagle / Eagle-eyed Eagle) in each habitat box of the Automa's Spent Nectar
+      card.
+    when: { players: { max: 1 }, expansion: wingspan-oceania-expansion-2020 }
