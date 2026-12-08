@@ -1,0 +1,301 @@
+# German translation: texts only, keyed by the ids of the English files.
+name: Kanban EV
+description: >
+  Arbeite in einer Fabrik für Elektroautos: Entwirf und verbessere Autoteile, organisiere Logistik und Montagelinie,
+  teste und beanspruche Autos und lass dich in jeder Abteilung schulen und zertifizieren, stets unter den
+  wachsamen Augen von Sandra, der Fabrikleiterin. Ergreife in Meetings das Wort, um Leistungsziele zu erfüllen.
+  Enthält einen Solomodus gegen zwei Kollegen.
+  Von Vital Lacerda (Solomodus von David Turczi), Eagle-Gryphon Games, 2020.
+expansions:
+  kanban-ev-upgrade-pack-2021: "Kanban EV: Upgrade Pack"
+setup:
+  pools:
+    nice-sandra-variant:
+      strict-sandra: { name: Reguläre Sandra, description: "Sandra bestraft die am wenigsten geschulten Personen." }
+      nice-sandra: { name: Nette Sandra, description: "Sandra belohnt die am besten geschulten Personen; alle beginnen mit 0 LP." }
+    planner-variant:
+      printed-garage-order: { name: Aufgedruckte Garagenreihenfolge }
+      the-planner: { name: Der Planer, description: "Ordne deine Garagenplättchen selbst an; Autos füllen die Garagen von links." }
+    delayed-tuning-variant:
+      immediate-tuning: { name: Sofortige Garagenboni }
+      delayed-tuning: { name: Verzögertes Tuning, description: "Wähle, welches Garagenplättchen unter jedes Auto kommt, und erhalte seinen Bonus in einem späteren Zug." }
+    expert-tuning-variant:
+      basic-tuning: { name: Einfache Garagenplättchen }
+      expert-tuning: { name: Experten-Tuning, description: "Spiele mit den Experten-Garagenplättchen statt der einfachen." }
+    speedcharger-module:
+      no-speedcharger: { name: Ohne SpeedCharger }
+      speedcharger: { name: SpeedCharger, description: "In der Verwaltung gekaufte Lademarker schalten Abteilungsfähigkeiten frei und bringen Punkte pro Auto." }
+    special-garage-module:
+      no-special-garage-tiles: { name: Ohne die Spezialgaragen-Plättchen }
+      special-garage-tiles: { name: Spezialgaragen-Plättchen, description: "Jede Person wählt ein Spezial-Bonusplättchen für ihre fünfte Garage." }
+    difficulty-cards:
+      certified-lacerda: { name: "1 – Zertifizierter Lacerda", description: "Herr Lacerda nutzt immer seine zertifizierten Optionen." }
+      cushy-speech: { name: "2 – Gemütliche Rede", description: "Redemarker der Kollegen bringen je 2 LP statt 1." }
+      certified-advantage: { name: "3 – Zertifizierter Vorteil", description: "Kollegen erhalten die LP der Felder der Zertifizierungsleiste, die sie erreichen, plus 1 LP pro fälligem Allgemeinen Redemarker (2 mit Gemütlicher Rede)." }
+      productive-upgrades: { name: "4 – Produktive Aufwertungen", description: "Ein Kollege erhält den LP-Bonus des Aufwertungsfelds, das er bedeckt." }
+      optimized-upgrades: { name: "5 – Optimierte Aufwertungen", description: "Ein Kollege, der einen Aufwertungsbonus ohne LP bedeckt, erhält 1 LP." }
+      increased-quotas: { name: "6 – Erhöhte Quoten", description: "Am Ende jeder Woche erhalten Kollegen 3 LP pro aufgewertetem Design statt 2." }
+      forced-overtime: { name: "7 – Erzwungene Überstunden", description: "Soll ein Kollege auf einer bereits abgeschlossenen Leiste schulen, verlierst du stattdessen eine gesparte Schicht." }
+      keeping-up: { name: "8 – Mithalten", description: "Kollegen erhalten am Ende der Wochen 1 / 2 / 3 / 4 zusätzlich 2 / 4 / 6 / 8 LP." }
+      immediate-termination: { name: "9 – Fristlose Kündigung", description: "Du wirst entlassen, sobald du 0 LP oder weniger erreichst." }
+  steps:
+    nice-sandra-choice:
+      title: Nette Sandra (Variante)
+      text: Optionale Variante aus der Grundschachtel, mit den anderen kombinierbar.
+    planner-choice:
+      title: Der Planer (Variante)
+      text: Optionale Garagenvariante aus der Grundschachtel.
+    delayed-tuning-choice:
+      title: Verzögertes Tuning (Variante)
+      text: Optionale Garagenvariante aus der Grundschachtel.
+    expert-tuning-choice:
+      title: Experten-Tuning (Variante)
+      text: Optionale Garagenvariante aus der Grundschachtel.
+    speedcharger-choice:
+      title: SpeedCharger (Upgrade Pack)
+      text: Optionales Modul des Upgrade Packs, kombinierbar mit den Spezialgaragen-Plättchen.
+    special-garage-choice:
+      title: Spezialgaragen-Plättchen (Upgrade Pack)
+      text: Optionales Modul des Upgrade Packs.
+    board:
+      title: Spielplan und Sandra
+      text: >
+        Lege den Spielplan in die Tischmitte und das Sandra-Referenzplättchen mit der rot gestreiften Seite nach oben
+        auf sein Feld. Sandra beginnt an ihrem Schreibtisch in der Verwaltung.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Lege die Autoteile, Teilegutscheine und Bücher neben den Spielplan. Ziehe zufällig 3 verschiedene Autoteil-Arten
+        und lege je eines davon in den Recycling-Bereich.
+    factory-goals:
+      title: Fabrikziele
+      text: >
+        Sortiere die Fabrikziel-Plättchen nach ihren 3 Arten (Autos beanspruchen, Designs aufwerten, Zertifizierungen)
+        und ziehe zufällig 2 jeder Art. Das Zertifizierungspaar kommt über die Zertifizierungsleiste, die anderen auf
+        ihre Felder im Spielplan, das Plättchen mit weniger Symbolen jeweils auf das obere Feld. Lege auf jedes Plättchen
+        Allgemeine Redemarker: 2 pro Plättchen.
+    factory-goals-3p:
+      title: Fabrikziele
+      text: >
+        Sortiere die Fabrikziel-Plättchen nach ihren 3 Arten (Autos beanspruchen, Designs aufwerten, Zertifizierungen)
+        und ziehe zufällig 2 jeder Art. Das Zertifizierungspaar kommt über die Zertifizierungsleiste, die anderen auf
+        ihre Felder im Spielplan, das Plättchen mit weniger Symbolen jeweils auf das obere Feld. Lege 2 Allgemeine
+        Redemarker auf das Plättchen mit weniger Symbolen jedes Paars und 1 auf das andere.
+    factory-goals-2p:
+      title: Fabrikziele
+      text: >
+        Sortiere die Fabrikziel-Plättchen nach ihren 3 Arten (Autos beanspruchen, Designs aufwerten, Zertifizierungen)
+        und ziehe zufällig 2 jeder Art. Das Zertifizierungspaar kommt über die Zertifizierungsleiste, die anderen auf
+        ihre Felder im Spielplan, das Plättchen mit weniger Symbolen jeweils auf das obere Feld. Lege 1 Allgemeinen
+        Redemarker auf jedes Plättchen.
+    factory-goals-solo:
+      title: Fabrikziele
+      text: >
+        Ziehe nur 1 Fabrikziel-Plättchen jeder Art und lege je 1 Allgemeinen Redemarker darauf. Die Kollegen erreichen
+        sie nie.
+    research:
+      title: F&E und Teststrecke
+      text: >
+        Bei 2 Personen (oder solo, gespielt wie zu dritt) deckst du die aufgedruckte Teststrecke mit der Auflage ab, mit
+        der Seite, die so viele Personen zeigt, wie in der Fabrik arbeiten (2 oder 3). Lege die 6 Autoteil-Wertmarker auf
+        das Feld ganz links der Aufwertungs-Wertleiste, das Tempoauto auf ein gestreiftes Feld gegen den Uhrzeigersinn
+        ausgerichtet und die Marker für Meeting und Produktionszyklus auf ihre Startfelder.
+    designs:
+      title: Designabteilung
+      text: >
+        Mische die Designplättchen und lege je eines mit der Designseite nach oben auf jedes der 8 Felder ganz rechts
+        (2 Reihen zu 4). Teile den Rest in 3 offene Stapel zu 9: Der linke ist der Zentralstapel, die beiden anderen sind
+        die Erstbüro-Stapel, einer pro Reihe.
+    solo-design-stack:
+      title: Designstapel der Kollegen
+      text: >
+        Nimm 4 zufällige aufwertbare Designplättchen vom Zentralstapel und lege sie als Stapel zwischen die Spielbereiche
+        der beiden Kollegen. Mische dann den Zentralstapel neu.
+    assembly:
+      title: Montagelinie
+      text: >
+        Stelle je ein Auto jedes Modells auf sein Farbfeld am Anfang der Montagelinie, nach links ausgerichtet, und ein
+        zweites Auto derselben Farbe auf die gelbe Platte links davon. Die übrigen Autos kommen neben den Spielplan. Mische
+        die 5 Bedarfsplättchen, lege 2 offen ans Ende der Linie, mit so vielen Allgemeinen Redemarkern, wie jedes Plättchen
+        zeigt, und stapele die anderen verdeckt.
+    logistics:
+      title: Logistik
+      text: >
+        Mische die Kanban-Auftragskarten verdeckt. Decke die oberste Karte auf, lege die 6 darauf gezeigten Autoteile in
+        die passenden Lager und schiebe die Karte dann unter den Stapel.
+    administration:
+      title: Verwaltung
+      text: >
+        Mische die Leistungszielkarten und lege 4 offen in den Meetingraum; der Rest bildet einen verdeckten Stapel. Lege
+        1 zufälliges Endziel-Plättchen unten in den Raum und die anderen zurück in die Schachtel. Lege den Wochenmarker
+        auf den Anfang der Wochenleiste.
+    awards:
+      title: Auszeichnungsplättchen
+      text: >
+        Lege über das letzte Feld der Schulungsleiste jeder Abteilung 3 zufällige Auszeichnungsplättchen verdeckt, mit
+        1 Allgemeinen Redemarker obenauf.
+    awards-2-3p:
+      title: Auszeichnungsplättchen
+      text: >
+        Lege über das letzte Feld der Schulungsleiste jeder Abteilung 2 zufällige Auszeichnungsplättchen verdeckt, mit
+        1 Allgemeinen Redemarker obenauf.
+    awards-solo:
+      title: Auszeichnungsplättchen
+      text: >
+        Lege über das letzte Feld der Schulungsleiste jeder Abteilung 1 zufälliges Auszeichnungsplättchen verdeckt, mit
+        1 Allgemeinen Redemarker obenauf.
+    players:
+      title: Spielertableaus
+      text: >
+        Alle nehmen ein Spielertableau und die Teile ihrer Farbe. Lege 1 deiner Redemarker auf ein leeres Feld deines
+        Tableaus und die anderen daneben. Lege die einfachen Garagenplättchen offen auf deine Garagen, das Schlossplättchen
+        auf die ganz rechte, und das Doppelaufwertungs-Plättchen an seinen Platz. Lege ein Schloss auf jedes Schlosssymbol
+        deines Tableaus und auf das Doppelaufwertungs-Plättchen. Nimm 1 Teilegutschein, lege je eine Scheibe an den Anfang
+        der 5 Schulungsleisten, deinen Marker für gesparte Schichten auf das Feld ganz links deines Schichtkontos und
+        deinen LP-Marker auf 15.
+    hands:
+      title: Startkarten
+      text: Alle nehmen 3 Leistungszielkarten und 2 Kanban-Auftragskarten auf die Hand.
+    hands-solo:
+      title: Startkarten
+      text: Nimm 4 Leistungszielkarten und 2 Kanban-Auftragskarten auf die Hand.
+    orientation:
+      title: Einarbeitung neuer Mitarbeitender
+      text: >
+        Bestimmt zufällig eine startende Person. Im Uhrzeigersinn legt jede Person ihren Zertifizierungsmarker auf ein
+        leeres Feld des Abschnitts ganz links der Zertifizierungsleiste und erhält dessen Vorteil. Dann nimmt jede Person
+        in Reihenfolge der Zertifizierungsleiste (von rechts nach links) 1 Autoteil aus der Logistik und 1 beliebiges
+        Designplättchen (auch das oberste eines Stapels, ohne den Spaltenbonus). Fülle danach die Designfelder wieder auf,
+        aber nicht die Lager. Die Reihenfolge der Marker von rechts nach links ist die Zugreihenfolge des ersten Tages.
+    solo-colleagues:
+      title: Kollegen
+      text: >
+        Baue wie für 3 Personen auf, mit zwei Kollegen: Herr Lacerda und Herr Turczi. Sie haben kein Spielertableau,
+        keine Schlösser, Karten, Gutscheine, Bücher, LP oder gesparten Schichten, nur je einen Spielbereich (der von
+        Herrn Turczi links von dem von Herrn Lacerda), eine Arbeitsfigur und 5 Schulungsscheiben. Die Scheiben von Herrn
+        Lacerda beginnen auf dem 2. Feld jeder Schulungsleiste, die von Herrn Turczi und deine auf dem 1.
+    solo-decks:
+      title: Plan- und Auswahlstapel
+      text: >
+        Lege die Neumisch-Karte beiseite, mische die anderen 10 Plankarten, lege 3 offen in eine Spalte und die
+        Neumisch-Karte unter den Plankartenstapel. Mische die 18 Auswahlkarten zu einem verdeckten Stapel.
+    solo-orientation:
+      title: Solo-Einarbeitung
+      text: >
+        Nimm das oberste Designplättchen des Zentralstapels und 1 Autoteil einer Art, die in der Logistik fehlt. Lege
+        deinen Zertifizierungsmarker auf eines der 4 Felder ganz links und erhalte dessen Vorteil. Der Marker von Herrn
+        Turczi kommt auf das 3. Startfeld (das 4., wenn du das 3. genommen hast), der von Herrn Lacerda auf das 1. (das
+        2., wenn du das 1. genommen hast). Kollegen ignorieren Leistenvorteile.
+    solo-difficulty:
+      title: Schwierigkeitskarten
+      text: >
+        Füge optional 2 zufällige Schwierigkeitskarten hinzu (oder beliebige nach Wahl) für eine schwerere Partie.
+    first-day:
+      title: Erster Tag
+      text: Sandra bleibt an ihrem Schreibtisch und tut am ersten Tag nichts.
+score:
+  categories:
+    game-pp: { label: LP während des Spiels, hint: "Deine Position auf der LP-Leiste vor der Schlusswertung (im Solomodus kann sie negativ sein)." }
+    final-goal: { label: Endziel, hint: "LP für jede Erfüllung des Endziels, für die du einen Redemarker bezahlt hast (jede Erfüllung einmal)." }
+    banked-shifts: { label: Gesparte Schichten, hint: "1 LP pro gesparter Schicht." }
+    tokens-books-vouchers: { label: "Redemarker, Bücher und Gutscheine", hint: "1 LP pro Redemarker auf deinem Tableau, pro Buch und pro Teilegutschein." }
+    cars: { label: Autos, hint: "Stadtauto 2, SUV 3, Truck 4, Sportwagen 5, Concept 6 LP pro Auto in deinen Garagen." }
+    training: { label: Schulungsleisten, hint: "Pro Leiste: 1. Platz 5 LP, 2. Platz 3 LP, 3. Platz 1 LP (Gleichstand: Die oben liegende Scheibe gewinnt; ohne Schulung keine LP). Solo: 5 LP pro angeführter Leiste." }
+    tested-designs: { label: Getestete Designs, hint: "Jedes Getestete Design bringt den aktuellen Wert seines Autoteils auf der Aufwertungs-Wertleiste." }
+    chargers: { label: Lademarker, hint: "Jeder Lademarker bringt 1 LP pro Auto in deinen Garagen." }
+  tiebreakRule: >
+    Es gewinnt die Person mit den meisten Autos in ihren Garagen. Bei erneutem Gleichstand entscheiden die meisten
+    Getesteten Designs, dann die meisten gesparten Schichten. Herrscht dann immer noch Gleichstand, teilen sich die
+    Personen den Sieg.
+play:
+  turn:
+    selection:
+      title: Abteilungswahl
+      text: >
+        Von oben nach unten in der Reihenfolge des Vortags stellt jede Person ihre Figur auf einen leeren Arbeitsplatz
+        einer **anderen** Abteilung als gestern (Tag 1: in Reihenfolge der Zertifizierungsleiste). Sandra zieht der Reihe
+        nach in die nächste Abteilung von oben nach unten und überspringt volle. Bei 2 Personen (und solo) darfst du die
+        Abteilung von Sandra nicht betreten.
+    work:
+      title: Arbeitsphase
+      text: >
+        Die Figuren sind von oben nach unten am Arbeitsplatz an der Reihe. Nutze die Schichten des Arbeitsplatzes plus bis
+        zu 3 gesparte Schichten, insgesamt höchstens 4 Schichten. Die meisten Aufgaben und jeder Schulungsschritt kosten
+        1 Schicht; Bücher geben kostenlose Schulungsschritte.
+    sandra:
+      title: Sandra
+      text: >
+        Wenn Sandra an der Reihe ist, bewertet sie die am wenigsten geschulten Personen in ihrer Abteilung (1 LP + 1 LP
+        pro gesparter Schicht unter 5 für jede Person, die ihr Kriterium erfüllt) und erledigt dann ihre Aufgabe: F&E
+        bewegt das Tempoauto, Montage räumt die Teile ab, Logistik leert die Lager bis auf 1 Teil, Design erneuert die
+        Designs, Verwaltung löst die Wochenwertung aus.
+    colleagues:
+      title: Kollegen
+      text: >
+        Jeder Kollege deckt eine Auswahlkarte auf, nimmt die Plankarte, auf die sie zeigt, und geht in diese Abteilung.
+        Bei der Arbeit schult er einmal auf seiner Leiste und folgt dann seiner Plankarte. Alle LP, die er erhält, werden
+        von deinen abgezogen.
+    meeting:
+      title: Meeting
+      text: >
+        Hat das Tempoauto heute ein gestreiftes Feld erreicht, findet ein Meeting statt, sobald alle gearbeitet haben:
+        Spiele genau 1 Leistungsziel aus und lege Redemarker, um Ziele zu werten, bis alle nacheinander passen.
+    end-of-game:
+      title: Spielende
+      text: >
+        Sobald ein Marker (Woche oder Produktionszyklus) mindestens auf seinem 2. Feld und der andere auf seinem 3. ist,
+        beende den Tag (Wochenwertung, dann das Meeting) und gehe zur Schlusswertung.
+  actions:
+    design:
+      title: Ein Design wählen
+      tag: Design
+      text: >
+        1 Schicht: Nimm ein Design von den 8 Feldern ganz rechts auf deinen Schreibtisch. Die 4 Spalten ganz rechts geben
+        zusätzlich ein Buch oder eine gesparte Schicht. Zertifiziert: auch vom Zentral- und den Erstbüro-Stapeln.
+    logistics-order:
+      title: Kanban-Auftrag erteilen
+      tag: Logistik
+      text: >
+        1 Schicht, einmal pro Zug: Erhalte 1 gesparte Schicht, spiele eine Kanban-Karte quer an die Linie und lege 1 Teil
+        in jedes Lager, das einem Symbol auf ihrer Seite entspricht, dann ziehe eine neue Karte.
+    logistics-collect:
+      title: Autoteile sammeln
+      tag: Logistik
+      text: 1 Schicht – nimm beliebig viele Teile aus einem Lager (du brauchst Platz auf deinem Tableau). Zertifiziert, 1 Schicht einmal pro Zug – nimm einen Teilegutschein.
+    assembly:
+      title: Ein benötigtes Teil liefern
+      tag: Montage
+      text: >
+        1 Schicht: Lege ein Teil (oder einen Gutschein) auf ein leeres Montagefeld eines Modells, verschieden von den dort
+        liegenden Teilen, aufgewertete Teile zuerst. Bewege die Autos dieses Modells vor und setze ein neues Auto an den
+        Anfang der Linie.
+    claim:
+      title: Autos beanspruchen
+      tag: F&E
+      text: >
+        Gib pro Auto ein passendes Design ab und habe eine freie Garage. Kosten nach Position hinter dem Tempoauto: 1, 2, 2,
+        3 Schichten. Bewege dann das Tempoauto um die genommenen Autos vor und erhalte die Garagenboni.
+    upgrade:
+      title: Ein Design aufwerten
+      tag: F&E
+      text: >
+        1 Schicht: Lege das auf deinem Design gezeigte Teil auf sein Aufwertungsfeld, erhalte den Bonus und 2 LP, bewege den
+        Wertmarker des Teils 1 Schritt nach rechts und drehe das Design um. Zertifiziert: eine Doppelaufwertung pro Spiel.
+    training:
+      title: Schulen
+      tag: Beliebige Abteilung
+      text: >
+        1 Schicht (oder 1 Buch) pro Schritt auf der Leiste der Abteilung. Das Überschreiten des Pfeils zertifiziert dich;
+        das Erreichen des Endes macht dich zum Experten (Auszeichnungsplättchen).
+    admin:
+      title: In der Verwaltung arbeiten
+      tag: Verwaltung
+      text: Schule in der Verwaltung und arbeite zusätzlich in einer anderen Abteilung deiner Wahl, wobei du deine Schichten und Bücher aufteilst.
+    recycling:
+      title: Recycling
+      tag: Kostenlos
+      text: Tausche jederzeit in deinem Zug (nicht in Meetings) ein Teil deines Tableaus gegen ein Teil einer anderen Art im Recycling.
+    charger:
+      title: Einen Lademarker nehmen
+      tag: Verwaltung
+      text: 1 Schicht, einmal pro Zug, bei der Arbeit in der Verwaltung – lege einen Lademarker auf dein Ladetableau, um seine Fähigkeit freizuschalten.

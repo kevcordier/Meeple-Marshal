@@ -1,0 +1,8 @@
+# German translation of the Special Garage tiles module steps.
+steps:
+  special-garages:
+    title: Spezialgaragen-Plättchen
+    text: >
+      Lege vor dem ersten Tag die 7 Spezialgaragen-Plättchen aus. Beginnend mit der letzten Person auf der
+      Zertifizierungsleiste und rückwärts wählt jede Person offen eines und legt es statt des regulären Plättchens auf ihre
+      fünfte Garage.

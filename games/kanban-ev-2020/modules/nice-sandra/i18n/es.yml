@@ -1,0 +1,8 @@
+# Spanish translation of the Nice Sandra module steps, keyed by the ids of modules/nice-sandra/setup.yml.
+steps:
+  nice-sandra-tile:
+    title: Sandra amable
+    text: Gira la loseta de referencia de Sandra a su cara verde.
+  nice-sandra-pp:
+    title: PR iniciales (Sandra amable)
+    text: Todos los jugadores ponen su marcador de PR en 0 en lugar de 15.

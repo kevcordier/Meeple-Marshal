@@ -1,0 +1,8 @@
+# German translation of the Nice Sandra module steps.
+steps:
+  nice-sandra-tile:
+    title: Nette Sandra
+    text: Drehe das Sandra-Referenzplättchen auf seine grüne Seite.
+  nice-sandra-pp:
+    title: Start-LP (Nette Sandra)
+    text: Alle legen ihren LP-Marker auf 0 statt auf 15.

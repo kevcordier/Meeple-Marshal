@@ -1,0 +1,7 @@
+# Spanish translation of The Planner module steps, keyed by the ids of modules/the-planner/setup.yml.
+steps:
+  planner-garages:
+    title: El Planificador
+    text: >
+      Cada jugador coloca sus 4 losetas de garaje sin candado en el orden que prefiera; la loseta del candado se queda en
+      el garaje de más a la derecha.

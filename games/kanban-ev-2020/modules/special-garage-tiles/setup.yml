@@ -1,0 +1,7 @@
+steps:
+  - id: special-garages
+    title: Special Garage tiles
+    text: >
+      Before the first day, lay out the 7 Special Garage tiles. Starting with the last player on the Certification track and going backwards,
+      each player openly picks one and places it on their fifth garage instead of the regular tile.
+    after: first-day

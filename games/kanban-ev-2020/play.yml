@@ -1,0 +1,94 @@
+# Kanban EV is played in days, with no fixed number: the game ends after the day in which the Week and Production
+# Cycle markers reach their limits.
+rotateFirstPlayer: false
+
+turn:
+  - id: selection
+    title: Department selection
+    text: >
+      From top to bottom of the previous day's order, each player moves their worker to an empty workstation of a
+      **different** department than yesterday (day 1: in Certification track order). Sandra moves in turn to the next
+      department top to bottom, skipping full ones. With 2 players (and solo), you cannot enter Sandra's department.
+  - id: work
+    title: Work phase
+    text: >
+      Workers take turns from the top workstation down. Use the workstation's Shifts plus up to 3 Banked Shifts, at
+      most 4 Shifts in all. Most tasks and each training step cost 1 Shift; Books give free training steps.
+  - id: sandra
+    title: Sandra
+    text: >
+      When her turn comes, Sandra evaluates the least trained players in her department (1 PP + 1 PP per Banked Shift
+      under 5 for each who meets her criterion), then does her task: R&D moves the Pace Car, Assembly clears the parts,
+      Logistics empties the warehouses down to 1 part, Design renews the designs, Administration triggers end-of-week
+      scoring.
+  - id: colleagues
+    title: Colleagues
+    text: >
+      Each colleague flips a Selection card, takes the Plan card it points to and goes to that department. When working,
+      it trains once on its track, then follows its Plan card. Any PP it scores is deducted from yours.
+    when: { players: { max: 1 } }
+  - id: meeting
+    title: Meeting
+    text: >
+      If the Pace Car reached a striped space today, hold a Meeting once everyone has worked: play exactly 1
+      Performance goal and place Speech tokens to score goals, until all players pass in a row.
+  - id: end-of-game
+    title: End of the game
+    text: >
+      Once one marker (Week or Production Cycle) is at least on its 2nd space and the other on its 3rd, finish the day
+      (week scoring, then the Meeting) and go to final scoring.
+
+actions:
+  - id: design
+    title: Select a Design
+    tag: Design
+    text: >
+      1 Shift: take a Design from the 8 rightmost spaces to your desk. The 4 rightmost columns also give a Book or a
+      Banked Shift. Certified: also from the Central and First Office stacks.
+  - id: logistics-order
+    title: Issue a Kanban order
+    tag: Logistics
+    text: >
+      1 Shift, once per turn: gain 1 Banked Shift, play a Kanban card across the line and add 1 part to each warehouse
+      matching a symbol on its side, then draw a new card.
+  - id: logistics-collect
+    title: Collect car parts
+    tag: Logistics
+    text: 1 Shift - take any number of parts from one warehouse (you need room on your board). Certified, 1 Shift once per turn - take a Parts Voucher.
+  - id: assembly
+    title: Provide a needed part
+    tag: Assembly
+    text: >
+      1 Shift: put a part (or a Voucher) on an empty assembly space of a model, different from the parts already
+      there, upgraded parts first. Advance that model's cars and add a new car at the start of the line.
+  - id: claim
+    title: Claim cars
+    tag: R&D
+    text: >
+      Return a matching Design per car and have a free garage. Cost by position behind the Pace Car: 1, 2, 2, 3
+      Shifts. Then advance the Pace Car by the cars taken and gain the garage bonuses.
+  - id: upgrade
+    title: Upgrade a Design
+    tag: R&D
+    text: >
+      1 Shift: place the part shown on your Design on its upgrade space, gain the bonus and 2 PP, move the part value
+      marker 1 step right and flip the Design. Certified: one Double-Upgrade per game.
+  - id: training
+    title: Train
+    tag: Any department
+    text: >
+      1 Shift (or 1 Book) per step on the department's track. Crossing the arrow certifies you; reaching the end makes
+      you an Expert (Award tile).
+  - id: admin
+    title: Work in Administration
+    tag: Administration
+    text: Train in Administration, and also work in one other department of your choice, splitting your Shifts and Books.
+  - id: recycling
+    title: Recycling
+    tag: Free
+    text: Any time on your turn (not in Meetings), swap a part from your board with a part of a different type in Recycling.
+  - id: charger
+    title: Take a charger
+    tag: Administration
+    text: 1 Shift, once per turn, when working in Administration - place a charger token on your charging board to unlock its ability.
+    when: { expansion: kanban-ev-upgrade-pack-2021 }

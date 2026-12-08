@@ -1,0 +1,9 @@
+steps:
+  - id: nice-sandra-tile
+    title: Nice Sandra
+    text: Turn the Sandra reference tile to its green side.
+    after: board
+  - id: nice-sandra-pp
+    title: Starting PP (Nice Sandra)
+    text: Every player puts their PP marker on 0 instead of 15.
+    after: players

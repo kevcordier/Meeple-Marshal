@@ -1,0 +1,6 @@
+steps:
+  planner-garages:
+    title: Le Planificateur
+    text: >
+      Chaque joueur place ses 4 tuiles Garage sans cadenas dans l'ordre de son choix ; la tuile cadenas reste sur le garage de
+      droite.

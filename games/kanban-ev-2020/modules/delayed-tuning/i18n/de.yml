@@ -1,0 +1,7 @@
+# German translation of the Delayed Tuning module steps.
+steps:
+  delayed-garages:
+    title: Verzögertes Tuning
+    text: >
+      Alle behalten ihre 4 Garagenplättchen ohne Schloss neben ihrem Tableau; nur das Schlossplättchen wird auf die Garage
+      ganz rechts gelegt.

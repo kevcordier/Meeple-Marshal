@@ -1,0 +1,7 @@
+# German translation of the Planner module steps.
+steps:
+  planner-garages:
+    title: Der Planer
+    text: >
+      Alle legen ihre 4 Garagenplättchen ohne Schloss in beliebiger Reihenfolge aus; das Schlossplättchen bleibt auf der
+      Garage ganz rechts.

@@ -1,0 +1,7 @@
+steps:
+  - id: planner-garages
+    title: The Planner
+    text: >
+      Each player places their 4 garage tiles without a padlock in the order of their choice; the padlock tile stays on
+      the rightmost garage.
+    after: players

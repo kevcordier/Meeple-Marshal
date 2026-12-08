@@ -1,0 +1,7 @@
+steps:
+  nice-sandra-tile:
+    title: Sandra sympa
+    text: Retournez la tuile de référence de Sandra sur sa face verte.
+  nice-sandra-pp:
+    title: PP de départ (Sandra sympa)
+    text: Chaque joueur place son marqueur PP sur 0 au lieu de 15.

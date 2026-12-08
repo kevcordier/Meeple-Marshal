@@ -1,0 +1,22 @@
+name: Kanban EV
+lang: en
+bggId: 284378
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 180 }
+age: 14
+solo: true
+complexity: hard
+melodiceUrl: null
+description: >
+  Work in an electric car factory: design and upgrade car parts, run the logistics and the assembly line, test and
+  claim cars, and get trained and certified in every department, all under the watchful eye of Sandra, the factory
+  manager. Speak up in meetings to score performance goals. Includes a solo mode against two colleagues.
+  By Vital Lacerda (solo mode by David Turczi), Eagle-Gryphon Games, 2020.
+released: 2020
+designers: [Vital Lacerda]
+artists: [Ian O'Toole]
+publishers: [Eagle-Gryphon Games]
+tags: [economic, strategy, resource-management, set-collection, worker-placement, solo]
+relations: []
+expansions:
+  - { slug: kanban-ev-upgrade-pack-2021, name: "Kanban EV: Upgrade Pack", bggId: 321238 }

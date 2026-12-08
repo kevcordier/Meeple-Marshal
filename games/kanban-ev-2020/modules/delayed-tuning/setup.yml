@@ -1,0 +1,7 @@
+steps:
+  - id: delayed-garages
+    title: Delayed Tuning
+    text: >
+      Each player keeps their 4 garage tiles without a padlock beside their board; only the padlock tile is placed, on
+      the rightmost garage.
+    after: players

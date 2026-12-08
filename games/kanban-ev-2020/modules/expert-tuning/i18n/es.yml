@@ -1,0 +1,5 @@
+# Spanish translation of the Expert Tuning module steps, keyed by the ids of modules/expert-tuning/setup.yml.
+steps:
+  expert-garages:
+    title: Ajuste experto
+    text: Los jugadores usan sus losetas de garaje expertas en lugar de las básicas (cada jugador puede elegir).

@@ -1,0 +1,8 @@
+# Spanish translation of the Special Garage tiles module steps, keyed by the ids of modules/special-garage-tiles/setup.yml.
+steps:
+  special-garages:
+    title: Losetas de Garaje especial
+    text: >
+      Antes del primer día, extiende las 7 losetas de Garaje especial. Empezando por el último jugador de la pista de
+      Certificación y avanzando hacia atrás, cada jugador elige una abiertamente y la coloca en su quinto garaje en lugar
+      de la loseta normal.

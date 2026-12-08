@@ -1,0 +1,7 @@
+steps:
+  - id: chargers
+    title: SpeedCharger
+    text: >
+      Put 3 charger tokens per player plus 2 in the general supply (8 with 2 players, 11 with 3, 14 with 4). Each
+      player places a charging board next to their player board.
+    after: supply

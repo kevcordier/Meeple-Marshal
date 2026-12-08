@@ -1,0 +1,5 @@
+steps:
+  - id: expert-garages
+    title: Expert Tuning
+    text: Players use their Expert garage tiles instead of the Basic ones (each player may choose).
+    after: players

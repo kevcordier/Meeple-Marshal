@@ -1,0 +1,209 @@
+# Kanban EV setup. The four variants of the base box and the two modules of the Upgrade Pack can be combined,
+# so each one is a yes/no pool; the item with a modules/<id>/ folder brings its steps and rules.
+pools:
+  nice-sandra-variant:
+    - { id: strict-sandra, name: Regular Sandra, description: "Sandra penalizes the least trained players." }
+    - { id: nice-sandra, name: Nice Sandra, description: "Sandra rewards the most trained players; everyone starts at 0 PP." }
+  planner-variant:
+    - { id: printed-garage-order, name: Printed garage order }
+    - { id: the-planner, name: The Planner, description: "Arrange your own garage tiles; cars fill garages from the left." }
+  delayed-tuning-variant:
+    - { id: immediate-tuning, name: Immediate garage bonuses }
+    - { id: delayed-tuning, name: Delayed Tuning, description: "Choose which garage tile goes under each car, and collect its bonus on a later turn." }
+  expert-tuning-variant:
+    - { id: basic-tuning, name: Basic garage tiles }
+    - { id: expert-tuning, name: Expert Tuning, description: "Play with the Expert garage tiles instead of the Basic ones." }
+  speedcharger-module:
+    - { id: no-speedcharger, name: Without SpeedCharger, expansion: kanban-ev-upgrade-pack-2021 }
+    - { id: speedcharger, name: SpeedCharger, expansion: kanban-ev-upgrade-pack-2021, description: "Charger tokens bought in Administration unlock department abilities and score per car." }
+  special-garage-module:
+    - { id: no-special-garage-tiles, name: Without the Special Garage tiles, expansion: kanban-ev-upgrade-pack-2021 }
+    - { id: special-garage-tiles, name: Special Garage tiles, expansion: kanban-ev-upgrade-pack-2021, description: "Each player picks a special bonus tile for their fifth garage." }
+  difficulty-cards:
+    - { id: certified-lacerda, name: "1 – Certified Lacerda", description: "Mr. Lacerda always uses his certified options." }
+    - { id: cushy-speech, name: "2 – Cushy Speech", description: "Colleague Speech tokens score 2 PP each instead of 1." }
+    - { id: certified-advantage, name: "3 – Certified Advantage", description: "Colleagues score the PP of the Certification track spaces they reach, plus 1 PP per Generic Speech token due (2 with Cushy Speech)." }
+    - { id: productive-upgrades, name: "4 – Productive Upgrades", description: "A Colleague scores the PP bonus of the upgrade space it covers." }
+    - { id: optimized-upgrades, name: "5 – Optimized Upgrades", description: "A Colleague covering a non-PP upgrade bonus scores 1 PP." }
+    - { id: increased-quotas, name: "6 – Increased Quotas", description: "At the end of each week, Colleagues score 3 PP per Upgraded Design instead of 2." }
+    - { id: forced-overtime, name: "7 – Forced Overtime", description: "When a Colleague should train on a track it has already finished, you lose one Banked Shift instead." }
+    - { id: keeping-up, name: "8 – Keeping Up", description: "Colleagues also score 2 / 4 / 6 / 8 PP at the end of weeks 1 / 2 / 3 / 4." }
+    - { id: immediate-termination, name: "9 – Immediate Termination", description: "You are fired the moment you reach 0 PP or less." }
+
+steps:
+  - id: nice-sandra-choice
+    title: Nice Sandra (variant)
+    text: Optional variant from the base box, which can be combined with the others.
+    choose: { pool: nice-sandra-variant, count: 1 }
+  - id: planner-choice
+    title: The Planner (variant)
+    text: Optional garage variant from the base box.
+    choose: { pool: planner-variant, count: 1 }
+  - id: delayed-tuning-choice
+    title: Delayed Tuning (variant)
+    text: Optional garage variant from the base box.
+    choose: { pool: delayed-tuning-variant, count: 1 }
+  - id: expert-tuning-choice
+    title: Expert Tuning (variant)
+    text: Optional garage variant from the base box.
+    choose: { pool: expert-tuning-variant, count: 1 }
+  - id: speedcharger-choice
+    title: SpeedCharger (Upgrade Pack)
+    text: Optional module of the Upgrade Pack, which can be combined with the Special Garage tiles.
+    choose: { pool: speedcharger-module, count: 1 }
+    when: { expansion: kanban-ev-upgrade-pack-2021 }
+  - id: special-garage-choice
+    title: Special Garage tiles (Upgrade Pack)
+    text: Optional module of the Upgrade Pack.
+    choose: { pool: special-garage-module, count: 1 }
+    when: { expansion: kanban-ev-upgrade-pack-2021 }
+
+  - id: board
+    title: Board and Sandra
+    text: >
+      Place the board in the middle of the table and put the Sandra reference tile on its space, red-striped side up.
+      Sandra starts at her desk in Administration.
+  - id: supply
+    title: General supply
+    text: >
+      Put the car parts, Parts Vouchers and Books next to the board. Draw 3 different car part types at random and
+      place one of each in the Recycling area.
+  - id: factory-goals
+    title: Factory goals
+    text: >
+      Sort the Factory goal tiles into their 3 types (claim cars, upgrade designs, certifications) and draw 2 at random
+      of each type. The certification pair goes above the Certification track, the others on their board spaces, the
+      tile with fewer icons on the upper space. Put Generic Speech tokens on each tile: 2 per tile.
+    when: { players: { min: 4 } }
+  - id: factory-goals-3p
+    title: Factory goals
+    text: >
+      Sort the Factory goal tiles into their 3 types (claim cars, upgrade designs, certifications) and draw 2 at random
+      of each type. The certification pair goes above the Certification track, the others on their board spaces, the
+      tile with fewer icons on the upper space. Put 2 Generic Speech tokens on the tile with fewer icons of each pair
+      and 1 on the other.
+    when: { players: { min: 3, max: 3 } }
+  - id: factory-goals-2p
+    title: Factory goals
+    text: >
+      Sort the Factory goal tiles into their 3 types (claim cars, upgrade designs, certifications) and draw 2 at random
+      of each type. The certification pair goes above the Certification track, the others on their board spaces, the
+      tile with fewer icons on the upper space. Put 1 Generic Speech token on each tile.
+    when: { players: { max: 2, min: 2 } }
+  - id: factory-goals-solo
+    title: Factory goals
+    text: >
+      Draw only 1 Factory goal tile of each type and put 1 Generic Speech token on each. The colleagues never achieve
+      them.
+    when: { players: { max: 1 } }
+  - id: research
+    title: R&D and the test track
+    text: >
+      With 2 players (or solo, played as 3), cover the printed test track with the overlay, on the side showing as
+      many people as there are people at the factory (2 or 3). Put the 6 Car Part value markers on the leftmost space
+      of the upgrade value track, the Pace Car on a striped space facing counter-clockwise, and the Meeting and
+      Production Cycle markers on their starting spaces.
+  - id: designs
+    title: Design department
+    text: >
+      Shuffle the Design tiles and lay one, design side up, on each of the 8 rightmost spaces (2 rows of 4). Split the
+      rest into 3 face-up stacks of 9: the leftmost is the Central stack, the other two are the First Office stacks,
+      one per row.
+  - id: solo-design-stack
+    title: Colleagues' design stack
+    text: >
+      Take 4 random upgradeable Design tiles from the Central stack and stack them between the two colleagues' play
+      areas, then shuffle the Central stack again.
+    when: { players: { max: 1 } }
+  - id: assembly
+    title: Assembly line
+    text: >
+      Place one car of each model on its colour space at the start of the assembly line, facing left, and a second car
+      of the same colour on the yellow plate to its left. Keep the other cars beside the board. Shuffle the 5 Demand
+      tiles, place 2 face up near the end of the line with as many Generic Speech tokens as each tile shows, and stack
+      the others face down.
+  - id: logistics
+    title: Logistics
+    text: >
+      Shuffle the Kanban order cards face down. Reveal the top card, add the 6 car parts it shows to the matching
+      warehouses, then put the card at the bottom of the deck.
+  - id: administration
+    title: Administration
+    text: >
+      Shuffle the Performance goal cards and lay 4 face up in the Meeting room; the rest form a face-down deck. Place
+      1 random Final goal tile at the bottom of the room and return the others to the box. Put the Week marker on the
+      start of the week track.
+  - id: awards
+    title: Award tiles
+    text: >
+      Above the last space of each department's training track, place 3 random Award tiles face down with 1 Generic
+      Speech token on top.
+    when: { players: { min: 4 } }
+  - id: awards-2-3p
+    title: Award tiles
+    text: >
+      Above the last space of each department's training track, place 2 random Award tiles face down with 1 Generic
+      Speech token on top.
+    when: { players: { min: 2, max: 3 } }
+  - id: awards-solo
+    title: Award tiles
+    text: >
+      Above the last space of each department's training track, place 1 random Award tile face down with 1 Generic
+      Speech token on top.
+    when: { players: { max: 1 } }
+  - id: players
+    title: Player boards
+    text: >
+      Each player takes a player board and the pieces of their colour. Put 1 of your Speech tokens on an empty space of
+      your board and the others beside the board. Place the Basic garage tiles face up on your garages, the padlock
+      tile on the rightmost one, and the Double-Upgrade tile in place. Put a Lock on each Lock symbol of your board and
+      on the Double-Upgrade tile. Take 1 Parts Voucher, put one disc at the start of each of the 5 training tracks, your
+      Banked Shift marker on the leftmost space of your shift bank and your PP marker on 15.
+  - id: hands
+    title: Starting cards
+    text: Each player takes 3 Performance goal cards and 2 Kanban order cards in hand.
+    when: { players: { min: 2 } }
+  - id: hands-solo
+    title: Starting cards
+    text: Take 4 Performance goal cards and 2 Kanban order cards in hand.
+    when: { players: { max: 1 } }
+  - id: orientation
+    title: New employee orientation
+    text: >
+      Choose a first player at random. Going clockwise, each player puts their Certification marker on an empty space
+      of the leftmost section of the Certification track and gains its benefit. Then, in Certification track order
+      (right to left), each player takes 1 car part from Logistics and 1 Design tile (any one, even the top of a stack,
+      without the column bonus). Refill the Design spaces afterwards, but not the warehouses. The order of the markers,
+      right to left, is the turn order of the first day.
+    when: { players: { min: 2 } }
+  - id: solo-colleagues
+    title: Colleagues
+    text: >
+      Set up as for 3 players, with two colleagues: Mr. Lacerda and Mr. Turczi. They have no player board, Locks, cards,
+      vouchers, books, PP or banked shifts, only a play area each (Mr. Turczi's left of Mr. Lacerda's), a worker and 5
+      training discs. Mr. Lacerda's discs start on the 2nd space of each training track, Mr. Turczi's and yours on the
+      1st.
+    when: { players: { max: 1 } }
+  - id: solo-decks
+    title: Plan and Selection decks
+    text: >
+      Set the Reshuffle card aside, shuffle the other 10 Plan cards, lay 3 face up in a column and put the Reshuffle
+      card at the bottom of the Plan deck. Shuffle the 18 Selection cards into a face-down deck.
+    when: { players: { max: 1 } }
+  - id: solo-orientation
+    title: Solo orientation
+    text: >
+      Take the top Design tile of the Central stack and 1 car part of a type missing from Logistics. Put your
+      Certification marker on one of the 4 leftmost spaces and gain its benefit. Mr. Turczi's marker goes on the 3rd
+      starting space (the 4th if you took the 3rd), Mr. Lacerda's on the 1st (the 2nd if you took the 1st). Colleagues
+      ignore track benefits.
+    when: { players: { max: 1 } }
+  - id: solo-difficulty
+    title: Difficulty cards
+    text: >
+      Optionally, add 2 random Difficulty cards (or any you choose) for a harder game.
+    choose: { pool: difficulty-cards, count: 2 }
+    when: { players: { max: 1 } }
+  - id: first-day
+    title: First day
+    text: Sandra stays at her desk and does nothing on the first day.

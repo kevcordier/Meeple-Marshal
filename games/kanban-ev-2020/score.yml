@@ -1,0 +1,15 @@
+# Kanban EV has no official score pad: PP are tracked on the board. One column per final scoring step.
+categories:
+  - { id: game-pp, label: PP during the game, hint: "Your position on the PP track before final scoring (may be negative in solo)." }
+  - { id: final-goal, label: Final goal, hint: "PP of each Final goal achievement you paid a Speech token for (each achievement once)." }
+  - { id: banked-shifts, label: Banked Shifts, hint: "1 PP per Banked Shift." }
+  - { id: tokens-books-vouchers, label: "Speech tokens, Books and Vouchers", hint: "1 PP per Speech token on your board, per Book and per Parts Voucher." }
+  - { id: cars, label: Cars, hint: "City 2, SUV 3, Truck 4, Sports 5, Concept 6 PP per car in your garages." }
+  - { id: training, label: Training tracks, hint: "Per track: 1st 5 PP, 2nd 3 PP, 3rd 1 PP (tie: the disc on top wins; no training, no PP). Solo: 5 PP per track you lead." }
+  - { id: tested-designs, label: Tested Designs, hint: "Each Tested Design scores the current value of its car part on the upgrade value track." }
+  - { id: chargers, label: Chargers, hint: "Each charger token scores 1 PP per car in your garages.", expansion: kanban-ev-upgrade-pack-2021 }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the most cars in their garages wins. If still tied, the most Tested Designs, then the most
+  Banked Shifts. If players are still tied, they share the victory.
+lowestWins: false

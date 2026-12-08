@@ -1,0 +1,7 @@
+# Spanish translation of the SpeedCharger module steps, keyed by the ids of modules/speedcharger/setup.yml.
+steps:
+  chargers:
+    title: SpeedCharger
+    text: >
+      Pon 3 fichas de cargador por jugador más 2 en la reserva general (8 con 2 jugadores, 11 con 3, 14 con 4). Cada
+      jugador coloca un tablero de carga junto a su tablero de jugador.

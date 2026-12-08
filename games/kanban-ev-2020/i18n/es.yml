@@ -1,0 +1,290 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Kanban EV
+description: >
+  Trabaja en una fábrica de coches eléctricos: diseña y mejora piezas de coche, gestiona la logística y la cadena de
+  montaje, prueba y reclama coches, y fórmate y certifícate en todos los departamentos, todo bajo la atenta mirada de
+  Sandra, la directora de la fábrica. Habla en las reuniones para cumplir objetivos de rendimiento y puntuar. Incluye
+  un modo en solitario contra dos compañeros.
+  De Vital Lacerda (modo en solitario de David Turczi), Eagle-Gryphon Games, 2020.
+expansions:
+  kanban-ev-upgrade-pack-2021: "Kanban EV: Upgrade Pack"
+setup:
+  pools:
+    nice-sandra-variant:
+      strict-sandra: { name: Sandra normal, description: "Sandra penaliza a los jugadores menos formados." }
+      nice-sandra: { name: Sandra amable, description: "Sandra recompensa a los jugadores más formados; todos empiezan con 0 PR." }
+    planner-variant:
+      printed-garage-order: { name: Orden de garajes impreso }
+      the-planner: { name: El Planificador, description: "Ordena tú mismo tus losetas de garaje; los coches llenan los garajes de izquierda a derecha." }
+    delayed-tuning-variant:
+      immediate-tuning: { name: Bonificaciones de garaje inmediatas }
+      delayed-tuning: { name: Ajuste diferido, description: "Elige qué loseta de garaje va bajo cada coche y cobra su bonificación en un turno posterior." }
+    expert-tuning-variant:
+      basic-tuning: { name: Losetas de garaje básicas }
+      expert-tuning: { name: Ajuste experto, description: "Juega con las losetas de garaje expertas en lugar de las básicas." }
+    speedcharger-module:
+      no-speedcharger: { name: Sin SpeedCharger }
+      speedcharger: { name: SpeedCharger, description: "Las fichas de cargador compradas en Administración desbloquean habilidades de departamento y puntúan por coche." }
+    special-garage-module:
+      no-special-garage-tiles: { name: Sin las losetas de Garaje especial }
+      special-garage-tiles: { name: Losetas de Garaje especial, description: "Cada jugador elige una loseta de bonificación especial para su quinto garaje." }
+    difficulty-cards:
+      certified-lacerda: { name: "1 – Lacerda certificado", description: "El Sr. Lacerda usa siempre sus opciones de certificado." }
+      cushy-speech: { name: "2 – Discurso cómodo", description: "Las fichas de Discurso de los compañeros puntúan 2 PR cada una en lugar de 1." }
+      certified-advantage: { name: "3 – Ventaja certificada", description: "Los compañeros puntúan los PR de las casillas de la pista de Certificación que alcanzan, más 1 PR por cada ficha de Discurso genérica que corresponda (2 con Discurso cómodo)." }
+      productive-upgrades: { name: "4 – Mejoras productivas", description: "Un compañero puntúa la bonificación de PR de la casilla de mejora que cubre." }
+      optimized-upgrades: { name: "5 – Mejoras optimizadas", description: "Un compañero que cubre una bonificación de mejora que no es de PR puntúa 1 PR." }
+      increased-quotas: { name: "6 – Cuotas aumentadas", description: "Al final de cada semana, los compañeros puntúan 3 PR por Diseño mejorado en lugar de 2." }
+      forced-overtime: { name: "7 – Horas extra forzadas", description: "Cuando un compañero debería formarse en una pista que ya ha terminado, pierdes un turno ahorrado." }
+      keeping-up: { name: "8 – Mantener el ritmo", description: "Los compañeros puntúan además 2 / 4 / 6 / 8 PR al final de las semanas 1 / 2 / 3 / 4." }
+      immediate-termination: { name: "9 – Despido inmediato", description: "Te despiden en el momento en que llegas a 0 PR o menos." }
+  steps:
+    nice-sandra-choice: { title: Sandra amable (variante), text: "Variante opcional de la caja base, que se puede combinar con las demás." }
+    planner-choice: { title: El Planificador (variante), text: "Variante de garajes opcional de la caja base." }
+    delayed-tuning-choice: { title: Ajuste diferido (variante), text: "Variante de garajes opcional de la caja base." }
+    expert-tuning-choice: { title: Ajuste experto (variante), text: "Variante de garajes opcional de la caja base." }
+    speedcharger-choice: { title: SpeedCharger (Upgrade Pack), text: "Módulo opcional del Upgrade Pack, que se puede combinar con las losetas de Garaje especial." }
+    special-garage-choice: { title: Losetas de Garaje especial (Upgrade Pack), text: "Módulo opcional del Upgrade Pack." }
+    board:
+      title: Tablero y Sandra
+      text: >
+        Coloca el tablero en el centro de la mesa y pon la loseta de referencia de Sandra en su casilla, con la cara de
+        rayas rojas hacia arriba. Sandra empieza en su escritorio de Administración.
+    supply:
+      title: Reserva general
+      text: >
+        Pon las piezas de coche, los Vales de piezas y los Libros junto al tablero. Roba al azar 3 tipos de pieza de coche
+        distintos y coloca una de cada en la zona de Reciclaje.
+    factory-goals:
+      title: Objetivos de fábrica
+      text: >
+        Separa las losetas de Objetivo de fábrica en sus 3 tipos (reclamar coches, mejorar diseños, certificaciones) y
+        roba 2 al azar de cada tipo. El par de certificaciones va encima de la pista de Certificación, los demás en sus
+        casillas del tablero, con la loseta de menos iconos en la casilla superior. Pon fichas de Discurso genéricas en
+        cada loseta: 2 por loseta.
+    factory-goals-3p:
+      title: Objetivos de fábrica
+      text: >
+        Separa las losetas de Objetivo de fábrica en sus 3 tipos (reclamar coches, mejorar diseños, certificaciones) y
+        roba 2 al azar de cada tipo. El par de certificaciones va encima de la pista de Certificación, los demás en sus
+        casillas del tablero, con la loseta de menos iconos en la casilla superior. Pon 2 fichas de Discurso genéricas en
+        la loseta con menos iconos de cada par y 1 en la otra.
+    factory-goals-2p:
+      title: Objetivos de fábrica
+      text: >
+        Separa las losetas de Objetivo de fábrica en sus 3 tipos (reclamar coches, mejorar diseños, certificaciones) y
+        roba 2 al azar de cada tipo. El par de certificaciones va encima de la pista de Certificación, los demás en sus
+        casillas del tablero, con la loseta de menos iconos en la casilla superior. Pon 1 ficha de Discurso genérica en
+        cada loseta.
+    factory-goals-solo:
+      title: Objetivos de fábrica
+      text: >
+        Roba solo 1 loseta de Objetivo de fábrica de cada tipo y pon 1 ficha de Discurso genérica en cada una. Los
+        compañeros nunca los cumplen.
+    research:
+      title: I+D y pista de pruebas
+      text: >
+        Con 2 jugadores (o en solitario, que se juega como 3), cubre la pista de pruebas impresa con la plantilla, por la
+        cara que muestre tantas personas como personas haya en la fábrica (2 o 3). Pon los 6 marcadores de valor de pieza
+        de coche en la casilla situada más a la izquierda de la pista de valor de mejora, el Coche guía en una casilla de
+        rayas mirando en sentido antihorario, y los marcadores de Reunión y de Ciclo de producción en sus casillas
+        iniciales.
+    designs:
+      title: Departamento de Diseño
+      text: >
+        Baraja las losetas de Diseño y coloca una, por la cara de diseño, en cada una de las 8 casillas situadas más a la
+        derecha (2 filas de 4). Divide el resto en 3 montones boca arriba de 9: el de más a la izquierda es el montón
+        Central y los otros dos son los montones de Primera Oficina, uno por fila.
+    solo-design-stack:
+      title: Montón de diseños de los compañeros
+      text: >
+        Toma 4 losetas de Diseño mejorables al azar del montón Central y apílalas entre las zonas de juego de los dos
+        compañeros; después vuelve a barajar el montón Central.
+    assembly:
+      title: Cadena de montaje
+      text: >
+        Coloca un coche de cada modelo en su casilla de color al inicio de la cadena de montaje, mirando a la izquierda, y
+        un segundo coche del mismo color sobre la placa amarilla a su izquierda. Deja los demás coches junto al tablero.
+        Baraja las 5 losetas de Demanda, coloca 2 boca arriba cerca del final de la cadena con tantas fichas de Discurso
+        genéricas como muestre cada loseta, y apila las demás boca abajo.
+    logistics:
+      title: Logística
+      text: >
+        Baraja las cartas de pedido Kanban boca abajo. Revela la carta superior, añade a los almacenes correspondientes
+        las 6 piezas de coche que muestra y coloca la carta en el fondo del mazo.
+    administration:
+      title: Administración
+      text: >
+        Baraja las cartas de Objetivo de rendimiento y coloca 4 boca arriba en la sala de reuniones; el resto forma un
+        mazo boca abajo. Coloca 1 loseta de Objetivo final al azar en la parte inferior de la sala y devuelve las demás a
+        la caja. Pon el marcador de Semana al inicio de la pista de semanas.
+    awards:
+      title: Losetas de Premio
+      text: >
+        Encima de la última casilla de la pista de formación de cada departamento, coloca 3 losetas de Premio al azar
+        boca abajo con 1 ficha de Discurso genérica encima.
+    awards-2-3p:
+      title: Losetas de Premio
+      text: >
+        Encima de la última casilla de la pista de formación de cada departamento, coloca 2 losetas de Premio al azar
+        boca abajo con 1 ficha de Discurso genérica encima.
+    awards-solo:
+      title: Losetas de Premio
+      text: >
+        Encima de la última casilla de la pista de formación de cada departamento, coloca 1 loseta de Premio al azar
+        boca abajo con 1 ficha de Discurso genérica encima.
+    players:
+      title: Tableros de jugador
+      text: >
+        Cada jugador toma un tablero de jugador y las piezas de su color. Pon 1 de tus fichas de Discurso en una casilla
+        vacía de tu tablero y las demás junto al tablero. Coloca las losetas de garaje básicas boca arriba en tus garajes,
+        la loseta del candado en el de más a la derecha, y la loseta de Doble mejora en su sitio. Pon un Candado en cada
+        símbolo de candado de tu tablero y en la loseta de Doble mejora. Toma 1 Vale de piezas, pon un disco al inicio de
+        cada una de las 5 pistas de formación, tu marcador de turnos ahorrados en la casilla de más a la izquierda de tu
+        banco de turnos y tu marcador de PR en 15.
+    hands:
+      title: Cartas iniciales
+      text: Cada jugador toma en la mano 3 cartas de Objetivo de rendimiento y 2 cartas de pedido Kanban.
+    hands-solo:
+      title: Cartas iniciales
+      text: Toma en la mano 4 cartas de Objetivo de rendimiento y 2 cartas de pedido Kanban.
+    orientation:
+      title: Orientación de nuevos empleados
+      text: >
+        Elige un primer jugador al azar. En sentido horario, cada jugador pone su marcador de Certificación en una casilla
+        vacía de la sección de más a la izquierda de la pista de Certificación y obtiene su beneficio. Después, en el orden
+        de la pista de Certificación (de derecha a izquierda), cada jugador toma 1 pieza de coche de Logística y 1 loseta
+        de Diseño (cualquiera, incluso la superior de un montón, sin la bonificación de columna). Rellena después las
+        casillas de Diseño, pero no los almacenes. El orden de los marcadores, de derecha a izquierda, es el orden de
+        turno del primer día.
+    solo-colleagues:
+      title: Compañeros
+      text: >
+        Prepara la partida como para 3 jugadores, con dos compañeros: el Sr. Lacerda y el Sr. Turczi. No tienen tablero de
+        jugador, Candados, cartas, vales, libros, PR ni turnos ahorrados, solo una zona de juego cada uno (la del Sr.
+        Turczi a la izquierda de la del Sr. Lacerda), un trabajador y 5 discos de formación. Los discos del Sr. Lacerda
+        empiezan en la 2.ª casilla de cada pista de formación; los del Sr. Turczi y los tuyos, en la 1.ª.
+    solo-decks:
+      title: Mazos de Plan y de Selección
+      text: >
+        Aparta la carta de Barajar, baraja las otras 10 cartas de Plan, coloca 3 boca arriba en una columna y pon la carta
+        de Barajar en el fondo del mazo de Plan. Baraja las 18 cartas de Selección en un mazo boca abajo.
+    solo-orientation:
+      title: Orientación en solitario
+      text: >
+        Toma la loseta de Diseño superior del montón Central y 1 pieza de coche de un tipo que falte en Logística. Pon tu
+        marcador de Certificación en una de las 4 casillas de más a la izquierda y obtén su beneficio. El marcador del Sr.
+        Turczi va en la 3.ª casilla inicial (la 4.ª si tú tomaste la 3.ª) y el del Sr. Lacerda en la 1.ª (la 2.ª si tú
+        tomaste la 1.ª). Los compañeros ignoran los beneficios de las pistas.
+    solo-difficulty:
+      title: Cartas de dificultad
+      text: >
+        Opcionalmente, añade 2 cartas de Dificultad al azar (o las que elijas) para una partida más difícil.
+    first-day:
+      title: Primer día
+      text: Sandra se queda en su escritorio y no hace nada el primer día.
+score:
+  categories:
+    game-pp: { label: PR durante la partida, hint: "Tu posición en la pista de PR antes de la puntuación final (puede ser negativa en solitario)." }
+    final-goal: { label: Objetivo final, hint: "PR de cada logro del Objetivo final por el que pagaste una ficha de Discurso (cada logro una vez)." }
+    banked-shifts: { label: Turnos ahorrados, hint: "1 PR por turno ahorrado." }
+    tokens-books-vouchers: { label: "Fichas de Discurso, Libros y Vales", hint: "1 PR por ficha de Discurso en tu tablero, por Libro y por Vale de piezas." }
+    cars: { label: Coches, hint: "Urbano 2, SUV 3, Camión 4, Deportivo 5, Concept 6 PR por coche en tus garajes." }
+    training: { label: Pistas de formación, hint: "Por pista: 1.º 5 PR, 2.º 3 PR, 3.º 1 PR (empate: gana el disco que está encima; sin formación, sin PR). En solitario: 5 PR por pista que lideres." }
+    tested-designs: { label: Diseños probados, hint: "Cada Diseño probado puntúa el valor actual de su pieza de coche en la pista de valor de mejora." }
+    chargers: { label: Cargadores, hint: "Cada ficha de cargador puntúa 1 PR por coche en tus garajes." }
+tiebreakRule: >
+  Gana el jugador empatado con más coches en sus garajes. Si persiste el empate, el que tenga más Diseños probados y
+  después el que tenga más turnos ahorrados. Si siguen empatados, comparten la victoria.
+play:
+  turn:
+    selection:
+      title: Selección de departamento
+      text: >
+        De arriba abajo según el orden del día anterior, cada jugador mueve su trabajador a un puesto de trabajo vacío de
+        un departamento **distinto** al de ayer (día 1: en el orden de la pista de Certificación). Sandra se mueve a su
+        turno al siguiente departamento de arriba abajo, saltándose los que estén llenos. Con 2 jugadores (y en
+        solitario), no puedes entrar en el departamento de Sandra.
+    work:
+      title: Fase de trabajo
+      text: >
+        Los trabajadores actúan por turnos desde el puesto de arriba hacia abajo. Usa los turnos de trabajo del puesto más
+        hasta 3 turnos ahorrados, con un máximo de 4 turnos en total. La mayoría de las tareas y cada paso de formación
+        cuestan 1 turno; los Libros dan pasos de formación gratis.
+    sandra:
+      title: Sandra
+      text: >
+        Cuando le llega el turno, Sandra evalúa a los jugadores menos formados de su departamento (1 PR + 1 PR por cada
+        turno ahorrado por debajo de 5 para cada uno que cumpla su criterio) y después hace su tarea: I+D mueve el Coche
+        guía, Montaje retira las piezas, Logística vacía los almacenes hasta dejar 1 pieza, Diseño renueva los diseños y
+        Administración activa la puntuación de fin de semana.
+    colleagues:
+      title: Compañeros
+      text: >
+        Cada compañero revela una carta de Selección, toma la carta de Plan que indica y va a ese departamento. Cuando
+        trabaja, se forma una vez en su pista y luego sigue su carta de Plan. Todos los PR que puntúa se te restan a ti.
+    meeting:
+      title: Reunión
+      text: >
+        Si el Coche guía ha llegado hoy a una casilla de rayas, celebra una Reunión cuando todos hayan trabajado: juega
+        exactamente 1 objetivo de rendimiento y coloca fichas de Discurso para puntuar objetivos, hasta que todos los
+        jugadores pasen seguidos.
+    end-of-game:
+      title: Fin de la partida
+      text: >
+        Cuando un marcador (Semana o Ciclo de producción) esté al menos en su 2.ª casilla y el otro en su 3.ª, termina el
+        día (puntuación de la semana y después la Reunión) y pasa a la puntuación final.
+  actions:
+    design:
+      title: Elegir un Diseño
+      tag: Diseño
+      text: >
+        1 turno: toma un Diseño de las 8 casillas de más a la derecha y llévalo a tu escritorio. Las 4 columnas de más a la
+        derecha dan además un Libro o un turno ahorrado. Certificado: también de los montones Central y de Primera Oficina.
+    logistics-order:
+      title: Emitir un pedido Kanban
+      tag: Logística
+      text: >
+        1 turno, una vez por turno: gana 1 turno ahorrado, juega una carta Kanban a lo largo de la línea y añade 1 pieza
+        a cada almacén que coincida con un símbolo de su lado; después roba una carta nueva.
+    logistics-collect:
+      title: Recoger piezas de coche
+      tag: Logística
+      text: 1 turno - toma cualquier número de piezas de un almacén (necesitas sitio en tu tablero). Certificado, 1 turno una vez por turno - toma un Vale de piezas.
+    assembly:
+      title: Aportar una pieza necesaria
+      tag: Montaje
+      text: >
+        1 turno: pon una pieza (o un Vale) en una casilla de montaje vacía de un modelo, distinta de las piezas que ya
+        haya, primero las piezas mejoradas. Avanza los coches de ese modelo y añade un coche nuevo al inicio de la línea.
+    claim:
+      title: Reclamar coches
+      tag: I+D
+      text: >
+        Devuelve un Diseño que coincida por cada coche y ten un garaje libre. Coste según la posición detrás del Coche
+        guía: 1, 2, 2, 3 turnos. Después avanza el Coche guía tantas casillas como coches hayas tomado y obtén las
+        bonificaciones de garaje.
+    upgrade:
+      title: Mejorar un Diseño
+      tag: I+D
+      text: >
+        1 turno: coloca la pieza que muestra tu Diseño en su casilla de mejora, obtén la bonificación y 2 PR, mueve el
+        marcador de valor de la pieza 1 paso a la derecha y voltea el Diseño. Certificado: una Doble mejora por partida.
+    training:
+      title: Formarse
+      tag: Cualquier departamento
+      text: >
+        1 turno (o 1 Libro) por paso en la pista del departamento. Al cruzar la flecha te certificas; al llegar al final te
+        conviertes en Experto (loseta de Premio).
+    admin:
+      title: Trabajar en Administración
+      tag: Administración
+      text: Fórmate en Administración y trabaja además en otro departamento a tu elección, repartiendo tus turnos y Libros.
+    recycling:
+      title: Reciclaje
+      tag: Gratis
+      text: En cualquier momento de tu turno (no en las Reuniones), cambia una pieza de tu tablero por una pieza de otro tipo en Reciclaje.
+    charger:
+      title: Tomar un cargador
+      tag: Administración
+      text: 1 turno, una vez por turno, al trabajar en Administración - coloca una ficha de cargador en tu tablero de carga para desbloquear su habilidad.

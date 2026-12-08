@@ -1,0 +1,305 @@
+name: Kanban EV
+description: >
+  Travaillez dans une usine de voitures électriques : concevez et améliorez des pièces, gérez la logistique et la chaîne
+  d'assemblage, testez et récupérez des voitures, et formez-vous jusqu'à la certification dans chaque département, le
+  tout sous l'œil vigilant de Sandra, la directrice de l'usine. Prenez la parole en réunion pour atteindre vos objectifs
+  de performance. Inclut un mode solo contre deux collègues. De Vital Lacerda (mode solo de David Turczi),
+  Eagle-Gryphon Games, 2020.
+expansions:
+  kanban-ev-upgrade-pack-2021: "Kanban EV : Upgrade Pack"
+setup:
+  pools:
+    nice-sandra-variant:
+      strict-sandra: { name: Sandra classique, description: "Sandra pénalise les joueurs les moins formés." }
+      nice-sandra: { name: Sandra sympa, description: "Sandra récompense les joueurs les plus formés ; tout le monde commence à 0 PP." }
+    planner-variant:
+      printed-garage-order: { name: Ordre des garages imprimé }
+      the-planner: { name: Le Planificateur, description: "Disposez vos tuiles Garage comme vous le souhaitez ; les voitures remplissent les garages depuis la gauche." }
+    delayed-tuning-variant:
+      immediate-tuning: { name: Bonus de garage immédiats }
+      delayed-tuning: { name: Tuning différé, description: "Choisissez quelle tuile Garage placer sous chaque voiture et touchez son bonus lors d'un tour ultérieur." }
+    expert-tuning-variant:
+      basic-tuning: { name: Tuiles Garage de base }
+      expert-tuning: { name: Tuning expert, description: "Jouez avec les tuiles Garage Expert à la place des tuiles de base." }
+    speedcharger-module:
+      no-speedcharger: { name: Sans SpeedCharger }
+      speedcharger: { name: SpeedCharger, description: "Les jetons Chargeur achetés à l'Administration débloquent des capacités de département et rapportent des points par voiture." }
+    special-garage-module:
+      no-special-garage-tiles: { name: Sans les tuiles Garage spéciales }
+      special-garage-tiles: { name: Tuiles Garage spéciales, description: "Chaque joueur choisit une tuile bonus spéciale pour son cinquième garage." }
+    difficulty-cards:
+      certified-lacerda: { name: "1 – Lacerda certifié", description: "M. Lacerda utilise toujours ses options de certifié." }
+      cushy-speech: { name: "2 – Discours confortable", description: "Les jetons Discours des collègues rapportent 2 PP chacun au lieu de 1." }
+      certified-advantage: { name: "3 – Avantage certifié", description: "Les collègues marquent les PP des cases de la piste de Certification qu'ils atteignent, plus 1 PP par jeton Discours générique dû (2 avec Discours confortable)." }
+      productive-upgrades: { name: "4 – Améliorations productives", description: "Un collègue marque le bonus en PP de la case d'amélioration qu'il recouvre." }
+      optimized-upgrades: { name: "5 – Améliorations optimisées", description: "Un collègue qui recouvre un bonus d'amélioration autre que des PP marque 1 PP." }
+      increased-quotas: { name: "6 – Quotas relevés", description: "À la fin de chaque semaine, les collègues marquent 3 PP par Design amélioré au lieu de 2." }
+      forced-overtime: { name: "7 – Heures supplémentaires forcées", description: "Quand un collègue devrait se former sur une piste qu'il a déjà terminée, vous perdez à la place un Quart en réserve." }
+      keeping-up: { name: "8 – Garder le rythme", description: "Les collègues marquent aussi 2 / 4 / 6 / 8 PP à la fin des semaines 1 / 2 / 3 / 4." }
+      immediate-termination: { name: "9 – Licenciement immédiat", description: "Vous êtes licencié dès que vous atteignez 0 PP ou moins." }
+  steps:
+    nice-sandra-choice:
+      title: Sandra sympa (variante)
+      text: Variante facultative de la boîte de base, combinable avec les autres.
+    planner-choice:
+      title: Le Planificateur (variante)
+      text: Variante de garages facultative de la boîte de base.
+    delayed-tuning-choice:
+      title: Tuning différé (variante)
+      text: Variante de garages facultative de la boîte de base.
+    expert-tuning-choice:
+      title: Tuning expert (variante)
+      text: Variante de garages facultative de la boîte de base.
+    speedcharger-choice:
+      title: SpeedCharger (Upgrade Pack)
+      text: Module facultatif de l'Upgrade Pack, combinable avec les tuiles Garage spéciales.
+    special-garage-choice:
+      title: Tuiles Garage spéciales (Upgrade Pack)
+      text: Module facultatif de l'Upgrade Pack.
+    board:
+      title: Plateau et Sandra
+      text: >
+        Placez le plateau au milieu de la table et posez la tuile de référence de Sandra sur son emplacement, face à
+        rayures rouges visible. Sandra commence à son bureau, à l'Administration.
+    supply:
+      title: Réserve générale
+      text: >
+        Placez les pièces de voiture, les bons de pièce et les manuels à côté du plateau. Tirez au hasard 3 types de
+        pièces différents et placez-en une de chaque dans la zone de Recyclage.
+    factory-goals:
+      title: Objectifs d'usine
+      text: >
+        Triez les tuiles Objectif d'usine selon leurs 3 types (récupérer des voitures, améliorer des Designs, certifications)
+        et tirez-en 2 au hasard de chaque type. La paire de certifications se place au-dessus de la piste de Certification,
+        les autres sur leurs emplacements du plateau, la tuile comportant le moins d'icônes sur l'emplacement du haut.
+        Placez des jetons Discours générique sur chaque tuile : 2 par tuile.
+    factory-goals-3p:
+      title: Objectifs d'usine
+      text: >
+        Triez les tuiles Objectif d'usine selon leurs 3 types (récupérer des voitures, améliorer des Designs, certifications)
+        et tirez-en 2 au hasard de chaque type. La paire de certifications se place au-dessus de la piste de Certification,
+        les autres sur leurs emplacements du plateau, la tuile comportant le moins d'icônes sur l'emplacement du haut.
+        Placez 2 jetons Discours générique sur la tuile comportant le moins d'icônes de chaque paire et 1 sur l'autre.
+    factory-goals-2p:
+      title: Objectifs d'usine
+      text: >
+        Triez les tuiles Objectif d'usine selon leurs 3 types (récupérer des voitures, améliorer des Designs, certifications)
+        et tirez-en 2 au hasard de chaque type. La paire de certifications se place au-dessus de la piste de Certification,
+        les autres sur leurs emplacements du plateau, la tuile comportant le moins d'icônes sur l'emplacement du haut.
+        Placez 1 jeton Discours générique sur chaque tuile.
+    factory-goals-solo:
+      title: Objectifs d'usine
+      text: >
+        Ne tirez qu'une tuile Objectif d'usine de chaque type et placez 1 jeton Discours générique sur chacune. Les
+        collègues ne les atteignent jamais.
+    research:
+      title: R&D et piste d'essai
+      text: >
+        À 2 joueurs (ou en solo, joué comme à 3), recouvrez la piste d'essai imprimée avec le calque, face montrant autant
+        de personnes qu'il y en a dans l'usine (2 ou 3). Placez les 6 marqueurs de valeur des pièces sur la case la plus à
+        gauche de la piste de valeur des améliorations, la voiture de tête sur une case à rayures tournée dans le sens
+        antihoraire, et les marqueurs Réunion et Cycle de production sur leurs cases de départ.
+    designs:
+      title: Département Design
+      text: >
+        Mélangez les tuiles Design et posez-en une, côté design visible, sur chacune des 8 cases les plus à droite
+        (2 rangées de 4). Répartissez le reste en 3 piles face visible de 9 : celle de gauche est la pile centrale, les
+        deux autres sont les piles du Premier bureau, une par rangée.
+    solo-design-stack:
+      title: Pile de Designs des collègues
+      text: >
+        Prenez 4 tuiles Design améliorables au hasard dans la pile centrale et empilez-les entre les zones de jeu des deux
+        collègues, puis remélangez la pile centrale.
+    assembly:
+      title: Chaîne d'assemblage
+      text: >
+        Placez une voiture de chaque modèle sur sa case de couleur au début de la chaîne, tournée vers la gauche, et une
+        seconde voiture de la même couleur sur la plaque jaune à sa gauche. Gardez les autres voitures à côté du plateau.
+        Mélangez les 5 tuiles Demande, placez-en 2 face visible près de la fin de la chaîne avec autant de jetons Discours
+        générique que chaque tuile en indique, et empilez les autres face cachée.
+    logistics:
+      title: Logistique
+      text: >
+        Mélangez les cartes Ordre Kanban face cachée. Révélez la carte du dessus, ajoutez les 6 pièces qu'elle indique aux
+        entrepôts correspondants, puis placez la carte sous la pioche.
+    administration:
+      title: Administration
+      text: >
+        Mélangez les cartes Objectif de performance et posez-en 4 face visible dans la salle de réunion ; le reste forme
+        une pioche face cachée. Placez 1 tuile Objectif final au hasard en bas de la salle et remettez les autres dans la
+        boîte. Placez le marqueur Semaine au début de la piste des semaines.
+    awards:
+      title: Tuiles Récompense
+      text: >
+        Au-dessus de la dernière case de la piste de formation de chaque département, placez 3 tuiles Récompense au hasard
+        face cachée, avec 1 jeton Discours générique dessus.
+    awards-2-3p:
+      title: Tuiles Récompense
+      text: >
+        Au-dessus de la dernière case de la piste de formation de chaque département, placez 2 tuiles Récompense au hasard
+        face cachée, avec 1 jeton Discours générique dessus.
+    awards-solo:
+      title: Tuiles Récompense
+      text: >
+        Au-dessus de la dernière case de la piste de formation de chaque département, placez 1 tuile Récompense au hasard
+        face cachée, avec 1 jeton Discours générique dessus.
+    players:
+      title: Plateaux joueurs
+      text: >
+        Chaque joueur prend un plateau joueur et les pièces de sa couleur. Placez 1 de vos jetons Discours sur une case
+        vide de votre plateau et les autres à côté. Placez les tuiles Garage de base face visible sur vos garages, la
+        tuile cadenas sur celui de droite, et la tuile Double amélioration en place. Posez un Cadenas sur chaque symbole de
+        cadenas de votre plateau et sur la tuile Double amélioration. Prenez 1 bon de pièce, placez un disque au début de
+        chacune des 5 pistes de formation, votre marqueur de Quarts en réserve sur la case de gauche de votre réserve de
+        quarts et votre marqueur PP sur 15.
+    hands:
+      title: Cartes de départ
+      text: Chaque joueur prend en main 3 cartes Objectif de performance et 2 cartes Ordre Kanban.
+    hands-solo:
+      title: Cartes de départ
+      text: Prenez en main 4 cartes Objectif de performance et 2 cartes Ordre Kanban.
+    orientation:
+      title: Accueil des nouveaux employés
+      text: >
+        Choisissez un premier joueur au hasard. Dans le sens horaire, chaque joueur place son marqueur de Certification sur
+        une case vide de la section la plus à gauche de la piste de Certification et gagne son bénéfice. Ensuite, dans
+        l'ordre de la piste de Certification (de droite à gauche), chaque joueur prend 1 pièce de voiture à la Logistique
+        et 1 tuile Design (n'importe laquelle, même le dessus d'une pile, sans le bonus de colonne). Réapprovisionnez
+        ensuite les cases Design, mais pas les entrepôts. L'ordre des marqueurs, de droite à gauche, est l'ordre de jeu du
+        premier jour.
+    solo-colleagues:
+      title: Collègues
+      text: >
+        Installez la partie comme à 3 joueurs, avec deux collègues : M. Lacerda et M. Turczi. Ils n'ont ni plateau joueur,
+        ni Cadenas, ni cartes, ni bons, ni manuels, ni PP, ni quarts en réserve, seulement une zone de jeu chacun (celle de
+        M. Turczi à gauche de celle de M. Lacerda), un ouvrier et 5 disques de formation. Les disques de M. Lacerda
+        commencent sur la 2e case de chaque piste de formation, ceux de M. Turczi et les vôtres sur la 1re.
+    solo-decks:
+      title: Pioches Plan et Sélection
+      text: >
+        Mettez la carte Remélange de côté, mélangez les 10 autres cartes Plan, posez-en 3 face visible en colonne et placez
+        la carte Remélange sous la pioche Plan. Mélangez les 18 cartes Sélection en une pioche face cachée.
+    solo-orientation:
+      title: Accueil en solo
+      text: >
+        Prenez la tuile Design du dessus de la pile centrale et 1 pièce de voiture d'un type absent de la Logistique.
+        Placez votre marqueur de Certification sur l'une des 4 cases les plus à gauche et gagnez son bénéfice. Le marqueur de
+        M. Turczi va sur la 3e case de départ (la 4e si vous avez pris la 3e), celui de M. Lacerda sur la 1re (la 2e si vous
+        avez pris la 1re). Les collègues ignorent les bénéfices des pistes.
+    solo-difficulty:
+      title: Cartes Difficulté
+      text: >
+        Si vous le souhaitez, ajoutez 2 cartes Difficulté au hasard (ou de votre choix) pour une partie plus difficile.
+    first-day:
+      title: Premier jour
+      text: Sandra reste à son bureau et ne fait rien le premier jour.
+score:
+  categories:
+    game-pp: { label: PP pendant la partie, hint: "Votre position sur la piste des PP avant le décompte final (peut être négative en solo)." }
+    final-goal: { label: Objectif final, hint: "PP de chaque réussite de l'Objectif final pour laquelle vous avez payé un jeton Discours (chaque réussite une seule fois)." }
+    banked-shifts: { label: Quarts en réserve, hint: "1 PP par Quart en réserve." }
+    tokens-books-vouchers: { label: "Jetons Discours, manuels et bons", hint: "1 PP par jeton Discours sur votre plateau, par manuel et par bon de pièce." }
+    cars: { label: Voitures, hint: "Citadine 2, SUV 3, Camion 4, Sportive 5, Concept 6 PP par voiture dans vos garages." }
+    training: { label: Pistes de formation, hint: "Par piste : 1er 5 PP, 2e 3 PP, 3e 1 PP (égalité : le disque du dessus gagne ; sans formation, pas de PP). Solo : 5 PP par piste dont vous êtes en tête." }
+    tested-designs: { label: Designs testés, hint: "Chaque Design testé rapporte la valeur actuelle de sa pièce sur la piste de valeur des améliorations." }
+    chargers: { label: Chargeurs, hint: "Chaque jeton Chargeur rapporte 1 PP par voiture dans vos garages." }
+  tiebreakRule: >
+    Le joueur à égalité qui a le plus de voitures dans ses garages l'emporte. Si l'égalité persiste, celui qui a le plus
+    de Designs testés, puis le plus de Quarts en réserve. S'ils sont toujours à égalité, les joueurs partagent la
+    victoire.
+play:
+  turn:
+    selection:
+      title: Choix du département
+      text: >
+        De haut en bas dans l'ordre de la veille, chaque joueur déplace son ouvrier vers un poste de travail libre d'un
+        département **différent** de celui de la veille (jour 1 : dans l'ordre de la piste de Certification). Sandra passe
+        à son tour au département suivant, de haut en bas, en sautant les départements pleins. À 2 joueurs (et en solo), vous
+        ne pouvez pas entrer dans le département de Sandra.
+    work:
+      title: Phase de travail
+      text: >
+        Les ouvriers jouent à tour de rôle, du poste le plus haut vers le bas. Utilisez les Quarts du poste de travail plus
+        jusqu'à 3 Quarts en réserve, 4 Quarts au maximum au total. La plupart des tâches et chaque étape de formation coûtent
+        1 Quart ; les manuels donnent des étapes de formation gratuites.
+    sandra:
+      title: Sandra
+      text: >
+        Quand vient son tour, Sandra évalue les joueurs les moins formés dans son département (1 PP + 1 PP par Quart en
+        réserve en dessous de 5 pour chacun de ceux qui remplissent son critère), puis effectue sa tâche : la R&D avance la
+        voiture de tête, l'Assemblage vide les pièces, la Logistique vide les entrepôts jusqu'à 1 pièce, le Design renouvelle
+        les designs, l'Administration déclenche le décompte de fin de semaine.
+    colleagues:
+      title: Collègues
+      text: >
+        Chaque collègue retourne une carte Sélection, prend la carte Plan qu'elle désigne et se rend dans ce département.
+        Quand il travaille, il se forme une fois sur sa piste, puis suit sa carte Plan. Tous les PP qu'il marque sont
+        déduits des vôtres.
+    meeting:
+      title: Réunion
+      text: >
+        Si la voiture de tête a atteint une case à rayures aujourd'hui, tenez une Réunion une fois que tout le monde a
+        travaillé : jouez exactement 1 Objectif de performance et placez des jetons Discours pour marquer des objectifs,
+        jusqu'à ce que tous les joueurs passent à la suite.
+    end-of-game:
+      title: Fin de partie
+      text: >
+        Dès qu'un marqueur (Semaine ou Cycle de production) est au moins sur sa 2e case et l'autre sur sa 3e, terminez la
+        journée (décompte de la semaine, puis Réunion) et passez au décompte final.
+  actions:
+    design:
+      title: Choisir un Design
+      tag: Design
+      text: >
+        1 Quart : prenez un Design parmi les 8 cases les plus à droite et posez-le sur votre bureau. Les 4 colonnes les plus
+        à droite donnent aussi un manuel ou un Quart en réserve. Certifié : également depuis la pile centrale et les piles
+        du Premier bureau.
+    logistics-order:
+      title: Émettre un ordre Kanban
+      tag: Logistique
+      text: >
+        1 Quart, une fois par tour : gagnez 1 Quart en réserve, jouez une carte Kanban en travers de la chaîne et ajoutez 1
+        pièce à chaque entrepôt correspondant à un symbole de son côté, puis piochez une nouvelle carte.
+    logistics-collect:
+      title: Récupérer des pièces
+      tag: Logistique
+      text: "1 Quart : prenez autant de pièces que vous voulez dans un entrepôt (vous avez besoin de place sur votre plateau). Certifié, 1 Quart une fois par tour : prenez un bon de pièce."
+    assembly:
+      title: Fournir une pièce nécessaire
+      tag: Assemblage
+      text: >
+        1 Quart : placez une pièce (ou un bon) sur une case d'assemblage vide d'un modèle, différente des pièces déjà
+        présentes, les pièces améliorées d'abord. Faites avancer les voitures de ce modèle et ajoutez une nouvelle voiture
+        au début de la chaîne.
+    claim:
+      title: Récupérer des voitures
+      tag: R&D
+      text: >
+        Rendez un Design correspondant par voiture et ayez un garage libre. Coût selon la position derrière la voiture de
+        tête : 1, 2, 2, 3 Quarts. Avancez ensuite la voiture de tête du nombre de voitures prises et gagnez les bonus de
+        garage.
+    upgrade:
+      title: Améliorer un Design
+      tag: R&D
+      text: >
+        1 Quart : placez la pièce indiquée sur votre Design sur sa case d'amélioration, gagnez le bonus et 2 PP, avancez le
+        marqueur de valeur de la pièce d'une case vers la droite et retournez le Design. Certifié : une Double amélioration
+        par partie.
+    training:
+      title: Se former
+      tag: N'importe quel département
+      text: >
+        1 Quart (ou 1 manuel) par étape sur la piste du département. Franchir la flèche vous certifie ; atteindre la fin
+        fait de vous un Expert (tuile Récompense).
+    admin:
+      title: Travailler à l'Administration
+      tag: Administration
+      text: Formez-vous à l'Administration et travaillez aussi dans un autre département de votre choix, en répartissant vos Quarts et vos manuels.
+    recycling:
+      title: Recyclage
+      tag: Gratuit
+      text: À tout moment pendant votre tour (pas en Réunion), échangez une pièce de votre plateau contre une pièce d'un autre type dans le Recyclage.
+    charger:
+      title: Prendre un chargeur
+      tag: Administration
+      text: "1 Quart, une fois par tour, en travaillant à l'Administration : placez un jeton Chargeur sur votre plateau de recharge pour débloquer sa capacité."
