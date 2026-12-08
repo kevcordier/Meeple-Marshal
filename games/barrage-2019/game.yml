@@ -1,0 +1,23 @@
+name: Barrage
+lang: en
+bggId: 251247
+players: { min: 1, max: 5 }   # solo with the official Automa; 5 players needs both the 5th Player Expansion and The Leeghwater Project
+duration: { min: 90, max: 180 }
+age: 14
+solo: true
+complexity: hard
+melodiceUrl: null
+description: >
+  In an alternate 1920s, rival companies race to tame the rivers of the Alps. Send engineers to build dams,
+  conduits and powerhouses, catch the falling water and turn it into energy to fulfil contracts, over five
+  tight rounds where every drop matters. By Tommaso Battista and Simone Luciani (Cranio Creations, 2019).
+released: 2019
+designers: [Tommaso Battista, Simone Luciani]
+artists: [Mauro Alocci, Antonio De Luca, Roman Roland Kuteynikov]
+publishers: [Cranio Creations]
+tags: [strategy, economic, worker-placement, resource-management, route-building, solo]
+relations: []
+expansions:
+  - { slug: barrage-the-leeghwater-project-2019, name: The Leeghwater Project, bggId: 263711 }
+  - { slug: barrage-5th-player-expansion-2020, name: 5th Player Expansion, bggId: 304453 }
+  - { slug: barrage-the-nile-affair-expansion-2022, name: The Nile Affair, bggId: 366469 }

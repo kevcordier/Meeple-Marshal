@@ -1,0 +1,10 @@
+categories:
+  - { id: track, label: VP track, hint: "Your VP marker after the round 5 scoring: the starting 10 VP plus everything scored during the game (add 100 if your marker is flipped)." }
+  - { id: objective, label: Objective tile, hint: "1st 15 VP, 2nd 10, 3rd 5. Tied players add the places they share and split, rounded up. You need at least one qualifying piece to score." }
+  - { id: resources, label: Leftover resources, hint: "1 VP per 5 Excavators, Concrete Mixers and Credits (by value, in any mix) left in your supply, not on your wheel." }
+  - { id: water, label: Water in your dams, hint: "1 VP per Water Drop held in your own dams (not in neutral dams)." }
+  - { id: private-buildings, label: Private Buildings, expansion: barrage-the-leeghwater-project-2019, hint: "VP printed on each Private Building tile you activated, used or not." }
+tiebreakers: []
+tiebreakRule: >
+  The tied player who produced the most energy in the last round wins.
+lowestWins: false

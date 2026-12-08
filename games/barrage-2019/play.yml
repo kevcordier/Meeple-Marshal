@@ -1,0 +1,112 @@
+rounds: 5
+rotateFirstPlayer: false   # turn order is set by the energy produced each round (least energy plays first)
+
+turn:
+  - id: income
+    title: 1. Income and headstreams
+    text: >
+      Everyone takes the income shown by every uncovered income space of their company board. Then put on each
+      Headstream tile the drops it shows for this round (rounds 1 to 4 only).
+  - id: nile-headwaters
+    title: Nile headwaters
+    text: The Nile headwaters (second river source from the left) receive 2 extra drops every round.
+    when: { expansion: barrage-the-nile-affair-expansion-2022 }
+  - id: actions
+    title: 2. Actions
+    text: >
+      In turn order, place 1 to 3 Engineers on one free action space and perform it at once. A player without Engineers
+      passes; you cannot pass while you still have Engineers (use the Bank to wait).
+  - id: irrigation-free-action
+    title: Irrigation token
+    text: >
+      Once per turn, before or after your main action, you may activate one of your face-up irrigation tokens, then
+      flip it face down.
+    when: { expansion: barrage-the-nile-affair-expansion-2022 }
+  - id: water-flow
+    title: 3. Water flow
+    text: >
+      All drops on the headstreams flow down the rivers one by one. A dam keeps drops up to its level, the others pass
+      over it; drops leaving the map return to the supply.
+  - id: scoring
+    title: 4. Scoring
+    text: >
+      Most energy this round: 6 VP; second: 2 VP (at least 1 energy; tied first players split 8 VP rounded up and nobody
+      is second). Everyone gains the Credits of their Energy Track space (space 0: +3 Credits and -3 VP). With at least
+      6 energy, score this round's Bonus tile, minus 4 VP per Energy Track section you are behind. Discard the Bonus tile.
+  - id: irrigation-scoring
+    title: Irrigation scoring
+    text: >
+      Most irrigation points: 3 VP plus the VP visible on emptied irrigation spaces, and this round's scoring token.
+      Second: half the visible VP, rounded down. Lowest: -2 VP.
+    when: { expansion: barrage-the-nile-affair-expansion-2022 }
+  - id: end-of-round
+    title: 5. End of round
+    text: >
+      Not after round 5. New turn order: least energy produced plays first (tied players swap their previous order).
+      Energy markers back to 0, Engineers back to their owners; replace the Patent Office tiles with 3 new ones.
+  - id: end-of-round-leeghwater
+    title: New External Works
+    text: Discard the remaining External Works and reveal 3 new ones (pile A, then B, then C).
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+
+actions:
+  - id: construction
+    title: Construction
+    tag: Company board
+    text: >
+      Engineers on your next construction space (1, 2, 3, then 3 + 3 Credits). Put a Technology tile and the Machineries
+      in the wheel's open segment, turn the wheel 1 step and place the piece. Base 3/4/5 Excavators, Elevation 2/3/4
+      Concrete Mixers (Plains/Hills/Mountains), Conduit 2 Excavators × value, Powerhouse 2/3/4/5 Concrete Mixers.
+  - id: production
+    title: Turbine Station (production)
+    tag: Management
+    text: >
+      Your Powerhouse, a dam (yours or neutral) with water, and a Conduit linking them. Energy = drops × conduit value,
+      plus the space's bonus and your powerhouse bonuses. Another player's conduit costs 1 Credit per drop (they gain
+      1 VP per drop). Then you may fulfil one contract.
+  - id: water-management
+    title: Water Management
+    tag: Management
+    text: Place 2 drops on headstreams (they flow at Water Flow), or 1 drop that flows at once.
+  - id: workshop
+    title: Workshop
+    tag: Management
+    text: Turn your Construction Wheel by the segments shown and take back what returns.
+  - id: machinery-shop
+    title: Machinery Shop
+    tag: Management
+    text: Pay the Credits shown and take the Machineries shown.
+  - id: contract-office
+    title: Contract Office
+    tag: Management
+    text: Take 1 face-up Private Contract, or pay 1 Credit for 2. At most 3 unfulfilled contracts.
+  - id: patent-office
+    title: Patent Office
+    tag: Management
+    text: Pay 5 Credits and take one of the 3 face-up Advanced Technology tiles.
+  - id: bank
+    title: Bank
+    tag: Management
+    text: Gain 1 Credit per Engineer placed. Always available.
+  - id: external-work
+    title: External Work
+    tag: Leeghwater
+    text: 2 Engineers. Discard the Machineries shown from your supply and take the tile's reward.
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: private-building
+    title: Private Building
+    tag: Leeghwater
+    text: >
+      Build a Building like any construction (Buildings tile on the wheel) next to a Private Building tile to activate it,
+      or use the action of a tile you activated (once per round per tile).
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: extra-actions
+    title: Extra Actions board
+    tag: 5th Player
+    text: Upper spaces offer one of 4 actions, lower spaces a production.
+    when: { players: { min: 5 }, expansion: barrage-5th-player-expansion-2020 }
+  - id: irrigation
+    title: Irrigation
+    tag: Nile
+    text: 1 Engineer. Remove 1 drop from your dam linked to the zone and take one of its visible irrigation tokens.
+    when: { expansion: barrage-the-nile-affair-expansion-2022 }

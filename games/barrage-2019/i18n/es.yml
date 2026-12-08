@@ -1,0 +1,306 @@
+name: Barrage
+description: >
+  En unos años 20 alternativos, compañías rivales compiten por domar los ríos de los Alpes. Envía ingenieros a
+  construir presas, conductos y centrales, atrapa el agua que cae y transfórmala en energía para cumplir contratos,
+  a lo largo de cinco rondas ajustadas en las que cada gota cuenta. De Tommaso Battista y Simone Luciani
+  (Cranio Creations, 2019).
+expansions:
+  barrage-the-leeghwater-project-2019: El Proyecto Leeghwater
+  barrage-5th-player-expansion-2020: Expansión 5º jugador
+  barrage-the-nile-affair-expansion-2022: El Asunto del Nilo
+setup:
+  pools:
+    map:
+      base-map: { name: Mapa base, description: El mapa de los Alpes del juego base, por la cara con iconos. }
+      five-player-map: { name: Mapa de 5 jugadores, description: "Nuevo mapa para 4 o 5 jugadores; obligatorio con 5 jugadores." }
+      nile-map: { name: Mapa del Nilo, description: El tablero del Nilo con zonas de irrigación (de 2 a 4 jugadores). }
+    bonus-tiles:
+      contracts: { name: 2 PV por contrato cumplido }
+      bases: { name: 4 PV por Base }
+      elevations: { name: 4 PV por Elevación }
+      powerhouses: { name: 5 PV por Central }
+      conduits: { name: 4 PV por Conducto }
+      advanced-tiles: { name: 4 PV por loseta de Tecnología avanzada }
+      leeghwater-bonus-1: { name: Loseta de bonificación A del Proyecto Leeghwater }
+      leeghwater-bonus-2: { name: Loseta de bonificación B del Proyecto Leeghwater }
+      irrigation-tokens: { name: 2 PV por ficha de irrigación }
+    objective:
+      red-spaces: { name: Espacios con borde rojo, description: Tus Bases y Centrales construidas en espacios con borde rojo. }
+      connected-bases: { name: Bases conectadas, description: "Tus Bases enlazadas con una de tus Centrales mediante tus propios Conductos (cada Base cuenta una vez, máximo 5)." }
+      strongest-region: { name: Región más fuerte, description: "Mayor número de estructuras en una sola región (Montañas, Colinas o Llanuras)." }
+      weakest-region: { name: Región más débil, description: "Estructuras en tu región más débil (0 cuenta)." }
+      basins-occupied: { name: Cuencas ocupadas, description: Cuencas con al menos una de tus estructuras (máximo 12). }
+      basins-three: { name: Cuencas con 3 estructuras, description: "Cuencas con al menos tres de tus estructuras (máximo 5; las dos cuencas inferiores de las Llanuras no cuentan)." }
+      irrigated-dams: { name: Presas irrigadas, description: Bases y Elevaciones que construiste en masas de agua enlazadas con una zona de irrigación. }
+    companies:
+      usa: { name: EE. UU., description: "Rojo. Poder: +1 de energía cada vez que una gota fluye de forma natural por una de tus Centrales." }
+      germany: { name: Alemania, description: "Negro. Poder: tras una producción, produce de nuevo con otra Central, sin ninguna bonificación." }
+      italy: { name: Italia, description: "Verde. Poder: tras una producción, avanza tu marcador de energía 3 pasos adicionales." }
+      france: { name: Francia, description: "Blanco. Poder: cumple un contrato con 3 de energía menos de la requerida." }
+      netherlands: { name: Países Bajos, description: "Naranja. Poder: tras una producción, añade 1 gota de la reserva a otra de tus presas." }
+    officers:
+      wilhelm-adler: { name: Wilhelm Adler, description: Las Bases siempre cuestan 3 Excavadoras. }
+      graziano-del-monte: { name: Graziano Del Monte, description: Tus presas de nivel 3 contienen 4 gotas. }
+      viktor-fiesler: { name: Viktor Fiesler, description: Una producción inferior a 4 cuenta como 4. }
+      jill-mcdowell: { name: Jill McDowell, description: Construye Conductos con 1 Hormigonera por valor en lugar de Excavadoras. }
+      solomon-p-jordan: { name: Solomon P. Jordan, description: Paga 3 Créditos en lugar de cualquier Maquinaria requerida. }
+      anton-krylov: { name: Anton Krylov, description: Loseta de Tecnología especial que copia otra loseta de tu rueda. }
+      mahiri-sekibo: { name: Mahiri Sekibo, description: Espacio de acción personal para copiar la habilidad de otro Director Ejecutivo. }
+      leslie-spencer: { name: Leslie Spencer, description: Loseta de Tecnología especial para pagar Obras Externas mediante la rueda. }
+      margot-fouche: { name: Margot Fouché, description: Espacio de acción personal para volver a usar un Edificio Privado activado. }
+      simone-luciani: { name: Simone Luciani, description: Hasta 4 contratos; una producción puede cumplir varios. }
+      tommaso-battista: { name: Tommaso Battista, description: El ingeniero Arquitecto concede un turno extra. }
+    private-buildings:
+      cofferdam: { name: Ataguía, description: "3 PV. Acción: añade 1 gota a una presa neutral o a una tuya." }
+      development-office: { name: Oficina de Desarrollo, description: "3 PV. Acción: recupera una loseta de Tecnología de tu rueda." }
+      research-lab: { name: Laboratorio de Investigación, description: "4 PV. Acción: recupera la mitad de las Maquinarias de un segmento de la rueda." }
+      loan-agency: { name: Agencia de Préstamos, description: "4 PV. Acción: toma una Obra Externa que paga 2 Créditos por Maquinaria." }
+      energy-relay-field: { name: Campo de Relés de Energía, description: "4 PV. Acción: paga 1 Crédito, +4 pasos de energía." }
+      robot-factory: { name: Fábrica de Robots, description: "5 PV. Acción: paga 1 Crédito, obtén 2 Maquinarias a tu elección." }
+      financial-division: { name: División Financiera, description: "6 PV. Acción: obtén 5 Créditos." }
+      control-station: { name: Estación de Control, description: "5 PV. Acción: una producción con bonificación de +3." }
+      wind-farm: { name: Parque Eólico, description: "5 PV. Acción: paga 2 Créditos, produce 5 de energía." }
+      customer-office: { name: Oficina de Clientes, description: "7 PV. Acción: paga 3 Créditos, cumple uno de tus contratos boca arriba." }
+      pumping-station: { name: Estación de Bombeo, description: Irriga desde cualquiera de tus presas sin Ingeniero. }
+  steps:
+    map:
+      title: Mapa
+      text: >
+        Coloca el mapa elegido en el centro de la mesa, con la Pista de energía y el tablero de Gestión a su lado.
+        Con 5 jugadores, usa el mapa de 5 jugadores. Ordena las Excavadoras, las Hormigoneras, los Créditos y las Gotas
+        de agua en una reserva general.
+    headstreams:
+      title: Losetas de cabecera
+      text: Baraja las 8 losetas de Cabecera y coloca 4 de ellas boca arriba en los huecos de cabecera del mapa. Devuelve las demás a la caja.
+    headstreams-five-player:
+      title: Losetas de cabecera
+      text: Baraja las losetas de Cabecera y coloca 5 de ellas al azar en los huecos de cabecera del mapa. Devuelve las demás a la caja.
+    river-sources:
+      title: Fichas de fuente del río
+      text: >
+        Coloca las 8 fichas de fuente del río de El Asunto del Nilo en lugar de las losetas de Cabecera del juego base.
+        Las cabeceras del Nilo (segunda fuente desde la izquierda) recibirán 2 gotas adicionales cada ronda.
+    bonus-tiles:
+      title: Losetas de bonificación
+      text: >
+        Roba 5 losetas de Bonificación al azar y colócalas en las 5 secciones de la Pista de energía, una por ronda, de
+        izquierda a derecha. Devuelve las demás a la caja.
+    objective:
+      title: Loseta de objetivo
+      text: Roba 1 loseta de Objetivo y colócala al final de la Pista de energía. Se puntúa al final de la partida.
+    national-contracts:
+      title: Contratos nacionales
+      text: >
+        Coloca Contratos nacionales boca arriba en el tablero de Gestión: uno menos que el número de jugadores (1 con 2
+        jugadores, 2 con 3, 3 con 4 o 5). Devuelve los demás a la caja.
+    private-contracts:
+      title: Contratos privados
+      text: >
+        Separa los Contratos privados en 3 montones según el color de su reverso, baraja cada montón y colócalo boca abajo
+        en el tablero de Gestión; después revela 2 contratos junto a cada montón.
+    new-contracts-five-player:
+      title: Contratos de 5º jugador
+      text: Baraja los 9 nuevos Contratos privados en los tres montones (según su reverso) antes de revelarlos.
+    new-contracts-nile:
+      title: Contratos de El Asunto del Nilo
+      text: Baraja los 3 nuevos Contratos privados en los tres montones (según su reverso) antes de revelarlos.
+    neutral-dams:
+      title: Presas neutrales
+      text: >
+        Separa las losetas de preparación neutrales según su reverso y roba 1 de cada montón. Coloca una presa neutral donde
+        indique cada loseta: una presa de nivel 1 en las Montañas, una de nivel 2 en las Colinas y una de nivel 3 en las
+        Llanuras. Pon 1 Gota de agua detrás de cada presa neutral y devuelve las losetas de preparación a la caja.
+    neutral-dams-five-player:
+      title: Presas neutrales
+      text: >
+        Coloca 3 presas neutrales al azar (con cualquier método aleatorio; las losetas de preparación del juego base no
+        encajan en este mapa): una presa de nivel 1 en las Montañas, una de nivel 2 en las Colinas y una de nivel 3 en las
+        Llanuras, cada una con 1 Gota de agua detrás.
+    patent-office:
+      title: Oficina de Patentes
+      text: >
+        Coloca el tablero de la Oficina de Patentes junto al mapa. Ordena las losetas de Tecnología avanzada por nivel (I,
+        II, III), baraja cada montón boca abajo y revela las 3 primeras losetas de nivel I en el tablero.
+    patent-office-leeghwater:
+      title: Nuevas losetas de Tecnología avanzada
+      text: >
+        Antes de revelarlas, añade las 3 nuevas losetas de Tecnología avanzada a sus montones de nivel y retira 1 loseta al
+        azar de cada montón sin mirarla, de modo que cada nivel conserve 5 losetas.
+    extra-management:
+      title: Tablero de Gestión adicional
+      text: >
+        Coloca el tablero de Gestión adicional debajo de la Oficina de Patentes. Separa las losetas de Obra Externa en
+        montones A, B y C según su reverso, baraja cada montón y revela 3 losetas del montón A en el tablero.
+    private-buildings:
+      title: Edificios privados
+      text: Roba 5 losetas de Edificio privado y colócalas en el tablero de Gestión adicional. Devuelve las demás a la caja.
+    third-party-contracts:
+      title: Contratos de terceros
+      text: Separa los 3 contratos de terceros según su reverso, baraja cada montón y retira 1 loseta al azar de cada uno.
+    irrigation:
+      title: Fichas de irrigación
+      text: >
+        En cada una de las 3 zonas de irrigación (Montañas, Colinas, Llanuras), coloca las fichas de irrigación
+        correspondientes en 4 pilas de 2, boca arriba. Coloca las 5 fichas de puntuación de irrigación en orden de ronda
+        sobre las losetas de Bonificación.
+    extra-actions:
+      title: Tablero de Acciones adicionales
+      text: >
+        Coloca el tablero de Acciones adicionales a la derecha de la Pista de energía, sobre la Oficina de Patentes, y
+        cubre los espacios de orden de turno de la Pista de energía con la loseta de Orden de turno de 5 jugadores.
+    blocked-spaces:
+      title: Espacios de acción bloqueados
+      text: >
+        Con menos de 4 jugadores, usa los Ingenieros de una compañía sin usar para cubrir los espacios de acción del tablero
+        de Gestión marcados con «4» (3 jugadores), o marcados con «3+» y «4» (2 jugadores), a ambos lados de cada fila.
+    blocked-buildings:
+      title: Espacios de edificio bloqueados
+      text: >
+        Con menos de 4 jugadores, usa las piezas de Edificio de una compañía sin usar para cubrir los espacios de edificio
+        del tablero de Gestión adicional marcados con «4» (3 jugadores), o marcados con «3+» y «4» (2 jugadores).
+    companies:
+      title: Compañías
+      text: >
+        Roba al azar un tablero de Compañía por jugador. Roba tantos Directores Ejecutivos y Contratos iniciales como
+        jugadores, y empareja al azar las compañías con los directores.
+    officers:
+      title: Directores Ejecutivos
+      text: >
+        Un jugador al azar elige una compañía, un director y un Contrato inicial, y después los demás en sentido horario.
+        Coloca los marcadores de orden de turno en el orden inverso al de elección: el primero en elegir juega el último.
+    player-pieces:
+      title: Piezas de los jugadores
+      text: >
+        Cada jugador toma la Rueda de construcción y todas las piezas de su color, coloca las Bases, Elevaciones, Conductos
+        y Centrales en los huecos del tablero de compañía, y guarda cerca los 12 Ingenieros, las 4 losetas de Tecnología
+        básicas y el Contrato inicial (la loseta comodín «?» se queda en la caja). Empieza con 6 Créditos, 6 Excavadoras y
+        4 Hormigoneras.
+    player-buildings:
+      title: Extensión de tablero
+      text: >
+        Desliza la Extensión de tablero bajo tu tablero de Compañía, coloca en ella tus 5 piezas de Edificio y añade a tus
+        losetas la loseta de Tecnología de Edificios de tu color.
+    markers:
+      title: Marcadores
+      text: >
+        Coloca cada marcador de energía en el espacio de inicio de la Pista de energía y cada marcador de PV en el 10.
+        Cada jugador empieza con 10 PV.
+    automa:
+      title: Automa
+      text: >
+        Las partidas en solitario se juegan contra el Automa oficial (losetas de Automa y reglamento del Automa de la caja
+        base), que este compañero no simula: sigue su propio reglamento para su preparación.
+score:
+  categories:
+    track: { label: Pista de PV, hint: "Tu marcador de PV tras la puntuación de la ronda 5: los 10 PV iniciales más todo lo puntuado durante la partida (suma 100 si tu marcador está volteado)." }
+    objective: { label: Loseta de objetivo, hint: "1.º 15 PV, 2.º 10, 3.º 5. Los jugadores empatados suman las posiciones que comparten y las dividen, redondeando hacia arriba. Necesitas al menos una pieza válida para puntuar." }
+    resources: { label: Recursos sobrantes, hint: "1 PV por cada 5 Excavadoras, Hormigoneras y Créditos (por valor, en cualquier combinación) que te queden en tu reserva, no en tu rueda." }
+    water: { label: Agua en tus presas, hint: "1 PV por cada Gota de agua en tus propias presas (no en las neutrales)." }
+    private-buildings: { label: Edificios privados, hint: "PV impresos en cada loseta de Edificio privado que activaste, la uses o no." }
+  tiebreakRule: >
+    Gana el jugador empatado que produjo más energía en la última ronda.
+play:
+  turn:
+    income:
+      title: 1. Ingresos y cabeceras
+      text: >
+        Todos reciben el ingreso indicado en cada espacio de ingreso descubierto de su tablero de compañía. Después, coloca
+        en cada loseta de Cabecera las gotas que indica para esta ronda (solo en las rondas 1 a 4).
+    nile-headwaters:
+      title: Cabeceras del Nilo
+      text: Las cabeceras del Nilo (segunda fuente del río desde la izquierda) reciben 2 gotas adicionales cada ronda.
+    actions:
+      title: 2. Acciones
+      text: >
+        Por orden de turno, coloca de 1 a 3 Ingenieros en un espacio de acción libre y realiza la acción de inmediato. Un
+        jugador sin Ingenieros pasa; no puedes pasar mientras te queden Ingenieros (usa el Banco para esperar).
+    irrigation-free-action:
+      title: Ficha de irrigación
+      text: >
+        Una vez por turno, antes o después de tu acción principal, puedes activar una de tus fichas de irrigación boca
+        arriba y después voltearla boca abajo.
+    water-flow:
+      title: 3. Flujo de agua
+      text: >
+        Todas las gotas de las cabeceras bajan por los ríos una a una. Una presa retiene gotas hasta su nivel; las demás
+        pasan por encima; las gotas que salen del mapa vuelven a la reserva.
+    scoring:
+      title: 4. Puntuación
+      text: >
+        Más energía en esta ronda: 6 PV; segundo: 2 PV (con al menos 1 de energía; si varios empatan en primer lugar, se
+        reparten 8 PV redondeando hacia arriba y nadie es segundo). Todos obtienen los Créditos de su espacio de la Pista
+        de energía (espacio 0: +3 Créditos y -3 PV). Con al menos 6 de energía, puntúa la loseta de Bonificación de esta
+        ronda, menos 4 PV por cada sección de la Pista de energía que lleves de retraso. Descarta la loseta de
+        Bonificación.
+    irrigation-scoring:
+      title: Puntuación de irrigación
+      text: >
+        Más puntos de irrigación: 3 PV más los PV visibles en los espacios de irrigación vaciados, y la ficha de
+        puntuación de esta ronda. Segundo: la mitad de los PV visibles, redondeando hacia abajo. Último: -2 PV.
+    end-of-round:
+      title: 5. Fin de la ronda
+      text: >
+        No tras la ronda 5. Nuevo orden de turno: juega primero quien produjo menos energía (los jugadores empatados
+        intercambian su orden anterior). Los marcadores de energía vuelven a 0, los Ingenieros regresan a sus dueños;
+        sustituye las losetas de la Oficina de Patentes por 3 nuevas.
+    end-of-round-leeghwater:
+      title: Nuevas Obras Externas
+      text: Descarta las Obras Externas restantes y revela 3 nuevas (montón A, después B, después C).
+  actions:
+    construction:
+      title: Construcción
+      tag: Tablero de compañía
+      text: >
+        Ingenieros en tu siguiente espacio de construcción (1, 2, 3, después 3 + 3 Créditos). Coloca una loseta de
+        Tecnología y las Maquinarias en el segmento abierto de la rueda, gira la rueda 1 paso y coloca la pieza. Base
+        3/4/5 Excavadoras, Elevación 2/3/4 Hormigoneras (Llanuras/Colinas/Montañas), Conducto 2 Excavadoras × valor,
+        Central 2/3/4/5 Hormigoneras.
+    production:
+      title: Estación de turbinas (producción)
+      tag: Gestión
+      text: >
+        Tu Central, una presa (tuya o neutral) con agua y un Conducto que las una. Energía = gotas × valor del conducto,
+        más la bonificación del espacio y las de tus centrales. El conducto de otro jugador cuesta 1 Crédito por gota (él
+        gana 1 PV por gota). Después puedes cumplir un contrato.
+    water-management:
+      title: Gestión del agua
+      tag: Gestión
+      text: Coloca 2 gotas en cabeceras (fluyen en el Flujo de agua), o 1 gota que fluye de inmediato.
+    workshop:
+      title: Taller
+      tag: Gestión
+      text: Gira tu Rueda de construcción los segmentos indicados y recupera lo que regrese.
+    machinery-shop:
+      title: Tienda de maquinaria
+      tag: Gestión
+      text: Paga los Créditos indicados y toma las Maquinarias indicadas.
+    contract-office:
+      title: Oficina de Contratos
+      tag: Gestión
+      text: Toma 1 Contrato privado boca arriba, o paga 1 Crédito por 2. Máximo 3 contratos sin cumplir.
+    patent-office:
+      title: Oficina de Patentes
+      tag: Gestión
+      text: Paga 5 Créditos y toma una de las 3 losetas de Tecnología avanzada boca arriba.
+    bank:
+      title: Banco
+      tag: Gestión
+      text: Obtén 1 Crédito por cada Ingeniero colocado. Siempre disponible.
+    external-work:
+      title: Obra Externa
+      tag: Leeghwater
+      text: 2 Ingenieros. Descarta de tu reserva las Maquinarias indicadas y toma la recompensa de la loseta.
+    private-building:
+      title: Edificio privado
+      tag: Leeghwater
+      text: >
+        Construye un Edificio como cualquier construcción (loseta de Edificios en la rueda) junto a una loseta de Edificio
+        privado para activarla, o usa la acción de una loseta que hayas activado (una vez por ronda por loseta).
+    extra-actions:
+      title: Tablero de Acciones adicionales
+      tag: 5º jugador
+      text: Los espacios superiores ofrecen una de 4 acciones; los inferiores, una producción.
+    irrigation:
+      title: Irrigación
+      tag: Nilo
+      text: 1 Ingeniero. Retira 1 gota de tu presa enlazada con la zona y toma una de sus fichas de irrigación visibles.

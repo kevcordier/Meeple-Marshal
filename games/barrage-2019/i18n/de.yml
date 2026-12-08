@@ -1,0 +1,306 @@
+# Deutsche Übersetzung: nur Texte, nach IDs geordnet.
+name: Wasserkraft
+description: >
+  In einem alternativen Europa der 1920er-Jahre wetteifern rivalisierende Unternehmen darum, die Flüsse der Alpen zu
+  zähmen. Schickt Ingenieure aus, um Staumauern, Rohrleitungen und Kraftwerke zu bauen, das fallende Wasser aufzufangen
+  und in Energie umzuwandeln, mit der ihr Verträge erfüllt, über fünf knappe Runden, in denen jeder Tropfen zählt. Von
+  Tommaso Battista und Simone Luciani (Cranio Creations, 2019; deutsche Ausgabe bei Feuerland Spiele).
+expansions:
+  barrage-the-leeghwater-project-2019: Das Leeghwater-Projekt
+  barrage-5th-player-expansion-2020: 5-Spieler-Erweiterung
+  barrage-the-nile-affair-expansion-2022: Die Nil-Affäre
+setup:
+  pools:
+    map:
+      base-map: { name: Basisspielplan, description: Der Alpenplan des Grundspiels, auf der Seite mit den Symbolen. }
+      five-player-map: { name: Spielplan für 5 Spieler, description: "Neuer Spielplan für 4 oder 5 Spieler; bei 5 Spielern erforderlich." }
+      nile-map: { name: Nil-Spielplan, description: Das Nil-Tableau mit Bewässerungszonen (2 bis 4 Spieler). }
+    bonus-tiles:
+      contracts: { name: 2 SP pro erfülltem Vertrag }
+      bases: { name: 4 SP pro Fundament }
+      elevations: { name: 4 SP pro Aufstockung }
+      powerhouses: { name: 5 SP pro Kraftwerk }
+      conduits: { name: 4 SP pro Rohrleitung }
+      advanced-tiles: { name: 4 SP pro Fortgeschrittene-Technologie-Plättchen }
+      leeghwater-bonus-1: { name: Bonusplättchen A des Leeghwater-Projekts }
+      leeghwater-bonus-2: { name: Bonusplättchen B des Leeghwater-Projekts }
+      irrigation-tokens: { name: 2 SP pro Bewässerungsmarker }
+    objective:
+      red-spaces: { name: Rot umrandete Felder, description: Deine Fundamente und Kraftwerke auf rot umrandeten Feldern. }
+      connected-bases: { name: Verbundene Fundamente, description: "Deine Fundamente, die über deine eigenen Rohrleitungen mit einem deiner Kraftwerke verbunden sind (jedes Fundament einmal, höchstens 5)." }
+      strongest-region: { name: Stärkste Region, description: "Die meisten Bauwerke in einer einzigen Region (Gebirge, Hügel oder Ebene)." }
+      weakest-region: { name: Schwächste Region, description: "Bauwerke in deiner schwächsten Region (0 zählt mit)." }
+      basins-occupied: { name: Besetzte Becken, description: Becken mit mindestens einem deiner Bauwerke (höchstens 12). }
+      basins-three: { name: Becken mit 3 Bauwerken, description: "Becken mit mindestens drei deiner Bauwerke (höchstens 5; die beiden unteren Becken der Ebene zählen nicht)." }
+      irrigated-dams: { name: Bewässerte Staumauern, description: Fundamente und Aufstockungen, die du an Gewässern gebaut hast, die mit einer Bewässerungszone verbunden sind. }
+    companies:
+      usa: { name: USA, description: "Rot. Kraft: +1 Energie, jedes Mal wenn ein Tropfen auf natürlichem Weg durch eines deiner Kraftwerke fließt." }
+      germany: { name: Deutschland, description: "Schwarz. Kraft: Erzeuge nach einer Produktion erneut mit einem anderen Kraftwerk, ohne Bonus." }
+      italy: { name: Italien, description: "Grün. Kraft: Ziehe nach einer Produktion deinen Energiemarker 3 Schritte weiter." }
+      france: { name: Frankreich, description: "Weiß. Kraft: Erfülle einen Vertrag mit 3 Energie weniger als verlangt." }
+      netherlands: { name: Niederlande, description: "Orange. Kraft: Füge nach einer Produktion 1 Tropfen aus dem Vorrat zu einer anderen deiner Staumauern hinzu." }
+    officers:
+      wilhelm-adler: { name: Wilhelm Adler, description: Fundamente kosten immer 3 Bagger. }
+      graziano-del-monte: { name: Graziano Del Monte, description: Deine Staumauern der Stufe 3 fassen 4 Tropfen. }
+      viktor-fiesler: { name: Viktor Fiesler, description: Eine Produktion unter 4 zählt als 4. }
+      jill-mcdowell: { name: Jill McDowell, description: Baue Rohrleitungen mit 1 Betonmischer pro Wert statt mit Baggern. }
+      solomon-p-jordan: { name: Solomon P. Jordan, description: Zahle 3 Kredite statt einer beliebigen benötigten Maschine. }
+      anton-krylov: { name: Anton Krylov, description: Spezielles Technologieplättchen, das ein anderes Plättchen auf deinem Rad kopiert. }
+      mahiri-sekibo: { name: Mahiri Sekibo, description: Persönliches Aktionsfeld, um die Fähigkeit eines anderen Geschäftsführers zu kopieren. }
+      leslie-spencer: { name: Leslie Spencer, description: Spezielles Technologieplättchen, um Außenarbeiten über das Rad zu bezahlen. }
+      margot-fouche: { name: Margot Fouché, description: Persönliches Aktionsfeld, um ein aktiviertes Privatgebäude erneut zu nutzen. }
+      simone-luciani: { name: Simone Luciani, description: Bis zu 4 Verträge; eine Produktion darf mehrere erfüllen. }
+      tommaso-battista: { name: Tommaso Battista, description: Der Architekt-Ingenieur gewährt einen zusätzlichen Zug. }
+    private-buildings:
+      cofferdam: { name: Kofferdamm, description: "3 SP. Aktion: Füge 1 Tropfen zu einer neutralen oder einer deiner Staumauern hinzu." }
+      development-office: { name: Entwicklungsbüro, description: "3 SP. Aktion: Nimm ein Technologieplättchen von deinem Rad zurück." }
+      research-lab: { name: Forschungslabor, description: "4 SP. Aktion: Nimm die Hälfte der Maschinen eines Radsegments zurück." }
+      loan-agency: { name: Kreditagentur, description: "4 SP. Aktion: Nimm eine Außenarbeit und zahle 2 Kredite pro Maschine." }
+      energy-relay-field: { name: Energieverteilerfeld, description: "4 SP. Aktion: Zahle 1 Kredit, +4 Energieschritte." }
+      robot-factory: { name: Roboterfabrik, description: "5 SP. Aktion: Zahle 1 Kredit, erhalte 2 Maschinen deiner Wahl." }
+      financial-division: { name: Finanzabteilung, description: "6 SP. Aktion: Erhalte 5 Kredite." }
+      control-station: { name: Kontrollstation, description: "5 SP. Aktion: eine Produktion mit +3 Bonus." }
+      wind-farm: { name: Windpark, description: "5 SP. Aktion: Zahle 2 Kredite, erzeuge 5 Energie." }
+      customer-office: { name: Kundenbüro, description: "7 SP. Aktion: Zahle 3 Kredite, erfülle einen deiner offenen Verträge." }
+      pumping-station: { name: Pumpstation, description: Bewässere aus jeder deiner Staumauern ohne Ingenieur. }
+  steps:
+    map:
+      title: Spielplan
+      text: >
+        Legt den gewählten Spielplan in die Tischmitte, mit der Energieleiste und dem Management-Tableau daneben. Bei 5
+        Spielern verwendet ihr den Spielplan für 5 Spieler. Sortiert Bagger, Betonmischer, Kredite und Wassertropfen in
+        einen gemeinsamen Vorrat.
+    headstreams:
+      title: Quellstromplättchen
+      text: Mischt die 8 Quellstromplättchen und legt 4 davon offen auf die Quellstromfelder des Spielplans. Die übrigen kommen zurück in die Schachtel.
+    headstreams-five-player:
+      title: Quellstromplättchen
+      text: Mischt die Quellstromplättchen und legt 5 davon zufällig auf die Quellstromfelder des Spielplans. Die übrigen kommen zurück in die Schachtel.
+    river-sources:
+      title: Flussquellenmarker
+      text: >
+        Legt die 8 Flussquellenmarker der Nil-Affäre statt der Quellstromplättchen des Grundspiels aus. Der Nil-Oberlauf
+        (zweite Quelle von links) erhält in jeder Runde 2 zusätzliche Tropfen.
+    bonus-tiles:
+      title: Bonusplättchen
+      text: >
+        Zieht zufällig 5 Bonusplättchen und legt sie auf die 5 Abschnitte der Energieleiste, eines pro Runde von links nach
+        rechts. Die übrigen kommen zurück in die Schachtel.
+    objective:
+      title: Zielplättchen
+      text: Zieht 1 Zielplättchen und legt es ans Ende der Energieleiste. Es wird am Spielende gewertet.
+    national-contracts:
+      title: Nationale Verträge
+      text: >
+        Legt nationale Verträge offen auf das Management-Tableau: einen weniger als Spieler (1 bei 2 Spielern, 2 bei 3,
+        3 bei 4 oder 5). Die übrigen kommen zurück in die Schachtel.
+    private-contracts:
+      title: Private Verträge
+      text: >
+        Sortiert die privaten Verträge nach der Farbe ihrer Rückseite in 3 Stapel, mischt jeden Stapel und legt ihn
+        verdeckt auf das Management-Tableau. Deckt dann neben jedem Stapel 2 Verträge auf.
+    new-contracts-five-player:
+      title: Verträge der 5-Spieler-Erweiterung
+      text: Mischt die 9 neuen privaten Verträge (nach ihrer Rückseite) in die drei Stapel, bevor ihr sie aufdeckt.
+    new-contracts-nile:
+      title: Verträge der Nil-Affäre
+      text: Mischt die 3 neuen privaten Verträge (nach ihrer Rückseite) in die drei Stapel, bevor ihr sie aufdeckt.
+    neutral-dams:
+      title: Neutrale Staumauern
+      text: >
+        Sortiert die neutralen Aufbauplättchen nach ihrer Rückseite und zieht von jedem Stapel 1. Setzt eine neutrale
+        Staumauer dorthin, wo das Plättchen es zeigt: eine Staumauer der Stufe 1 im Gebirge, eine der Stufe 2 in den
+        Hügeln, eine der Stufe 3 in der Ebene. Legt 1 Wassertropfen hinter jede neutrale Staumauer und gebt die
+        Aufbauplättchen dann in die Schachtel zurück.
+    neutral-dams-five-player:
+      title: Neutrale Staumauern
+      text: >
+        Setzt 3 neutrale Staumauern zufällig ein (mit einer beliebigen Zufallsmethode; die Aufbauplättchen des
+        Grundspiels passen nicht zu diesem Plan): eine Staumauer der Stufe 1 im Gebirge, eine der Stufe 2 in den Hügeln
+        und eine der Stufe 3 in der Ebene, jeweils mit 1 Wassertropfen dahinter.
+    patent-office:
+      title: Patentamt
+      text: >
+        Legt das Patentamt-Tableau neben den Spielplan. Sortiert die Fortgeschrittene-Technologie-Plättchen nach Stufe (I,
+        II, III), mischt jeden Stapel verdeckt und deckt die ersten 3 Plättchen der Stufe I auf dem Tableau auf.
+    patent-office-leeghwater:
+      title: Neue Fortgeschrittene-Technologie-Plättchen
+      text: >
+        Mischt vor dem Aufdecken die 3 neuen Fortgeschrittene-Technologie-Plättchen in ihre Stufenstapel und entfernt dann
+        aus jedem Stapel 1 zufälliges Plättchen ungesehen, sodass jede Stufe 5 Plättchen behält.
+    extra-management:
+      title: Zusätzliches Management-Tableau
+      text: >
+        Legt das zusätzliche Management-Tableau unter das Patentamt. Sortiert die Außenarbeit-Plättchen nach ihrer
+        Rückseite in die Stapel A, B und C, mischt jeden Stapel und deckt 3 Plättchen von Stapel A auf dem Tableau auf.
+    private-buildings:
+      title: Privatgebäude
+      text: Zieht 5 Privatgebäude-Plättchen und legt sie auf das zusätzliche Management-Tableau. Die übrigen kommen zurück in die Schachtel.
+    third-party-contracts:
+      title: Verträge Dritter
+      text: Sortiert die 3 Verträge Dritter nach ihrer Rückseite, mischt jeden Stapel und entfernt aus jedem Stapel 1 zufälliges Plättchen.
+    irrigation:
+      title: Bewässerungsmarker
+      text: >
+        Legt auf jede der 3 Bewässerungszonen (Gebirge, Hügel, Ebene) die passenden Bewässerungsmarker in 4 Stapeln zu je 2
+        offen aus. Legt die 5 Bewässerungswertungsmarker in Rundenreihenfolge über die Bonusplättchen.
+    extra-actions:
+      title: Zusatzaktionen-Tableau
+      text: >
+        Legt das Zusatzaktionen-Tableau rechts neben die Energieleiste, über das Patentamt, und bedeckt die Zugreihenfolge-Felder
+        der Energieleiste mit dem Zugreihenfolge-Plättchen für 5 Spieler.
+    blocked-spaces:
+      title: Gesperrte Aktionsfelder
+      text: >
+        Mit weniger als 4 Spielern bedeckt ihr mit den Ingenieuren eines nicht genutzten Unternehmens die Aktionsfelder
+        des Management-Tableaus, die mit „4“ (3 Spieler) oder mit „3+“ und „4“ (2 Spieler) markiert sind, auf beiden
+        Seiten jeder Reihe.
+    blocked-buildings:
+      title: Gesperrte Gebäudefelder
+      text: >
+        Mit weniger als 4 Spielern bedeckt ihr mit den Gebäudeteilen eines nicht genutzten Unternehmens die Gebäudefelder
+        des zusätzlichen Management-Tableaus, die mit „4“ (3 Spieler) oder mit „3+“ und „4“ (2 Spieler) markiert sind.
+    companies:
+      title: Unternehmen
+      text: >
+        Zieht pro Spieler zufällig ein Unternehmenstableau. Zieht ebenso viele Geschäftsführer und Startverträge und
+        kombiniert dann die Unternehmen zufällig mit den Geschäftsführern.
+    officers:
+      title: Geschäftsführer
+      text: >
+        Ein zufälliger Spieler wählt ein Unternehmen, einen Geschäftsführer und einen Startvertrag, danach die anderen im
+        Uhrzeigersinn. Legt die Zugreihenfolge-Marker in umgekehrter Wahlreihenfolge aus: Wer zuerst wählt, spielt zuletzt.
+    player-pieces:
+      title: Spielermaterial
+      text: >
+        Jeder Spieler nimmt das Bauwerks-Rad und alle Teile seiner Farbe, legt die Fundamente, Aufstockungen, Rohrleitungen
+        und Kraftwerke auf die Plätze des Unternehmenstableaus und hält die 12 Ingenieure, die 4 einfachen
+        Technologieplättchen und den Startvertrag bereit (das „?“-Joker-Plättchen bleibt in der Schachtel). Ihr beginnt
+        mit 6 Krediten, 6 Baggern und 4 Betonmischern.
+    player-buildings:
+      title: Tableau-Erweiterung
+      text: >
+        Schiebt die Tableau-Erweiterung unter dein Unternehmenstableau, legt deine 5 Gebäudeteile darauf und fügt das
+        Gebäude-Technologieplättchen deiner Farbe zu deinen Plättchen hinzu.
+    markers:
+      title: Marker
+      text: >
+        Setzt jeden Energiemarker auf das Startfeld der Energieleiste und jeden SP-Marker auf 10. Jeder Spieler beginnt mit
+        10 SP.
+    automa:
+      title: Automa
+      text: >
+        Solopartien werden gegen den offiziellen Automa gespielt (Automa-Plättchen und Automa-Regelheft aus der Schachtel des
+        Grundspiels), den diese Begleit-App nicht simuliert: Folgt für seinen Aufbau dem Regelheft.
+score:
+  categories:
+    track: { label: SP-Leiste, hint: "Dein SP-Marker nach der Wertung von Runde 5: die 10 Start-SP plus alles, was im Spielverlauf gewertet wurde (addiere 100, wenn dein Marker umgedreht ist)." }
+    objective: { label: Zielplättchen, hint: "1. Platz 15 SP, 2. Platz 10, 3. Platz 5. Gleichstehende addieren die Plätze, die sie teilen, und teilen die SP, aufgerundet. Du brauchst mindestens ein passendes Teil, um zu punkten." }
+    resources: { label: Übrige Ressourcen, hint: "1 SP pro 5 Bagger, Betonmischer und Kredite (nach Wert, beliebig gemischt) in deinem Vorrat, nicht auf deinem Rad." }
+    water: { label: Wasser in deinen Staumauern, hint: "1 SP pro Wassertropfen in deinen eigenen Staumauern (nicht in neutralen Staumauern)." }
+    private-buildings: { label: Privatgebäude, hint: "Die auf jedem von dir aktivierten Privatgebäude-Plättchen aufgedruckten SP, genutzt oder nicht." }
+  tiebreakRule: >
+    Es gewinnt der punktgleiche Spieler, der in der letzten Runde die meiste Energie erzeugt hat.
+play:
+  turn:
+    income:
+      title: 1. Einkommen und Quellströme
+      text: >
+        Jeder nimmt das Einkommen, das jedes unbedeckte Einkommensfeld seines Unternehmenstableaus zeigt. Legt dann auf
+        jedes Quellstromplättchen die Tropfen, die es für diese Runde zeigt (nur in den Runden 1 bis 4).
+    nile-headwaters:
+      title: Nil-Oberlauf
+      text: Der Nil-Oberlauf (zweite Flussquelle von links) erhält in jeder Runde 2 zusätzliche Tropfen.
+    actions:
+      title: 2. Aktionen
+      text: >
+        Setzt in Zugreihenfolge 1 bis 3 Ingenieure auf ein freies Aktionsfeld und führt die Aktion sofort aus. Ein Spieler
+        ohne Ingenieure passt; solange du noch Ingenieure hast, darfst du nicht passen (nutze die Bank, um zu warten).
+    irrigation-free-action:
+      title: Bewässerungsmarker
+      text: >
+        Einmal pro Zug darfst du vor oder nach deiner Hauptaktion einen deiner offenen Bewässerungsmarker aktivieren und
+        ihn danach umdrehen.
+    water-flow:
+      title: 3. Wasserfluss
+      text: >
+        Alle Tropfen auf den Quellströmen fließen nacheinander die Flüsse hinab. Eine Staumauer hält Tropfen bis zu ihrer
+        Stufe zurück, die übrigen fließen darüber; Tropfen, die den Plan verlassen, kommen zurück in den Vorrat.
+    scoring:
+      title: 4. Wertung
+      text: >
+        Meiste Energie in dieser Runde: 6 SP; zweitmeiste: 2 SP (mindestens 1 Energie; gleichauf liegende Erste teilen 8 SP,
+        aufgerundet, und niemand ist Zweiter). Jeder erhält die Kredite seines Feldes auf der Energieleiste (Feld 0: +3
+        Kredite und -3 SP). Mit mindestens 6 Energie wertest du das Bonusplättchen dieser Runde, abzüglich 4 SP pro
+        Abschnitt der Energieleiste, den du zurückliegst. Legt das Bonusplättchen ab.
+    irrigation-scoring:
+      title: Bewässerungswertung
+      text: >
+        Meiste Bewässerungspunkte: 3 SP plus die sichtbaren SP auf geleerten Bewässerungsfeldern, und den Wertungsmarker
+        dieser Runde. Zweiter: die Hälfte der sichtbaren SP, abgerundet. Wenigster: -2 SP.
+    end-of-round:
+      title: 5. Rundenende
+      text: >
+        Nicht nach Runde 5. Neue Zugreihenfolge: Wer am wenigsten Energie erzeugt hat, spielt zuerst (gleichauf liegende
+        Spieler tauschen ihre bisherige Reihenfolge). Energiemarker zurück auf 0, Ingenieure zurück zu ihren Besitzern;
+        ersetzt die Patentamt-Plättchen durch 3 neue.
+    end-of-round-leeghwater:
+      title: Neue Außenarbeiten
+      text: Legt die übrigen Außenarbeiten ab und deckt 3 neue auf (Stapel A, dann B, dann C).
+  actions:
+    construction:
+      title: Bau
+      tag: Unternehmenstableau
+      text: >
+        Ingenieure auf dein nächstes Baufeld (1, 2, 3, dann 3 + 3 Kredite). Legt ein Technologieplättchen und die Maschinen
+        in das offene Segment des Rads, dreht das Rad um 1 Schritt und setzt das Teil. Fundament 3/4/5 Bagger,
+        Aufstockung 2/3/4 Betonmischer (Ebene/Hügel/Gebirge), Rohrleitung 2 Bagger × Wert, Kraftwerk 2/3/4/5 Betonmischer.
+    production:
+      title: Turbinenstation (Produktion)
+      tag: Management
+      text: >
+        Dein Kraftwerk, eine Staumauer (deine oder neutrale) mit Wasser und eine Rohrleitung, die beide verbindet. Energie
+        = Tropfen × Wert der Rohrleitung, plus der Bonus des Feldes und deine Kraftwerksboni. Die Rohrleitung eines anderen
+        Spielers kostet 1 Kredit pro Tropfen (er erhält 1 SP pro Tropfen). Danach darfst du einen Vertrag erfüllen.
+    water-management:
+      title: Wassermanagement
+      tag: Management
+      text: Legt 2 Tropfen auf Quellströme (sie fließen beim Wasserfluss), oder 1 Tropfen, der sofort fließt.
+    workshop:
+      title: Werkstatt
+      tag: Management
+      text: Dreht dein Bauwerks-Rad um die angezeigten Segmente und nehmt zurück, was zurückkehrt.
+    machinery-shop:
+      title: Maschinenladen
+      tag: Management
+      text: Zahle die angezeigten Kredite und nimm die angezeigten Maschinen.
+    contract-office:
+      title: Vertragsbüro
+      tag: Management
+      text: Nimm 1 offenen privaten Vertrag, oder zahle 1 Kredit für 2. Höchstens 3 unerfüllte Verträge.
+    patent-office:
+      title: Patentamt
+      tag: Management
+      text: Zahle 5 Kredite und nimm eines der 3 offenen Fortgeschrittene-Technologie-Plättchen.
+    bank:
+      title: Bank
+      tag: Management
+      text: Erhalte 1 Kredit pro gesetztem Ingenieur. Immer verfügbar.
+    external-work:
+      title: Außenarbeit
+      tag: Leeghwater
+      text: 2 Ingenieure. Legt die angezeigten Maschinen aus deinem Vorrat ab und nimm die Belohnung des Plättchens.
+    private-building:
+      title: Privatgebäude
+      tag: Leeghwater
+      text: >
+        Baue ein Gebäude wie bei jedem Bau (Gebäude-Plättchen auf dem Rad) neben einem Privatgebäude-Plättchen, um es zu
+        aktivieren, oder nutze die Aktion eines aktivierten Plättchens (einmal pro Runde und Plättchen).
+    extra-actions:
+      title: Zusatzaktionen-Tableau
+      tag: 5. Spieler
+      text: Die oberen Felder bieten eine von 4 Aktionen, die unteren Felder eine Produktion.
+    irrigation:
+      title: Bewässerung
+      tag: Nil
+      text: 1 Ingenieur. Entferne 1 Tropfen aus deiner mit der Zone verbundenen Staumauer und nimm einen ihrer sichtbaren Bewässerungsmarker.

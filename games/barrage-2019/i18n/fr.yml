@@ -1,0 +1,304 @@
+# French translation: texts only, keyed by id.
+name: Barrage
+description: >
+  Dans les années 1920 d'un monde alternatif, des compagnies rivales se disputent la maîtrise des rivières des Alpes.
+  Envoyez vos ingénieurs construire des barrages, des conduites et des centrales, captez l'eau qui descend et
+  transformez-la en énergie pour remplir des contrats, en cinq manches serrées où chaque goutte compte. Par Tommaso
+  Battista et Simone Luciani (Cranio Creations, 2019).
+expansions:
+  barrage-the-leeghwater-project-2019: Le Projet Leeghwater
+  barrage-5th-player-expansion-2020: Extension 5e joueur
+  barrage-the-nile-affair-expansion-2022: L'Affaire du Nil
+setup:
+  pools:
+    map:
+      base-map: { name: Plateau de base, description: Le plateau des Alpes du jeu de base, face avec icônes. }
+      five-player-map: { name: Plateau 5e joueur, description: Nouveau plateau pour 4 ou 5 joueurs ; obligatoire à 5 joueurs. }
+      nile-map: { name: Plateau du Nil, description: Le plateau du Nil avec zones d'irrigation (2 à 4 joueurs). }
+    bonus-tiles:
+      contracts: { name: 2 PV par contrat rempli }
+      bases: { name: 4 PV par Base }
+      elevations: { name: 4 PV par Surélévation }
+      powerhouses: { name: 5 PV par Centrale }
+      conduits: { name: 4 PV par Conduite }
+      advanced-tiles: { name: 4 PV par tuile Technologie avancée }
+      leeghwater-bonus-1: { name: Tuile Bonus A du Projet Leeghwater }
+      leeghwater-bonus-2: { name: Tuile Bonus B du Projet Leeghwater }
+      irrigation-tokens: { name: 2 PV par jeton d'irrigation }
+    objective:
+      red-spaces: { name: Emplacements à bordure rouge, description: Vos Bases et Centrales construites sur des emplacements à bordure rouge. }
+      connected-bases: { name: Bases connectées, description: "Vos Bases reliées à l'une de vos Centrales par vos propres Conduites (chaque Base une seule fois, 5 au maximum)." }
+      strongest-region: { name: Région la plus forte, description: "Le plus de structures dans une seule région (Montagnes, Collines ou Plaines)." }
+      weakest-region: { name: Région la plus faible, description: "Structures dans votre région la plus faible (0 compte)." }
+      basins-occupied: { name: Bassins occupés, description: Bassins contenant au moins une de vos structures (12 au maximum). }
+      basins-three: { name: Bassins à 3 structures, description: "Bassins contenant au moins trois de vos structures (5 au maximum ; les deux bassins du bas des Plaines ne comptent pas)." }
+      irrigated-dams: { name: Barrages irrigués, description: Bases et Surélévations construites sur des étendues d'eau reliées à une zone d'irrigation. }
+    companies:
+      usa: { name: États-Unis, description: "Rouge. Pouvoir : +1 énergie chaque fois qu'une goutte traverse naturellement l'une de vos Centrales." }
+      germany: { name: Allemagne, description: "Noir. Pouvoir : après une production, produisez à nouveau avec une autre Centrale, sans aucun bonus." }
+      italy: { name: Italie, description: "Vert. Pouvoir : après une production, avancez votre marqueur d'énergie de 3 pas supplémentaires." }
+      france: { name: France, description: "Blanc. Pouvoir : remplissez un contrat avec 3 énergie de moins que requis." }
+      netherlands: { name: Pays-Bas, description: "Orange. Pouvoir : après une production, ajoutez 1 goutte de la réserve à un autre de vos barrages." }
+    officers:
+      wilhelm-adler: { name: Wilhelm Adler, description: Les Bases coûtent toujours 3 Excavatrices. }
+      graziano-del-monte: { name: Graziano Del Monte, description: Vos barrages de niveau 3 contiennent 4 gouttes. }
+      viktor-fiesler: { name: Viktor Fiesler, description: Une production inférieure à 4 compte pour 4. }
+      jill-mcdowell: { name: Jill McDowell, description: Construisez des Conduites avec 1 Bétonnière par valeur au lieu d'Excavatrices. }
+      solomon-p-jordan: { name: Solomon P. Jordan, description: Payez 3 Crédits à la place de tout Engin requis. }
+      anton-krylov: { name: Anton Krylov, description: Tuile Technologie spéciale copiant une autre tuile de votre roue. }
+      mahiri-sekibo: { name: Mahiri Sekibo, description: Emplacement d'action personnel pour copier la capacité d'un autre Directeur. }
+      leslie-spencer: { name: Leslie Spencer, description: Tuile Technologie spéciale pour payer des Travaux extérieurs avec la roue. }
+      margot-fouche: { name: Margot Fouché, description: Emplacement d'action personnel pour réutiliser un Bâtiment privé activé. }
+      simone-luciani: { name: Simone Luciani, description: Jusqu'à 4 contrats ; une production peut en remplir plusieurs. }
+      tommaso-battista: { name: Tommaso Battista, description: L'ingénieur Architecte donne un tour supplémentaire. }
+    private-buildings:
+      cofferdam: { name: Batardeau, description: "3 PV. Action : ajoutez 1 goutte à un barrage neutre ou à l'un des vôtres." }
+      development-office: { name: Bureau de développement, description: "3 PV. Action : reprenez une tuile Technologie de votre roue." }
+      research-lab: { name: Laboratoire de recherche, description: "4 PV. Action : reprenez la moitié des Engins d'un segment de la roue." }
+      loan-agency: { name: Agence de prêt, description: "4 PV. Action : prenez un Travail extérieur payant 2 Crédits par Engin." }
+      energy-relay-field: { name: Parc de relais d'énergie, description: "4 PV. Action : payez 1 Crédit, +4 pas d'énergie." }
+      robot-factory: { name: Usine de robots, description: "5 PV. Action : payez 1 Crédit, gagnez 2 Engins de votre choix." }
+      financial-division: { name: Division financière, description: "6 PV. Action : gagnez 5 Crédits." }
+      control-station: { name: Poste de contrôle, description: "5 PV. Action : une production avec un bonus de +3." }
+      wind-farm: { name: Parc éolien, description: "5 PV. Action : payez 2 Crédits, produisez 5 énergie." }
+      customer-office: { name: Bureau clientèle, description: "7 PV. Action : payez 3 Crédits, remplissez l'un de vos contrats visibles." }
+      pumping-station: { name: Station de pompage, description: Irriguez depuis n'importe lequel de vos barrages sans Ingénieur. }
+  steps:
+    map:
+      title: Plateau
+      text: >
+        Placez le plateau choisi au milieu de la table, avec la piste d'énergie et le plateau de gestion à côté.
+        À 5 joueurs, utilisez le plateau 5e joueur. Triez les Excavatrices, les Bétonnières, les Crédits et les gouttes d'eau
+        dans une réserve générale.
+    headstreams:
+      title: Tuiles Source
+      text: Mélangez les 8 tuiles Source et placez-en 4 face visible sur les emplacements source du plateau. Remettez les autres dans la boîte.
+    headstreams-five-player:
+      title: Tuiles Source
+      text: Mélangez les tuiles Source et placez-en 5 au hasard sur les emplacements source du plateau. Remettez les autres dans la boîte.
+    river-sources:
+      title: Jetons Source de rivière
+      text: >
+        Placez les 8 jetons Source de rivière de L'Affaire du Nil à la place des tuiles Source du jeu de base. Les sources
+        du Nil (deuxième source en partant de la gauche) reçoivent 2 gouttes supplémentaires à chaque manche.
+    bonus-tiles:
+      title: Tuiles Bonus
+      text: >
+        Piochez 5 tuiles Bonus au hasard et placez-les sur les 5 sections de la piste d'énergie, une par manche, de gauche à
+        droite. Remettez les autres dans la boîte.
+    objective:
+      title: Tuile Objectif
+      text: Piochez 1 tuile Objectif et placez-la au bout de la piste d'énergie. Elle est marquée en fin de partie.
+    national-contracts:
+      title: Contrats nationaux
+      text: >
+        Placez des Contrats nationaux face visible sur le plateau de gestion : un de moins que le nombre de joueurs (1 à
+        2 joueurs, 2 à 3, 3 à 4 ou 5). Remettez les autres dans la boîte.
+    private-contracts:
+      title: Contrats privés
+      text: >
+        Triez les Contrats privés en 3 piles selon la couleur de leur dos, mélangez chaque pile et placez-la face cachée sur le
+        plateau de gestion, puis révélez 2 contrats à côté de chaque pile.
+    new-contracts-five-player:
+      title: Contrats du 5e joueur
+      text: Mélangez les 9 nouveaux Contrats privés dans les trois piles (selon leur dos) avant de les révéler.
+    new-contracts-nile:
+      title: Contrats de L'Affaire du Nil
+      text: Mélangez les 3 nouveaux Contrats privés dans les trois piles (selon leur dos) avant de les révéler.
+    neutral-dams:
+      title: Barrages neutres
+      text: >
+        Séparez les tuiles de mise en place neutres selon leur dos et piochez-en 1 dans chaque pile. Placez un barrage neutre là où
+        chaque tuile l'indique : un barrage de niveau 1 dans les Montagnes, de niveau 2 dans les Collines, de niveau 3 dans les
+        Plaines. Placez 1 goutte d'eau derrière chaque barrage neutre, puis remettez les tuiles de mise en place dans la boîte.
+    neutral-dams-five-player:
+      title: Barrages neutres
+      text: >
+        Placez 3 barrages neutres au hasard (par n'importe quelle méthode aléatoire ; les tuiles de mise en place du jeu de base ne
+        conviennent pas à ce plateau) : un barrage de niveau 1 dans les Montagnes, de niveau 2 dans les Collines et de niveau 3
+        dans les Plaines, chacun avec 1 goutte d'eau derrière lui.
+    patent-office:
+      title: Bureau des brevets
+      text: >
+        Placez le plateau du Bureau des brevets à côté du plateau. Triez les tuiles Technologie avancée par niveau (I, II, III),
+        mélangez chaque pile face cachée et révélez les 3 premières tuiles de niveau I sur le plateau.
+    patent-office-leeghwater:
+      title: Nouvelles tuiles Technologie avancée
+      text: >
+        Avant de les révéler, ajoutez les 3 nouvelles tuiles Technologie avancée à leurs piles de niveau, puis retirez 1 tuile au
+        hasard de chaque pile sans la regarder, pour que chaque niveau garde 5 tuiles.
+    extra-management:
+      title: Plateau de gestion supplémentaire
+      text: >
+        Placez le plateau de gestion supplémentaire sous le Bureau des brevets. Triez les tuiles Travail extérieur en piles A, B
+        et C selon leur dos, mélangez chaque pile et révélez 3 tuiles de la pile A sur le plateau.
+    private-buildings:
+      title: Bâtiments privés
+      text: Piochez 5 tuiles Bâtiment privé et placez-les sur le plateau de gestion supplémentaire. Remettez les autres dans la boîte.
+    third-party-contracts:
+      title: Contrats tiers
+      text: Triez les 3 contrats tiers selon leur dos, mélangez chaque pile et retirez 1 tuile au hasard de chaque pile.
+    irrigation:
+      title: Jetons d'irrigation
+      text: >
+        Sur chacune des 3 zones d'irrigation (Montagnes, Collines, Plaines), placez les jetons d'irrigation correspondants en 4
+        piles de 2, face visible. Placez les 5 jetons de décompte d'irrigation dans l'ordre des manches au-dessus des tuiles Bonus.
+    extra-actions:
+      title: Plateau d'actions supplémentaires
+      text: >
+        Placez le plateau d'actions supplémentaires à droite de la piste d'énergie, au-dessus du Bureau des brevets, et recouvrez
+        les emplacements d'ordre du tour de la piste d'énergie avec la tuile Ordre du tour à 5 joueurs.
+    blocked-spaces:
+      title: Emplacements d'action bloqués
+      text: >
+        À moins de 4 joueurs, utilisez les Ingénieurs d'une compagnie inutilisée pour couvrir les emplacements d'action du plateau
+        de gestion marqués « 4 » (3 joueurs), ou marqués « 3+ » et « 4 » (2 joueurs), des deux côtés de chaque rangée.
+    blocked-buildings:
+      title: Emplacements de bâtiment bloqués
+      text: >
+        À moins de 4 joueurs, utilisez les pièces Bâtiment d'une compagnie inutilisée pour couvrir les emplacements de bâtiment du
+        plateau de gestion supplémentaire marqués « 4 » (3 joueurs), ou marqués « 3+ » et « 4 » (2 joueurs).
+    companies:
+      title: Compagnies
+      text: >
+        Tirez au hasard un plateau de compagnie par joueur. Tirez autant de Directeurs et de Contrats de départ, puis associez au
+        hasard les compagnies aux directeurs.
+    officers:
+      title: Directeurs
+      text: >
+        Un joueur tiré au hasard choisit une compagnie, un directeur et un Contrat de départ, puis les autres dans le sens horaire.
+        Placez les marqueurs d'ordre du tour dans l'ordre inverse des choix : le premier à choisir joue en dernier.
+    player-pieces:
+      title: Pièces des joueurs
+      text: >
+        Chaque joueur prend la Roue de construction et toutes les pièces de sa couleur, place les Bases, Surélévations, Conduites
+        et Centrales sur les emplacements du plateau de compagnie, et garde à portée les 12 Ingénieurs, les 4 tuiles Technologie de
+        base et le Contrat de départ (la tuile joker « ? » reste dans la boîte). Commencez avec 6 Crédits, 6 Excavatrices et
+        4 Bétonnières.
+    player-buildings:
+      title: Extension de plateau
+      text: >
+        Glissez l'extension de plateau sous votre plateau de compagnie, placez-y vos 5 pièces Bâtiment et ajoutez la tuile
+        Technologie Bâtiments de votre couleur à vos tuiles.
+    markers:
+      title: Marqueurs
+      text: >
+        Placez chaque marqueur d'énergie sur la case de départ de la piste d'énergie et chaque marqueur PV sur 10. Chaque joueur
+        commence avec 10 PV.
+    automa:
+      title: Automa
+      text: >
+        Les parties solo se jouent contre l'Automa officiel (tuiles Automa et livret de règles de l'Automa de la boîte de base),
+        que ce compagnon ne simule pas : suivez son propre livret de règles pour sa mise en place.
+score:
+  categories:
+    track: { label: Piste de PV, hint: "Votre marqueur PV après le décompte de la manche 5 : les 10 PV de départ plus tout ce qui a été marqué pendant la partie (ajoutez 100 si votre marqueur est retourné)." }
+    objective: { label: Tuile Objectif, hint: "1er 15 PV, 2e 10, 3e 5. Les joueurs à égalité additionnent les places partagées et se les répartissent, arrondi au supérieur. Il faut au moins une pièce qualifiante pour marquer." }
+    resources: { label: Ressources restantes, hint: "1 PV par tranche de 5 Excavatrices, Bétonnières et Crédits (en valeur, toute combinaison) restant dans votre réserve, pas sur votre roue." }
+    water: { label: Eau dans vos barrages, hint: "1 PV par goutte d'eau contenue dans vos propres barrages (pas dans les barrages neutres)." }
+    private-buildings: { label: Bâtiments privés, hint: "PV imprimés sur chaque tuile Bâtiment privé que vous avez activée, utilisée ou non." }
+  tiebreakRule: >
+    Le joueur à égalité qui a produit le plus d'énergie lors de la dernière manche l'emporte.
+play:
+  turn:
+    income:
+      title: 1. Revenus et sources
+      text: >
+        Chacun prend le revenu indiqué par chaque case de revenu découverte de son plateau de compagnie. Puis placez sur chaque
+        tuile Source les gouttes qu'elle indique pour cette manche (manches 1 à 4 seulement).
+    nile-headwaters:
+      title: Sources du Nil
+      text: Les sources du Nil (deuxième source de rivière en partant de la gauche) reçoivent 2 gouttes supplémentaires à chaque manche.
+    actions:
+      title: 2. Actions
+      text: >
+        Dans l'ordre du tour, placez 1 à 3 Ingénieurs sur un emplacement d'action libre et effectuez-le aussitôt. Un joueur sans
+        Ingénieurs passe ; vous ne pouvez pas passer tant qu'il vous reste des Ingénieurs (utilisez la Banque pour attendre).
+    irrigation-free-action:
+      title: Jeton d'irrigation
+      text: >
+        Une fois par tour, avant ou après votre action principale, vous pouvez activer l'un de vos jetons d'irrigation face
+        visible, puis le retourner face cachée.
+    water-flow:
+      title: 3. Écoulement de l'eau
+      text: >
+        Toutes les gouttes sur les sources descendent les rivières une par une. Un barrage garde des gouttes jusqu'à son niveau,
+        les autres passent par-dessus ; les gouttes qui quittent le plateau retournent dans la réserve.
+    scoring:
+      title: 4. Décompte
+      text: >
+        Le plus d'énergie cette manche : 6 PV ; deuxième : 2 PV (au moins 1 énergie ; si des premiers sont à égalité, ils se
+        partagent 8 PV arrondis au supérieur et il n'y a pas de deuxième). Chacun gagne les Crédits de sa case de la piste
+        d'énergie (case 0 : +3 Crédits et -3 PV). Avec au moins 6 énergie, marquez la tuile Bonus de cette manche, moins 4 PV par
+        section de la piste d'énergie de retard. Défaussez la tuile Bonus.
+    irrigation-scoring:
+      title: Décompte de l'irrigation
+      text: >
+        Le plus de points d'irrigation : 3 PV plus les PV visibles sur les cases d'irrigation vidées, et le jeton de décompte de
+        cette manche. Deuxième : la moitié des PV visibles, arrondie à l'inférieur. Dernier : -2 PV.
+    end-of-round:
+      title: 5. Fin de manche
+      text: >
+        Pas après la manche 5. Nouvel ordre du tour : celui qui a produit le moins d'énergie joue en premier (les joueurs à
+        égalité inversent leur ordre précédent). Marqueurs d'énergie remis à 0, Ingénieurs rendus à leurs propriétaires ;
+        remplacez les tuiles du Bureau des brevets par 3 nouvelles.
+    end-of-round-leeghwater:
+      title: Nouveaux Travaux extérieurs
+      text: Défaussez les Travaux extérieurs restants et révélez-en 3 nouveaux (pile A, puis B, puis C).
+  actions:
+    construction:
+      title: Construction
+      tag: Plateau de compagnie
+      text: >
+        Ingénieurs sur votre prochain emplacement de construction (1, 2, 3, puis 3 + 3 Crédits). Placez une tuile Technologie et
+        les Engins dans le segment ouvert de la roue, tournez la roue d'un cran et posez la pièce. Base 3/4/5 Excavatrices,
+        Surélévation 2/3/4 Bétonnières (Plaines/Collines/Montagnes), Conduite 2 Excavatrices × valeur, Centrale 2/3/4/5 Bétonnières.
+    production:
+      title: Centrale de turbines (production)
+      tag: Gestion
+      text: >
+        Votre Centrale, un barrage (le vôtre ou neutre) contenant de l'eau, et une Conduite qui les relie. Énergie = gouttes ×
+        valeur de la conduite, plus le bonus de l'emplacement et les bonus de vos centrales. La conduite d'un autre joueur coûte
+        1 Crédit par goutte (il gagne 1 PV par goutte). Vous pouvez ensuite remplir un contrat.
+    water-management:
+      title: Gestion de l'eau
+      tag: Gestion
+      text: Placez 2 gouttes sur des sources (elles s'écoulent pendant l'écoulement de l'eau), ou 1 goutte qui s'écoule aussitôt.
+    workshop:
+      title: Atelier
+      tag: Gestion
+      text: Tournez votre Roue de construction du nombre de segments indiqué et reprenez ce qui revient.
+    machinery-shop:
+      title: Magasin d'engins
+      tag: Gestion
+      text: Payez les Crédits indiqués et prenez les Engins indiqués.
+    contract-office:
+      title: Bureau des contrats
+      tag: Gestion
+      text: Prenez 1 Contrat privé face visible, ou payez 1 Crédit pour en prendre 2. Au plus 3 contrats non remplis.
+    patent-office:
+      title: Bureau des brevets
+      tag: Gestion
+      text: Payez 5 Crédits et prenez l'une des 3 tuiles Technologie avancée face visible.
+    bank:
+      title: Banque
+      tag: Gestion
+      text: Gagnez 1 Crédit par Ingénieur placé. Toujours disponible.
+    external-work:
+      title: Travail extérieur
+      tag: Leeghwater
+      text: 2 Ingénieurs. Défaussez de votre réserve les Engins indiqués et prenez la récompense de la tuile.
+    private-building:
+      title: Bâtiment privé
+      tag: Leeghwater
+      text: >
+        Construisez un Bâtiment comme n'importe quelle construction (tuile Bâtiments sur la roue) à côté d'une tuile Bâtiment privé
+        pour l'activer, ou utilisez l'action d'une tuile que vous avez activée (une fois par manche et par tuile).
+    extra-actions:
+      title: Plateau d'actions supplémentaires
+      tag: 5e joueur
+      text: Les emplacements du haut offrent l'une de 4 actions, ceux du bas une production.
+    irrigation:
+      title: Irrigation
+      tag: Nil
+      text: 1 Ingénieur. Retirez 1 goutte de votre barrage relié à la zone et prenez l'un de ses jetons d'irrigation visibles.

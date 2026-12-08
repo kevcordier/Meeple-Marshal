@@ -1,0 +1,200 @@
+pools:
+  map:
+    - { id: base-map, name: Base map, description: The Alps map of the base game, on the side with icons. }
+    - { id: five-player-map, name: 5th Player map, description: New map for 4 or 5 players; required at 5 players., expansion: barrage-5th-player-expansion-2020 }
+    - { id: nile-map, name: Nile map, description: The Nile board with irrigation zones (2 to 4 players)., expansion: barrage-the-nile-affair-expansion-2022 }
+  bonus-tiles:
+    - { id: contracts, name: 2 VP per fulfilled contract }
+    - { id: bases, name: 4 VP per Base }
+    - { id: elevations, name: 4 VP per Elevation }
+    - { id: powerhouses, name: 5 VP per Powerhouse }
+    - { id: conduits, name: 4 VP per Conduit }
+    - { id: advanced-tiles, name: 4 VP per Advanced Technology tile }
+    - { id: leeghwater-bonus-1, name: Leeghwater Project bonus tile A, expansion: barrage-the-leeghwater-project-2019 }
+    - { id: leeghwater-bonus-2, name: Leeghwater Project bonus tile B, expansion: barrage-the-leeghwater-project-2019 }
+    - { id: irrigation-tokens, name: 2 VP per irrigation token, expansion: barrage-the-nile-affair-expansion-2022 }
+  objective:
+    - { id: red-spaces, name: Red-bordered spaces, description: Your Bases and Powerhouses built on red-bordered spaces. }
+    - { id: connected-bases, name: Connected Bases, description: "Your Bases linked to one of your Powerhouses through your own Conduits (each Base once, 5 at most)." }
+    - { id: strongest-region, name: Strongest region, description: "Most structures in a single region (Mountains, Hills or Plains)." }
+    - { id: weakest-region, name: Weakest region, description: "Structures in your weakest region (0 counts)." }
+    - { id: basins-occupied, name: Occupied basins, description: Basins holding at least one of your structures (12 at most). }
+    - { id: basins-three, name: Basins with 3 structures, description: "Basins holding at least three of your structures (5 at most; the two bottom Plains basins do not count)." }
+    - { id: irrigated-dams, name: Irrigated dams, description: Bases and Elevations you built on bodies of water linked to an irrigation zone., expansion: barrage-the-nile-affair-expansion-2022 }
+  companies:
+    - { id: usa, name: USA, description: "Red. Power: +1 energy each time a drop flows naturally through one of your Powerhouses." }
+    - { id: germany, name: Germany, description: "Black. Power: after a production, produce again with another Powerhouse, without any bonus." }
+    - { id: italy, name: Italy, description: "Green. Power: after a production, move your Energy marker 3 extra steps." }
+    - { id: france, name: France, description: "White. Power: fulfil a contract with 3 less energy than required." }
+    - { id: netherlands, name: The Netherlands, description: "Orange. Power: after a production, add 1 drop from the supply to another of your dams.", expansion: barrage-the-leeghwater-project-2019 }
+  officers:
+    - { id: wilhelm-adler, name: Wilhelm Adler, description: Bases always cost 3 Excavators. }
+    - { id: graziano-del-monte, name: Graziano Del Monte, description: Your level 3 dams hold 4 drops. }
+    - { id: viktor-fiesler, name: Viktor Fiesler, description: A production below 4 counts as 4. }
+    - { id: jill-mcdowell, name: Jill McDowell, description: Build Conduits with 1 Concrete Mixer per value instead of Excavators. }
+    - { id: solomon-p-jordan, name: Solomon P. Jordan, description: Pay 3 Credits instead of any required Machinery. }
+    - { id: anton-krylov, name: Anton Krylov, description: Special Technology tile copying another tile on your wheel. }
+    - { id: mahiri-sekibo, name: Mahiri Sekibo, description: Personal action space to copy another Executive Officer's ability. }
+    - { id: leslie-spencer, name: Leslie Spencer, description: Special Technology tile to pay External Works through the wheel., expansion: barrage-the-leeghwater-project-2019 }
+    - { id: margot-fouche, name: Margot Fouché, description: Personal action space to use an activated Private Building again., expansion: barrage-the-leeghwater-project-2019 }
+    - { id: simone-luciani, name: Simone Luciani, description: Up to 4 contracts; one production may fulfil several., expansion: barrage-the-leeghwater-project-2019 }
+    - { id: tommaso-battista, name: Tommaso Battista, description: The Architect engineer grants an extra turn., expansion: barrage-the-leeghwater-project-2019 }
+  private-buildings:
+    - { id: cofferdam, name: Cofferdam, description: "3 VP. Action: add 1 drop to a neutral dam or one of yours." }
+    - { id: development-office, name: Development Office, description: "3 VP. Action: take a Technology tile back from your wheel." }
+    - { id: research-lab, name: Research Lab, description: "4 VP. Action: take back half the Machineries of one wheel segment." }
+    - { id: loan-agency, name: Loan Agency, description: "4 VP. Action: take an External Work paying 2 Credits per Machinery." }
+    - { id: energy-relay-field, name: Energy Relay Field, description: "4 VP. Action: pay 1 Credit, +4 energy steps." }
+    - { id: robot-factory, name: Robot Factory, description: "5 VP. Action: pay 1 Credit, gain 2 Machineries of your choice." }
+    - { id: financial-division, name: Financial Division, description: "6 VP. Action: gain 5 Credits." }
+    - { id: control-station, name: Control Station, description: "5 VP. Action: a production with a +3 bonus." }
+    - { id: wind-farm, name: Wind Farm, description: "5 VP. Action: pay 2 Credits, produce 5 energy." }
+    - { id: customer-office, name: Customer Office, description: "7 VP. Action: pay 3 Credits, fulfil one of your face-up contracts." }
+    - { id: pumping-station, name: Pumping Station, description: Irrigate from any of your dams without an Engineer., expansion: barrage-the-nile-affair-expansion-2022 }
+
+steps:
+  - id: map
+    title: Map
+    text: >
+      Place the chosen map in the middle of the table, with the Energy Track and the Management board next to it.
+      At 5 players, use the 5th Player map. Sort the Excavators, Concrete Mixers, Credits and Water Drops into a general supply.
+    choose: { pool: map, count: 1 }
+  - id: headstreams
+    title: Headstream tiles
+    text: Shuffle the 8 Headstream tiles and place 4 of them face up in the map's headstream slots. Return the others to the box.
+    when: { picked: { map: [base-map] } }
+  - id: headstreams-five-player
+    title: Headstream tiles
+    text: Shuffle the Headstream tiles and place 5 of them at random in the map's headstream slots. Return the others to the box.
+    when: { picked: { map: [five-player-map] } }
+  - id: river-sources
+    title: River source tokens
+    text: >
+      Place the 8 river source tokens of the Nile Affair instead of the base Headstream tiles. The Nile headwaters (second
+      source from the left) will receive 2 extra drops every round.
+    when: { picked: { map: [nile-map] } }
+  - id: bonus-tiles
+    title: Bonus tiles
+    text: >
+      Draw 5 Bonus tiles at random and place them on the 5 sections of the Energy Track, one per round from left to right.
+      Return the others to the box.
+    choose: { pool: bonus-tiles, count: 5 }
+  - id: objective
+    title: Objective tile
+    text: Draw 1 Objective tile and place it at the end of the Energy Track. It is scored at the end of the game.
+    choose: { pool: objective, count: 1 }
+  - id: national-contracts
+    title: National Contracts
+    text: >
+      Place National Contracts face up on the Management board: one fewer than the number of players (1 at 2 players,
+      2 at 3, 3 at 4 or 5). Return the others to the box.
+  - id: private-contracts
+    title: Private Contracts
+    text: >
+      Sort the Private Contracts into 3 piles by the colour of their back, shuffle each pile and place it face down on the
+      Management board, then reveal 2 contracts next to each pile.
+  - id: new-contracts-five-player
+    title: 5th Player contracts
+    text: Shuffle the 9 new Private Contracts into the three piles (by their back) before revealing them.
+    when: { expansion: barrage-5th-player-expansion-2020 }
+  - id: new-contracts-nile
+    title: Nile Affair contracts
+    text: Shuffle the 3 new Private Contracts into the three piles (by their back) before revealing them.
+    when: { expansion: barrage-the-nile-affair-expansion-2022 }
+  - id: neutral-dams
+    title: Neutral dams
+    text: >
+      Split the neutral setup tiles by their back and draw 1 from each pile. Place a neutral dam where each tile shows: a
+      level 1 dam in the Mountains, a level 2 dam in the Hills, a level 3 dam in the Plains. Put 1 Water Drop behind each
+      neutral dam, then return the setup tiles to the box.
+    when: { picked: { map: [base-map, nile-map] } }
+  - id: neutral-dams-five-player
+    title: Neutral dams
+    text: >
+      Place 3 neutral dams at random (any random method; the base setup tiles do not fit this map): a level 1 dam in the
+      Mountains, a level 2 dam in the Hills and a level 3 dam in the Plains, each with 1 Water Drop behind it.
+    when: { picked: { map: [five-player-map] } }
+  - id: patent-office
+    title: Patent Office
+    text: >
+      Place the Patent Office board next to the map. Sort the Advanced Technology tiles by level (I, II, III), shuffle each
+      pile face down and reveal the first 3 tiles of level I on the board.
+  - id: patent-office-leeghwater
+    title: New Advanced Technology tiles
+    text: >
+      Before revealing them, add the 3 new Advanced Technology tiles to their level piles, then remove 1 random tile from
+      each pile unseen so that each level keeps 5 tiles.
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: extra-management
+    title: Extra Management board
+    text: >
+      Place the Extra Management board below the Patent Office. Sort the External Work tiles into piles A, B and C by
+      their back, shuffle each pile and reveal 3 tiles of pile A on the board.
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: private-buildings
+    title: Private Buildings
+    text: Draw 5 Private Building tiles and place them on the Extra Management board. Return the others to the box.
+    choose: { pool: private-buildings, count: 5 }
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: third-party-contracts
+    title: Third-party contracts
+    text: Sort the 3 third-party contracts by their back, shuffle each stack and remove 1 random tile from each stack.
+    when: { expansion: [barrage-the-leeghwater-project-2019], picked: { map: [nile-map] } }
+  - id: irrigation
+    title: Irrigation tokens
+    text: >
+      On each of the 3 irrigation zones (Mountains, Hills, Plains), place the matching irrigation tokens in 4 stacks of 2,
+      face up. Place the 5 irrigation scoring tokens in round order above the Bonus tiles.
+    when: { picked: { map: [nile-map] } }
+  - id: extra-actions
+    title: Extra Actions board
+    text: >
+      Place the Extra Actions board to the right of the Energy Track, above the Patent Office, and cover the turn order
+      spaces of the Energy Track with the 5-player Turn Order tile.
+    when: { players: { min: 5 }, expansion: barrage-5th-player-expansion-2020 }
+  - id: blocked-spaces
+    title: Blocked action spaces
+    text: >
+      With fewer than 4 players, use the Engineers of an unused company to cover the Management board action spaces
+      marked "4" (3 players), or marked "3+" and "4" (2 players), on both sides of each row.
+    when: { players: { max: 3 } }
+  - id: blocked-buildings
+    title: Blocked building spaces
+    text: >
+      With fewer than 4 players, use the Building pieces of an unused company to cover the building spaces of the Extra
+      Management board marked "4" (3 players), or marked "3+" and "4" (2 players).
+    when: { players: { max: 3 }, expansion: barrage-the-leeghwater-project-2019 }
+  - id: companies
+    title: Companies
+    text: >
+      Draw one Company board per player at random. Draw as many Executive Officers and Starting Contracts, then pair the
+      companies with the officers at random.
+    choose: { pool: companies, perPlayer: 1 }
+  - id: officers
+    title: Executive Officers
+    choose: { pool: officers, perPlayer: 1 }
+    text: >
+      A random player picks a company, an officer and a Starting Contract, then the others in clockwise order. Place the
+      turn order markers in the reverse order of picking: the first to pick plays last.
+  - id: player-pieces
+    title: Player pieces
+    text: >
+      Each player takes the Construction Wheel and all pieces of their colour, puts the Bases, Elevations, Conduits and
+      Powerhouses on the company board slots, and keeps the 12 Engineers, 4 basic Technology tiles and Starting Contract
+      nearby (the "?" wild tile stays in the box). Start with 6 Credits, 6 Excavators and 4 Concrete Mixers.
+  - id: player-buildings
+    title: Board extension
+    text: >
+      Slide the Board Extension under your Company board, put your 5 Building pieces on it and add the Buildings
+      Technology tile of your colour to your tiles.
+    when: { expansion: barrage-the-leeghwater-project-2019 }
+  - id: markers
+    title: Markers
+    text: >
+      Put each Energy marker on the start space of the Energy Track and each VP marker on 10. Each player starts with 10 VP.
+  - id: automa
+    title: Automa
+    text: >
+      Solo games are played against the official Automa (Automa tiles and Automa rulebook of the base box), which this
+      companion does not simulate: follow its own rulebook for its setup.
+    when: { players: { max: 1 } }
