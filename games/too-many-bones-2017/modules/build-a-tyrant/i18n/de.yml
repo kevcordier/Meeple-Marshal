@@ -1,0 +1,26 @@
+steps:
+  bat-no-tyrant:
+    title: Kein Tyrann
+    text: >
+      Überspringt den Tyrannen-Schritt: Ihr baut euren eigenen Tyrannen während des Abenteuers. Legt die
+      Tageszähler-Karte und ihren Chip auf Tag 1 links neben die Kampfmatte.
+  bat-length:
+    title: Länge des Abenteuers
+    text: >
+      Wählt 8, 10 oder 12 Tage: Ihr braucht 6, 8 oder 10 Fortschrittspunkte. Stellt das Begegnungsdeck mit 2, 3 oder
+      3 allgemeinen (oder Solo-)Begegnungen und 4, 5 oder 7 Build-a-Tyrant-Tyrannen-Begegnungen zusammen, gemischt,
+      mit den Spezialbegegnungen 001 bis 003 wie üblich obenauf.
+  bat-lab:
+    title: Labor
+    text: >
+      Legt die Labormatte und die Tyrannenmatte rechts neben die Kampfmatte. Stifte: Extra-Baddies ganz oben,
+      Angriffsform und Bevorzugtes Ziel auf ihr äußerstes linkes Feld, Tage/Fortschritt auf die gewählte Länge (die
+      Tage- und Fortschrittsleisten der Labormatte werden nicht benutzt). Legt den Chip des Gespleißten Tyrannen auf
+      beide Matten, die Attributwürfel und die Würfel des Gespleißten Tyrannen daneben und alle Laborwürfel in den
+      Ziehbeutel vor dem Gruppenanführer.
+  bat-initial-splice:
+    title: Erstes Spleißen
+    text: >
+      Deckt 2 zufällige 1-Pkt- und 2 zufällige 5-Pkt-Baddies auf, **neu in Splice & Dice**. Lebenspunkte, Angriff,
+      Verteidigung und Initiative des Tyrannen sind jeweils die höchsten Werte unter ihnen; steckt jeden Baddie-Typ
+      an, den sie zeigen. Diese Typen bestimmen die Baddies des Abenteuers (der Baddie-Schritt verwendet sie).

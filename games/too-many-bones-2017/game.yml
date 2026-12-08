@@ -1,0 +1,40 @@
+# Rules: RulesPal transcription of the official rulebook v2.2 (base game) and of the Splice & Dice and Gearloc pack
+# rulebooks. 40 Days in Daelore and The Age of Tyranny: no rulebook available, declared without content (see rules).
+# Expansion bggIds read from the BGG expansions page of the game.
+name: Too Many Bones
+lang: en
+bggId: 192135
+players: { min: 1, max: 4 }
+duration: { min: 60, max: 120 }
+age: 12
+solo: true
+complexity: hard
+melodiceUrl: null
+website: https://chiptheorygames.com/
+description: >
+  A cooperative dice-builder adventure: a party of Gearlocs travels across Daelore, day after day, facing story
+  encounters and battles against piles of Baddie chips, training their skill dice and gathering loot until they are
+  strong enough to defeat the Tyrant before time runs out. By Josh J. Carlson and Adam Carlson, published by Chip
+  Theory Games, 2017.
+released: 2017
+designers: [Josh J. Carlson, Adam Carlson]
+developers: [Josh Wielgus]
+artists: [Anthony LeTourneau]
+publishers: [Chip Theory Games]
+tags: [cooperative, solo, dice, adventure, fantasy]
+relations: []
+expansions:
+  - { slug: too-many-bones-nugget-2017, name: "Too Many Bones: Nugget", bggId: 224897 }
+  - { slug: too-many-bones-tink-2017, name: "Too Many Bones: Tink", bggId: 224898 }
+  - { slug: too-many-bones-ghillie-2017, name: "Too Many Bones: Ghillie", bggId: 224899 }
+  - { slug: too-many-bones-gasket-2018, name: "Too Many Bones: Gasket", bggId: 239290 }
+  - { slug: too-many-bones-40-days-in-daelore-2018, name: "Too Many Bones: 40 Days in Daelore", bggId: 239292 }
+  - { slug: too-many-bones-age-of-tyranny-2018, name: "Too Many Bones: Age of Tyranny", bggId: 239291 }
+  - { slug: too-many-bones-dart-2020, name: "Too Many Bones: Dart", bggId: 283861 }
+  - { slug: too-many-bones-lab-rats-2020, name: "Too Many Bones: Lab Rats", bggId: 283862 }
+  - { slug: too-many-bones-splice-dice-2020, name: "Too Many Bones: Splice & Dice", bggId: 281285 }
+  - { slug: too-many-bones-riffle-2022, name: "Too Many Bones: Riffle", bggId: 370264 }
+  - { slug: too-many-bones-polaris-2023, name: "Too Many Bones: Polaris", bggId: 349579 }
+  - { slug: too-many-bones-static-2023, name: "Too Many Bones: Static", bggId: 349580 }
+  - { slug: too-many-bones-carcass-2023, name: "Too Many Bones: Carcass", bggId: 349581 }
+  - { slug: too-many-bones-trover-2026, name: "Too Many Bones: Trover", bggId: 468137 }

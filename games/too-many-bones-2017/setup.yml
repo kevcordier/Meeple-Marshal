@@ -1,0 +1,139 @@
+pools:
+  gearlocs:
+    - { id: boomer, name: Boomer }
+    - { id: patches, name: Patches }
+    - { id: picket, name: Picket }
+    - { id: tantrum, name: Tantrum }
+    - { id: nugget, name: Nugget, expansion: too-many-bones-nugget-2017 }
+    - { id: tink, name: Tink, expansion: too-many-bones-tink-2017 }
+    - { id: ghillie, name: Ghillie, expansion: too-many-bones-ghillie-2017 }
+    - { id: gasket, name: Gasket, expansion: too-many-bones-gasket-2018 }
+    - { id: dart, name: Dart, expansion: too-many-bones-dart-2020 }
+    - { id: lab-rats, name: Lab Rats, expansion: too-many-bones-lab-rats-2020 }
+    - { id: riffle, name: Riffle, expansion: too-many-bones-riffle-2022 }
+    - { id: polaris, name: Polaris, expansion: too-many-bones-polaris-2023 }
+    - { id: static, name: Static, expansion: too-many-bones-static-2023 }
+    - { id: carcass, name: Carcass, expansion: too-many-bones-carcass-2023 }
+    - { id: trover, name: Trover, expansion: too-many-bones-trover-2026 }
+  tyrant-mode:
+    - { id: chosen-tyrant, name: Chosen Tyrant, expansion: too-many-bones-splice-dice-2020 }
+    - { id: build-a-tyrant, name: Build-a-Tyrant, expansion: too-many-bones-splice-dice-2020 }
+  difficulty:
+    - id: adventurer
+      name: Adventurer
+      difficulty: 0
+      description: Recommended for a first adventure. Each Gearloc starts with +2 HP and 1 Training Point, and keeps the dice in its Locked slots when knocked out.
+    - id: heroic
+      name: Heroic
+      difficulty: 1
+      description: Each Gearloc starts with +1 HP and 1 Training Point.
+    - id: legendary
+      name: Legendary
+      difficulty: 2
+      description: No starting bonus.
+
+steps:
+  - id: gearlocs
+    title: Gearlocs
+    text: >
+      Each player picks a Gearloc (a solo player may lead one or two). Each Gearloc takes its mat, its chip with its
+      starting Health chips under it, its Initiative die, its Stat dice, its reference sheet and its 16 Skill dice
+      in a tray. Put the Skill dice of the skills marked as starting skills on the reference sheet onto the mat.
+    choose: { pool: gearlocs, perPlayer: 1, maxPerPlayer: 2 }
+  - id: pack-gearlocs
+    title: Gearlocs from packs
+    text: >
+      A Gearloc from a pack may bring its own components (companions, decks, boards, counters): set them up as its
+      reference sheet explains.
+    when:
+      expansion:
+        - too-many-bones-nugget-2017
+        - too-many-bones-tink-2017
+        - too-many-bones-ghillie-2017
+        - too-many-bones-gasket-2018
+        - too-many-bones-dart-2020
+        - too-many-bones-lab-rats-2020
+        - too-many-bones-riffle-2022
+        - too-many-bones-polaris-2023
+        - too-many-bones-static-2023
+        - too-many-bones-carcass-2023
+        - too-many-bones-trover-2026
+  - id: lab-rats
+    title: Lab Rats
+    text: Choose 2 of the 4 rats to start the adventure; set the other 2 aside. Only one rat is active at a time.
+    when: { picked: { gearlocs: [lab-rats] } }
+  - id: carcass
+    title: Carcass
+    text: Take the Gross Food card out of the Recipe deck, shuffle the deck and lay Gross Food face up next to the Battle Mat.
+    when: { picked: { gearlocs: [carcass] } }
+  - id: tyrant-mode
+    title: Build-a-Tyrant
+    text: Play the Build-a-Tyrant mode of Splice & Dice instead of facing a chosen Tyrant.
+    choose: { pool: tyrant-mode, count: 1 }
+    when: { expansion: too-many-bones-splice-dice-2020 }
+  - id: battle-mat
+    title: Battle Mat
+    text: Unroll the Battle Mat in the middle of the table.
+  - id: tyrant
+    title: Tyrant
+    text: >
+      Choose a Tyrant (or draw one at random; you may look at both sides of its card). Put its card, chip and
+      Tyrant die to the left of the mat. The card gives the number of days you have, the Progress Points needed
+      before you can face it, and the 3 Baddie types of the adventure.
+  - id: splice-dice-baddies
+    title: Splice & Dice Baddies
+    text: >
+      Splice & Dice adds 5 Tyrants (Amanight, Locgear and Blobulous play with the base game; Oxide and Leech need
+      Undertow; Amanight and Locgear come with an extra set-up card). Once the Tyrant is chosen, add to the Active
+      Stacks every Dual-Type Baddie sharing at least one type with it.
+    when: { expansion: too-many-bones-splice-dice-2020, picked: { tyrant-mode: [chosen-tyrant] } }
+  - id: trover
+    title: Trover
+    text: >
+      Put the Heat-up peg on the leftmost space of its track and the Theory chip at 0 in Trover's Prep Area. Put
+      the Tyrant dice you own but do not use in this adventure into Trover's bag.
+    when: { picked: { gearlocs: [trover] } }
+  - id: day-counter
+    title: Day Counter
+    text: Put the Day Counter card under the Tyrant card, with its chip on day 1.
+  - id: daelore-encounters
+    title: 40 Days in Daelore
+    text: Add the 40 Days in Daelore General and Solo Encounters to the matching base decks before building the Encounter deck.
+    when: { expansion: too-many-bones-40-days-in-daelore-2018 }
+  - id: encounters-solo
+    title: Encounter deck
+    text: >
+      Set aside the Tyrant Encounters (blue) of your Tyrant. Shuffle the **Solo** Encounter deck and draw as many
+      cards as the Tyrant's number of days minus 3. Shuffle them with the Tyrant Encounters and stack them story
+      side up. Put Special Encounters 003, 002 then 001 on top (001 first), and the Cover card on top if you want.
+      The other cards go back in the box.
+    when: { pickCount: { gearlocs: { max: 1 } } }
+  - id: encounters-general
+    title: Encounter deck
+    text: >
+      Set aside the Tyrant Encounters (blue) of your Tyrant. Shuffle the **General** Encounter deck and draw as many
+      cards as the Tyrant's number of days minus 3. Shuffle them with the Tyrant Encounters and stack them story
+      side up. Put Special Encounters 003, 002 then 001 on top (001 first), and the Cover card on top if you want.
+      The other cards go back in the box.
+    when: { pickCount: { gearlocs: { min: 2 } } }
+  - id: loot
+    title: Loot
+    text: Shuffle the Loot and the Trove Loot decks separately and put them chest side up to the right of the mat, with the 4 Lockpicking dice.
+  - id: baddies
+    title: Baddies
+    text: >
+      Take only the Baddie chips of the 3 types shown on the Tyrant card. Shuffle each tier (1 Pt, 5 Pt, 20 Pt)
+      face down into its own Active Stack above the mat. The other Baddies stay in the box.
+  - id: party-leader
+    title: Party Leader
+    text: Choose a Party Leader, who breaks ties for the party.
+  - id: difficulty
+    title: Difficulty
+    text: Choose the difficulty of the adventure and apply its starting bonus to every Gearloc.
+    choose: { pool: difficulty, count: 1 }
+  - id: dice-pools
+    title: Dice and chips
+    text: >
+      Put the Attack, Defense and Effect dice and the orange D6 below the mat; the Lane markers, the 4 Baddie
+      Initiative dice and the Health chips above it. Set the Round counter die to R1 at the top of the Initiative
+      meter. Keep the Gearloc Adventuring Reference Guide and the Baddie Skills Reference at hand.

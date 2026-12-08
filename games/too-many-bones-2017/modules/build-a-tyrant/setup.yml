@@ -1,0 +1,29 @@
+steps:
+  - id: bat-no-tyrant
+    title: No Tyrant
+    after: tyrant
+    text: >
+      Skip the Tyrant step: you build your own Tyrant during the adventure. Put the Day Counter card and chip on
+      day 1 to the left of the Battle Mat.
+  - id: bat-length
+    title: Length of the adventure
+    after: tyrant
+    text: >
+      Choose 8, 10 or 12 days: you will need 6, 8 or 10 Progress Points. Build the Encounter deck with 2, 3 or 3
+      General (or Solo) Encounters and 4, 5 or 7 Build-a-Tyrant Tyrant Encounters, shuffled together, with Special
+      Encounters 001 to 003 on top as usual.
+  - id: bat-lab
+    title: Lab
+    after: tyrant
+    text: >
+      Put the Lab Mat and the Tyrant Mat to the right of the Battle Mat. Pegs: Extra Baddies at the top, Attack Form
+      and Preferred Target on their leftmost space, Days/Progress on the chosen length (the Day and Progress tracks
+      of the Lab Mat are not used). Put the Spliced Tyrant chip on both mats, the Stat dice and Spliced Tyrant dice
+      beside them, and every Lab die in the draw bag in front of the Party Leader.
+  - id: bat-initial-splice
+    title: Initial Splice
+    after: tyrant
+    text: >
+      Reveal 2 random 1 Pt and 2 random 5 Pt Baddies **new in Splice & Dice**. The Tyrant's Health, Attack, Defense
+      and Initiative are the highest of each among them; peg every Baddie type they show. Those types give the
+      Baddies of the adventure (the Baddies step uses them).

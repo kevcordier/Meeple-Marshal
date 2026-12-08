@@ -1,0 +1,26 @@
+steps:
+  bat-no-tyrant:
+    title: Pas de Tyran
+    text: >
+      Sautez l'étape du Tyran : vous construisez votre propre Tyran pendant l'aventure. Placez la carte Compteur
+      de jours et son jeton sur le jour 1, à gauche du Plateau de bataille.
+  bat-length:
+    title: Durée de l'aventure
+    text: >
+      Choisissez 8, 10 ou 12 jours : il vous faudra 6, 8 ou 10 Points de Progression. Constituez le deck de
+      Rencontres avec 2, 3 ou 3 Rencontres générales (ou solo) et 4, 5 ou 7 Rencontres de Tyran Build-a-Tyrant,
+      mélangées ensemble, avec les Rencontres spéciales 001 à 003 sur le dessus comme d'habitude.
+  bat-lab:
+    title: Laboratoire
+    text: >
+      Placez le Plateau de laboratoire et le Plateau de Tyran à droite du Plateau de bataille. Pions : Baddies
+      supplémentaires en haut, Forme d'attaque et Cible préférée sur leur case la plus à gauche, Jours/Progression
+      sur la durée choisie (les pistes de Jour et de Progression du Plateau de laboratoire ne servent pas). Placez
+      le jeton Tyran assemblé sur les deux plateaux, les dés de Caractéristiques et les dés de Tyran assemblé à
+      côté, et tous les dés de laboratoire dans le sac de pioche devant le Chef de groupe.
+  bat-initial-splice:
+    title: Assemblage initial
+    text: >
+      Révélez 2 Baddies de 1 pt et 2 Baddies de 5 pts au hasard **nouveaux dans Splice & Dice**. La Santé, l'Attaque,
+      la Défense et l'Initiative du Tyran sont les plus hautes de chacune parmi eux ; marquez chaque type de Baddie
+      qu'ils montrent. Ces types déterminent les Baddies de l'aventure (l'étape Baddies les utilise).

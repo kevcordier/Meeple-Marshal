@@ -1,0 +1,232 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+name: Too Many Bones
+description: >
+  Una aventura cooperativa de construcción de dados: un grupo de Gearlocs recorre Daelore, día tras día, afrontando
+  encuentros narrativos y batallas contra montones de fichas de Baddies, entrenando sus dados de habilidad y
+  reuniendo botín hasta ser lo bastante fuertes para derrotar al Tirano antes de que se acabe el tiempo.
+  De Josh J. Carlson y Adam Carlson, publicado por Chip Theory Games, 2017.
+expansions:
+  too-many-bones-nugget-2017: "Too Many Bones: Nugget"
+  too-many-bones-tink-2017: "Too Many Bones: Tink"
+  too-many-bones-ghillie-2017: "Too Many Bones: Ghillie"
+  too-many-bones-gasket-2018: "Too Many Bones: Gasket"
+  too-many-bones-40-days-in-daelore-2018: "Too Many Bones: 40 Days in Daelore"
+  too-many-bones-age-of-tyranny-2018: "Too Many Bones: Age of Tyranny"
+  too-many-bones-dart-2020: "Too Many Bones: Dart"
+  too-many-bones-lab-rats-2020: "Too Many Bones: Lab Rats"
+  too-many-bones-splice-dice-2020: "Too Many Bones: Splice & Dice"
+  too-many-bones-riffle-2022: "Too Many Bones: Riffle"
+  too-many-bones-polaris-2023: "Too Many Bones: Polaris"
+  too-many-bones-static-2023: "Too Many Bones: Static"
+  too-many-bones-carcass-2023: "Too Many Bones: Carcass"
+  too-many-bones-trover-2026: "Too Many Bones: Trover"
+setup:
+  pools:
+    tyrant-mode:
+      chosen-tyrant:
+        name: Tirano elegido
+      build-a-tyrant:
+        name: Build-a-Tyrant
+    difficulty:
+      adventurer:
+        name: Aventurero
+        description: "Recomendado para una primera aventura. Cada Gearloc empieza con +2 PV y 1 Punto de Entrenamiento, y conserva los dados de sus ranuras Bloqueadas al ser noqueado."
+      heroic:
+        name: Heroico
+        description: "Cada Gearloc empieza con +1 PV y 1 Punto de Entrenamiento."
+      legendary:
+        name: Legendario
+        description: "Sin bonificación inicial."
+  steps:
+    gearlocs:
+      title: Gearlocs
+      text: >
+        Cada jugador elige un Gearloc (un jugador en solitario puede dirigir uno o dos). Cada Gearloc toma su tablero,
+        su ficha con sus fichas de Salud iniciales debajo, su dado de Iniciativa, sus dados de Atributo, su hoja de
+        referencia y sus 16 dados de Habilidad en una bandeja. Coloca en el tablero los dados de Habilidad de las
+        habilidades marcadas como iniciales en la hoja de referencia.
+    pack-gearlocs:
+      title: Gearlocs de las cajas de personaje
+      text: >
+        Un Gearloc de una caja de personaje puede aportar sus propios componentes (compañeros, mazos, tableros,
+        contadores): prepáralos como explica su hoja de referencia.
+    lab-rats:
+      title: Lab Rats
+      text: Elige 2 de las 4 ratas para empezar la aventura; aparta las otras 2. Solo una rata está activa a la vez.
+    carcass:
+      title: Carcass
+      text: Saca la carta Gross Food del mazo de Recetas, baraja el mazo y coloca Gross Food boca arriba junto al Tapete de Batalla.
+    tyrant-mode:
+      title: Build-a-Tyrant
+      text: Juega el modo Build-a-Tyrant de Splice & Dice en lugar de enfrentarte a un Tirano elegido.
+    battle-mat:
+      title: Tapete de Batalla
+      text: Despliega el Tapete de Batalla en el centro de la mesa.
+    tyrant:
+      title: Tirano
+      text: >
+        Elige un Tirano (o saca uno al azar; puedes mirar las dos caras de su carta). Coloca su carta, su ficha y su
+        dado de Tirano a la izquierda del tapete. La carta indica el número de días que tenéis, los Puntos de
+        Progreso necesarios para poder enfrentarte a él y los 3 tipos de Baddies de la aventura.
+    splice-dice-baddies:
+      title: Baddies de Splice & Dice
+      text: >
+        Splice & Dice añade 5 Tiranos (Amanight, Locgear y Blobulous se juegan con el juego base; Oxide y Leech
+        necesitan Undertow; Amanight y Locgear incluyen una carta de preparación adicional). Una vez elegido el Tirano,
+        añade a las Pilas Activas todos los Baddies de doble tipo que compartan al menos un tipo con él.
+    trover:
+      title: Trover
+      text: >
+        Coloca el peg de Calentamiento en la casilla más a la izquierda de su track y la ficha de Teoría en 0 en el
+        Área de Preparación de Trover. Mete en la bolsa de Trover los dados de Tirano que tengas pero no uses en esta
+        aventura.
+    day-counter:
+      title: Contador de días
+      text: Coloca la carta de Contador de días bajo la carta del Tirano, con su ficha en el día 1.
+    daelore-encounters:
+      title: 40 Days in Daelore
+      text: Añade los Encuentros Generales y en Solitario de 40 Days in Daelore a los mazos base correspondientes antes de formar el mazo de Encuentros.
+    encounters-solo:
+      title: Mazo de Encuentros
+      text: >
+        Aparta los Encuentros de Tirano (azules) de tu Tirano. Baraja el mazo de Encuentros en **Solitario** y roba
+        tantas cartas como el número de días del Tirano menos 3. Barájalas con los Encuentros de Tirano y apílalas con
+        la cara de la historia hacia arriba. Coloca encima los Encuentros Especiales 003, 002 y luego 001 (el 001
+        primero) y, si quieres, la carta Cover encima de todo. Las demás cartas vuelven a la caja.
+    encounters-general:
+      title: Mazo de Encuentros
+      text: >
+        Aparta los Encuentros de Tirano (azules) de tu Tirano. Baraja el mazo de Encuentros **Generales** y roba
+        tantas cartas como el número de días del Tirano menos 3. Barájalas con los Encuentros de Tirano y apílalas con
+        la cara de la historia hacia arriba. Coloca encima los Encuentros Especiales 003, 002 y luego 001 (el 001
+        primero) y, si quieres, la carta Cover encima de todo. Las demás cartas vuelven a la caja.
+    loot:
+      title: Botín
+      text: Baraja por separado los mazos de Botín y de Botín del tesoro y colócalos con el cofre hacia arriba a la derecha del tapete, junto con los 4 dados de Ganzúa.
+    baddies:
+      title: Baddies
+      text: >
+        Toma solo las fichas de Baddies de los 3 tipos indicados en la carta del Tirano. Baraja cada nivel (1 Pt,
+        5 Pt, 20 Pt) boca abajo en su propia Pila Activa sobre el tapete. Los demás Baddies se quedan en la caja.
+    party-leader:
+      title: Líder del grupo
+      text: Elegid un Líder del grupo, que decide los empates por el grupo.
+    difficulty:
+      title: Dificultad
+      text: Elegid la dificultad de la aventura y aplicad su bonificación inicial a cada Gearloc.
+    dice-pools:
+      title: Dados y fichas
+      text: >
+        Coloca los dados de Ataque, Defensa y Efecto y el D6 naranja debajo del tapete; los marcadores de Carril, los
+        4 dados de Iniciativa de Baddie y las fichas de Salud encima. Pon el dado contador de Rondas en R1 en la parte
+        superior del medidor de Iniciativa. Ten a mano la Guía de Referencia de Aventura de los Gearlocs y la
+        Referencia de Habilidades de Baddies.
+play:
+  turn:
+    new-day:
+      title: 1. Nuevo día
+      text: Avanza el Contador de días 1 (no el día 1), haya salido bien o no el día anterior.
+    encounter:
+      title: 2. Encuentro
+      text: >
+        Lee la carta de Encuentro superior y elige una de sus opciones: una opción pacífica tiene éxito salvo que la
+        carta diga lo contrario; una batalla tiene éxito si queda al menos un Gearloc en el tapete cuando todos los
+        Baddies han sido derrotados. Cuando tengáis los Puntos de Progreso que pide el Tirano, podéis enfrentaros a él
+        en su lugar.
+    reward:
+      title: 3. Recompensa
+      text: >
+        Solo tras un éxito: toma las recompensas de tu elección y las de las esquinas inferiores de la carta (Progreso
+        a la izquierda; Puntos de Entrenamiento, Botín o Botín del tesoro a la derecha). Desliza la carta bajo la carta
+        del Tirano, con el lado de Progreso visible. Tras un fracaso, descarta la carta y pasa a la Recuperación.
+    recovery:
+      title: 4. Recuperación
+      text: >
+        Intercambiad botín libremente. Cada Gearloc puede hacer 1 intento de ganzúa y luego elige una opción:
+        **Descansar y recuperarse** (curarse hasta la Salud máxima), **Buscar mejor botín** o **Explorar la zona**.
+  actions:
+    battle-queue:
+      title: Cola de Batalla
+      tag: Batalla
+      text: >
+        Puntos de Baddies = día actual × número de Gearlocs, ajustado por la carta. Roba primero los Baddies más
+        altos (12 puntos = 5 + 5 + 1 + 1) y apílalos boca abajo, el más alto encima; los Baddies explorados se quedan
+        boca arriba.
+    battle-setup:
+      title: Preparación de la batalla
+      tag: Batalla
+      text: >
+        Aplica los efectos de "antes de la batalla", forma la Cola de Batalla y coloca Baddies en los carriles 1 a 4
+        (casillas de cuerpo a cuerpo o a distancia) hasta que haya 4 en el tapete. Tira los dados de Iniciativa de los
+        Gearlocs, coloca a los Gearlocs en cualquier carril, pon el contador de Rondas en R1 y aplica los efectos de
+        "inicio de la batalla".
+    initiative:
+      title: Iniciativa
+      tag: Batalla
+      text: >
+        Las unidades actúan de la Iniciativa más alta a la más baja; los empates entre Baddies los gana el carril
+        inferior, los empates con un Gearloc los decide el grupo. Los Gearlocs, Tiranos y Baddies de 20 Pt que llegan
+        tarde entran por arriba; los Baddies de 1 Pt y 5 Pt, por abajo. Como máximo hay 4 Baddies en el tapete: rellena
+        desde la Cola de Batalla al final de cada ronda.
+    gearloc-turn:
+      title: Turno de Gearloc
+      tag: Batalla
+      text: >
+        Activa los dados de Efecto de tu ficha, muévete (1 Destreza por casilla), declara **un** objetivo y luego tira
+        dados de Ataque, Defensa y Habilidad hasta tu Destreza restante. Resuelve en cualquier orden: daño y efectos,
+        dados de Defensa a tus ranuras Activas, Huesos a tu Plan B, como máximo 1 habilidad de Plan B.
+    baddie-turn:
+      title: Turno de Baddie
+      tag: Batalla
+      text: >
+        Aplica sus efectos de inicio de turno, elige su objetivo según su icono de objetivo, muévete hasta 2 casillas
+        hacia el enemigo más cercano si no hay ninguno adyacente (los Baddies a distancia nunca se mueven), luego tira
+        sus dados de Defensa y, si hay un objetivo a alcance, sus dados de Ataque. Su habilidad azul de Plan B se activa
+        una vez si ha sacado al menos tantos Huesos como indica.
+    damage:
+      title: Daño
+      tag: Batalla
+      text: >
+        El daño va primero a los dados de Defensa de las ranuras Activas, luego a la Salud de refuerzo y por último a
+        la Salud. El daño verdadero ignora la Defensa y la Salud de refuerzo. Una unidad tiene como máximo un efecto de
+        cada tipo: uno nuevo sustituye al anterior.
+    fatigue:
+      title: Fatiga (ronda 6+)
+      tag: Batalla
+      text: A partir de la ronda 6, cada unidad pierde 1 de Salud al inicio de cada ronda.
+    backup-plan:
+      title: Plan B
+      tag: Batalla
+      text: >
+        Guarda ordenados hasta 5 Huesos sacados (incluso en otros turnos). Gástalos en una habilidad de Plan B, una vez
+        por turno. Gasta 6 Huesos para girar tu ficha a Innato +1. El Plan B se vacía al final de cada batalla.
+    knocked-out:
+      title: Noqueado
+      tag: Batalla
+      text: >
+        Con 0 de Salud, el Gearloc sale del tapete y pierde sus dados Activos, Bloqueados y de Plan B; conserva su
+        botín. Solo algunas habilidades pueden reanimarlo. Si todo el grupo es noqueado, el día fracasa, pero la
+        aventura continúa.
+    search-loot:
+      title: Buscar mejor botín
+      tag: Recuperación
+      text: >
+        Descarta 1 Botín o Botín del tesoro, tira 6 dados de Ataque, revela 1 Botín por impacto (no por Huesos) y
+        quédate con uno de ellos.
+    scout:
+      title: Explorar la zona
+      tag: Recuperación
+      text: >
+        Tira el D6: 1–3 revela el Baddie de 1 Pt superior, 4–5 hasta uno de 5 Pt, 6 hasta uno de 20 Pt. Déjalo boca
+        arriba en su pila o deslízalo boca abajo al fondo.
+    training:
+      title: Entrenamiento
+      tag: Recompensa
+      text: >
+        Cada Punto de Entrenamiento es 1 intento: Salud (que además cura 1), Destreza y habilidades tienen éxito
+        automáticamente; Ataque y Defensa requieren una tirada de dados, y un punto fallido puede gastarse en otra
+        cosa.
+    lockpicking:
+      title: Ganzúa
+      tag: Recuperación
+      text: Tira los dados de Ganzúa para abrir las 3 cerraduras de un Botín del tesoro (Palanca, Fuerza, Trampa); las cerraduras resueltas siguen resueltas.

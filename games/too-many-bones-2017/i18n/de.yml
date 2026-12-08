@@ -1,0 +1,235 @@
+# Deutsche Übersetzung. Nur Texte, nach IDs der englischen Originaldateien geordnet.
+name: Too Many Bones
+description: >
+  Ein kooperatives Würfelbau-Abenteuer: Eine Gruppe von Gearlocs zieht Tag für Tag durch Daelore, besteht
+  Story-Begegnungen und Kämpfe gegen Stapel von Baddie-Chips, trainiert ihre Fertigkeitswürfel und sammelt Beute,
+  bis sie stark genug ist, den Tyrannen zu besiegen, bevor die Zeit abläuft. Von Josh J. Carlson und Adam Carlson,
+  veröffentlicht bei Chip Theory Games, 2017.
+expansions:
+  too-many-bones-nugget-2017: "Too Many Bones: Nugget"
+  too-many-bones-tink-2017: "Too Many Bones: Tink"
+  too-many-bones-ghillie-2017: "Too Many Bones: Ghillie"
+  too-many-bones-gasket-2018: "Too Many Bones: Gasket"
+  too-many-bones-40-days-in-daelore-2018: "Too Many Bones: 40 Days in Daelore"
+  too-many-bones-age-of-tyranny-2018: "Too Many Bones: Age of Tyranny"
+  too-many-bones-dart-2020: "Too Many Bones: Dart"
+  too-many-bones-lab-rats-2020: "Too Many Bones: Lab Rats"
+  too-many-bones-splice-dice-2020: "Too Many Bones: Splice & Dice"
+  too-many-bones-riffle-2022: "Too Many Bones: Riffle"
+  too-many-bones-polaris-2023: "Too Many Bones: Polaris"
+  too-many-bones-static-2023: "Too Many Bones: Static"
+  too-many-bones-carcass-2023: "Too Many Bones: Carcass"
+  too-many-bones-trover-2026: "Too Many Bones: Trover"
+
+setup:
+  pools:
+    tyrant-mode:
+      chosen-tyrant: { name: Gewählter Tyrann }
+    difficulty:
+      adventurer:
+        name: Abenteurer
+        description: Empfohlen für das erste Abenteuer. Jeder Gearloc startet mit +2 LP und 1 Trainingspunkt und behält die Würfel in seinen Gesperrt-Feldern, wenn er kampfunfähig wird.
+      heroic:
+        name: Heldenhaft
+        description: Jeder Gearloc startet mit +1 LP und 1 Trainingspunkt.
+      legendary:
+        name: Legendär
+        description: Kein Startbonus.
+  steps:
+    gearlocs:
+      title: Gearlocs
+      text: >
+        Jeder Spieler wählt einen Gearloc (ein Solospieler darf einen oder zwei führen). Jeder Gearloc nimmt sein
+        Tableau, seinen Chip mit den Start-Lebenspunkt-Chips darunter, seinen Initiativewürfel, seine
+        Attributwürfel, sein Übersichtsblatt und seine 16 Fertigkeitswürfel in einer Schale. Legt die
+        Fertigkeitswürfel der auf dem Übersichtsblatt als Startfertigkeiten markierten Fertigkeiten auf das Tableau.
+    pack-gearlocs:
+      title: Gearlocs aus Erweiterungspaketen
+      text: >
+        Ein Gearloc aus einem Paket bringt eventuell eigenes Material mit (Gefährten, Decks, Spielpläne, Marker):
+        Baut es so auf, wie sein Übersichtsblatt es erklärt.
+    lab-rats:
+      title: Lab Rats
+      text: Wählt 2 der 4 Ratten für den Start des Abenteuers; legt die anderen 2 beiseite. Es ist immer nur eine Ratte aktiv.
+    carcass:
+      title: Carcass
+      text: Nehmt die Karte Gross Food aus dem Rezeptdeck, mischt das Deck und legt Gross Food offen neben die Kampfmatte.
+    tyrant-mode:
+      title: Build-a-Tyrant
+      text: Spielt den Modus Build-a-Tyrant aus Splice & Dice, statt gegen einen gewählten Tyrannen anzutreten.
+    battle-mat:
+      title: Kampfmatte
+      text: Rollt die Kampfmatte in der Tischmitte aus.
+    tyrant:
+      title: Tyrann
+      text: >
+        Wählt einen Tyrannen (oder zieht zufällig einen; ihr dürft beide Seiten seiner Karte ansehen). Legt seine
+        Karte, seinen Chip und seinen Tyrannenwürfel links neben die Matte. Die Karte nennt die Anzahl der Tage, die
+        ihr habt, die Fortschrittspunkte, die ihr braucht, bevor ihr ihm gegenübertreten könnt, und die 3 Baddie-Typen
+        des Abenteuers.
+    splice-dice-baddies:
+      title: Baddies aus Splice & Dice
+      text: >
+        Splice & Dice bringt 5 Tyrannen (Amanight, Locgear und Blobulous spielen mit dem Grundspiel; Oxide und Leech
+        brauchen Undertow; Amanight und Locgear haben eine zusätzliche Aufbaukarte). Sobald der Tyrann feststeht,
+        legt jeden Baddie mit zwei Typen, der mindestens einen Typ mit ihm teilt, zu den aktiven Stapeln.
+    trover:
+      title: Trover
+      text: >
+        Legt den Aufheiz-Stift auf das äußerste linke Feld seiner Leiste und den Theorie-Chip auf 0 in Trovers
+        Vorbereitungsbereich. Legt die Tyrannenwürfel, die ihr besitzt, aber in diesem Abenteuer nicht verwendet, in
+        Trovers Beutel.
+    day-counter:
+      title: Tageszähler
+      text: Legt die Tageszähler-Karte unter die Tyrannenkarte, mit ihrem Chip auf Tag 1.
+    daelore-encounters:
+      title: 40 Days in Daelore
+      text: Mischt die allgemeinen und die Solo-Begegnungen aus 40 Days in Daelore unter die passenden Grundspiel-Decks, bevor ihr das Begegnungsdeck zusammenstellt.
+    encounters-solo:
+      title: Begegnungsdeck
+      text: >
+        Legt die Tyrannen-Begegnungen (blau) eures Tyrannen beiseite. Mischt das **Solo**-Begegnungsdeck und zieht so
+        viele Karten, wie die Tageszahl des Tyrannen minus 3 beträgt. Mischt sie mit den Tyrannen-Begegnungen und
+        stapelt sie mit der Story-Seite nach oben. Legt die Spezialbegegnungen 003, 002 und dann 001 obenauf (001
+        zuerst), und, wenn ihr wollt, die Abdeckkarte ganz oben. Die übrigen Karten kommen zurück in die Schachtel.
+    encounters-general:
+      title: Begegnungsdeck
+      text: >
+        Legt die Tyrannen-Begegnungen (blau) eures Tyrannen beiseite. Mischt das **allgemeine** Begegnungsdeck und
+        zieht so viele Karten, wie die Tageszahl des Tyrannen minus 3 beträgt. Mischt sie mit den
+        Tyrannen-Begegnungen und stapelt sie mit der Story-Seite nach oben. Legt die Spezialbegegnungen 003, 002 und
+        dann 001 obenauf (001 zuerst), und, wenn ihr wollt, die Abdeckkarte ganz oben. Die übrigen Karten kommen
+        zurück in die Schachtel.
+    loot:
+      title: Beute
+      text: Mischt das Beute- und das Schatzbeute-Deck getrennt und legt sie mit der Truhenseite nach oben rechts neben die Matte, zusammen mit den 4 Dietrichwürfeln.
+    baddies:
+      title: Baddies
+      text: >
+        Nehmt nur die Baddie-Chips der 3 Typen, die auf der Tyrannenkarte stehen. Mischt jede Stufe (1 Pkt, 5 Pkt,
+        20 Pkt) verdeckt zu einem eigenen aktiven Stapel oberhalb der Matte. Die anderen Baddies bleiben in der
+        Schachtel.
+    party-leader:
+      title: Gruppenanführer
+      text: Bestimmt einen Gruppenanführer, der bei Gleichstand für die Gruppe entscheidet.
+    difficulty:
+      title: Schwierigkeitsgrad
+      text: Wählt den Schwierigkeitsgrad des Abenteuers und wendet seinen Startbonus auf jeden Gearloc an.
+    dice-pools:
+      title: Würfel und Chips
+      text: >
+        Legt die Angriffs-, Verteidigungs- und Effektwürfel und den orangen W6 unterhalb der Matte bereit; die
+        Bahnmarker, die 4 Baddie-Initiativewürfel und die Lebenspunkt-Chips oberhalb. Stellt den Rundenzähler-Würfel
+        auf R1 oben an der Initiativeleiste ein. Haltet den Gearloc-Abenteuer-Leitfaden und die Baddie-Fertigkeiten-Übersicht
+        griffbereit.
+
+play:
+  turn:
+    new-day:
+      title: 1. Neuer Tag
+      text: Rückt den Tageszähler um 1 vor (nicht an Tag 1), egal ob der vorherige Tag ein Erfolg war oder nicht.
+    encounter:
+      title: 2. Begegnung
+      text: >
+        Lest die oberste Begegnungskarte und wählt eine ihrer Möglichkeiten: Eine friedliche Wahl gelingt, sofern die
+        Karte nichts anderes sagt; ein Kampf gelingt, wenn mindestens ein Gearloc noch auf der Matte steht, sobald
+        jeder Baddie besiegt ist. Habt ihr die vom Tyrannen verlangten Fortschrittspunkte, dürft ihr stattdessen
+        gegen den Tyrannen antreten.
+    reward:
+      title: 3. Belohnung
+      text: >
+        Nur nach einem Erfolg: Nehmt die Belohnungen eurer Wahl und die in den unteren Ecken der Karte (Fortschritt
+        links; Trainingspunkte, Beute oder Schatzbeute rechts). Schiebt die Karte mit sichtbarer Fortschrittsseite
+        unter die Tyrannenkarte. Nach einem Misserfolg legt ihr die Karte ab und geht direkt zur Erholung.
+    recovery:
+      title: 4. Erholung
+      text: >
+        Tauscht Beute frei untereinander. Jeder Gearloc darf 1 Dietrichversuch machen und wählt dann eine Option:
+        **Rasten und erholen** (auf volle Lebenspunkte heilen), **Nach besserer Beute suchen** oder **Gegend
+        erkunden**.
+  actions:
+    battle-queue:
+      title: Kampfschlange
+      tag: Kampf
+      text: >
+        Baddie-Punkte = aktueller Tag × Anzahl Gearlocs, angepasst durch die Karte. Zieht zuerst die höchsten Baddies
+        (12 Punkte = 5 + 5 + 1 + 1) und stapelt sie verdeckt, den höchsten oben; erkundete Baddies bleiben offen.
+    battle-setup:
+      title: Kampfaufbau
+      tag: Kampf
+      text: >
+        Wendet „vor dem Kampf“-Effekte an, baut die Kampfschlange auf und setzt dann Baddies auf die Bahnen 1 bis 4
+        (Nahkampf- oder Fernkampffelder), bis 4 auf der Matte stehen. Würfelt die Gearloc-Initiativewürfel, stellt
+        die Gearlocs auf beliebige Bahnen, setzt den Rundenzähler auf R1 und wendet „Kampfbeginn“-Effekte an.
+    initiative:
+      title: Initiative
+      tag: Kampf
+      text: >
+        Die Einheiten handeln von der höchsten zur niedrigsten Initiative; bei Gleichstand zwischen Baddies gewinnt
+        die niedrigere Bahn, bei Gleichstand mit einem Gearloc entscheidet die Gruppe. Später eintreffende Gearlocs,
+        Tyrannen und 20-Pkt-Baddies kommen oben ein; 1-Pkt- und 5-Pkt-Baddies unten. Höchstens 4 Baddies auf der
+        Matte: Füllt am Ende jeder Runde aus der Kampfschlange auf.
+    gearloc-turn:
+      title: Zug eines Gearlocs
+      tag: Kampf
+      text: >
+        Löst die Effektwürfel auf eurem Chip aus, bewegt euch (1 Geschicklichkeit pro Feld), bestimmt **ein** Ziel
+        und würfelt dann Angriffs-, Verteidigungs- und Fertigkeitswürfel bis zu eurer verbleibenden Geschicklichkeit.
+        Handelt in beliebiger Reihenfolge ab: Schaden und Effekte, Verteidigungswürfel in eure Aktiv-Felder, Knochen
+        in euren Notfallplan, höchstens 1 Notfallplan-Fertigkeit.
+    baddie-turn:
+      title: Zug eines Baddies
+      tag: Kampf
+      text: >
+        Wendet seine Effekte zu Zugbeginn an, bestimmt sein Ziel anhand seines Zielsymbols, bewegt es bis zu 2 Felder
+        auf den nächsten Feind zu, falls keiner angrenzt (Fernkampf-Baddies bewegen sich nie), und würfelt dann seine
+        Verteidigungswürfel und, falls ein Ziel in Reichweite ist, seine Angriffswürfel. Seine blaue
+        Notfallplan-Fertigkeit wird einmal ausgelöst, wenn es mindestens so viele Knochen gewürfelt hat wie angegeben.
+    damage:
+      title: Schaden
+      tag: Kampf
+      text: >
+        Schaden geht zuerst in Verteidigungswürfel in Aktiv-Feldern, dann in Verstärkungs-Lebenspunkte, dann in
+        Lebenspunkte. Echter Schaden ignoriert Verteidigung und Verstärkungs-Lebenspunkte. Eine Einheit hat von jedem
+        Effekt höchstens einen: Ein neuer ersetzt den alten.
+    fatigue:
+      title: Erschöpfung (ab Runde 6)
+      tag: Kampf
+      text: Ab Runde 6 verliert jede Einheit zu Beginn jeder Runde 1 Lebenspunkt.
+    backup-plan:
+      title: Notfallplan
+      tag: Kampf
+      text: >
+        Behaltet bis zu 5 gewürfelte Knochen (auch aus anderen Zügen) der Reihe nach. Gebt sie für eine
+        Notfallplan-Fertigkeit aus, einmal pro Zug. Gebt 6 Knochen aus, um euren Chip auf Angeboren +1 zu drehen.
+        Der Notfallplan leert sich am Ende jedes Kampfes.
+    knocked-out:
+      title: Kampfunfähig
+      tag: Kampf
+      text: >
+        Bei 0 Lebenspunkten verlässt der Gearloc die Matte und verliert seine Aktiv-, Gesperrt- und
+        Notfallplan-Würfel; seine Beute behält er. Nur manche Fertigkeiten können ihn wiederbeleben. Ist die ganze
+        Gruppe kampfunfähig, misslingt der Tag, aber das Abenteuer geht weiter.
+    search-loot:
+      title: Nach besserer Beute suchen
+      tag: Erholung
+      text: >
+        Legt 1 Beute oder Schatzbeute ab, würfelt 6 Angriffswürfel, deckt pro Treffer (nicht Knochen) 1 Beute auf
+        und behaltet eine davon.
+    scout:
+      title: Gegend erkunden
+      tag: Erholung
+      text: >
+        Würfelt den W6: 1–3 deckt den obersten 1-Pkt-Baddie auf, 4–5 bis zu einen 5-Pkt-Baddie, 6 bis zu einen
+        20-Pkt-Baddie. Lasst ihn offen auf seinem Stapel liegen oder schiebt ihn verdeckt nach ganz unten.
+    training:
+      title: Training
+      tag: Belohnung
+      text: >
+        Jeder Trainingspunkt ist 1 Versuch: Lebenspunkte (heilt auch 1), Geschicklichkeit und Fertigkeiten gelingen
+        automatisch; Angriff und Verteidigung brauchen einen Würfelwurf, und ein fehlgeschlagener Punkt kann
+        woanders eingesetzt werden.
+    lockpicking:
+      title: Dietrich
+      tag: Erholung
+      text: Würfelt die Dietrichwürfel, um die 3 Schlösser einer Schatzbeute zu öffnen (Hebel, Kraft, Stolperdraht); gelöste Schlösser bleiben gelöst.

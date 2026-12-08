@@ -1,0 +1,7 @@
+/* Rust red and bone parchment, after the box art. Contrast: accent/surface 9.2, accent/white 10.5, muted/surface 7.8. */
+[data-game='too-many-bones-2017'] {
+  --game-accent: #6e2a10;
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f6efe3;
+  --game-font-title: 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+}

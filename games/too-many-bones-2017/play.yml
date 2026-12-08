@@ -1,0 +1,103 @@
+# Each day of the adventure goes through 4 phases; battles are detailed in the actions.
+rotateFirstPlayer: false
+
+turn:
+  - id: new-day
+    title: 1. New day
+    text: Move the Day Counter forward by 1 (not on day 1), whether or not the previous day was a success.
+  - id: encounter
+    title: 2. Encounter
+    text: >
+      Read the top Encounter card and pick one of its choices: a peaceful choice succeeds unless the card says
+      otherwise; a battle succeeds if at least one Gearloc is still on the mat when every Baddie is defeated.
+      Once you have the Progress Points the Tyrant asks for, you may face the Tyrant instead.
+  - id: reward
+    title: 3. Reward
+    text: >
+      Only after a success: take the rewards of your choice and those in the bottom corners of the card
+      (Progress on the left; Training Points, Loot or Trove Loot on the right). Slide the card under the Tyrant
+      card, Progress side showing. After a failure, discard the card and skip to Recovery.
+  - id: recovery
+    title: 4. Recovery
+    text: >
+      Trade loot freely. Each Gearloc may make 1 lockpicking attempt, then picks one option: **Rest and recover**
+      (heal to full Health), **Search for better loot** or **Scout the area**.
+
+actions:
+  - id: battle-queue
+    title: Battle Queue
+    tag: Battle
+    text: >
+      Baddie Points = current day × number of Gearlocs, adjusted by the card. Draw the highest Baddies first
+      (12 points = 5 + 5 + 1 + 1) and stack them face down, highest on top; scouted Baddies stay face up.
+  - id: battle-setup
+    title: Battle set-up
+    tag: Battle
+    text: >
+      Apply "before battle" effects, build the Battle Queue, then put Baddies into lanes 1 to 4 (melee or ranged
+      slots) until 4 are on the mat. Roll the Gearloc Initiative dice, place the Gearlocs in any lane, set the
+      Round counter to R1 and apply "start of battle" effects.
+  - id: initiative
+    title: Initiative
+    tag: Battle
+    text: >
+      Units act from the highest Initiative to the lowest; Baddie ties go to the lower lane, ties with a Gearloc are
+      chosen by the party. Late Gearlocs, Tyrants and 20 Pt Baddies enter at the top; 1 Pt and 5 Pt Baddies at the
+      bottom. At most 4 Baddies on the mat: refill from the Battle Queue at the end of each round.
+  - id: gearloc-turn
+    title: Gearloc turn
+    tag: Battle
+    text: >
+      Trigger the Effect dice on your chip, move (1 Dexterity per space), declare **one** target, then roll Attack,
+      Defense and Skill dice up to your remaining Dexterity. Resolve in any order: damage and effects, Defense
+      dice to your Active slots, Bones to your Backup Plan, at most 1 Backup Plan skill.
+  - id: baddie-turn
+    title: Baddie turn
+    tag: Battle
+    text: >
+      Apply its start-of-turn effects, pick its target by its target icon, move up to 2 spaces towards the closest
+      enemy if none is adjacent (ranged Baddies never move), then roll its Defense dice and, if a target is in
+      range, its Attack dice. Its blue Backup Plan skill triggers once if it rolled at least as many Bones as shown.
+  - id: damage
+    title: Damage
+    tag: Battle
+    text: >
+      Damage first goes into Defense dice in Active slots, then Buff Health, then Health. True damage ignores
+      Defense and Buff Health. A unit has at most one of each effect: a new one replaces the old one.
+  - id: fatigue
+    title: Fatigue (round 6+)
+    tag: Battle
+    text: From round 6, every unit loses 1 Health at the start of each round.
+  - id: backup-plan
+    title: Backup Plan
+    tag: Battle
+    text: >
+      Keep up to 5 rolled Bones (even from other turns) in order. Spend them on a Backup Plan skill, once per turn.
+      Spend 6 Bones to flip your chip to Innate +1. The Backup Plan empties at the end of each battle.
+  - id: knocked-out
+    title: Knocked out
+    tag: Battle
+    text: >
+      At 0 Health, the Gearloc leaves the mat and loses its Active, Locked and Backup Plan dice; it keeps its
+      loot. Only some skills can revive it. If the whole party is knocked out, the day fails, but the adventure goes on.
+  - id: search-loot
+    title: Search for better loot
+    tag: Recovery
+    text: >
+      Discard 1 Loot or Trove Loot, roll 6 Attack dice, reveal 1 Loot per hit (not Bones) and keep one of them.
+  - id: scout
+    title: Scout the area
+    tag: Recovery
+    text: >
+      Roll the D6: 1–3 reveals the top 1 Pt Baddie, 4–5 up to a 5 Pt, 6 up to a 20 Pt. Leave it face up on its
+      stack or slide it face down to the bottom.
+  - id: training
+    title: Training
+    tag: Reward
+    text: >
+      Each Training Point is 1 attempt: Health (also heals 1), Dexterity and skills succeed automatically; Attack
+      and Defense need a dice roll, and a failed point can go elsewhere.
+  - id: lockpicking
+    title: Lockpicking
+    tag: Recovery
+    text: Roll the Lockpicking dice to open the 3 locks of a Trove Loot (Lever, Force, Trip); solved locks stay solved.

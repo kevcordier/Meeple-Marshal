@@ -1,0 +1,27 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+steps:
+  bat-no-tyrant:
+    title: Sin Tirano
+    text: >
+      Omite el paso del Tirano: construirás tu propio Tirano durante la aventura. Coloca la carta de Contador de días
+      y su ficha en el día 1 a la izquierda del Tapete de Batalla.
+  bat-length:
+    title: Duración de la aventura
+    text: >
+      Elige 8, 10 o 12 días: necesitarás 6, 8 o 10 Puntos de Progreso. Forma el mazo de Encuentros con 2, 3 o 3
+      Encuentros Generales (o en Solitario) y 4, 5 o 7 Encuentros de Tirano de Build-a-Tyrant, barajados juntos, con
+      los Encuentros Especiales 001 a 003 encima como de costumbre.
+  bat-lab:
+    title: Laboratorio
+    text: >
+      Coloca el Tapete de Laboratorio y el Tapete de Tirano a la derecha del Tapete de Batalla. Pegs: Baddies extra
+      arriba, Forma de Ataque y Objetivo preferido en su casilla más a la izquierda, Días/Progreso en la duración
+      elegida (los tracks de Día y Progreso del Tapete de Laboratorio no se usan). Pon la ficha de Tirano Empalmado en
+      ambos tapetes, los dados de Atributo y los dados de Tirano Empalmado junto a ellos, y todos los dados de
+      Laboratorio en la bolsa de sorteo delante del Líder del grupo.
+  bat-initial-splice:
+    title: Empalme inicial
+    text: >
+      Revela 2 Baddies de 1 Pt y 2 de 5 Pt al azar **nuevos en Splice & Dice**. La Salud, el Ataque, la Defensa y la
+      Iniciativa del Tirano son los más altos de cada uno entre ellos; marca con un peg cada tipo de Baddie que
+      muestren. Esos tipos determinan los Baddies de la aventura (el paso de Baddies los usa).

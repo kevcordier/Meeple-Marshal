@@ -1,0 +1,236 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: Too Many Bones
+description: >
+  Une aventure coopérative de construction de dés : un groupe de Gearlocs traverse Daelore, jour après jour,
+  affronte des rencontres narratives et des combats contre des piles de jetons Baddies, entraîne ses dés de
+  compétence et amasse du butin jusqu'à être assez fort pour vaincre le Tyran avant la fin du temps imparti.
+  De Josh J. Carlson et Adam Carlson (Chip Theory Games, 2017).
+expansions:
+  too-many-bones-nugget-2017: "Too Many Bones : Nugget"
+  too-many-bones-tink-2017: "Too Many Bones : Tink"
+  too-many-bones-ghillie-2017: "Too Many Bones : Ghillie"
+  too-many-bones-gasket-2018: "Too Many Bones : Gasket"
+  too-many-bones-40-days-in-daelore-2018: "Too Many Bones : 40 Days in Daelore"
+  too-many-bones-age-of-tyranny-2018: "Too Many Bones : Age of Tyranny"
+  too-many-bones-dart-2020: "Too Many Bones : Dart"
+  too-many-bones-lab-rats-2020: "Too Many Bones : Lab Rats"
+  too-many-bones-splice-dice-2020: "Too Many Bones : Splice & Dice"
+  too-many-bones-riffle-2022: "Too Many Bones : Riffle"
+  too-many-bones-polaris-2023: "Too Many Bones : Polaris"
+  too-many-bones-static-2023: "Too Many Bones : Static"
+  too-many-bones-carcass-2023: "Too Many Bones : Carcass"
+  too-many-bones-trover-2026: "Too Many Bones : Trover"
+
+setup:
+  pools:
+    tyrant-mode:
+      chosen-tyrant: { name: Tyran choisi }
+      build-a-tyrant: { name: Build-a-Tyrant }
+    difficulty:
+      adventurer:
+        name: Aventurier
+        description: "Recommandé pour une première aventure. Chaque Gearloc commence avec +2 PV et 1 point d'entraînement, et conserve les dés de ses emplacements Verrouillés quand il est mis KO."
+      heroic:
+        name: Héroïque
+        description: "Chaque Gearloc commence avec +1 PV et 1 point d'entraînement."
+      legendary:
+        name: Légendaire
+        description: "Aucun bonus de départ."
+  steps:
+    gearlocs:
+      title: Gearlocs
+      text: >
+        Chaque joueur choisit un Gearloc (un joueur solo peut en mener un ou deux). Chaque Gearloc prend son plateau,
+        son jeton avec ses jetons de Santé de départ dessous, son dé d'Initiative, ses dés de Caractéristiques,
+        sa fiche de référence et ses 16 dés de Compétence dans un plateau de rangement. Placez sur le plateau les
+        dés de Compétence des compétences marquées comme compétences de départ sur la fiche de référence.
+    pack-gearlocs:
+      title: Gearlocs des packs
+      text: >
+        Un Gearloc issu d'un pack peut apporter son propre matériel (compagnons, decks, plateaux, marqueurs) :
+        mettez-le en place comme l'explique sa fiche de référence.
+    lab-rats:
+      title: Lab Rats
+      text: "Choisissez 2 des 4 rats pour commencer l'aventure ; mettez les 2 autres de côté. Un seul rat est actif à la fois."
+    carcass:
+      title: Carcass
+      text: "Retirez la carte Gross Food du deck Recette, mélangez le deck et posez Gross Food face visible à côté du Plateau de bataille."
+    tyrant-mode:
+      title: Build-a-Tyrant
+      text: "Jouez le mode Build-a-Tyrant de Splice & Dice au lieu d'affronter un Tyran choisi."
+    battle-mat:
+      title: Plateau de bataille
+      text: "Déroulez le Plateau de bataille au milieu de la table."
+    tyrant:
+      title: Tyran
+      text: >
+        Choisissez un Tyran (ou piochez-en un au hasard ; vous pouvez regarder les deux faces de sa carte). Placez
+        sa carte, son jeton et son dé de Tyran à gauche du plateau. La carte indique le nombre de jours dont vous
+        disposez, les Points de Progression nécessaires avant de pouvoir l'affronter, et les 3 types de Baddies
+        de l'aventure.
+    splice-dice-baddies:
+      title: Baddies de Splice & Dice
+      text: >
+        Splice & Dice ajoute 5 Tyrans (Amanight, Locgear et Blobulous se jouent avec le jeu de base ; Oxide et Leech
+        nécessitent Undertow ; Amanight et Locgear viennent avec une carte de mise en place supplémentaire). Une fois
+        le Tyran choisi, ajoutez aux Piles actives tous les Baddies à double type partageant au moins un type avec lui.
+    trover:
+      title: Trover
+      text: >
+        Placez le pion de Chauffe sur la case la plus à gauche de sa piste et le jeton Théorie à 0 dans la zone de
+        préparation de Trover. Mettez dans le sac de Trover les dés de Tyran que vous possédez mais n'utilisez pas
+        dans cette aventure.
+    day-counter:
+      title: Compteur de jours
+      text: "Placez la carte Compteur de jours sous la carte du Tyran, son jeton sur le jour 1."
+    daelore-encounters:
+      title: 40 Days in Daelore
+      text: "Ajoutez les Rencontres générales et solo de 40 Days in Daelore aux decks de base correspondants avant de constituer le deck de Rencontres."
+    encounters-solo:
+      title: Deck de Rencontres
+      text: >
+        Mettez de côté les Rencontres de Tyran (bleues) de votre Tyran. Mélangez le deck de Rencontres **solo** et
+        piochez autant de cartes que le nombre de jours du Tyran moins 3. Mélangez-les avec les Rencontres de Tyran
+        et empilez-les côté récit visible. Placez les Rencontres spéciales 003, 002 puis 001 sur le dessus (001 en
+        premier), et la carte Couverture par-dessus si vous le souhaitez. Les autres cartes retournent dans la boîte.
+    encounters-general:
+      title: Deck de Rencontres
+      text: >
+        Mettez de côté les Rencontres de Tyran (bleues) de votre Tyran. Mélangez le deck de Rencontres **générales** et
+        piochez autant de cartes que le nombre de jours du Tyran moins 3. Mélangez-les avec les Rencontres de Tyran
+        et empilez-les côté récit visible. Placez les Rencontres spéciales 003, 002 puis 001 sur le dessus (001 en
+        premier), et la carte Couverture par-dessus si vous le souhaitez. Les autres cartes retournent dans la boîte.
+    loot:
+      title: Butin
+      text: "Mélangez séparément les decks de Butin et de Butin de trésor et posez-les côté coffre visible à droite du plateau, avec les 4 dés de Crochetage."
+    baddies:
+      title: Baddies
+      text: >
+        Prenez uniquement les jetons Baddies des 3 types indiqués sur la carte du Tyran. Mélangez chaque niveau
+        (1 pt, 5 pts, 20 pts) face cachée dans sa propre Pile active au-dessus du plateau. Les autres Baddies
+        restent dans la boîte.
+    party-leader:
+      title: Chef de groupe
+      text: "Choisissez un Chef de groupe, qui départage les égalités pour le groupe."
+    difficulty:
+      title: Difficulté
+      text: "Choisissez la difficulté de l'aventure et appliquez son bonus de départ à chaque Gearloc."
+    dice-pools:
+      title: Dés et jetons
+      text: >
+        Placez les dés d'Attaque, de Défense et d'Effet et le D6 orange sous le plateau ; les marqueurs de Couloir,
+        les 4 dés d'Initiative des Baddies et les jetons de Santé au-dessus. Réglez le dé compteur de Round sur R1
+        en haut de la jauge d'Initiative. Gardez à portée de main le Guide de référence d'aventure des Gearlocs et
+        la Référence des compétences des Baddies.
+
+play:
+  turn:
+    new-day:
+      title: 1. Nouveau jour
+      text: "Avancez le Compteur de jours de 1 (pas au jour 1), que le jour précédent ait été une réussite ou non."
+    encounter:
+      title: 2. Rencontre
+      text: >
+        Lisez la Rencontre au sommet du deck et choisissez l'une de ses options : un choix pacifique réussit sauf
+        indication contraire de la carte ; un combat réussit si au moins un Gearloc est encore sur le plateau quand
+        tous les Baddies sont vaincus. Une fois que vous avez les Points de Progression demandés par le Tyran, vous
+        pouvez l'affronter à la place.
+    reward:
+      title: 3. Récompense
+      text: >
+        Seulement après une réussite : prenez les récompenses de votre choix et celles des coins inférieurs de la
+        carte (Progression à gauche ; points d'entraînement, Butin ou Butin de trésor à droite). Glissez la carte
+        sous la carte du Tyran, côté Progression visible. Après un échec, défaussez la carte et passez directement
+        à la Récupération.
+    recovery:
+      title: 4. Récupération
+      text: >
+        Échangez librement le butin. Chaque Gearloc peut tenter 1 crochetage, puis choisit une option : **Se reposer
+        et récupérer** (soin complet), **Chercher un meilleur butin** ou **Explorer les environs**.
+  actions:
+    battle-queue:
+      title: File de bataille
+      tag: Combat
+      text: >
+        Points de Baddies = jour actuel × nombre de Gearlocs, modifié par la carte. Piochez d'abord les plus gros
+        Baddies (12 points = 5 + 5 + 1 + 1) et empilez-les face cachée, le plus gros dessus ; les Baddies repérés
+        restent face visible.
+    battle-setup:
+      title: Mise en place du combat
+      tag: Combat
+      text: >
+        Appliquez les effets « avant le combat », constituez la File de bataille, puis placez des Baddies dans les
+        couloirs 1 à 4 (emplacements de mêlée ou à distance) jusqu'à en avoir 4 sur le plateau. Lancez les dés
+        d'Initiative des Gearlocs, placez les Gearlocs dans le couloir de votre choix, réglez le compteur de Round
+        sur R1 et appliquez les effets « début du combat ».
+    initiative:
+      title: Initiative
+      tag: Combat
+      text: >
+        Les unités agissent de l'Initiative la plus haute à la plus basse ; les égalités entre Baddies vont au couloir
+        le plus bas, celles avec un Gearloc sont tranchées par le groupe. Les Gearlocs tardifs, les Tyrans et les
+        Baddies de 20 pts entrent en haut ; les Baddies de 1 pt et de 5 pts en bas. Au plus 4 Baddies sur le plateau :
+        complétez depuis la File de bataille à la fin de chaque round.
+    gearloc-turn:
+      title: Tour d'un Gearloc
+      tag: Combat
+      text: >
+        Déclenchez les dés d'Effet de votre jeton, déplacez-vous (1 Dextérité par case), déclarez **une** cible, puis
+        lancez des dés d'Attaque, de Défense et de Compétence dans la limite de votre Dextérité restante. Résolvez
+        dans l'ordre de votre choix : dégâts et effets, dés de Défense dans vos emplacements Actifs, Os dans votre
+        Plan de secours, au plus 1 compétence de Plan de secours.
+    baddie-turn:
+      title: Tour d'un Baddie
+      tag: Combat
+      text: >
+        Appliquez ses effets de début de tour, choisissez sa cible grâce à son icône de cible, déplacez-le de 2 cases
+        maximum vers l'ennemi le plus proche si aucun n'est adjacent (les Baddies à distance ne bougent jamais), puis
+        lancez ses dés de Défense et, si une cible est à portée, ses dés d'Attaque. Sa compétence bleue de Plan de
+        secours se déclenche une fois s'il a obtenu au moins autant d'Os qu'indiqué.
+    damage:
+      title: Dégâts
+      tag: Combat
+      text: >
+        Les dégâts vont d'abord dans les dés de Défense des emplacements Actifs, puis dans la Santé bonus, puis dans
+        la Santé. Les dégâts purs ignorent la Défense et la Santé bonus. Une unité n'a qu'un seul effet de chaque
+        sorte : un nouvel effet remplace l'ancien.
+    fatigue:
+      title: Fatigue (round 6+)
+      tag: Combat
+      text: "À partir du round 6, chaque unité perd 1 Santé au début de chaque round."
+    backup-plan:
+      title: Plan de secours
+      tag: Combat
+      text: >
+        Conservez jusqu'à 5 Os obtenus (même pendant d'autres tours), dans l'ordre. Dépensez-les pour une compétence
+        de Plan de secours, une fois par tour. Dépensez 6 Os pour retourner votre jeton sur Inné +1. Le Plan de
+        secours se vide à la fin de chaque combat.
+    knocked-out:
+      title: KO
+      tag: Combat
+      text: >
+        À 0 Santé, le Gearloc quitte le plateau et perd ses dés Actifs, Verrouillés et de Plan de secours ; il garde
+        son butin. Seules certaines compétences peuvent le ranimer. Si tout le groupe est KO, la journée est un échec,
+        mais l'aventure continue.
+    search-loot:
+      title: Chercher un meilleur butin
+      tag: Récupération
+      text: >
+        Défaussez 1 Butin ou Butin de trésor, lancez 6 dés d'Attaque, révélez 1 Butin par touche (pas les Os) et
+        gardez-en un.
+    scout:
+      title: Explorer les environs
+      tag: Récupération
+      text: >
+        Lancez le D6 : 1–3 révèle le Baddie de 1 pt du dessus, 4–5 un Baddie jusqu'à 5 pts, 6 jusqu'à 20 pts.
+        Laissez-le face visible sur sa pile ou glissez-le face cachée en dessous.
+    training:
+      title: Entraînement
+      tag: Récompense
+      text: >
+        Chaque point d'entraînement est 1 tentative : Santé (soigne aussi 1), Dextérité et compétences réussissent
+        automatiquement ; Attaque et Défense demandent un jet de dés, et un point raté peut être dépensé ailleurs.
+    lockpicking:
+      title: Crochetage
+      tag: Récupération
+      text: "Lancez les dés de Crochetage pour ouvrir les 3 serrures d'un Butin de trésor (Levier, Force, Piège) ; les serrures résolues le restent."
