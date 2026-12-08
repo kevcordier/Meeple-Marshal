@@ -1,0 +1,6 @@
+[data-game='clank-catacombs-2022'] {
+  --game-accent: #0f4249;           /* deep teal stone of the catacombs box */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef4f2;          /* pale ghostly stone */
+  --game-font-title: 'Cinzel', 'Trajan Pro', Georgia, serif;
+}

@@ -1,0 +1,304 @@
+name: "Clank! Katakomben"
+description: >
+  Schleiche dich in die Katakomben der Skelettdrachin Umbrok Vessna, schnapp dir ein Artefakt und kehre in die
+  Krypta zurück, bevor dein Lärm sie weckt. Ein eigenständiges Deckbau-Wettrennen, bei dem das Verlies beim
+  Erkunden Plättchen für Plättchen entsteht: Portale, Wegschreine, Gefangene zu befreien und Geister, die alle
+  heimsuchen. Von Paul Dennen (Dire Wolf, 2022).
+expansions:
+  clank-catacombs-lairs-and-lost-chambers-2024: Monsterbauten und Verlorene Kammern
+  clank-catacombs-underworld-2025: Unterwelt
+setup:
+  steps:
+    clank-board:
+      title: Clank!-Tableau
+      text: >
+        Legt das Clank!-Tableau neben den Spielbereich und stellt den **Drachenmarker** auf das Feld der
+        Wutleiste, das eure Spielerzahl zeigt.
+    tiles:
+      title: Plättchenstapel
+      text: >
+        Sortiert die quadratischen Plättchen nach ihrer Rückseite. Mischt die **Tiefen**-Plättchen (dunkel) zu
+        einem verdeckten Stapel. Mischt die **6 sicheren** Plättchen (lila), legt 2 ungesehen in die Schachtel zurück
+        und legt die anderen **4** oben auf den Stapel: Die ersten vier entdeckten Plättchen sind immer sicher.
+    tiles-lairs:
+      title: Plättchenstapel (Monsterbauten und Verlorene Kammern)
+      text: >
+        Mischt die **10 neuen Tiefen-Plättchen** unter die Tiefen-Plättchen des Grundspiels und die **2 neuen
+        sicheren Plättchen** unter die 6 des Grundspiels. Ohne Unterwelt behaltet ihr zufällig nur **4** sichere
+        Plättchen für den Stapelanfang (der Rest geht ungesehen zurück). Erstes Spiel: Mischt die neuen Plättchen
+        nur in die obere Stapelhälfte.
+    tiles-underworld:
+      title: Plättchenstapel (Unterwelt)
+      text: |
+        1. Mischt die **6 neuen Tiefen-Plättchen** und legt 3 ungesehen in die Schachtel zurück.
+        2. Mischt die Tiefen-Plättchen (mit denen von Monsterbauten und Verlorene Kammern, falls im Spiel), nehmt
+           die obersten **7** ungesehen, mischt die 3 behaltenen Unterwelt-Tiefen-Plättchen darunter und legt diese
+           10 Plättchen oben auf den Stapel zurück.
+        3. Legt nur **3** zufällige sichere Plättchen oben auf (nicht 4); die anderen gehen ungesehen zurück.
+        4. Mischt die normalen **Unterwelt-Plättchen** zu einem separaten verdeckten Stapel daneben.
+    lair-monsters:
+      title: Monsterbau-Monster
+      text: >
+        Legt die **3 Lebenden Statuen**, **Medusa** und die **Sphinx** als Marker in den Vorrat. Jedes kommt in
+        seinen Bau, sobald dieses Plättchen zum ersten Mal gelegt wird.
+    bank:
+      title: Vorrat
+      text: >
+        Füllt den Vorrat mit Gold und Dietrichen (unbegrenzt), den **5 Geisterwürfeln** und dem Drachenbeutel mit
+        den **24 schwarzen Würfeln**. Stapelt die **7 Artefakte** offen nach Wert, 5 oben und 20 unten. Mischt
+        Große Geheimnisse, Kleine Geheimnisse und Gefangene zu drei verdeckten Stapeln. Bestückt das Marktbrett:
+        2 Rucksäcke, 2 Blutamulette, 3 Einbruchsets und 3 Kronen (10 oben, 8 unten).
+    bank-underworld:
+      title: Unterwelt-Vorrat
+      text: >
+        Legt die **Unterwelt-Münzen**, **Harpyien** und **Leiter**-Marker in den Vorrat und mischt die Großen
+        Geheimnisse, Kleinen Geheimnisse und Gefangenen der Unterwelt in ihre Stapel. Verwendet stattdessen das
+        **Unterwelt-Marktbrett**: Gegenstände des Grundspiels und die Flusslampe in der oberen Reihe, die 5
+        Unterwelt-Gegenstände in der unteren Reihe.
+    starting-tile:
+      title: Startplättchen
+      text: >
+        Legt das Startplättchen der Katakomben in die Mitte, mit beliebiger Seite nach oben. Legt die **3
+        Affenidole** in den Affenschrein-Raum und **ein Meisterschaftsplättchen pro Spieler** neben die Krypta.
+    underworld-start:
+      title: Unterwelt-Startplättchen
+      text: |
+        Legt das Unterwelt-Startplättchen abseits der Katakomben aus (für das erste Spiel wird die Vorderseite
+        empfohlen). Darauf kommen: die **Magische Leier**, die **Artefakt-Verstärker** (der 2x-Verstärker oben) mit
+        dem Wächter-Marker, die **3 Wichtel-Gehilfen** (4 oben) und **1 Harpyie**.
+        - **Vorderseite**: zusätzlich ein zufälliger verdeckter Gefangener in seinem Gefängnisraum.
+        - **Rückseite**: Der Affenschrein zieht hierher um, samt den 3 Affenidolen; deckt den Schrein der Katakomben
+          mit dem Ersatzmarker ab.
+    dungeon:
+      title: Vorrat und Verliesauslage
+      text: >
+        Legt den Vorrat aus: den **Goblin** und Stapel mit **Söldner-**, **Erkunden-** und **Geheimbuch**-Karten.
+        Mischt den Verlies-Stapel und legt **6** Karten offen als Verliesauslage aus. Ersetzt jede Karte mit dem
+        Drachenangriff-Symbol und mischt die ersetzten Karten zurück. Führt den **Ankunft**-Text der Karten in der
+        Auslage vor dem ersten Zug aus.
+    dungeon-lairs:
+      title: Karten von Monsterbauten und Verlorene Kammern
+      text: Mischt die **50 neuen Karten** in den Verlies-Stapel, bevor ihr die Auslage austeilt.
+    dungeon-underworld:
+      title: Unterwelt-Karten
+      text: >
+        Legt die Karte **Unterwelt-Wächter** neben den Goblin in den Vorrat, mischt die **50 neuen Karten** in den
+        Verlies-Stapel, bevor ihr die Auslage austeilt, und mischt das **Schicksalsdeck** daneben. Gebt jedem
+        Spieler eine Übersichtskarte (im ersten Spiel: und 1 Unterwelt-Münze).
+    players:
+      title: Spieler
+      text: >
+        Jeder Spieler wählt eine Farbe, nimmt seine **30 Würfel** als Vorrat, stellt seine Figur auf die **Krypta**
+        und nimmt sich **3 Dietriche**. Jeder mischt ein Startdeck aus 10 Karten (6 Einbruch, 2 Stolpern,
+        1 Ausweichen, 1 Hasten) und zieht **5**.
+    first-player:
+      title: Startspieler und Start-Clank!
+      text: >
+        Der Schleichfähigste beginnt (oder bestimmt zufällig). Start-Clank! im Clank!-Bereich: **3** Würfel für den
+        Startspieler, **2** für den zweiten, **1** für den dritten, keiner für den vierten.
+score:
+  categories:
+    artifact:
+      label: Artefakte
+      hint: "Wert der Artefakte, die du besitzt (5 bis 20; Magische Leier 16, Unterwelt-Wächter als Bonusartefakt)"
+    mastery:
+      label: Meisterschaft
+      hint: "1, wenn du durch die Krypta entkommen bist: Meisterschaftsplättchen im Wert von 20"
+    gold:
+      label: Gold
+      hint: "1 Punkt pro Gold (Schatz 2, Großer Schatz 5) und pro Unterwelt-Münze"
+    tokens:
+      label: Marker
+      hint: "Affenidole (5), Drachen-Eier (3), Kelch (7), Katakomben-Karte (5), Marktgegenstände, Krone, Gefangene und andere Geheimnisse"
+    cards:
+      label: Karten
+      hint: "Punkte in der oberen rechten Ecke jeder Karte in deinem Deck, deiner Hand und deinem Ablagestapel, plus Karten, die nach Bedingung punkten"
+    trophies:
+      label: Trophäen
+      hint: "Lebende Statuen, Medusa, Sphinx (je 1) und Trophäenkarten wie Hüter des Hortes"
+    underworld:
+      label: Unterwelt
+      hint: "Bonus des Artefakt-Verstärkers (x2 oder x1,5 deines besten Artefakts, aufgerundet), Wichtel-Gehilfe (sein Wert pro Geheimbuch), Schicksalskarte, Harpyienkarten"
+  tiebreakRule: >
+    Unter den punktgleichen Spielern gewinnt, wer das **wertvollste Artefakt** besitzt. Artefakt-Verstärker zählen
+    hier nicht: Vergleicht die aufgedruckten Werte.
+play:
+  turn:
+    toll:
+      title: Unterwelt-Zoll
+      text: >
+        Beginnst du deinen Zug in der Unterwelt: Zahle **1 Unterwelt-Münze** oder mache **+2 Clank!**, nur wenn du
+        nicht zahlen kannst. In einem Turmraum: +1 Stiefel.
+    play-cards:
+      title: 1. Spiele deine 5 Karten
+      text: >
+        Spiele **jede** Handkarte, in beliebiger Reihenfolge. Fertigkeit, Schwerter und Stiefel addieren sich und
+        können auf Aktionen aufgeteilt werden; was am Zugende übrig ist, verfällt. Führe die folgenden Aktionen so
+        oft aus, wie du sie bezahlen kannst, zwischen den Karten oder am Ende.
+    new-hand:
+      title: 2. Ablegen und nachziehen
+      text: >
+        Lege deinen Spielbereich offen auf deinen Ablagestapel und ziehe **5** neue Karten (leeres Deck: mische
+        deinen Ablagestapel).
+    refill:
+      title: 3. Verliesauslage auffüllen
+      text: >
+        Fülle sie wieder auf **6** Karten auf und führe den **Ankunft**-Text jeder neuen Karte aus. Reichen die
+        Karten nicht zum Auffüllen: Das Spiel endet sofort und alle Spieler, die noch dabei sind, sind
+        ausgeschaltet.
+    dragon:
+      title: 4. Drachenangriff?
+      text: >
+        Zeigt eine **neu aufgedeckte** Karte das Drachenangriff-Symbol, greift der Drache **einmal** an, egal
+        wie viele Symbole erschienen sind.
+    out-players:
+      title: Entkommene und ausgeschaltete Spieler
+      text: >
+        Sie führen keine Züge aus. Stattdessen schüttet ihr in ihrem Zug den Clank!-Bereich in den Drachenbeutel
+        und zieht genau **4** Würfel (**6** bei 2 Spielern), ohne Wutleiste und Gefahr-Karten zu beachten. Das Spiel
+        endet, sobald alle Spieler draußen sind.
+  actions:
+    acquire:
+      title: Karte erwerben
+      tag: Fertigkeit
+      text: >
+        Zahle die Fertigkeitskosten einer Karte mit **blauem Banner** aus der Auslage oder einer Karte mit **gelbem
+        Banner** aus dem Vorrat; sie kommt auf deinen Ablagestapel. Lücken in der Auslage werden erst am Zugende
+        aufgefüllt.
+    device:
+      title: Gerät benutzen
+      tag: Fertigkeit
+      text: >
+        Zahle die Fertigkeitskosten einer Karte mit **lila Banner** aus der Auslage, wende sie an, dann kommt sie
+        auf den Verlies-Ablagestapel.
+    fight:
+      title: Monster bekämpfen
+      tag: Schwerter
+      text: >
+        Zahle die Schwertkosten eines Monsters mit **rotem Banner**: Erhalte seine BESIEGT-Belohnung, dann kommt es
+        auf den Verlies-Ablagestapel. Der **Goblin** im Vorrat bleibt liegen und kann immer wieder bekämpft werden.
+    move:
+      title: Bewegung
+      tag: Stiefel
+      text: |
+        1 Stiefel pro Tunnel, 2 bei einem Fußabdruck. Monstersymbole: je 1 Schaden, es sei denn, du gibst 1 Schwert
+        pro Symbol aus.
+        Schlosssymbol: Lege einen Dietrich darauf; der Tunnel bleibt für alle offen. Pfeile: nur in eine Richtung.
+        Portal: Betritt eines und komm aus einem beliebigen anderen heraus, insgesamt 1 Stiefel.
+    discover:
+      title: Plättchen entdecken
+      tag: Stiefel
+      text: >
+        Ein Tunnel, der aus dem Verlies hinausführt, deckt das oberste Plättchen auf: Legt es in beliebiger
+        Ausrichtung mit einer ganzen gemeinsamen Kante an und bezahlt die Symbole des Tunnels, den du nimmst.
+        Artefakt-Räume erhalten das oberste Artefakt des Stapels (pro "+" eines weniger). Heimgesuchtes Plättchen:
+        Ein Geisterwürfel kommt in den Clank!-Bereich.
+    crystal-cave:
+      title: Kristallhöhle
+      tag: Stiefel
+      text: "Wer eine betritt, ist erschöpft: keine Stiefel mehr in diesem Zug (Teleport funktioniert weiterhin)."
+    rooms:
+      title: Raumbelohnungen
+      tag: Plan
+      text: >
+        Kleines Geheimnis, Affenidol, Gold oder Heilung: nur wenn du den Raum **betrittst**, einmal pro Raum und
+        Zug.
+    lockpick:
+      title: Truhe, Bibliothek, Gefängnis
+      tag: Plan
+      text: >
+        Gib einen Dietrich für das Element aus: Truhe = ein zufälliges Großes Geheimnis, Bibliothek = ein
+        kostenloses Geheimbuch, Gefängnis = 2 zufällige Gefangene gratis. Einmal pro Element.
+    wayshrine:
+      title: Wegschrein markieren
+      tag: Plan
+      text: >
+        Lege einen deiner Würfel auf ein freies Feld des Schreins (einmal pro Schrein) und erhalte so viel Gold, wie
+        du Schreine markiert hast.
+    market:
+      title: Auf dem Markt kaufen
+      tag: Plan
+      text: In einem Marktraum kannst du jeden Gegenstand für **7 Gold** kaufen; mehrere pro Zug sind erlaubt.
+    artifact:
+      title: Artefakt nehmen
+      tag: Plan
+      text: >
+        In seinem Raum, kostenlos, nur wenn deine Hände frei sind (eine zusätzliche pro Rucksack). **Wut +1**.
+        Wird beim Betreten nie erzwungen.
+    clank:
+      title: Clank!
+      tag: Drache
+      text: >
+        +Clank!: Verschiebe so viele Würfel aus deinem Vorrat in den Clank!-Bereich. −Clank!: Nimm deine Würfel
+        zurück, jetzt oder später in diesem Zug; ein Überschuss verfällt am Zugende.
+    dragon-attack:
+      title: Drachenangriff
+      tag: Drache
+      text: >
+        Schütte den Clank!-Bereich in den Drachenbeutel, schüttle und ziehe so viele Würfel, wie die Wutleiste zeigt,
+        **+1 pro Gefahr-Karte** in der Auslage. Schwarz: beiseitelegen. Farbig: 1 Schaden für den Besitzer. Geist:
+        1 Schaden für **jeden** Spieler, dann zurück in den Clank!-Bereich. Beutel nach einem Angriff leer: Das
+        Spiel endet, alle, die noch dabei sind, sind ausgeschaltet.
+    rage:
+      title: Wut
+      tag: Drache
+      text: Der Drachenmarker rückt um 1 vor für jedes genommene Artefakt, jedes gefundene Drachenei und jeden befreiten Abenteurer.
+    health:
+      title: Schaden und Ausschalten
+      tag: Gesundheit
+      text: >
+        Schaden füllt deine Gesundheitsleiste. Heilung gibt einen Würfel in deinen Vorrat zurück. Eine **volle**
+        Leiste schaltet dich aus: In der Tiefe oder ohne Artefakt erhältst du 0 Punkte.
+    escape:
+      title: Entkommen
+      tag: Ende
+      text: >
+        Erreiche die Krypta mit einem Artefakt: Beende deinen Zug, dann nimm vor dem Auffüllen der Auslage deine
+        Figur vom Plan und erhalte ein **Meisterschaftsplättchen** (20 Punkte).
+    trophies:
+      title: Trophäen
+      tag: Monsterbauten
+      text: >
+        Eine als TROPHÄE markierte Karte oder ein solcher Marker bleibt offen vor dir liegen (nicht in deinem Deck);
+        ihr Effekt gilt, solange sie dort liegt.
+    pits-barriers:
+      title: Fallgruben und Magische Barrieren
+      tag: Monsterbauten
+      text: >
+        Grubenraum, beim ersten Mal pro Zug: Falle hinein (1 Schaden, keine Stiefel mehr) oder wirf eine Karte
+        ohne Hindernis ab. Tunnel mit Magischer Barriere: keine Stiefel hindurch, solange du ein Artefakt trägst.
+        Entdeckst du ein Plättchen mit **Eingangstunneln**: Lege es so, dass du durch einen ankommst.
+    lairs:
+      title: Monsterbauten
+      tag: Monsterbauten
+      text: |
+        - **Lebende Statue**: 3 Schwerter, dann Teleport zu einem anderen Bau oder einer Verlorenen Kammer.
+        - **Medusa** (Kampf beim Betreten Pflicht): 2 Schwerter und ein in diesem Zug gespieltes Geheimbuch, oder
+          2 Schaden. Ziehe 2 Karten.
+        - **Sphinx**: 4 Schwerter oder 7 Fertigkeit. Erhalte 7 Gold.
+        Jede ist eine Trophäe im Wert von 1 Punkt.
+    lost-chambers:
+      title: Verlorene Kammern
+      tag: Monsterbauten
+      text: >
+        Einzigartige Räume mit Goldrand und Würfelfeldern, die wie Wegschreine genutzt werden (ein Würfel pro Spieler
+        und Raum): Ägis-Schrein, Geisteraltar, Verrückter Basar, Goldtempel, Schatzkammer von Umbrok Vessna. Den
+        Effekt findest du auf dem Plättchen.
+    underworld-travel:
+      title: Hinab und hinauf
+      tag: Unterwelt
+      text: >
+        1 Stiefel in einem Raum mit Buchstaben-Leiter bringt dich zum gleichen Buchstaben in der Unterwelt (das
+        Plättchen wird bei Bedarf entdeckt) und zurück, wenn beide Enden existieren. Eine Rutsche führt nur nach
+        unten. Zolltunnel kosten 1 Unterwelt-Münze (ohne Clank!-Option). Unterwelt-Plättchen werden nie gedreht.
+    underworld-rooms:
+      title: Unterwelt-Besonderheiten
+      tag: Unterwelt
+      text: |
+        - **Wächter** (Kampf beim Betreten Pflicht): 3 Schwerter oder 2 Schaden. Erhalte den 2x-Artefakt-Verstärker und
+          ein Bonusartefakt.
+        - **Harpyien**-Raum: 2 Schwerter oder 1 Schaden; behalte sie und erhalte 1 Unterwelt-Münze pro Harpyie, die
+          du besitzt.
+        - **Schicksals**-Raum (der erste betretene): Ziehe 3 Schicksalskarten, behalte 1 verdeckt.
+        - **Wichtel-Gehilfe**: Nimm einen; jedes später erworbene Geheimbuch entfernt 2 Karten aus der Auslage.
+        - **See**: Du darfst eine Karte entsorgen. Unterwelt-Münzen zählen als Gold.

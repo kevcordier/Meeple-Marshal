@@ -1,0 +1,97 @@
+# Base setup (steps A-H of the rulebook), with the changes of each expansion.
+# With both expansions: Lairs and Lost Chambers tiles first, then the Underworld tile stack.
+pools: {}
+
+steps:
+  - id: clank-board
+    title: Clank! board
+    text: >
+      Put the Clank! board beside the play area and place the **Dragon marker** on the Rage Track space that
+      shows your player count.
+  - id: tiles
+    title: Tile stack
+    text: >
+      Sort the square tiles by their back. Shuffle the **Depths** tiles (dark) into a face-down stack. Shuffle the
+      **6 safe** tiles (purple), return 2 to the box unseen and put the other **4** on top of the stack: the first
+      four tiles discovered are always safe.
+    when: { withoutExpansion: [clank-catacombs-lairs-and-lost-chambers-2024, clank-catacombs-underworld-2025] }
+  - id: tiles-lairs
+    title: Tile stack (Lairs and Lost Chambers)
+    text: >
+      Shuffle the **10 new Depths tiles** into the base Depths tiles and mix the **2 new safe tiles** with the 6 base
+      ones. Without Underworld, keep only **4** safe tiles at random for the top of the stack (the rest go back
+      unseen). First game: shuffle the new tiles into the top half of the stack only.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: tiles-underworld
+    title: Tile stack (Underworld)
+    text: |
+      1. Shuffle the **6 new Depths tiles** and return 3 to the box unseen.
+      2. Shuffle the Depths tiles (with the Lairs and Lost Chambers ones if in play), take the top **7** unseen,
+         shuffle the 3 kept Underworld Depths tiles into them and put these 10 tiles back on top of the stack.
+      3. Put only **3** random safe tiles on top (not 4); the others go back unseen.
+      4. Shuffle the regular **Underworld tiles** into a separate face-down stack next to it.
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: lair-monsters
+    title: Lair monsters
+    text: >
+      Put the **3 Living Statues**, **Medusa** and the **Sphinx** tokens in the Bank. Each goes into its lair the
+      first time that tile is placed.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: bank
+    title: Bank
+    text: >
+      Stock the Bank with the gold and Lockpicks (not limited), the **5 Ghost cubes** and the Dragon bag holding the
+      **24 black cubes**. Stack the **7 Artifacts** face up by value, 5 on top and 20 at the bottom. Shuffle the
+      Major Secrets, Minor Secrets and Prisoners in three face-down piles. Fill the Market board: 2 Backpacks,
+      2 Blood Amulets, 3 Burglar's Kits and 3 Crowns (10 on top, 8 at the bottom).
+  - id: bank-underworld
+    title: Underworld bank
+    text: >
+      Add the **undercoins**, **Harpy** and **Ladder** tokens to the Bank, and shuffle the Underworld Major Secrets,
+      Minor Secrets and Prisoners into their piles. Use the **Underworld Market board** instead: base items and the
+      River Lamp on the top row, the 5 Underworld items on the bottom row.
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: starting-tile
+    title: Starting tile
+    text: >
+      Place the Catacombs starting tile in the middle, either side up. Put the **3 Monkey Idols** in the Monkey
+      Shrine room and **one Mastery token per player** beside the Crypt.
+  - id: underworld-start
+    title: Underworld starting tile
+    text: |
+      Place the Underworld starting tile away from the Catacombs (front side recommended for a first game). On it:
+      the **Magic Lyre**, the **Artifact Enhancers** (the 2x one on top) with the Guardian marker, the **3 Imp
+      Assistants** (4 on top) and **1 Harpy**.
+      - **Front side**: also one random face-down Prisoner in its prison room.
+      - **Back side**: the Monkey Shrine moves here with the 3 Monkey Idols; cover the Catacombs shrine with the
+        replacement token.
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: dungeon
+    title: Reserve and Dungeon Row
+    text: >
+      Lay out the Reserve: the **Goblin** and stacks of **Mercenary**, **Explore** and **Secret Tome** cards.
+      Shuffle the Dungeon deck and deal **6** cards face up as the Dungeon Row. Replace any card showing the Dragon
+      Attack symbol and shuffle the replaced cards back. Resolve the **Arrive** text of the Row cards before the
+      first turn.
+  - id: dungeon-lairs
+    title: Lairs and Lost Chambers cards
+    text: Shuffle the **50 new cards** into the Dungeon deck before dealing the Row.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: dungeon-underworld
+    title: Underworld cards
+    text: >
+      Put the **Underworld Guardian** card in the Reserve next to the Goblin, shuffle the **50 new cards** into the
+      Dungeon deck before dealing the Row, and shuffle the **Fate deck** beside it. Give each player a reference
+      card (first game: and 1 undercoin).
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: players
+    title: Players
+    text: >
+      Each player picks a colour, takes its **30 cubes** as their supply, puts their pawn on the **Crypt** and takes
+      **3 Lockpicks**. Each shuffles a starting deck of 10 cards (6 Burgle, 2 Stumble, 1 Sidestep, 1 Scramble) and
+      draws **5**.
+  - id: first-player
+    title: First player and starting Clank!
+    text: >
+      The sneakiest player starts (or pick at random). Starting Clank! in the Clank! area: **3** cubes for the first
+      player, **2** for the second, **1** for the third, none for the fourth.

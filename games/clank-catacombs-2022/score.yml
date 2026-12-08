@@ -1,0 +1,15 @@
+# End-of-game points. A player knocked out in the Depths (or in the Underworld), or out without an Artifact,
+# scores 0: leave all their columns empty.
+categories:
+  - { id: artifact, label: Artifacts, hint: "Value of the Artifacts you hold (5 to 20; Magic Lyre 16, Underworld Guardian as a bonus artifact)" }
+  - { id: mastery, label: Mastery, multiplier: 20, hint: "1 if you escaped through the Crypt: Mastery token worth 20" }
+  - { id: gold, label: Gold, hint: "1 point per Gold (Treasure 2, Greater Treasure 5) and per undercoin" }
+  - { id: tokens, label: Tokens, hint: "Monkey Idols (5), Dragon Eggs (3), Chalice (7), Catacombs Map (5), Market items, Crown, Prisoners and other secrets" }
+  - { id: cards, label: Cards, hint: "Points in the top-right corner of every card in your deck, hand and discard pile, plus cards that score by condition" }
+  - { id: trophies, label: Trophies, expansion: clank-catacombs-lairs-and-lost-chambers-2024, hint: "Living Statues, Medusa, Sphinx (1 each) and trophy cards such as Hoard Keeper" }
+  - { id: underworld, label: Underworld, expansion: clank-catacombs-underworld-2025, hint: "Artifact Enhancer bonus (x2 or x1.5 of your best Artifact, rounded up), Imp Assistant (its value per Secret Tome), Fate card, harpy cards" }
+tiebreakers: [artifact]
+tiebreakRule: >
+  Among the tied players, the one holding the **most valuable Artifact** wins. Artifact Enhancers do not count
+  here: compare the printed values.
+lowestWins: false

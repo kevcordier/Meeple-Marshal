@@ -1,0 +1,298 @@
+name: "Clank! Catacumbas"
+description: >
+  Cuélate en las catacumbas de la dragona esquelética Umbrok Vessna, hazte con un Artefacto y vuelve a la Cripta
+  antes de que el ruido que haces la despierte. Una carrera independiente de construcción de mazos en la que la
+  mazmorra se construye loseta a loseta a medida que exploras: portales, santuarios, prisioneros que liberar y
+  fantasmas que acechan a todos.
+  De Paul Dennen (Dire Wolf, 2022).
+expansions:
+  clank-catacombs-lairs-and-lost-chambers-2024: Guaridas y Cámaras Perdidas
+  clank-catacombs-underworld-2025: Inframundo
+setup:
+  steps:
+    clank-board:
+      title: Tablero de Clank!
+      text: >
+        Coloca el tablero de Clank! junto a la zona de juego y pon el **marcador del Dragón** en la casilla del
+        Marcador de Furia que muestra el número de jugadores.
+    tiles:
+      title: Pila de losetas
+      text: >
+        Separa las losetas cuadradas por su reverso. Baraja las losetas de las **Profundidades** (oscuras) en una
+        pila boca abajo. Baraja las **6 losetas seguras** (moradas), devuelve 2 a la caja sin mirarlas y pon las
+        otras **4** encima de la pila: las cuatro primeras losetas descubiertas son siempre seguras.
+    tiles-lairs:
+      title: Pila de losetas (Guaridas y Cámaras Perdidas)
+      text: >
+        Baraja las **10 nuevas losetas de las Profundidades** con las de las Profundidades del juego base y mezcla
+        las **2 nuevas losetas seguras** con las 6 del juego base. Sin Inframundo, conserva solo **4** losetas
+        seguras al azar para la parte superior de la pila (el resto vuelve a la caja sin mirarlas). Primera
+        partida: baraja las nuevas losetas solo en la mitad superior de la pila.
+    tiles-underworld:
+      title: Pila de losetas (Inframundo)
+      text: |
+        1. Baraja las **6 nuevas losetas de las Profundidades** y devuelve 3 a la caja sin mirarlas.
+        2. Baraja las losetas de las Profundidades (con las de Guaridas y Cámaras Perdidas si se usan), toma las
+           **7** de arriba sin mirarlas, baraja con ellas las 3 losetas de las Profundidades del Inframundo
+           conservadas y vuelve a poner estas 10 losetas encima de la pila.
+        3. Pon encima solo **3** losetas seguras al azar (no 4); las demás vuelven a la caja sin mirarlas.
+        4. Baraja las **losetas del Inframundo** normales en una pila aparte, boca abajo, a su lado.
+    lair-monsters:
+      title: Monstruos de las guaridas
+      text: >
+        Pon en el Banco las **3 Estatuas Vivientes**, **Medusa** y las fichas de la **Esfinge**. Cada una va a su
+        guarida la primera vez que se coloca esa loseta.
+    bank:
+      title: Banco
+      text: >
+        Llena el Banco con el oro y las Ganzúas (sin límite), los **5 cubos de Fantasma** y la bolsa del Dragón con
+        los **24 cubos negros**. Apila los **7 Artefactos** boca arriba por valor, 5 encima y 20 debajo. Baraja los
+        Grandes Secretos, los Pequeños Secretos y los Prisioneros en tres montones boca abajo. Prepara el tablero
+        del Mercado: 2 Mochilas, 2 Amuletos de Sangre, 3 Kits de Ladrón y 3 Coronas (10 encima, 8 debajo).
+    bank-underworld:
+      title: Banco del Inframundo
+      text: >
+        Añade al Banco las fichas de **monedas del inframundo**, **Arpía** y **Escalera**, y baraja los Grandes
+        Secretos, Pequeños Secretos y Prisioneros del Inframundo en sus montones. Usa el **tablero del Mercado del
+        Inframundo** en su lugar: los objetos del juego base y la Lámpara del Río en la fila superior, los 5
+        objetos del Inframundo en la fila inferior.
+    starting-tile:
+      title: Loseta inicial
+      text: >
+        Coloca la loseta inicial de las Catacumbas en el centro, por la cara que prefieras. Pon los **3 Ídolos de
+        Mono** en la sala del Santuario del Mono y **una ficha de Maestría por jugador** junto a la Cripta.
+    underworld-start:
+      title: Loseta inicial del Inframundo
+      text: |
+        Coloca la loseta inicial del Inframundo separada de las Catacumbas (se recomienda la cara frontal en la
+        primera partida). Sobre ella: la **Lira Mágica**, los **Potenciadores de Artefacto** (el de x2 encima) con
+        el marcador del Guardián, los **3 Ayudantes Diablillo** (4 encima) y **1 Arpía**.
+        - **Cara frontal**: además, un Prisionero al azar boca abajo en su sala de prisión.
+        - **Cara trasera**: el Santuario del Mono se traslada aquí con los 3 Ídolos de Mono; cubre el santuario de
+          las Catacumbas con la ficha de sustitución.
+    dungeon:
+      title: Reserva y Hilera de la Mazmorra
+      text: >
+        Prepara la Reserva: el **Goblin** y montones de cartas de **Mercenario**, **Explorar** y **Tomo Secreto**.
+        Baraja el mazo de la Mazmorra y reparte **6** cartas boca arriba como Hilera de la Mazmorra. Sustituye
+        cualquier carta con el símbolo de Ataque del Dragón y baraja de nuevo las cartas sustituidas. Resuelve el
+        texto de **Llegada** de las cartas de la Hilera antes del primer turno.
+    dungeon-lairs:
+      title: Cartas de Guaridas y Cámaras Perdidas
+      text: Baraja las **50 cartas nuevas** en el mazo de la Mazmorra antes de repartir la Hilera.
+    dungeon-underworld:
+      title: Cartas del Inframundo
+      text: >
+        Pon la carta del **Guardián del Inframundo** en la Reserva junto al Goblin, baraja las **50 cartas nuevas**
+        en el mazo de la Mazmorra antes de repartir la Hilera y baraja el **mazo de Destino** a su lado. Da a cada
+        jugador una carta de referencia (primera partida: y 1 moneda del inframundo).
+    players:
+      title: Jugadores
+      text: >
+        Cada jugador elige un color, toma sus **30 cubos** como reserva personal, pone su peón en la **Cripta** y
+        toma **3 Ganzúas**. Cada uno baraja un mazo inicial de 10 cartas (6 Hurtar, 2 Tropezar, 1 Esquivar, 1
+        Escabullirse) y roba **5**.
+    first-player:
+      title: Jugador inicial y Clank! de inicio
+      text: >
+        Empieza el jugador más sigiloso (o elegidlo al azar). Clank! inicial en la zona de Clank!: **3** cubos para
+        el primer jugador, **2** para el segundo, **1** para el tercero y ninguno para el cuarto.
+score:
+  categories:
+    artifact:
+      label: Artefactos
+      hint: "Valor de los Artefactos que posees (de 5 a 20; Lira Mágica 16, Guardián del Inframundo como artefacto adicional)"
+    mastery:
+      label: Maestría
+      hint: "1 si escapaste por la Cripta: ficha de Maestría que vale 20"
+    gold:
+      label: Oro
+      hint: "1 punto por cada Oro (Tesoro 2, Gran Tesoro 5) y por cada moneda del inframundo"
+    tokens:
+      label: Fichas
+      hint: "Ídolos de Mono (5), Huevos de Dragón (3), Cáliz (7), Mapa de las Catacumbas (5), objetos del Mercado, Corona, Prisioneros y otros secretos"
+    cards:
+      label: Cartas
+      hint: "Puntos de la esquina superior derecha de cada carta de tu mazo, mano y descarte, más las cartas que puntúan por condición"
+    trophies:
+      label: Trofeos
+      hint: "Estatuas Vivientes, Medusa, Esfinge (1 cada una) y cartas de trofeo como Guardián del Tesoro"
+    underworld:
+      label: Inframundo
+      hint: "Bono del Potenciador de Artefacto (x2 o x1,5 de tu mejor Artefacto, redondeado hacia arriba), Ayudante Diablillo (su valor por cada Tomo Secreto), carta de Destino, cartas de arpía"
+  tiebreakRule: >
+    Entre los jugadores empatados, gana el que posea el **Artefacto más valioso**. Los Potenciadores de Artefacto no
+    cuentan aquí: compara los valores impresos.
+play:
+  turn:
+    toll:
+      title: Peaje del Inframundo
+      text: >
+        Si empiezas tu turno en el Inframundo: paga **1 moneda del inframundo**, o haz **+2 Clank!** solo si no
+        puedes pagar. En una sala de Torre: +1 Bota.
+    play-cards:
+      title: 1. Juega tus 5 cartas
+      text: >
+        Juega **todas** las cartas de tu mano, en cualquier orden. La Habilidad, las Espadas y las Botas se suman y
+        pueden repartirse entre acciones; lo que no uses al final del turno se pierde. Realiza las acciones de
+        abajo tantas veces como puedas pagarlas, entre cartas o al final.
+    new-hand:
+      title: 2. Descarta y roba
+      text: >
+        Pon tu zona de juego boca arriba en tu pila de descarte y roba **5** cartas nuevas (mazo vacío: baraja tu
+        pila de descarte).
+    refill:
+      title: 3. Rellena la Hilera de la Mazmorra
+      text: >
+        Complétala hasta **6** cartas y resuelve el texto de **Llegada** de cada carta nueva. Si no hay cartas
+        suficientes para rellenarla: la partida termina de inmediato y todos los jugadores que sigan en juego
+        quedan fuera de combate.
+    dragon:
+      title: 4. ¿Ataque del Dragón?
+      text: >
+        Si una carta **recién revelada** muestra el símbolo de Ataque del Dragón, el dragón ataca **una sola vez**,
+        sin importar cuántos símbolos hayan salido.
+    out-players:
+      title: Jugadores que han escapado o están fuera de combate
+      text: >
+        No juegan turnos. En su lugar, en su turno, vacía la zona de Clank! en la bolsa del Dragón y saca
+        exactamente **4** cubos (**6** con 2 jugadores), ignorando el Marcador de Furia y las cartas de Peligro. La
+        partida termina cuando todos los jugadores están fuera.
+  actions:
+    acquire:
+      title: Adquirir una carta
+      tag: Habilidad
+      text: >
+        Paga el coste de Habilidad de una carta de **estandarte azul** de la Hilera o de una carta de **estandarte
+        amarillo** de la Reserva; va a tu pila de descarte. Los huecos de la Hilera solo se rellenan al final del
+        turno.
+    device:
+      title: Usar un Artilugio
+      tag: Habilidad
+      text: Paga el coste de Habilidad de una carta de **estandarte morado** de la Hilera, aplícala y después va al descarte de la Mazmorra.
+    fight:
+      title: Combatir a un monstruo
+      tag: Espadas
+      text: >
+        Paga el coste de Espadas de un monstruo de **estandarte rojo**: obtén su recompensa de DERROTA y después va
+        al descarte de la Mazmorra. El **Goblin** de la Reserva se queda y puede combatirse una y otra vez.
+    move:
+      title: Movimiento
+      tag: Botas
+      text: |
+        1 Bota por túnel, 2 si tiene huella. Iconos de monstruo: 1 daño cada uno, salvo que gastes 1 Espada por icono.
+        Icono de cerradura: deja una Ganzúa en él, el túnel queda abierto para todos. Flechas: solo en un sentido.
+        Portal: entra por uno y sal por cualquier otro, 1 Bota en total.
+    discover:
+      title: Descubrir una loseta
+      tag: Botas
+      text: >
+        Un túnel que sale de la mazmorra revela la loseta de arriba: colócala con cualquier orientación compartiendo
+        un borde completo y paga los iconos del túnel que tomas. Las salas de Artefacto reciben el Artefacto de
+        arriba de la pila (uno más bajo por cada "+"). Loseta encantada: un cubo de Fantasma va a la zona de
+        Clank!.
+    crystal-cave:
+      title: Cueva de Cristal
+      tag: Botas
+      text: "Entrar en una te agota: no más Botas este turno (el Teletransporte sigue funcionando)."
+    rooms:
+      title: Recompensas de sala
+      tag: Tablero
+      text: >
+        Pequeño Secreto, Ídolo de Mono, Oro o Curación: solo cuando **entras** en la sala, una vez por sala y turno.
+    lockpick:
+      title: Cofre, Biblioteca, Prisión
+      tag: Tablero
+      text: >
+        Gasta una Ganzúa en el elemento: Cofre = un Gran Secreto al azar, Biblioteca = un Tomo Secreto gratis,
+        Prisión = 2 Prisioneros al azar gratis. Una vez por elemento.
+    wayshrine:
+      title: Marcar un Santuario
+      tag: Tablero
+      text: >
+        Pon uno de tus cubos en una casilla libre del santuario (una vez por santuario) y gana tanto oro como
+        santuarios hayas marcado.
+    market:
+      title: Comprar en el Mercado
+      tag: Tablero
+      text: En una sala de Mercado, compra cualquier objeto por **7 de Oro**; se permiten varios por turno.
+    artifact:
+      title: Tomar un Artefacto
+      tag: Tablero
+      text: >
+        En su sala, gratis, solo si tienes las manos libres (uno extra por Mochila). **Furia +1**. Nunca es
+        obligatorio al entrar.
+    clank:
+      title: Clank!
+      tag: Dragón
+      text: >
+        +Clank!: mueve esa cantidad de cubos de tu reserva a la zona de Clank!. −Clank!: recupera los tuyos, ahora o
+        más tarde en este turno; el sobrante se pierde al final del turno.
+    dragon-attack:
+      title: Ataque del Dragón
+      tag: Dragón
+      text: >
+        Vacía la zona de Clank! en la bolsa del Dragón, agítala y saca el número de cubos que indica el Marcador de
+        Furia, **+1 por cada carta de Peligro** de la Hilera. Negro: se aparta. De color: 1 daño a su dueño.
+        Fantasma: 1 daño a **todos** los jugadores y vuelve a la zona de Clank!. Bolsa vacía tras un ataque: la
+        partida termina, todos los que sigan en juego quedan fuera de combate.
+    rage:
+      title: Furia
+      tag: Dragón
+      text: El marcador del Dragón sube 1 por cada Artefacto tomado, Huevo de Dragón encontrado y Aventurero liberado.
+    health:
+      title: Daño y fuera de combate
+      tag: Salud
+      text: >
+        El daño llena tu Medidor de Salud. Curar devuelve un cubo a tu reserva. Un medidor **lleno** te deja fuera de
+        combate: en las Profundidades, o sin Artefacto, puntúas 0.
+    escape:
+      title: Escapar
+      tag: Final
+      text: >
+        Llega a la Cripta con un Artefacto: termina tu turno y, antes de rellenar la Hilera, retira tu peón y toma
+        una **ficha de Maestría** (20 puntos).
+    trophies:
+      title: Trofeos
+      tag: Guaridas
+      text: >
+        Una carta o ficha marcada TROFEO se queda boca arriba frente a ti (no en tu mazo); su efecto dura mientras
+        siga ahí.
+    pits-barriers:
+      title: Fosos trampa y Barreras Mágicas
+      tag: Guaridas
+      text: >
+        Sala de foso, la primera vez en cada turno: caes (1 daño, no más Botas) o descartas una carta que no sea
+        Obstáculo. Túnel con Barrera Mágica: no puedes usar Botas para atravesarlo mientras tengas un Artefacto.
+        Al descubrir una loseta con **túneles de entrada**: colócala de modo que llegues por uno de ellos.
+    lairs:
+      title: Guaridas
+      tag: Guaridas
+      text: |
+        - **Estatua Viviente**: 3 Espadas y luego teletranspórtate a otra guarida o cámara perdida.
+        - **Medusa** (hay que combatirla al entrar): 2 Espadas y un Tomo Secreto jugado este turno, o 2 de daño. Roba 2 cartas.
+        - **Esfinge**: 4 Espadas o 7 de Habilidad. Gana 7 de oro.
+        Cada una es un trofeo de 1 punto.
+    lost-chambers:
+      title: Cámaras Perdidas
+      tag: Guaridas
+      text: >
+        Salas únicas con borde dorado y casillas de cubo, que se usan como los Santuarios (un cubo por jugador y
+        sala): Santuario de la Égida, Altar de Espíritus, Bazar Loco, Templo del Oro, Tesoro de Umbrok Vessna.
+        Consulta la loseta para ver su efecto.
+    underworld-travel:
+      title: Bajar y subir
+      tag: Inframundo
+      text: >
+        1 Bota en una sala de escalera con letra te lleva a la misma letra del Inframundo (descubriendo esa loseta
+        si hace falta), y de vuelta si existen ambos extremos. Un conducto solo baja. Los túneles de peaje cuestan
+        1 moneda del inframundo (sin opción de Clank!). Las losetas del Inframundo nunca se giran.
+    underworld-rooms:
+      title: Elementos del Inframundo
+      tag: Inframundo
+      text: |
+        - **Guardián** (hay que combatirlo al entrar): 3 Espadas o 2 de daño. Obtén el Potenciador de Artefacto x2 y un artefacto adicional.
+        - Sala de **Arpía**: 2 Espadas o 1 de daño; quédatela y gana 1 moneda del inframundo por cada arpía que poseas.
+        - Sala de **Destino** (la primera en la que entres): roba 3 cartas de Destino y conserva 1 oculta.
+        - **Ayudante Diablillo**: toma uno; cada Tomo Secreto que adquieras después retira 2 cartas de la Hilera.
+        - **Lago**: puedes eliminar una carta. Las monedas del inframundo cuentan como oro.

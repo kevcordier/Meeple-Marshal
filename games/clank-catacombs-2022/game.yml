@@ -1,0 +1,27 @@
+name: "Clank! Catacombs"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 365717
+players: { min: 2, max: 4 }
+duration: { min: 45, max: 90 }
+age: 13
+solo: false          # the only official solo mode lives in the Dire Wolf Game Room app
+complexity: medium   # BGG weight 2.49
+melodiceUrl: null
+description: >
+  Sneak into the catacombs of the skeletal dragon Umbrok Vessna, grab an Artifact and get back to the Crypt
+  before the noise you make wakes her. A stand-alone deck-building race where the dungeon is built tile by tile as
+  you explore: portals, wayshrines, prisoners to free and ghosts that haunt everyone.
+  By Paul Dennen (Dire Wolf, 2022).
+# Facts from the BGG XML API (things 365717, 422869, 447586). Publishers: original publisher only.
+# Rules source: rulespal.com/clank-catacombs (base, Lairs and Lost Chambers, Underworld rulebooks and FAQ), summarized.
+# Not covered: Adventuring Party (5-6 players), older Clank! expansions, promo cards, the app's solo campaign.
+released: 2022
+designers: [Paul Dennen]
+artists: [Clay Brooks, Anika Burrell, Derek Herring, Rastislav Le, Raul Ramos, Nate Storm, Dan Taylor (II)]
+publishers: [Dire Wolf]
+tags: [deck-building, tile-placement, exploration, adventure, fantasy, push-your-luck]
+relations:
+  - { type: standalone, bggId: 201808 }   # Clank!: A Deck-Building Adventure
+expansions:
+  - { slug: clank-catacombs-lairs-and-lost-chambers-2024, name: Lairs and Lost Chambers, bggId: 422869 }
+  - { slug: clank-catacombs-underworld-2025, name: Underworld, bggId: 447586 }

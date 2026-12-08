@@ -1,0 +1,178 @@
+# Game aids for the Play page. No fixed number of rounds: players take turns until everyone is out.
+rotateFirstPlayer: false
+
+turn:
+  - id: toll
+    title: Underworld toll
+    text: >
+      Starting your turn in the Underworld: pay **1 undercoin**, or make **+2 Clank!** only if you cannot pay. In a
+      Tower room: +1 Boot.
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: play-cards
+    title: 1. Play your 5 cards
+    text: >
+      Play **every** card in hand, in any order. Skill, Swords and Boots add up and can be split between actions;
+      whatever is unused at the end of the turn is lost. Take the actions below as often as you can pay for them,
+      between plays or at the end.
+  - id: new-hand
+    title: 2. Discard and draw
+    text: >
+      Put your play area face up on your discard pile and draw **5** new cards (empty deck: shuffle your discard
+      pile).
+  - id: refill
+    title: 3. Refill the Dungeon Row
+    text: >
+      Fill it back up to **6** cards and resolve each new card's **Arrive** text. Not enough cards to refill: the
+      game ends at once and every player still in is knocked out.
+  - id: dragon
+    title: 4. Dragon Attack?
+    text: >
+      If a **newly revealed** card shows the Dragon Attack symbol, the dragon attacks **once**, however many
+      symbols came out.
+  - id: out-players
+    title: Escaped and knocked-out players
+    text: >
+      They take no turns. Instead, on their turn, pour the Clank! area into the Dragon bag and draw exactly **4**
+      cubes (**6** with 2 players), ignoring the Rage Track and Danger cards. The game ends once every player is
+      out.
+
+actions:
+  - id: acquire
+    title: Acquire a card
+    tag: Skill
+    text: >
+      Pay the Skill cost of a **blue-banner** card in the Row or a **yellow-banner** card in the Reserve; it goes to
+      your discard pile. Gaps in the Row are only refilled at the end of the turn.
+  - id: device
+    title: Use a Device
+    tag: Skill
+    text: Pay the Skill cost of a **purple-banner** card in the Row, apply it, then it goes to the Dungeon discard.
+  - id: fight
+    title: Fight a monster
+    tag: Swords
+    text: >
+      Pay the Swords cost of a **red-banner** monster: gain its DEFEAT reward, then it goes to the Dungeon discard.
+      The Reserve **Goblin** stays and can be fought again and again.
+  - id: move
+    title: Movement
+    tag: Boots
+    text: |
+      1 Boot per tunnel, 2 with a footprint. Monster icons: 1 damage each, unless you spend 1 Sword per icon.
+      Lock icon: leave a Lockpick on it, the tunnel stays open for all. Arrows: one way only.
+      Portal: enter one, come out of any other, 1 Boot in all.
+  - id: discover
+    title: Discover a tile
+    tag: Boots
+    text: >
+      A tunnel leading off the dungeon reveals the top tile: place it in any orientation sharing a full edge, and
+      pay for the icons of the tunnel you take. Artifact rooms get the top Artifact of the stack (one lower per "+").
+      Haunted tile: a Ghost cube goes into the Clank! area.
+  - id: crystal-cave
+    title: Crystal Cave
+    tag: Boots
+    text: "Entering one exhausts you: no more Boots this turn (Teleport still works)."
+  - id: rooms
+    title: Room rewards
+    tag: Board
+    text: >
+      Minor Secret, Monkey Idol, Gold or Healing: only when you **enter** the room, once per room per turn.
+  - id: lockpick
+    title: Chest, Library, Prison
+    tag: Board
+    text: >
+      Spend a Lockpick on the feature: Chest = a random Major Secret, Library = a free Secret Tome, Prison = free 2
+      random Prisoners. Once per feature.
+  - id: wayshrine
+    title: Mark a Wayshrine
+    tag: Board
+    text: >
+      Put one of your cubes on a free space of the shrine (once per shrine) and gain gold equal to the number of
+      shrines you have marked.
+  - id: market
+    title: Buy from the Market
+    tag: Board
+    text: In a Market room, buy any item for **7 Gold**; several per turn allowed.
+  - id: artifact
+    title: Take an Artifact
+    tag: Board
+    text: >
+      In its room, free, only if your hands are free (one extra per Backpack). **Rage +1**. Never forced on entry.
+  - id: clank
+    title: Clank!
+    tag: Dragon
+    text: >
+      +Clank!: move that many cubes from your supply into the Clank! area. −Clank!: take yours back, now or later
+      this turn; any surplus is lost at the end of the turn.
+  - id: dragon-attack
+    title: Dragon Attack
+    tag: Dragon
+    text: >
+      Pour the Clank! area into the Dragon bag, shake, and draw the number of cubes shown on the Rage Track, **+1 per
+      Danger card** in the Row. Black: set aside. Coloured: 1 damage to its owner. Ghost: 1 damage to **every**
+      player, then back to the Clank! area. Bag empty after an attack: the game ends, everyone still in is knocked
+      out.
+  - id: rage
+    title: Rage
+    tag: Dragon
+    text: The Dragon marker moves up 1 for each Artifact taken, Dragon Egg found and Adventurer freed.
+  - id: health
+    title: Damage and knockout
+    tag: Health
+    text: >
+      Damage fills your Health Meter. Healing returns a cube to your supply. A **full** meter knocks you out: in the
+      Depths, or without an Artifact, you score 0.
+  - id: escape
+    title: Escape
+    tag: End
+    text: >
+      Reach the Crypt with an Artifact: finish your turn, then before the Row is refilled remove your pawn and take a
+      **Mastery token** (20 points).
+  - id: trophies
+    title: Trophies
+    tag: Lairs
+    text: >
+      A card or token marked TROPHY stays face up in front of you (not in your deck); its effect lasts while it stays
+      there.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: pits-barriers
+    title: Trap Pits and Magic Barriers
+    tag: Lairs
+    text: >
+      Pit room, first time each turn: fall (1 damage, no more Boots) or discard a non-Obstacle card. Magic Barrier
+      tunnel: no Boots through it while you hold an Artifact. Discovering a tile with **entrance tunnels**: place it
+      so you arrive through one.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: lairs
+    title: Lairs
+    tag: Lairs
+    text: |
+      - **Living Statue**: 3 Swords, then teleport to another lair or lost chamber.
+      - **Medusa** (must fight on entry): 2 Swords and a Secret Tome played this turn, or 2 damage. Draw 2 cards.
+      - **Sphinx**: 4 Swords or 7 Skill. Gain 7 gold.
+      Each is a 1-point trophy.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: lost-chambers
+    title: Lost Chambers
+    tag: Lairs
+    text: >
+      Gold-bordered unique rooms with cube spaces, used like Wayshrines (one cube per player per room): Aegis Shrine,
+      Spirit Altar, Mad Bazaar, Temple of Gold, Treasury of Umbrok Vessna. Check the tile for its effect.
+    when: { expansion: clank-catacombs-lairs-and-lost-chambers-2024 }
+  - id: underworld-travel
+    title: Going down and up
+    tag: Underworld
+    text: >
+      1 Boot in a lettered ladder room takes you to the same letter in the Underworld (discovering that tile if
+      needed), and back if both ends exist. A chute goes down only. Toll tunnels cost 1 undercoin (no Clank!
+      option). Underworld tiles never rotate.
+    when: { expansion: clank-catacombs-underworld-2025 }
+  - id: underworld-rooms
+    title: Underworld features
+    tag: Underworld
+    text: |
+      - **Guardian** (must fight on entry): 3 Swords or 2 damage. Gain the 2x Artifact Enhancer and a bonus artifact.
+      - **Harpy** room: 2 Swords or 1 damage; keep it, gain 1 undercoin per harpy you own.
+      - **Fate** room (first one entered): draw 3 Fate cards, keep 1 hidden.
+      - **Imp Assistant**: take one; each Secret Tome you acquire later removes 2 Row cards.
+      - **Lake**: may trash a card. Undercoins count as gold.
+    when: { expansion: clank-catacombs-underworld-2025 }
