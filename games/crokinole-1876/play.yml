@@ -1,0 +1,2 @@
+# The live round scores of score.yml replace the play aids; this file only sets the turn order.
+rotateFirstPlayer: true   # the first shooter changes every round

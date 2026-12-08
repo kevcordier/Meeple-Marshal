@@ -63,7 +63,7 @@ export const TAGS = [
   'strategy', 'abstract', 'fantasy', 'sci-fi', 'historical', 'puzzle', 'push-your-luck', 'hand-management',
   'resource-management', 'route-building', 'legacy', 'campaign', 'deduction', 'bluffing', 'hidden-roles',
   'negotiation', 'trading', 'trick-taking', 'roll-and-write', 'real-time', 'wargame', 'mythology', 'horror', 'animals',
-  'racing',
+  'racing', 'dexterity',
 ] as const;
 
 /** BoardGameGeek page of a game or an expansion from its BGG id. */

@@ -1,0 +1,39 @@
+description: >
+  Jeu d'adresse où l'on propulse d'une chiquenaude des pions en bois sur un plateau rond, pour les placer près
+  du centre tout en éjectant ceux de l'adversaire.
+setup:
+  steps:
+    board:
+      title: Plateau
+      text: >
+        Placez le plateau au milieu de la table. Chaque joueur s'assoit face à un quadrant et garde sa chaise en
+        place pendant toute la manche.
+    partners:
+      title: Partenaires
+      text: Les partenaires sont assis **face à face** ; le jeu tourne dans le sens des aiguilles d'une montre, les deux équipes alternent donc.
+    three-players:
+      title: Trois joueurs
+      text: >
+        Soit jouez deux contre un (la paire partage un jeu, 6 pions chacun, depuis des quadrants opposés ; le
+        joueur seul a 12 pions et tire un tour sur deux), soit chacun pour soi avec un troisième jeu de pions
+        et un décompte en match play (voir les règles).
+    discs:
+      title: Pions
+      text: >
+        Chaque camp prend un jeu d'une couleur de **12 pions** : 12 par joueur en duel, 6 par joueur en jeu par
+        équipes. Gardez vos pions non tirés bien visibles sur la table devant vous, pas dans votre main.
+    first-shooter:
+      title: Premier tireur
+      text: >
+        Choisissez qui tire en premier. Le premier tireur change à chaque manche : en duel, les joueurs
+        alternent ; à plus de deux, il passe dans le sens des aiguilles d'une montre.
+score:
+  categories:
+    points:
+      label: Total des points
+      hint: >
+        Somme de vos scores de manche. À chaque manche, les deux camps additionnent leurs pions (20 / 15 / 10 / 5) ;
+        seul le camp le plus haut marque la différence, l'autre marque 0.
+  tiebreakRule: >
+    Si les deux camps sont à égalité à 100 points ou plus à la fin d'une manche, jouez **une manche
+    supplémentaire** pour désigner le vainqueur.

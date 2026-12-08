@@ -1,0 +1,45 @@
+# Spanish translation: texts only, keyed by the ids of the English files.
+# Translated rules: rules/es/*.md.
+
+description: >
+  Un clásico juego de capirotazos sobre un tablero circular de madera: lanza tus discos desde el borde hacia el
+  agujero central, manda los discos rivales al foso y domina los anillos de mayor puntuación. Se juega uno contra
+  uno o en equipos de dos, y gana quien llegue primero a 100 puntos. Juego tradicional del Ontario rural, en
+  Canadá, de autoría no acreditada y de dominio público desde 1876.
+setup:
+  steps:
+    board:
+      title: Tablero
+      text: >
+        Coloca el tablero en el centro de la mesa. Cada jugador se sienta frente a un cuadrante y mantiene su
+        silla en el mismo sitio durante toda la ronda.
+    partners:
+      title: Compañeros
+      text: Los compañeros se sientan **uno frente al otro**; se juega en el sentido de las agujas del reloj, de modo que los dos equipos se alternan.
+    three-players:
+      title: Tres jugadores
+      text: >
+        O bien se juega dos contra uno (la pareja comparte un juego de 6 discos cada uno, desde cuadrantes
+        opuestos; el jugador en solitario tiene 12 discos y dispara un turno sí y otro no), o bien cada uno por
+        su cuenta, con un tercer juego de discos y puntuación de partido (consulta las reglas).
+    discs:
+      title: Discos
+      text: >
+        Cada bando toma un juego de **12 discos** de un mismo color: 12 por jugador en un duelo, 6 por jugador
+        en el juego por equipos. Deja tus discos sin lanzar a la vista sobre la mesa, delante de ti, no en la
+        mano.
+    first-shooter:
+      title: Primer tirador
+      text: >
+        Elegid quién dispara primero. El primer tirador cambia en cada ronda: en un duelo, los jugadores se
+        turnan; con más jugadores, pasa en el sentido de las agujas del reloj.
+score:
+  categories:
+    points:
+      label: Puntos totales
+      hint: >
+        Suma de tus puntuaciones de cada ronda. En cada ronda, ambos bandos suman sus discos (20 / 15 / 10 / 5);
+        solo el bando con el total más alto anota la diferencia y el otro anota 0.
+  tiebreakRule: >
+    Si ambos bandos empatan con 100 puntos o más al final de una ronda, jugad **una ronda más** para decidir al
+    ganador.

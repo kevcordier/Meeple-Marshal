@@ -1,0 +1,17 @@
+# No printed score pad: each round only the side with the higher disc total scores the difference
+# (cancellation scoring), until someone reaches 100 at the end of a round.
+categories:
+  - id: points
+    label: Total points
+    hint: >
+      Sum of your round scores. Each round, both sides add up their discs (20 / 15 / 10 / 5);
+      only the higher side scores the difference, the other side scores 0.
+tiebreakers: []
+tiebreakRule: >
+  If both sides are tied at 100 or more at the end of a round, play **one more round** to decide the winner.
+lowestWins: false
+# Plain number per player and round: enter the difference for the round winner, 0 for the others
+# (cancellation cannot be expressed by a per-player calculator).
+rounds:
+  target: 100
+  category: points

@@ -457,6 +457,7 @@ const de: Messages = {
 	'tags.horror': "Horror",
 	'tags.animals': "Tiere",
 	'tags.racing': "Rennspiel",
+	'tags.dexterity': "Geschicklichkeit",
 
 	/** BGG mechanics, by BGG id */
 	'mechanics.2840': "Aktion / Ereignis",

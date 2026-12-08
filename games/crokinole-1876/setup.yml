@@ -1,0 +1,29 @@
+pools: {}
+
+steps:
+  - id: board
+    title: Board
+    text: >
+      Place the board in the middle of the table. Each player sits facing one quadrant and keeps their chair
+      in place for the whole round.
+  - id: partners
+    title: Partners
+    text: Partners sit **opposite** each other; play goes clockwise, so the two teams alternate.
+    when: { players: { min: 4 } }
+  - id: three-players
+    title: Three players
+    text: >
+      Either play two against one (the pair shares one set, 6 discs each, from opposite quadrants; the lone
+      player has 12 discs and shoots every other turn), or each player for themself with a third set of discs
+      and match-play scoring (see the rules).
+    when: { players: { min: 3, max: 3 } }
+  - id: discs
+    title: Discs
+    text: >
+      Each side takes one colour set of **12 discs**: 12 per player in a duel, 6 per player in team play.
+      Keep your unshot discs visible on the table in front of you, not in your hand.
+  - id: first-shooter
+    title: First shooter
+    text: >
+      Choose who shoots first. The first shooter changes every round: in a duel, the players take turns; with
+      more players, it passes clockwise.

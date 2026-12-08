@@ -1,0 +1,43 @@
+# Deutsche Übersetzung: nur Texte, über die ids zugeordnet.
+description: >
+  Ein klassisches Schnippspiel auf einem runden Holzbrett: Schnippe deine Scheiben vom Rand Richtung Mittelloch,
+  befördere die Scheiben deiner Gegner in den Graben und halte dich in den hochwertigen Ringen. Gespielt wird
+  im Zweikampf oder in Zweierteams, wer zuerst 100 Punkte erreicht, gewinnt. Ein traditionelles Spiel aus dem
+  ländlichen Ontario in Kanada, ohne genannten Urheber und seit 1876 gemeinfrei.
+setup:
+  steps:
+    board:
+      title: Spielbrett
+      text: >
+        Legt das Brett in die Mitte des Tisches. Jede Person sitzt vor einem Quadranten und bleibt während der
+        ganzen Runde auf ihrem Stuhl.
+    partners:
+      title: Partner
+      text: Partner sitzen sich **gegenüber**; gespielt wird im Uhrzeigersinn, sodass sich die beiden Teams abwechseln.
+    three-players:
+      title: Drei Spieler
+      text: >
+        Entweder spielt ihr zwei gegen einen (das Paar teilt sich einen Satz mit je 6 Scheiben und schnippt aus
+        gegenüberliegenden Quadranten; der Einzelspieler hat 12 Scheiben und schnippt in jedem zweiten
+        Zug), oder jeder spielt für sich mit einem dritten Scheibensatz und Wertung nach
+        Matchplay (siehe Regeln).
+    discs:
+      title: Scheiben
+      text: >
+        Jede Seite nimmt einen Satz einer Farbe mit **12 Scheiben**: 12 pro Spieler im Duell, 6 pro Spieler im
+        Teamspiel. Lege deine noch nicht geschnippten Scheiben sichtbar vor dir auf den Tisch, nicht in die Hand.
+    first-shooter:
+      title: Erster Schütze
+      text: >
+        Bestimmt, wer zuerst schnippt. Der erste Schütze wechselt jede Runde: im Duell wechseln sich die Spieler
+        ab; bei mehr Spielern geht es im Uhrzeigersinn weiter.
+score:
+  categories:
+    points:
+      label: Gesamtpunkte
+      hint: >
+        Summe deiner Rundenwertungen. In jeder Runde zählen beide Seiten ihre Scheiben zusammen (20 / 15 / 10 / 5);
+        nur die höhere Seite erhält die Differenz, die andere Seite erhält 0.
+  tiebreakRule: >
+    Stehen am Ende einer Runde beide Seiten bei 100 oder mehr Punkten gleichauf, wird **eine weitere Runde**
+    gespielt, um den Sieger zu ermitteln.

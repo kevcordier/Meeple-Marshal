@@ -20,6 +20,8 @@ export const BGG_TAGS: Record<string, string> = {
   'party game': 'party',
   puzzle: 'puzzle',
   racing: 'racing',
+  'action / dexterity': 'dexterity',
+  flicking: 'dexterity',
   'science fiction': 'sci-fi',
   wargame: 'wargame',
   ancient: 'historical',

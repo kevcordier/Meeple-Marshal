@@ -462,6 +462,7 @@ const en = {
 	'tags.horror': "Horror",
 	'tags.animals': "Animals",
 	'tags.racing': "Racing",
+	'tags.dexterity': "Dexterity",
 
 	/** BGG mechanics, by BGG id */
 	'mechanics.2840': "Action / Event",

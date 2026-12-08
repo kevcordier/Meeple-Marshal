@@ -1,0 +1,18 @@
+name: Crokinole
+lang: en
+bggId: 521
+players: { min: 2, max: 4 }
+duration: { min: 30, max: 30 }
+age: 8
+solo: false
+complexity: light
+melodiceUrl: null
+description: >
+  A classic flicking game played on a round wooden board: shoot your discs from the edge toward the centre hole,
+  knock your opponents' discs into the ditch and hold the high-scoring rings. Played one on one or in teams of two,
+  first to 100 points. A traditional game from rural Ontario, Canada, of uncredited design, in the public domain
+  since 1876.
+released: 1876
+tags: [dexterity, family, party]
+relations: []
+expansions: []

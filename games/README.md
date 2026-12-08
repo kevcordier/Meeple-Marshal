@@ -39,7 +39,7 @@ Optional fields shown in an "about the game" block on the game page (empty ones 
 `cooperative`, `solo`, `drafting`, `dice`, `exploration`, `adventure`, `economic`, `card-game`, `family`, `party`,
 `strategy`, `abstract`, `fantasy`, `sci-fi`, `historical`, `puzzle`, `push-your-luck`, `hand-management`,
 `resource-management`, `route-building`, `legacy`, `campaign`, `deduction`, `bluffing`, `hidden-roles`,
-`negotiation`, `trading`, `trick-taking`, `roll-and-write`, `real-time`, `wargame`, `mythology`, `horror`, `animals`, `racing`.
+`negotiation`, `trading`, `trick-taking`, `roll-and-write`, `real-time`, `wargame`, `mythology`, `horror`, `animals`, `racing`, `dexterity`.
 An id missing from the vocabulary still works (shown as words: `space-opera` → "Space opera"); to add one for good,
 add `tags.<id>` to the four i18n files and the id to `TAGS` in `packages/shared/src/facts.ts` (BGG games get tags
 from their BGG categories/mechanics through `apps/api/src/library/bgg-tags.ts`).
