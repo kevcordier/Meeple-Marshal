@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.8.0 - 2026-12-08
+
+### Features
+- Game pages link to a form to request a new game.
+
+### Games
+- Added Terra Mystica.
+- Added Wingspan.
+- Added Too Many Bones.
+- Added Llama.
+- Added Bang!.
+
 ## v0.7.0 - 2026-12-08
 
 ### Features
