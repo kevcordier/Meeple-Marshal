@@ -141,6 +141,7 @@ const de: Messages = {
 	'bggGame.age': "Alter",
 	'bggGame.mechanics': "Mechanismen",
 	'bggGame.notSupported': "Die App unterstützt dieses Spiel noch nicht: keine Regeln, kein Spielaufbau, kein Wertungsblock. Du kannst trotzdem eine Partie mit Timer und Zugreihenfolge starten, sie im Verlauf speichern und das Spiel per Zufallsauswahl aus deiner Sammlung ziehen.",
+	'bggGame.requestSupport': 'Unterstützung für dieses Spiel anfragen',
 	'bggGame.expansionNotice': "Dies ist eine Erweiterung: Sie wird mit ihrem Grundspiel gespielt. Starte die Partie auf der Seite des Grundspiels und wähle dort die Erweiterung.",
 	'bggGame.viewOnBgg': "Auf BoardGameGeek ansehen",
 	'bggGame.back': "← Zurück zu den Spielen",

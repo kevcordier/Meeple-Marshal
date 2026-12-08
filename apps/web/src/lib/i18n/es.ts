@@ -141,6 +141,7 @@ const es: Messages = {
 	'bggGame.age': "Edad",
 	'bggGame.mechanics': "Mecánicas",
 	'bggGame.notSupported': "La app aún no admite este juego: sin reglas, preparación ni hoja de puntuación. Aun así puedes empezar una partida con el cronómetro y el orden de turno, guardarla en el historial y sortearlo en tu colección.",
+	'bggGame.requestSupport': 'Pedir que se añada este juego',
 	'bggGame.expansionNotice': "Esto es una expansión: se juega con su juego base. Empieza la partida desde la página del juego base y elige allí la expansión.",
 	'bggGame.viewOnBgg': "Ver en BoardGameGeek",
 	'bggGame.back': "← Volver a los juegos",

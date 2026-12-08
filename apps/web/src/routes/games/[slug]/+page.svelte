@@ -6,6 +6,7 @@
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { api } from '#lib/api.ts';
 	import { md } from '#lib/markdown.ts';
+	import { requestGameUrl } from '#lib/game-search.ts';
 	import type { RuleSearchHit } from '@meeple-marshal/shared';
 	import type { PageProps } from './$types';
 
@@ -55,7 +56,10 @@
 {#if data.expansion}
 	<p class="card muted">{t('bggGame.expansionNotice')}</p>
 {:else if !data.supported}
-	<p class="card muted">{t('bggGame.notSupported')}</p>
+	<p class="card muted">
+		{t('bggGame.notSupported')}
+		<a href={requestGameUrl(game.name)} target="_blank" rel="noopener">{t('bggGame.requestSupport')}</a>
+	</p>
 {:else}
 <RuleSearch slug={game.slug} {modules} onselect={jump} sticky />
 

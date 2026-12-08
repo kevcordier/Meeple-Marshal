@@ -141,6 +141,7 @@ const fr: Messages = {
 	'bggGame.age': "Âge",
 	'bggGame.mechanics': "Mécaniques",
 	'bggGame.notSupported': "L'app ne prend pas encore ce jeu en charge : pas de règles, de mise en place ni de feuille de score. Vous pouvez quand même lancer une partie avec le chrono et l'ordre du tour, l'enregistrer dans l'historique, et le tirer au sort dans votre ludothèque.",
+	'bggGame.requestSupport': "Demander l'ajout de ce jeu",
 	'bggGame.expansionNotice': "Ceci est une extension : elle se joue avec son jeu de base. Lancez la partie depuis la page du jeu de base et choisissez-y l'extension.",
 	'bggGame.viewOnBgg': "Voir sur BoardGameGeek",
 	'bggGame.back': "← Retour aux jeux",

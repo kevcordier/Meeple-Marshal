@@ -144,6 +144,7 @@ const en = {
 	'bggGame.age': "Age",
 	'bggGame.mechanics': "Mechanics",
 	'bggGame.notSupported': "The app does not support this game yet: no rules, setup or score sheet. You can still start a game with the timer and turn order, log it in the history, and pick it at random from your library.",
+	'bggGame.requestSupport': "Ask for this game to be added",
 	'bggGame.expansionNotice': "This is an expansion: it is played with its base game. Start a game from the base game's page and pick the expansion there.",
 	'bggGame.viewOnBgg': "View on BoardGameGeek",
 	'bggGame.back': "← Back to the games",
