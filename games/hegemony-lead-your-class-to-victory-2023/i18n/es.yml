@@ -1,0 +1,296 @@
+# Spanish translation: texts only, keyed by id.
+name: "Hegemony: Lidera tu clase hacia la victoria"
+description: >
+  Un juego de estrategia económica y política asimétrico. Cada jugador dirige una clase social
+  (Clase Trabajadora, Clase Media, Clase Capitalista o el Estado), gestiona empresas, cobra salarios,
+  hace aprobar proyectos de ley en las elecciones e intenta moldear las políticas de la nación en su favor.
+  Diseñado por Varnavas Timotheou y Vangelis Bagiartakis, publicado por Hegemonic Project Games en 2023.
+expansions:
+  hegemony-lead-your-class-to-victory-crisis-control-2023: "Crisis y Control"
+  hegemony-lead-your-class-to-victory-historical-events-2023: "Eventos Históricos"
+
+setup:
+  pools:
+    classes-two:
+      working-class: { name: Clase Trabajadora, description: "Roja. Gana mediante la Prosperidad, los servicios públicos y las políticas socialistas." }
+      capitalist-class: { name: Clase Capitalista, description: "Azul. Construye Empresas, aumenta su Capital e impulsa políticas neoliberales." }
+    classes-three:
+      working-class: { name: Clase Trabajadora, description: "Roja. Gana mediante la Prosperidad, los servicios públicos y las políticas socialistas." }
+      middle-class: { name: Clase Media, description: "Amarilla. Dirige pequeñas Empresas y trabaja para otros; busca políticas centristas." }
+      capitalist-class: { name: Clase Capitalista, description: "Azul. Construye Empresas, aumenta su Capital e impulsa políticas neoliberales." }
+    classes-four:
+      working-class: { name: Clase Trabajadora, description: "Roja. Gana mediante la Prosperidad, los servicios públicos y las políticas socialistas." }
+      middle-class: { name: Clase Media, description: "Amarilla. Dirige pequeñas Empresas y trabaja para otros; busca políticas centristas." }
+      capitalist-class: { name: Clase Capitalista, description: "Azul. Construye Empresas, aumenta su Capital e impulsa políticas neoliberales." }
+      state: { name: El Estado, description: "Gris. Mantiene la Legitimidad con cada clase, gestiona los Eventos y dirige las Empresas Públicas." }
+    hidden-agendas:
+      no-hidden-agendas: { name: Sin Agendas Ocultas }
+      with-hidden-agendas: { name: Con Agendas Ocultas, description: "Cada jugador guarda un objetivo secreto que da puntos adicionales." }
+    crisis-response:
+      no-crisis-response: { name: Sin Respuesta a la Crisis }
+      with-crisis-response: { name: Con Respuesta a la Crisis, description: "Las cartas de Crisis sustituyen la intervención del FMI por efectos variados." }
+    new-action-cards:
+      no-new-action-cards: { name: Sin las nuevas cartas de Acción }
+      with-new-action-cards: { name: Con las nuevas cartas de Acción, description: "5 cartas adicionales por clase, muy interactivas: acordadlo antes de jugar." }
+    alternative-events:
+      standard-events: { name: Mazo de Eventos estándar }
+      with-alternative-events: { name: Eventos Alternativos, description: "Los Eventos del Estado dan un Beneficio permanente a la clase que los recibe." }
+
+  steps:
+    classes-two-players:
+      title: Clases
+      text: Con 2 jugadores, uno dirige la **Clase Trabajadora** y el otro la **Clase Capitalista**.
+    classes-three-players:
+      title: Clases
+      text: Con 3 jugadores, participan la Clase Trabajadora, la Clase Media y la Clase Capitalista; el Estado funciona automáticamente.
+    classes-four-players:
+      title: Clases
+      text: Con 4 jugadores, participan todas las clases, incluido el Estado.
+    automas:
+      title: Automas (Crisis y Control)
+      text: >
+        Un Automa puede ocupar el puesto de la Clase Trabajadora, la Clase Media o la Clase Capitalista (nunca el
+        del Estado). Cuenta cada Automa como un jugador en los pasos anteriores, prepáralo como una clase humana,
+        pero deja sus cartas de Acción en la caja y dale sus 30 cartas de IA, las cartas de Instrucciones y, en el
+        modo Avanzado, sus cartas de prioridad y marcadores de fila. Consulta el capítulo de reglas de *Crisis y
+        Control* para ver cómo juegan los Automas.
+    hidden-agendas-choice:
+      title: Agendas Ocultas (Crisis y Control)
+      text: Módulo opcional, independiente de los demás.
+    crisis-response-choice:
+      title: Respuesta a la Crisis (Crisis y Control)
+      text: Módulo opcional, independiente de los demás.
+    new-action-cards-choice:
+      title: Nuevas cartas de Acción (Crisis y Control)
+      text: Módulo opcional, independiente de los demás.
+    alternative-events-choice:
+      title: Eventos Alternativos (Crisis y Control)
+      text: Módulo opcional para partidas con un jugador Estado.
+    board:
+      title: Tablero principal
+      text: Coloca el tablero principal en el centro de la mesa.
+    capitalist-starting-companies:
+      title: Empresas iniciales de la Clase Capitalista
+      text: >
+        Coloca el Supermercado, el Centro Comercial, la Universidad y la Clínica en los espacios de Empresa de la
+        Clase Capitalista, cada uno con su marcador de Salario en **L2**.
+    public-companies:
+      title: Empresas Públicas
+      text: >
+        Conserva las 6 Empresas Públicas que corresponden al número de jugadores (2 rombos para 2 jugadores, 3 rombos
+        para 3–4 jugadores) y devuelve las otras 6 a la caja. Coloca las 3 iniciales en la primera fila bajo Salud,
+        Educación e Influencia (Salario en **L2**), una carta boca abajo de cada tipo en la segunda fila y las 3
+        últimas boca abajo en la tercera fila.
+    middle-starting-companies:
+      title: Empresas iniciales de la Clase Media
+      text: Coloca la Tienda de Barrio y la Consulta Médica en los espacios de Empresa de la Clase Media, con Salario en **L2**.
+    decks:
+      title: Acuerdos Comerciales, Exportación e Inmigración
+      text: >
+        Baraja el mazo de Acuerdos Comerciales y revela su carta superior. Baraja el mazo de Exportación, revela su
+        carta superior y coloca el marcador de Importación en el espacio central. Baraja el mazo de Inmigración en su
+        espacio.
+    policies:
+      title: Políticas
+      text: |
+        Coloca los marcadores de Política en estas secciones:
+
+        | Política | 1 Fiscal | 2 Mercado Laboral | 3 Impuestos | 4 Salud | 5 Educación | 6 Comercio Exterior | 7 Inmigración |
+        | --- | --- | --- | --- | --- | --- | --- | --- |
+        | Sección | C | B | A | B | C | B | B |
+
+        Coloca el marcador de Multiplicador de Impuestos en **5**.
+    state-treasury:
+      title: Tesorería del Estado y Servicios Públicos
+      text: >
+        Pon **120** en la Tesorería del Estado. Los Servicios Públicos empiezan con **5 de Salud, 5 de Educación y 3
+        de Influencia**.
+    state-treasury-three-four:
+      title: Tesorería del Estado y Servicios Públicos
+      text: >
+        Pon **120** en la Tesorería del Estado. Los Servicios Públicos empiezan con **6 de Salud, 6 de Educación y 4
+        de Influencia**.
+    markers-and-bag:
+      title: Marcadores y bolsa de Votación
+      text: >
+        Marcador de ronda en 1, todos los marcadores de puntuación en 0. Clasifica los cubos de Votación por color y
+        mete **8 cubos de cada uno de los 3 colores** en la bolsa, incluso con 2 jugadores.
+    supply:
+      title: Reserva general
+      text: >
+        Forma montones de recursos, dinero, Maquinaria, Préstamos, fichas de Almacén, fichas de Huelga y de
+        Manifestación y cubos marcadores. Agrupa los trabajadores por clase y cualificación cerca del tablero. Ten a
+        mano la ayuda de juego general.
+    supply-two-players:
+      title: Componentes no utilizados
+      text: Devuelve los trabajadores de la Clase Media a la caja.
+    supply-four-players:
+      title: Fichas de Legitimidad
+      text: Añade las fichas de Legitimidad a la reserva.
+    working-class:
+      title: Clase Trabajadora
+      text: >
+        Tablero, marcador de Población en 10 trabajadores, Prosperidad en 0, **30** de dinero y 1 de Influencia, 3
+        marcadores de Proyecto de ley rojos y la ficha de Voto. Baraja las cartas de Acción y roba 7. Aparta las 2
+        cartas de Granja Cooperativa: solo algunas cartas las ponen en juego.
+    working-workers-two:
+      title: Trabajadores de la Clase Trabajadora
+      text: >
+        Coloca los trabajadores iniciales (de pie, pero cuentan como asignados): Supermercado verde + no cualificado,
+        Centro Comercial azul + no cualificado, Hospital Público blanco + no cualificado, Universidad Pública naranja
+        + no cualificado. Después añade 1 trabajador no cualificado a Desempleados y roba **1** carta de Inmigración:
+        añade el trabajador de la Clase Trabajadora que muestra y coloca la carta al fondo del mazo.
+    working-workers-three-four:
+      title: Trabajadores de la Clase Trabajadora
+      text: >
+        Coloca los trabajadores iniciales (de pie, pero cuentan como asignados): Supermercado verde + no cualificado,
+        Universidad naranja + no cualificado, Hospital Universitario blanco + 2 no cualificados. Después añade 1
+        trabajador no cualificado a Desempleados y roba **2** cartas de Inmigración: añade los trabajadores de la
+        Clase Trabajadora que muestran y coloca las cartas al fondo del mazo.
+    capitalist-class:
+      title: Clase Capitalista
+      text: >
+        Tablero, **120** de Ingresos, marcador de Riqueza junto a la tabla de Riqueza. Almacén: 1 de Alimentos, 2 de
+        Lujo, 2 de Educación, 1 de Influencia; precios de venta: Alimentos 12, los demás 8. Ficha de Zona de Libre
+        Comercio, 3 marcadores de Proyecto de ley azules y la ficha de Voto. Baraja las cartas de Acción y roba 7.
+        Baraja las Empresas Capitalistas y revela 4 como Mercado.
+    middle-class:
+      title: Clase Media
+      text: >
+        Tablero, Población en 10, Prosperidad en 0, **40** de dinero y 1 de Influencia. Almacén: 1 de Alimentos, 1 de
+        Salud; precios de venta: Alimentos 12, los demás 8. 3 marcadores de Proyecto de ley amarillos y la ficha de
+        Voto. Baraja las cartas de Acción y roba 7. Baraja las Empresas de la Clase Media y revela 3 como Mercado.
+    middle-workers:
+      title: Trabajadores de la Clase Media
+      text: >
+        Coloca los trabajadores iniciales: Universidad Técnica naranja + 2 no cualificados, Centro Comercial azul +
+        no cualificado, Tienda de Barrio verde, Consulta Médica blanco. Tras mirar el Mercado Capitalista, añade 1
+        trabajador cualificado a tu elección a Desempleados, después roba 2 cartas de Inmigración y añade los
+        trabajadores de la Clase Media que muestran.
+    state:
+      title: El Estado
+      text: >
+        Tablero, marcadores de Legitimidad en el 2.º espacio de las 3 escalas, 1 de Influencia, 3 marcadores de
+        Proyecto de ley grises y la ficha de Voto. Baraja las cartas de Acción y roba 7. Baraja los Eventos y revela
+        2 (baraja de nuevo y roba otra vez cualquier carta de "Solo rondas 2–5"). Baraja las Agendas Políticas y
+        revela la superior. Coloca la ficha de Bienestar de Salud bajo Salud en los Servicios Públicos por su cara 4B
+        y deja la ficha de Bienestar de Educación junto al tablero.
+    alternative-events:
+      title: Eventos Alternativos
+      text: Usa el mazo de Eventos Alternativos en lugar del mazo de Eventos estándar.
+    new-action-cards:
+      title: Nuevas cartas de Acción
+      text: Baraja las 5 nuevas cartas de Acción de cada clase (marcadas con puntos junto al título) en el mazo de esa clase antes de robar.
+    hidden-agendas:
+      title: Agendas Ocultas
+      text: >
+        Cada jugador roba 2 Agendas Ocultas de su clase y se queda 1 en secreto. Un Automa revela todas sus agendas
+        boca arriba.
+    crisis-response:
+      title: Respuesta a la Crisis
+      text: >
+        Baraja las 10 cartas de Crisis y revela la superior; ten a mano las cartas de Bono y las 2 fichas de
+        Bloqueo. La Crisis revelada sustituye los efectos del FMI.
+    historical-events:
+      title: Eventos Históricos
+      text: >
+        Clasifica las cartas por período y baraja cada grupo. Roba 1 carta sin mirar de cada uno de los 6 grupos y
+        apílalas boca abajo: Período Temprano arriba, luego los Períodos I a V, con el Período V al fondo. Devuelve
+        el resto a la caja. Revela la carta del Período Temprano y aplica su efecto de preparación.
+
+score:
+  categories:
+    track:
+      label: Escala de puntuación
+      hint: "Puntos de Victoria en la escala de puntuación al final de la ronda 5, antes de la puntuación final"
+    policies:
+      label: Políticas
+      hint: >
+        Clases Trabajadora y Capitalista: políticas 1–5 en tu sección (A o C), 1/2/3/4/5 = 1/4/8/12/18 puntos.
+        Clase Media: políticas 1–5 en la sección B, 1/2/3/4/5 = 1/3/6/10/15 puntos.
+        Estado: sin puntos por políticas (sus Agendas Políticas puntúan durante la partida)
+    money:
+      label: Dinero
+      hint: "Clase Trabajadora: 1 punto por cada 10 de dinero (máx. 15). Clase Media: 1 por cada 15 de dinero. Estado: 1 por cada 30 en la Tesorería. Capitalista: ninguno (el Capital puntúa cada ronda)"
+    storage:
+      label: Recursos almacenados
+      hint: "1 punto por cada 2 de Alimentos y por cada 3 de cada otro recurso en tus Almacenes (no en Bienes y Servicios); el Capitalista cuenta la Zona de Libre Comercio, el Estado cuenta además 3 de Influencia de Medios como 1 punto"
+    loans:
+      label: Préstamos
+      hint: "Puntos perdidos por Préstamos: el Capitalista pierde 5 por Préstamo; los demás pagan 55 por Préstamo, o pierden 1 punto por cada 5 de dinero que no puedan pagar"
+    hidden-agenda:
+      label: Agenda Oculta
+      hint: "Puntos de la Agenda Oculta cumplida que aún no están en la escala de puntuación (Automa: su mejor agenda cumplida)"
+  tiebreakRule: >
+    Gana el jugador empatado con más políticas 1–5 en su propia sección (A para la Clase Trabajadora, B para la
+    Clase Media, C para la Clase Capitalista, las políticas de su Agenda Política para el Estado). Si persiste el
+    empate: gana el Estado si está entre ellos; si no, quien tenga más cubos de Votación; si no, la victoria se
+    comparte.
+
+play:
+  turn:
+    preparation:
+      title: 1. Preparación (desde la ronda 2)
+      text: >
+        Avanza el marcador de ronda. Cada clase paga 5 de intereses por Préstamo y roba hasta tener 7 cartas. Clase
+        Trabajadora: −1 de Prosperidad, 2 nuevos trabajadores no cualificados más Inmigración. Clase Media: −2 de
+        Prosperidad, rellena el Mercado hasta 3, 1 trabajador no cualificado + 1 cualificado más Inmigración.
+        Capitalista: rellena el Mercado hasta 4, nuevos Acuerdos Comerciales (Política 6), nueva carta de
+        Exportación. Estado: 2 nuevos Eventos y una nueva Agenda Política.
+    historical-event:
+      title: Evento Histórico
+      text: Al final de la Preparación (ronda 1 incluida), revela el siguiente Evento Histórico encima del anterior.
+    action:
+      title: 2. Acción
+      text: >
+        5 turnos cada uno, en el orden Trabajadora, Media, Capitalista, Estado. Un turno = jugar una carta por su
+        efecto o descartarla para una Acción Básica, más como máximo una Acción Gratuita antes o después. Conserva
+        las 2 últimas cartas para la siguiente ronda.
+    production:
+      title: 3. Producción
+      text: >
+        En orden inverso (Estado, Capitalista, Media, Trabajadora), cada paso lo hacen todos: produce y paga los
+        Salarios (las Huelgas se resuelven primero), las Clases Trabajadora y Media alimentan a su Población,
+        comprueba el FMI y después paga los impuestos a la Tesorería.
+    crisis-response:
+      title: Crisis en lugar del FMI
+      text: Con Respuesta a la Crisis, la carta de Crisis revelada sustituye los efectos del FMI; después apártala y revela la siguiente.
+    elections:
+      title: 4. Elecciones
+      text: >
+        Solo si se ha propuesto un Proyecto de ley. Rellena la bolsa una vez y luego vota las políticas 1 a 7 en
+        orden: declara A favor o En contra, roba 5 cubos, gasta Influencia en secreto. Un empate se aprueba. Si se
+        aprueba: el proponente gana 3 puntos, los demás partidarios 1.
+    scoring:
+      title: 5. Puntuación
+      text: >
+        Clase Media: 1 Prosperidad gratis si es inferior a su número de Empresas operativas. Capitalista: Ingresos
+        a Capital, puntos de la tabla de Riqueza. Sindicatos: 2 puntos cada uno. Estado: puntos de Legitimidad, luego
+        reduce la Legitimidad a la mitad, penalizaciones de Eventos.
+    final-scoring:
+      title: Fin de la partida
+      text: Tras la ronda 5, salda los Préstamos y puntúa políticas, dinero y recursos almacenados (consulta la hoja de puntuación).
+  actions:
+    propose-bill: { title: Proponer Proyecto de ley, tag: "Todas las clases", text: "Coloca un marcador de Proyecto de ley en una sección adyacente a la actual (un Proyecto de ley por política). Paga 1 de Influencia para una Votación Inmediata." }
+    political-pressure: { title: Ejercer Presión Política, tag: "Trabajadora, Media, Capitalista", text: "Añade 3 de tus cubos de Votación a la bolsa." }
+    assign-workers: { title: Asignar Trabajadores, tag: "Trabajadora, Media", text: "Mueve hasta 3 de tus trabajadores no comprometidos a Empresas completamente vacías (los espacios cualificados requieren la cualificación correspondiente); pasan a estar comprometidos." }
+    buy-goods: { title: Comprar Bienes y Servicios, tag: "Trabajadora, Media", text: "Elige un recurso y compra hasta tu Población de ese recurso en hasta 2 fuentes." }
+    strike: { title: Huelga, tag: Trabajadora, text: "Fichas de Huelga en hasta 2 Empresas con trabajadores tuyos cuyo Salario no sea L3. Las Huelgas sin resolver detienen la producción y dan 1 de Influencia cada una." }
+    demonstration: { title: Manifestación, tag: Trabajadora, text: "Solo con al menos 2 trabajadores desempleados más que puestos libres. Si se mantiene hasta la Producción, gana 1 de Influencia y haz perder puntos a los demás." }
+    build-company: { title: Construir Empresa, tag: "Media, Capitalista", text: "Paga una Empresa de tu Mercado, fija su Salario y, opcionalmente, dótala de personal." }
+    sell-company: { title: Vender Empresa, tag: "Media, Capitalista", text: "Vende una Empresa sin trabajadores comprometidos por su coste; sus trabajadores pasan a estar desempleados." }
+    foreign-market: { title: Vender al Mercado Exterior, tag: "Media, Capitalista, Estado", text: "Cumple cada transacción de Exportación como máximo una vez. La Clase Media gana 1 punto por transacción." }
+    extra-shift: { title: Turno Extra, tag: Media, text: "Compromete los trabajadores de la Clase Media de una Empresa y produce ahora; paga el Salario del empleado." }
+    business-deal: { title: Hacer Acuerdo Comercial, tag: Capitalista, text: "Paga el coste de la carta; los bienes van a tu Almacén (con aranceles) o a la Zona de Libre Comercio." }
+    lobby: { title: Hacer Lobby, tag: Capitalista, text: "Paga 30 del Capital, gana 3 de Influencia." }
+    event-action: { title: Acción de Evento, tag: Estado, text: "Cumple la tarea de un Evento, toma su recompensa y descártalo." }
+    meet-mps: { title: Reunirse con los Diputados de un Partido, tag: Estado, text: "Da 2 de Influencia a un jugador; +1 de Legitimidad con esa clase." }
+    extra-tax: { title: Impuesto Extra, tag: Estado, text: "Toma 10 de cada otro jugador, luego −1 de Legitimidad con las dos clases más bajas." }
+    campaign: { title: Campaña, tag: Estado, text: "Mueve hasta 3 de Influencia de Medios a tu Influencia personal." }
+    use-services: { title: Usar Sanidad / Educación / Lujo, tag: Gratuita, text: "Trabajadora, Media: gasta de ese recurso una cantidad igual a tu Población para +1 de Prosperidad y puntos. Sanidad: +2 puntos y un trabajador; Educación: cualifica a un trabajador." }
+    adjust-prices-wages: { title: Ajustar Precios / Salarios, tag: Gratuita, text: "Cambia tus precios de venta (Media, Capitalista) o los Salarios de tus Empresas (también el Estado)." }
+    swap-workers: { title: Intercambiar Trabajadores, tag: Gratuita, text: "Trabajadora, Media: intercambia dos de tus trabajadores." }
+    give-bonus: { title: Dar Bonificación, tag: Gratuita, text: "Capitalista: paga 5 a los trabajadores de una Empresa operativa y compromételos." }
+    buy-storage: { title: Comprar Almacén, tag: Gratuita, text: "Capitalista: paga 20 por una ficha de Almacén (una por recurso)." }
+    receive-benefits: { title: Recibir Beneficios, tag: Gratuita, text: "Con un jugador Estado: toma un Beneficio; el Estado gana 1 punto." }
+    pay-off-loan: { title: Saldar Préstamo, tag: Gratuita, text: "Paga 50 para devolver un Préstamo." }

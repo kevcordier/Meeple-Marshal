@@ -1,0 +1,295 @@
+name: "Hegemony: Führe deine Klasse zum Sieg"
+description: >
+  Ein asymmetrisches Wirtschafts- und Politikstrategiespiel. Jeder Spieler führt eine gesellschaftliche Klasse
+  (Arbeiterklasse, Mittelschicht, Kapitalistenklasse oder den Staat), betreibt Unternehmen, verdient Löhne,
+  bringt Gesetzesentwürfe durch die Wahlen und versucht, die Politik des Landes zum eigenen Vorteil zu lenken.
+  Entwickelt von Varnavas Timotheou und Vangelis Bagiartakis, 2023 veröffentlicht von Hegemonic Project Games.
+expansions:
+  hegemony-lead-your-class-to-victory-crisis-control-2023: "Krise & Kontrolle"
+  hegemony-lead-your-class-to-victory-historical-events-2023: "Historische Ereignisse"
+
+setup:
+  pools:
+    classes-two:
+      working-class: { name: Arbeiterklasse, description: "Rot. Gewinnt durch Wohlstand, öffentliche Dienstleistungen und sozialistische Politik." }
+      capitalist-class: { name: Kapitalistenklasse, description: "Blau. Baut Unternehmen auf, mehrt das Kapital und treibt neoliberale Politik voran." }
+    classes-three:
+      working-class: { name: Arbeiterklasse, description: "Rot. Gewinnt durch Wohlstand, öffentliche Dienstleistungen und sozialistische Politik." }
+      middle-class: { name: Mittelschicht, description: "Gelb. Führt kleine Unternehmen und arbeitet für andere, strebt eine Politik der Mitte an." }
+      capitalist-class: { name: Kapitalistenklasse, description: "Blau. Baut Unternehmen auf, mehrt das Kapital und treibt neoliberale Politik voran." }
+    classes-four:
+      working-class: { name: Arbeiterklasse, description: "Rot. Gewinnt durch Wohlstand, öffentliche Dienstleistungen und sozialistische Politik." }
+      middle-class: { name: Mittelschicht, description: "Gelb. Führt kleine Unternehmen und arbeitet für andere, strebt eine Politik der Mitte an." }
+      capitalist-class: { name: Kapitalistenklasse, description: "Blau. Baut Unternehmen auf, mehrt das Kapital und treibt neoliberale Politik voran." }
+      state: { name: Der Staat, description: "Grau. Wahrt die Legitimität bei jeder Klasse, bearbeitet Ereignisse und führt öffentliche Unternehmen." }
+    hidden-agendas:
+      no-hidden-agendas: { name: Ohne Geheime Agenden }
+      with-hidden-agendas: { name: Mit Geheimen Agenden, description: "Jeder Spieler behält ein geheimes Ziel, das zusätzliche Punkte bringt." }
+    crisis-response:
+      no-crisis-response: { name: Ohne Krisenreaktion }
+      with-crisis-response: { name: Mit Krisenreaktion, description: "Krisenkarten ersetzen das Eingreifen des IWF durch vielfältige Effekte." }
+    new-action-cards:
+      no-new-action-cards: { name: Ohne die neuen Aktionskarten }
+      with-new-action-cards: { name: Mit den neuen Aktionskarten, description: "5 zusätzliche Karten pro Klasse, sehr interaktiv: Einigt euch vor dem Spiel darauf." }
+    alternative-events:
+      standard-events: { name: Standard-Ereigniskarten }
+      with-alternative-events: { name: Alternative Ereignisse, description: "Die Ereignisse des Staates geben der Klasse, die sie erhält, einen dauerhaften Vorteil." }
+
+  steps:
+    classes-two-players:
+      title: Klassen
+      text: Bei 2 Spielern führt ein Spieler die **Arbeiterklasse** und der andere die **Kapitalistenklasse**.
+    classes-three-players:
+      title: Klassen
+      text: Bei 3 Spielern sind Arbeiterklasse, Mittelschicht und Kapitalistenklasse im Spiel; der Staat läuft automatisch.
+    classes-four-players:
+      title: Klassen
+      text: Bei 4 Spielern sind alle Klassen im Spiel, auch der Staat.
+    automas:
+      title: Automas (Krise & Kontrolle)
+      text: >
+        Ein Automa kann den Platz der Arbeiterklasse, der Mittelschicht oder der Kapitalistenklasse einnehmen (nie den
+        des Staates). Zählt jeden Automa in den obigen Schritten als Spieler, bereitet ihn wie eine menschliche Klasse
+        vor, lasst aber seine Aktionskarten in der Schachtel und gebt ihm seine 30 KI-Karten, Anweisungskarten und im
+        fortgeschrittenen Modus seine Prioritätskarten und Reihenmarker. Wie Automas spielen, steht im Regelkapitel
+        *Krise & Kontrolle*.
+    hidden-agendas-choice:
+      title: Geheime Agenden (Krise & Kontrolle)
+      text: Optionales Modul, unabhängig von den anderen.
+    crisis-response-choice:
+      title: Krisenreaktion (Krise & Kontrolle)
+      text: Optionales Modul, unabhängig von den anderen.
+    new-action-cards-choice:
+      title: Neue Aktionskarten (Krise & Kontrolle)
+      text: Optionales Modul, unabhängig von den anderen.
+    alternative-events-choice:
+      title: Alternative Ereignisse (Krise & Kontrolle)
+      text: Optionales Modul für Partien mit einem Staatsspieler.
+    board:
+      title: Hauptspielplan
+      text: Legt den Hauptspielplan in die Tischmitte.
+    capitalist-starting-companies:
+      title: Startunternehmen der Kapitalistenklasse
+      text: >
+        Legt Supermarkt, Einkaufszentrum, Hochschule und Klinik auf die Unternehmensfelder der Kapitalistenklasse, jeweils
+        mit ihrem Lohnmarker auf **L2**.
+    public-companies:
+      title: Öffentliche Unternehmen
+      text: >
+        Behaltet die 6 öffentlichen Unternehmen passend zur Spielerzahl (2 Rauten bei 2 Spielern, 3 Rauten bei 3–4
+        Spielern) und legt die anderen 6 zurück in die Schachtel. Legt die 3 Startunternehmen in die erste Reihe unter
+        Gesundheit, Bildung und Einfluss (Lohn auf **L2**), je eine verdeckte Karte jeder Art in die zweite Reihe und
+        die letzten 3 verdeckt in die dritte Reihe.
+    middle-starting-companies:
+      title: Startunternehmen der Mittelschicht
+      text: Legt den Kiosk und die Arztpraxis auf Unternehmensfelder der Mittelschicht, Lohn auf **L2**.
+    decks:
+      title: Geschäftsabschlüsse, Export und Einwanderung
+      text: >
+        Mischt den Stapel der Geschäftsabschlüsse und deckt die oberste Karte auf. Mischt den Exportstapel, deckt die
+        oberste Karte auf und legt den Importmarker auf das mittlere Feld. Mischt den Einwanderungsstapel und legt ihn
+        auf sein Feld.
+    policies:
+      title: Politik
+      text: |
+        Legt die Politikmarker auf diese Abschnitte:
+
+        | Politik | 1 Finanzen | 2 Arbeitsmarkt | 3 Besteuerung | 4 Gesundheit | 5 Bildung | 6 Außenhandel | 7 Einwanderung |
+        | --- | --- | --- | --- | --- | --- | --- | --- |
+        | Abschnitt | C | B | A | B | C | B | B |
+
+        Legt den Steuermultiplikator-Marker auf **5**.
+    state-treasury:
+      title: Staatskasse und öffentliche Dienstleistungen
+      text: >
+        Legt **120** in die Staatskasse. Die öffentlichen Dienstleistungen beginnen mit **5 Gesundheit, 5 Bildung und
+        3 Einfluss**.
+    state-treasury-three-four:
+      title: Staatskasse und öffentliche Dienstleistungen
+      text: >
+        Legt **120** in die Staatskasse. Die öffentlichen Dienstleistungen beginnen mit **6 Gesundheit, 6 Bildung und
+        4 Einfluss**.
+    markers-and-bag:
+      title: Marker und Stimmbeutel
+      text: >
+        Rundenmarker auf 1, alle Wertungsmarker auf 0. Sortiert die Stimmwürfel nach Farben und legt **8 Würfel jeder
+        der 3 Farben** in den Beutel, auch bei 2 Spielern.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Bildet Stapel aus Ressourcen, Geld, Maschinen, Krediten, Lagerplättchen, Streik- und Demonstrationsmarkern und
+        Markerwürfeln. Gruppiert die Arbeiter nach Klasse und Qualifikation neben dem Spielplan. Haltet die allgemeine
+        Spielhilfe griffbereit.
+    supply-two-players:
+      title: Nicht benötigte Bestandteile
+      text: Legt die Arbeiter der Mittelschicht zurück in die Schachtel.
+    supply-four-players:
+      title: Legitimitätsmarker
+      text: Legt die Legitimitätsmarker in den Vorrat.
+    working-class:
+      title: Arbeiterklasse
+      text: >
+        Spielertableau, Bevölkerungsmarker auf 10 Arbeiter, Wohlstand auf 0, **30** Geld und 1 Einfluss, 3 rote
+        Gesetzesentwurf-Marker und das Stimmplättchen. Mischt die Aktionskarten und zieht 7. Legt die 2 Genossenschaftshof-Karten
+        beiseite: Nur manche Karten bringen sie ins Spiel.
+    working-workers-two:
+      title: Arbeiter der Arbeiterklasse
+      text: >
+        Setzt die Startarbeiter ein (stehend, sie zählen aber als zugewiesen): Supermarkt grün + ungelernt,
+        Einkaufszentrum blau + ungelernt, Öffentliches Krankenhaus weiß + ungelernt, Öffentliche Universität orange +
+        ungelernt. Fügt dann 1 ungelernten Arbeiter zu den Arbeitslosen hinzu und zieht **1** Einwanderungskarte: Fügt den
+        darauf gezeigten Arbeiter der Arbeiterklasse hinzu und legt die Karte dann unter den Stapel.
+    working-workers-three-four:
+      title: Arbeiter der Arbeiterklasse
+      text: >
+        Setzt die Startarbeiter ein (stehend, sie zählen aber als zugewiesen): Supermarkt grün + ungelernt, Hochschule
+        orange + ungelernt, Universitätsklinik weiß + 2 ungelernte. Fügt dann 1 ungelernten Arbeiter zu den Arbeitslosen
+        hinzu und zieht **2** Einwanderungskarten: Fügt die darauf gezeigten Arbeiter der Arbeiterklasse hinzu und legt
+        die Karten dann unter den Stapel.
+    capitalist-class:
+      title: Kapitalistenklasse
+      text: >
+        Spielertableau, **120** Einnahmen, Vermögensmarker neben der Vermögenstabelle. Lager: 1 Nahrung, 2 Luxus,
+        2 Bildung, 1 Einfluss; Verkaufspreise Nahrung 12, die übrigen 8. Freihandelszonen-Plättchen, 3 blaue
+        Gesetzesentwurf-Marker und das Stimmplättchen. Mischt die Aktionskarten und zieht 7. Mischt die Unternehmen der
+        Kapitalistenklasse und deckt 4 als Markt auf.
+    middle-class:
+      title: Mittelschicht
+      text: >
+        Spielertableau, Bevölkerung auf 10, Wohlstand auf 0, **40** Geld und 1 Einfluss. Lager: 1 Nahrung, 1 Gesundheit;
+        Verkaufspreise Nahrung 12, die übrigen 8. 3 gelbe Gesetzesentwurf-Marker und das Stimmplättchen. Mischt die
+        Aktionskarten und zieht 7. Mischt die Unternehmen der Mittelschicht und deckt 3 als Markt auf.
+    middle-workers:
+      title: Arbeiter der Mittelschicht
+      text: >
+        Setzt die Startarbeiter ein: Technische Universität orange + 2 ungelernte, Einkaufszentrum blau + ungelernt,
+        Kiosk grün, Arztpraxis weiß. Fügt nach dem Blick auf den Markt der Kapitalistenklasse 1 gelernten Arbeiter
+        eurer Wahl zu den Arbeitslosen hinzu, zieht dann 2 Einwanderungskarten und fügt die darauf gezeigten Arbeiter der
+        Mittelschicht hinzu.
+    state:
+      title: Der Staat
+      text: >
+        Spielertableau, Legitimitätsmarker auf das 2. Feld der 3 Leisten, 1 Einfluss, 3 graue Gesetzesentwurf-Marker und
+        das Stimmplättchen. Mischt die Aktionskarten und zieht 7. Mischt die Ereigniskarten und deckt 2 auf (mischt und
+        zieht jede Karte „nur Runden 2–5“ neu). Mischt die Politischen Agenden und deckt die oberste auf. Legt das
+        Gesundheits-Sozialplättchen unter Gesundheit bei den öffentlichen Dienstleistungen auf seine Seite 4B und
+        haltet das Bildungs-Sozialplättchen neben dem Spielplan bereit.
+    alternative-events:
+      title: Alternative Ereignisse
+      text: Verwendet den Stapel der Alternativen Ereignisse statt des Standard-Ereignisstapels.
+    new-action-cards:
+      title: Neue Aktionskarten
+      text: Mischt die 5 neuen Aktionskarten jeder Klasse (an den Punkten neben dem Titel erkennbar) vor dem Ziehen in den Stapel dieser Klasse.
+    hidden-agendas:
+      title: Geheime Agenden
+      text: >
+        Jeder Spieler zieht 2 Geheime Agenden seiner Klasse und behält 1 geheim. Ein Automa deckt stattdessen alle seine
+        Agenden offen auf.
+    crisis-response:
+      title: Krisenreaktion
+      text: >
+        Mischt die 10 Krisenkarten und deckt die oberste auf; haltet die Anleihekarten und die 2 Sperrmarker bereit. Die
+        aufgedeckte Krise ersetzt die Effekte des IWF.
+    historical-events:
+      title: Historische Ereignisse
+      text: >
+        Sortiert die Karten nach Epoche und mischt jede Gruppe. Zieht aus jeder der 6 Gruppen 1 Karte ungesehen und
+        stapelt sie verdeckt: Frühzeit oben, dann die Epochen I bis V, Epoche V ganz unten. Legt den Rest zurück in die
+        Schachtel. Deckt die Karte der Frühzeit auf und führt ihren Aufbaueffekt aus.
+
+score:
+  categories:
+    track:
+      label: Wertungsleiste
+      hint: "Siegpunkte auf der Wertungsleiste am Ende von Runde 5, vor der Schlusswertung"
+    policies:
+      label: Politik
+      hint: >
+        Arbeiterklasse und Kapitalistenklasse: Politikbereiche 1–5 in eurem Abschnitt (A oder C), 1/2/3/4/5 = 1/4/8/12/18
+        Punkte. Mittelschicht: Politikbereiche 1–5 in Abschnitt B, 1/2/3/4/5 = 1/3/6/10/15 Punkte. Staat: keine
+        Politikpunkte (seine Politischen Agenden punkten während des Spiels)
+    money:
+      label: Geld
+      hint: "Arbeiterklasse: 1 Punkt pro 10 Geld (max. 15). Mittelschicht: 1 pro 15 Geld. Staat: 1 pro 30 in der Staatskasse. Kapitalistenklasse: keine (das Kapital punktet jede Runde)"
+    storage:
+      label: Gelagerte Ressourcen
+      hint: "1 Punkt pro 2 Nahrung und pro 3 jeder anderen Ressource in euren Lagern (nicht bei Waren & Dienstleistungen); die Kapitalistenklasse zählt die Freihandelszone, der Staat zählt außerdem 3 Medien-Einfluss als 1 Punkt"
+    loans:
+      label: Kredite
+      hint: "Durch Kredite verlorene Punkte: Die Kapitalistenklasse verliert 5 pro Kredit; die anderen zahlen 55 pro Kredit oder verlieren 1 Punkt pro 5 Geld, die sie nicht zahlen können"
+    hidden-agenda:
+      label: Geheime Agenda
+      hint: "Punkte der erfüllten Geheimen Agenda, die noch nicht auf der Wertungsleiste stehen (Automa: seine beste erfüllte Agenda)"
+  tiebreakRule: >
+    Bei Gleichstand gewinnt der beteiligte Spieler mit den meisten der Politikbereiche 1–5 in seinem eigenen Abschnitt
+    (A für die Arbeiterklasse, B für die Mittelschicht, C für die Kapitalistenklasse, die Politik seiner Politischen
+    Agenda für den Staat). Immer noch Gleichstand: Der Staat gewinnt, wenn er beteiligt ist; sonst die meisten
+    Stimmwürfel; sonst wird der Sieg geteilt.
+
+play:
+  turn:
+    preparation:
+      title: 1. Vorbereitung (ab Runde 2)
+      text: >
+        Rundenmarker vorrücken. Jede Klasse zahlt 5 Zinsen pro Kredit und zieht auf 7 Karten nach. Arbeiterklasse: −1
+        Wohlstand, 2 neue ungelernte Arbeiter plus Einwanderung. Mittelschicht: −2 Wohlstand, Markt auf 3 auffüllen, 1
+        ungelernter + 1 gelernter Arbeiter plus Einwanderung. Kapitalistenklasse: Markt auf 4 auffüllen, neue
+        Geschäftsabschlüsse (Politik 6), neue Exportkarte. Staat: 2 neue Ereignisse und eine neue Politische Agenda.
+    historical-event:
+      title: Historisches Ereignis
+      text: Deckt am Ende der Vorbereitung (auch in Runde 1) das nächste Historische Ereignis auf dem vorherigen auf.
+    action:
+      title: 2. Aktion
+      text: >
+        Jeder hat 5 Züge, in der Reihenfolge Arbeiterklasse, Mittelschicht, Kapitalistenklasse, Staat. Ein Zug = eine
+        Karte wegen ihres Effekts ausspielen oder für eine Basisaktion abwerfen, dazu höchstens eine freie Aktion vorher
+        oder nachher. Die letzten 2 Karten bleiben für die nächste Runde auf der Hand.
+    production:
+      title: 3. Produktion
+      text: >
+        In umgekehrter Reihenfolge (Staat, Kapitalistenklasse, Mittelschicht, Arbeiterklasse), wobei jeder Schritt von
+        allen erledigt wird: produzieren und Löhne zahlen (Streiks werden zuerst abgehandelt), Arbeiterklasse und
+        Mittelschicht ernähren ihre Bevölkerung, IWF prüfen, dann Steuern an die Staatskasse zahlen.
+    crisis-response:
+      title: Krise statt IWF
+      text: Mit der Krisenreaktion ersetzt die aufgedeckte Krisenkarte die Effekte des IWF; legt sie dann beiseite und deckt die nächste auf.
+    elections:
+      title: 4. Wahlen
+      text: >
+        Nur wenn ein Gesetzesentwurf eingebracht wurde. Beutel einmal auffüllen, dann die Politikbereiche 1 bis 7 der
+        Reihe nach abstimmen: Dafür oder Dagegen erklären, 5 Würfel ziehen, Einfluss geheim einsetzen. Bei
+        Gleichstand wird der Entwurf angenommen. Angenommen: Der Einbringer erhält 3 Punkte, andere Unterstützer 1.
+    scoring:
+      title: 5. Wertung
+      text: >
+        Mittelschicht: 1 kostenloser Wohlstand, wenn er unter der Zahl ihrer arbeitenden Unternehmen liegt.
+        Kapitalistenklasse: Einnahmen zum Kapital, Punkte aus der Vermögenstabelle. Gewerkschaften: je 2 Punkte. Staat:
+        Legitimitätspunkte, dann Legitimität halbieren, Ereignisstrafen.
+    final-scoring:
+      title: Spielende
+      text: Nach Runde 5 Kredite begleichen und Politik, Geld und gelagerte Ressourcen werten (siehe Wertungsblock).
+
+  actions:
+    propose-bill: { title: Gesetzesentwurf einbringen, tag: "Jede Klasse", text: "Legt einen Gesetzesentwurf-Marker auf einen Abschnitt neben dem aktuellen (ein Entwurf pro Politikbereich). Zahlt 1 Einfluss für eine sofortige Abstimmung." }
+    political-pressure: { title: Politischen Druck ausüben, tag: "Arbeiter, Mittelschicht, Kapitalisten", text: "Legt 3 eurer Stimmwürfel in den Beutel." }
+    assign-workers: { title: Arbeiter zuweisen, tag: "Arbeiter, Mittelschicht", text: "Bewegt bis zu 3 eurer nicht gebundenen Arbeiter in komplett leere Unternehmen (qualifizierte Plätze brauchen die passende Qualifikation); sie werden gebunden." }
+    buy-goods: { title: Waren & Dienstleistungen kaufen, tag: "Arbeiter, Mittelschicht", text: "Wählt eine Ressource und kauft bis zu eurer Bevölkerung aus bis zu 2 Quellen." }
+    strike: { title: Streik, tag: Arbeiterklasse, text: "Streikmarker auf bis zu 2 Unternehmen mit euren Arbeitern, deren Lohn nicht L3 ist. Nicht beigelegte Streiks stoppen die Produktion und geben je 1 Einfluss." }
+    demonstration: { title: Demonstration, tag: Arbeiterklasse, text: "Nur mit mindestens 2 Arbeitslosen mehr als offenen Plätzen. Hält sie bis zur Produktion an, erhaltet ihr 1 Einfluss und die anderen verlieren Punkte." }
+    build-company: { title: Unternehmen bauen, tag: "Mittelschicht, Kapitalisten", text: "Zahlt für ein Unternehmen aus eurem Markt, legt seinen Lohn fest und besetzt es optional." }
+    sell-company: { title: Unternehmen verkaufen, tag: "Mittelschicht, Kapitalisten", text: "Verkauft ein Unternehmen ohne gebundene Arbeiter zu seinen Kosten; seine Arbeiter werden arbeitslos." }
+    foreign-market: { title: An den Auslandsmarkt verkaufen, tag: "Mittelschicht, Kapitalisten, Staat", text: "Erfüllt jede Exporttransaktion höchstens einmal. Die Mittelschicht erhält 1 Punkt pro Transaktion." }
+    extra-shift: { title: Sonderschicht, tag: Mittelschicht, text: "Bindet die Arbeiter der Mittelschicht eines Unternehmens und produziert sofort; zahlt den Lohn des Angestellten." }
+    business-deal: { title: Geschäftsabschluss tätigen, tag: Kapitalisten, text: "Zahlt die Kosten der Karte; die Waren gehen in euer Lager (mit Zöllen) oder in die Freihandelszone." }
+    lobby: { title: Lobbyarbeit, tag: Kapitalisten, text: "Zahlt 30 aus dem Kapital und erhaltet 3 Einfluss." }
+    event-action: { title: Ereignisaktion, tag: Staat, text: "Führt die Aufgabe eines Ereignisses aus, nehmt seine Belohnung und werft es ab." }
+    meet-mps: { title: Treffen mit den Abgeordneten einer Partei, tag: Staat, text: "Gebt einem Spieler 2 Einfluss; +1 Legitimität bei dieser Klasse." }
+    extra-tax: { title: Sondersteuer, tag: Staat, text: "Nehmt 10 von jedem anderen Spieler, dann −1 Legitimität bei den zwei niedrigsten Klassen." }
+    campaign: { title: Kampagne, tag: Staat, text: "Bewegt bis zu 3 Medien-Einfluss zu eurem persönlichen Einfluss." }
+    use-services: { title: Gesundheit / Bildung / Luxus nutzen, tag: Frei, text: "Arbeiter, Mittelschicht: Gebt diese Ressource in Höhe eurer Bevölkerung aus für +1 Wohlstand und Punkte. Gesundheit: +2 Punkte und ein Arbeiter; Bildung: einen Arbeiter qualifizieren." }
+    adjust-prices-wages: { title: Preise / Löhne anpassen, tag: Frei, text: "Ändert eure Verkaufspreise (Mittelschicht, Kapitalisten) oder die Löhne eurer Unternehmen (auch der Staat)." }
+    swap-workers: { title: Arbeiter tauschen, tag: Frei, text: "Arbeiter, Mittelschicht: Tauscht zwei eurer Arbeiter." }
+    give-bonus: { title: Bonus geben, tag: Frei, text: "Kapitalisten: Zahlt 5 an die Arbeiter eines arbeitenden Unternehmens und bindet sie." }
+    buy-storage: { title: Lager kaufen, tag: Frei, text: "Kapitalisten: Zahlt 20 für ein Lagerplättchen (eines pro Ressource)." }
+    receive-benefits: { title: Vorteile erhalten, tag: Frei, text: "Mit einem Staatsspieler: Nehmt einen Vorteil; der Staat erhält 1 Punkt." }
+    pay-off-loan: { title: Kredit zurückzahlen, tag: Frei, text: "Zahlt 50, um einen Kredit zurückzugeben." }

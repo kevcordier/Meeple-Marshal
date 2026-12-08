@@ -1,0 +1,68 @@
+rounds: 5
+rotateFirstPlayer: false   # fixed class order: Working, Middle, Capitalist, State
+
+turn:
+  - id: preparation
+    title: 1. Preparation (from round 2)
+    text: >
+      Advance the Round marker. Every class pays 5 interest per Loan and draws back to 7 cards. Working Class: −1
+      Prosperity, 2 new unskilled workers plus Immigration. Middle Class: −2 Prosperity, refill the Market to 3, 1
+      unskilled + 1 skilled worker plus Immigration. Capitalist: refill the Market to 4, new Business Deals (Policy 6),
+      new Export card. State: 2 new Events and a new Political Agenda.
+  - id: historical-event
+    title: Historical Event
+    text: At the end of Preparation (round 1 included), reveal the next Historical Event on top of the previous one.
+    when: { expansion: hegemony-lead-your-class-to-victory-historical-events-2023 }
+  - id: action
+    title: 2. Action
+    text: >
+      5 turns each, in the order Working, Middle, Capitalist, State. A turn = play one card for its effect or discard
+      it for a Basic Action, plus at most one Free Action before or after. Keep the last 2 cards for the next round.
+  - id: production
+    title: 3. Production
+    text: >
+      In reverse order (State, Capitalist, Middle, Working), each step done by all: produce and pay Wages (Strikes
+      resolve first), Working and Middle Classes feed their Population, check the IMF, then pay taxes to the Treasury.
+  - id: crisis-response
+    title: Crisis instead of IMF
+    text: With Crisis Response, the revealed Crisis card replaces the IMF effects; then set it aside and reveal the next one.
+    when: { expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+  - id: elections
+    title: 4. Elections
+    text: >
+      Only if a Bill is proposed. Refill the bag once, then vote policies 1 to 7 in order: declare For or Against,
+      draw 5 cubes, spend Influence secretly. A tie passes. Passed: the proposer gains 3 points, other supporters 1.
+  - id: scoring
+    title: 5. Scoring
+    text: >
+      Middle Class: 1 free Prosperity if below its number of operational Companies. Capitalist: Revenue to Capital,
+      points from the Wealth table. Trade Unions: 2 points each. State: Legitimacy points, then halve Legitimacy,
+      Event penalties.
+  - id: final-scoring
+    title: End of game
+    text: After round 5, settle Loans and score policies, money and stored resources (see the score sheet).
+
+actions:
+  - { id: propose-bill, title: Propose Bill, tag: "Every class", text: "Put a Bill marker on a section next to the current one (one Bill per policy). Pay 1 Influence for an Immediate Vote." }
+  - { id: political-pressure, title: Apply Political Pressure, tag: "Working, Middle, Capitalist", text: "Add 3 of your Voting cubes to the bag." }
+  - { id: assign-workers, title: Assign Workers, tag: "Working, Middle", text: "Move up to 3 of your uncommitted workers to fully empty Companies (skilled slots need the matching skill); they become committed." }
+  - { id: buy-goods, title: Buy Goods & Services, tag: "Working, Middle", text: "Choose one resource and buy up to your Population from up to 2 sources." }
+  - { id: strike, title: Strike, tag: Working, text: "Strike tokens on up to 2 Companies with your workers whose Wage is not L3. Unresolved Strikes stop production and give 1 Influence each." }
+  - { id: demonstration, title: Demonstration, tag: Working, text: "Only with at least 2 more unemployed workers than open slots. If it lasts until Production, gain 1 Influence and make the others lose points." }
+  - { id: build-company, title: Build Company, tag: "Middle, Capitalist", text: "Pay for a Company from your Market, set its Wage and optionally staff it." }
+  - { id: sell-company, title: Sell Company, tag: "Middle, Capitalist", text: "Sell a Company without committed workers for its cost; its workers become unemployed." }
+  - { id: foreign-market, title: Sell to Foreign Market, tag: "Middle, Capitalist, State", text: "Fulfil each Export transaction at most once. The Middle Class gains 1 point per transaction." }
+  - { id: extra-shift, title: Extra Shift, tag: Middle, text: "Commit the Middle Class workers of a Company and produce now; pay the employee's Wage." }
+  - { id: business-deal, title: Make Business Deal, tag: Capitalist, text: "Pay the card's cost; goods go to your Storage (with tariffs) or to the Free Trade Zone." }
+  - { id: lobby, title: Lobby, tag: Capitalist, text: "Pay 30 from Capital, gain 3 Influence." }
+  - { id: event-action, title: Event Action, tag: State, text: "Carry out an Event's task, take its reward and discard it." }
+  - { id: meet-mps, title: Meet with a Party's MPs, tag: State, text: "Give 2 Influence to a player; +1 Legitimacy with that class." }
+  - { id: extra-tax, title: Extra Tax, tag: State, text: "Take 10 from each other player, then −1 Legitimacy with the two lowest classes." }
+  - { id: campaign, title: Campaign, tag: State, text: "Move up to 3 Media Influence to your personal Influence." }
+  - { id: use-services, title: Use Healthcare / Education / Luxury, tag: Free, text: "Working, Middle: spend that resource equal to your Population for +1 Prosperity and points. Healthcare: +2 points and a worker; Education: train a worker." }
+  - { id: adjust-prices-wages, title: Adjust Prices / Wages, tag: Free, text: "Change your sell prices (Middle, Capitalist) or the Wages of your Companies (also the State)." }
+  - { id: swap-workers, title: Swap Workers, tag: Free, text: "Working, Middle: swap two of your workers." }
+  - { id: give-bonus, title: Give Bonus, tag: Free, text: "Capitalist: pay 5 to the workers of an operational Company and commit them." }
+  - { id: buy-storage, title: Buy Storage, tag: Free, text: "Capitalist: pay 20 for a Storage tile (one per resource)." }
+  - { id: receive-benefits, title: Receive Benefits, tag: Free, text: "With a State player: take a Benefit; the State gains 1 point." }
+  - { id: pay-off-loan, title: Pay Off Loan, tag: Free, text: "Pay 50 to return one Loan." }

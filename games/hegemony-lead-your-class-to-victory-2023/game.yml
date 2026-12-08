@@ -1,0 +1,24 @@
+name: "Hegemony: Lead Your Class to Victory"
+lang: en
+bggId: 321608
+players: { min: 2, max: 4 }
+duration: { min: 90, max: 180 }
+age: 14
+solo: false
+complexity: hard
+melodiceUrl: null
+website: https://hegemonicproject.com/games/hegemony/hegemony/
+description: >
+  An asymmetric economic and political strategy game. Each player leads a social class
+  (Working Class, Middle Class, Capitalist Class or the State), running companies, earning wages,
+  pushing bills through elections and trying to bend the nation's policies to their own interests.
+  Designed by Varnavas Timotheou and Vangelis Bagiartakis, published by Hegemonic Project Games in 2023.
+released: 2023
+designers: [Varnavas Timotheou, Vangelis Bagiartakis]
+artists: [Dimitris Anastasiadis, Jakub Skop, Katerina Xerovasila]
+publishers: [Hegemonic Project Games]
+tags: [economic, strategy, negotiation, hand-management, resource-management, worker-placement]
+relations: []
+expansions:
+  - { slug: hegemony-lead-your-class-to-victory-crisis-control-2023, name: "Crisis & Control", bggId: 374250 }
+  - { slug: hegemony-lead-your-class-to-victory-historical-events-2023, name: Historical Events, bggId: 351611 }

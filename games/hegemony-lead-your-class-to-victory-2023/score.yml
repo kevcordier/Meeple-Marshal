@@ -1,0 +1,26 @@
+# The score track moves during the game; final scoring adds class-specific points after round 5.
+categories:
+  - { id: track, label: Score track, hint: "Victory Points on the score track at the end of round 5, before final scoring" }
+  - id: policies
+    label: Policies
+    hint: >
+      Working and Capitalist Classes: policies 1–5 in your section (A or C), 1/2/3/4/5 = 1/4/8/12/18 points.
+      Middle Class: policies 1–5 in section B, 1/2/3/4/5 = 1/3/6/10/15 points.
+      State: no policy points (its Political Agendas score during the game)
+  - id: money
+    label: Money
+    hint: "Working Class: 1 point per 10 money (max 15). Middle Class: 1 per 15 money. State: 1 per 30 in the Treasury. Capitalist: none (Capital scores every round)"
+  - id: storage
+    label: Stored resources
+    hint: "1 point per 2 Food and per 3 of each other resource in your Storages (not in Goods & Services); the Capitalist counts the Free Trade Zone, the State also counts 3 Media Influence as 1 point"
+  - id: loans
+    label: Loans
+    multiplier: -1
+    hint: "Points lost to Loans: the Capitalist loses 5 per Loan; the others pay 55 per Loan, or lose 1 point per 5 money they cannot pay"
+  - { id: hidden-agenda, label: Hidden Agenda, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023, hint: "Points of the completed Hidden Agenda not yet on the score track (Automa: its best completed agenda)" }
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the most of policies 1–5 in their own section wins (A for the Working Class, B for the
+  Middle Class, C for the Capitalist Class, the policies of its Political Agenda for the State). Still tied: the
+  State wins if it is among them; otherwise the most Voting cubes; otherwise the win is shared.
+lowestWins: false

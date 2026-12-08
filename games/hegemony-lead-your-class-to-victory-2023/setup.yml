@@ -1,0 +1,214 @@
+# Classes in play depend on the player count: 2 = Working + Capitalist, 3 = + Middle, 4 = + State.
+# With Crisis & Control, an Automa counts as a player for these steps (it takes a class seat).
+pools:
+  classes-two:
+    - { id: working-class, name: Working Class, description: "Red. Wins through Prosperity, public services and Socialist policies." }
+    - { id: capitalist-class, name: Capitalist Class, description: "Blue. Builds Companies, grows Capital and pushes Neoliberal policies." }
+  classes-three:
+    - { id: working-class, name: Working Class, description: "Red. Wins through Prosperity, public services and Socialist policies." }
+    - { id: middle-class, name: Middle Class, description: "Yellow. Runs small Companies and works for others, aims for centrist policies." }
+    - { id: capitalist-class, name: Capitalist Class, description: "Blue. Builds Companies, grows Capital and pushes Neoliberal policies." }
+  classes-four:
+    - { id: working-class, name: Working Class, description: "Red. Wins through Prosperity, public services and Socialist policies." }
+    - { id: middle-class, name: Middle Class, description: "Yellow. Runs small Companies and works for others, aims for centrist policies." }
+    - { id: capitalist-class, name: Capitalist Class, description: "Blue. Builds Companies, grows Capital and pushes Neoliberal policies." }
+    - { id: state, name: The State, description: "Gray. Keeps Legitimacy with every class, handles Events and runs Public Companies." }
+  # Crisis & Control mini-expansions: independent, so each one gets its own yes/no choice.
+  hidden-agendas:
+    - { id: no-hidden-agendas, name: Without Hidden Agendas, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+    - { id: with-hidden-agendas, name: With Hidden Agendas, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023, description: "Each player keeps one secret goal that scores extra points." }
+  crisis-response:
+    - { id: no-crisis-response, name: Without Crisis Response, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+    - { id: with-crisis-response, name: With Crisis Response, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023, description: "Crisis cards replace the IMF intervention with varied effects." }
+  new-action-cards:
+    - { id: no-new-action-cards, name: Without the new Action cards, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+    - { id: with-new-action-cards, name: With the new Action cards, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023, description: "5 extra cards per class, very interactive: agree on them before playing." }
+  alternative-events:
+    - { id: standard-events, name: Standard Event deck, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+    - { id: with-alternative-events, name: Alternative Events, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023, description: "The State's Events give a permanent Benefit to the class that receives them." }
+
+steps:
+  - id: classes-two-players
+    title: Classes
+    text: With 2 players, one player leads the **Working Class** and the other the **Capitalist Class**.
+    choose: { pool: classes-two, perPlayer: 1 }
+    when: { players: { max: 2 } }
+  - id: classes-three-players
+    title: Classes
+    text: With 3 players, the Working, Middle and Capitalist Classes are in play; the State runs automatically.
+    choose: { pool: classes-three, perPlayer: 1 }
+    when: { players: { min: 3, max: 3 } }
+  - id: classes-four-players
+    title: Classes
+    text: With 4 players, every class is in play, including the State.
+    choose: { pool: classes-four, perPlayer: 1 }
+    when: { players: { min: 4 } }
+
+  - id: automas
+    title: Automas (Crisis & Control)
+    text: >
+      An Automa can take the Working, Middle or Capitalist Class seat (never the State). Count each Automa as a
+      player in the steps above, set it up like a human class, but leave its Action cards in the box and give it its
+      30 AI cards, Instruction cards and, in Advanced mode, its priority cards and row markers. See the
+      *Crisis & Control* rules chapter for how Automas play.
+    when: { expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+  - id: hidden-agendas-choice
+    title: Hidden Agendas (Crisis & Control)
+    text: Optional module, independent from the others.
+    choose: { pool: hidden-agendas, count: 1 }
+    when: { expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+  - id: crisis-response-choice
+    title: Crisis Response (Crisis & Control)
+    text: Optional module, independent from the others.
+    choose: { pool: crisis-response, count: 1 }
+    when: { expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+  - id: new-action-cards-choice
+    title: New Action cards (Crisis & Control)
+    text: Optional module, independent from the others.
+    choose: { pool: new-action-cards, count: 1 }
+    when: { expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+  - id: alternative-events-choice
+    title: Alternative Events (Crisis & Control)
+    text: Optional module for games with a State player.
+    choose: { pool: alternative-events, count: 1 }
+    when: { players: { min: 4 }, expansion: hegemony-lead-your-class-to-victory-crisis-control-2023 }
+
+  - id: board
+    title: Main board
+    text: Place the main board in the middle of the table.
+  - id: capitalist-starting-companies
+    title: Capitalist starting Companies
+    text: >
+      Place the Supermarket, Shopping Mall, College and Clinic on the Capitalist Company spaces, each with its Wage
+      marker on **L2**.
+  - id: public-companies
+    title: Public Companies
+    text: >
+      Keep the 6 Public Companies matching the player count (2 diamonds for 2 players, 3 diamonds for 3–4 players)
+      and return the other 6 to the box. Put the 3 starting ones in the first row under Health, Education and
+      Influence (Wage on **L2**), one face-down card of each type in the second row, and the last 3 face down in the
+      third row.
+  - id: middle-starting-companies
+    title: Middle Class starting Companies
+    text: Place the Convenience Store and the Doctor's Office on Middle Class Company spaces, Wage on **L2**.
+    when: { players: { min: 3 } }
+  - id: decks
+    title: Business Deals, Export and Immigration
+    text: >
+      Shuffle the Business Deal deck and reveal its top card. Shuffle the Export deck, reveal its top card and put
+      the Import marker on the middle space. Shuffle the Immigration deck onto its space.
+  - id: policies
+    title: Policies
+    text: |
+      Place the Policy markers on these sections:
+
+      | Policy | 1 Fiscal | 2 Labor Market | 3 Taxation | 4 Health | 5 Education | 6 Foreign Trade | 7 Immigration |
+      | --- | --- | --- | --- | --- | --- | --- | --- |
+      | Section | C | B | A | B | C | B | B |
+
+      Put the Tax Multiplier marker on **5**.
+  - id: state-treasury
+    title: State Treasury and Public Services
+    text: >
+      Put **120** in the State Treasury. Public Services start with **5 Health, 5 Education and 3 Influence**.
+    when: { players: { max: 2 } }
+  - id: state-treasury-three-four
+    title: State Treasury and Public Services
+    text: >
+      Put **120** in the State Treasury. Public Services start with **6 Health, 6 Education and 4 Influence**.
+    when: { players: { min: 3 } }
+  - id: markers-and-bag
+    title: Markers and Voting bag
+    text: >
+      Round marker on 1, every score marker on 0. Sort the Voting cubes by color and put **8 cubes of each of the
+      3 colors** in the bag, even with 2 players.
+  - id: supply
+    title: General supply
+    text: >
+      Make piles of resources, money, Machinery, Loans, Storage tiles, Strike and Demonstration tokens and marker
+      cubes. Group the workers by class and skill near the board. Keep the general player aid within reach.
+  - id: supply-two-players
+    title: Unused components
+    text: Return the Middle Class workers to the box.
+    when: { players: { max: 2 } }
+  - id: supply-four-players
+    title: Legitimacy tokens
+    text: Add the Legitimacy tokens to the supply.
+    when: { players: { min: 4 } }
+
+  - id: working-class
+    title: Working Class
+    text: >
+      Board, Population marker on 10 workers, Prosperity on 0, **30** money and 1 Influence, 3 red Bill markers and
+      the Voting token. Shuffle the Action cards and draw 7. Set the 2 Cooperative Farm cards aside: only some cards
+      bring them into play.
+  - id: working-workers-two
+    title: Working Class workers
+    text: >
+      Place the starting workers (standing, but they count as assigned): Supermarket green + unskilled, Shopping Mall
+      blue + unskilled, Public Hospital white + unskilled, Public University orange + unskilled. Then add 1 unskilled
+      worker to Unemployed and draw **1** Immigration card: add the Working Class worker it shows, then put the card
+      at the bottom of the deck.
+    when: { players: { max: 2 } }
+  - id: working-workers-three-four
+    title: Working Class workers
+    text: >
+      Place the starting workers (standing, but they count as assigned): Supermarket green + unskilled, College
+      orange + unskilled, University Hospital white + 2 unskilled. Then add 1 unskilled worker to Unemployed and draw
+      **2** Immigration cards: add the Working Class workers they show, then put the cards at the bottom of the deck.
+    when: { players: { min: 3 } }
+  - id: capitalist-class
+    title: Capitalist Class
+    text: >
+      Board, **120** in Revenue, Wealth marker next to the Wealth table. Storage: 1 Food, 2 Luxury, 2 Education,
+      1 Influence; sell prices Food 12, the others 8. Free Trade Zone tile, 3 blue Bill markers and the Voting token.
+      Shuffle the Action cards and draw 7. Shuffle the Capitalist Companies and reveal 4 as the Market.
+  - id: middle-class
+    title: Middle Class
+    text: >
+      Board, Population on 10, Prosperity on 0, **40** money and 1 Influence. Storage: 1 Food, 1 Health; sell prices
+      Food 12, the others 8. 3 yellow Bill markers and the Voting token. Shuffle the Action cards and draw 7. Shuffle
+      the Middle Class Companies and reveal 3 as the Market.
+    when: { players: { min: 3 } }
+  - id: middle-workers
+    title: Middle Class workers
+    text: >
+      Place the starting workers: Technical University orange + 2 unskilled, Shopping Mall blue + unskilled,
+      Convenience Store green, Doctor's Office white. After looking at the Capitalist Market, add 1 skilled worker of
+      your choice to Unemployed, then draw 2 Immigration cards and add the Middle Class workers they show.
+    when: { players: { min: 3 } }
+  - id: state
+    title: The State
+    text: >
+      Board, Legitimacy markers on the 2nd space of the 3 tracks, 1 Influence, 3 gray Bill markers and the Voting
+      token. Shuffle the Action cards and draw 7. Shuffle the Events and reveal 2 (reshuffle and redraw any
+      "Rounds 2–5 only" card). Shuffle the Political Agendas and reveal the top one. Put the Health Welfare tile under
+      Health in Public Services on its 4B side and keep the Education Welfare tile near the board.
+    when: { players: { min: 4 } }
+  - id: alternative-events
+    title: Alternative Events
+    text: Use the Alternative Event deck instead of the standard Event deck.
+    when: { picked: { alternative-events-choice: [with-alternative-events] } }
+  - id: new-action-cards
+    title: New Action cards
+    text: Shuffle the 5 new Action cards of each class (marked by dots beside the title) into that class's deck before drawing.
+    when: { picked: { new-action-cards-choice: [with-new-action-cards] } }
+  - id: hidden-agendas
+    title: Hidden Agendas
+    text: >
+      Each player draws 2 Hidden Agendas of their class and keeps 1 secretly. An Automa reveals all of its agendas
+      face up instead.
+    when: { picked: { hidden-agendas-choice: [with-hidden-agendas] } }
+  - id: crisis-response
+    title: Crisis Response
+    text: >
+      Shuffle the 10 Crisis cards and reveal the top one; keep the Bond cards and the 2 Lock tokens nearby. The
+      revealed Crisis replaces the IMF effects.
+    when: { picked: { crisis-response-choice: [with-crisis-response] } }
+  - id: historical-events
+    title: Historical Events
+    text: >
+      Sort the cards by period and shuffle each group. Draw 1 card unseen from each of the 6 groups and stack them face
+      down: Early Period on top, then Periods I to V, Period V at the bottom. Return the rest to the box. Reveal the
+      Early Period card and apply its setup effect.
+    when: { expansion: hegemony-lead-your-class-to-victory-historical-events-2023 }
