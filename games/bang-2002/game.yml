@@ -1,0 +1,25 @@
+name: BANG!
+lang: en
+bggId: 3955
+players: { min: 3, max: 8 }   # base game 4–7; 3 and 8 with Dodge City
+duration: { min: 20, max: 40 }
+age: 8
+solo: false          # hidden-role game for 4+ players: no solo mode nor automa
+complexity: light
+melodiceUrl: null
+description: >
+  A Wild West shootout of hidden roles: the Sheriff and his Deputies hunt the Outlaws, the Outlaws gun for the
+  Sheriff, and the lone Renegade wants to be the last one standing. Play cards to shoot, dodge, heal and grab better
+  weapons while guessing who is on your side. Designed by Emiliano Sciarra, published by daVinci Editrice in 2002.
+released: 2002
+designers: [Emiliano Sciarra]
+publishers: [daVinci Editrice]
+tags: [card-game, hidden-roles, bluffing, party, hand-management]
+relations: []
+expansions:
+  - { slug: bang-high-noon-2003, name: High Noon, bggId: 8269 }
+  - { slug: bang-dodge-city-2004, name: Dodge City, bggId: 9653 }
+  - { slug: bang-a-fistful-of-cards-2005, name: A Fistful of Cards, bggId: 20237 }
+  - { slug: bang-gold-rush-2011, name: Gold Rush, bggId: 107794 }
+  - { slug: bang-the-valley-of-shadows-2011, name: The Valley of Shadows, bggId: 130046 }
+  - { slug: bang-armed-dangerous-2017, name: Armed & Dangerous, bggId: 230505 }

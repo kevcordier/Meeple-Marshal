@@ -1,0 +1,73 @@
+rotateFirstPlayer: false
+
+turn:
+  - id: event
+    title: Event card
+    text: >
+      From his second turn on, before anything else, the Sheriff reveals the next event card. It applies to everyone
+      until the next one; the final card stays until the end.
+    when: { expansion: [bang-high-noon-2003, bang-a-fistful-of-cards-2005] }
+  - id: start
+    title: Start of turn
+    text: >
+      Resolve the cards in front of you: **Dynamite** first ("draw!": a Spade 2–9 explodes for 3 damage), then
+      **Jail** ("draw!": a Heart frees you, otherwise skip your turn).
+  - id: start-valley
+    title: Rattlesnake
+    text: Resolve a Rattlesnake after Dynamite and Jail.
+    when: { expansion: bang-the-valley-of-shadows-2011 }
+  - id: start-armed
+    title: Bomb
+    text: Resolve a Bomb after Dynamite and Jail.
+    when: { expansion: bang-armed-dangerous-2017 }
+  - id: draw
+    title: Draw
+    text: Draw 2 cards. Reshuffle the discard pile when the deck runs out.
+  - id: play
+    title: Play
+    text: >
+      Play any number of cards: at most **one BANG!**, one weapon, and never two cards with the same name in front
+      of you.
+  - id: discard
+    title: Discard
+    text: Discard down to as many cards as your current life points.
+
+actions:
+  - id: reward
+    title: Kill an Outlaw
+    tag: Reward
+    text: Whoever eliminates an Outlaw draws 3 cards.
+  - id: penalty
+    title: Sheriff kills a Deputy
+    tag: Penalty
+    text: The Sheriff discards every card in hand and in front of him.
+  - id: save
+    title: Lethal hit
+    tag: Out of turn
+    text: Play a Beer to survive, unless only two players are left.
+  - id: gold
+    title: Earn gold
+    tag: Gold Rush
+    text: Take 1 nugget for each life point you make another player lose.
+    when: { expansion: bang-gold-rush-2011 }
+  - id: buy
+    title: Buy equipment
+    tag: Gold Rush
+    text: Pay the cost of a shop card, then refill the shop. As many times as you like.
+    when: { expansion: bang-gold-rush-2011 }
+  - id: force-discard
+    title: Force a discard
+    tag: Gold Rush
+    text: Pay the cost of another player's equipment plus 1 nugget to make them discard it.
+    when: { expansion: bang-gold-rush-2011 }
+  - id: gold-beer
+    title: Sell a Beer
+    tag: Gold Rush
+    text: Play a Beer for 1 nugget instead of healing.
+    when: { expansion: bang-gold-rush-2011 }
+  - id: reload
+    title: Reload
+    tag: Armed & Dangerous
+    text: >
+      Add 1 load token each time you play a blue card, and 1 per card discarded over your hand limit (max 4 per card).
+    when: { expansion: bang-armed-dangerous-2017 }

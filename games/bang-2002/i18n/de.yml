@@ -1,0 +1,167 @@
+name: BANG!
+description: >
+  Ein Wildwest-Duell mit verdeckten Rollen: Der Sheriff und seine Hilfssheriffs jagen die Banditen, die Banditen
+  haben es auf den Sheriff abgesehen, und der einsame Renegat will als Letzter übrig bleiben. Spiele Karten, um zu
+  schießen, auszuweichen, dich zu heilen und bessere Waffen zu ergattern, und finde heraus, wer auf deiner Seite
+  steht. Entworfen von Emiliano Sciarra, 2002 bei daVinci Editrice erschienen.
+setup:
+  steps:
+    needs-dodge-city:
+      title: Dodge City erforderlich
+      text: >
+        Das Grundspiel ist für 4 bis 7 Spieler. Partien mit 3 oder 8 Spielern benötigen die Rollenkarten und das
+        Spielertableau aus Dodge City.
+    needs-dodge-city-8:
+      title: Dodge City erforderlich
+      text: >
+        Das Grundspiel ist für 4 bis 7 Spieler. Partien mit 3 oder 8 Spielern benötigen die Rollenkarten und das
+        Spielertableau aus Dodge City.
+    deck:
+      title: Spielkarten
+      text: >
+        Mische die 80 Spielkarten. Für eine erste Partie kannst du die Karten mit dem Buchsymbol aussortieren.
+    dodge-city-cards:
+      title: Dodge-City-Karten
+      text: Mische die 40 Dodge-City-Spielkarten unter das Deck.
+    valley-cards:
+      title: Karten von The Valley of Shadows
+      text: Mische die Spielkarten von The Valley of Shadows unter das Deck.
+    armed-dangerous-cards:
+      title: Karten von Armed & Dangerous
+      text: >
+        Mische die 28 Spielkarten von Armed & Dangerous unter das Deck und lege die 32 Ladungsmarker als Vorrat in die
+        Tischmitte.
+    boards:
+      title: Spielertableaus
+      text: Jeder Spieler nimmt ein Spielertableau und eine Übersichtskarte.
+    roles-3:
+      title: Rollen (3 Spieler)
+      text: >
+        Teile Hilfssheriff, Bandit und Renegat zufällig **offen** aus. Der Hilfssheriff jagt den Renegaten, der
+        Renegat jagt den Banditen und der Bandit jagt den Hilfssheriff.
+    roles-4:
+      title: Rollen (4 Spieler)
+      text: >
+        Mische 1 Sheriff, 2 Banditen und 1 Renegaten und teile jedem Spieler eine Karte verdeckt aus. Der Sheriff
+        deckt seine Rolle auf.
+    roles-5:
+      title: Rollen (5 Spieler)
+      text: >
+        Mische 1 Sheriff, 1 Hilfssheriff, 2 Banditen und 1 Renegaten und teile jedem Spieler eine Karte verdeckt aus.
+        Der Sheriff deckt seine Rolle auf.
+    roles-6:
+      title: Rollen (6 Spieler)
+      text: >
+        Mische 1 Sheriff, 1 Hilfssheriff, 3 Banditen und 1 Renegaten und teile jedem Spieler eine Karte verdeckt aus.
+        Der Sheriff deckt seine Rolle auf.
+    roles-7:
+      title: Rollen (7 Spieler)
+      text: >
+        Mische 1 Sheriff, 2 Hilfssheriffs, 3 Banditen und 1 Renegaten und teile jedem Spieler eine Karte verdeckt
+        aus. Der Sheriff deckt seine Rolle auf.
+    roles-8:
+      title: Rollen (8 Spieler)
+      text: >
+        Mische mit den Rollenkarten aus Dodge City 1 Sheriff, 2 Hilfssheriffs, 3 Banditen und 2 Renegaten und teile
+        jedem Spieler eine Karte verdeckt aus. Der Sheriff deckt seine Rolle auf. Jeder Renegat spielt für sich allein.
+    shadow-renegade:
+      title: Schattenschützen (Variante)
+      text: >
+        Wenn ihr die Variante Schattenschützen spielt, ersetze die Renegaten-Rollenkarte durch die Karte
+        Schatten-Renegat.
+    characters:
+      title: Charaktere
+      text: >
+        Teile jedem Spieler einen Charakter offen aus. Alle lesen ihren Namen und ihre Fähigkeit laut vor.
+    life:
+      title: Lebenspunkte
+      text: >
+        Jeder Spieler nimmt so viele Kugeln, wie sein Charakter zeigt. Der Sheriff nimmt für die ganze Partie
+        **eine Kugel mehr**.
+    hands:
+      title: Starthand
+      text: >
+        Teile jedem Spieler so viele Karten aus, wie er Lebenspunkte hat (der Sheriff bekommt eine mehr). Der Rest
+        bildet den Nachziehstapel.
+    gold-rush:
+      title: Laden von Gold Rush
+      text: >
+        Mische die 24 Ausrüstungskarten zu einem eigenen Stapel und decke die obersten 3 als Laden auf. Lege die
+        Goldnuggets als Vorrat in die Mitte; alle starten ohne Nuggets.
+    events:
+      title: Ereignisstapel
+      text: >
+        **Ein Stapel**: Mische ihn ohne seine letzte Karte (High Noon oder A Fistful of Cards), lege diese Karte
+        nach unten und platziere den Stapel offen neben dem Sheriff. **Beide Stapel**: Lege die beiden letzten
+        Karten beiseite, mische den Rest, nimm zufällig 12 Karten und lege eine der beiden letzten Karten, zufällig
+        gewählt, nach unten.
+    first-player:
+      title: Startspieler
+      text: Der Sheriff beginnt, danach geht es im Uhrzeigersinn weiter.
+    first-player-3:
+      title: Startspieler
+      text: Der Hilfssheriff beginnt, danach geht es im Uhrzeigersinn weiter.
+play:
+  turn:
+    event:
+      title: Ereigniskarte
+      text: >
+        Ab seinem zweiten Zug deckt der Sheriff vor allem anderen die nächste Ereigniskarte auf. Sie gilt für alle bis
+        zur nächsten; die letzte Karte bleibt bis zum Spielende.
+    start:
+      title: Zugbeginn
+      text: >
+        Handle die Karten vor dir ab: zuerst **Dynamit** ("Ziehe!": Pik 2–9 explodiert und verursacht 3 Schaden),
+        dann **Gefängnis** ("Ziehe!": Herz befreit dich, sonst setzt du aus).
+    start-valley:
+      title: Klapperschlange
+      text: Handle eine Klapperschlange nach Dynamit und Gefängnis ab.
+    start-armed:
+      title: Bombe
+      text: Handle eine Bombe nach Dynamit und Gefängnis ab.
+    draw:
+      title: Ziehen
+      text: Ziehe 2 Karten. Mische den Ablagestapel neu, wenn das Deck leer ist.
+    play:
+      title: Spielen
+      text: >
+        Spiele beliebig viele Karten: höchstens **ein BANG!**, eine Waffe, und nie zwei Karten mit demselben Namen
+        vor dir.
+    discard:
+      title: Abwerfen
+      text: Wirf Karten ab, bis du nur noch so viele hast, wie du aktuell Lebenspunkte hast.
+  actions:
+    reward:
+      title: Einen Banditen ausschalten
+      tag: Belohnung
+      text: Wer einen Banditen ausschaltet, zieht 3 Karten.
+    penalty:
+      title: Sheriff tötet einen Hilfssheriff
+      tag: Strafe
+      text: Der Sheriff wirft alle Handkarten und alle Karten vor sich ab.
+    save:
+      title: Tödlicher Treffer
+      tag: Außerhalb des Zuges
+      text: Spiele ein Bier, um zu überleben, außer es sind nur noch zwei Spieler übrig.
+    gold:
+      title: Gold verdienen
+      tag: Gold Rush
+      text: Nimm 1 Nugget für jeden Lebenspunkt, den du einem anderen Spieler abnimmst.
+    buy:
+      title: Ausrüstung kaufen
+      tag: Gold Rush
+      text: Zahle die Kosten einer Ladenkarte und fülle den Laden wieder auf. So oft du willst.
+    force-discard:
+      title: Abwurf erzwingen
+      tag: Gold Rush
+      text: Zahle die Kosten der Ausrüstung eines anderen Spielers plus 1 Nugget, damit er sie abwirft.
+    gold-beer:
+      title: Bier verkaufen
+      tag: Gold Rush
+      text: Spiele ein Bier für 1 Nugget, statt dich zu heilen.
+    reload:
+      title: Nachladen
+      tag: Armed & Dangerous
+      text: >
+        Lege 1 Ladungsmarker dazu, sooft du eine blaue Karte spielst, und 1 für jede Karte, die du über dem
+        Handkartenlimit abwirfst (max. 4 pro Karte).

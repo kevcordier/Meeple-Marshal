@@ -1,0 +1,164 @@
+pools:
+  characters:
+    - { id: bart-cassidy, name: Bart Cassidy }
+    - { id: black-jack, name: Black Jack }
+    - { id: calamity-janet, name: Calamity Janet }
+    - { id: el-gringo, name: El Gringo }
+    - { id: jesse-jones, name: Jesse Jones }
+    - { id: jourdonnais, name: Jourdonnais }
+    - { id: kit-carlson, name: Kit Carlson }
+    - { id: lucky-duke, name: Lucky Duke }
+    - { id: paul-regret, name: Paul Regret }
+    - { id: pedro-ramirez, name: Pedro Ramirez }
+    - { id: rose-doolan, name: Rose Doolan }
+    - { id: sid-ketchum, name: Sid Ketchum }
+    - { id: slab-the-killer, name: Slab the Killer }
+    - { id: suzy-lafayette, name: Suzy Lafayette }
+    - { id: vulture-sam, name: Vulture Sam }
+    - { id: willy-the-kid, name: Willy the Kid }
+    - { id: apache-kid, name: Apache Kid, expansion: bang-dodge-city-2004 }
+    - { id: belle-star, name: Belle Star, expansion: bang-dodge-city-2004 }
+    - { id: bill-noface, name: Bill Noface, expansion: bang-dodge-city-2004 }
+    - { id: chuck-wengam, name: Chuck Wengam, expansion: bang-dodge-city-2004 }
+    - { id: doc-holyday, name: Doc Holyday, expansion: bang-dodge-city-2004 }
+    - { id: elena-fuente, name: Elena Fuente, expansion: bang-dodge-city-2004 }
+    - { id: greg-digger, name: Greg Digger, expansion: bang-dodge-city-2004 }
+    - { id: herb-hunter, name: Herb Hunter, expansion: bang-dodge-city-2004 }
+    - { id: jose-delgado, name: José Delgado, expansion: bang-dodge-city-2004 }
+    - { id: molly-stark, name: Molly Stark, expansion: bang-dodge-city-2004 }
+    - { id: pat-brennan, name: Pat Brennan, expansion: bang-dodge-city-2004 }
+    - { id: pixie-pete, name: Pixie Pete, expansion: bang-dodge-city-2004 }
+    - { id: sean-mallory, name: Sean Mallory, expansion: bang-dodge-city-2004 }
+    - { id: tequila-joe, name: Tequila Joe, expansion: bang-dodge-city-2004 }
+    - { id: vera-custer, name: Vera Custer, expansion: bang-dodge-city-2004 }
+    - { id: don-bell, name: Don Bell, expansion: bang-gold-rush-2011 }
+    - { id: dutch-will, name: Dutch Will, expansion: bang-gold-rush-2011 }
+    - { id: jacky-murieta, name: Jacky Murieta, expansion: bang-gold-rush-2011 }
+    - { id: josh-mccloud, name: Josh McCloud, expansion: bang-gold-rush-2011 }
+    - { id: madam-yto, name: Madam Yto, expansion: bang-gold-rush-2011 }
+    - { id: pretty-luzena, name: Pretty Luzena, expansion: bang-gold-rush-2011 }
+    - { id: raddie-snake, name: Raddie Snake, expansion: bang-gold-rush-2011 }
+    - { id: simeon-picos, name: Simeon Picos, expansion: bang-gold-rush-2011 }
+    - { id: black-flower, name: Black Flower, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: colorado-bill, name: Colorado Bill, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: der-spot-burst-ringer, name: Der Spot – Burst Ringer, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: evelyn-shebang, name: Evelyn Shebang, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: henry-block, name: Henry Block, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: lemonade-jim, name: Lemonade Jim, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: mick-defender, name: Mick Defender, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: tuco-franziskaner, name: Tuco Franziskaner, expansion: bang-the-valley-of-shadows-2011 }
+    - { id: al-preacher, name: Al Preacher, expansion: bang-armed-dangerous-2017 }
+    - { id: bass-greeves, name: Bass Greeves, expansion: bang-armed-dangerous-2017 }
+    - { id: bloody-mary, name: Bloody Mary, expansion: bang-armed-dangerous-2017 }
+    - { id: frankie-canton, name: Frankie Canton, expansion: bang-armed-dangerous-2017 }
+    - { id: julie-cutter, name: Julie Cutter, expansion: bang-armed-dangerous-2017 }
+    - { id: mexicali-kid, name: Mexicali Kid, expansion: bang-armed-dangerous-2017 }
+    - { id: ms-abigail, name: Ms. Abigail, expansion: bang-armed-dangerous-2017 }
+    - { id: red-ringo, name: Red Ringo, expansion: bang-armed-dangerous-2017 }
+
+steps:
+  - id: needs-dodge-city
+    title: Dodge City needed
+    text: >
+      The base game plays with 4 to 7. Games with 3 or 8 players need the Dodge City role cards and player board.
+    when: { players: { max: 3 }, withoutExpansion: bang-dodge-city-2004 }
+  - id: needs-dodge-city-8
+    title: Dodge City needed
+    text: >
+      The base game plays with 4 to 7. Games with 3 or 8 players need the Dodge City role cards and player board.
+    when: { players: { min: 8 }, withoutExpansion: bang-dodge-city-2004 }
+  - id: deck
+    title: Playing cards
+    text: >
+      Shuffle the 80 playing cards. For a first game you may remove the cards marked with a book symbol.
+  - id: dodge-city-cards
+    title: Dodge City cards
+    text: Shuffle the 40 Dodge City playing cards into the deck.
+    when: { expansion: bang-dodge-city-2004 }
+  - id: valley-cards
+    title: The Valley of Shadows cards
+    text: Shuffle The Valley of Shadows playing cards into the deck.
+    when: { expansion: bang-the-valley-of-shadows-2011 }
+  - id: armed-dangerous-cards
+    title: Armed & Dangerous cards
+    text: >
+      Shuffle the 28 Armed & Dangerous playing cards into the deck and put the 32 load tokens in a supply in the middle.
+    when: { expansion: bang-armed-dangerous-2017 }
+  - id: boards
+    title: Player boards
+    text: Each player takes a player board and a summary card.
+  - id: roles-3
+    title: Roles (3 players)
+    text: >
+      Deal the Deputy, Outlaw and Renegade at random, **face up**. The Deputy hunts the Renegade, the Renegade hunts
+      the Outlaw and the Outlaw hunts the Deputy.
+    when: { players: { max: 3 }, expansion: bang-dodge-city-2004 }
+  - id: roles-4
+    title: Roles (4 players)
+    text: >
+      Shuffle 1 Sheriff, 2 Outlaws and 1 Renegade and deal one face down to each player. The Sheriff reveals his role.
+    when: { players: { min: 4, max: 4 } }
+  - id: roles-5
+    title: Roles (5 players)
+    text: >
+      Shuffle 1 Sheriff, 1 Deputy, 2 Outlaws and 1 Renegade and deal one face down to each player. The Sheriff reveals
+      his role.
+    when: { players: { min: 5, max: 5 } }
+  - id: roles-6
+    title: Roles (6 players)
+    text: >
+      Shuffle 1 Sheriff, 1 Deputy, 3 Outlaws and 1 Renegade and deal one face down to each player. The Sheriff reveals
+      his role.
+    when: { players: { min: 6, max: 6 } }
+  - id: roles-7
+    title: Roles (7 players)
+    text: >
+      Shuffle 1 Sheriff, 2 Deputies, 3 Outlaws and 1 Renegade and deal one face down to each player. The Sheriff
+      reveals his role.
+    when: { players: { min: 7, max: 7 } }
+  - id: roles-8
+    title: Roles (8 players)
+    text: >
+      With the Dodge City role cards, shuffle 1 Sheriff, 2 Deputies, 3 Outlaws and 2 Renegades and deal one face down
+      to each player. The Sheriff reveals his role. Each Renegade plays alone.
+    when: { players: { min: 8 }, expansion: bang-dodge-city-2004 }
+  - id: shadow-renegade
+    title: Shadow Gunslingers (variant)
+    text: >
+      If you play the Shadow Gunslingers variant, swap the Renegade role card for the Shadow Renegade card.
+    when: { players: { min: 4 }, expansion: bang-gold-rush-2011 }
+  - id: characters
+    title: Characters
+    text: >
+      Deal one character face up to each player. Everyone reads their name and ability aloud.
+    choose: { pool: characters, perPlayer: 1 }
+  - id: life
+    title: Life points
+    text: >
+      Each player takes as many bullets as their character shows. The Sheriff takes **one extra** bullet, for the
+      whole game.
+  - id: hands
+    title: Starting hands
+    text: >
+      Deal each player as many cards as their life points (the Sheriff gets one more). The rest is the draw pile.
+  - id: gold-rush
+    title: Gold Rush shop
+    text: >
+      Shuffle the 24 equipment cards into their own deck and reveal the top 3 as the shop. Put the gold nuggets in a
+      pile in the middle; everyone starts with none.
+    when: { expansion: bang-gold-rush-2011 }
+  - id: events
+    title: Event deck
+    text: >
+      **One deck**: shuffle it without its final card (High Noon or A Fistful of Cards), put that card at the bottom
+      and place the stack face up next to the Sheriff. **Both decks**: set aside the two final cards, shuffle the
+      rest, take 12 at random and put one of the two final cards, chosen at random, at the bottom.
+    when: { expansion: [bang-high-noon-2003, bang-a-fistful-of-cards-2005] }
+  - id: first-player
+    title: First player
+    text: The Sheriff plays first, then play goes clockwise.
+    when: { players: { min: 4 } }
+  - id: first-player-3
+    title: First player
+    text: The Deputy plays first, then play goes clockwise.
+    when: { players: { max: 3 } }

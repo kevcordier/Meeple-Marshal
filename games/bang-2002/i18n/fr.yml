@@ -1,0 +1,168 @@
+name: BANG!
+description: >
+  Un règlement de comptes dans l'Ouest sauvage où les rôles sont cachés : le Shérif et ses Adjoints traquent les
+  Hors-la-loi, les Hors-la-loi en veulent au Shérif, et le Renégat solitaire veut rester le dernier debout. Jouez
+  des cartes pour tirer, esquiver, vous soigner et vous procurer de meilleures armes, tout en devinant qui est de
+  votre côté. Conçu par Emiliano Sciarra, publié par daVinci Editrice en 2002.
+setup:
+  steps:
+    needs-dodge-city:
+      title: Dodge City nécessaire
+      text: >
+        Le jeu de base se joue à 4 à 7. Les parties à 3 ou à 8 joueurs nécessitent les cartes de rôle et le plateau
+        joueur de Dodge City.
+    needs-dodge-city-8:
+      title: Dodge City nécessaire
+      text: >
+        Le jeu de base se joue à 4 à 7. Les parties à 3 ou à 8 joueurs nécessitent les cartes de rôle et le plateau
+        joueur de Dodge City.
+    deck:
+      title: Cartes à jouer
+      text: >
+        Mélangez les 80 cartes à jouer. Pour une première partie, vous pouvez retirer les cartes marquées d'un
+        symbole de livre.
+    dodge-city-cards:
+      title: Cartes Dodge City
+      text: Mélangez les 40 cartes à jouer de Dodge City dans la pioche.
+    valley-cards:
+      title: Cartes de The Valley of Shadows
+      text: Mélangez les cartes à jouer de The Valley of Shadows dans la pioche.
+    armed-dangerous-cards:
+      title: Cartes Armed & Dangerous
+      text: >
+        Mélangez les 28 cartes à jouer d'Armed & Dangerous dans la pioche et placez les 32 jetons de charge en
+        réserve au centre de la table.
+    boards:
+      title: Plateaux joueur
+      text: Chaque joueur prend un plateau joueur et une carte récapitulative.
+    roles-3:
+      title: Rôles (3 joueurs)
+      text: >
+        Distribuez au hasard l'Adjoint, le Hors-la-loi et le Renégat, **face visible**. L'Adjoint traque le Renégat,
+        le Renégat traque le Hors-la-loi et le Hors-la-loi traque l'Adjoint.
+    roles-4:
+      title: Rôles (4 joueurs)
+      text: >
+        Mélangez 1 Shérif, 2 Hors-la-loi et 1 Renégat et distribuez une carte face cachée à chaque joueur. Le Shérif
+        révèle son rôle.
+    roles-5:
+      title: Rôles (5 joueurs)
+      text: >
+        Mélangez 1 Shérif, 1 Adjoint, 2 Hors-la-loi et 1 Renégat et distribuez une carte face cachée à chaque
+        joueur. Le Shérif révèle son rôle.
+    roles-6:
+      title: Rôles (6 joueurs)
+      text: >
+        Mélangez 1 Shérif, 1 Adjoint, 3 Hors-la-loi et 1 Renégat et distribuez une carte face cachée à chaque
+        joueur. Le Shérif révèle son rôle.
+    roles-7:
+      title: Rôles (7 joueurs)
+      text: >
+        Mélangez 1 Shérif, 2 Adjoints, 3 Hors-la-loi et 1 Renégat et distribuez une carte face cachée à chaque
+        joueur. Le Shérif révèle son rôle.
+    roles-8:
+      title: Rôles (8 joueurs)
+      text: >
+        Avec les cartes de rôle de Dodge City, mélangez 1 Shérif, 2 Adjoints, 3 Hors-la-loi et 2 Renégats et
+        distribuez une carte face cachée à chaque joueur. Le Shérif révèle son rôle. Chaque Renégat joue seul.
+    shadow-renegade:
+      title: Pistoleros de l'ombre (variante)
+      text: >
+        Si vous jouez la variante des Pistoleros de l'ombre (Shadow Gunslingers), remplacez la carte de rôle Renégat
+        par la carte Renégat de l'ombre.
+    characters:
+      title: Personnages
+      text: >
+        Distribuez un personnage face visible à chaque joueur. Chacun lit à voix haute son nom et sa capacité.
+    life:
+      title: Points de vie
+      text: >
+        Chaque joueur prend autant de balles que l'indique son personnage. Le Shérif prend **une balle de plus**,
+        pour toute la partie.
+    hands:
+      title: Mains de départ
+      text: >
+        Distribuez à chaque joueur autant de cartes que de points de vie (le Shérif en reçoit une de plus). Le reste
+        forme la pioche.
+    gold-rush:
+      title: Boutique de Gold Rush
+      text: >
+        Mélangez les 24 cartes d'équipement en une pioche séparée et révélez les 3 premières : c'est la boutique.
+        Placez les pépites d'or en tas au centre ; chacun commence sans pépite.
+    events:
+      title: Pioche d'événements
+      text: >
+        **Une seule pioche** : mélangez-la sans sa carte finale (High Noon ou A Fistful of Cards), placez cette
+        carte en dessous et posez la pile face visible à côté du Shérif. **Les deux pioches** : mettez de côté les
+        deux cartes finales, mélangez le reste, prenez-en 12 au hasard et placez en dessous l'une des deux cartes
+        finales, tirée au hasard.
+    first-player:
+      title: Premier joueur
+      text: Le Shérif joue en premier, puis le jeu continue dans le sens horaire.
+    first-player-3:
+      title: Premier joueur
+      text: L'Adjoint joue en premier, puis le jeu continue dans le sens horaire.
+play:
+  turn:
+    event:
+      title: Carte événement
+      text: >
+        À partir de son deuxième tour, avant toute chose, le Shérif révèle la carte événement suivante. Elle
+        s'applique à tous jusqu'à la suivante ; la carte finale reste jusqu'à la fin de la partie.
+    start:
+      title: Début du tour
+      text: >
+        Résolvez les cartes devant vous : **Dynamite** d'abord (« pioche ! » : un Pique de 2 à 9 explose et inflige
+        3 dégâts), puis **Prison** (« pioche ! » : un Cœur vous libère, sinon vous passez votre tour).
+    start-valley:
+      title: Serpent à sonnette
+      text: Résolvez un Serpent à sonnette (Rattlesnake) après la Dynamite et la Prison.
+    start-armed:
+      title: Bombe
+      text: Résolvez une Bombe (Bomb) après la Dynamite et la Prison.
+    draw:
+      title: Piocher
+      text: Piochez 2 cartes. Mélangez la défausse quand la pioche est épuisée.
+    play:
+      title: Jouer
+      text: >
+        Jouez autant de cartes que vous voulez : au maximum **un BANG!**, une arme, et jamais deux cartes de même
+        nom devant vous.
+    discard:
+      title: Défausser
+      text: Défaussez-vous jusqu'à n'avoir que autant de cartes que vos points de vie actuels.
+  actions:
+    reward:
+      title: Éliminer un Hors-la-loi
+      tag: Récompense
+      text: Celui qui élimine un Hors-la-loi pioche 3 cartes.
+    penalty:
+      title: Le Shérif élimine un Adjoint
+      tag: Pénalité
+      text: Le Shérif défausse toutes les cartes de sa main et celles posées devant lui.
+    save:
+      title: Coup mortel
+      tag: Hors de votre tour
+      text: Jouez une Bière pour survivre, sauf s'il ne reste que deux joueurs.
+    gold:
+      title: Gagner de l'or
+      tag: Gold Rush
+      text: Prenez 1 pépite pour chaque point de vie que vous faites perdre à un autre joueur.
+    buy:
+      title: Acheter un équipement
+      tag: Gold Rush
+      text: Payez le coût d'une carte de la boutique, puis réapprovisionnez-la. Autant de fois que vous le voulez.
+    force-discard:
+      title: Forcer une défausse
+      tag: Gold Rush
+      text: Payez le coût de l'équipement d'un autre joueur plus 1 pépite pour l'obliger à le défausser.
+    gold-beer:
+      title: Vendre une Bière
+      tag: Gold Rush
+      text: Jouez une Bière contre 1 pépite au lieu de vous soigner.
+    reload:
+      title: Recharger
+      tag: Armed & Dangerous
+      text: >
+        Ajoutez 1 jeton de charge chaque fois que vous jouez une carte bleue, et 1 par carte défaussée au-delà de
+        votre limite de main (max. 4 par carte).

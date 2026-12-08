@@ -1,0 +1,173 @@
+name: BANG!
+description: >
+  Un tiroteo del Salvaje Oeste con roles ocultos: el Sheriff y sus Ayudantes persiguen a los Forajidos, los Forajidos
+  van a por el Sheriff y el Renegado, solitario, quiere ser el último en pie. Juega cartas para disparar, esquivar,
+  curarte y conseguir mejores armas mientras adivinas quién está de tu lado. Diseñado por Emiliano Sciarra y
+  publicado por daVinci Editrice en 2002.
+expansions:
+  bang-high-noon-2003: High Noon
+  bang-dodge-city-2004: Dodge City
+  bang-a-fistful-of-cards-2005: A Fistful of Cards
+  bang-gold-rush-2011: Gold Rush
+  bang-the-valley-of-shadows-2011: The Valley of Shadows
+  bang-armed-dangerous-2017: Armed & Dangerous
+setup:
+  steps:
+    needs-dodge-city:
+      title: Se necesita Dodge City
+      text: >
+        El juego base se juega de 4 a 7 jugadores. Las partidas de 3 u 8 jugadores necesitan las cartas de rol y el
+        tablero de jugador de Dodge City.
+    needs-dodge-city-8:
+      title: Se necesita Dodge City
+      text: >
+        El juego base se juega de 4 a 7 jugadores. Las partidas de 3 u 8 jugadores necesitan las cartas de rol y el
+        tablero de jugador de Dodge City.
+    deck:
+      title: Cartas de juego
+      text: >
+        Baraja las 80 cartas de juego. En una primera partida puedes retirar las cartas marcadas con un símbolo de
+        libro.
+    dodge-city-cards:
+      title: Cartas de Dodge City
+      text: Baraja las 40 cartas de juego de Dodge City con el mazo.
+    valley-cards:
+      title: Cartas de The Valley of Shadows
+      text: Baraja las cartas de juego de The Valley of Shadows con el mazo.
+    armed-dangerous-cards:
+      title: Cartas de Armed & Dangerous
+      text: >
+        Baraja las 28 cartas de juego de Armed & Dangerous con el mazo y deja las 32 fichas de carga en una reserva
+        en el centro.
+    boards:
+      title: Tableros de jugador
+      text: Cada jugador toma un tablero de jugador y una carta de resumen.
+    roles-3:
+      title: Roles (3 jugadores)
+      text: >
+        Reparte al azar el Ayudante, el Forajido y el Renegado, **boca arriba**. El Ayudante persigue al Renegado, el
+        Renegado persigue al Forajido y el Forajido persigue al Ayudante.
+    roles-4:
+      title: Roles (4 jugadores)
+      text: >
+        Baraja 1 Sheriff, 2 Forajidos y 1 Renegado y reparte uno boca abajo a cada jugador. El Sheriff revela su rol.
+    roles-5:
+      title: Roles (5 jugadores)
+      text: >
+        Baraja 1 Sheriff, 1 Ayudante, 2 Forajidos y 1 Renegado y reparte uno boca abajo a cada jugador. El Sheriff
+        revela su rol.
+    roles-6:
+      title: Roles (6 jugadores)
+      text: >
+        Baraja 1 Sheriff, 1 Ayudante, 3 Forajidos y 1 Renegado y reparte uno boca abajo a cada jugador. El Sheriff
+        revela su rol.
+    roles-7:
+      title: Roles (7 jugadores)
+      text: >
+        Baraja 1 Sheriff, 2 Ayudantes, 3 Forajidos y 1 Renegado y reparte uno boca abajo a cada jugador. El Sheriff
+        revela su rol.
+    roles-8:
+      title: Roles (8 jugadores)
+      text: >
+        Con las cartas de rol de Dodge City, baraja 1 Sheriff, 2 Ayudantes, 3 Forajidos y 2 Renegados y reparte uno
+        boca abajo a cada jugador. El Sheriff revela su rol. Cada Renegado juega por su cuenta.
+    shadow-renegade:
+      title: Shadow Gunslingers (variante)
+      text: >
+        Si juegas la variante Shadow Gunslingers, cambia la carta de rol de Renegado por la carta de Renegado de las
+        Sombras (Shadow Renegade).
+    characters:
+      title: Personajes
+      text: >
+        Reparte un personaje boca arriba a cada jugador. Todos leen en voz alta su nombre y su habilidad.
+    life:
+      title: Puntos de vida
+      text: >
+        Cada jugador toma tantas balas como indica su personaje. El Sheriff toma **una bala extra** durante toda la
+        partida.
+    hands:
+      title: Manos iniciales
+      text: >
+        Reparte a cada jugador tantas cartas como puntos de vida tenga (el Sheriff recibe una más). El resto forma el
+        mazo de robo.
+    gold-rush:
+      title: Tienda de Gold Rush
+      text: >
+        Baraja las 24 cartas de equipo en su propio mazo y revela las 3 primeras como tienda. Deja las pepitas de oro
+        en un montón en el centro; todos empiezan sin ninguna.
+    events:
+      title: Mazo de eventos
+      text: >
+        **Un solo mazo**: barájalo sin su carta final (High Noon o A Fistful of Cards), pon esa carta al fondo y deja
+        la pila boca arriba junto al Sheriff. **Ambos mazos**: aparta las dos cartas finales, baraja el resto, toma
+        12 al azar y pon al fondo una de las dos cartas finales, elegida al azar.
+    first-player:
+      title: Primer jugador
+      text: Empieza el Sheriff y el juego sigue en el sentido de las agujas del reloj.
+    first-player-3:
+      title: Primer jugador
+      text: Empieza el Ayudante y el juego sigue en el sentido de las agujas del reloj.
+play:
+  turn:
+    event:
+      title: Carta de evento
+      text: >
+        A partir de su segundo turno, antes que nada, el Sheriff revela la siguiente carta de evento. Se aplica a
+        todos hasta la siguiente; la carta final permanece hasta el final de la partida.
+    start:
+      title: Inicio del turno
+      text: >
+        Resuelve las cartas que tengas delante: primero la **Dinamita** ("¡roba!": un Pica del 2 al 9 explota y causa
+        3 de daño), después la **Cárcel** ("¡roba!": un Corazón te libera; si no, pierdes el turno).
+    start-valley:
+      title: Rattlesnake
+      text: Resuelve una Rattlesnake después de la Dinamita y la Cárcel.
+    start-armed:
+      title: Bomb
+      text: Resuelve una Bomb después de la Dinamita y la Cárcel.
+    draw:
+      title: Robar
+      text: Roba 2 cartas. Baraja la pila de descartes cuando se agote el mazo.
+    play:
+      title: Jugar
+      text: >
+        Juega tantas cartas como quieras: como máximo **un BANG!**, un arma y nunca dos cartas con el mismo nombre
+        delante de ti.
+    discard:
+      title: Descartar
+      text: Descarta hasta quedarte con tantas cartas como puntos de vida tengas.
+  actions:
+    reward:
+      title: Eliminar a un Forajido
+      tag: Recompensa
+      text: Quien elimine a un Forajido roba 3 cartas.
+    penalty:
+      title: El Sheriff mata a un Ayudante
+      tag: Penalización
+      text: El Sheriff descarta todas las cartas de su mano y las que tiene delante.
+    save:
+      title: Golpe mortal
+      tag: Fuera de turno
+      text: Juega una Cerveza para sobrevivir, salvo que sólo queden dos jugadores.
+    gold:
+      title: Ganar oro
+      tag: Gold Rush
+      text: Toma 1 pepita por cada punto de vida que hagas perder a otro jugador.
+    buy:
+      title: Comprar equipo
+      tag: Gold Rush
+      text: Paga el coste de una carta de la tienda y repón la tienda. Tantas veces como quieras.
+    force-discard:
+      title: Forzar un descarte
+      tag: Gold Rush
+      text: Paga el coste del equipo de otro jugador más 1 pepita para que lo descarte.
+    gold-beer:
+      title: Vender una Cerveza
+      tag: Gold Rush
+      text: Juega una Cerveza por 1 pepita en lugar de curarte.
+    reload:
+      title: Recargar
+      tag: Armed & Dangerous
+      text: >
+        Añade 1 ficha de carga cada vez que juegues una carta azul, y 1 por cada carta descartada por encima de tu
+        límite de mano (máx. 4 por carta).
