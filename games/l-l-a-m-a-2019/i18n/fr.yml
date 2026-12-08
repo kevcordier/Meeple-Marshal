@@ -1,0 +1,50 @@
+name: L.A.M.A.
+description: >
+  Un jeu de cartes rapide où l'on cherche à se défausser, sur plusieurs manches : posez une carte de même valeur que
+  celle du dessus de la défausse ou de valeur supérieure d'un point, piochez en espérant le meilleur, ou abandonnez
+  la manche avant que votre main ne vous coûte trop cher. Chaque valeur de carte restant en main compte une seule
+  fois, les lamas coûtent 10, et la partie s'arrête dès qu'un joueur atteint 40 points : le total le plus bas gagne.
+  De Reiner Knizia (AMIGO, 2019).
+setup:
+  steps:
+    tokens:
+      title: Réserve de jetons
+      text: >
+        Placez les **70 jetons** au centre de la table en réserve commune : 50 jetons blancs valant **1 point**
+        chacun et 20 jetons noirs valant **10 points** chacun.
+    deal:
+      title: Mélanger et distribuer
+      text: >
+        Mélangez les **56 cartes** (huit de chaque valeur de 1 à 6, plus huit lamas) et distribuez **6 cartes** à
+        chaque joueur. On fait de même au début de chaque manche.
+    piles:
+      title: Pioche et défausse
+      text: >
+        Les cartes restantes forment une pioche face cachée. Retournez sa première carte à côté : elle commence la
+        défausse.
+    first-player:
+      title: Premier joueur
+      text: >
+        Le **plus jeune joueur** commence la première manche, puis on joue dans le sens horaire. Aux manches
+        suivantes, c'est le joueur qui a joué le **dernier tour** de la manche précédente qui commence.
+score:
+  categories:
+    points:
+      label: Total de points
+      hint: >
+        Valeur de vos jetons à la fin de la partie. À chaque manche, chaque valeur de carte différente encore dans
+        votre main compte une fois (un lama compte 10) ; si vous videz votre main, vous pouvez rendre un jeton à la
+        place.
+  tiebreakRule: >
+    Les règles ne prévoient pas de départage : tous les joueurs à égalité avec le moins de points partagent la
+    victoire.
+  rounds:
+    calculator:
+      cards:
+        label: Valeurs des cartes restant dans votre main
+        hint: Touchez chaque valeur encore en main, une seule fois même si vous en avez plusieurs exemplaires. Tous vos lamas ensemble comptent 10.
+      returned:
+        label: Jeton rendu
+        hint: >
+          Vous avez posé votre dernière carte : vous ne marquez rien cette manche et pouvez rendre un jeton que
+          vous possédez déjà. Saisissez -1 pour un jeton blanc ou -10 pour un jeton noir.

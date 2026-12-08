@@ -1,0 +1,6 @@
+[data-game='l-l-a-m-a-2019'] {
+  --game-accent: #0b5a4c;           /* deep teal-green of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #f3f7ee;          /* pale meadow background */
+  --game-font-title: 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif;
+}

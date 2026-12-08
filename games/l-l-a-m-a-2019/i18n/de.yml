@@ -1,0 +1,47 @@
+name: L.A.M.A.
+description: >
+  Ein schnelles Ablegespiel über mehrere Runden: Lege Karten mit demselben Wert oder dem nächsthöheren Wert auf den
+  Ablagestapel, ziehe und hoffe, oder steige aus der Runde aus, bevor deine Handkarten zu teuer werden. Jeder
+  Kartenwert auf der Hand zählt einmal, Lamas kosten 10, und das Spiel endet, sobald jemand 40 Punkte erreicht: Wer
+  am wenigsten hat, gewinnt. Von Reiner Knizia (AMIGO, 2019).
+setup:
+  steps:
+    tokens:
+      title: Chipvorrat
+      text: >
+        Legt alle **70 Chips** als gemeinsamen Vorrat in die Tischmitte: 50 weiße Chips zu je **1 Punkt** und 20
+        schwarze Chips zu je **10 Punkten**.
+    deal:
+      title: Mischen und austeilen
+      text: >
+        Mischt alle **56 Karten** (je acht Karten der Werte 1 bis 6 sowie acht Lamas) und teilt jedem Spieler **6
+        Karten** aus. Zu Beginn jeder Runde wird genauso verfahren.
+    piles:
+      title: Nachzieh- und Ablagestapel
+      text: >
+        Die restlichen Karten bilden den verdeckten Nachziehstapel. Deckt seine oberste Karte daneben auf: Sie
+        eröffnet den Ablagestapel.
+    first-player:
+      title: Startspieler
+      text: >
+        Der **jüngste Spieler** beginnt die erste Runde, danach geht es im Uhrzeigersinn weiter. In den folgenden
+        Runden beginnt der Spieler, der in der vorherigen Runde den **letzten Zug** gemacht hat.
+score:
+  categories:
+    points:
+      label: Gesamtpunkte
+      hint: >
+        Wert deiner Chips am Ende des Spiels. In jeder Runde zählt jeder verschiedene Kartenwert, der noch auf deiner
+        Hand ist, einmal (ein Lama zählt 10); wer seine Hand leert, darf stattdessen einen Chip zurückgeben.
+  tiebreakRule: >
+    Die Regel nennt keinen Tiebreaker: Alle Spieler mit den wenigsten Punkten teilen sich den Sieg.
+  rounds:
+    calculator:
+      cards:
+        label: Kartenwerte auf deiner Hand
+        hint: Tippe jeden Wert an, den du noch hältst, auch bei mehreren Exemplaren nur einmal. Alle deine Lamas zusammen zählen 10.
+      returned:
+        label: Zurückgegebener Chip
+        hint: >
+          Du hast deine letzte Karte ausgespielt: Du erhältst in dieser Runde keine Punkte und darfst einen Chip
+          zurückgeben, den du bereits besitzt. Gib -1 für einen weißen oder -10 für einen schwarzen Chip ein.

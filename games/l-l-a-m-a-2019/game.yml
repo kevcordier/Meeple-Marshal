@@ -1,0 +1,24 @@
+name: L.L.A.M.A.
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 266083
+players: { min: 2, max: 6 }
+duration: { min: 20, max: 20 }
+age: 8
+solo: false
+complexity: light   # BGG weight 1.06
+melodiceUrl: null
+description: >
+  A quick shedding card game played over several rounds: play cards equal to or one higher than the top of the
+  pile, draw and hope, or quit the round before your hand costs you too much. Every card value left in hand counts
+  once, llamas cost 10, and the game ends once someone reaches 40 points: the lowest total wins.
+  By Reiner Knizia (AMIGO, 2019).
+# Facts from the BGG XML API (thing 266083). Publishers: original publisher only.
+# Rules source: AMIGO rulebook v1.1 (PDF linked by RulesPal, rulespal.com/llama/rulebook); RulesPal FAQ.
+# Promos L.A.M.A.: Drama (324213) and No Drama Sonderkarte (293766) left out on purpose.
+released: 2019
+designers: [Reiner Knizia]
+artists: [Tomasz Samojlik, Rey Sommerkamp, Barbara Spelger]
+publishers: [AMIGO]
+tags: [card-game, family, hand-management, push-your-luck, animals]
+relations: []
+expansions: []

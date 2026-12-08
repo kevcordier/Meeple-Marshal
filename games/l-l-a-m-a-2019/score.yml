@@ -1,0 +1,27 @@
+# The game keeps score with tokens (white 1, black 10); the tracker adds each round's points until someone has 40.
+categories:
+  - id: points
+    label: Total points
+    hint: >
+      Value of your tokens at the end of the game. Each round, every distinct card value still in your hand counts
+      once (a llama counts 10); emptying your hand lets you give back one token instead.
+tiebreakers: []
+tiebreakRule: >
+  The rulebook gives no tiebreaker: every player tied for the fewest points shares the victory.
+lowestWins: true
+rounds:
+  target: 40
+  category: points
+  calculator:
+    - id: cards
+      label: Card values left in your hand
+      hint: Tap each value you still hold, once even if you hold several copies. All your llamas together count 10.
+      type: pick
+      values: [1, 2, 3, 4, 5, 6, 10]
+      unique: true
+    - id: returned
+      label: Token given back
+      hint: >
+        You played your last card: you score nothing this round and may give back one token you already have.
+        Enter -1 for a white token or -10 for a black one.
+      type: number

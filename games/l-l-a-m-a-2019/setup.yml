@@ -1,0 +1,23 @@
+pools: {}
+
+steps:
+  - id: tokens
+    title: Token supply
+    text: >
+      Put all **70 tokens** in the middle as a common supply: 50 white tokens worth **1 point** each and 20 black
+      tokens worth **10 points** each.
+  - id: deal
+    title: Shuffle and deal
+    text: >
+      Shuffle all **56 cards** (eight each of the values 1 to 6, plus eight llamas) and deal **6 cards** to each
+      player. The same is done at the start of every round.
+  - id: piles
+    title: Draw and discard piles
+    text: >
+      The rest of the cards form a face-down draw pile. Turn its top card face up next to it: this starts the
+      discard pile.
+  - id: first-player
+    title: First player
+    text: >
+      The **youngest player** starts the first round, then play goes clockwise. In later rounds, the player who took
+      the **last turn** of the previous round starts.

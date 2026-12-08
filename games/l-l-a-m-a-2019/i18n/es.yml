@@ -1,0 +1,49 @@
+# Spanish translation: texts only, keyed by id.
+name: L.A.M.A.
+description: >
+  Un juego de cartas rápido de descartarse, que se juega en varias rondas: juega cartas iguales o una unidad
+  superiores a la de arriba del montón, roba y confía en la suerte, o abandona la ronda antes de que tu mano te
+  cueste demasiado. Cada valor de carta que te quede en la mano cuenta una sola vez, las llamas cuestan 10 y la
+  partida termina cuando alguien llega a 40 puntos: gana el total más bajo.
+  De Reiner Knizia (AMIGO, 2019).
+setup:
+  steps:
+    tokens:
+      title: Reserva de fichas
+      text: >
+        Pon las **70 fichas** en el centro como reserva común: 50 fichas blancas que valen **1 punto** cada una y 20
+        fichas negras que valen **10 puntos** cada una.
+    deal:
+      title: Baraja y reparte
+      text: >
+        Baraja las **56 cartas** (ocho de cada valor del 1 al 6, más ocho llamas) y reparte **6 cartas** a cada
+        jugador. Se hace lo mismo al comienzo de cada ronda.
+    piles:
+      title: Mazo de robo y montón de descarte
+      text: >
+        El resto de las cartas forman un mazo de robo boca abajo. Da la vuelta a su primera carta y colócala al
+        lado: así empieza el montón de descarte.
+    first-player:
+      title: Jugador inicial
+      text: >
+        El **jugador más joven** empieza la primera ronda y después se juega en el sentido de las agujas del reloj.
+        En las rondas siguientes empieza el jugador que hizo el **último turno** de la ronda anterior.
+score:
+  categories:
+    points:
+      label: Puntos totales
+      hint: >
+        Valor de tus fichas al final de la partida. En cada ronda, cada valor de carta distinto que aún tengas en la
+        mano cuenta una vez (una llama cuenta 10); si te quedas sin cartas en la mano, puedes devolver una ficha.
+  tiebreakRule: >
+    El reglamento no prevé desempate: todos los jugadores empatados con menos puntos comparten la victoria.
+  rounds:
+    calculator:
+      cards:
+        label: Valores de cartas que te quedan en la mano
+        hint: Toca cada valor que aún tengas, una sola vez aunque tengas varias copias. Todas tus llamas juntas cuentan 10.
+      returned:
+        label: Ficha devuelta
+        hint: >
+          Has jugado tu última carta: no anotas nada en esta ronda y puedes devolver una ficha que ya tengas.
+          Introduce -1 para una ficha blanca o -10 para una negra.
