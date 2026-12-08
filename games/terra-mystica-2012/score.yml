@@ -1,0 +1,13 @@
+categories:
+  - { id: board-vp, label: VP before final scoring, hint: "Your position on the VP track after round 6: starting VP plus everything scored during the game." }
+  - { id: cult-fire, label: Fire cult, hint: "1st 8 VP, 2nd 4, 3rd 2; tied players add the places and split, rounded down. Nobody on 0 scores." }
+  - { id: cult-water, label: Water cult, hint: "1st 8 VP, 2nd 4, 3rd 2; ties split, rounded down." }
+  - { id: cult-earth, label: Earth cult, hint: "1st 8 VP, 2nd 4, 3rd 2; ties split, rounded down." }
+  - { id: cult-air, label: Air cult, hint: "1st 8 VP, 2nd 4, 3rd 2; ties split, rounded down." }
+  - { id: area, label: Largest area, hint: "Largest connected group of your structures: 1st 18 VP, 2nd 12, 3rd 6; ties split, rounded down." }
+  - { id: final-tile, label: Final scoring tile, expansion: terra-mystica-fire-ice-2014, hint: "The revealed final tile (incl. Most Trade Markers from Merchants of the Seas): 18 / 12 / 6 VP like the area." }
+  - { id: resources, label: Resources, hint: "Turn workers, priests and power into coins, then 1 VP per 3 coins (Alchemists: per 2)." }
+tiebreakers: []
+tiebreakRule: >
+  Terra Mystica has no tiebreaker: all tied players share the victory.
+lowestWins: false

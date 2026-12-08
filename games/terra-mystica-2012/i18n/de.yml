@@ -1,0 +1,322 @@
+# Deutsche Übersetzung: nur Texte, nach IDs geordnet.
+name: Terra Mystica
+description: >
+  Vierzehn Völker teilen sich ein magisches Land, und jedes kann nur auf einer einzigen Geländeart leben. Verwandelt
+  die Landschaft, baut eure Gebäude aus, gründet Städte und steigt in sechs Runden auf den vier Kultleisten auf,
+  während eure Nachbarn sich von der Macht eurer Gebäude nähren. Von Helge Ostertag und Jens Drögemüller
+  (Feuerland Spiele, 2012).
+expansions:
+  terra-mystica-fire-ice-2014: Feuer & Eis
+  terra-mystica-merchants-of-the-seas-2019: Händler der Meere
+  terra-mystica-automa-solo-box-2021: Automa Solo Box
+setup:
+  pools:
+    map:
+      base-map: { name: Basisspielplan, description: Der ursprüngliche Spielplan des Grundspiels. }
+      revised-base-map: { name: Überarbeiteter Basisspielplan, description: Rückseite des Feuer-&-Eis-Spielplans. }
+      fire-ice-map: { name: Feuer-&-Eis-Spielplan, description: Neuer Spielplan auf dem Feuer-&-Eis-Spielplan. }
+      lakes-map: { name: Seenplan, description: Spielplan von Händler der Meere; jeder Kanal wird benutzt. }
+      fjords-map: { name: Fjordplan, description: Spielplan von Händler der Meere. }
+    factions:
+      witches: { name: Hexen, description: "Wald (grün). +5 SP für jede gegründete Stadt." }
+      auren: { name: Auren, description: "Wald (grün). Festung: ein Gunstplättchen und eine Aktion für +2 Kultfelder." }
+      nomads: { name: Nomaden, description: "Wüste (gelb). Start mit 3 Wohnhäusern; Sandsturm von der Festung." }
+      fakirs: { name: Fakire, description: "Wüste (gelb). Keine Schifffahrt; Teppichflug über 1 Feld (2 mit der Festung)." }
+      halflings: { name: Halblinge, description: "Ebene (braun). +1 SP pro Spaten; die Festung gibt einmalig 3 Spaten." }
+      cultists: { name: Kultisten, description: "Ebene (braun). Ein Kultfeld, wenn Nachbarn Macht von dir nehmen." }
+      alchemists: { name: Alchemisten, description: "Sumpf (schwarz). Tausche SP und Münzen; die Festung gibt Macht pro Spaten." }
+      darklings: { name: Dunkelelfen, description: "Sumpf (schwarz). Zahlen Priester für Spaten, +2 SP pro Verwandlungsschritt." }
+      mermaids: { name: Meerjungfrauen, description: "See (blau). Städte dürfen ein Flussfeld überspringen; Start mit Schifffahrt 1." }
+      swarmlings: { name: Schwarmlinge, description: "See (blau). +3 Arbeiter pro Stadt; kostenlose Aktion zum Ausbau eines Handelshauses." }
+      giants: { name: Riesen, description: "Ödland (rot). Immer genau 2 Spaten; die Festung gibt 2 kostenlose Spaten." }
+      chaos-magicians: { name: Chaosmagier, description: "Ödland (rot). Ein Start-Wohnhaus; 2 Gunstplättchen pro Tempel; Doppelzug." }
+      engineers: { name: Ingenieure, description: "Gebirge (grau). Brücken für 2 Arbeiter; günstigere Wohnhäuser." }
+      dwarves: { name: Zwerge, description: "Gebirge (grau). Keine Schifffahrt; Tunnelbau über 1 Feld." }
+      ice-maidens: { name: Eisfeen, description: "Eis (weiß). Ein Gunstplättchen beim Aufbau; die Festung wertet Tempel beim Passen." }
+      yetis: { name: Yetis, description: "Eis (weiß). Machtaktionen kosten 1 weniger; die Festung nutzt bereits genommene Machtaktionen erneut." }
+      dragonlords: { name: Drachenmeister, description: "Vulkan (orange). Verwandeln mit Machtmarkern statt mit Spaten." }
+      acolytes: { name: Akolythen, description: "Vulkan (orange). Verwandeln durch Rückschritte auf einer Kultleiste." }
+      shapeshifters: { name: Gestaltwandler, description: "Veränderliches Heimatgelände; mit der Festung wechselbar." }
+      riverwalkers: { name: Flussläufer, description: "Veränderlich; bauen nur entlang von Flüssen und schalten Geländearten mit Priestern frei." }
+    final-tile:
+      greatest-distance: { name: Größte Entfernung }
+      stronghold-sanctuary: { name: Festung und Heiligtum }
+      outposts: { name: Außenposten }
+      settlements: { name: Siedlungen }
+      most-trade-markers: { name: Meiste Handelsmarker }
+    automa-faction:
+      simpletons: { description: Empfohlen für die erste Partie; die einzige Fraktion für 2 Spieler plus Automa. }
+  steps:
+    board:
+      title: Spielplan
+      text: Legt den Spielplan mit der gewählten Karte nach oben in die Tischmitte und die Kultleiste daneben.
+    canals:
+      title: Kanäle
+      text: >
+        Legt die für die Karte benötigten Kanäle: 1 auf dem Basis- oder überarbeiteten Basisspielplan (im Westen, er
+        verbindet die beiden Flussarme), 1 auf dem Feuer-&-Eis-Plan (nördliche Mitte), 1 auf dem Fjordplan (westliche
+        Gebirgshalbinsel), alle 7 auf dem Seenplan.
+    round-scoring:
+      title: Wertungsplättchen der Runden
+      text: >
+        Mischt die 8 Wertungsplättchen und legt je eines offen auf jedes Rundenfeld, von Runde 6 bis Runde 1. Das
+        Plättchen, das Spaten wertet, darf nicht auf Runde 5 oder 6 liegen: legt es beiseite, zieht ein anderes und
+        mischt es danach zurück. Legt die übrigen Plättchen in die Schachtel zurück.
+    round-scoring-mots:
+      title: Wertungsplättchen der Runden (Händler der Meere)
+      text: >
+        Legt die Wertungsplättchen des Grundspiels in die Schachtel zurück und verwendet stattdessen die 12 Plättchen
+        von Händler der Meere: Legt 6 davon von Runde 6 bis Runde 1 aus. Das Spatenplättchen darf nicht auf Runde 5
+        oder 6 liegen, und wenn drei der Runden 1–5 denselben Kultbonus zeigen, ersetzt das zuletzt gezogene Plättchen.
+    round-scoring-automa:
+      title: Wertungsplättchen der Runden (Solo)
+      text: >
+        Verwendet die Ersatz-Wertungsplättchen der Automa (die aus Händler der Meere, falls ihr damit spielt) anstelle
+        der entsprechenden Plättchen und legt sie dann wie gewohnt aus.
+    game-end-token:
+      title: Spielende-Plättchen
+      text: >
+        Deckt die rechte Hälfte des Plättchens der Runde 6 mit dem Spielende-Plättchen ab: Sein Kultbonus wird nie
+        ausgezahlt. Im Solospiel deckt es nur das rechte obere Viertel ab.
+    bonus-cards:
+      title: Bonuskarten
+      text: >
+        Mischt die Bonuskarten und legt so viele offen aus, wie Spieler mitspielen plus 3 (5 / 6 / 7 / 8 bei 2 / 3 / 4 /
+        5 Spielern). Die übrigen kommen in die Schachtel zurück.
+    bonus-cards-mots:
+      title: Bonuskarten (Händler der Meere)
+      text: >
+        Tauscht vor dem Ziehen die Bonuskarte des Grundspiels, die beim Passen Festung und Heiligtum wertet, gegen ihre
+        Werft-Version aus und mischt die neuen Bonuskarten dazu.
+    favor-tiles:
+      title: Gunst- und Stadtplättchen
+      text: >
+        Sortiert die 28 Gunstplättchen nach Art in 12 offene Stapel und legt die 10 Stadtplättchen offen aus.
+    favor-tiles-mots:
+      title: Gunst- und Stadtplättchen (Händler der Meere)
+      text: >
+        Legt die 12 neuen Gunstplättchen unter die Stapel des Grundspiels (von jedem Paar von 1-Schritt-Plättchen darf
+        ein Spieler nur eines besitzen) und die 2 neuen Stadtplättchen dazu.
+    supply:
+      title: Vorrat und Machtaktionen
+      text: >
+        Legt Arbeiter, Münzen und Machtmarker in einen allgemeinen Vorrat. Haltet die Aktionsmarker bereit, um die 6
+        Machtaktionen des Spielplans abzudecken.
+    supply-mots:
+      title: Machtaktionen der Händler
+      text: Legt den Machtaktionsplan von Händler der Meere unter den Spielplan.
+    final-tile:
+      title: Schlusswertungsplättchen
+      text: >
+        Mischt die Schlusswertungsplättchen verdeckt und deckt eines auf: Es wird am Ende direkt nach der
+        Gebietswertung gewertet. Ohne ein solches Plättchen zu spielen ist erlaubt.
+    start-player:
+      title: Startspieler
+      text: >
+        Wer zuletzt im Garten gegraben hat, nimmt das Startspielerplättchen. Im Solospiel bist du Startspieler.
+    turn-order-option:
+      title: Variable Spielerreihenfolge (optional)
+      text: >
+        Optional könnt ihr den Spielerreihenfolgeplan benutzen: Das Fraktionsplättchen jedes Spielers kommt in
+        Sitzreihenfolge auf die linke Seite; beim Passen wird es auf das oberste freie Feld rechts gesetzt, was die
+        Reihenfolge der nächsten Runde ergibt.
+    factions:
+      title: Fraktionen
+      text: >
+        Beginnend beim Startspieler und im Uhrzeigersinn wählt jeder Spieler ein Fraktionstableau und die Seite, die er
+        spielt. Jede Geländefarbe darf nur einmal gespielt werden. Erste Partie: Hexen und Nomaden, bei 3 Spielern
+        zusätzlich die Alchemisten, bei 4 Spielern Halblinge und Meerjungfrauen statt der Alchemisten und bei 5
+        Spielern zusätzlich die Riesen.
+    auction-option:
+      title: Fraktionen versteigern (optional)
+      text: >
+        Statt frei zu wählen, zieht so viele Fraktionsplättchen aus dem Beutel, wie Spieler mitspielen, und versteigert
+        sie gegen SP: Alle bieten ab 40 SP abwärts; der Gewinner nimmt eine Fraktion und ein Feld der Spielerreihenfolge
+        und startet mit 40 minus seinem Gebot.
+    faction-boards:
+      title: Fraktionstableaus
+      text: >
+        Jeder Spieler nimmt alle Teile seiner Farbe: die Gebäude auf die Felder des Tableaus, 7 Priester und 3 Brücken
+        daneben. Setzt einen Marker auf Schifffahrt 0 (Meerjungfrauen 1, keiner für Fakire und Zwerge), auf die
+        Spatenleiste bei 3 Arbeitern (keiner für die Dunkelelfen), auf 20 SP und auf 0 jeder Kultleiste, bevor ihr wie
+        auf dem Fraktionstableau angegeben vorrückt. Nehmt die Start-Arbeiter, -Münzen und -Priester und verteilt die
+        12 Machtmarker wie aufgedruckt auf die Machtschalen I und II.
+    starting-vp-chart:
+      title: Start-SP je nach Karte
+      text: >
+        Mit Feuer & Eis oder Händler der Meere verwendet die offizielle Start-SP-Tabelle der gewählten Karte (15, 20,
+        25 oder 30 SP je nach Fraktion) statt 20 für alle, außer die Fraktionen wurden versteigert.
+    special-terrains:
+      title: Eis-, Vulkan- und veränderliche Fraktionen
+      text: >
+        Eisfraktionen wählen sofort ein Startgelände und markieren es mit dem Eisring; Vulkanfraktionen wählen ihres
+        nach allen anderen Fraktionen; Gestaltwandler und Flussläufer wählen ihr Gelände bei der Fraktionswahl. Keine
+        Fraktion darf ein Gelände nehmen, das bereits Heimat- oder Startgelände eines anderen Spielers ist.
+        Gestaltwandler und Flussläufer spielen nie zusammen.
+    player-components-mots:
+      title: Werften und Schiffe
+      text: >
+        Jeder Spieler nimmt einen Werftplan, eine Werft, 3 Schiffe, 15 Handelsmarker, eine Schifffahrtsübersicht und einen
+        Hafenmarker.
+    automa-difficulty:
+      title: Schwierigkeitsgrad der Automa
+      text: >
+        Wählt den Schwierigkeitsgrad und nehmt die zugehörige Karte: Automalein für eine erste Partie, danach Automa,
+        Automächtig, Ultoma oder Alptrauma.
+    automa-faction:
+      title: Fraktion der Automa
+      text: >
+        Wählt eine Automa-Fraktionskarte und ein anderes Heimatgelände als deines und nehmt die passende
+        Geländeprioritätskarte. Die Automa erhält alle Gebäude dieser Farbe außer 2 Wohnhäusern, alle Priester, einen
+        Marker auf 20 SP und rückt auf den Kulten vor, wie es ihre Fraktionskarte zeigt.
+    automa-deck:
+      title: Automa-Stapel
+      text: >
+        Bildet ihren Startstapel aus den Entscheidungskarten 1 bis 5 (mit Händler der Meere tauscht 2 und 4 gegen ihre
+        Versionen) und mischt den Rest als Reserve. Passt ihn an die Schwierigkeitskarte an, mischt und dreht die 2
+        untersten Karten quer.
+    initial-dwellings:
+      title: Erste Wohnhäuser
+      text: >
+        Nur auf dem eigenen Heimatgelände, ohne zu verwandeln: Vom Startspieler im Uhrzeigersinn setzt jeder Spieler ein
+        Wohnhaus; dann setzt vom letzten Spieler gegen den Uhrzeigersinn jeder ein zweites. Die Nomaden setzen ein
+        drittes nach allen zweiten Wohnhäusern; die Chaosmagier setzen ihr einziges Wohnhaus zuletzt. Eis- und
+        Vulkanfraktionen legen zuerst ein kostenloses Plättchen ihres Geländes; Flussläufer müssen neben einem Fluss
+        beginnen.
+    automa-dwellings:
+      title: Wohnhäuser der Automa
+      text: >
+        Zieht nach deinen eine Entscheidungskarte: Zusammen mit der Karte für die ersten Wohnhäuser zeigt sie, wohin
+        ihre 2 Wohnhäuser kommen. Legt einen Machtmarker auf das violett umrandete: Es ist markiert.
+    docks:
+      title: Häfen
+      text: >
+        In Spielerreihenfolge schiebt jeder Spieler seinen Hafenmarker unter eines seiner Wohnhäuser neben einem Fluss
+        (oder unter das erste solche Wohnhaus, das später gebaut wird). Fakire und Zwerge legen stattdessen ein Lager
+        unter ein beliebiges Start-Wohnhaus.
+    first-bonus-cards:
+      title: Erste Bonuskarten
+      text: >
+        Vom letzten Spieler gegen den Uhrzeigersinn nimmt jeder Spieler eine Bonuskarte. Legt 1 Münze auf jede übrig
+        gebliebene Karte. Im Solospiel mischst du 5 Bonuskarten und legst sie in eine Reihe: Die Automa nimmt die erste,
+        dann wählst du.
+score:
+  categories:
+    board-vp: { label: SP vor der Schlusswertung, hint: "Deine Position auf der SP-Leiste nach Runde 6: Start-SP plus alles, was im Spiel gewertet wurde." }
+    cult-fire: { label: Feuerkult, hint: "1. 8 SP, 2. 4, 3. 2; bei Gleichstand addieren die Beteiligten die Plätze und teilen, abgerundet. Wer auf 0 steht, punktet nicht." }
+    cult-water: { label: Wasserkult, hint: "1. 8 SP, 2. 4, 3. 2; bei Gleichstand wird geteilt, abgerundet." }
+    cult-earth: { label: Erdkult, hint: "1. 8 SP, 2. 4, 3. 2; bei Gleichstand wird geteilt, abgerundet." }
+    cult-air: { label: Luftkult, hint: "1. 8 SP, 2. 4, 3. 2; bei Gleichstand wird geteilt, abgerundet." }
+    area: { label: Größtes Gebiet, hint: "Größte zusammenhängende Gruppe deiner Gebäude: 1. 18 SP, 2. 12, 3. 6; bei Gleichstand wird geteilt, abgerundet." }
+    final-tile: { label: Schlusswertungsplättchen, hint: "Das aufgedeckte Schlussplättchen (auch Meiste Handelsmarker aus Händler der Meere): 18 / 12 / 6 SP wie beim Gebiet." }
+    resources: { label: Rohstoffe, hint: "Wandle Arbeiter, Priester und Macht in Münzen um, dann 1 SP je 3 Münzen (Alchemisten: je 2)." }
+  tiebreakRule: >
+    Terra Mystica kennt keine Wertungsregel bei Gleichstand: Alle punktgleichen Spieler teilen sich den Sieg.
+play:
+  turn:
+    income:
+      title: I. Einkommen
+      text: >
+        Nimm die Arbeiter, Münzen, Priester und Macht, die die unbedeckten Handsymbole auf deinem Fraktionstableau, deiner
+        Bonuskarte und deinen Gunstplättchen zeigen. Priester über deine 7 hinaus verfallen.
+    income-ships:
+      title: Schiffseinkommen
+      text: Schiffe, die als Einkommen angezeigt werden, setzt du jetzt auf ein Flussfeld neben deinem Hafen oder deiner Werft (höchstens 3 Schiffe auf dem Plan).
+    actions:
+      title: II. Aktionen
+      text: >
+        Vom Startspieler im Uhrzeigersinn führt jeder pro Zug eine Aktion aus, bis alle gepasst haben. Umtauschen und
+        Machtverbrennen sind jederzeit während deines Zuges kostenlos möglich, aber nie mitten in einer Aktion.
+    automa-turn:
+      title: Zug der Automa
+      text: >
+        In ihrem ersten Zug der Runde zieht sie 2 Entscheidungskarten (Aktion links, Unterstützung rechts); danach zieht
+        sie 1, und die vorherige Aktionskarte wird zur Unterstützung. Führe die Aktionen der Aktionskarte von oben nach
+        unten aus. Ein leerer Stapel oder eine quer liegende Karte mit Passsymbol bedeutet, dass sie passt.
+    pass:
+      title: Passen
+      text: >
+        Gib deine Bonuskarte zurück und nimm eine der drei verfügbaren (nicht die, die du gerade zurückgegeben hast). Der
+        erste Spieler, der passt, beginnt die nächste Runde. In Runde 6 gibst du nur deine Karte zurück.
+    cult-bonus:
+      title: III. Kultboni und Aufräumen
+      text: >
+        Zahle jedem Spieler den Kultbonus des aktuellen Wertungsplättchens für jedes Vielfache der angezeigten Schritte
+        aus. Legt dann 1 Münze auf jede übrig gebliebene Bonuskarte, entfernt die Aktionsmarker und dreht das
+        Wertungsplättchen um. In Runde 6 gibt es keinen Kultbonus.
+    final-scoring:
+      title: Spielende
+      text: >
+        Nach Runde 6: Wertet jede Kultleiste (8 / 4 / 2), das größte Gebiet (18 / 12 / 6), gegebenenfalls das
+        Schlusswertungsplättchen, dann wandelt Rohstoffe um (1 SP je 3 Münzen). Wer die meisten SP hat, gewinnt; bei
+        Gleichstand wird der Sieg geteilt.
+  actions:
+    transform-build:
+      title: Verwandeln und bauen
+      tag: Aktion
+      text: >
+        Setze Spaten ein (1 pro Schritt auf dem Geländezyklus; fehlende Spaten kaufst du mit Arbeitern zu deinem
+        Umtauschkurs), um ein erreichbares Feld in Richtung deines Heimatgeländes zu verwandeln, und baue dort
+        optional ein Wohnhaus für 1 Arbeiter + 2 Münzen.
+    shipping:
+      title: Schifffahrt verbessern
+      tag: Aktion
+      text: Zahle 1 Priester + 4 Münzen, rücke ein Feld auf der Schifffahrtsleiste vor und erhalte die dort aufgedruckten SP.
+    exchange:
+      title: Spatenkurs verbessern
+      tag: Aktion
+      text: Zahle 2 Arbeiter + 5 Münzen + 1 Priester, um pro Spaten einen Arbeiter weniger zu brauchen, und erhalte 6 SP.
+    upgrade:
+      title: Gebäude ausbauen
+      tag: Aktion
+      text: >
+        Wohnhaus → Handelshaus: 2 Arbeiter + 6 Münzen (3 Münzen neben einem Gegner). Handelshaus → Tempel: 2 Arbeiter +
+        5 Münzen, nimm ein Gunstplättchen. Handelshaus → Festung, Tempel → Heiligtum: Kosten auf deinem
+        Fraktionstableau (das Heiligtum gibt ebenfalls ein Gunstplättchen). Nachbarn dürfen Macht nehmen.
+    priest-to-cult:
+      title: Priester auf einen Kult schicken
+      tag: Aktion
+      text: Setze einen Priester auf ein freies Ordensfeld für 3 oder 2 Schritte (er bleibt dort) oder gib ihn für 1 Schritt in den Vorrat zurück.
+    power-actions:
+      title: Machtaktionen
+      tag: Aktion
+      text: >
+        Je einmal pro Runde, bezahlt aus Machtschale III: Brücke (3 Macht), 1 Priester (3), 2 Arbeiter (4), 7 Münzen (4),
+        1 Spaten (4), 2 Spaten (6).
+    special-action:
+      title: Spezialaktion
+      tag: Aktion
+      text: Nutze einmal pro Runde eine Spezialaktion deiner Festung, eines Gunstplättchens oder einer Bonuskarte und decke sie ab.
+    pass-action:
+      title: Passen
+      tag: Aktion
+      text: Nimm eine neue Bonuskarte; du hast in dieser Runde keine weiteren Züge.
+    town:
+      title: Stadt gründen
+      tag: Gratis
+      text: >
+        4 oder mehr direkt verbundene Gebäude mit Machtwert 7 oder mehr (3 Gebäude, wenn eines ein Heiligtum ist; 6 Macht
+        mit dem Gunstplättchen): Nimm ein Stadtplättchen, seine SP, seine Belohnung und einen Schlüssel.
+    leech:
+      title: Macht nehmen
+      tag: Gratis
+      text: >
+        Wenn ein Nachbar neben dir baut oder ausbaut, erhältst du Macht in Höhe der Machtwerte deiner angrenzenden
+        Gebäude und zahlst dafür 1 SP weniger, als du Macht erhältst. Gebäudewerte - Wohnhaus 1, Handelshaus 2, Tempel 2,
+        Festung 3, Heiligtum 3.
+    conversions:
+      title: Umtauschen und Verbrennen
+      tag: Gratis
+      text: >
+        5 Macht → 1 Priester, 3 Macht → 1 Arbeiter, 1 Macht → 1 Münze, 1 Priester → 1 Arbeiter, 1 Arbeiter → 1 Münze.
+        Verbrenne Macht, indem du einen Marker aus Machtschale II entfernst, um einen anderen nach III zu bewegen.
+    move-ships:
+      title: Schiffe bewegen
+      tag: Spezial
+      text: >
+        Einmal pro Runde bewegst du jedes Schiff bis zu deinem Schifffahrtswert (+1 Feld pro eingesetzter Macht). Ein
+        Schiff, das ein gegnerisches Gebäude ohne deinen Handelsmarker erreicht, handelt dort und kehrt dann zurück.
+    mots-power-actions:
+      title: Machtaktionen der Händler
+      tag: Aktion
+      text: "Schiffe bewegen (4 Macht), ein Schiff erhalten (4 Macht) oder ein Gunstplättchen nehmen (5 Macht + einen Priester zurückgeben)."

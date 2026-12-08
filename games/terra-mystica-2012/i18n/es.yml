@@ -1,0 +1,351 @@
+name: Terra Mystica
+description: >
+  Catorce pueblos comparten una tierra mágica y cada uno solo puede vivir en un tipo de terreno. Transforma el
+  paisaje, construye y mejora tus edificios, funda ciudades y asciende por los cuatro cultos a lo largo de seis rondas,
+  mientras tus vecinos se alimentan del poder de tus construcciones. De Helge Ostertag y Jens Drögemüller
+  (Feuerland Spiele, 2012).
+expansions:
+  terra-mystica-fire-ice-2014: Fuego y Hielo
+  terra-mystica-merchants-of-the-seas-2019: Mercaderes de los Mares
+  terra-mystica-automa-solo-box-2021: Automa Solo Box
+setup:
+  pools:
+    map:
+      base-map: { name: Mapa base, description: El mapa original del juego base. }
+      revised-base-map: { name: Mapa base revisado, description: Reverso del tablero de Fuego y Hielo. }
+      fire-ice-map: { name: Mapa de Fuego y Hielo, description: Nuevo mapa del tablero de Fuego y Hielo. }
+      lakes-map: { name: Mapa de los Lagos, description: Tablero de Mercaderes de los Mares; se usan todos los canales. }
+      fjords-map: { name: Mapa de los Fiordos, description: Tablero de Mercaderes de los Mares. }
+    factions:
+      witches: { name: Brujas, description: "Bosque (verde). +5 PV por cada ciudad fundada." }
+      auren: { name: Auren, description: "Bosque (verde). Fortaleza: una loseta de Favor y una acción de +2 pasos de culto." }
+      nomads: { name: Nómadas, description: "Desierto (amarillo). Empiezan con 3 viviendas; Tormenta de Arena desde la fortaleza." }
+      fakirs: { name: Faquires, description: "Desierto (amarillo). Sin navegación; Vuelo de Alfombra sobre 1 espacio (2 con la fortaleza)." }
+      halflings: { name: Medianos, description: "Llanura (marrón). +1 PV por pala; la fortaleza da 3 palas una vez." }
+      cultists: { name: Cultistas, description: "Llanura (marrón). Avanzan un paso de culto cuando los vecinos toman poder de ellos." }
+      alchemists: { name: Alquimistas, description: "Pantano (negro). Cambian PV y monedas; la fortaleza da poder por cada pala." }
+      darklings: { name: Siniestros, description: "Pantano (negro). Pagan sacerdotes por las palas, +2 PV por cada paso de transformación." }
+      mermaids: { name: Sirenas, description: "Lagos (azul). Las ciudades pueden saltar un espacio de río; empiezan con navegación 1." }
+      swarmlings: { name: Enjambre, description: "Lagos (azul). +3 trabajadores por ciudad; acción gratuita de mejora a casa de comercio." }
+      giants: { name: Gigantes, description: "Yermo (rojo). Siempre exactamente 2 palas; la fortaleza da 2 palas gratis." }
+      chaos-magicians: { name: Magos del Caos, description: "Yermo (rojo). Una sola vivienda inicial; 2 losetas de Favor por templo; turno doble." }
+      engineers: { name: Ingenieros, description: "Montañas (gris). Puentes por 2 trabajadores; viviendas más baratas." }
+      dwarves: { name: Enanos, description: "Montañas (gris). Sin navegación; Excavación de túneles sobre 1 espacio." }
+      ice-maidens: { name: Doncellas de Hielo, description: "Hielo (blanco). Una loseta de Favor al preparar; la fortaleza puntúa los templos al pasar." }
+      yetis: { name: Yetis, description: "Hielo (blanco). Las acciones de poder cuestan 1 menos; la fortaleza reutiliza acciones de poder ya tomadas." }
+      dragonlords: { name: Señores Dragón, description: "Volcán (naranja). Transforman con fichas de poder en lugar de palas." }
+      acolytes: { name: Acólitos, description: "Volcán (naranja). Transforman retrocediendo en un culto." }
+      shapeshifters: { name: Cambiaformas, description: "Terreno natal variable; pueden cambiarlo con la fortaleza." }
+      riverwalkers: { name: Caminantes del Río, description: "Variable; solo construyen a lo largo de los ríos y desbloquean terrenos con sacerdotes." }
+    final-tile:
+      greatest-distance: { name: Mayor distancia }
+      stronghold-sanctuary: { name: Fortaleza y santuario }
+      outposts: { name: Puestos avanzados }
+      settlements: { name: Asentamientos }
+      most-trade-markers: { name: Más marcadores de comercio }
+    automa-faction:
+      simpletons: { name: The Simpletons, description: Recomendada para una primera partida; la única facción para 2 jugadores más el Automa. }
+      kuddlers: { name: The Kuddlers }
+      druids: { name: Druids }
+      racelings: { name: Racelings }
+      wanderers: { name: Wanderers }
+      mimics: { name: Mimics }
+      powermongers: { name: Powermongers }
+      symbionts: { name: Symbionts }
+      the-blight: { name: The Blight }
+      gognomes: { name: Gognomes }
+  steps:
+    board:
+      title: Tablero de juego
+      text: Coloca el tablero en el centro de la mesa con el mapa elegido boca arriba, y el tablero de cultos a su lado.
+    canals:
+      title: Canales
+      text: >
+        Coloca los canales que requiere el mapa: 1 en el mapa base o base revisado (al oeste, uniendo los dos brazos del
+        río), 1 en el mapa de Fuego y Hielo (centro norte), 1 en el mapa de los Fiordos (península montañosa del oeste),
+        los 7 en el mapa de los Lagos.
+    round-scoring:
+      title: Losetas de puntuación de ronda
+      text: >
+        Baraja las 8 losetas de puntuación y coloca una boca arriba en cada espacio de ronda, de la ronda 6 a la ronda 1.
+        La loseta que puntúa las palas no puede ir en la ronda 5 ni en la 6: apártala, roba otra y vuelve a barajarla.
+        Devuelve las losetas restantes a la caja.
+    round-scoring-mots:
+      title: Losetas de puntuación de ronda (Mercaderes de los Mares)
+      text: >
+        Devuelve a la caja las losetas de puntuación del juego base y usa en su lugar las 12 de Mercaderes de los Mares:
+        coloca 6 de ellas de la ronda 6 a la ronda 1. La loseta de palas no puede ir en la ronda 5 ni en la 6, y si tres
+        de las rondas 1 a 5 muestran la misma bonificación de culto, sustituye la última loseta robada.
+    round-scoring-automa:
+      title: Losetas de puntuación de ronda (solitario)
+      text: >
+        Usa las losetas de puntuación de sustitución del Automa (las de Mercaderes de los Mares si juegas con esa
+        expansión) en lugar de las correspondientes, y colócalas como de costumbre.
+    game-end-token:
+      title: Ficha de fin de partida
+      text: >
+        Cubre la mitad derecha de la loseta de la ronda 6 con la ficha de fin de partida: su bonificación de culto nunca
+        se paga. En solitario, cubre solo el cuarto superior derecho.
+    bonus-cards:
+      title: Cartas de Bonificación
+      text: >
+        Baraja las cartas de Bonificación y coloca boca arriba tantas como jugadores + 3 (5 / 6 / 7 / 8 para 2 / 3 / 4 / 5
+        jugadores). Devuelve las demás a la caja.
+    bonus-cards-mots:
+      title: Cartas de Bonificación (Mercaderes de los Mares)
+      text: >
+        Antes de robar, cambia la carta de Bonificación base que puntúa la fortaleza y el santuario al pasar por su
+        versión con Astillero, y baraja las nuevas cartas de Bonificación.
+    favor-tiles:
+      title: Losetas de Favor y de Ciudad
+      text: >
+        Clasifica las 28 losetas de Favor en 12 montones boca arriba según su tipo y coloca las 10 losetas de Ciudad boca
+        arriba.
+    favor-tiles-mots:
+      title: Losetas de Favor y de Ciudad (Mercaderes de los Mares)
+      text: >
+        Añade las 12 nuevas losetas de Favor debajo de los montones base (de cada pareja de losetas de 1 paso, un jugador
+        solo puede tener una) y las 2 nuevas losetas de Ciudad.
+    supply:
+      title: Reserva y acciones de poder
+      text: >
+        Coloca los trabajadores, las monedas y las fichas de poder en una reserva general. Ten a mano las fichas de acción
+        para cubrir las 6 acciones de poder del tablero.
+    supply-mots:
+      title: Acciones de poder de Mercaderes
+      text: Coloca el tablero de acciones de poder de Mercaderes de los Mares debajo del tablero de juego.
+    final-tile:
+      title: Loseta de puntuación final
+      text: >
+        Baraja las losetas de puntuación final boca abajo y revela una: se puntúa al final, justo después de la
+        puntuación del área. Se puede jugar sin ella.
+    start-player:
+      title: Jugador inicial
+      text: >
+        El jugador que cavó en un jardín más recientemente toma la ficha de jugador inicial. En solitario, tú eres el
+        jugador inicial.
+    turn-order-option:
+      title: Orden de turno variable (opcional)
+      text: >
+        Opcionalmente, usa el tablero de orden de turno: la ficha de facción de cada jugador va en el lado izquierdo según
+        el orden de asiento; al pasar, muévela al espacio libre más alto del lado derecho, lo que da el orden de la
+        siguiente ronda.
+    factions:
+      title: Facciones
+      text: >
+        Empezando por el jugador inicial y en sentido horario, cada jugador elige un tablero de facción y el lado con el
+        que jugar. Cada color de terreno solo puede jugarse una vez. Primera partida: Brujas y Nómadas, añadiendo
+        Alquimistas con 3 jugadores, Medianos y Sirenas en lugar de Alquimistas con 4, y Gigantes con 5.
+    auction-option:
+      title: Facciones en subasta (opcional)
+      text: >
+        En lugar de elegir libremente, roba de la bolsa tantas fichas de facción como jugadores y subástalas con PV:
+        todos pujan desde 40 PV hacia abajo; el ganador toma una facción y un espacio de orden de turno y empieza con 40
+        menos su puja.
+    faction-boards:
+      title: Tableros de facción
+      text: >
+        Cada jugador toma todas las piezas de su color: los edificios en los huecos del tablero, 7 sacerdotes y 3 puentes
+        a su lado. Coloca un marcador en navegación 0 (Sirenas 1, ninguno para Faquires y Enanos), en la pista de cambio
+        de palas en 3 trabajadores (ninguno para Siniestros), en 20 PV y en 0 de cada culto antes de avanzar como indica
+        el tablero de facción. Toma los trabajadores, monedas y sacerdotes iniciales, y reparte las 12 fichas de poder
+        entre los cuencos I y II como está impreso.
+    starting-vp-chart:
+      title: PV iniciales según el mapa
+      text: >
+        Con Fuego y Hielo o Mercaderes de los Mares, usa la tabla oficial de PV iniciales para el mapa elegido (15, 20, 25
+        o 30 PV según la facción) en lugar de 20 para todos, salvo que las facciones se hayan subastado.
+    special-terrains:
+      title: Hielo, volcán y facciones variables
+      text: >
+        Las facciones de hielo eligen enseguida un terreno inicial y lo marcan con el anillo de hielo; las facciones de
+        volcán eligen el suyo después de todas las demás; Cambiaformas y Caminantes del Río eligen su terreno al escoger
+        la facción. Ninguna facción puede tomar un terreno ya usado como terreno natal o inicial de otro jugador.
+        Cambiaformas y Caminantes del Río nunca juegan juntos.
+    player-components-mots:
+      title: Astilleros y barcos
+      text: >
+        Cada jugador toma un tablero de astillero, un astillero, 3 barcos, 15 marcadores de comercio, una ayuda de
+        navegación y un marcador de muelle.
+    automa-difficulty:
+      title: Dificultad del Automa
+      text: >
+        Elige la dificultad y toma su carta: Automalein para una primera partida, después Automa, Automächtig, Ultoma o
+        Alptrauma.
+    automa-faction:
+      title: Facción del Automa
+      text: >
+        Elige una carta de facción del Automa y un terreno natal distinto del tuyo, y toma la carta de prioridad de
+        terreno correspondiente. El Automa toma todos los edificios de ese color salvo 2 viviendas, todos los sacerdotes,
+        un marcador en 20 PV y avanza en los cultos como indica su carta de facción.
+    automa-deck:
+      title: Mazo del Automa
+      text: >
+        Forma su mazo inicial con las cartas de decisión del 1 al 5 (con Mercaderes de los Mares, cambia la 2 y la 4 por
+        sus versiones) y baraja el resto como reserva. Ajústalo a la carta de dificultad, baraja y coloca de lado las 2
+        cartas inferiores.
+    initial-dwellings:
+      title: Primeras viviendas
+      text: >
+        Solo en su terreno natal, sin transformar: desde el jugador inicial en sentido horario, cada jugador coloca una
+        vivienda; después, desde el último jugador en sentido antihorario, una segunda. Los Nómadas colocan una tercera
+        tras todas las segundas viviendas; los Magos del Caos colocan su única vivienda en último lugar. Las facciones de
+        hielo y de volcán colocan primero una loseta gratuita de su terreno; los Caminantes del Río deben empezar junto
+        a un río.
+    automa-dwellings:
+      title: Viviendas del Automa
+      text: >
+        Tras las tuyas, roba una carta de decisión: junto con la carta de mapa de viviendas iniciales, muestra dónde van
+        sus 2 viviendas. Pon una ficha de poder sobre la rodeada en morado: queda marcada.
+    docks:
+      title: Muelles
+      text: >
+        Por orden de turno, cada jugador desliza su marcador de muelle bajo una de sus viviendas junto a un río (o bajo la
+        primera vivienda de ese tipo que construya más tarde). Faquires y Enanos colocan en su lugar un almacén bajo
+        cualquier vivienda inicial.
+    first-bonus-cards:
+      title: Primeras cartas de Bonificación
+      text: >
+        Desde el último jugador en sentido antihorario, cada jugador toma una carta de Bonificación. Pon 1 moneda en cada
+        carta sobrante. En solitario, baraja 5 cartas de Bonificación en fila: el Automa toma la primera y luego eliges
+        tú.
+score:
+  categories:
+    board-vp:
+      label: PV antes de la puntuación final
+      hint: "Tu posición en la pista de PV tras la ronda 6: los PV iniciales más todo lo puntuado durante la partida."
+    cult-fire:
+      label: Culto del Fuego
+      hint: "1.º 8 PV, 2.º 4, 3.º 2; los jugadores empatados suman los puestos y se reparten, redondeando hacia abajo. Nadie puntúa con 0."
+    cult-water:
+      label: Culto del Agua
+      hint: "1.º 8 PV, 2.º 4, 3.º 2; los empates se reparten, redondeando hacia abajo."
+    cult-earth:
+      label: Culto de la Tierra
+      hint: "1.º 8 PV, 2.º 4, 3.º 2; los empates se reparten, redondeando hacia abajo."
+    cult-air:
+      label: Culto del Aire
+      hint: "1.º 8 PV, 2.º 4, 3.º 2; los empates se reparten, redondeando hacia abajo."
+    area:
+      label: Mayor área
+      hint: "Mayor grupo conectado de tus edificios: 1.º 18 PV, 2.º 12, 3.º 6; los empates se reparten, redondeando hacia abajo."
+    final-tile:
+      label: Loseta de puntuación final
+      hint: "La loseta final revelada (incluida Más marcadores de comercio de Mercaderes de los Mares): 18 / 12 / 6 PV como el área."
+    resources:
+      label: Recursos
+      hint: "Convierte trabajadores, sacerdotes y poder en monedas, luego 1 PV por cada 3 monedas (Alquimistas: por cada 2)."
+  tiebreakRule: >
+    Terra Mystica no tiene desempate: todos los jugadores empatados comparten la victoria.
+play:
+  turn:
+    income:
+      title: I. Ingresos
+      text: >
+        Toma los trabajadores, monedas, sacerdotes y poder que muestran los símbolos de mano descubiertos en tu tablero de
+        facción, tu carta de Bonificación y tus losetas de Favor. Los sacerdotes por encima de tus 7 se pierden.
+    income-ships:
+      title: Ingresos de barcos
+      text: >
+        Los barcos que aparecen como ingreso se colocan ahora en un espacio de río junto a tu muelle o astillero (máximo
+        3 barcos en el tablero).
+    actions:
+      title: II. Acciones
+      text: >
+        Desde el jugador inicial en sentido horario, realiza una acción por turno hasta que todos hayan pasado. Las
+        conversiones y quemar poder son gratuitos en cualquier momento de tu turno, pero nunca en mitad de una acción.
+    automa-turn:
+      title: Turno del Automa
+      text: >
+        En su primer turno de la ronda, roba 2 cartas de decisión (acción a la izquierda, apoyo a la derecha); después
+        roba 1 y la carta de acción anterior pasa a ser el apoyo. Realiza las acciones de la carta de acción de arriba
+        abajo. Un mazo vacío o una carta de lado con un icono de pasar significa que pasa.
+    pass:
+      title: Pasar
+      text: >
+        Devuelve tu carta de Bonificación y toma una de las tres disponibles (no la que acabas de devolver). El primer
+        jugador en pasar empieza la siguiente ronda. En la ronda 6, solo devuelve tu carta.
+    cult-bonus:
+      title: III. Bonificaciones de culto y limpieza
+      text: >
+        Paga a cada jugador la bonificación de culto de la loseta de puntuación actual por cada múltiplo de los pasos
+        indicados. Luego pon 1 moneda en cada carta de Bonificación sobrante, retira las fichas de acción y da la vuelta
+        a la loseta de puntuación. No hay bonificación de culto en la ronda 6.
+    final-scoring:
+      title: Fin de la partida
+      text: >
+        Tras la ronda 6: puntúa cada culto (8 / 4 / 2), el área mayor (18 / 12 / 6), la loseta de puntuación final si la
+        hay, y luego convierte los recursos (1 PV por cada 3 monedas). Gana quien tenga más PV; los empates comparten la
+        victoria.
+  actions:
+    transform-build:
+      title: Transformar y construir
+      tag: Acción
+      text: >
+        Usa palas (1 por paso en el ciclo de terrenos; compra las palas que falten con trabajadores a tu tasa de cambio)
+        para transformar un espacio alcanzable hacia tu terreno natal y, si quieres, construye allí una vivienda por 1
+        trabajador + 2 monedas.
+    shipping:
+      title: Avanzar en navegación
+      tag: Acción
+      text: Paga 1 sacerdote + 4 monedas para subir un paso en la pista de navegación y puntuar los PV impresos en ella.
+    exchange:
+      title: Mejorar el cambio de palas
+      tag: Acción
+      text: Paga 2 trabajadores + 5 monedas + 1 sacerdote para necesitar un trabajador menos por pala, y puntúa 6 PV.
+    upgrade:
+      title: Mejorar un edificio
+      tag: Acción
+      text: >
+        Vivienda → casa de comercio: 2 trabajadores + 6 monedas (3 monedas junto a un oponente). Casa de comercio →
+        templo: 2 trabajadores + 5 monedas, toma una loseta de Favor. Casa de comercio → fortaleza, templo → santuario:
+        coste en tu tablero de facción (el santuario también da una loseta de Favor). Los vecinos pueden tomar poder.
+    priest-to-cult:
+      title: Enviar un sacerdote a un culto
+      tag: Acción
+      text: >
+        Coloca un sacerdote en un espacio de orden libre para avanzar 3 o 2 pasos (se queda allí), o devuélvelo a la
+        reserva para avanzar 1 paso.
+    power-actions:
+      title: Acciones de poder
+      tag: Acción
+      text: >
+        Una vez por ronda cada una, pagadas desde el cuenco III: puente (3 de poder), 1 sacerdote (3), 2 trabajadores (4),
+        7 monedas (4), 1 pala (4), 2 palas (6).
+    special-action:
+      title: Acción especial
+      tag: Acción
+      text: Usa una acción especial de tu fortaleza, de una loseta de Favor o de una carta de Bonificación, una vez por ronda, y cúbrela.
+    pass-action:
+      title: Pasar
+      tag: Acción
+      text: Toma una nueva carta de Bonificación; no haces más turnos esta ronda.
+    town:
+      title: Fundar una ciudad
+      tag: Gratuita
+      text: >
+        4 o más edificios directamente conectados con un valor de 7+ de poder (3 si uno es un santuario; 6 de poder con
+        la loseta de Favor): toma una loseta de Ciudad, sus PV, su recompensa y una llave.
+    leech:
+      title: Tomar poder
+      tag: Gratuita
+      text: >
+        Cuando un vecino construye o mejora junto a ti, ganas poder igual a los valores de poder de tus edificios
+        adyacentes, pagando 1 PV menos que el poder ganado. Valores de los edificios - vivienda 1, casa de comercio 2,
+        templo 2, fortaleza 3, santuario 3.
+    conversions:
+      title: Conversiones y quemar poder
+      tag: Gratuita
+      text: >
+        5 de poder → 1 sacerdote, 3 de poder → 1 trabajador, 1 de poder → 1 moneda, 1 sacerdote → 1 trabajador, 1
+        trabajador → 1 moneda. Quema poder retirando una ficha del cuenco II para mover otra al cuenco III.
+    move-ships:
+      title: Mover barcos
+      tag: Especial
+      text: >
+        Una vez por ronda, mueve cada barco hasta tu valor de navegación (+1 espacio por cada poder gastado). Un barco que
+        llega a un edificio de un oponente sin tu marcador de comercio comercia allí y luego regresa.
+    mots-power-actions:
+      title: Acciones de poder de Mercaderes
+      tag: Acción
+      text: "Mover barcos (4 de poder), obtener un barco (4 de poder), o tomar una loseta de Favor (5 de poder + devolver un sacerdote)."

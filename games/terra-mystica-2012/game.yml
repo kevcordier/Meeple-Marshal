@@ -1,0 +1,25 @@
+name: Terra Mystica
+lang: en
+bggId: 120677
+players: { min: 1, max: 5 }   # solo only with the Automa Solo Box (players is global, see BLK-059)
+duration: { min: 60, max: 150 }
+age: 12
+solo: true
+complexity: hard
+melodiceUrl: null
+description: >
+  Fourteen peoples share a magical land, each able to live on one terrain only. Transform the landscape,
+  build and upgrade your structures, found towns and climb the four cult tracks over six rounds, while
+  your neighbours feed on the power of your buildings. By Helge Ostertag and Jens Drögemüller
+  (Feuerland Spiele, 2012).
+# Credits from the official rulebook (Z-Man English edition); BGG credits page not reachable.
+released: 2012
+designers: [Helge Ostertag, Jens Drögemüller]
+artists: [Dennis Lohausen]
+publishers: [Feuerland Spiele]
+tags: [strategy, economic, fantasy, area-control, resource-management, solo]
+relations: []
+expansions:
+  - { slug: terra-mystica-fire-ice-2014, name: Fire & Ice, bggId: 161317 }
+  - { slug: terra-mystica-merchants-of-the-seas-2019, name: Merchants of the Seas, bggId: 280885 }
+  - { slug: terra-mystica-automa-solo-box-2021, name: Automa Solo Box, bggId: 349169 }

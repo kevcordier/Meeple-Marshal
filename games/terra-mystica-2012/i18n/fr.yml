@@ -1,0 +1,358 @@
+# French translation: texts only, keyed by id.
+name: Terra Mystica
+description: >
+  Quatorze peuples se partagent une terre magique, chacun ne pouvant vivre que sur un seul terrain. Transformez le
+  paysage, construisez et améliorez vos bâtiments, fondez des villes et grimpez sur les quatre pistes de culte en six
+  manches, pendant que vos voisins se nourrissent du pouvoir de vos bâtiments. Par Helge Ostertag et Jens Drögemüller
+  (Feuerland Spiele, 2012).
+expansions:
+  terra-mystica-fire-ice-2014: Feu & Glace
+  terra-mystica-merchants-of-the-seas-2019: Marchands des Mers
+  terra-mystica-automa-solo-box-2021: Automa Solo Box
+setup:
+  pools:
+    map:
+      base-map: { name: Plateau de base, description: Le plateau d'origine du jeu de base. }
+      revised-base-map: { name: Plateau de base révisé, description: Verso du plateau de Feu & Glace. }
+      fire-ice-map: { name: Plateau Feu & Glace, description: Nouvelle carte du plateau de Feu & Glace. }
+      lakes-map: { name: Plateau des Lacs, description: Plateau de Marchands des Mers ; tous les canaux sont utilisés. }
+      fjords-map: { name: Plateau des Fjords, description: Plateau de Marchands des Mers. }
+    factions:
+      witches: { name: Sorcières, description: "Forêt (vert). +5 PV pour chaque ville fondée." }
+      auren: { name: Aurens, description: "Forêt (vert). Forteresse : une tuile Faveur et une action de +2 pas sur un culte." }
+      nomads: { name: Nomades, description: "Désert (jaune). Commencent avec 3 habitations ; Tempête de sable depuis la forteresse." }
+      fakirs: { name: Fakirs, description: "Désert (jaune). Pas de navigation ; Vol de tapis par-dessus 1 case (2 avec la forteresse)." }
+      halflings: { name: Petites Gens, description: "Plaine (brun). +1 PV par pelle ; la forteresse donne 3 pelles une fois." }
+      cultists: { name: Adeptes du Culte, description: "Plaine (brun). Gagnent un pas de culte quand des voisins prennent du pouvoir chez eux." }
+      alchemists: { name: Alchimistes, description: "Marais (noir). Échangent PV et pièces ; la forteresse donne du pouvoir par pelle." }
+      darklings: { name: Ténébreux, description: "Marais (noir). Paient des prêtres pour les pelles, +2 PV par pas de transformation." }
+      mermaids: { name: Sirènes, description: "Lacs (bleu). Les villes peuvent sauter une case de rivière ; commencent à navigation 1." }
+      swarmlings: { name: Grouillants, description: "Lacs (bleu). +3 ouvriers par ville ; action gratuite d'amélioration en comptoir." }
+      giants: { name: Géants, description: "Terres désolées (rouge). Toujours exactement 2 pelles ; la forteresse donne 2 pelles gratuites." }
+      chaos-magicians: { name: Magiciens du Chaos, description: "Terres désolées (rouge). Une seule habitation de départ ; 2 tuiles Faveur par temple ; double tour." }
+      engineers: { name: Ingénieurs, description: "Montagnes (gris). Ponts pour 2 ouvriers ; habitations moins chères." }
+      dwarves: { name: Nains, description: "Montagnes (gris). Pas de navigation ; Creusement de tunnels par-dessus 1 case." }
+      ice-maidens: { name: Vierges de Glace, description: "Glace (blanc). Une tuile Faveur à la mise en place ; la forteresse rapporte des PV pour les temples en passant." }
+      yetis: { name: Yétis, description: "Glace (blanc). Les actions de pouvoir coûtent 1 de moins ; la forteresse réutilise des actions de pouvoir déjà prises." }
+      dragonlords: { name: Seigneurs Dragons, description: "Volcan (orange). Transforment avec des jetons de pouvoir au lieu de pelles." }
+      acolytes: { name: Acolytes, description: "Volcan (orange). Transforment en reculant sur une piste de culte." }
+      shapeshifters: { name: Métamorphes, description: "Terrain d'origine variable ; peuvent en changer avec la forteresse." }
+      riverwalkers: { name: Riverains, description: "Variable ; ne construisent que le long des rivières, débloquent des terrains avec des prêtres." }
+    final-tile:
+      greatest-distance: { name: Plus grande distance }
+      stronghold-sanctuary: { name: Forteresse et sanctuaire }
+      outposts: { name: Avant-postes }
+      settlements: { name: Colonies }
+      most-trade-markers: { name: Plus de marqueurs de commerce }
+    automa-faction:
+      simpletons: { name: The Simpletons, description: Recommandée pour une première partie ; la seule faction pour 2 joueurs plus l'Automa. }
+      kuddlers: { name: The Kuddlers }
+      druids: { name: Druids }
+      racelings: { name: Racelings }
+      wanderers: { name: Wanderers }
+      mimics: { name: Mimics }
+      powermongers: { name: Powermongers }
+      symbionts: { name: Symbionts }
+      the-blight: { name: The Blight }
+      gognomes: { name: Gognomes }
+  steps:
+    board:
+      title: Plateau de jeu
+      text: Placez le plateau au centre de la table avec la carte choisie face visible, et le plateau des cultes à côté.
+    canals:
+      title: Canaux
+      text: >
+        Placez les canaux requis par la carte : 1 sur le plateau de base ou le plateau de base révisé (à l'ouest,
+        reliant les deux bras de rivière), 1 sur la carte Feu & Glace (au milieu du nord), 1 sur la carte des Fjords
+        (presqu'île montagneuse de l'ouest), les 7 sur la carte des Lacs.
+    round-scoring:
+      title: Tuiles de score de manche
+      text: >
+        Mélangez les 8 tuiles de score et placez-en une face visible sur chaque emplacement de manche, de la manche 6
+        à la manche 1. La tuile qui rapporte des points pour les pelles ne peut pas aller en manche 5 ou 6 : mettez-la
+        de côté, piochez-en une autre et remélangez-la. Remettez les tuiles restantes dans la boîte.
+    round-scoring-mots:
+      title: Tuiles de score de manche (Marchands des Mers)
+      text: >
+        Remettez les tuiles de score de base dans la boîte et utilisez à la place les 12 tuiles de Marchands des Mers :
+        placez-en 6 de la manche 6 à la manche 1. La tuile des pelles ne peut pas aller en manche 5 ou 6, et si trois
+        des manches 1 à 5 montrent le même bonus de culte, remplacez la dernière tuile piochée.
+    round-scoring-automa:
+      title: Tuiles de score de manche (solo)
+      text: >
+        Utilisez les tuiles de score de remplacement de l'Automa (celles de Marchands des Mers si vous jouez avec) à la
+        place des tuiles correspondantes, puis placez-les comme d'habitude.
+    game-end-token:
+      title: Jeton de fin de partie
+      text: >
+        Couvrez la moitié droite de la tuile de la manche 6 avec le jeton de fin de partie : son bonus de culte n'est
+        jamais versé. En solo, ne couvrez que le quart supérieur droit.
+    bonus-cards:
+      title: Cartes Bonus
+      text: >
+        Mélangez les cartes Bonus et étalez face visible un nombre égal au nombre de joueurs + 3 (5 / 6 / 7 / 8 pour
+        2 / 3 / 4 / 5 joueurs). Remettez les autres dans la boîte.
+    bonus-cards-mots:
+      title: Cartes Bonus (Marchands des Mers)
+      text: >
+        Avant de piocher, remplacez la carte Bonus de base qui rapporte des PV pour la forteresse et le sanctuaire en
+        passant par sa version Chantier naval, et mélangez les nouvelles cartes Bonus.
+    favor-tiles:
+      title: Tuiles Faveur et Ville
+      text: >
+        Triez les 28 tuiles Faveur en 12 piles face visible selon leur type et étalez les 10 tuiles Ville face
+        visible.
+    favor-tiles-mots:
+      title: Tuiles Faveur et Ville (Marchands des Mers)
+      text: >
+        Ajoutez les 12 nouvelles tuiles Faveur sous les piles de base (pour chaque paire de tuiles à 1 pas, un joueur
+        ne peut en posséder qu'une) et les 2 nouvelles tuiles Ville.
+    supply:
+      title: Réserve et actions de pouvoir
+      text: >
+        Mettez les ouvriers, les pièces et les jetons de pouvoir dans une réserve commune. Gardez les jetons d'action
+        prêts pour couvrir les 6 actions de pouvoir du plateau.
+    supply-mots:
+      title: Actions de pouvoir de Marchands
+      text: Placez le plateau des actions de pouvoir de Marchands des Mers sous le plateau de jeu.
+    final-tile:
+      title: Tuile de score finale
+      text: >
+        Mélangez les tuiles de score finales face cachée et révélez-en une : elle est comptée en fin de partie,
+        juste après le score de la zone. Jouer sans tuile finale est permis.
+    start-player:
+      title: Premier joueur
+      text: >
+        Le joueur qui a creusé dans un jardin le plus récemment prend le jeton de premier joueur. En solo, c'est
+        vous le premier joueur.
+    turn-order-option:
+      title: Ordre de tour variable (optionnel)
+      text: >
+        Utilisez éventuellement le plateau d'ordre de tour : le jeton de faction de chaque joueur va sur le côté
+        gauche dans l'ordre de placement ; en passant, déplacez-le sur la case libre la plus haute du côté droit, ce
+        qui donne l'ordre de la manche suivante.
+    factions:
+      title: Factions
+      text: >
+        En commençant par le premier joueur et dans le sens horaire, chaque joueur choisit un plateau de faction et
+        le côté à jouer. Chaque couleur de terrain ne peut être jouée qu'une fois. Première partie : Sorcières et
+        Nomades, en ajoutant les Alchimistes à 3 joueurs, les Petites Gens et les Sirènes à la place des Alchimistes
+        à 4, et les Géants à 5.
+    auction-option:
+      title: Factions aux enchères (optionnel)
+      text: >
+        Au lieu de choisir librement, piochez dans le sac autant de jetons de faction que de joueurs et mettez-les
+        aux enchères en PV : chacun enchérit en partant de 40 PV vers le bas ; le vainqueur prend une faction et une
+        case d'ordre de tour et commence avec 40 moins sa mise.
+    faction-boards:
+      title: Plateaux de faction
+      text: >
+        Chaque joueur prend toutes les pièces de sa couleur : les bâtiments sur les emplacements du plateau, 7 prêtres
+        et 3 ponts à côté. Placez un marqueur sur navigation 0 (Sirènes 1, aucun pour les Fakirs et les Nains), sur la
+        piste d'échange de pelles à 3 ouvriers (aucun pour les Ténébreux), sur 20 PV, et sur 0 de chaque piste de
+        culte avant d'avancer comme indiqué sur le plateau de faction. Prenez les ouvriers, pièces et prêtres de
+        départ, et répartissez les 12 jetons de pouvoir entre les bols I et II comme indiqué.
+    starting-vp-chart:
+      title: PV de départ selon la carte
+      text: >
+        Avec Feu & Glace ou Marchands des Mers, utilisez le tableau officiel des PV de départ pour la carte choisie
+        (15, 20, 25 ou 30 PV selon la faction) au lieu de 20 pour tous, sauf si les factions ont été mises aux
+        enchères.
+    special-terrains:
+      title: Glace, volcan et factions variables
+      text: >
+        Les factions de glace choisissent tout de suite un terrain de départ et le marquent avec l'anneau de glace ;
+        les factions de volcan choisissent le leur après toutes les autres ; les Métamorphes et les Riverains
+        choisissent leur terrain en prenant la faction. Aucune faction ne peut prendre un terrain déjà utilisé comme
+        terrain d'origine ou de départ d'un autre joueur. Métamorphes et Riverains ne jouent jamais ensemble.
+    player-components-mots:
+      title: Chantiers navals et navires
+      text: >
+        Chaque joueur prend un plateau de chantier naval, un chantier naval, 3 navires, 15 marqueurs de commerce, un
+        aide-mémoire de navigation et un marqueur de quai.
+    automa-difficulty:
+      title: Difficulté de l'Automa
+      text: >
+        Choisissez la difficulté et prenez sa carte : Automalein pour une première partie, puis Automa, Automächtig,
+        Ultoma ou Alptrauma.
+    automa-faction:
+      title: Faction de l'Automa
+      text: >
+        Choisissez une carte de faction d'Automa et un terrain d'origine différent du vôtre, et prenez la carte de
+        priorité de terrain correspondante. L'Automa prend tous les bâtiments de cette couleur sauf 2 habitations,
+        tous les prêtres, un marqueur sur 20 PV, et avance sur les cultes comme indiqué sur sa carte de faction.
+    automa-deck:
+      title: Pioche de l'Automa
+      text: >
+        Constituez sa pioche de départ avec les cartes de décision 1 à 5 (avec Marchands des Mers, remplacez les
+        cartes 2 et 4 par leurs versions) et mélangez le reste pour former la réserve. Adaptez-la à la carte de
+        difficulté, mélangez, et tournez les 2 cartes du dessous sur le côté.
+    initial-dwellings:
+      title: Premières habitations
+      text: >
+        Uniquement sur leur terrain d'origine, sans transformer : du premier joueur dans le sens horaire, chaque
+        joueur place une habitation ; puis du dernier joueur dans le sens antihoraire, une seconde. Les Nomades en
+        placent une troisième après toutes les secondes habitations ; les Magiciens du Chaos placent leur unique
+        habitation en dernier. Les factions de glace et de volcan posent d'abord une tuile gratuite de leur terrain ;
+        les Riverains doivent commencer à côté d'une rivière.
+    automa-dwellings:
+      title: Habitations de l'Automa
+      text: >
+        Après les vôtres, piochez une carte de décision : avec la carte des habitations initiales, elle
+        indique où vont ses 2 habitations. Posez un jeton de pouvoir sur celle entourée de violet : elle est marquée.
+    docks:
+      title: Quais
+      text: >
+        Dans l'ordre du tour, chaque joueur glisse son marqueur de quai sous l'une de ses habitations à côté d'une
+        rivière (ou sous la première habitation de ce type construite plus tard). Les Fakirs et les Nains placent à la
+        place un entrepôt sous n'importe quelle habitation de départ.
+    first-bonus-cards:
+      title: Premières cartes Bonus
+      text: >
+        Du dernier joueur dans le sens antihoraire, chaque joueur prend une carte Bonus. Posez 1 pièce sur chaque
+        carte restante. En solo, mélangez 5 cartes Bonus en une rangée : l'Automa prend la première, puis vous
+        choisissez.
+score:
+  categories:
+    board-vp:
+      label: PV avant le décompte final
+      hint: "Votre position sur la piste de PV après la manche 6 : PV de départ plus tout ce qui a été marqué pendant la partie."
+    cult-fire:
+      label: Culte du Feu
+      hint: "1er 8 PV, 2e 4, 3e 2 ; les joueurs à égalité additionnent les places et se partagent les PV, arrondi à l'inférieur. Personne ne marque à 0."
+    cult-water:
+      label: Culte de l'Eau
+      hint: "1er 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondi à l'inférieur."
+    cult-earth:
+      label: Culte de la Terre
+      hint: "1er 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondi à l'inférieur."
+    cult-air:
+      label: Culte de l'Air
+      hint: "1er 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondi à l'inférieur."
+    area:
+      label: Plus grande zone
+      hint: "Plus grand groupe connecté de vos bâtiments : 1er 18 PV, 2e 12, 3e 6 ; égalités partagées, arrondi à l'inférieur."
+    final-tile:
+      label: Tuile de score finale
+      hint: "La tuile finale révélée (y compris Plus de marqueurs de commerce de Marchands des Mers) : 18 / 12 / 6 PV comme la zone."
+    resources:
+      label: Ressources
+      hint: "Transformez ouvriers, prêtres et pouvoir en pièces, puis 1 PV par 3 pièces (Alchimistes : par 2)."
+  tiebreakRule: >
+    Terra Mystica n'a pas de départage : tous les joueurs à égalité partagent la victoire.
+play:
+  turn:
+    income:
+      title: I. Revenus
+      text: >
+        Prenez les ouvriers, pièces, prêtres et pouvoir indiqués par les symboles de main découverts sur votre plateau
+        de faction, votre carte Bonus et vos tuiles Faveur. Les prêtres au-delà de vos 7 sont perdus.
+    income-ships:
+      title: Revenu de navires
+      text: >
+        Les navires indiqués comme revenu sont placés maintenant sur une case de rivière à côté de votre quai ou de
+        votre chantier naval (3 navires au maximum sur le plateau).
+    actions:
+      title: II. Actions
+      text: >
+        À partir du premier joueur, dans le sens horaire, effectuez une action par tour jusqu'à ce que tout le monde
+        ait passé. Les conversions et la combustion de pouvoir sont gratuites à tout moment de votre tour, mais jamais
+        au milieu d'une action.
+    automa-turn:
+      title: Tour de l'Automa
+      text: >
+        À son premier tour de la manche, piochez 2 cartes de décision (action à gauche, soutien à droite) ; ensuite,
+        piochez-en 1 et la carte action précédente devient le soutien. Effectuez les actions de la carte action de
+        haut en bas. Une pioche vide ou une carte couchée avec une icône de passe signifie qu'elle passe.
+    pass:
+      title: Passer
+      text: >
+        Rendez votre carte Bonus et prenez l'une des trois disponibles (pas celle que vous venez de rendre). Le
+        premier joueur à passer commence la manche suivante. En manche 6, rendez simplement votre carte.
+    cult-bonus:
+      title: III. Bonus de culte et nettoyage
+      text: >
+        Versez à chaque joueur le bonus de culte de la tuile de score actuelle pour chaque multiple des pas indiqués.
+        Puis posez 1 pièce sur chaque carte Bonus restante, retirez les jetons d'action et retournez la tuile de
+        score. Pas de bonus de culte en manche 6.
+    final-scoring:
+      title: Fin de la partie
+      text: >
+        Après la manche 6 : comptez chaque piste de culte (8 / 4 / 2), la plus grande zone (18 / 12 / 6), la tuile de
+        score finale le cas échéant, puis convertissez les ressources (1 PV par 3 pièces). Le plus de PV l'emporte ;
+        les égalités partagent la victoire.
+  actions:
+    transform-build:
+      title: Transformer et construire
+      tag: Action
+      text: >
+        Utilisez des pelles (1 par pas sur le cycle des terrains ; achetez les pelles manquantes avec des ouvriers à
+        votre taux d'échange) pour transformer une case accessible vers votre terrain d'origine, puis construisez
+        éventuellement une habitation dessus pour 1 ouvrier + 2 pièces.
+    shipping:
+      title: Améliorer la navigation
+      tag: Action
+      text: Payez 1 prêtre + 4 pièces pour monter d'un cran sur la piste de navigation et marquer les PV imprimés dessus.
+    exchange:
+      title: Améliorer l'échange de pelles
+      tag: Action
+      text: Payez 2 ouvriers + 5 pièces + 1 prêtre pour avoir besoin d'un ouvrier de moins par pelle, et marquez 6 PV.
+    upgrade:
+      title: Améliorer un bâtiment
+      tag: Action
+      text: >
+        Habitation → comptoir : 2 ouvriers + 6 pièces (3 pièces à côté d'un adversaire). Comptoir → temple : 2
+        ouvriers + 5 pièces, prenez une tuile Faveur. Comptoir → forteresse, temple → sanctuaire : coût sur votre
+        plateau de faction (le sanctuaire donne aussi une tuile Faveur). Les voisins peuvent prendre du pouvoir.
+    priest-to-cult:
+      title: Envoyer un prêtre à un culte
+      tag: Action
+      text: >
+        Posez un prêtre sur une case d'ordre libre pour 3 ou 2 pas (il y reste), ou remettez-le dans la réserve pour
+        1 pas.
+    power-actions:
+      title: Actions de pouvoir
+      tag: Action
+      text: >
+        Une fois par manche chacune, payée depuis le bol III : pont (3 pouvoir), 1 prêtre (3), 2 ouvriers (4), 7
+        pièces (4), 1 pelle (4), 2 pelles (6).
+    special-action:
+      title: Action spéciale
+      tag: Action
+      text: >
+        Utilisez une action spéciale de votre forteresse, d'une tuile Faveur ou d'une carte Bonus, une fois par
+        manche, et couvrez-la.
+    pass-action:
+      title: Passer
+      tag: Action
+      text: Prenez une nouvelle carte Bonus ; vous ne jouez plus de tour pendant cette manche.
+    town:
+      title: Fonder une ville
+      tag: Gratuit
+      text: >
+        4 bâtiments ou plus directement connectés d'une valeur totale de 7+ pouvoir (3 bâtiments si l'un est un
+        sanctuaire ; 6 pouvoir avec la tuile Faveur) : prenez une tuile Ville, ses PV, sa récompense et une clé.
+    leech:
+      title: Prendre du pouvoir
+      tag: Gratuit
+      text: >
+        Quand un voisin construit ou améliore à côté de vous, gagnez un pouvoir égal à la valeur de pouvoir de vos
+        bâtiments adjacents, en payant 1 PV de moins que le pouvoir gagné. Valeur des bâtiments : habitation 1,
+        comptoir 2, temple 2, forteresse 3, sanctuaire 3.
+    conversions:
+      title: Conversions et combustion
+      tag: Gratuit
+      text: >
+        5 pouvoir → 1 prêtre, 3 pouvoir → 1 ouvrier, 1 pouvoir → 1 pièce, 1 prêtre → 1 ouvrier, 1 ouvrier → 1 pièce.
+        Brûlez du pouvoir en retirant un jeton du bol II pour en faire passer un autre au bol III.
+    move-ships:
+      title: Déplacer les navires
+      tag: Spécial
+      text: >
+        Une fois par manche, déplacez chaque navire d'un nombre de cases égal à votre valeur de navigation (+1 case
+        par pouvoir dépensé). Un navire qui atteint un bâtiment adverse sans votre marqueur de commerce y commerce,
+        puis revient.
+    mots-power-actions:
+      title: Actions de pouvoir de Marchands
+      tag: Action
+      text: "Déplacer les navires (4 pouvoir), obtenir un navire (4 pouvoir), ou prendre une tuile Faveur (5 pouvoir + rendre un prêtre)."

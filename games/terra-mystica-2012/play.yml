@@ -1,0 +1,113 @@
+rounds: 6
+rotateFirstPlayer: false   # the first player to pass starts the next round
+
+turn:
+  - id: income
+    title: I. Income
+    text: >
+      Take the workers, coins, priests and power shown by the uncovered hand symbols on your faction board, bonus card
+      and favor tiles. Priests beyond your 7 are lost.
+  - id: income-ships
+    title: Ship income
+    text: Ships shown as income are placed now on a river space next to your dock or shipyard (3 ships at most on the board).
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: actions
+    title: II. Actions
+    text: >
+      From the start player clockwise, take one action per turn until everyone has passed. Conversions and burning
+      power are free at any moment of your turn, but never in the middle of an action.
+  - id: automa-turn
+    title: Automa turn
+    text: >
+      On her first turn of the round, draw 2 decision cards (action on the left, support on the right); afterwards draw 1
+      and the previous action card becomes the support. Perform the actions of the action card from top to bottom. An
+      empty deck or a sideways card with a pass icon means she passes.
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: pass
+    title: Passing
+    text: >
+      Return your bonus card and take one of the three available (not the one you just returned). The first player to
+      pass starts the next round. In round 6, just return your card.
+  - id: cult-bonus
+    title: III. Cult bonuses and clean-up
+    text: >
+      Pay the cult bonus of the current scoring tile to each player for every multiple of the steps shown. Then put
+      1 coin on each bonus card left over, remove the action tokens, and turn the scoring tile over. No cult bonus in
+      round 6.
+  - id: final-scoring
+    title: End of the game
+    text: >
+      After round 6: score each cult track (8 / 4 / 2), the largest area (18 / 12 / 6), the final scoring tile if any,
+      then convert resources (1 VP per 3 coins). Most VP wins; ties share the victory.
+
+actions:
+  - id: transform-build
+    title: Transform and build
+    tag: Action
+    text: >
+      Use spades (1 per step on the terrain cycle; buy missing spades with workers at your exchange rate) to turn a
+      reachable space towards your home terrain, then optionally build a dwelling there for 1 worker + 2 coins.
+  - id: shipping
+    title: Advance shipping
+    tag: Action
+    text: Pay 1 priest + 4 coins to move one step up the shipping track and score the VP printed on it.
+  - id: exchange
+    title: Improve spade exchange
+    tag: Action
+    text: Pay 2 workers + 5 coins + 1 priest to need one worker less per spade, and score 6 VP.
+  - id: upgrade
+    title: Upgrade a structure
+    tag: Action
+    text: >
+      Dwelling → trading house: 2 workers + 6 coins (3 coins next to an opponent). Trading house → temple: 2 workers +
+      5 coins, take a favor tile. Trading house → stronghold, temple → sanctuary: cost on your faction board (the
+      sanctuary also gives a favor tile). Neighbours may take power.
+  - id: priest-to-cult
+    title: Send a priest to a cult
+    tag: Action
+    text: Put a priest on a free order space for 3 or 2 steps (it stays there), or return it to the supply for 1 step.
+  - id: power-actions
+    title: Power actions
+    tag: Action
+    text: >
+      Once per round each, paid from bowl III: bridge (3 power), 1 priest (3), 2 workers (4), 7 coins (4), 1 spade (4),
+      2 spades (6).
+  - id: special-action
+    title: Special action
+    tag: Action
+    text: Use a special action from your stronghold, a favor tile or a bonus card, once per round, and cover it.
+  - id: pass-action
+    title: Pass
+    tag: Action
+    text: Take a new bonus card; you take no more turns this round.
+  - id: town
+    title: Found a town
+    tag: Free
+    text: >
+      4 or more directly connected structures worth 7+ power (3 if one is a sanctuary; 6 power with the favor tile):
+      take a town tile, its VP, its reward and a key.
+  - id: leech
+    title: Take power
+    tag: Free
+    text: >
+      When a neighbour builds or upgrades next to you, gain power equal to your adjacent structures' power values,
+      paying 1 VP less than the power gained. Structure values - dwelling 1, trading house 2, temple 2, stronghold 3,
+      sanctuary 3.
+  - id: conversions
+    title: Conversions and burning
+    tag: Free
+    text: >
+      5 power → 1 priest, 3 power → 1 worker, 1 power → 1 coin, 1 priest → 1 worker, 1 worker → 1 coin. Burn power by
+      removing a token from bowl II to move another one to bowl III.
+  - id: move-ships
+    title: Move ships
+    tag: Special
+    text: >
+      Once per round, move each ship up to your shipping value (+1 space per power spent). A ship that reaches an
+      opponent structure without your trade marker trades there, then returns.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: mots-power-actions
+    title: Merchants power actions
+    tag: Action
+    text: "Move ships (4 power), obtain a ship (4 power), or take a favor tile (5 power + return a priest)."
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }

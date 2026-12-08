@@ -1,0 +1,212 @@
+pools:
+  map:
+    - { id: base-map, name: Base map, description: The original map of the base game. }
+    - { id: revised-base-map, name: Revised base map, description: Back of the Fire & Ice board., expansion: terra-mystica-fire-ice-2014 }
+    - { id: fire-ice-map, name: Fire & Ice map, description: New map of the Fire & Ice board., expansion: terra-mystica-fire-ice-2014 }
+    - { id: lakes-map, name: Lakes map, description: Merchants of the Seas board; every canal is used., expansion: terra-mystica-merchants-of-the-seas-2019 }
+    - { id: fjords-map, name: Fjords map, description: Merchants of the Seas board., expansion: terra-mystica-merchants-of-the-seas-2019 }
+  factions:
+    - { id: witches, name: Witches, description: "Forest (green). +5 VP for each town founded." }
+    - { id: auren, name: Auren, description: "Forest (green). Stronghold: a favor tile and a +2 cult steps action." }
+    - { id: nomads, name: Nomads, description: "Desert (yellow). Start with 3 dwellings; Sandstorm from the stronghold." }
+    - { id: fakirs, name: Fakirs, description: "Desert (yellow). No shipping; Carpet Flight over 1 space (2 with the stronghold)." }
+    - { id: halflings, name: Halflings, description: "Plains (brown). +1 VP per spade; stronghold gives 3 spades once." }
+    - { id: cultists, name: Cultists, description: "Plains (brown). Gain a cult step when neighbours take power from you." }
+    - { id: alchemists, name: Alchemists, description: "Swamp (black). Trade VP and coins; stronghold gives power per spade." }
+    - { id: darklings, name: Darklings, description: "Swamp (black). Pay priests for spades, +2 VP per transformation step." }
+    - { id: mermaids, name: Mermaids, description: "Lakes (blue). Towns may skip a river space; start with shipping 1." }
+    - { id: swarmlings, name: Swarmlings, description: "Lakes (blue). +3 workers per town; free trading house upgrade action." }
+    - { id: giants, name: Giants, description: "Wasteland (red). Always exactly 2 spades; stronghold gives 2 free spades." }
+    - { id: chaos-magicians, name: Chaos Magicians, description: "Wasteland (red). One starting dwelling; 2 favor tiles per temple; double turn." }
+    - { id: engineers, name: Engineers, description: "Mountains (grey). Bridges for 2 workers; cheaper dwellings." }
+    - { id: dwarves, name: Dwarves, description: "Mountains (grey). No shipping; Tunneling over 1 space." }
+    - { id: ice-maidens, name: Ice Maidens, description: "Ice (white). A favor tile at setup; stronghold scores temples when passing.", expansion: terra-mystica-fire-ice-2014 }
+    - { id: yetis, name: Yetis, description: "Ice (white). Power actions cost 1 less; stronghold reuses taken power actions.", expansion: terra-mystica-fire-ice-2014 }
+    - { id: dragonlords, name: Dragonlords, description: "Volcano (orange). Transform with power tokens instead of spades.", expansion: terra-mystica-fire-ice-2014 }
+    - { id: acolytes, name: Acolytes, description: "Volcano (orange). Transform by stepping back on a cult track.", expansion: terra-mystica-fire-ice-2014 }
+    - { id: shapeshifters, name: Shapeshifters, description: "Variable home terrain; can change it with the stronghold.", expansion: terra-mystica-fire-ice-2014 }
+    - { id: riverwalkers, name: Riverwalkers, description: "Variable; build along rivers only, unlock terrains with priests.", expansion: terra-mystica-fire-ice-2014 }
+  final-tile:
+    - { id: greatest-distance, name: Greatest Distance, expansion: terra-mystica-fire-ice-2014 }
+    - { id: stronghold-sanctuary, name: Stronghold and Sanctuary, expansion: terra-mystica-fire-ice-2014 }
+    - { id: outposts, name: Outposts, expansion: terra-mystica-fire-ice-2014 }
+    - { id: settlements, name: Settlements, expansion: terra-mystica-fire-ice-2014 }
+    - { id: most-trade-markers, name: Most Trade Markers, expansion: terra-mystica-merchants-of-the-seas-2019 }
+  automa-faction:
+    - { id: simpletons, name: The Simpletons, description: Recommended for a first game; the only faction for 2 players plus Automa., expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: kuddlers, name: The Kuddlers, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: druids, name: Druids, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: racelings, name: Racelings, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: wanderers, name: Wanderers, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: mimics, name: Mimics, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: powermongers, name: Powermongers, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: symbionts, name: Symbionts, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: the-blight, name: The Blight, expansion: terra-mystica-automa-solo-box-2021 }
+    - { id: gognomes, name: Gognomes, expansion: terra-mystica-automa-solo-box-2021 }
+
+steps:
+  - id: board
+    title: Game board
+    text: Place the game board in the middle of the table with the chosen map face up, and the cult board next to it.
+    choose: { pool: map, count: 1 }
+  - id: canals
+    title: Canals
+    text: >
+      Place the canals required by the map: 1 on the base or revised base map (west, joining the two river arms),
+      1 on the Fire & Ice map (north middle), 1 on the Fjords map (western mountain peninsula), all 7 on the Lakes map.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: round-scoring
+    title: Round scoring tiles
+    text: >
+      Shuffle the 8 scoring tiles and place one face up on each round space, from round 6 down to round 1. The tile
+      that scores spades may not go on round 5 or 6: set it aside, draw another one and shuffle it back. Return the
+      remaining tiles to the box.
+    when: { withoutExpansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: round-scoring-mots
+    title: Round scoring tiles (Merchants of the Seas)
+    text: >
+      Return the base scoring tiles to the box and use the 12 Merchants of the Seas tiles instead: place 6 of them
+      from round 6 down to round 1. The spade tile may not go on round 5 or 6, and if three of rounds 1–5 show the same
+      cult bonus, replace the last tile drawn.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: round-scoring-automa
+    title: Round scoring tiles (solo)
+    text: >
+      Use the Automa replacement scoring tiles (the Merchants of the Seas set if you play with it) in place of the
+      matching tiles, then place them as usual.
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: game-end-token
+    title: Game end token
+    text: >
+      Cover the right half of the round 6 tile with the game end token: its cult bonus is never paid. In solo, cover
+      only the top right quarter.
+  - id: bonus-cards
+    title: Bonus cards
+    text: >
+      Shuffle the bonus cards and lay out the number of players + 3 face up (5 / 6 / 7 / 8 for 2 / 3 / 4 / 5 players).
+      Return the others to the box.
+    when: { players: { min: 2 } }
+  - id: bonus-cards-mots
+    title: Bonus cards (Merchants of the Seas)
+    text: >
+      Before drawing, swap the base bonus card scoring the stronghold and sanctuary when passing for its Shipyard
+      version, and shuffle in the new bonus cards.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: favor-tiles
+    title: Favor and town tiles
+    text: >
+      Sort the 28 favor tiles into 12 face-up stacks by kind and lay out the 10 town tiles face up.
+  - id: favor-tiles-mots
+    title: Favor and town tiles (Merchants of the Seas)
+    text: >
+      Add the 12 new favor tiles below the base stacks (of each pair of 1-step tiles, a player may own only one) and
+      the 2 new town tiles.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: supply
+    title: Supply and power actions
+    text: >
+      Put the workers, coins and power tokens in a general supply. Keep the action tokens ready to cover the 6 power
+      actions of the board.
+  - id: supply-mots
+    title: Merchants power actions
+    text: Place the Merchants of the Seas power action board below the game board.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: final-tile
+    title: Final scoring tile
+    text: >
+      Shuffle the final scoring tiles face down and reveal one: it is scored at the end, right after the area
+      scoring. Playing without one is allowed.
+    choose: { pool: final-tile, count: 1 }
+    when: { expansion: [terra-mystica-fire-ice-2014, terra-mystica-merchants-of-the-seas-2019] }
+  - id: start-player
+    title: Start player
+    text: The player who last dug in a garden takes the start player token. In solo, you are the start player.
+  - id: turn-order-option
+    title: Variable turn order (optional)
+    text: >
+      Optionally use the turn order board: each player's faction token goes on the left side in seating order; when
+      passing, move it to the topmost free space on the right, which gives next round's order.
+    when: { expansion: terra-mystica-fire-ice-2014, players: { min: 2 } }
+  - id: factions
+    title: Factions
+    text: >
+      Starting with the start player and going clockwise, each player chooses a faction board and the side to play.
+      Each terrain colour can be played only once. First game: Witches and Nomads, adding Alchemists with 3 players,
+      Halflings and Mermaids instead of Alchemists with 4, and Giants with 5.
+    choose: { pool: factions, perPlayer: 1 }
+  - id: auction-option
+    title: Factions for auction (optional)
+    text: >
+      Instead of choosing freely, draw as many faction tokens from the bag as players and auction them with VP:
+      everyone bids from 40 VP down; the winner takes a faction and a turn order space and starts on 40 minus their bid.
+    when: { expansion: terra-mystica-fire-ice-2014, players: { min: 2 } }
+  - id: faction-boards
+    title: Faction boards
+    text: >
+      Each player takes all pieces of their colour: structures on the board slots, 7 priests and 3 bridges next to it.
+      Put a marker on shipping 0 (Mermaids 1, none for Fakirs and Dwarves), on the spade exchange track at 3 workers
+      (none for Darklings), on 20 VP, and on 0 of each cult track before advancing as shown on the faction board. Take
+      the starting workers, coins and priests, and split the 12 power tokens between bowls I and II as printed.
+  - id: starting-vp-chart
+    title: Starting VP by map
+    text: >
+      With Fire & Ice or Merchants of the Seas, use the official starting VP chart for the chosen map (15, 20, 25 or 30
+      VP depending on the faction) instead of 20 for everyone, unless factions were auctioned.
+    when: { expansion: [terra-mystica-fire-ice-2014, terra-mystica-merchants-of-the-seas-2019] }
+  - id: special-terrains
+    title: Ice, volcano and variable factions
+    text: >
+      Ice factions pick a starting terrain right away and mark it with the ice ring; volcano factions pick theirs after
+      every other faction; Shapeshifters and Riverwalkers pick their terrain when choosing the faction. No faction may
+      take a terrain already used as another player's home or starting terrain. Shapeshifters and Riverwalkers never
+      play together.
+    when: { expansion: terra-mystica-fire-ice-2014 }
+  - id: player-components-mots
+    title: Shipyards and ships
+    text: Each player takes a shipyard board, a shipyard, 3 ships, 15 trade markers, a shipping overview and a dock marker.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: automa-difficulty
+    title: Automa difficulty
+    text: >
+      Choose the difficulty and take its card: Automalein for a first game, then Automa, Automächtig, Ultoma or
+      Alptrauma.
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: automa-faction
+    title: Automa faction
+    text: >
+      Choose an Automa faction card and a home terrain different from yours, and take the matching terrain priority
+      card. The Automa takes all structures of that colour except 2 dwellings, all priests, a marker on 20 VP and
+      advances on the cults as shown on her faction card.
+    choose: { pool: automa-faction, count: 1 }
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: automa-deck
+    title: Automa deck
+    text: >
+      Build her starting deck from decision cards 1 to 5 (with Merchants of the Seas, swap 2 and 4 for their versions)
+      and shuffle the rest as the reserve. Adjust it to the difficulty card, shuffle, and turn the 2 bottom cards
+      sideways.
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: initial-dwellings
+    title: First dwellings
+    text: >
+      On their home terrain only, without transforming: from the start player clockwise, each player places a
+      dwelling; then from the last player counterclockwise, a second one. The Nomads place a third after all second
+      dwellings; the Chaos Magicians place their single dwelling last. Ice and volcano factions first lay a free tile
+      of their terrain; Riverwalkers must start next to a river.
+  - id: automa-dwellings
+    title: Automa dwellings
+    text: >
+      After yours, draw a decision card: with the initial dwelling map card it shows where her 2 dwellings go. Put a
+      power token on the one circled in purple: it is marked.
+    when: { players: { max: 1 }, expansion: terra-mystica-automa-solo-box-2021 }
+  - id: docks
+    title: Docks
+    text: >
+      In turn order, each player slides their dock marker under one of their dwellings next to a river (or under the
+      first such dwelling built later). Fakirs and Dwarves place a storehouse under any starting dwelling instead.
+    when: { expansion: terra-mystica-merchants-of-the-seas-2019 }
+  - id: first-bonus-cards
+    title: First bonus cards
+    text: >
+      From the last player counterclockwise, each player takes a bonus card. Put 1 coin on each card left over. In
+      solo, shuffle 5 bonus cards in a row: the Automa takes the first, then you choose.
