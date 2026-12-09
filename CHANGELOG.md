@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.9.0 - 2026-12-09
+
+### Games
+- Added Viticulture.
+- Added Ticket to Ride Legacy.
+- Added Heat.
+- Added Everdell.
+- Added Crokinole.
+- Added Clank! Catacombs.
+- Added Kanban EV.
+- Added Hegemony.
+- Added Barrage.
+
 ## v0.8.0 - 2026-12-08
 
 ### Features
