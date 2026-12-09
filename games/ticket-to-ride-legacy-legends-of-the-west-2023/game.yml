@@ -1,0 +1,26 @@
+name: "Ticket to Ride Legacy: Legends of the West"
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 390092
+players: { min: 2, max: 5 }
+duration: { min: 20, max: 90 }  # per game; a campaign is 12 games
+age: 10
+solo: false          # no official solo mode
+complexity: medium   # BGG weight 2.55
+melodiceUrl: null
+description: >
+  Build the railroads of the American West over a campaign of 12 games. Collect train cards, claim routes
+  and connect the cities on your tickets to earn dollars, while sealed boxes, a story deck and postcards
+  grow the map and change the rules for good. The richest company at the end of the campaign wins.
+  By Rob Daviau, Matt Leacock and Alan R. Moon (Days of Wonder, 2023).
+# Facts from the BGG XML API (thing 390092). Publishers: original publisher only.
+# Rules source: official Days of Wonder rulebook, linked from rulespal.com/ticket-to-ride-legacy-legends-of-the-west,
+# summarized. Content is deliberately spoiler-free: only the rules of the starting rulebook. Rule stickers, frontier
+# boxes, the story deck and postcards revealed during the campaign are not covered.
+released: 2023
+designers: [Rob Daviau, Matt Leacock, Alan R. Moon]
+artists: [Cyrille Daujean, Julien Delval]
+publishers: [Days of Wonder]
+tags: [route-building, legacy, campaign, set-collection, hand-management, push-your-luck]
+relations:
+  - { type: reimplementation, bggId: 9209 }   # Ticket to Ride
+expansions: []

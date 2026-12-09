@@ -1,0 +1,135 @@
+name: "Zug um Zug Legacy: Legenden des Westens"
+description: >
+  Baut über eine Kampagne von 12 Partien die Eisenbahnen des amerikanischen Westens. Sammelt Wagenkarten,
+  baut Strecken und verbindet die Städte auf euren Zielkarten, um Dollar zu verdienen, während versiegelte
+  Boxen, ein Geschichtenstapel und Postkarten die Karte erweitern und die Regeln dauerhaft verändern. Die
+  reichste Gesellschaft am Ende der Kampagne gewinnt. Von Rob Daviau, Matt Leacock und Alan R. Moon
+  (Days of Wonder, 2023).
+setup:
+  steps:
+    first-game:
+      title: Nur vor der ersten Partie
+      text: >
+        Nehmt die Zeitungskarten aus dem Wagenkartenstapel und legt sie beiseite. Jeder Spieler wählt eine
+        **Gesellschaftsbox** (und behält sie die ganze Kampagne über), schreibt seinen Namen darauf und legt
+        die passende **Gesellschaftsbonuskarte** in sein Büro. Gebt die **Schlusswagenkarte** einem zufälligen
+        Spieler. Öffnet kein versiegeltes Material, bevor das Spiel es euch sagt.
+    board:
+      title: 1. Spielplan
+      text: Setzt den Spielplan aus seinen Puzzleteilen zusammen (5 zu Beginn der Kampagne, später mehr).
+    company-boxes:
+      title: 2. Gesellschaftsboxen
+      text: >
+        Jeder Spieler nimmt seine Gesellschaftsbox und leert ihr **Büro** vor sich aus. Öffnet niemals den
+        **Tresor**. In der ersten Partie enthält das Büro nur eure Gesellschaftsbonuskarte.
+    coins:
+      title: 3. Münzen
+      text: >
+        Jeder Spieler nimmt **5 $** in Münzen und legt sie sichtbar vor sich ab. Münzen werden nie in die
+        nächste Partie mitgenommen.
+    newspapers:
+      title: 4. Zeitungen
+      text: >
+        Mischt Zeitungskarten in den Wagenkartenstapel: **6** bei 2 Spielern, **4** bei 3 Spielern, **3** bei
+        4 oder 5 Spielern. Legt die nicht benötigten Zeitungen in den Lagerraum.
+    train-cards:
+      title: 5. Wagenkarten
+      text: >
+        Mischt den Wagenkartenstapel, teilt jedem Spieler **4 Wagenkarten** aus und legt **5** Karten offen
+        neben den Spielplan. Jede Zeitung, die auf eine Hand oder in die offene Auslage gelangt, kommt zurück
+        in den Stapel und wird ersetzt (kein Ereignis beim Spielaufbau). Wenn **3 der 5** offenen Karten
+        Lokomotiven sind, legt alle 5 ab und deckt 5 neue auf.
+    tickets:
+      title: 6. Zielkarten
+      text: >
+        Teilt jedem Spieler **4 Zielkarten** aus und legt die übrigen verdeckt auf den Spielplan. Jeder
+        Spieler behält **mindestens 2** (gern mehr) und legt die anderen unter den Stapel. Reichen die
+        Zielkarten nicht für 4 pro Spieler, teilt stattdessen 2 oder 3 aus; dann behält jeder Spieler
+        mindestens 1.
+    story:
+      title: 7. Geschichtenstapel
+      text: >
+        Lest den Geschichtenstapel von oben, beide Seiten jeder Karte, bis ihr eine **Pausenkarte** erreicht.
+        Mischt ihn nie und lest nie weiter voraus.
+    events:
+      title: 8. Ereignisse
+      text: >
+        Mischt den Ereignisstapel und legt ihn verdeckt auf den Spielplan. Das Ablagefeld für Ereignisse ist
+        zu Beginn leer: Es gibt noch kein aktuelles Ereignis.
+    trains:
+      title: 9. Plastikwaggons
+      text: >
+        Jeder Spieler nimmt so viele Plastikwaggons, wie auf der Rückseite seiner Gesellschaftsbox angegeben
+        sind (**20** in der ersten Partie), und legt die übrigen zurück in die Box.
+    stickers:
+      title: 10-13. Regelaufkleber
+      text: >
+        Wendet alle Aufbauschritte an, die während der Kampagne durch Aufkleber in die Spielregel eingefügt
+        wurden (zu Beginn leer).
+    first-player:
+      title: 14. Startspieler
+      text: >
+        Der Spieler mit der **Schlusswagenkarte** beginnt. Hat sie niemand ausgelegt, nimmt ein zufälliger
+        Spieler sie aus seinem Büro (oder aus der Box) und beginnt.
+score:
+  categories:
+    coins:
+      label: Münzen auf der Hand
+      hint: "Dollar in Münzen, die ihr am Ende der Partie besitzt"
+    trains-remaining:
+      label: Übrige Waggons
+      hint: "Anzahl der Plastikwaggons in eurem Vorrat: 0 = 16 $, 1 = 12 $, 2 = 9 $, 3 = 7 $, 4 = 6 $, 5-7 = 4 $, 8-10 = 2 $, 11+ = 0 $"
+    completed-tickets:
+      label: Erfüllte Zielkarten
+      hint: "Gesamter Dollarwert der Zielkarten, deren beide Städte ihr verbunden habt"
+    failed-tickets:
+      label: Nicht erfüllte Zielkarten
+      hint: "Gesamter Dollarwert der Zielkarten, die ihr nicht verbunden habt (als positive Zahl eingeben; sie wird abgezogen)"
+    other:
+      label: Sonstige Dollar
+      hint: "Jede während der Kampagne hinzugekommene Zeile des Bankbelegs. Die Summe eines Bankbelegs kann nie unter 0 $ liegen"
+  tiebreakRule: >
+    Unter den punktgleichen Spielern liegt derjenige vorn, der **mehr Zielkarten erfüllt** hat. Besteht weiter
+    Gleichstand, liegt derjenige vorn, der **später in der Spielreihenfolge** an der Reihe war. Gleichstände
+    werden für jeden Platz aufgelöst, nicht nur für den ersten.
+play:
+  turn:
+    turn:
+      title: Euer Zug
+      text: >
+        Führt **genau eine** Aktion aus: Wagenkarten ziehen, eine Strecke bauen oder Zielkarten ziehen. Eine
+        Strecke zu bauen bringt für sich allein keine Dollar: Das Geld kommt von Zielkarten, euren
+        Gesellschaftsstrecken, Ereignissen und den am Ende übrigen Waggons.
+    newspaper:
+      title: Zeitung gezogen
+      text: >
+        Kommt eine Zeitung aus dem Stapel (durch euer Ziehen oder beim Auffüllen der offenen Auslage), deckt
+        das nächste Ereignis offen auf dem Ereignisablagestapel auf: Es ist das **aktuelle Ereignis**. Legt
+        die Zeitung ab und zieht einen Ersatz. Ein Ereignis mit Blitzsymbol gilt einmalig; andere gelten, solange
+        sie oben liegen.
+    last-round:
+      title: Letzte Runde
+      text: >
+        Beendet ein Spieler seinen Zug mit **0, 1 oder 2** Plastikwaggons, hat jeder Spieler (auch dieser)
+        noch einen letzten Zug, dann endet die Partie.
+  actions:
+    draw-trains:
+      title: Wagenkarten ziehen
+      text: >
+        Nehmt **2** Karten, jeweils aus den 5 offenen Karten (sofort auffüllen) oder blind vom Stapel. Eine
+        offene **Lokomotive** als erste Karte ist eure einzige Karte. Sind 3 offene Karten Lokomotiven, legt
+        alle 5 ab und deckt 5 neue auf. Nicht erlaubt, wenn Stapel und Ablagestapel zusammen höchstens 8
+        Karten enthalten.
+    claim-route:
+      title: Eine Strecke bauen
+      text: >
+        Spielt so viele Karten der Streckenfarbe aus, wie die Strecke lang ist (bei grauen Strecken eine
+        beliebige einzelne Farbe; Lokomotiven sind Joker), und setzt auf jedes Feld einen Waggon. Bei 2 oder 3
+        Spielern kann nur eine Strecke einer Doppelstrecke genutzt werden. **Gesellschaftsstrecke** (eure
+        Farbe, beliebige Länge): Nehmt euren Gesellschaftsbonus. **Große Stadt** an einem der Enden: Zieht die
+        oberste Wagenkarte.
+    draw-tickets:
+      title: Zielkarten ziehen
+      text: >
+        Zieht **3** Zielkarten und behaltet **mindestens 1**; die anderen kommen unter den Stapel. Am Ende
+        verbunden: Ihr erhaltet ihren Wert; nicht verbunden: Ihr verliert ihn.

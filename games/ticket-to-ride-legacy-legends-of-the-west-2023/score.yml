@@ -1,0 +1,19 @@
+# One column per line of the starting bank slip (rulebook "Determine the Winner"). Lines added by stickers during
+# the campaign are spoilers: add them in "Other dollars".
+categories:
+  - { id: coins, label: Coins in hand, hint: "Dollars in coins you hold at the end of the game" }
+  - id: trains-remaining
+    label: Trains remaining
+    table: { "0": 16, "1": 12, "2": 9, "3": 7, "4": 6, "5": 4, "8": 2, "11": 0 }
+    hint: "Number of plastic trains left in your stock: 0 = $16, 1 = $12, 2 = $9, 3 = $7, 4 = $6, 5-7 = $4, 8-10 = $2, 11+ = $0"
+  - { id: completed-tickets, label: Completed tickets, hint: "Total dollar value of the tickets whose two cities you connected" }
+  - id: failed-tickets
+    label: Failed tickets
+    multiplier: -1
+    hint: "Total dollar value of the tickets you did not connect (enter it as a positive number; it is subtracted)"
+  - { id: other, label: Other dollars, hint: "Any bank slip line added during the campaign. A bank slip total can never be below $0" }
+tiebreakers: []
+tiebreakRule: >
+  Among the tied players, the one who **completed more tickets** ranks ahead. If still tied, the one who played
+  **later in the turn order** ranks ahead. Ties are broken for every place, not only the first.
+lowestWins: false

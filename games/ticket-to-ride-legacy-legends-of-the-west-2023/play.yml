@@ -1,0 +1,39 @@
+rotateFirstPlayer: false   # the caboose holder starts, then play goes clockwise
+
+turn:
+  - id: turn
+    title: Your turn
+    text: >
+      Take **exactly one** action: draw train cards, claim a route or draw tickets. Claiming a route earns no
+      dollars by itself: money comes from tickets, your company routes, events and trains left at the end.
+  - id: newspaper
+    title: Newspaper drawn
+    text: >
+      When a newspaper comes from the deck (your draw or a face-up refill), turn the next event face up on the
+      event discard pile: it is the **current event**. Discard the newspaper and draw a replacement. A
+      lightning-bolt event applies once; others last while they stay on top.
+  - id: last-round
+    title: Last round
+    text: >
+      When a player ends their turn with **0, 1 or 2** plastic trains, every player (that one included) takes
+      one final turn, then the game ends.
+
+actions:
+  - id: draw-trains
+    title: Draw train cards
+    text: >
+      Take **2** cards, each from the 5 face-up cards (refill at once) or blind from the deck. A face-up
+      **locomotive** taken as your first card is your only card. If 3 face-up cards are locomotives, discard
+      all 5 and turn 5 new ones. Not allowed when the deck and discard pile hold 8 cards or fewer in total.
+  - id: claim-route
+    title: Claim a route
+    text: >
+      Play as many cards of the route's colour as its length (any one colour for gray; locomotives are wild)
+      and place a train on each space. With 2 or 3 players, only one route of a double route can be used.
+      **Company route** (your colour, any length): take your company bonus. **Large city** at either end: draw
+      the top train card.
+  - id: draw-tickets
+    title: Draw tickets
+    text: >
+      Draw **3** tickets and keep **at least 1**; put the others at the bottom. Connected at the end: gain its
+      value; not connected: lose it.

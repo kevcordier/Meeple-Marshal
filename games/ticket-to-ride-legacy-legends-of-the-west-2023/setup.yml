@@ -1,0 +1,64 @@
+# Setup known before the campaign starts (rulebook "Setting Up Each Game"). Steps 10-13 are blank rule-sticker
+# slots filled during the campaign: spoilers, so the physical rulebook tells you what to add there.
+pools: {}
+
+steps:
+  - id: first-game
+    title: Before the first game only
+    text: >
+      Take the newspaper cards out of the train deck and set them aside. Each player picks a **company box**
+      (and keeps it for the whole campaign), writes their name on it and puts the matching **company bonus
+      card** in its office. Give the **caboose card** to a random player. Do not open any sealed material
+      until the game tells you to.
+  - id: board
+    title: 1. Board
+    text: Assemble the board from its puzzle pieces (5 at the start of the campaign, more later).
+  - id: company-boxes
+    title: 2. Company boxes
+    text: >
+      Each player takes their company box and empties its **office** in front of them. Never open the
+      **vault**. In the first game, the office only holds your company bonus card.
+  - id: coins
+    title: 3. Coins
+    text: Each player takes **$5** in coins and keeps them visible. Coins never carry over between games.
+  - id: newspapers
+    title: 4. Newspapers
+    text: >
+      Shuffle newspaper cards into the train deck: **6** with 2 players, **4** with 3 players, **3** with 4
+      or 5 players. Put the unused newspapers in the store room.
+  - id: train-cards
+    title: 5. Train cards
+    text: >
+      Shuffle the train deck, deal **4 train cards** to each player and turn **5** face up next to the board.
+      Any newspaper dealt to a hand or the face-up row goes back into the deck and is replaced (no event at
+      setup). If **3 of the 5** face-up cards are locomotives, discard all 5 and turn 5 new ones.
+  - id: tickets
+    title: 6. Tickets
+    text: >
+      Deal **4 tickets** to each player and put the rest face down on the board. Each player keeps **at least
+      2** (more if they wish) and puts the others at the bottom of the deck. If there are not enough tickets
+      for 4 each, deal 2 or 3 each instead; then each player keeps at least 1.
+  - id: story
+    title: 7. Story deck
+    text: >
+      Read the story deck from the top, both sides of each card, until you reach a **Pause** card. Never
+      shuffle it and never read ahead.
+  - id: events
+    title: 8. Events
+    text: >
+      Shuffle the event deck and place it face down on the board. The event discard space starts empty:
+      there is no current event yet.
+  - id: trains
+    title: 9. Plastic trains
+    text: >
+      Each player takes the number of plastic trains shown on the back of their company box (**20** in the
+      first game) and puts the rest back in the box.
+  - id: stickers
+    title: 10-13. Rule stickers
+    text: >
+      Apply any setup steps added to the rulebook by stickers during the campaign (blank at the start).
+  - id: first-player
+    title: 14. First player
+    text: >
+      The player holding the **caboose card** goes first. If nobody has it out, a random player takes it
+      from their office (or the box) and goes first.

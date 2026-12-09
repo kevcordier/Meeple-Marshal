@@ -1,0 +1,136 @@
+name: "Les Aventuriers du Rail Legacy : Légendes de l'Ouest"
+description: >
+  Construisez les chemins de fer de l'Ouest américain au fil d'une campagne de 12 parties. Collectez des cartes
+  Wagon, prenez possession de routes et reliez les villes de vos cartes Destination pour gagner des dollars,
+  tandis que des boîtes scellées, un paquet d'histoire et des cartes postales agrandissent le plateau et
+  modifient les règles pour de bon. La compagnie la plus riche à la fin de la campagne l'emporte.
+  Par Rob Daviau, Matt Leacock et Alan R. Moon (Days of Wonder, 2023).
+setup:
+  steps:
+    first-game:
+      title: Avant la première partie uniquement
+      text: >
+        Retirez les cartes Journal de la pioche de cartes Wagon et mettez-les de côté. Chaque joueur choisit une
+        **boîte de compagnie** (qu'il garde pendant toute la campagne), y inscrit son nom et place la **carte
+        Bonus de compagnie** correspondante dans son bureau. Donnez la **carte Fourgon de queue** à un joueur
+        au hasard. N'ouvrez aucun matériel scellé tant que le jeu ne vous le demande pas.
+    board:
+      title: 1. Plateau
+      text: Assemblez le plateau à partir de ses pièces de puzzle (5 au début de la campagne, davantage plus tard).
+    company-boxes:
+      title: 2. Boîtes de compagnie
+      text: >
+        Chaque joueur prend sa boîte de compagnie et vide son **bureau** devant lui. N'ouvrez jamais le
+        **coffre**. Lors de la première partie, le bureau ne contient que votre carte Bonus de compagnie.
+    coins:
+      title: 3. Pièces
+      text: >
+        Chaque joueur prend **5 $** en pièces et les garde visibles. Les pièces ne sont jamais conservées d'une
+        partie à l'autre.
+    newspapers:
+      title: 4. Journaux
+      text: >
+        Mélangez des cartes Journal dans la pioche de cartes Wagon : **6** à 2 joueurs, **4** à 3 joueurs,
+        **3** à 4 ou 5 joueurs. Rangez les journaux inutilisés dans la réserve.
+    train-cards:
+      title: 5. Cartes Wagon
+      text: >
+        Mélangez la pioche de cartes Wagon, distribuez **4 cartes Wagon** à chaque joueur et révélez **5**
+        cartes face visible à côté du plateau. Tout journal distribué dans une main ou dans la rangée visible
+        retourne dans la pioche et est remplacé (aucun événement à la mise en place). Si **3 des 5** cartes
+        visibles sont des locomotives, défaussez les 5 cartes et révélez-en 5 nouvelles.
+    tickets:
+      title: 6. Cartes Destination
+      text: >
+        Distribuez **4 cartes Destination** à chaque joueur et posez le reste face cachée sur le plateau.
+        Chaque joueur en garde **au moins 2** (davantage s'il le souhaite) et glisse les autres sous la pioche.
+        S'il n'y a pas assez de cartes Destination pour en donner 4 à chacun, distribuez-en 2 ou 3 à chacun ;
+        chaque joueur en garde alors au moins 1.
+    story:
+      title: 7. Paquet d'histoire
+      text: >
+        Lisez le paquet d'histoire en partant du dessus, les deux faces de chaque carte, jusqu'à atteindre une
+        carte **Pause**. Ne le mélangez jamais et ne lisez jamais à l'avance.
+    events:
+      title: 8. Événements
+      text: >
+        Mélangez la pioche d'événements et placez-la face cachée sur le plateau. L'emplacement de défausse des
+        événements est vide au départ : il n'y a pas encore d'événement en cours.
+    trains:
+      title: 9. Wagons en plastique
+      text: >
+        Chaque joueur prend le nombre de wagons en plastique indiqué au dos de sa boîte de compagnie (**20**
+        lors de la première partie) et remet le reste dans la boîte.
+    stickers:
+      title: 10-13. Autocollants de règles
+      text: >
+        Appliquez les étapes de mise en place ajoutées au livret de règles par des autocollants au cours de la
+        campagne (vierges au début).
+    first-player:
+      title: 14. Premier joueur
+      text: >
+        Le joueur qui possède la **carte Fourgon de queue** commence. Si personne ne l'a sortie, un joueur au
+        hasard la prend dans son bureau (ou dans la boîte) et commence.
+score:
+  categories:
+    coins:
+      label: Pièces en main
+      hint: "Dollars en pièces que vous détenez à la fin de la partie"
+    trains-remaining:
+      label: Wagons restants
+      hint: "Nombre de wagons en plastique restant dans votre réserve : 0 = 16 $, 1 = 12 $, 2 = 9 $, 3 = 7 $, 4 = 6 $, 5-7 = 4 $, 8-10 = 2 $, 11+ = 0 $"
+    completed-tickets:
+      label: Cartes Destination réalisées
+      hint: "Valeur totale en dollars des cartes Destination dont vous avez relié les deux villes"
+    failed-tickets:
+      label: Cartes Destination non réalisées
+      hint: "Valeur totale en dollars des cartes Destination que vous n'avez pas reliées (saisissez-la en nombre positif ; elle est soustraite)"
+    other:
+      label: Autres dollars
+      hint: "Toute ligne du bordereau bancaire ajoutée au cours de la campagne. Le total d'un bordereau bancaire ne peut jamais être inférieur à 0 $"
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui a **réalisé le plus de cartes Destination** est classé devant. Si
+    l'égalité persiste, celui qui a joué **plus tard dans l'ordre du tour** est classé devant. L'égalité est
+    départagée pour chaque place, pas seulement la première.
+play:
+  turn:
+    turn:
+      title: Votre tour
+      text: >
+        Effectuez **exactement une** action : piocher des cartes Wagon, prendre possession d'une route ou
+        piocher des cartes Destination. Prendre possession d'une route ne rapporte aucun dollar en soi : l'argent
+        vient des cartes Destination, de vos routes de compagnie, des événements et des wagons restants en fin
+        de partie.
+    newspaper:
+      title: Journal pioché
+      text: >
+        Quand un journal sort de la pioche (votre pioche ou une recharge de la rangée visible), retournez
+        l'événement suivant face visible sur la défausse d'événements : c'est l'**événement en cours**.
+        Défaussez le journal et piochez une carte de remplacement. Un événement à éclair s'applique une seule
+        fois ; les autres durent tant qu'ils restent au-dessus.
+    last-round:
+      title: Dernier tour
+      text: >
+        Quand un joueur termine son tour avec **0, 1 ou 2** wagons en plastique, chaque joueur (celui-là
+        compris) joue un dernier tour, puis la partie prend fin.
+  actions:
+    draw-trains:
+      title: Piocher des cartes Wagon
+      text: >
+        Prenez **2** cartes, chacune parmi les 5 cartes visibles (remplacez-la aussitôt) ou à l'aveugle dans la
+        pioche. Une **locomotive** visible prise en première carte est votre seule carte. Si 3 cartes visibles
+        sont des locomotives, défaussez les 5 cartes et révélez-en 5 nouvelles. Action interdite lorsque la
+        pioche et la défausse contiennent 8 cartes ou moins au total.
+    claim-route:
+      title: Prendre possession d'une route
+      text: >
+        Jouez autant de cartes de la couleur de la route que sa longueur (n'importe quelle couleur unique pour
+        une route grise ; les locomotives sont des jokers) et posez un wagon sur chaque case. À 2 ou 3 joueurs,
+        une seule route d'une route double peut être utilisée. **Route de compagnie** (votre couleur, de
+        n'importe quelle longueur) : prenez votre bonus de compagnie. **Grande ville** à l'une des extrémités :
+        piochez la carte du dessus de la pioche Wagon.
+    draw-tickets:
+      title: Piocher des cartes Destination
+      text: >
+        Piochez **3** cartes Destination et gardez-en **au moins 1** ; glissez les autres sous la pioche. Reliée
+        en fin de partie : vous gagnez sa valeur ; non reliée : vous la perdez.

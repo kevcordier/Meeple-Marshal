@@ -1,0 +1,133 @@
+# Traducción al español: solo textos, indexados por id.
+name: "¡Aventureros al Tren! Legacy: Leyendas del Oeste"
+description: >
+  Construye los ferrocarriles del Oeste americano a lo largo de una campaña de 12 partidas. Roba cartas de
+  vagón, reclama rutas y conecta las ciudades de tus billetes de destino para ganar dólares, mientras las cajas
+  selladas, un mazo de historia y postales amplían el mapa y cambian las reglas para siempre. Gana la compañía
+  más rica al final de la campaña. De Rob Daviau, Matt Leacock y Alan R. Moon (Days of Wonder, 2023).
+setup:
+  steps:
+    first-game:
+      title: Solo antes de la primera partida
+      text: >
+        Saca las cartas de periódico del mazo de vagones y déjalas aparte. Cada jugador elige una **caja de
+        compañía** (la conserva durante toda la campaña), escribe su nombre en ella y coloca en su oficina la
+        **carta de bonificación de compañía** correspondiente. Entrega la **carta de furgón de cola** a un
+        jugador al azar. No abras ningún material sellado hasta que el juego te lo indique.
+    board:
+      title: 1. Tablero
+      text: Monta el tablero con sus piezas de puzle (5 al inicio de la campaña, más adelante habrá más).
+    company-boxes:
+      title: 2. Cajas de compañía
+      text: >
+        Cada jugador coge su caja de compañía y vacía su **oficina** frente a él. No abras nunca la
+        **cámara acorazada**. En la primera partida, la oficina solo contiene tu carta de bonificación de
+        compañía.
+    coins:
+      title: 3. Monedas
+      text: Cada jugador coge **5 $** en monedas y las mantiene visibles. Las monedas nunca pasan de una partida a otra.
+    newspapers:
+      title: 4. Periódicos
+      text: >
+        Baraja cartas de periódico en el mazo de vagones: **6** con 2 jugadores, **4** con 3 jugadores, **3**
+        con 4 o 5 jugadores. Guarda los periódicos sobrantes en el almacén.
+    train-cards:
+      title: 5. Cartas de vagón
+      text: >
+        Baraja el mazo de vagones, reparte **4 cartas de vagón** a cada jugador y coloca **5** boca arriba junto
+        al tablero. Cualquier periódico repartido en una mano o en la fila boca arriba vuelve al mazo y se
+        sustituye (sin evento durante la preparación). Si **3 de las 5** cartas boca arriba son locomotoras,
+        descarta las 5 y coloca 5 nuevas.
+    tickets:
+      title: 6. Billetes de destino
+      text: >
+        Reparte **4 billetes de destino** a cada jugador y deja el resto boca abajo en el tablero. Cada jugador
+        se queda con **al menos 2** (más si lo desea) y coloca los demás al fondo del mazo. Si no hay
+        suficientes billetes para dar 4 a cada uno, reparte 2 o 3 a cada uno; entonces cada jugador se queda
+        con al menos 1.
+    story:
+      title: 7. Mazo de historia
+      text: >
+        Lee el mazo de historia desde arriba, por las dos caras de cada carta, hasta llegar a una carta de
+        **Pausa**. No lo barajes nunca y no leas por adelantado.
+    events:
+      title: 8. Eventos
+      text: >
+        Baraja el mazo de eventos y colócalo boca abajo en el tablero. El espacio de descarte de eventos empieza
+        vacío: todavía no hay ningún evento actual.
+    trains:
+      title: 9. Vagones de plástico
+      text: >
+        Cada jugador coge el número de vagones de plástico indicado en el reverso de su caja de compañía (**20**
+        en la primera partida) y guarda el resto en la caja.
+    stickers:
+      title: 10-13. Pegatinas de reglas
+      text: >
+        Aplica los pasos de preparación que se hayan añadido al reglamento mediante pegatinas durante la campaña
+        (en blanco al principio).
+    first-player:
+      title: 14. Primer jugador
+      text: >
+        El jugador que tiene la **carta de furgón de cola** empieza. Si nadie la tiene a mano, un jugador al
+        azar la saca de su oficina (o de la caja) y empieza.
+score:
+  categories:
+    coins:
+      label: Monedas en mano
+      hint: "Dólares en monedas que tienes al final de la partida"
+    trains-remaining:
+      label: Vagones restantes
+      hint: "Número de vagones de plástico que te quedan: 0 = 16 $, 1 = 12 $, 2 = 9 $, 3 = 7 $, 4 = 6 $, 5-7 = 4 $, 8-10 = 2 $, 11+ = 0 $"
+    completed-tickets:
+      label: Billetes de destino completados
+      hint: "Valor total en dólares de los billetes cuyas dos ciudades has conectado"
+    failed-tickets:
+      label: Billetes de destino fallidos
+      hint: "Valor total en dólares de los billetes que no has conectado (introdúcelo como número positivo; se resta)"
+    other:
+      label: Otros dólares
+      hint: "Cualquier línea del talón bancario añadida durante la campaña. El total de un talón bancario nunca puede ser inferior a 0 $"
+  tiebreakRule: >
+    Entre los jugadores empatados, quien haya **completado más billetes de destino** queda por delante. Si
+    persiste el empate, queda por delante quien haya jugado **más tarde en el orden de turno**. El desempate se
+    aplica a todos los puestos, no solo al primero.
+play:
+  turn:
+    turn:
+      title: Tu turno
+      text: >
+        Realiza **exactamente una** acción: robar cartas de vagón, reclamar una ruta o robar billetes de destino.
+        Reclamar una ruta no da dólares por sí solo: el dinero procede de los billetes, de tus rutas de compañía,
+        de los eventos y de los vagones que te sobran al final.
+    newspaper:
+      title: Periódico robado
+      text: >
+        Cuando sale un periódico del mazo (en tu robo o al reponer las cartas boca arriba), voltea el siguiente
+        evento boca arriba en la pila de descarte de eventos: es el **evento actual**. Descarta el periódico y
+        roba una carta de sustitución. Un evento con rayo se aplica una sola vez; los demás duran mientras
+        permanezcan encima.
+    last-round:
+      title: Última ronda
+      text: >
+        Cuando un jugador termina su turno con **0, 1 o 2** vagones de plástico, todos los jugadores (incluido
+        ese) juegan un último turno y la partida termina.
+  actions:
+    draw-trains:
+      title: Robar cartas de vagón
+      text: >
+        Coge **2** cartas, cada una de las 5 cartas boca arriba (repónlas de inmediato) o a ciegas del mazo. Una
+        **locomotora** boca arriba cogida como primera carta es la única que robas. Si 3 cartas boca arriba son
+        locomotoras, descarta las 5 y coloca 5 nuevas. No se permite cuando el mazo y la pila de descarte suman
+        8 cartas o menos en total.
+    claim-route:
+      title: Reclamar una ruta
+      text: >
+        Juega tantas cartas del color de la ruta como su longitud (cualquier color único para las grises; las
+        locomotoras son comodines) y coloca un vagón en cada espacio. Con 2 o 3 jugadores, solo se puede usar una
+        ruta de una ruta doble. **Ruta de compañía** (de tu color, de cualquier longitud): obtén tu bonificación
+        de compañía. **Ciudad grande** en cualquiera de los extremos: roba la carta superior del mazo de vagones.
+    draw-tickets:
+      title: Robar billetes de destino
+      text: >
+        Roba **3** billetes de destino y quédate con **al menos 1**; coloca los demás al fondo. Conectado al
+        final: ganas su valor; no conectado: lo pierdes.
