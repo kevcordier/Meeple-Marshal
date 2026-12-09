@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.1 - 2026-12-09
+
+### Fixes
+- Game data is cached for faster page loads.
+
 ## v0.9.0 - 2026-12-09
 
 ### Games
