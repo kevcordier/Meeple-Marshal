@@ -1,0 +1,104 @@
+# A year = spring, summer, fall, winter, then year end. No fixed number of years (solo: 7).
+rotateFirstPlayer: false   # the first-player token passes counterclockwise at year end
+
+turn:
+  - id: spring
+    title: Spring – wake-up chart
+    text: >
+      Clockwise from the first player, each player puts their rooster on a free row of the wake-up chart and takes
+      its bonus: 1 nothing, 2 draw a vine, 3 draw a wine order, 4 gain 1 lira, 5 draw a visitor, 6 gain 1 VP,
+      7 take the temporary worker for the year. This sets the turn order for the whole year.
+  - id: summer
+    title: Summer
+    text: >
+      In wake-up order, place one worker on a free summer space (or pass), round after round until everyone has
+      passed. The action is mandatory, the bonus of a bonus space optional.
+  - id: automa-summer
+    title: Automa – summer
+    text: >
+      Before placing, draw an Automa card: its summer workers block those spaces. Spend a bonus action token when
+      you place a worker to also gain that action's bonus.
+    when: { players: { max: 1 } }
+  - id: fall
+    title: Fall
+    text: >
+      No workers: in wake-up order, each player draws a summer or winter visitor (with a cottage, one more).
+  - id: winter
+    title: Winter
+    text: Same as summer, with the winter spaces and the workers you have left.
+  - id: automa-winter
+    title: Automa – winter
+    text: "Before placing, draw another Automa card: its winter workers block those spaces."
+    when: { players: { max: 1 } }
+  - id: year-end
+    title: Year end
+    text: |
+      1. Age every grape and wine by 1 (max 9; wine needs the matching cellar).
+      2. Take your workers back (the temporary worker returns to the chart).
+      3. Collect lira equal to your residual payment track.
+      4. Discard down to 7 cards in hand.
+      5. Take your rooster back; the first-player token passes **counterclockwise**.
+
+      The game ends at the end of the year in which someone reached 20 VP.
+  - id: tuscany-seasons
+    title: Extended board (Tuscany)
+    text: >
+      Workers are placed in all four seasons. Passing into a season gives the bonus of your wake-up row for that
+      season. Passing out of winter ends your year at once: you then choose your next wake-up row. The game ends at
+      25 VP.
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+
+actions:
+  - { id: gain-lira, title: Gain 1 lira, tag: Any season, text: "Unlimited workers, no bonus." }
+  - { id: play-summer-visitor, title: Play a summer visitor, tag: Summer, text: "Bonus: play a second one." }
+  - { id: draw-vine, title: Draw a vine, tag: Summer, text: "Bonus: draw a second one." }
+  - id: give-tour
+    title: Give a vineyard tour
+    tag: Summer
+    text: "Gain 2 lira. Bonus: 1 more lira. Tasting room: +1 VP if you have a wine (once a year)."
+  - { id: build-structure, title: Build a structure, tag: Summer, text: "Pay its cost. Bonus: gain 1 lira." }
+  - id: plant
+    title: Plant a vine
+    tag: Summer
+    text: "Free, if you own the required structure and the field's limit allows. Bonus: plant a second one."
+  - id: sell
+    title: Sell grapes or a field
+    tag: Summer
+    text: >
+      Sell one or more grapes (value 1–3: 1 lira, 4–6: 2, 7–9: 3), or sell an empty field for its price, or buy a
+      sold field back. Bonus: 1 VP.
+  - { id: draw-order, title: Draw a wine order, tag: Winter, text: "Bonus: draw a second one." }
+  - id: harvest
+    title: Harvest a field
+    tag: Winter
+    text: "All red vines make one red grape, all white vines one white grape. Bonus: harvest another field."
+  - { id: train-worker, title: Train a worker, tag: Winter, text: "Pay 4 lira; usable next year. Bonus: gain 1 lira." }
+  - { id: play-winter-visitor, title: Play a winter visitor, tag: Winter, text: "Bonus: play a second one." }
+  - id: make-wine
+    title: Make up to 2 wines
+    tag: Winter
+    text: "Grapes to cellar. Blush: red + white (medium cellar). Sparkling: 2 red + 1 white (large cellar). Bonus: 1 more."
+  - id: fill-order
+    title: Fill a wine order
+    tag: Winter
+    text: "Discard the wines shown, score the VP and raise your residual payment. Bonus: 1 VP."
+  - id: tuscany-influence
+    title: Place or move influence
+    tag: Tuscany · Spring
+    text: "Place a star on a region and gain its bonus (or move one once all 6 are placed). Bonus: one more."
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+  - id: tuscany-trade
+    title: Trade
+    tag: Tuscany · Summer
+    text: "Swap one of: 3 lira, 1 VP, 2 cards, a grape of value 1, for another. Bonus: trade again."
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+  - id: tuscany-flip
+    title: Flip a property
+    tag: Tuscany · Summer
+    text: "Sell an empty field for its lira, or pay to buy it back. Bonus: 1 VP (side 2: or a structure card)."
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+  - id: tuscany-sell-wine
+    title: Sell a wine
+    tag: Tuscany · Winter
+    text: "Discard a wine token and gain VP by its type. Bonus: a structure card or an influence placement."
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }

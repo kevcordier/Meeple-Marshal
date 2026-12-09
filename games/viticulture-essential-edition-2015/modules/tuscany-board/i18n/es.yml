@@ -1,0 +1,20 @@
+steps:
+  extended-board:
+    title: Tablero ampliado
+    text: >
+      Sustituye el tablero base por el tablero ampliado de Toscana: **cara 1**, o **cara 2** si juegas también con
+      cartas de estructura. Tiene cuatro estaciones de trabajadores (primavera, verano, otoño, invierno) y el mapa
+      de la Toscana.
+  influence:
+    title: Estrellas de influencia
+    text: Cada jugador toma además las **6 estrellas de influencia** de su color.
+  first-year:
+    title: Primer año
+    text: >
+      El jugador inicial elige primero una fila de despertar y después los demás en sentido horario. En el primer
+      año nadie puede elegir la fila 1, y la colocación inicial no da bonificación.
+  automa-map:
+    title: Autómata en el mapa
+    text: >
+      Coloca las estrellas de influencia del Autómata: 1 en cada región que valga 1 PV y 2 en cada región que valga
+      2 PV. El Autómata empieza en **25 PV** en lugar de 20 y puntúa el mapa al final como un jugador.

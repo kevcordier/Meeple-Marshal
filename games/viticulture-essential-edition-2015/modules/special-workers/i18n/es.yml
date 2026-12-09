@@ -1,0 +1,8 @@
+steps:
+  special-workers:
+    title: Trabajadores especiales
+    text: |
+      Baraja las 11 cartas de trabajador especial y revela **2**: son los trabajadores especiales que cualquiera
+      puede contratar en esta partida. Deja los meeples grises correspondientes junto al tablero.
+      - Con 2 jugadores, deja fuera al Innkeeper (vuelve a robar).
+      - En solitario, deja fuera al Chef, Innkeeper, Merchant y Soldato.

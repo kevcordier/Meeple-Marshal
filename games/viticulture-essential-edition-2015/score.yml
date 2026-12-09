@@ -1,0 +1,14 @@
+# Viticulture has no score pad: points are scored on the VP track during the game.
+categories:
+  - id: vp
+    label: Victory point track
+    hint: Your final position on the VP track (it may be negative, down to -5).
+  - id: influence
+    label: Influence map
+    hint: "Extended board: VP of each region where you have strictly more stars than every other player."
+    expansion: viticulture-tuscany-essential-edition-2016
+tiebreakers: []
+tiebreakRule: >
+  On a tie, the player with the most **lira** wins. If still tied: the highest total value of **wine** in the
+  cellar, then the highest total value of **grapes** on the crush pad.
+lowestWins: false

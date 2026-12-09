@@ -1,0 +1,8 @@
+# Tuscany Essential Edition: structure cards module.
+steps:
+  - id: structures
+    title: Structure cards
+    text: >
+      Shuffle the 36 orange structure cards and put the deck by the board. Each player sets a construction mat
+      extension to the left of their vineyard mat.
+    after: vineyards

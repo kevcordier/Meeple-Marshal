@@ -1,0 +1,203 @@
+name: Viticulture Édition Essentielle
+description: >
+  Dirigez un vignoble toscan hérité de votre famille : plantez des vignes, vendangez, faites du vin et honorez des
+  commandes, saison après saison, avec des ouvriers placés selon un ordre de réveil bien choisi et des visiteurs qui
+  bousculent les règles. Le premier à atteindre 20 points de victoire déclenche la fin de la partie. Par Jamey
+  Stegmaier et Alan Stone, édité par Stonemaier Games en 2015.
+expansions:
+  viticulture-tuscany-essential-edition-2016: "Viticulture : Toscane Édition Essentielle"
+  viticulture-visit-from-the-rhine-valley-2018: "Viticulture : Visite de la vallée du Rhin"
+setup:
+  pools:
+    tuscany-board-choice:
+      base-board: { name: Plateau de base }
+      tuscany-board:
+        name: Plateau étendu
+        description: "Quatre saisons de placement d'ouvriers, de nouvelles actions (échanger, retourner un champ, vendre du vin) et la carte d'influence de la Toscane. Partie à 25 PV."
+    special-workers-choice:
+      no-special-workers: { name: Sans ouvriers spéciaux }
+      special-workers:
+        name: Ouvriers spéciaux
+        description: "Deux types d'ouvriers spéciaux par partie, chacun avec son pouvoir, que les joueurs peuvent former."
+    structures-choice:
+      no-structures: { name: Sans cartes structure }
+      structures:
+        name: Cartes structure
+        description: "36 cartes structure orange, construites sur un plateau de construction ou sur un champ vide : nouvelles actions, bonus et revenus."
+  steps:
+    board:
+      title: Plateau et pioches
+      text: >
+        Placez le plateau au centre de la table. Mélangez séparément les quatre petites pioches (vignes, visiteurs
+        d'été, commandes de vin, visiteurs d'hiver) et posez chacune sur son emplacement du plateau. Les pièces de
+        lires et les jetons de raisin/vin sont illimités : utilisez des substituts s'ils viennent à manquer.
+    rhine-valley:
+      title: Visiteurs de la vallée du Rhin
+      text: >
+        Remplacez les **deux** pioches de visiteurs de base par les 40 visiteurs d'été et 40 visiteurs d'hiver de la
+        vallée du Rhin. Ne les mélangez pas avec d'autres cartes visiteur. Sans la Toscane, mettez de côté les
+        4 visiteurs de la vallée du Rhin marqués pour la Toscane.
+    tuscany-board-choice:
+      title: Plateau étendu (Toscane)
+      text: Le plateau étendu de la Toscane remplace le plateau de base. Il peut être combiné avec les autres modules de la Toscane.
+    special-workers-choice:
+      title: Ouvriers spéciaux (Toscane)
+      text: Module optionnel de la Toscane, jouable avec l'un ou l'autre plateau.
+    structures-choice:
+      title: Cartes structure (Toscane)
+      text: Module optionnel de la Toscane, généralement joué avec la face 2 du plateau étendu.
+    vineyards:
+      title: Vignobles
+      text: |
+        Chaque joueur choisit une couleur et prend :
+        - un **plateau de vignoble** et trois **cartes champ** (valeurs 5, 6 et 7) posées côté champ visible en dessous ;
+        - ses **ouvriers**, son **grand ouvrier** (le grand meeple), ses **jetons structure**, son **coq**, son
+          **bouchon** et son jeton **bouteille**.
+
+        Placez votre bouchon au début de la piste des points de victoire et votre bouteille au début de la piste des
+        revenus résiduels. Gardez vos ouvriers devant vous : ils viennent de votre carte mama.
+    action-spaces:
+      title: Emplacements d'action
+      text: >
+        À **2 joueurs**, seul l'emplacement le plus à gauche de chaque action est ouvert (pas d'emplacement bonus).
+        Un ouvrier par emplacement.
+    action-spaces-3-4:
+      title: Emplacements d'action
+      text: >
+        À **3 ou 4 joueurs**, les emplacements de gauche et du milieu de chaque action sont ouverts. Un ouvrier par
+        emplacement.
+    action-spaces-5-6:
+      title: Emplacements d'action
+      text: >
+        À **5 ou 6 joueurs**, les trois emplacements de chaque action sont ouverts. Un ouvrier par emplacement.
+    first-player:
+      title: Premier joueur
+      text: >
+        Mélangez les coqs des joueurs de la partie et tirez-en un : ce joueur prend le jeton premier joueur.
+    mamas-papas:
+      title: Mamas et papas
+      text: >
+        Distribuez à chaque joueur 1 carte **mama** et 1 carte **papa** (variante : 2 de chaque, gardez-en 1 de
+        chaque). Résolvez d'abord votre mama : elle vous donne 2 ouvriers et les cartes indiquées. Puis votre papa :
+        il vous donne votre grand ouvrier, quelques lires et le choix entre une structure gratuite (ou un ouvrier, ou
+        des PV) et les lires indiquées. Les choix des papas se font dans le sens horaire à partir du premier joueur.
+        Défaussez ensuite les cartes mama et papa.
+    solo:
+      title: Solo contre l'Automa
+      text: |
+        - N'utilisez que l'emplacement le plus à gauche de chaque action (comme à 2 joueurs).
+        - Placez un marqueur d'une couleur inutilisée sur la case **20 PV** : c'est le score de l'Automa. Vous devez
+          le battre avant la fin de l'année 7.
+        - Placez 1 jeton raisin/vin sur chaque ligne du tableau du réveil : ce sont vos **jetons d'action bonus**.
+        - Mélangez les 24 **cartes Automa**.
+        - Retirez les visiteurs qui ne fonctionnent que contre d'autres joueurs (p. ex. Swindler, Governor, Queen), ou
+          repiochez-les.
+        - Choisissez une difficulté (voir les règles solo) : Très facile, Facile, Normal, Difficile, Très difficile,
+          éventuellement Agressif.
+score:
+  categories:
+    vp:
+      label: Piste des points de victoire
+      hint: Votre position finale sur la piste des PV (elle peut être négative, jusqu'à -5).
+    influence:
+      label: Carte d'influence
+      hint: "Plateau étendu : PV de chaque région où vous avez strictement plus d'étoiles que tout autre joueur."
+  tiebreakRule: >
+    En cas d'égalité, le joueur qui a le plus de **lires** l'emporte. Si l'égalité persiste : la valeur totale la plus
+    élevée de **vin** dans la cave, puis la valeur totale la plus élevée de **raisin** sur le pressoir.
+play:
+  turn:
+    spring:
+      title: Printemps – tableau du réveil
+      text: >
+        Dans le sens horaire à partir du premier joueur, chacun place son coq sur une ligne libre du tableau du réveil
+        et prend son bonus : 1 rien, 2 piochez une vigne, 3 piochez une commande de vin, 4 gagnez 1 lire, 5 piochez un
+        visiteur, 6 gagnez 1 PV, 7 prenez l'ouvrier temporaire pour l'année. Cela fixe l'ordre de jeu pour toute
+        l'année.
+    summer:
+      title: Été
+      text: >
+        Dans l'ordre du réveil, placez un ouvrier sur un emplacement d'été libre (ou passez), tour après tour jusqu'à
+        ce que tout le monde ait passé. L'action est obligatoire, le bonus d'un emplacement bonus est facultatif.
+    automa-summer:
+      title: Automa – été
+      text: >
+        Avant de placer, piochez une carte Automa : ses ouvriers d'été bloquent ces emplacements. Dépensez un jeton
+        d'action bonus en plaçant un ouvrier pour gagner aussi le bonus de cette action.
+    fall:
+      title: Automne
+      text: >
+        Pas d'ouvriers : dans l'ordre du réveil, chaque joueur pioche un visiteur d'été ou d'hiver (un de plus avec
+        un gîte).
+    winter:
+      title: Hiver
+      text: Comme l'été, avec les emplacements d'hiver et les ouvriers qu'il vous reste.
+    automa-winter:
+      title: Automa – hiver
+      text: "Avant de placer, piochez une autre carte Automa : ses ouvriers d'hiver bloquent ces emplacements."
+    year-end:
+      title: Fin d'année
+      text: |
+        1. Faites vieillir chaque raisin et chaque vin de 1 (max 9 ; le vin nécessite la cave correspondante).
+        2. Reprenez vos ouvriers (l'ouvrier temporaire retourne sur le tableau).
+        3. Touchez autant de lires que votre piste des revenus résiduels.
+        4. Défaussez jusqu'à 7 cartes en main.
+        5. Reprenez votre coq ; le jeton premier joueur passe dans le sens **antihoraire**.
+
+        La partie se termine à la fin de l'année où quelqu'un a atteint 20 PV.
+    tuscany-seasons:
+      title: Plateau étendu (Toscane)
+      text: >
+        Les ouvriers sont placés durant les quatre saisons. Passer dans une saison donne le bonus de votre ligne du
+        réveil pour cette saison. Passer en quittant l'hiver termine aussitôt votre année : vous choisissez alors
+        votre prochaine ligne du réveil. La partie se termine à 25 PV.
+  actions:
+    gain-lira: { title: Gagner 1 lire, tag: Toute saison, text: "Ouvriers illimités, pas de bonus." }
+    play-summer-visitor: { title: Jouer un visiteur d'été, tag: Été, text: "Bonus : en jouer un second." }
+    draw-vine: { title: Piocher une vigne, tag: Été, text: "Bonus : en piocher une seconde." }
+    give-tour:
+      title: Faire visiter le vignoble
+      tag: Été
+      text: "Gagnez 2 lires. Bonus : 1 lire de plus. Salle de dégustation : +1 PV si vous avez un vin (une fois par an)."
+    build-structure: { title: Construire une structure, tag: Été, text: "Payez son coût. Bonus : gagnez 1 lire." }
+    plant:
+      title: Planter une vigne
+      tag: Été
+      text: "Gratuit, si vous possédez la structure requise et que la limite du champ le permet. Bonus : en planter une seconde."
+    sell:
+      title: Vendre du raisin ou un champ
+      tag: Été
+      text: >
+        Vendez un ou plusieurs raisins (valeur 1–3 : 1 lire, 4–6 : 2, 7–9 : 3), ou vendez un champ vide à son prix,
+        ou rachetez un champ vendu. Bonus : 1 PV.
+    draw-order: { title: Piocher une commande de vin, tag: Hiver, text: "Bonus : en piocher une seconde." }
+    harvest:
+      title: Vendanger un champ
+      tag: Hiver
+      text: "Toutes les vignes rouges donnent un raisin rouge, toutes les blanches un raisin blanc. Bonus : vendangez un autre champ."
+    train-worker: { title: Former un ouvrier, tag: Hiver, text: "Payez 4 lires ; utilisable l'an prochain. Bonus : gagnez 1 lire." }
+    play-winter-visitor: { title: Jouer un visiteur d'hiver, tag: Hiver, text: "Bonus : en jouer un second." }
+    make-wine:
+      title: Faire jusqu'à 2 vins
+      tag: Hiver
+      text: "Raisins vers la cave. Rosé : rouge + blanc (cave moyenne). Pétillant : 2 rouges + 1 blanc (grande cave). Bonus : 1 de plus."
+    fill-order:
+      title: Honorer une commande de vin
+      tag: Hiver
+      text: "Défaussez les vins indiqués, marquez les PV et augmentez vos revenus résiduels. Bonus : 1 PV."
+    tuscany-influence:
+      title: Placer ou déplacer une influence
+      tag: Toscane · Printemps
+      text: "Placez une étoile sur une région et gagnez son bonus (ou déplacez-en une une fois les 6 placées). Bonus : une de plus."
+    tuscany-trade:
+      title: Échanger
+      tag: Toscane · Été
+      text: "Échangez l'un de : 3 lires, 1 PV, 2 cartes, un raisin de valeur 1, contre un autre. Bonus : échangez à nouveau."
+    tuscany-flip:
+      title: Retourner une propriété
+      tag: Toscane · Été
+      text: "Vendez un champ vide pour ses lires, ou payez pour le racheter. Bonus : 1 PV (face 2 : ou une carte structure)."
+    tuscany-sell-wine:
+      title: Vendre un vin
+      tag: Toscane · Hiver
+      text: "Défaussez un jeton de vin et gagnez des PV selon son type. Bonus : une carte structure ou un placement d'influence."

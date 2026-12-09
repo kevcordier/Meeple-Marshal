@@ -1,0 +1,222 @@
+name: Viticulture Essential Edition
+description: >
+  Führt ein geerbtes toskanisches Weingut: Pflanzt Reben, erntet Trauben, keltert Wein und erfüllt Weinbestellungen,
+  Jahreszeit um Jahreszeit, mit Arbeitern, die in einer klug gewählten Aufwachreihenfolge eingesetzt werden, und
+  Besuchern, die die Regeln verbiegen. Wer als Erster 20 Siegpunkte erreicht, löst das Spielende aus. Von Jamey
+  Stegmaier und Alan Stone, 2015 bei Stonemaier Games erschienen (deutsche Ausgabe: Feuerland Spiele).
+expansions:
+  viticulture-tuscany-essential-edition-2016: "Viticulture: Toskana Essential Edition"
+  viticulture-visit-from-the-rhine-valley-2018: "Viticulture: Besuch aus dem Rheintal"
+setup:
+  pools:
+    tuscany-board-choice:
+      base-board:
+        name: Grundspielplan
+      tuscany-board:
+        name: Erweiterter Spielplan
+        description: "Vier Jahreszeiten mit Arbeitereinsatz, neue Aktionen (Handel, ein Grundstück umdrehen, Wein verkaufen) und die Einflusskarte der Toskana. Spiel bis 25 SP."
+    special-workers-choice:
+      no-special-workers:
+        name: Ohne Spezialarbeiter
+      special-workers:
+        name: Spezialarbeiter
+        description: "Pro Partie zwei Arten von Spezialarbeitern mit jeweils eigener Fähigkeit, die die Spieler ausbilden können."
+    structures-choice:
+      no-structures:
+        name: Ohne Gebäudekarten
+      structures:
+        name: Gebäudekarten
+        description: "36 orangefarbene Gebäudekarten, die auf einer Bauablage oder auf einem leeren Feld errichtet werden: neue Aktionen, Boni und Einkommen."
+  steps:
+    board:
+      title: Spielplan und Stapel
+      text: >
+        Legt den Spielplan in die Tischmitte. Mischt die vier kleinen Stapel getrennt (Reben, Sommerbesucher,
+        Weinbestellungen, Winterbesucher) und legt jeden auf sein Feld des Spielplans. Lira-Münzen sowie
+        Trauben- und Weinmarker sind unbegrenzt: Nehmt Ersatz, falls sie ausgehen.
+    rhine-valley:
+      title: Besucher aus dem Rheintal
+      text: >
+        Ersetzt **beide** Besucherstapel des Grundspiels durch die 40 Sommer- und 40 Winterbesucher aus dem
+        Rheintal. Mischt sie nicht mit anderen Besucherkarten. Ohne Toskana legt die 4 Rheintal-Besucher beiseite,
+        die für die Toskana gekennzeichnet sind.
+    tuscany-board-choice:
+      title: Erweiterter Spielplan (Toskana)
+      text: Der erweiterte Spielplan der Toskana ersetzt den Grundspielplan. Er lässt sich mit den anderen Toskana-Modulen kombinieren.
+    special-workers-choice:
+      title: Spezialarbeiter (Toskana)
+      text: Optionales Toskana-Modul, mit beiden Spielplänen spielbar.
+    structures-choice:
+      title: Gebäudekarten (Toskana)
+      text: Optionales Toskana-Modul, meist mit Seite 2 des erweiterten Spielplans gespielt.
+    vineyards:
+      title: Weingüter
+      text: |
+        Jeder Spieler wählt eine Farbe und nimmt:
+        - ein **Weingut-Tableau** und drei **Feldkarten** (Werte 5, 6 und 7), die mit der Feldseite nach oben darunter liegen;
+        - seine **Arbeiter**, den **Großen Arbeiter** (die große Spielfigur), **Gebäudemarker**, den **Hahn**, den
+          **Korken** und die **Flasche**.
+
+        Legt euren Korken auf den Anfang der Siegpunktleiste und eure Flasche auf den Anfang der Leiste für
+        laufende Einnahmen. Eure Arbeiter liegen vor euch: Sie kommen von eurer Mama-Karte.
+    action-spaces:
+      title: Aktionsfelder
+      text: >
+        Mit **2 Spielern** ist nur das äußerste linke Feld jeder Aktion offen (kein Bonusfeld). Ein Arbeiter pro Feld.
+    action-spaces-3-4:
+      title: Aktionsfelder
+      text: >
+        Mit **3 oder 4 Spielern** sind das linke und das mittlere Feld jeder Aktion offen. Ein Arbeiter pro Feld.
+    action-spaces-5-6:
+      title: Aktionsfelder
+      text: >
+        Mit **5 oder 6 Spielern** sind alle drei Felder jeder Aktion offen. Ein Arbeiter pro Feld.
+    first-player:
+      title: Startspieler
+      text: >
+        Mischt die Hähne der Mitspielenden und zieht einen: Dieser Spieler nimmt den Startspielermarker.
+    mamas-papas:
+      title: Mamas und Papas
+      text: >
+        Teilt jedem Spieler 1 **Mama**- und 1 **Papa**-Karte aus (Variante: je 2 austeilen, je 1 behalten). Führt
+        zuerst eure Mama aus: Sie gibt euch 2 Arbeiter und die auf ihr abgebildeten Karten. Danach euren Papa: Er
+        gibt euch euren Großen Arbeiter, etwas Lira und die Wahl zwischen einem kostenlosen Gebäude (oder Arbeiter
+        oder SP) und den abgebildeten Lira. Die Papa-Entscheidungen werden im Uhrzeigersinn ab dem Startspieler
+        getroffen. Legt danach Mama- und Papa-Karten ab.
+    solo:
+      title: Solo gegen den Automa
+      text: |
+        - Nutzt nur das äußerste linke Feld jeder Aktion (wie zu zweit).
+        - Legt einen Marker in einer unbenutzten Farbe auf das Feld **20 SP**: Das ist die Punktzahl des Automa. Ihr
+          müsst sie bis zum Ende von Jahr 7 übertreffen.
+        - Legt je 1 Trauben-/Weinmarker auf jede Reihe der Aufwachleiste: Das sind eure **Bonusaktionsmarker**.
+        - Mischt die 24 **Automa-Karten**.
+        - Entfernt die Besucher, die nur gegen andere Spieler wirken (z. B. Swindler, Governor, Queen), oder zieht neu.
+        - Wählt einen Schwierigkeitsgrad (siehe Solo-Regeln): Sehr leicht, Leicht, Normal, Schwer, Sehr schwer, optional Aggressiv.
+score:
+  categories:
+    vp:
+      label: Siegpunktleiste
+      hint: Eure Endposition auf der Siegpunktleiste (sie kann negativ sein, bis -5).
+    influence:
+      label: Einflusskarte
+      hint: "Erweiterter Spielplan: SP jeder Region, in der ihr strikt mehr Sterne habt als jeder andere Spieler."
+  tiebreakRule: >
+    Bei Gleichstand gewinnt der Spieler mit den meisten **Lira**. Besteht weiterhin Gleichstand: der höchste
+    Gesamtwert an **Wein** im Weinkeller, danach der höchste Gesamtwert an **Trauben** auf der Kelter.
+play:
+  turn:
+    spring:
+      title: Frühling – Aufwachleiste
+      text: >
+        Im Uhrzeigersinn ab dem Startspieler stellt jeder seinen Hahn auf eine freie Reihe der Aufwachleiste und
+        erhält den zugehörigen Bonus: 1 nichts, 2 eine Rebe ziehen, 3 eine Weinbestellung ziehen, 4 1 Lira erhalten,
+        5 einen Besucher ziehen, 6 1 SP erhalten, 7 den Aushilfsarbeiter für dieses Jahr nehmen. Das legt die
+        Spielreihenfolge für das ganze Jahr fest.
+    summer:
+      title: Sommer
+      text: >
+        In Aufwachreihenfolge setzt jeder einen Arbeiter auf ein freies Sommerfeld (oder passt), Runde um Runde,
+        bis alle gepasst haben. Die Aktion ist Pflicht, der Bonus eines Bonusfelds optional.
+    automa-summer:
+      title: Automa – Sommer
+      text: >
+        Zieht vor dem Einsetzen eine Automa-Karte: Ihre Sommerarbeiter blockieren diese Felder. Gebt einen
+        Bonusaktionsmarker aus, wenn ihr einen Arbeiter einsetzt, um zusätzlich den Bonus dieser Aktion zu erhalten.
+    fall:
+      title: Herbst
+      text: >
+        Keine Arbeiter: In Aufwachreihenfolge zieht jeder einen Sommer- oder Winterbesucher (mit einem Häuschen einen weiteren).
+    winter:
+      title: Winter
+      text: Wie der Sommer, mit den Winterfeldern und den Arbeitern, die euch noch bleiben.
+    automa-winter:
+      title: Automa – Winter
+      text: "Zieht vor dem Einsetzen eine weitere Automa-Karte: Ihre Winterarbeiter blockieren diese Felder."
+    year-end:
+      title: Jahresende
+      text: |
+        1. Alle Trauben und Weine altern um 1 (max. 9; Wein braucht den passenden Weinkeller).
+        2. Nehmt eure Arbeiter zurück (der Aushilfsarbeiter geht zurück auf die Leiste).
+        3. Erhaltet Lira in Höhe eurer Leiste für laufende Einnahmen.
+        4. Werft auf 7 Handkarten ab.
+        5. Nehmt euren Hahn zurück; der Startspielermarker wandert **gegen den Uhrzeigersinn** weiter.
+
+        Das Spiel endet am Ende des Jahres, in dem jemand 20 SP erreicht hat.
+    tuscany-seasons:
+      title: Erweiterter Spielplan (Toskana)
+      text: >
+        Arbeiter werden in allen vier Jahreszeiten eingesetzt. Wer in eine Jahreszeit passt, erhält den Bonus seiner
+        Aufwachreihe für diese Jahreszeit. Wer aus dem Winter passt, beendet sein Jahr sofort: Danach wählt er seine
+        nächste Aufwachreihe. Das Spiel endet bei 25 SP.
+  actions:
+    gain-lira:
+      title: 1 Lira erhalten
+      tag: Jede Jahreszeit
+      text: "Unbegrenzt viele Arbeiter, kein Bonus."
+    play-summer-visitor:
+      title: Sommerbesucher ausspielen
+      tag: Sommer
+      text: "Bonus: einen zweiten ausspielen."
+    draw-vine:
+      title: Eine Rebe ziehen
+      tag: Sommer
+      text: "Bonus: eine zweite ziehen."
+    give-tour:
+      title: Weinbergführung geben
+      tag: Sommer
+      text: "2 Lira erhalten. Bonus: 1 Lira mehr. Weinprobierstube: +1 SP, wenn ihr einen Wein habt (einmal pro Jahr)."
+    build-structure:
+      title: Ein Gebäude errichten
+      tag: Sommer
+      text: "Zahlt die Kosten. Bonus: 1 Lira erhalten."
+    plant:
+      title: Eine Rebe pflanzen
+      tag: Sommer
+      text: "Kostenlos, wenn ihr das nötige Gebäude besitzt und das Limit des Feldes es erlaubt. Bonus: eine zweite pflanzen."
+    sell:
+      title: Trauben oder ein Feld verkaufen
+      tag: Sommer
+      text: >
+        Verkauft eine oder mehrere Trauben (Wert 1–3: 1 Lira, 4–6: 2, 7–9: 3), oder verkauft ein leeres Feld zu seinem
+        Preis, oder kauft ein verkauftes Feld zurück. Bonus: 1 SP.
+    draw-order:
+      title: Eine Weinbestellung ziehen
+      tag: Winter
+      text: "Bonus: eine zweite ziehen."
+    harvest:
+      title: Ein Feld ernten
+      tag: Winter
+      text: "Alle roten Reben ergeben eine rote Traube, alle weißen Reben eine weiße Traube. Bonus: ein weiteres Feld ernten."
+    train-worker:
+      title: Einen Arbeiter ausbilden
+      tag: Winter
+      text: "Zahlt 4 Lira; im nächsten Jahr einsetzbar. Bonus: 1 Lira erhalten."
+    play-winter-visitor:
+      title: Winterbesucher ausspielen
+      tag: Winter
+      text: "Bonus: einen zweiten ausspielen."
+    make-wine:
+      title: Bis zu 2 Weine keltern
+      tag: Winter
+      text: "Trauben in den Weinkeller. Rosé: rot + weiß (mittlerer Weinkeller). Schaumwein: 2 rot + 1 weiß (großer Weinkeller). Bonus: 1 weiteren."
+    fill-order:
+      title: Eine Weinbestellung erfüllen
+      tag: Winter
+      text: "Legt die geforderten Weine ab, erhaltet die SP und erhöht eure laufenden Einnahmen. Bonus: 1 SP."
+    tuscany-influence:
+      title: Einfluss platzieren oder versetzen
+      tag: Toskana · Frühling
+      text: "Platziert einen Stern auf einer Region und erhaltet ihren Bonus (oder versetzt einen, sobald alle 6 platziert sind). Bonus: einen weiteren."
+    tuscany-trade:
+      title: Handeln
+      tag: Toskana · Sommer
+      text: "Tauscht eines von: 3 Lira, 1 SP, 2 Karten, eine Traube vom Wert 1 gegen ein anderes. Bonus: erneut handeln."
+    tuscany-flip:
+      title: Ein Grundstück umdrehen
+      tag: Toskana · Sommer
+      text: "Verkauft ein leeres Feld für seine Lira oder zahlt, um es zurückzukaufen. Bonus: 1 SP (Seite 2: oder eine Gebäudekarte)."
+    tuscany-sell-wine:
+      title: Einen Wein verkaufen
+      tag: Toskana · Winter
+      text: "Legt einen Weinmarker ab und erhaltet SP je nach Art. Bonus: eine Gebäudekarte oder eine Einflussplatzierung."

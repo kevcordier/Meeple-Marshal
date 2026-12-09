@@ -1,0 +1,106 @@
+pools:
+  tuscany-board-choice:
+    - { id: base-board, name: Base board, expansion: viticulture-tuscany-essential-edition-2016 }
+    - id: tuscany-board
+      name: Extended board
+      expansion: viticulture-tuscany-essential-edition-2016
+      description: "Four seasons of worker placement, new actions (trade, flip a field, sell wine) and the influence map of Tuscany. Game to 25 VP."
+  special-workers-choice:
+    - { id: no-special-workers, name: Without special workers, expansion: viticulture-tuscany-essential-edition-2016 }
+    - id: special-workers
+      name: Special workers
+      expansion: viticulture-tuscany-essential-edition-2016
+      description: "Two special worker types per game, each with its own power, that players may train."
+  structures-choice:
+    - { id: no-structures, name: Without structure cards, expansion: viticulture-tuscany-essential-edition-2016 }
+    - id: structures
+      name: Structure cards
+      expansion: viticulture-tuscany-essential-edition-2016
+      description: "36 orange structure cards built on a construction mat or on an empty field: new actions, bonuses and income."
+
+steps:
+  - id: board
+    title: Board and decks
+    text: >
+      Place the board in the middle of the table. Shuffle the four small decks separately (vines, summer visitors,
+      wine orders, winter visitors) and put each on its space of the board. Lira coins and grape/wine tokens are
+      unlimited: use substitutes if you run out.
+
+  - id: rhine-valley
+    title: Visitors from the Rhine Valley
+    text: >
+      Replace **both** base visitor decks with the 40 summer and 40 winter Rhine Valley visitors. Do not mix them
+      with other visitor cards. Without Tuscany, set aside the 4 Rhine Valley visitors marked for Tuscany.
+    when: { expansion: viticulture-visit-from-the-rhine-valley-2018 }
+
+  - id: tuscany-board-choice
+    title: Extended board (Tuscany)
+    text: The Tuscany extended board replaces the base board. It can be combined with the other Tuscany modules.
+    choose: { pool: tuscany-board-choice, count: 1 }
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+
+  - id: special-workers-choice
+    title: Special workers (Tuscany)
+    text: Optional Tuscany module, playable with either board.
+    choose: { pool: special-workers-choice, count: 1 }
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+
+  - id: structures-choice
+    title: Structure cards (Tuscany)
+    text: Optional Tuscany module, usually played with side 2 of the extended board.
+    choose: { pool: structures-choice, count: 1 }
+    when: { expansion: viticulture-tuscany-essential-edition-2016 }
+
+  - id: vineyards
+    title: Vineyards
+    text: |
+      Each player picks a colour and takes:
+      - a **vineyard mat** and three **field cards** (values 5, 6 and 7) laid field side up below it;
+      - their **workers**, **grande worker** (the big meeple), **structure tokens**, **rooster**, **cork** and
+        **bottle** tokens.
+
+      Put your cork on the start of the victory point track and your bottle on the start of the residual payment
+      track. Keep your workers in front of you: they come from your mama card.
+
+  - id: action-spaces
+    title: Action spaces
+    text: >
+      With **2 players**, only the leftmost space of each action is open (no bonus space). One worker per space.
+    when: { players: { min: 2, max: 2 } }
+
+  - id: action-spaces-3-4
+    title: Action spaces
+    text: >
+      With **3 or 4 players**, the left and middle spaces of each action are open. One worker per space.
+    when: { players: { min: 3, max: 4 } }
+
+  - id: action-spaces-5-6
+    title: Action spaces
+    text: >
+      With **5 or 6 players**, all three spaces of each action are open. One worker per space.
+    when: { players: { min: 5 } }
+
+  - id: first-player
+    title: First player
+    text: >
+      Shuffle the roosters of the players in the game and draw one: that player takes the first-player token.
+
+  - id: mamas-papas
+    title: Mamas and papas
+    text: >
+      Deal each player 1 **mama** and 1 **papa** card (variant: deal 2 of each, keep 1 of each). Resolve your mama
+      first: she gives you 2 workers and the cards shown on her. Then your papa: he gives you your grande worker, some
+      lira, and a choice between a free structure (or worker, or VP) and the lira shown. Papa choices are made
+      clockwise from the first player. Then discard mama and papa cards.
+
+  - id: solo
+    title: Solo against the Automa
+    text: |
+      - Use only the leftmost space of each action (as at 2 players).
+      - Put a marker of an unused colour on the **20 VP** space: it is the Automa's score. You must beat it by the
+        end of year 7.
+      - Put 1 grape/wine token on each row of the wake-up chart: these are your **bonus action tokens**.
+      - Shuffle the 24 **Automa cards**.
+      - Remove the visitors that only work against other players (e.g. Swindler, Governor, Queen), or redraw them.
+      - Pick a difficulty (see the solo rules): Very easy, Easy, Normal, Hard, Very hard, optionally Aggressive.
+    when: { players: { max: 1 } }

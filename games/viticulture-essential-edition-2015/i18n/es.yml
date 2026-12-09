@@ -1,0 +1,203 @@
+name: Viticulture Edición Esencial
+description: >
+  Dirige un viñedo toscano heredado: planta vides, vendimia uvas, elabora vino y completa pedidos, temporada tras
+  temporada, con trabajadores colocados según un orden de despertar bien elegido y visitantes que doblan las
+  reglas. El primero en llegar a 20 puntos de victoria pone fin a la partida. De Jamey Stegmaier y Alan Stone,
+  publicado por Stonemaier Games en 2015.
+expansions:
+  viticulture-tuscany-essential-edition-2016: "Viticulture: Toscana Edición Esencial"
+  viticulture-visit-from-the-rhine-valley-2018: "Viticulture: Visita del Valle del Rin"
+setup:
+  pools:
+    tuscany-board-choice:
+      base-board: { name: Tablero base }
+      tuscany-board:
+        name: Tablero ampliado
+        description: "Cuatro estaciones de colocación de trabajadores, nuevas acciones (comerciar, voltear un campo, vender vino) y el mapa de influencia de la Toscana. Partida a 25 PV."
+    special-workers-choice:
+      no-special-workers: { name: Sin trabajadores especiales }
+      special-workers:
+        name: Trabajadores especiales
+        description: "Dos tipos de trabajador especial por partida, cada uno con su poder, que los jugadores pueden contratar."
+    structures-choice:
+      no-structures: { name: Sin cartas de estructura }
+      structures:
+        name: Cartas de estructura
+        description: "36 cartas de estructura naranjas que se construyen en un tablero de construcción o en un campo vacío: nuevas acciones, bonificaciones e ingresos."
+  steps:
+    board:
+      title: Tablero y mazos
+      text: >
+        Coloca el tablero en el centro de la mesa. Baraja por separado los cuatro mazos pequeños (vides, visitantes
+        de verano, pedidos de vino y visitantes de invierno) y deja cada uno en su espacio del tablero. Las monedas
+        de liras y las fichas de uva/vino son ilimitadas: usa sustitutos si se acaban.
+    rhine-valley:
+      title: Visitantes del Valle del Rin
+      text: >
+        Sustituye **los dos** mazos de visitantes base por los 40 visitantes de verano y los 40 de invierno del
+        Valle del Rin. No los mezcles con otras cartas de visitante. Sin Toscana, aparta los 4 visitantes del Valle
+        del Rin marcados para Toscana.
+    tuscany-board-choice:
+      title: Tablero ampliado (Toscana)
+      text: El tablero ampliado de Toscana sustituye al tablero base. Se puede combinar con los demás módulos de Toscana.
+    special-workers-choice:
+      title: Trabajadores especiales (Toscana)
+      text: Módulo opcional de Toscana, jugable con cualquiera de los dos tableros.
+    structures-choice:
+      title: Cartas de estructura (Toscana)
+      text: Módulo opcional de Toscana, que se suele jugar con la cara 2 del tablero ampliado.
+    vineyards:
+      title: Viñedos
+      text: |
+        Cada jugador elige un color y toma:
+        - un **tablero de viñedo** y tres **cartas de campo** (valores 5, 6 y 7) colocadas con la cara de campo
+          hacia arriba debajo de él;
+        - sus **trabajadores**, su **trabajador grande** (el meeple grande), sus **fichas de estructura**, su
+          **gallo**, su ficha de **corcho** y su ficha de **botella**.
+
+        Coloca tu corcho al inicio del marcador de puntos de victoria y tu botella al inicio del marcador de pago
+        residual. Ten tus trabajadores delante de ti: los da tu carta de mamá.
+    action-spaces:
+      title: Espacios de acción
+      text: >
+        Con **2 jugadores**, solo está abierto el espacio situado más a la izquierda de cada acción (sin espacio de
+        bonificación). Un trabajador por espacio.
+    action-spaces-3-4:
+      title: Espacios de acción
+      text: >
+        Con **3 o 4 jugadores**, están abiertos los espacios izquierdo y central de cada acción. Un trabajador por
+        espacio.
+    action-spaces-5-6:
+      title: Espacios de acción
+      text: >
+        Con **5 o 6 jugadores**, están abiertos los tres espacios de cada acción. Un trabajador por espacio.
+    first-player:
+      title: Jugador inicial
+      text: >
+        Baraja los gallos de los jugadores de la partida y roba uno: ese jugador toma la ficha de jugador inicial.
+    mamas-papas:
+      title: Mamás y papás
+      text: >
+        Reparte a cada jugador 1 carta de **mamá** y 1 de **papá** (variante: reparte 2 de cada una y conserva 1 de
+        cada). Resuelve primero tu mamá: te da 2 trabajadores y las cartas indicadas en ella. Después tu papá: te da
+        tu trabajador grande, algunas liras y una elección entre una estructura gratis (o un trabajador, o PV) y las
+        liras indicadas. Las elecciones de papá se hacen en sentido horario a partir del jugador inicial. Después,
+        descarta las cartas de mamá y papá.
+    solo:
+      title: En solitario contra el Autómata
+      text: |
+        - Usa solo el espacio situado más a la izquierda de cada acción (como con 2 jugadores).
+        - Coloca un marcador de un color no usado en el espacio de **20 PV**: es la puntuación del Autómata. Debes
+          superarla antes del final del año 7.
+        - Pon 1 ficha de uva/vino en cada fila de la tabla de despertar: son tus **fichas de acción extra**.
+        - Baraja las 24 **cartas de Autómata**.
+        - Retira los visitantes que solo funcionan contra otros jugadores (p. ej., Swindler, Governor, Queen) o
+          vuelve a robar.
+        - Elige una dificultad (consulta las reglas en solitario): Muy fácil, Fácil, Normal, Difícil, Muy difícil y,
+          opcionalmente, Agresivo.
+score:
+  categories:
+    vp:
+      label: Marcador de puntos de victoria
+      hint: Tu posición final en el marcador de PV (puede ser negativa, hasta -5).
+    influence:
+      label: Mapa de influencia
+      hint: "Tablero ampliado: PV de cada región en la que tienes estrictamente más estrellas que cualquier otro jugador."
+  tiebreakRule: >
+    En caso de empate, gana el jugador con más **liras**. Si persiste el empate: el mayor valor total de **vino**
+    en la bodega y, después, el mayor valor total de **uvas** en el lagar.
+play:
+  turn:
+    spring:
+      title: Primavera – tabla de despertar
+      text: >
+        En sentido horario desde el jugador inicial, cada jugador coloca su gallo en una fila libre de la tabla de
+        despertar y toma su bonificación: 1 nada, 2 roba una vid, 3 roba un pedido de vino, 4 gana 1 lira, 5 roba un
+        visitante, 6 gana 1 PV, 7 toma el trabajador temporal del año. Esto fija el orden de turno de todo el año.
+    summer:
+      title: Verano
+      text: >
+        Por orden de despertar, coloca un trabajador en un espacio de verano libre (o pasa), ronda tras ronda hasta
+        que todos hayan pasado. La acción es obligatoria; la bonificación de un espacio de bonificación es opcional.
+    automa-summer:
+      title: Autómata – verano
+      text: >
+        Antes de colocar, roba una carta de Autómata: sus trabajadores de verano bloquean esos espacios. Gasta una
+        ficha de acción extra al colocar un trabajador para ganar también la bonificación de esa acción.
+    fall:
+      title: Otoño
+      text: >
+        Sin trabajadores: por orden de despertar, cada jugador roba un visitante de verano o de invierno (con una
+        casita, uno más).
+    winter:
+      title: Invierno
+      text: Igual que en verano, con los espacios de invierno y los trabajadores que te queden.
+    automa-winter:
+      title: Autómata – invierno
+      text: "Antes de colocar, roba otra carta de Autómata: sus trabajadores de invierno bloquean esos espacios."
+    year-end:
+      title: Fin del año
+      text: |
+        1. Envejece 1 cada uva y cada vino (máx. 9; el vino necesita la bodega correspondiente).
+        2. Recupera tus trabajadores (el trabajador temporal vuelve a la tabla).
+        3. Cobra liras igual a tu marcador de pago residual.
+        4. Descarta hasta quedarte con 7 cartas en la mano.
+        5. Recupera tu gallo; la ficha de jugador inicial pasa en sentido **antihorario**.
+
+        La partida termina al final del año en que alguien alcance 20 PV.
+    tuscany-seasons:
+      title: Tablero ampliado (Toscana)
+      text: >
+        Se colocan trabajadores en las cuatro estaciones. Pasar a una estación da la bonificación de tu fila de
+        despertar para esa estación. Pasar fuera del invierno termina tu año de inmediato: entonces eliges tu próxima
+        fila de despertar. La partida termina a los 25 PV.
+  actions:
+    gain-lira: { title: Gana 1 lira, tag: Cualquier estación, text: "Trabajadores ilimitados, sin bonificación." }
+    play-summer-visitor: { title: Juega un visitante de verano, tag: Verano, text: "Bonificación: juega un segundo." }
+    draw-vine: { title: Roba una vid, tag: Verano, text: "Bonificación: roba una segunda." }
+    give-tour:
+      title: Ofrece una visita al viñedo
+      tag: Verano
+      text: "Gana 2 liras. Bonificación: 1 lira más. Sala de catas: +1 PV si tienes un vino (una vez al año)."
+    build-structure: { title: Construye una estructura, tag: Verano, text: "Paga su coste. Bonificación: gana 1 lira." }
+    plant:
+      title: Planta una vid
+      tag: Verano
+      text: "Gratis, si tienes la estructura necesaria y el límite del campo lo permite. Bonificación: planta una segunda."
+    sell:
+      title: Vende uvas o un campo
+      tag: Verano
+      text: >
+        Vende una o más uvas (valor 1–3: 1 lira, 4–6: 2, 7–9: 3), o vende un campo vacío por su precio, o recompra
+        un campo vendido. Bonificación: 1 PV.
+    draw-order: { title: Roba un pedido de vino, tag: Invierno, text: "Bonificación: roba un segundo." }
+    harvest:
+      title: Vendimia un campo
+      tag: Invierno
+      text: "Todas las vides tintas dan una uva tinta, todas las blancas una uva blanca. Bonificación: vendimia otro campo."
+    train-worker: { title: Contrata un trabajador, tag: Invierno, text: "Paga 4 liras; utilizable el año siguiente. Bonificación: gana 1 lira." }
+    play-winter-visitor: { title: Juega un visitante de invierno, tag: Invierno, text: "Bonificación: juega un segundo." }
+    make-wine:
+      title: Elabora hasta 2 vinos
+      tag: Invierno
+      text: "Uvas a la bodega. Rosado: tinta + blanca (bodega mediana). Espumoso: 2 tintas + 1 blanca (bodega grande). Bonificación: 1 más."
+    fill-order:
+      title: Completa un pedido de vino
+      tag: Invierno
+      text: "Descarta los vinos indicados, anota los PV y sube tu pago residual. Bonificación: 1 PV."
+    tuscany-influence:
+      title: Coloca o mueve influencia
+      tag: Toscana · Primavera
+      text: "Coloca una estrella en una región y gana su bonificación (o mueve una cuando las 6 estén colocadas). Bonificación: una más."
+    tuscany-trade:
+      title: Comerciar
+      tag: Toscana · Verano
+      text: "Cambia una de estas cosas: 3 liras, 1 PV, 2 cartas, una uva de valor 1, por otra. Bonificación: comercia de nuevo."
+    tuscany-flip:
+      title: Voltear una propiedad
+      tag: Toscana · Verano
+      text: "Vende un campo vacío por sus liras, o paga para recomprarlo. Bonificación: 1 PV (cara 2: o una carta de estructura)."
+    tuscany-sell-wine:
+      title: Vender un vino
+      tag: Toscana · Invierno
+      text: "Descarta una ficha de vino y gana PV según su tipo. Bonificación: una carta de estructura o una colocación de influencia."

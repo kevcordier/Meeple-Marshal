@@ -1,0 +1,24 @@
+# Tuscany Essential Edition: extended board module.
+steps:
+  - id: extended-board
+    title: Extended board
+    text: >
+      Replace the base board with the Tuscany extended board: **side 1**, or **side 2** when you also play with
+      structure cards. It has four worker seasons (spring, summer, fall, winter) and the map of Tuscany.
+  - id: influence
+    title: Influence stars
+    text: Each player also takes the **6 influence stars** of their colour.
+    after: vineyards
+  - id: first-year
+    title: First year
+    text: >
+      The first player picks a wake-up row first, then the others clockwise. In the first year nobody may pick
+      row 1, and the initial placement gives no bonus.
+    after: first-player
+  - id: automa-map
+    title: Automa on the map
+    text: >
+      Place the Automa's influence stars: 1 in each region worth 1 VP and 2 in each region worth 2 VP. The Automa
+      starts on **25 VP** instead of 20 and scores the map at the end like a player.
+    after: solo
+    when: { players: { max: 1 } }

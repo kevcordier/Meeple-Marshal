@@ -1,0 +1,20 @@
+steps:
+  extended-board:
+    title: Plateau étendu
+    text: >
+      Remplacez le plateau de base par le plateau étendu de la Toscane : **face 1**, ou **face 2** si vous jouez aussi
+      avec les cartes structure. Il compte quatre saisons de placement d'ouvriers (printemps, été, automne, hiver) et
+      la carte de la Toscane.
+  influence:
+    title: Étoiles d'influence
+    text: Chaque joueur prend aussi les **6 étoiles d'influence** de sa couleur.
+  first-year:
+    title: Première année
+    text: >
+      Le premier joueur choisit d'abord sa ligne du réveil, puis les autres dans le sens horaire. La première année,
+      personne ne peut choisir la ligne 1, et le placement initial ne donne aucun bonus.
+  automa-map:
+    title: L'Automa sur la carte
+    text: >
+      Placez les étoiles d'influence de l'Automa : 1 dans chaque région valant 1 PV et 2 dans chaque région valant
+      2 PV. L'Automa commence à **25 PV** au lieu de 20 et marque la carte en fin de partie comme un joueur.

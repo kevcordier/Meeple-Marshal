@@ -1,0 +1,8 @@
+steps:
+  special-workers:
+    title: Ouvriers spéciaux
+    text: |
+      Mélangez les 11 cartes d'ouvrier spécial et révélez-en **2** : ce sont les ouvriers spéciaux que chacun peut
+      former pendant cette partie. Placez les meeples gris correspondants à côté du plateau.
+      - À 2 joueurs, écartez l'Innkeeper (repiochez).
+      - En solo, écartez le Chef, l'Innkeeper, le Merchant et le Soldato.

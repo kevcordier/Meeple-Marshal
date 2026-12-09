@@ -1,0 +1,23 @@
+name: Viticulture Essential Edition
+lang: en
+bggId: 183394
+players: { min: 1, max: 6 }
+duration: { min: 45, max: 90 }
+age: 13
+solo: true
+complexity: medium
+melodiceUrl: https://melodice.org/playlist/viticulture-essential-edition-2015/
+website: https://stonemaiergames.com/games/viticulture/
+description: >
+  Run an inherited Tuscan vineyard: plant vines, harvest grapes, make wine and fill orders, season after season,
+  with workers placed in a carefully chosen wake-up order and visitors who bend the rules. First to 20 victory
+  points ends the game. By Jamey Stegmaier and Alan Stone, published by Stonemaier Games in 2015.
+released: 2015
+designers: [Jamey Stegmaier, Alan Stone]
+artists: [Jacqui Davis, David Montgomery, Beth Sobel]
+publishers: [Stonemaier Games]
+tags: [worker-placement, economic, hand-management, resource-management, strategy, solo]
+relations: []
+expansions:
+  - { slug: viticulture-tuscany-essential-edition-2016, name: "Viticulture: Tuscany Essential Edition", bggId: 202174 }
+  - { slug: viticulture-visit-from-the-rhine-valley-2018, name: "Viticulture: Visit from the Rhine Valley", bggId: 248929 }

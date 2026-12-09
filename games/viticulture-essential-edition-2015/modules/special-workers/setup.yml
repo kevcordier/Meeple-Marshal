@@ -1,0 +1,10 @@
+# Tuscany Essential Edition: special workers module.
+steps:
+  - id: special-workers
+    title: Special workers
+    text: |
+      Shuffle the 11 special worker cards and reveal **2**: these are the special workers anyone may train this
+      game. Put the matching grey meeples next to the board.
+      - With 2 players, leave out the Innkeeper (redraw it).
+      - Solo, leave out the Chef, Innkeeper, Merchant and Soldato.
+    after: first-player

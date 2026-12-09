@@ -1,0 +1,20 @@
+steps:
+  extended-board:
+    title: Erweiterter Spielplan
+    text: >
+      Ersetzt den Grundspielplan durch den erweiterten Spielplan der Toskana: **Seite 1**, oder **Seite 2**, wenn
+      ihr auch mit Gebäudekarten spielt. Er hat vier Arbeiter-Jahreszeiten (Frühling, Sommer, Herbst, Winter) und
+      die Karte der Toskana.
+  influence:
+    title: Einflusssterne
+    text: Jeder Spieler nimmt außerdem die **6 Einflusssterne** seiner Farbe.
+  first-year:
+    title: Erstes Jahr
+    text: >
+      Der Startspieler wählt zuerst eine Aufwachreihe, dann die anderen im Uhrzeigersinn. Im ersten Jahr darf
+      niemand Reihe 1 wählen, und die erste Platzierung gibt keinen Bonus.
+  automa-map:
+    title: Automa auf der Karte
+    text: >
+      Platziert die Einflusssterne des Automa: 1 in jeder Region, die 1 SP wert ist, und 2 in jeder Region, die 2 SP
+      wert ist. Der Automa startet bei **25 SP** statt 20 und wertet die Karte am Ende wie ein Spieler.
