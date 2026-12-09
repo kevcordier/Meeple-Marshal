@@ -375,3 +375,13 @@
   `pkill -f "node apps/api/dist/main"` make them kill and answer for each other (see also BLK-045).
 - Skill updated: `.claude/skills/add-game/SKILL.md` step 5 now picks a random port (4000–4999), checks it is free and
   stops the server with `kill $(lsof -ti tcp:<port> -sTCP:LISTEN)`.
+
+### LRN-049 — Whole-table reads: cache once, index links ([BLK-057](BLOCKERS.md))
+- Fix: `DrizzleLibraryStore` keeps the `listBggGames` / `listCatalogGames` promises (shared by concurrent requests,
+  a failed read is dropped) and clears them after every write to the game rows or their expansion links
+  (`upsertGames`, `linkExpansions`, `detachCatalog`, `deleteOrphanExpansions`). `hydrate` groups the tag, mechanic,
+  category, family, text and expansion rows by id (`groupBy`) instead of a `filter` per game. Same JSON as before,
+  checked on the local database.
+- Lesson: a request that reads a whole table must not rebuild it per request on a 512 MiB, single-instance Cloud Run
+  service; an OOM there is a full outage (503) until the restart. Watch `heap out of memory` in the API logs.
+  Writes made outside the API process (`pnpm db:seed`) are seen after the next API restart only.

@@ -532,3 +532,15 @@
 - Symptom: during /add-game (Resident Evil 2), the background `node apps/api/dist/main` on port 3999 exited with code
   144 twice: a concurrent session validating another game ran `pkill -f "node apps/api/dist/main"`, which kills every
   validation API on the machine, and its own server then answered on 3999.
+
+### BLK-057 — Production API out of memory: 503 on every page
+- Date: 2026-12-09
+- Domain: Library (API) / deployment
+- Status: resolved in code, not deployed yet ([LRN-049](LEARNINGS.md))
+- Symptom: `ubc-api` (Cloud Run, 512 MiB, max 1 instance) crashes with `JavaScript heap out of memory` (heap ~251 MB);
+  while the only instance restarts, Cloud Run answers 503 (relayed by the web). 13 crashes on `ubc-api-00023-trd`
+  (v0.9.0) between 16:09 and 16:47 UTC, already 2 on `00022` (v0.8.0): v0.9.0 has no code change, only more data.
+- Cause: `GET /api/games` and `GET /api/bgg/items` (home page) rebuild on every request the whole shared `games`
+  table with its tags, mechanics, categories, families, translations and expansions (`DrizzleLibraryStore.hydrate`),
+  matching them with `filter` per row (quadratic CPU, 4–20 s answers). A few concurrent requests hold several full
+  copies in the heap.

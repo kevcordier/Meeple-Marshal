@@ -127,6 +127,18 @@ const NO_CATALOG = {
   publishers: null,
 };
 
+/** Rows grouped by a key, so each game finds its links in O(1) (a `filter` per game is quadratic on the whole table) */
+export function groupBy<T, K>(rows: T[], key: (row: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const row of rows) {
+    const k = key(row);
+    const group = groups.get(k);
+    if (group) group.push(row);
+    else groups.set(k, [row]);
+  }
+  return groups;
+}
+
 /** `games_relations` links of type `expansion`: `game_id` is the expansion, `related_id` its base game */
 const isExpansion = eq(gamesRelations.type, 'expansion');
 /** The other links: relations between games (sequel, re-edition, standalone) */
@@ -136,6 +148,8 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
   readonly persistent = true;
   private readonly client: postgres.Sql;
   private readonly db;
+  /** Cached `listBggGames` / `listCatalogGames`, cleared by every write to the rows or their expansion links */
+  private readonly lists = new Map<'bgg' | 'catalog', Promise<GameRecord[]>>();
 
   constructor(url: string) {
     super();
@@ -206,17 +220,40 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
     return this.hydrate(rows);
   }
 
-  async listBggGames(): Promise<GameRecord[]> {
+  listBggGames(): Promise<GameRecord[]> {
+    return this.cached('bgg', () => this.loadBggGames());
+  }
+
+  listCatalogGames(): Promise<GameRecord[]> {
+    return this.cached('catalog', async () =>
+      // `lang` is set on catalogue rows only
+      this.hydrate(await this.db.select().from(games).where(isNotNull(games.lang))),
+    );
+  }
+
+  /**
+   * The two whole-table lists (home page) are read once and shared until a write: rebuilding them on every request
+   * kept several copies of the table in the heap and crashed the API (BLK-057). Callers must not mutate them.
+   */
+  private cached(key: 'bgg' | 'catalog', load: () => Promise<GameRecord[]>): Promise<GameRecord[]> {
+    let list = this.lists.get(key);
+    if (!list) {
+      list = load();
+      this.lists.set(key, list);
+      // A failed read is not kept: the next request tries again
+      list.catch(() => {
+        if (this.lists.get(key) === list) this.lists.delete(key);
+      });
+    }
+    return list;
+  }
+
+  private async loadBggGames(): Promise<GameRecord[]> {
     const rows = await this.db
       .select()
       .from(games)
       .where(and(eq(games.kind, 'game'), isNotNull(games.bggId), isNull(games.lang)));
     return this.hydrate(rows);
-  }
-
-  async listCatalogGames(): Promise<GameRecord[]> {
-    // `lang` is set on catalogue rows only
-    return this.hydrate(await this.db.select().from(games).where(isNotNull(games.lang)));
   }
 
   /** Adds the tags, mechanics, BGG categories and families, translations and expansions of the rows */
@@ -257,14 +294,23 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
         : []
       ).map((e) => [e.id!, e]),
     );
-    const linksOf = (list: { itemId: number; id: number; name: string }[], itemId: number): BggLink[] =>
-      list.filter((l) => l.itemId === itemId).map(({ id, name }) => ({ id, name }));
+    const byItem = <T extends { itemId: number }>(list: T[]) => groupBy(list, (l) => l.itemId);
+    const [tagsBy, mechanicsBy, categoriesBy, familiesBy, textsBy] = [
+      byItem(tagRows),
+      byItem(mechanicRows),
+      byItem(categoryRows),
+      byItem(familyRows),
+      byItem(textRows),
+    ];
+    const linksBy = groupBy(linkRows, (l) => l.gameId);
+    const linksOf = (groups: Map<number, { id: number; name: string }[]>, itemId: number): BggLink[] =>
+      (groups.get(itemId) ?? []).map(({ id, name }) => ({ id, name }));
     const expansionsOf = (gameId: number) =>
-      linkRows
-        .filter((l) => l.gameId === gameId && !!expansions.get(l.expansionId)?.slug)
+      (linksBy.get(gameId) ?? [])
+        .filter((l) => !!expansions.get(l.expansionId)?.slug)
         .map((l) => expansionRecord(expansions.get(l.expansionId)!));
     return rows.map((r): GameRecord => {
-      const texts = textRows.filter((t) => t.itemId === r.id);
+      const texts = textsBy.get(r.id) ?? [];
       // `lang` is set on catalogue rows only (`slug` is also set on BGG rows)
       const catalog: CatalogData | undefined =
         r.slug && r.lang
@@ -314,9 +360,9 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
         weight: nullable(r.weight),
         rank: nullable(r.bggRank),
         thumbnail: nullable(r.thumbnail),
-        bgg: toBggDetails(r, !!catalog, linksOf(categoryRows, r.id), linksOf(familyRows, r.id)),
-        tags: tagRows.filter((t) => t.itemId === r.id).map((t) => t.tagId),
-        mechanics: linksOf(mechanicRows, r.id),
+        bgg: toBggDetails(r, !!catalog, linksOf(categoriesBy, r.id), linksOf(familiesBy, r.id)),
+        tags: (tagsBy.get(r.id) ?? []).map((t) => t.tagId),
+        mechanics: linksOf(mechanicsBy, r.id),
         catalog,
         ...(names && { names }),
         ...(ownExpansions.length > 0 && { expansions: ownExpansions }),
@@ -326,7 +372,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
 
   async upsertGames(records: GameRecord[]): Promise<GameRecord[]> {
     if (!records.length) return [];
-    return this.db.transaction(async (tx) => {
+    const written = await this.db.transaction(async (tx) => {
       const saved: GameRecord[] = [];
       for (const r of records) {
         const row = toRow(r);
@@ -409,6 +455,8 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
       if (links.length) await tx.insert(gamesRelations).values(links).onConflictDoNothing();
       return saved;
     });
+    this.lists.clear();
+    return written;
   }
 
   async linkExpansions(links: ExpansionLink[]) {
@@ -431,6 +479,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
       });
       await tx.insert(gamesRelations).values(values).onConflictDoNothing();
     });
+    this.lists.clear();
   }
 
   async findRelations(id: number): Promise<RelationRecord[]> {
@@ -520,6 +569,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
         await tx.delete(gamesRelations).where(and(isExpansion, inArray(gamesRelations.relatedId, ids)));
       }
     });
+    this.lists.clear();
   }
 
   async deleteOrphanExpansions() {
@@ -533,5 +583,6 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
           notExists(this.db.select().from(gamesRelations).where(and(isExpansion, eq(gamesRelations.gameId, games.id)))),
         ),
       );
+    this.lists.clear();
   }
 }
