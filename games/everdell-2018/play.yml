@@ -1,0 +1,85 @@
+# No rounds: each player moves through the seasons at their own pace.
+rotateFirstPlayer: false
+
+turn:
+  - id: turn
+    title: Your turn
+    text: >
+      Take **one** action: place a worker, play a card, or prepare for the next season (only once all your
+      workers are placed). When you cannot or do not want to act any more, pass: your game is over.
+  - id: seasons
+    title: Seasons
+    text: >
+      Prepare for Season brings back all your workers, then: **spring** +1 worker and your green Production cards
+      activate; **summer** +1 worker and draw 2 cards from the Meadow; **autumn** +2 workers and your green
+      Production cards activate. Autumn is the last season.
+  - id: explore
+    title: Explore (Spirecrest)
+    text: >
+      Right after each Prepare for Season: chart a map tile into your Expedition, discover 1 of the 3 top cards of
+      the area's Discovery deck (free, then 1, then 2), and move your Traveler to the next area, revealing its
+      Weather.
+    when: { expansion: everdell-spirecrest-2020 }
+  - id: rugwort
+    title: Rugwort
+    text: >
+      After every card you add to your city, Rugwort plays the Meadow card shown by his roll (refill the Meadow
+      first if you played from it). He prepares for each season right after you do.
+    when: { players: { max: 1 } }
+
+actions:
+  - id: place-worker
+    title: Place a worker
+    tag: Action
+    text: >
+      Put a worker on a free location and take its reward at once: a basic or Forest location, a Destination card
+      (an opponent's open one pays them 1 point), the Haven, the Journey (autumn only) or an Event whose
+      requirements you meet.
+  - id: play-card
+    title: Play a card
+    tag: Action
+    text: >
+      Pay its cost from your hand or the Meadow, or play a Critter for free by occupying its matching
+      Construction. Your city holds 15 cards.
+  - id: prepare
+    title: Prepare for Season
+    tag: Action
+    text: Only once all your workers are placed. Bring them all back and gain the next season's bonus.
+  - id: ambassador
+    title: Send your Ambassador
+    tag: Pearlbrook
+    text: >
+      Visit a River Destination whose requirement you meet (first visitor takes its pearl) or the Shoal: pay
+      2 resources and discard 2 cards for 1 pearl.
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: adornment
+    title: Play an Adornment
+    tag: Pearlbrook
+    text: Pay 1 pearl to play one of your Adornments; at most one per turn.
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: wonder
+    title: Build a Wonder
+    tag: Pearlbrook
+    text: Place a worker on a Wonder, pay its resources and pearls and discard its cards. No ability can help.
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: market
+    title: Visit the Market
+    tag: Bellfaire
+    text: >
+      Gain the goods of a token (it turns to its *trade* side), or pay a *trade* token's cost for 3 points and
+      2 resources of your choice. Only 1 of your workers at a time.
+    when: { expansion: everdell-bellfaire-2019 }
+  - id: reserve
+    title: Reserve a card
+    tag: Newleaf
+    text: >
+      Take a Meadow or Station card under your Reservation token. You can play it later for 1 resource less, once
+      per season.
+    when: { expansion: everdell-newleaf-2022 }
+  - id: ticket
+    title: Use your Ticket
+    tag: Newleaf
+    text: >
+      Flip your Outbound Ticket to move one of your placed workers to a new location and use it. After preparing
+      for summer, discard the Inbound side for a second move.
+    when: { expansion: everdell-newleaf-2022 }

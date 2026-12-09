@@ -1,0 +1,347 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: Everdell
+description: >
+  Les bestioles de la vallée d'Everdell bâtissent une cité de 15 cartes au fil de quatre saisons. Placez vos
+  ouvriers pour récolter brindilles, résine, cailloux et baies, jouez des constructions et des bestioles qui
+  s'enchaînent, et célébrez des événements pour marquer le plus de points. Créé par James A. Wilson, édité par
+  Starling Games en 2018 (version française chez Matagot).
+expansions:
+  everdell-pearlbrook-2019: "Everdell : Pearlbrook"
+  everdell-spirecrest-2020: "Everdell : Spirecrest"
+  everdell-bellfaire-2019: "Everdell : Bellfaire"
+  everdell-newleaf-2022: "Everdell : Newleaf"
+  everdell-mistwood-2022: "Everdell : Mistwood"
+
+setup:
+  pools:
+    player-powers-module:
+      no-player-powers: { name: Sans pouvoirs de joueur }
+      player-powers: { name: Avec pouvoirs de joueur, description: "Chaque joueur garde 1 des 2 cartes Pouvoir de joueur qui lui ont été distribuées." }
+    station-module:
+      no-station: { name: "Sans la Gare de Newleaf", description: "Cartes Newleaf uniquement (jetons occupés dorés), sans plateau Gare." }
+      station: { name: "Avec la Gare de Newleaf", description: "Plateau Gare, Visiteurs, tuiles Wagon et la Butte." }
+    nightweave-module:
+      no-nightweave: { name: "Sans l'Antre de Nightweave" }
+      nightweave: { name: "L'Antre de Nightweave (1-2 joueurs)", description: "Affrontez Nightweave, une rivale scriptée, à la place de Rugwort." }
+    powers:
+      axolotls: { name: Axolotls }
+      cardinals: { name: Cardinaux }
+      foxes: { name: Renards }
+      hedgehogs: { name: Hérissons }
+      lizards: { name: Lézards }
+      mice: { name: Souris }
+      moles: { name: Taupes }
+      otters: { name: Loutres }
+      owls: { name: Hiboux }
+      platypuses: { name: Ornithorynques }
+      rats: { name: Rats, description: "Interdit en solo : piochez une autre carte." }
+      squirrels: { name: Écureuils }
+      starlings: { name: Étourneaux }
+      toads: { name: Crapauds }
+      turtles: { name: Tortues }
+      bats: { name: Chauves-souris }
+      cats: { name: Chats }
+      honeybees: { name: Abeilles }
+      snails: { name: Escargots }
+      butterflies: { name: Papillons }
+      pigs: { name: Cochons }
+      spiders: { name: Araignées, description: "Interdit avec l'Antre de Nightweave : piochez une autre carte." }
+      stoats: { name: Hermines }
+  steps:
+    player-powers-module:
+      title: Pouvoirs de joueur
+      text: >
+        Module optionnel de Bellfaire, Newleaf ou Mistwood : chaque joueur reçoit un pouvoir qui infléchit une règle
+        en sa faveur. Avec les pouvoirs, personne ne gagne d'ouvrier lors de la préparation du printemps.
+    station-module:
+      title: Gare de Newleaf
+      text: >
+        Module optionnel : le plateau Gare avec ses Visiteurs et ses Wagons. Le livret de règles déconseille de le
+        combiner avec Pearlbrook ou Spirecrest.
+    nightweave-module:
+      title: L'Antre de Nightweave
+      text: >
+        Mode optionnel pour 1 ou 2 joueurs : Nightweave remplace Rugwort comme rivale. Il ne peut pas être combiné
+        avec les règles solo de Rugwort.
+    board:
+      title: Plateau et Arbre Éternel
+      text: >
+        Dépliez le plateau et dressez l'Arbre Éternel sur sa souche. Avec Bellfaire, vous pouvez utiliser le plateau
+        Bellfaire à la place de l'arbre en 3D : il porte les emplacements d'ouvriers des saisons, les événements
+        spéciaux, le Marché et la Guirlande.
+    supply:
+      title: Réserve
+      text: >
+        Posez les brindilles, la résine, les cailloux et les baies en tas le long de la rivière, avec les jetons de
+        points et les jetons occupés à côté du plateau. La réserve est illimitée : utilisez un substitut si un tas
+        est épuisé.
+    forest-2:
+      title: Lieux de la Forêt
+      text: >
+        Mélangez les cartes Forêt (avec celles des extensions utilisées) et posez-en **3** face visible sur les
+        clairières. Remettez les autres dans la boîte. Seul le premier emplacement d'ouvrier de chaque carte Forêt
+        est utilisé à moins de 4 joueurs.
+    forest-3:
+      title: Lieux de la Forêt
+      text: >
+        Mélangez les cartes Forêt (avec celles des extensions utilisées) et posez-en **4** face visible sur les
+        clairières. Remettez les autres dans la boîte. Le second emplacement d'ouvrier de chaque carte Forêt n'est
+        utilisé qu'à partir de 4 joueurs.
+    basic-events:
+      title: Événements de base
+      text: Posez les 4 tuiles Événement de base le long de la rivière.
+    basic-events-pearlbrook:
+      title: Pas d'événements de base (Pearlbrook)
+      text: >
+        Avec Pearlbrook, les plateaux Merveille recouvrent les emplacements des événements de base : ils ne sont pas
+        utilisés dans cette partie (ni les événements de base supplémentaires de Bellfaire ou de Newleaf).
+    special-events:
+      title: Événements spéciaux
+      text: >
+        Mélangez les cartes Événement spécial et posez-en 4 face visible sur les branches basses de l'Arbre Éternel
+        (5 à 5 joueurs, 6 à 6 joueurs). Remettez les autres dans la boîte.
+    special-events-pearlbrook:
+      title: Événement spécial de Pearlbrook
+      text: Assurez-vous qu'au moins 1 des 4 événements spéciaux vient de Pearlbrook (échangez-en un si besoin).
+    special-events-options:
+      title: Mélange d'événements spéciaux (Bellfaire, Newleaf)
+      text: >
+        Bellfaire et Newleaf apportent chacune 9 événements spéciaux. Mélangez-les tous ensemble, piochez 2 événements
+        d'extension et 2 de base, ou n'utilisez que ceux des extensions. Avec le plus gros paquet de Newleaf, le livret
+        suggère de retirer les événements de base qui exigent des cartes précises (comme le Service médical volant ou
+        le Souvenir des disparus).
+    bellfaire-modules:
+      title: Modules de Bellfaire
+      text: >
+        Optionnels, chacun indépendamment :
+
+        - **Fête des fleurs** : un événement de base supplémentaire, placé au milieu des événements de base (pas avec
+        Pearlbrook).
+
+        - **Prix de la Guirlande** : mélangez les 7 tuiles Guirlande et révélez-en 1.
+
+        - **Marché** : posez le plateau Marché (ou utilisez le plateau Bellfaire) avec ses 4 jetons du côté *gain*.
+
+        - **Plateaux joueur** : plateaux de stockage pour les ouvriers et les ressources de chaque joueur.
+    newleaf-modules:
+      title: Modules de Newleaf
+      text: >
+        Optionnels, chacun indépendamment :
+
+        - **Billets** : chaque joueur prend un Billet de train, côté *Aller* visible.
+
+        - **Réservations** : chaque joueur prend un jeton Réservation, côté *–* visible.
+
+        - **Événements de base** : ajoutez Grande Ville et Vol panoramique aux événements de base (pas avec
+        Pearlbrook).
+    mistwood-modules:
+      title: Modules de Mistwood
+      text: >
+        Optionnels, chacun indépendamment :
+
+        - **À travers toutes les saisons** : remplacez les 8 Fermes de base par les 8 Fermes spéciales de Mistwood
+        (n'importe quel mélange de 8 Fermes convient).
+
+        - **Corrin Evertail** : mélangez les 5 cartes Corrin dans la pioche principale.
+
+        - **Plus de légendes** : séparez les cartes Légendaires en Bestioles et Constructions, mélangez chaque pile et
+        distribuez-en 1 de chaque à chaque joueur, face visible à côté de sa cité (pas en main). Remettez le reste
+        dans la boîte.
+    deck:
+      title: Pioche et Prairie
+      text: >
+        Mélangez les cartes Bestiole et Construction, avec celles de Pearlbrook et de Newleaf si elles sont en jeu,
+        et placez la pioche dans l'Arbre Éternel. Posez 8 cartes face visible dans la Prairie (numérotées de 1 en haut
+        à gauche à 8 en bas à droite, pour le rival solo). Les défausses vont face cachée à côté de l'arbre.
+    golden-tokens:
+      title: Jetons occupés dorés (Newleaf)
+      text: >
+        Chaque joueur prend 3 jetons occupés dorés : eux seuls permettent de jouer gratuitement une Bestiole ou une
+        Construction de Newleaf. En solo, Rugwort n'en reçoit pas.
+    pearlbrook:
+      title: Rivière de Pearlbrook
+      text: >
+        Posez le plateau Rivière à côté du plateau principal, avec les perles dans le Banc. Placez les Merveilles sous
+        l'Arbre Éternel. Mélangez les Citoyens de la rivière et gardez-en 2 sans les regarder, faites de même avec
+        les Lieux de la rivière, puis mélangez ces 4 cartes et posez-en 1 face cachée sur chaque emplacement de la
+        rivière, avec 1 perle dessus. Remettez les autres cartes Rivière dans la boîte.
+    pearlbrook-players:
+      title: Ambassadeurs et Ornements
+      text: >
+        Chaque joueur prend l'Ambassadeur Grenouille de sa couleur et reçoit 2 cartes Ornement face cachée, gardées à
+        part de sa main (elles ne comptent pas dans la limite de main).
+    spirecrest:
+      title: Montagne de Spirecrest
+      text: >
+        Posez le plateau Montagne le long de la moitié basse du plateau principal, avec les Grandes Bestioles à
+        proximité. Triez les cartes Météo par saison, mélangez chaque saison et posez-en 1 face cachée sur son
+        emplacement, puis retournez celle de l'hiver face visible. Mélangez séparément les paquets Découverte des
+        Contreforts, des Sommets et de la Crête et posez-les face cachée sur leurs emplacements.
+    spirecrest-map:
+      title: Tuiles de carte de l'expédition
+      text: >
+        Chaque joueur prend une tuile de carte Everdell et place son Voyageur lapin au début des Contreforts. Mélangez
+        les 24 tuiles de carte et posez **joueurs + 1** tuiles sur chaque sentier : face visible sur les Contreforts,
+        face cachée sur les Sommets et sur la Crête.
+    spirecrest-map-solo:
+      title: Tuiles de carte de l'expédition
+      text: >
+        Vous et Rugwort prenez chacun une tuile de carte Everdell et un Voyageur. Mélangez les 24 tuiles de carte et
+        posez **2** tuiles sur chaque sentier : face visible sur les Contreforts, face cachée sur les Sommets et sur
+        la Crête.
+    workers:
+      title: Ouvriers
+      text: >
+        Chaque joueur choisit une couleur et prend 2 ouvriers. Posez ses autres ouvriers sur l'Arbre Éternel : 1 sur
+        le printemps, 1 sur l'été et 2 sur l'automne. Personne ne commence avec des ressources.
+    workers-no-spring:
+      title: Pas d'ouvrier de printemps
+      text: >
+        À 5 ou 6 joueurs (Bellfaire), retirez de l'arbre l'ouvrier de printemps de chaque joueur : personne ne gagne
+        d'ouvrier lors de la préparation du printemps.
+    hands:
+      title: Mains de départ
+      text: >
+        Piochez selon la place à table : le premier joueur prend 5 cartes, le deuxième 6, le troisième 7 et le
+        quatrième 8.
+    hands-5-6:
+      title: Mains de départ
+      text: >
+        Piochez selon la place à table : 5 cartes pour les premier et deuxième joueurs, 6 pour les troisième et
+        quatrième, 7 pour les cinquième et sixième. La limite de main est de 7 au lieu de 8 à ces nombres de joueurs.
+    hands-solo:
+      title: Main de départ
+      text: Piochez 5 cartes. Rugwort n'a pas de main.
+    player-powers:
+      title: Pouvoirs de joueur
+      text: >
+        Distribuez 2 cartes Pouvoir de joueur à chaque joueur : gardez-en 1, remettez l'autre. Retirez de l'Arbre
+        Éternel l'ouvrier de printemps de chaque joueur.
+    rugwort:
+      title: Rugwort, le rival solo
+      text: >
+        Installez la partie comme à 2 joueurs et prenez le dé à huit faces. Rugwort joue les noirs. Placez l'un de ses
+        ouvriers sur la carte Forêt en haut à gauche et un autre sur le lieu de base qui donne 3 brindilles : les deux
+        vous sont bloqués. Choisissez une année (difficulté de 1 à 3).
+    rugwort-pearlbrook:
+      title: L'Ambassadeur de Rugwort (Pearlbrook)
+      text: >
+        Lancez le dé pour l'Ambassadeur de Rugwort : 1–2 premier emplacement de la rivière, 3–4 deuxième, 5–6
+        troisième, 7–8 quatrième. Il prend sa perle, retourne la carte, gagne une autre perle, et l'emplacement reste
+        bloqué.
+    first-player:
+      title: Premier joueur
+      text: Le plus humble des joueurs commence ; le jeu se déroule dans le sens des aiguilles d'une montre.
+
+score:
+  categories:
+    cards: { label: Points des cartes, hint: "Points de base imprimés sur chaque carte de votre cité." }
+    tokens: { label: Jetons de points, hint: "Jetons de points, y compris ceux gardés sur les cartes de votre cité." }
+    prosperity: { label: Bonus de Prospérité, hint: "Bonus de fin de partie de vos cartes Prospérité violettes (et autres effets de cartes de fin de partie)." }
+    journey: { label: Voyage, hint: "Valeur de chacun de vos ouvriers sur un emplacement du Voyage." }
+    basic-events: { label: Événements de base, hint: "Points des événements de base que vous avez réalisés." }
+    special-events: { label: Événements spéciaux, hint: "Points des événements spéciaux que vous avez réalisés." }
+    wonders: { label: Merveilles, hint: "Points des Merveilles que vous avez construites." }
+    adornments: { label: Ornements, hint: "Points de fin de partie de vos Ornements." }
+    pearls: { label: Perles, hint: "Nombre de perles restantes : 2 points chacune." }
+    discoveries: { label: Cartes Découverte, hint: "Points de vos cartes Découverte." }
+    expedition: { label: Expédition, hint: "Points des tuiles de carte atteintes lors de votre Expédition." }
+    garland: { label: Prix de la Guirlande, hint: "6 points pour le plus grand nombre de cartes du type du Prix, 3 pour le deuxième (les égalités partagent le rang)." }
+    visitors: { label: Visiteurs, hint: "Points des Visiteurs dont vous remplissez la condition." }
+  tiebreakRule: >
+    En cas d'égalité, le joueur qui a réalisé le plus d'événements l'emporte. Si l'égalité persiste, celui qui a le
+    plus de ressources restantes gagne.
+
+play:
+  turn:
+    turn:
+      title: Votre tour
+      text: >
+        Faites **une** action : placer un ouvrier, jouer une carte, ou vous préparer à la saison suivante (seulement
+        une fois tous vos ouvriers placés). Quand vous ne pouvez ou ne voulez plus agir, passez : votre partie est
+        terminée.
+    seasons:
+      title: Saisons
+      text: >
+        Se préparer à la saison ramène tous vos ouvriers, puis : **printemps** +1 ouvrier et vos cartes Production
+        vertes s'activent ; **été** +1 ouvrier et piochez 2 cartes dans la Prairie ; **automne** +2 ouvriers et vos
+        cartes Production vertes s'activent. L'automne est la dernière saison.
+    explore:
+      title: Explorer (Spirecrest)
+      text: >
+        Juste après chaque préparation de saison : reportez une tuile de carte dans votre Expédition, découvrez 1 des
+        3 cartes du dessus du paquet Découverte de la zone (gratuite, puis 1, puis 2), et déplacez votre Voyageur vers
+        la zone suivante en révélant sa Météo.
+    rugwort:
+      title: Rugwort
+      text: >
+        Après chaque carte que vous ajoutez à votre cité, Rugwort joue la carte de la Prairie indiquée par son jet
+        (réapprovisionnez d'abord la Prairie si vous avez joué depuis celle-ci). Il se prépare à chaque saison juste
+        après vous.
+  actions:
+    place-worker:
+      title: Placer un ouvrier
+      tag: Action
+      text: >
+        Posez un ouvrier sur un lieu libre et prenez aussitôt sa récompense : un lieu de base ou de la Forêt, une
+        carte Destination (celle ouverte d'un adversaire lui rapporte 1 point), le Havre, le Voyage (en automne
+        seulement) ou un événement dont vous remplissez les conditions.
+    play-card:
+      title: Jouer une carte
+      tag: Action
+      text: >
+        Payez son coût, depuis votre main ou la Prairie, ou jouez une Bestiole gratuitement en occupant la
+        Construction correspondante. Votre cité contient 15 cartes.
+    prepare:
+      title: Préparer la saison
+      tag: Action
+      text: Seulement une fois tous vos ouvriers placés. Ramenez-les tous et gagnez le bonus de la saison suivante.
+    ambassador:
+      title: Envoyer votre Ambassadeur
+      tag: Pearlbrook
+      text: >
+        Visitez une Destination de la rivière dont vous remplissez la condition (le premier visiteur prend sa perle)
+        ou le Banc : payez 2 ressources et défaussez 2 cartes pour 1 perle.
+    adornment:
+      title: Jouer un Ornement
+      tag: Pearlbrook
+      text: Payez 1 perle pour jouer l'un de vos Ornements ; un seul par tour.
+    wonder:
+      title: Construire une Merveille
+      tag: Pearlbrook
+      text: Placez un ouvrier sur une Merveille, payez ses ressources et ses perles et défaussez ses cartes. Aucun pouvoir ne peut aider.
+    market:
+      title: Visiter le Marché
+      tag: Bellfaire
+      text: >
+        Gagnez les biens d'un jeton (il passe sur son côté *échange*), ou payez le coût d'un jeton *échange* pour 3
+        points et 2 ressources de votre choix. Un seul de vos ouvriers à la fois.
+    reserve:
+      title: Réserver une carte
+      tag: Newleaf
+      text: >
+        Prenez une carte de la Prairie ou de la Gare sous votre jeton Réservation. Vous pourrez la jouer plus tard
+        pour 1 ressource de moins, une fois par saison.
+    ticket:
+      title: Utiliser votre Billet
+      tag: Newleaf
+      text: >
+        Retournez votre Billet Aller pour déplacer l'un de vos ouvriers placés vers un nouveau lieu et l'utiliser.
+        Après la préparation de l'été, défaussez le côté Retour pour un second déplacement.
+
+automa:
+  name: Rugwort
+  intro: >
+    Piochez une carte **chaque fois que vous ajoutez une carte à votre cité** (jouer un Pigeon voyageur compte
+    pour 2, le Fou que vous jouez ne compte pas) : Rugwort joue dans sa cité la carte de la Prairie située sur cet
+    emplacement, puis réapprovisionnez la Prairie. Les emplacements vont de 1 en haut à gauche à 8 en bas à droite ;
+    il peut prendre un emplacement même si l'un de ses ouvriers le bloque.
+  cards:
+    slot-1: { title: Emplacement 1 de la Prairie, text: "Rugwort joue la carte de l'emplacement 1 (rangée du haut, à gauche)." }
+    slot-2: { title: Emplacement 2 de la Prairie, text: "Rugwort joue la carte de l'emplacement 2 (rangée du haut)." }
+    slot-3: { title: Emplacement 3 de la Prairie, text: "Rugwort joue la carte de l'emplacement 3 (rangée du haut)." }
+    slot-4: { title: Emplacement 4 de la Prairie, text: "Rugwort joue la carte de l'emplacement 4 (rangée du haut, à droite)." }
+    slot-5: { title: Emplacement 5 de la Prairie, text: "Rugwort joue la carte de l'emplacement 5 (rangée du bas, à gauche)." }
+    slot-6: { title: Emplacement 6 de la Prairie, text: "Rugwort joue la carte de l'emplacement 6 (rangée du bas)." }
+    slot-7: { title: Emplacement 7 de la Prairie, text: "Rugwort joue la carte de l'emplacement 7 (rangée du bas)." }
+    slot-8: { title: Emplacement 8 de la Prairie, text: "Rugwort joue la carte de l'emplacement 8 (rangée du bas, à droite)." }

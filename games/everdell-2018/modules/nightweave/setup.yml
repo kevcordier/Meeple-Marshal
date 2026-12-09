@@ -1,0 +1,20 @@
+# Nightweave's Lair module (Mistwood): steps grafted into the setup when it is chosen.
+steps:
+  - id: nightweave-setup
+    title: Nightweave's Lair
+    text: >
+      Use Nightweave **instead of Rugwort**: ignore Rugwort's setup. Set up as for 2 players when playing alone,
+      as for 3 players with 2 humans, and remove the special Event *Everdell Games*. Each human starts with
+      5 cards. Nightweave takes the eight-sided die (the twelve-sided one with Newleaf) and 1 face-down card as her
+      hand (2 with 2 humans). Place her figure and 2 spider workers in her lair and the other 6 under *Prepare for
+      Season*.
+    after: first-player
+  - id: nightweave-level
+    title: Difficulty and Activity deck
+    text: >
+      Choose a level from 0 (Tame) to 4 (Terrifying) and take its Scoring card. Sort the Activity cards by
+      season (without Pearlbrook, remove its 2 cards). Among the 5 winter cards showing a spider worker, pick 2:
+      return 1 unseen to the box and keep the other aside. Shuffle the other 7 winter cards and put the kept one
+      on top: an 8-card deck. Stack the other seasons apart and put the Season token winter side up.
+      Nightweave plays first.
+    after: first-player

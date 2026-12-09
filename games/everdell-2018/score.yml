@@ -1,0 +1,18 @@
+categories:
+  - { id: cards, label: Card points, hint: "Base points printed on every card in your city." }
+  - { id: tokens, label: Point tokens, hint: "Point tokens, including those kept on cards in your city." }
+  - { id: prosperity, label: Prosperity bonuses, hint: "End-of-game bonuses of your purple Prosperity cards (and other end-of-game card effects)." }
+  - { id: journey, label: Journey, hint: "Value of each of your workers on a Journey spot." }
+  - { id: basic-events, label: Basic Events, hint: "Points of the basic Events you achieved." }
+  - { id: special-events, label: Special Events, hint: "Points of the special Events you achieved." }
+  - { id: wonders, label: Wonders, expansion: everdell-pearlbrook-2019, hint: "Points of the Wonders you built." }
+  - { id: adornments, label: Adornments, expansion: everdell-pearlbrook-2019, hint: "End-of-game points of your Adornments." }
+  - { id: pearls, label: Pearls, multiplier: 2, expansion: everdell-pearlbrook-2019, hint: "Number of pearls left: 2 points each." }
+  - { id: discoveries, label: Discovery cards, expansion: everdell-spirecrest-2020, hint: "Points of your Discovery cards." }
+  - { id: expedition, label: Expedition, expansion: everdell-spirecrest-2020, hint: "Points of the map tiles you reached on your Expedition." }
+  - { id: garland, label: Garland Award, expansion: everdell-bellfaire-2019, hint: "6 points for the most cards of the Award's type, 3 for second (ties share the rank)." }
+  - { id: visitors, label: Visitors, expansion: everdell-newleaf-2022, hint: "Points of the Visitors whose requirement you meet." }
+tiebreakers: []
+tiebreakRule: >
+  The tied player who achieved the most Events wins. If still tied, the one with the most resources left wins.
+lowestWins: false

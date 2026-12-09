@@ -1,0 +1,337 @@
+name: Everdell
+description: >
+  Die Kreaturen des Everdell-Tals errichten über vier Jahreszeiten eine Stadt aus 15 Karten. Setze Arbeiter ein,
+  um Zweige, Harz, Kiesel und Beeren zu sammeln, spiele Bauwerke und Kreaturen, die sich zu Ketten verbinden, und
+  feiere Ereignisse, um die meisten Punkte zu holen. Entworfen von James A. Wilson, 2018 von Starling Games
+  veröffentlicht (deutsche Ausgabe bei Pegasus Spiele).
+expansions:
+  everdell-pearlbrook-2019: "Everdell: Pearlbrook"
+  everdell-spirecrest-2020: "Everdell: Spirecrest"
+  everdell-bellfaire-2019: "Everdell: Bellfaire"
+  everdell-newleaf-2022: "Everdell: Newleaf"
+  everdell-mistwood-2022: "Everdell: Mistwood"
+setup:
+  pools:
+    player-powers-module:
+      no-player-powers: { name: Ohne Spielerkräfte }
+      player-powers: { name: Mit Spielerkräften, description: "Jeder Spieler behält 1 von 2 ausgeteilten Spielerkraft-Karten." }
+    station-module:
+      no-station: { name: Ohne Newleaf-Bahnhof, description: "Nur Newleaf-Karten (goldene Besetzt-Marker), kein Bahnhofsplan." }
+      station: { name: Mit Newleaf-Bahnhof, description: "Bahnhofsplan, Besucher, Zugwaggon-Plättchen und der Hügel." }
+    nightweave-module:
+      no-nightweave: { name: Ohne Nightweaves Versteck }
+      nightweave: { name: "Nightweaves Versteck (1-2 Spieler)", description: "Spiele gegen Nightweave, eine geskriptete Rivalin, statt gegen Rugwort." }
+    powers:
+      axolotls: { name: Axolotl }
+      cardinals: { name: Kardinäle }
+      foxes: { name: Füchse }
+      hedgehogs: { name: Igel }
+      lizards: { name: Eidechsen }
+      mice: { name: Mäuse }
+      moles: { name: Maulwürfe }
+      otters: { name: Otter }
+      owls: { name: Eulen }
+      platypuses: { name: Schnabeltiere }
+      rats: { name: Ratten, description: "Im Solospiel nicht erlaubt: Teile stattdessen eine andere Karte aus." }
+      squirrels: { name: Eichhörnchen }
+      starlings: { name: Stare }
+      toads: { name: Kröten }
+      turtles: { name: Schildkröten }
+      bats: { name: Fledermäuse }
+      cats: { name: Katzen }
+      honeybees: { name: Honigbienen }
+      snails: { name: Schnecken }
+      butterflies: { name: Schmetterlinge }
+      pigs: { name: Schweine }
+      spiders: { name: Spinnen, description: "Nicht erlaubt mit Nightweaves Versteck: Teile stattdessen eine andere Karte aus." }
+      stoats: { name: Hermeline }
+  steps:
+    player-powers-module:
+      title: Spielerkräfte
+      text: >
+        Optionales Modul aus Bellfaire, Newleaf oder Mistwood: Jeder Spieler erhält eine Kraft, die eine Regel zu
+        seinen Gunsten verändert. Mit Spielerkräften erhält niemand beim Vorbereiten auf den Frühling einen Arbeiter.
+    station-module:
+      title: Newleaf-Bahnhof
+      text: >
+        Optionales Modul: der Bahnhofsplan mit Besuchern und Zugwaggons. Die Regel rät davon ab, es mit Pearlbrook
+        oder Spirecrest zu kombinieren.
+    nightweave-module:
+      title: Nightweaves Versteck
+      text: >
+        Optionaler Modus für 1 oder 2 Spieler: Nightweave ersetzt Rugwort als Rivalin. Er lässt sich nicht mit
+        Rugworts Solo-Regeln kombinieren.
+    board:
+      title: Spielplan und Ever-Baum
+      text: >
+        Faltet den Spielplan auf und stellt den Ever-Baum auf seinen Stumpf. Mit Bellfaire könnt ihr statt des
+        3D-Baums den Bellfaire-Plan verwenden: Er enthält die Arbeiterfelder der Jahreszeiten, die besonderen
+        Ereignisse, den Markt und die Girlande.
+    supply:
+      title: Vorrat
+      text: >
+        Legt Zweige, Harz, Kiesel und Beeren in Stapeln am Fluss bereit, die Punktemarker und die Besetzt-Marker
+        daneben. Der Vorrat ist unbegrenzt: Nehmt einen Ersatz, falls ein Stapel leer wird.
+    forest-2:
+      title: Waldorte
+      text: >
+        Mischt die Waldkarten (mit denen der verwendeten Erweiterungen) und legt **3** offen auf die Lichtungen.
+        Die übrigen kommen zurück in die Schachtel. Bei weniger als 4 Spielern wird nur das erste Arbeiterfeld jeder
+        Waldkarte benutzt.
+    forest-3:
+      title: Waldorte
+      text: >
+        Mischt die Waldkarten (mit denen der verwendeten Erweiterungen) und legt **4** offen auf die Lichtungen.
+        Die übrigen kommen zurück in die Schachtel. Das zweite Arbeiterfeld jeder Waldkarte wird erst ab 4 Spielern
+        benutzt.
+    basic-events:
+      title: Grundereignisse
+      text: Legt die 4 Grundereignis-Plättchen entlang des Flusses aus.
+    basic-events-pearlbrook:
+      title: Keine Grundereignisse (Pearlbrook)
+      text: >
+        Mit Pearlbrook bedecken die Weltwunder-Pläne die Felder der Grundereignisse: Grundereignisse werden in diesem
+        Spiel nicht benutzt (auch nicht die zusätzlichen Grundereignisse aus Bellfaire oder Newleaf).
+    special-events:
+      title: Besondere Ereignisse
+      text: >
+        Mischt die Karten der besonderen Ereignisse und legt 4 offen auf die unteren Äste des Ever-Baums (5 bei
+        5 Spielern, 6 bei 6 Spielern). Die übrigen kommen zurück in die Schachtel.
+    special-events-pearlbrook:
+      title: Besonderes Pearlbrook-Ereignis
+      text: Stellt sicher, dass mindestens 1 der 4 besonderen Ereignisse aus Pearlbrook stammt (tauscht bei Bedarf eines aus).
+    special-events-options:
+      title: Mix der besonderen Ereignisse (Bellfaire, Newleaf)
+      text: >
+        Bellfaire und Newleaf bringen je 9 besondere Ereignisse mit. Mischt sie entweder alle zusammen, zieht
+        2 Ereignisse der Erweiterung und 2 des Grundspiels oder benutzt nur die der Erweiterung. Bei Newleafs
+        größerem Kartenstapel empfiehlt die Regel, die Ereignisse des Grundspiels zu entfernen, die bestimmte Karten
+        verlangen (etwa Flying Doctor Service oder Remembering the Fallen).
+    bellfaire-modules:
+      title: Bellfaire-Module
+      text: >
+        Optional, jedes für sich:
+
+        - **Blumenfest**: ein zusätzliches Grundereignis, in die Mitte der Grundereignisse gelegt (nicht mit Pearlbrook).
+
+        - **Girlanden-Auszeichnung**: Mischt die 7 Girlanden-Plättchen und deckt 1 auf.
+
+        - **Markt**: Legt den Marktplan (oder den Bellfaire-Plan) mit seinen 4 Marken auf der *Gewinn*-Seite aus.
+
+        - **Spielertableaus**: Ablagetableaus für die Arbeiter und Rohstoffe jedes Spielers.
+    newleaf-modules:
+      title: Newleaf-Module
+      text: >
+        Optional, jedes für sich:
+
+        - **Fahrkarten**: Jeder Spieler nimmt eine Zugfahrkarte mit der *Hinfahrt*-Seite nach oben.
+
+        - **Reservierungen**: Jeder Spieler nimmt einen Reservierungsmarker mit der *–*-Seite nach oben.
+
+        - **Grundereignisse**: Fügt Big City und Scenic Flight zu den Grundereignissen hinzu (nicht mit Pearlbrook).
+    mistwood-modules:
+      title: Mistwood-Module
+      text: >
+        Optional, jedes für sich:
+
+        - **Durch jede Jahreszeit**: Ersetzt die 8 Farmen des Grundspiels durch Mistwoods 8 besondere Farmen (jede
+        Mischung aus 8 Farmen funktioniert).
+
+        - **Corrin Evertail**: Mischt die 5 Corrin-Karten in den Hauptstapel.
+
+        - **Mehr Legenden**: Trennt die Legendären Karten in Kreaturen und Bauwerke, mischt beide Stapel und teilt
+        jedem Spieler je 1 davon offen neben seiner Stadt aus (nicht auf die Hand). Der Rest kommt zurück in die
+        Schachtel.
+    deck:
+      title: Kartenstapel und Wiese
+      text: >
+        Mischt die Kreaturen- und Bauwerkskarten, mit den Pearlbrook- und Newleaf-Karten, falls im Spiel, und legt den
+        Stapel in den Ever-Baum. Legt 8 Karten offen in die Wiese (von 1 oben links bis 8 unten rechts nummeriert, für
+        den Solo-Rivalen). Abgeworfene Karten kommen verdeckt neben den Baum.
+    golden-tokens:
+      title: Goldene Besetzt-Marker (Newleaf)
+      text: >
+        Jeder Spieler nimmt 3 goldene Besetzt-Marker: Nur damit kann er eine Newleaf-Kreatur oder ein Newleaf-Bauwerk
+        kostenlos ausspielen. Im Solospiel erhält Rugwort keine.
+    pearlbrook:
+      title: Pearlbrook-Fluss
+      text: >
+        Legt den Flussplan neben den Hauptplan, die Perlen in die Untiefe. Legt die Weltwunder unter den Ever-Baum.
+        Mischt die Flussbewohner und behaltet 2 ungesehen, verfahrt ebenso mit den Flussorten, mischt dann diese
+        4 Karten und legt auf jedes Flussfeld 1 verdeckte Karte mit je 1 Perle. Die übrigen Flusskarten kommen zurück
+        in die Schachtel.
+    pearlbrook-players:
+      title: Botschafter und Verzierungen
+      text: >
+        Jeder Spieler nimmt den Froschbotschafter seiner Farbe und erhält 2 Verzierungskarten verdeckt, getrennt von
+        seiner Hand aufbewahrt (sie zählen nicht zum Handkartenlimit).
+    spirecrest:
+      title: Spirecrest-Gebirge
+      text: >
+        Legt den Gebirgsplan an die untere Hälfte des Hauptplans, die Großen Kreaturen daneben. Sortiert die
+        Wetterkarten nach Jahreszeit, mischt jede Jahreszeit und legt je 1 verdeckt auf ihr Feld, deckt dann die
+        Winterkarte auf. Mischt die Entdeckungsstapel Vorgebirge, Gipfel und Grat getrennt und legt sie verdeckt auf
+        ihre Felder.
+    spirecrest-map:
+      title: Expeditions-Kartenplättchen
+      text: >
+        Jeder Spieler nimmt ein Everdell-Kartenplättchen und stellt seinen Hasen-Reisenden an den Beginn des
+        Vorgebirges. Mischt die 24 Kartenplättchen und legt **Spieleranzahl + 1** Plättchen auf jeden Pfad: offen auf
+        das Vorgebirge, verdeckt auf die Gipfel und auf den Grat.
+    spirecrest-map-solo:
+      title: Expeditions-Kartenplättchen
+      text: >
+        Du und Rugwort nehmt je ein Everdell-Kartenplättchen und einen Reisenden. Mischt die 24 Kartenplättchen und
+        legt **2** Plättchen auf jeden Pfad: offen auf das Vorgebirge, verdeckt auf die Gipfel und auf den Grat.
+    workers:
+      title: Arbeiter
+      text: >
+        Jeder Spieler wählt eine Farbe und nimmt 2 Arbeiter. Die übrigen Arbeiter kommen auf den Ever-Baum: 1 auf den
+        Frühling, 1 auf den Sommer und 2 auf den Herbst. Niemand beginnt mit Rohstoffen.
+    workers-no-spring:
+      title: Kein Frühlingsarbeiter
+      text: >
+        Bei 5 oder 6 Spielern (Bellfaire) nehmt ihr den Frühlingsarbeiter jedes Spielers vom Baum: Niemand erhält
+        beim Vorbereiten auf den Frühling einen Arbeiter.
+    hands:
+      title: Starthände
+      text: >
+        Zieht nach Sitzplatz vom Stapel: Der erste Spieler nimmt 5 Karten, der zweite 6, der dritte 7 und der vierte 8.
+    hands-5-6:
+      title: Starthände
+      text: >
+        Zieht nach Sitzplatz vom Stapel: 5 Karten für den ersten und zweiten Spieler, 6 für den dritten und vierten,
+        7 für den fünften und sechsten. Bei diesen Spielerzahlen beträgt das Handkartenlimit 7 statt 8.
+    hands-solo:
+      title: Starthand
+      text: Ziehe 5 Karten. Rugwort hat keine Hand.
+    player-powers:
+      title: Spielerkräfte
+      text: >
+        Teilt jedem Spieler 2 Spielerkraft-Karten aus: Er behält 1 und gibt die andere zurück. Nehmt den
+        Frühlingsarbeiter jedes Spielers vom Ever-Baum.
+    rugwort:
+      title: Rugwort, der Solo-Rivale
+      text: >
+        Bereite alles wie für 2 Spieler vor und nimm den achtseitigen Würfel. Rugwort spielt Schwarz. Stelle einen
+        seiner Arbeiter auf die Waldkarte oben links und einen weiteren auf den Grundort, der 3 Zweige gibt: Beide
+        sind für dich blockiert. Wähle ein Jahr (Schwierigkeit 1 bis 3).
+    rugwort-pearlbrook:
+      title: Rugworts Botschafter (Pearlbrook)
+      text: >
+        Würfle für Rugworts Botschafter: 1–2 erstes Flussfeld, 3–4 zweites, 5–6 drittes, 7–8 viertes. Er nimmt dessen
+        Perle, dreht die Karte um, erhält eine weitere Perle, und das Feld bleibt blockiert.
+    first-player:
+      title: Startspieler
+      text: Der bescheidenste Spieler beginnt; es wird im Uhrzeigersinn gespielt.
+score:
+  categories:
+    cards: { label: Kartenpunkte, hint: "Auf jeder Karte deiner Stadt aufgedruckte Grundpunkte." }
+    tokens: { label: Punktemarker, hint: "Punktemarker, einschließlich der auf Karten deiner Stadt abgelegten." }
+    prosperity: { label: Wohlstandsboni, hint: "Endwertungsboni deiner violetten Wohlstandskarten (und anderer Karteneffekte bei Spielende)." }
+    journey: { label: Reise, hint: "Wert jedes deiner Arbeiter auf einem Reisefeld." }
+    basic-events: { label: Grundereignisse, hint: "Punkte der Grundereignisse, die du erfüllt hast." }
+    special-events: { label: Besondere Ereignisse, hint: "Punkte der besonderen Ereignisse, die du erfüllt hast." }
+    wonders: { label: Weltwunder, hint: "Punkte der Weltwunder, die du gebaut hast." }
+    adornments: { label: Verzierungen, hint: "Endpunkte deiner Verzierungen." }
+    pearls: { label: Perlen, hint: "Anzahl übrig gebliebener Perlen: je 2 Punkte." }
+    discoveries: { label: Entdeckungskarten, hint: "Punkte deiner Entdeckungskarten." }
+    expedition: { label: Expedition, hint: "Punkte der Kartenplättchen, die du auf deiner Expedition erreicht hast." }
+    garland: { label: Girlanden-Auszeichnung, hint: "6 Punkte für die meisten Karten der Art der Auszeichnung, 3 für den zweiten Platz (Gleichstand teilt den Rang)." }
+    visitors: { label: Besucher, hint: "Punkte der Besucher, deren Bedingung du erfüllst." }
+  tiebreakRule: >
+    Bei Gleichstand gewinnt der Spieler, der die meisten Ereignisse erfüllt hat. Bei erneutem Gleichstand gewinnt
+    der mit den meisten übrigen Rohstoffen.
+play:
+  turn:
+    turn:
+      title: Dein Zug
+      text: >
+        Führe **eine** Aktion aus: einen Arbeiter einsetzen, eine Karte ausspielen oder dich auf die nächste
+        Jahreszeit vorbereiten (erst wenn alle deine Arbeiter eingesetzt sind). Kannst oder willst du nicht mehr
+        handeln, passe: Dein Spiel ist beendet.
+    seasons:
+      title: Jahreszeiten
+      text: >
+        Das Vorbereiten auf die Jahreszeit holt alle deine Arbeiter zurück, dann: **Frühling** +1 Arbeiter und deine
+        grünen Produktionskarten werden aktiviert; **Sommer** +1 Arbeiter und ziehe 2 Karten aus der Wiese;
+        **Herbst** +2 Arbeiter und deine grünen Produktionskarten werden aktiviert. Der Herbst ist die letzte
+        Jahreszeit.
+    explore:
+      title: Erkunden (Spirecrest)
+      text: >
+        Direkt nach jedem Vorbereiten auf die Jahreszeit: Lege ein Kartenplättchen in deine Expedition, entdecke 1 der
+        3 obersten Karten des Entdeckungsstapels des Gebiets (gratis, dann 1, dann 2) und ziehe deinen Reisenden ins
+        nächste Gebiet, wobei du dessen Wetter aufdeckst.
+    rugwort:
+      title: Rugwort
+      text: >
+        Nach jeder Karte, die du in deine Stadt legst, spielt Rugwort die Wiesenkarte, die sein Wurf zeigt (fülle
+        zuerst die Wiese auf, falls du aus ihr gespielt hast). Er bereitet sich auf jede Jahreszeit direkt nach dir
+        vor.
+  actions:
+    place-worker:
+      title: Arbeiter einsetzen
+      tag: Aktion
+      text: >
+        Stelle einen Arbeiter auf einen freien Ort und nimm sofort seine Belohnung: ein Grund- oder Waldort, eine
+        Zielkarte (eine offene eines Gegners bringt ihm 1 Punkt), der Zufluchtsort, die Reise (nur im Herbst) oder
+        ein Ereignis, dessen Voraussetzungen du erfüllst.
+    play-card:
+      title: Karte ausspielen
+      tag: Aktion
+      text: >
+        Bezahle ihre Kosten von deiner Hand oder aus der Wiese, oder spiele eine Kreatur gratis, indem du das
+        zugehörige Bauwerk besetzt. Deine Stadt fasst 15 Karten.
+    prepare:
+      title: Auf Jahreszeit vorbereiten
+      tag: Aktion
+      text: Erst wenn alle deine Arbeiter eingesetzt sind. Hole sie alle zurück und erhalte den Bonus der nächsten Jahreszeit.
+    ambassador:
+      title: Botschafter schicken
+      tag: Pearlbrook
+      text: >
+        Besuche einen Flussort, dessen Voraussetzung du erfüllst (der erste Besucher nimmt dessen Perle), oder die
+        Untiefe: Zahle 2 Rohstoffe und wirf 2 Karten ab, um 1 Perle zu erhalten.
+    adornment:
+      title: Verzierung ausspielen
+      tag: Pearlbrook
+      text: Zahle 1 Perle, um eine deiner Verzierungen auszuspielen; höchstens eine pro Zug.
+    wonder:
+      title: Weltwunder bauen
+      tag: Pearlbrook
+      text: Stelle einen Arbeiter auf ein Weltwunder, zahle dessen Rohstoffe und Perlen und wirf dessen Karten ab. Keine Fähigkeit kann dabei helfen.
+    market:
+      title: Markt besuchen
+      tag: Bellfaire
+      text: >
+        Erhalte die Waren einer Marke (sie dreht sich auf ihre *Tausch*-Seite), oder zahle die Kosten einer
+        *Tausch*-Marke für 3 Punkte und 2 Rohstoffe deiner Wahl. Nur 1 deiner Arbeiter gleichzeitig.
+    reserve:
+      title: Karte reservieren
+      tag: Newleaf
+      text: >
+        Nimm eine Karte aus der Wiese oder vom Bahnhof unter deinen Reservierungsmarker. Du kannst sie später
+        einmal pro Jahreszeit für 1 Rohstoff weniger ausspielen.
+    ticket:
+      title: Fahrkarte benutzen
+      tag: Newleaf
+      text: >
+        Drehe deine Hinfahrt-Fahrkarte um, um einen deiner eingesetzten Arbeiter an einen neuen Ort zu versetzen und
+        ihn zu benutzen. Nach dem Vorbereiten auf den Sommer wirf die Rückfahrt-Seite für eine zweite Versetzung ab.
+automa:
+  name: Rugwort
+  intro: >
+    Ziehe eine Karte **jedes Mal, wenn du eine Karte in deine Stadt legst** (ein Spiel von Postal Pigeon zählt als 2,
+    der Fool, den du spielst, nicht): Rugwort spielt die Wiesenkarte dieses Feldes in seine Stadt, dann wird die
+    Wiese aufgefüllt. Die Felder gehen von 1 oben links bis 8 unten rechts; er darf ein Feld nehmen, auch wenn
+    einer seiner Arbeiter es blockiert.
+  cards:
+    slot-1: { title: Wiesenfeld 1, text: Rugwort spielt die Karte auf Feld 1 (obere Reihe, links). }
+    slot-2: { title: Wiesenfeld 2, text: Rugwort spielt die Karte auf Feld 2 (obere Reihe). }
+    slot-3: { title: Wiesenfeld 3, text: Rugwort spielt die Karte auf Feld 3 (obere Reihe). }
+    slot-4: { title: Wiesenfeld 4, text: Rugwort spielt die Karte auf Feld 4 (obere Reihe, rechts). }
+    slot-5: { title: Wiesenfeld 5, text: Rugwort spielt die Karte auf Feld 5 (untere Reihe, links). }
+    slot-6: { title: Wiesenfeld 6, text: Rugwort spielt die Karte auf Feld 6 (untere Reihe). }
+    slot-7: { title: Wiesenfeld 7, text: Rugwort spielt die Karte auf Feld 7 (untere Reihe). }
+    slot-8: { title: Wiesenfeld 8, text: Rugwort spielt die Karte auf Feld 8 (untere Reihe, rechts). }

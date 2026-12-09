@@ -1,0 +1,233 @@
+pools:
+  # Optional modules that can be combined: each gets its own yes/no pool and step.
+  # The item with a modules/<id>/ folder brings that module's steps and rules.
+  player-powers-module:
+    - { id: no-player-powers, name: Without Player Powers }
+    - { id: player-powers, name: With Player Powers, description: "Each player keeps 1 of 2 dealt Player Power cards." }
+  station-module:
+    - { id: no-station, name: Without Newleaf Station, description: "Newleaf cards only (golden occupied tokens), no Station board." }
+    - { id: station, name: With Newleaf Station, description: "Station board, Visitors, Train Car tiles and the Knoll." }
+  nightweave-module:
+    - { id: no-nightweave, name: Without Nightweave's Lair }
+    - { id: nightweave, name: "Nightweave's Lair (1-2 players)", description: "Play against Nightweave, a scripted rival, instead of Rugwort." }
+  powers:
+    - { id: axolotls, name: Axolotls, expansion: everdell-bellfaire-2019 }
+    - { id: cardinals, name: Cardinals, expansion: everdell-bellfaire-2019 }
+    - { id: foxes, name: Foxes, expansion: everdell-bellfaire-2019 }
+    - { id: hedgehogs, name: Hedgehogs, expansion: everdell-bellfaire-2019 }
+    - { id: lizards, name: Lizards, expansion: everdell-bellfaire-2019 }
+    - { id: mice, name: Mice, expansion: everdell-bellfaire-2019 }
+    - { id: moles, name: Moles, expansion: everdell-bellfaire-2019 }
+    - { id: otters, name: Otters, expansion: everdell-bellfaire-2019 }
+    - { id: owls, name: Owls, expansion: everdell-bellfaire-2019 }
+    - { id: platypuses, name: Platypuses, expansion: everdell-bellfaire-2019 }
+    - { id: rats, name: Rats, expansion: everdell-bellfaire-2019, description: "Not allowed in solo: deal another card instead." }
+    - { id: squirrels, name: Squirrels, expansion: everdell-bellfaire-2019 }
+    - { id: starlings, name: Starlings, expansion: everdell-bellfaire-2019 }
+    - { id: toads, name: Toads, expansion: everdell-bellfaire-2019 }
+    - { id: turtles, name: Turtles, expansion: everdell-bellfaire-2019 }
+    - { id: bats, name: Bats, expansion: everdell-newleaf-2022 }
+    - { id: cats, name: Cats, expansion: everdell-newleaf-2022 }
+    - { id: honeybees, name: Honeybees, expansion: everdell-newleaf-2022 }
+    - { id: snails, name: Snails, expansion: everdell-newleaf-2022 }
+    - { id: butterflies, name: Butterflies, expansion: everdell-mistwood-2022 }
+    - { id: pigs, name: Pigs, expansion: everdell-mistwood-2022 }
+    - { id: spiders, name: Spiders, expansion: everdell-mistwood-2022, description: "Not allowed with Nightweave's Lair: deal another card instead." }
+    - { id: stoats, name: Stoats, expansion: everdell-mistwood-2022 }
+
+steps:
+  # Module choices first: their steps are grafted later in the setup with `after:`.
+  - id: player-powers-module
+    title: Player Powers
+    text: >
+      Optional module from Bellfaire, Newleaf or Mistwood: each player gets a power that bends a rule in their
+      favour. With powers, nobody gains a worker when preparing for spring.
+    choose: { pool: player-powers-module, count: 1 }
+    when: { expansion: [everdell-bellfaire-2019, everdell-newleaf-2022, everdell-mistwood-2022] }
+  - id: station-module
+    title: Newleaf Station
+    text: >
+      Optional module: the Station board with Visitors and Train Cars. The rulebook advises against combining it
+      with Pearlbrook or Spirecrest.
+    choose: { pool: station-module, count: 1 }
+    when: { expansion: everdell-newleaf-2022 }
+  - id: nightweave-module
+    title: Nightweave's Lair
+    text: >
+      Optional mode for 1 or 2 players: Nightweave replaces Rugwort as the rival. It cannot be combined with
+      Rugwort's solo rules.
+    choose: { pool: nightweave-module, count: 1 }
+    when: { expansion: everdell-mistwood-2022, players: { max: 2 } }
+
+  - id: board
+    title: Board and Ever Tree
+    text: >
+      Unfold the board and stand the Ever Tree on its stump. With Bellfaire you may use the Bellfaire board instead
+      of the 3D tree: it holds the season worker spots, the special Events, the Market and the Garland.
+  - id: supply
+    title: Supply
+    text: >
+      Put the twigs, resin, pebbles and berries in piles along the river, with the point tokens and the occupied
+      tokens next to the board. The supply is unlimited: use a substitute if a pile runs out.
+  - id: forest-2
+    title: Forest locations
+    text: >
+      Shuffle the Forest cards (with those of the expansions in play) and place **3** face up on the clearings.
+      Return the others to the box. Only the first worker spot of each Forest card is used below 4 players.
+    when: { players: { max: 2 } }
+  - id: forest-3
+    title: Forest locations
+    text: >
+      Shuffle the Forest cards (with those of the expansions in play) and place **4** face up on the clearings.
+      Return the others to the box. The second worker spot of each Forest card is only used at 4 players or more.
+    when: { players: { min: 3 } }
+  - id: basic-events
+    title: Basic Events
+    text: Place the 4 basic Event tiles along the river.
+    when: { withoutExpansion: everdell-pearlbrook-2019 }
+  - id: basic-events-pearlbrook
+    title: No basic Events (Pearlbrook)
+    text: >
+      With Pearlbrook, the Wonder boards cover the basic Event spots: basic Events are not used in this game
+      (nor the extra basic Events of Bellfaire or Newleaf).
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: special-events
+    title: Special Events
+    text: >
+      Shuffle the special Event cards and place 4 face up on the lower branches of the Ever Tree (5 at 5 players,
+      6 at 6 players). Return the others to the box.
+  - id: special-events-pearlbrook
+    title: Pearlbrook special Event
+    text: Make sure at least 1 of the 4 special Events is a Pearlbrook one (swap one in if needed).
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: special-events-options
+    title: Special Event mix (Bellfaire, Newleaf)
+    text: >
+      Bellfaire and Newleaf each bring 9 special Events. Either shuffle them all together, draw 2 expansion
+      Events and 2 base ones, or use only the expansion ones. With Newleaf's bigger deck, the rulebook suggests
+      removing the base Events that need specific cards (such as Flying Doctor Service or Remembering the Fallen).
+    when: { expansion: [everdell-bellfaire-2019, everdell-newleaf-2022] }
+  - id: bellfaire-modules
+    title: Bellfaire modules
+    text: >
+      Optional, each on its own:
+
+      - **Flower Festival**: an extra basic Event, placed in the middle of the basic Events (not with Pearlbrook).
+      - **Garland Award**: shuffle the 7 Garland tiles and reveal 1.
+      - **Market**: place the Market board (or use the Bellfaire board) with its 4 tokens on the *gain* side.
+      - **Player boards**: storage boards for each player's workers and resources.
+    when: { expansion: everdell-bellfaire-2019 }
+  - id: newleaf-modules
+    title: Newleaf modules
+    text: >
+      Optional, each on its own:
+
+      - **Tickets**: each player takes a Train Ticket, *Outbound* side up.
+      - **Reservations**: each player takes a Reservation token, *–* side up.
+      - **Basic Events**: add Big City and Scenic Flight to the basic Events (not with Pearlbrook).
+    when: { expansion: everdell-newleaf-2022 }
+  - id: mistwood-modules
+    title: Mistwood modules
+    text: >
+      Optional, each on its own:
+
+      - **Through Every Season**: replace the 8 base Farms with Mistwood's 8 special Farms (any mix of 8 Farms works).
+      - **Corrin Evertail**: shuffle the 5 Corrin cards into the main deck.
+      - **More Legends**: split the Legendary cards into Critters and Constructions, shuffle each and deal 1 of each
+        to every player, face up beside their city (not in hand). Return the rest to the box.
+    when: { expansion: everdell-mistwood-2022 }
+  - id: deck
+    title: Deck and Meadow
+    text: >
+      Shuffle the Critter and Construction cards, with the Pearlbrook and Newleaf cards when in play, and put the
+      deck in the Ever Tree. Deal 8 cards face up into the Meadow (numbered 1 at the top left to 8 at the bottom
+      right, for the solo rival). Discards go face down beside the tree.
+  - id: golden-tokens
+    title: Golden occupied tokens (Newleaf)
+    text: >
+      Each player takes 3 Golden occupied tokens: only they can play a Newleaf Critter or Construction for free.
+      In solo, Rugwort gets none.
+    when: { expansion: everdell-newleaf-2022 }
+  - id: pearlbrook
+    title: Pearlbrook river
+    text: >
+      Place the River board beside the main board, with the pearls in the Shoal. Put the Wonders under the Ever
+      Tree. Shuffle the River Citizens and keep 2 unseen, do the same with the River Locations, then shuffle those
+      4 cards and place 1 face down on each River spot, with 1 pearl on each. Return the other River cards to the box.
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: pearlbrook-players
+    title: Ambassadors and Adornments
+    text: >
+      Each player takes the Frog Ambassador of their colour and is dealt 2 Adornment cards face down, kept apart
+      from their hand (they do not count towards the hand limit).
+    when: { expansion: everdell-pearlbrook-2019 }
+  - id: spirecrest
+    title: Spirecrest mountain
+    text: >
+      Place the Mountain board along the lower half of the main board, with the Big Critters nearby. Sort the
+      Weather cards by season, shuffle each season and place 1 face down on its spot, then turn the winter one face
+      up. Shuffle the Foothills, Peaks and Ridge Discovery decks separately and place them face down on their spots.
+    when: { expansion: everdell-spirecrest-2020 }
+  - id: spirecrest-map
+    title: Expedition map tiles
+    text: >
+      Each player takes an Everdell map tile and puts their rabbit Traveler at the start of the Foothills. Shuffle
+      the 24 map tiles and lay **players + 1** tiles on each trail: face up on the Foothills, face down on the Peaks
+      and on the Ridge.
+    when: { expansion: everdell-spirecrest-2020, players: { min: 2 } }
+  - id: spirecrest-map-solo
+    title: Expedition map tiles
+    text: >
+      You and Rugwort each take an Everdell map tile and a Traveler. Shuffle the 24 map tiles and lay **2** tiles
+      on each trail: face up on the Foothills, face down on the Peaks and on the Ridge.
+    when: { expansion: everdell-spirecrest-2020, players: { max: 1 } }
+  - id: workers
+    title: Workers
+    text: >
+      Each player picks a colour and takes 2 workers. Put their other workers on the Ever Tree: 1 on spring,
+      1 on summer and 2 on autumn. Nobody starts with resources.
+  - id: workers-no-spring
+    title: No spring worker
+    text: >
+      At 5 or 6 players (Bellfaire), take each player's spring worker off the tree: nobody gains a worker when
+      preparing for spring.
+    when: { expansion: everdell-bellfaire-2019, players: { min: 5 } }
+  - id: hands
+    title: Starting hands
+    text: >
+      Draw from the deck by seat: the first player takes 5 cards, the second 6, the third 7 and the fourth 8.
+    when: { players: { min: 2, max: 4 } }
+  - id: hands-5-6
+    title: Starting hands
+    text: >
+      Draw from the deck by seat: 5 cards for the first and second players, 6 for the third and fourth, 7 for the
+      fifth and sixth. The hand limit is 7 instead of 8 at these player counts.
+    when: { expansion: everdell-bellfaire-2019, players: { min: 5 } }
+  - id: hands-solo
+    title: Starting hand
+    text: Draw 5 cards. Rugwort has no hand.
+    when: { players: { max: 1 } }
+  - id: player-powers
+    title: Player Powers
+    text: >
+      Deal 2 Player Power cards to each player: keep 1, return the other. Remove each player's spring worker
+      from the Ever Tree.
+    choose: { pool: powers, perPlayer: 2 }
+    when: { picked: { player-powers-module: [player-powers] } }
+  - id: rugwort
+    title: Rugwort, the solo rival
+    text: >
+      Set up as for 2 players and take the eight-sided die. Rugwort plays black. Put one of his workers on the
+      top-left Forest card and another on the basic location giving 3 twigs: both are blocked for you. Pick a year
+      (difficulty 1 to 3).
+    when: { players: { max: 1 } }
+  - id: rugwort-pearlbrook
+    title: Rugwort's Ambassador (Pearlbrook)
+    text: >
+      Roll the die for Rugwort's Ambassador: 1–2 first River spot, 3–4 second, 5–6 third, 7–8 fourth. He takes
+      its pearl, flips the card, gains another pearl, and the spot stays blocked.
+    when: { players: { max: 1 }, expansion: everdell-pearlbrook-2019 }
+  - id: first-player
+    title: First player
+    text: The most humble player starts; play goes clockwise.
+    when: { players: { min: 2 } }

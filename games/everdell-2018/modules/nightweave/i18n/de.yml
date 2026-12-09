@@ -1,0 +1,18 @@
+steps:
+  nightweave-setup:
+    title: Nightweaves Versteck
+    text: >
+      Benutzt Nightweave **statt Rugwort**: Ignoriert Rugworts Vorbereitung. Bereitet alles wie für 2 Spieler vor,
+      wenn ihr allein spielt, wie für 3 Spieler bei 2 Menschen, und entfernt das besondere Ereignis *Everdell Games*.
+      Jeder Mensch beginnt mit 5 Karten. Nightweave nimmt den achtseitigen Würfel (mit Newleaf den zwölfseitigen) und
+      1 verdeckte Karte als Hand (2 bei 2 Menschen). Stellt ihre Figur und 2 Spinnenarbeiter in ihr Versteck und die
+      anderen 6 unter *Auf Jahreszeit vorbereiten*.
+  nightweave-level:
+    title: Schwierigkeit und Aktivitätsstapel
+    text: >
+      Wählt eine Stufe von 0 (Zahm) bis 4 (Furchterregend) und nehmt deren Wertungskarte. Sortiert die
+      Aktivitätskarten nach Jahreszeit (ohne Pearlbrook entfernt ihr dessen 2 Karten). Wählt unter den 5
+      Winterkarten mit einem Spinnenarbeiter 2 aus: Legt 1 ungesehen zurück in die Schachtel und legt die andere
+      beiseite. Mischt die anderen 7 Winterkarten und legt die beiseitegelegte oben darauf: ein Stapel aus 8 Karten.
+      Legt die anderen Jahreszeiten getrennt als Stapel bereit und den Jahreszeitenmarker mit der Winterseite nach
+      oben. Nightweave spielt zuerst.

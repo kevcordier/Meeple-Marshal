@@ -1,0 +1,337 @@
+name: Everdell
+description: >
+  Las criaturas del valle de Everdell construyen una ciudad de 15 cartas a lo largo de cuatro estaciones. Coloca
+  trabajadores para obtener ramitas, resina, guijarros y bayas, juega construcciones y criaturas que se encadenan
+  entre sí y celebra eventos para conseguir más puntos. Diseñado por James A. Wilson y publicado por Starling Games
+  en 2018.
+expansions:
+  everdell-pearlbrook-2019: "Everdell: Pearlbrook"
+  everdell-spirecrest-2020: "Everdell: Spirecrest"
+  everdell-bellfaire-2019: "Everdell: Bellfaire"
+  everdell-newleaf-2022: "Everdell: Newleaf"
+  everdell-mistwood-2022: "Everdell: Mistwood"
+setup:
+  pools:
+    player-powers-module:
+      no-player-powers: { name: Sin poderes de jugador }
+      player-powers: { name: Con poderes de jugador, description: "Cada jugador conserva 1 de las 2 cartas de poder de jugador que recibe." }
+    station-module:
+      no-station: { name: Sin la Estación de Newleaf, description: "Solo cartas de Newleaf (fichas de ocupado doradas), sin tablero de Estación." }
+      station: { name: Con la Estación de Newleaf, description: "Tablero de Estación, Visitantes, losetas de Vagón y la Colina." }
+    nightweave-module:
+      no-nightweave: { name: Sin la Guarida de Nightweave }
+      nightweave: { name: "Guarida de Nightweave (1-2 jugadores)", description: "Juega contra Nightweave, una rival automatizada, en lugar de Rugwort." }
+    powers:
+      axolotls: { name: Axolotes }
+      cardinals: { name: Cardenales }
+      foxes: { name: Zorros }
+      hedgehogs: { name: Erizos }
+      lizards: { name: Lagartos }
+      mice: { name: Ratones }
+      moles: { name: Topos }
+      otters: { name: Nutrias }
+      owls: { name: Búhos }
+      platypuses: { name: Ornitorrincos }
+      rats: { name: Ratas, description: "No permitido en solitario: roba otra carta." }
+      squirrels: { name: Ardillas }
+      starlings: { name: Estorninos }
+      toads: { name: Sapos }
+      turtles: { name: Tortugas }
+      bats: { name: Murciélagos }
+      cats: { name: Gatos }
+      honeybees: { name: Abejas melíferas }
+      snails: { name: Caracoles }
+      butterflies: { name: Mariposas }
+      pigs: { name: Cerdos }
+      spiders: { name: Arañas, description: "No permitido con la Guarida de Nightweave: roba otra carta." }
+      stoats: { name: Armiños }
+  steps:
+    player-powers-module:
+      title: Poderes de jugador
+      text: >
+        Módulo opcional de Bellfaire, Newleaf o Mistwood: cada jugador recibe un poder que modifica una regla a su
+        favor. Con poderes, nadie gana un trabajador al prepararse para la primavera.
+    station-module:
+      title: Estación de Newleaf
+      text: >
+        Módulo opcional: el tablero de Estación con Visitantes y Vagones. El reglamento desaconseja combinarlo con
+        Pearlbrook o Spirecrest.
+    nightweave-module:
+      title: Guarida de Nightweave
+      text: >
+        Modo opcional para 1 o 2 jugadores: Nightweave sustituye a Rugwort como rival. No se puede combinar con las
+        reglas en solitario de Rugwort.
+    board:
+      title: Tablero y Árbol Eterno
+      text: >
+        Despliega el tablero y coloca el Árbol Eterno sobre su tocón. Con Bellfaire puedes usar el tablero de
+        Bellfaire en lugar del árbol en 3D: incluye los espacios de trabajadores de cada estación, los Eventos
+        especiales, el Mercado y la Guirnalda.
+    supply:
+      title: Reserva
+      text: >
+        Pon las ramitas, la resina, los guijarros y las bayas en montones a lo largo del río, y las fichas de puntos
+        y las fichas de ocupado junto al tablero. La reserva es ilimitada: usa un sustituto si se agota un montón.
+    forest-2:
+      title: Localizaciones del Bosque
+      text: >
+        Baraja las cartas de Bosque (junto con las de las expansiones en juego) y coloca **3** boca arriba en los
+        claros. Devuelve las demás a la caja. Con menos de 4 jugadores solo se usa el primer espacio de trabajador
+        de cada carta de Bosque.
+    forest-3:
+      title: Localizaciones del Bosque
+      text: >
+        Baraja las cartas de Bosque (junto con las de las expansiones en juego) y coloca **4** boca arriba en los
+        claros. Devuelve las demás a la caja. El segundo espacio de trabajador de cada carta de Bosque solo se usa
+        con 4 jugadores o más.
+    basic-events:
+      title: Eventos básicos
+      text: Coloca las 4 losetas de Evento básico a lo largo del río.
+    basic-events-pearlbrook:
+      title: Sin Eventos básicos (Pearlbrook)
+      text: >
+        Con Pearlbrook, los tableros de Maravilla cubren los espacios de los Eventos básicos: en esta partida no se
+        usan Eventos básicos (ni los Eventos básicos adicionales de Bellfaire o Newleaf).
+    special-events:
+      title: Eventos especiales
+      text: >
+        Baraja las cartas de Evento especial y coloca 4 boca arriba en las ramas bajas del Árbol Eterno (5 con 5
+        jugadores, 6 con 6 jugadores). Devuelve las demás a la caja.
+    special-events-pearlbrook:
+      title: Evento especial de Pearlbrook
+      text: Asegúrate de que al menos 1 de los 4 Eventos especiales sea de Pearlbrook (cambia uno si hace falta).
+    special-events-options:
+      title: Mezcla de Eventos especiales (Bellfaire, Newleaf)
+      text: >
+        Bellfaire y Newleaf aportan cada una 9 Eventos especiales. Puedes barajarlos todos juntos, robar 2 Eventos de
+        expansión y 2 del juego base, o usar solo los de expansión. Con el mazo más grande de Newleaf, el reglamento
+        sugiere retirar los Eventos base que exigen cartas concretas (como Servicio médico volante o Recordar a los
+        caídos).
+    bellfaire-modules:
+      title: Módulos de Bellfaire
+      text: >
+        Opcionales, cada uno por separado:
+
+        - **Festival de las Flores**: un Evento básico adicional, colocado en medio de los Eventos básicos (no con
+        Pearlbrook).
+
+        - **Premio Guirnalda**: baraja las 7 losetas de Guirnalda y revela 1.
+
+        - **Mercado**: coloca el tablero del Mercado (o usa el tablero de Bellfaire) con sus 4 fichas por la cara de
+        *obtener*.
+
+        - **Tableros de jugador**: tableros de almacenaje para los trabajadores y recursos de cada jugador.
+    newleaf-modules:
+      title: Módulos de Newleaf
+      text: >
+        Opcionales, cada uno por separado:
+
+        - **Billetes**: cada jugador toma un Billete de tren, por la cara de *Ida*.
+
+        - **Reservas**: cada jugador toma una ficha de Reserva, por la cara *–*.
+
+        - **Eventos básicos**: añade Gran Ciudad y Vuelo panorámico a los Eventos básicos (no con Pearlbrook).
+    mistwood-modules:
+      title: Módulos de Mistwood
+      text: >
+        Opcionales, cada uno por separado:
+
+        - **A través de todas las estaciones**: sustituye las 8 Granjas base por las 8 Granjas especiales de Mistwood
+        (vale cualquier mezcla de 8 Granjas).
+
+        - **Corrin Evertail**: baraja las 5 cartas de Corrin en el mazo principal.
+
+        - **Más leyendas**: separa las cartas Legendarias en Criaturas y Construcciones, baraja cada grupo y reparte
+        1 de cada a cada jugador, boca arriba junto a su ciudad (no en la mano). Devuelve el resto a la caja.
+    deck:
+      title: Mazo y Pradera
+      text: >
+        Baraja las cartas de Criatura y Construcción, junto con las de Pearlbrook y Newleaf si están en juego, y pon
+        el mazo en el Árbol Eterno. Coloca 8 cartas boca arriba en la Pradera (numeradas del 1 arriba a la izquierda
+        al 8 abajo a la derecha, para el rival en solitario). Los descartes van boca abajo junto al árbol.
+    golden-tokens:
+      title: Fichas de ocupado doradas (Newleaf)
+      text: >
+        Cada jugador toma 3 fichas de ocupado doradas: solo ellas permiten jugar gratis una Criatura o Construcción
+        de Newleaf. En solitario, Rugwort no recibe ninguna.
+    pearlbrook:
+      title: Río de Pearlbrook
+      text: >
+        Coloca el tablero del Río junto al tablero principal, con las perlas en el Banco. Pon las Maravillas bajo el
+        Árbol Eterno. Baraja los Ciudadanos del Río y aparta 2 sin mirarlos; haz lo mismo con las Localizaciones del
+        Río, baraja esas 4 cartas y coloca 1 boca abajo en cada espacio del Río, con 1 perla encima. Devuelve las
+        demás cartas del Río a la caja.
+    pearlbrook-players:
+      title: Embajadores y Adornos
+      text: >
+        Cada jugador toma el Embajador Rana de su color y recibe 2 cartas de Adorno boca abajo, que guarda aparte de
+        su mano (no cuentan para el límite de mano).
+    spirecrest:
+      title: Montaña de Spirecrest
+      text: >
+        Coloca el tablero de la Montaña a lo largo de la mitad inferior del tablero principal, con las Grandes
+        Criaturas cerca. Separa las cartas de Clima por estación, baraja cada estación y coloca 1 boca abajo en su
+        espacio; después, da la vuelta a la de invierno. Baraja por separado los mazos de Descubrimiento de las
+        Estribaciones, las Cumbres y la Cresta, y colócalos boca abajo en sus espacios.
+    spirecrest-map:
+      title: Losetas del mapa de la expedición
+      text: >
+        Cada jugador toma una loseta de mapa de Everdell y pone a su Viajero conejo al inicio de las Estribaciones.
+        Baraja las 24 losetas de mapa y coloca **jugadores + 1** losetas en cada sendero: boca arriba en las
+        Estribaciones, boca abajo en las Cumbres y en la Cresta.
+    spirecrest-map-solo:
+      title: Losetas del mapa de la expedición
+      text: >
+        Tú y Rugwort tomáis cada uno una loseta de mapa de Everdell y un Viajero. Baraja las 24 losetas de mapa y
+        coloca **2** losetas en cada sendero: boca arriba en las Estribaciones, boca abajo en las Cumbres y en la
+        Cresta.
+    workers:
+      title: Trabajadores
+      text: >
+        Cada jugador elige un color y toma 2 trabajadores. Pon sus demás trabajadores en el Árbol Eterno: 1 en
+        primavera, 1 en verano y 2 en otoño. Nadie empieza con recursos.
+    workers-no-spring:
+      title: Sin trabajador de primavera
+      text: >
+        Con 5 o 6 jugadores (Bellfaire), retira del árbol el trabajador de primavera de cada jugador: nadie gana un
+        trabajador al prepararse para la primavera.
+    hands:
+      title: Manos iniciales
+      text: >
+        Roba del mazo según el asiento: el primer jugador toma 5 cartas, el segundo 6, el tercero 7 y el cuarto 8.
+    hands-5-6:
+      title: Manos iniciales
+      text: >
+        Roba del mazo según el asiento: 5 cartas para el primer y el segundo jugador, 6 para el tercero y el cuarto,
+        7 para el quinto y el sexto. El límite de mano es 7 en lugar de 8 con estos números de jugadores.
+    hands-solo:
+      title: Mano inicial
+      text: Roba 5 cartas. Rugwort no tiene mano.
+    player-powers:
+      title: Poderes de jugador
+      text: >
+        Reparte 2 cartas de poder de jugador a cada jugador: conserva 1 y devuelve la otra. Retira el trabajador de
+        primavera de cada jugador del Árbol Eterno.
+    rugwort:
+      title: Rugwort, el rival en solitario
+      text: >
+        Prepara la partida como para 2 jugadores y toma el dado de ocho caras. Rugwort juega con el negro. Pon uno de
+        sus trabajadores en la carta de Bosque de arriba a la izquierda y otro en la localización básica que da 3
+        ramitas: ambas quedan bloqueadas para ti. Elige un año (dificultad de 1 a 3).
+    rugwort-pearlbrook:
+      title: Embajador de Rugwort (Pearlbrook)
+      text: >
+        Tira el dado para el Embajador de Rugwort: 1–2 primer espacio del Río, 3–4 segundo, 5–6 tercero, 7–8 cuarto.
+        Toma su perla, da la vuelta a la carta, gana otra perla y el espacio sigue bloqueado.
+    first-player:
+      title: Primer jugador
+      text: Empieza el jugador más humilde; se juega en el sentido de las agujas del reloj.
+score:
+  categories:
+    cards: { label: Puntos de cartas, hint: "Puntos base impresos en cada carta de tu ciudad." }
+    tokens: { label: Fichas de puntos, hint: "Fichas de puntos, incluidas las que están sobre cartas de tu ciudad." }
+    prosperity: { label: Bonificaciones de Prosperidad, hint: "Bonificaciones de fin de partida de tus cartas moradas de Prosperidad (y otros efectos de cartas de fin de partida)." }
+    journey: { label: Viaje, hint: "Valor de cada uno de tus trabajadores en un espacio del Viaje." }
+    basic-events: { label: Eventos básicos, hint: "Puntos de los Eventos básicos que has conseguido." }
+    special-events: { label: Eventos especiales, hint: "Puntos de los Eventos especiales que has conseguido." }
+    wonders: { label: Maravillas, hint: "Puntos de las Maravillas que has construido." }
+    adornments: { label: Adornos, hint: "Puntos de fin de partida de tus Adornos." }
+    pearls: { label: Perlas, hint: "Número de perlas que te quedan: 2 puntos cada una." }
+    discoveries: { label: Cartas de Descubrimiento, hint: "Puntos de tus cartas de Descubrimiento." }
+    expedition: { label: Expedición, hint: "Puntos de las losetas de mapa que has alcanzado en tu Expedición." }
+    garland: { label: Premio Guirnalda, hint: "6 puntos por tener más cartas del tipo del Premio, 3 para el segundo (los empates comparten el puesto)." }
+    visitors: { label: Visitantes, hint: "Puntos de los Visitantes cuyo requisito cumples." }
+  tiebreakRule: >
+    Gana el jugador empatado que haya conseguido más Eventos. Si persiste el empate, gana el que conserve más
+    recursos.
+play:
+  turn:
+    turn:
+      title: Tu turno
+      text: >
+        Realiza **una** acción: colocar un trabajador, jugar una carta o prepararte para la siguiente estación (solo
+        cuando todos tus trabajadores estén colocados). Cuando no puedas o no quieras actuar más, pasa: tu partida
+        ha terminado.
+    seasons:
+      title: Estaciones
+      text: >
+        Prepararse para la estación devuelve todos tus trabajadores y después: **primavera** +1 trabajador y se
+        activan tus cartas verdes de Producción; **verano** +1 trabajador y robas 2 cartas de la Pradera; **otoño**
+        +2 trabajadores y se activan tus cartas verdes de Producción. El otoño es la última estación.
+    explore:
+      title: Explorar (Spirecrest)
+      text: >
+        Justo después de cada Preparación de estación: añade una loseta de mapa a tu Expedición, descubre 1 de las 3
+        primeras cartas del mazo de Descubrimiento de la zona (gratis, luego 1, luego 2) y mueve a tu Viajero a la
+        siguiente zona, revelando su Clima.
+    rugwort:
+      title: Rugwort
+      text: >
+        Tras cada carta que añadas a tu ciudad, Rugwort juega la carta de la Pradera que indique su tirada (rellena
+        antes la Pradera si jugaste desde ella). Se prepara para cada estación justo después de ti.
+  actions:
+    place-worker:
+      title: Colocar un trabajador
+      tag: Acción
+      text: >
+        Pon un trabajador en una localización libre y obtén su recompensa de inmediato: una localización básica o de
+        Bosque, una carta de Destino (si está abierta y es de un rival, le da 1 punto), el Refugio, el Viaje (solo en
+        otoño) o un Evento cuyos requisitos cumplas.
+    play-card:
+      title: Jugar una carta
+      tag: Acción
+      text: >
+        Paga su coste desde tu mano o la Pradera, o juega gratis una Criatura ocupando su Construcción
+        correspondiente. Tu ciudad admite 15 cartas.
+    prepare:
+      title: Prepararse para la estación
+      tag: Acción
+      text: Solo cuando todos tus trabajadores estén colocados. Recupéralos todos y obtén la bonificación de la siguiente estación.
+    ambassador:
+      title: Enviar a tu Embajador
+      tag: Pearlbrook
+      text: >
+        Visita un Destino del Río cuyo requisito cumplas (el primer visitante se lleva su perla) o el Banco: paga
+        2 recursos y descarta 2 cartas para obtener 1 perla.
+    adornment:
+      title: Jugar un Adorno
+      tag: Pearlbrook
+      text: Paga 1 perla para jugar uno de tus Adornos; como máximo uno por turno.
+    wonder:
+      title: Construir una Maravilla
+      tag: Pearlbrook
+      text: Coloca un trabajador en una Maravilla, paga sus recursos y perlas y descarta sus cartas. Ninguna habilidad puede ayudar.
+    market:
+      title: Visitar el Mercado
+      tag: Bellfaire
+      text: >
+        Obtén los bienes de una ficha (que pasa a su cara de *intercambio*), o paga el coste de una ficha de
+        *intercambio* para obtener 3 puntos y 2 recursos a tu elección. Solo 1 de tus trabajadores a la vez.
+    reserve:
+      title: Reservar una carta
+      tag: Newleaf
+      text: >
+        Toma una carta de la Pradera o de la Estación y ponla bajo tu ficha de Reserva. Podrás jugarla más tarde con
+        1 recurso menos, una vez por estación.
+    ticket:
+      title: Usar tu Billete
+      tag: Newleaf
+      text: >
+        Da la vuelta a tu Billete de Ida para mover uno de tus trabajadores colocados a una nueva localización y
+        usarla. Tras prepararte para el verano, descarta la cara de Vuelta para un segundo movimiento.
+automa:
+  name: Rugwort
+  intro: >
+    Roba una carta **cada vez que añadas una carta a tu ciudad** (jugar una Paloma mensajera cuenta como 2; el Bufón
+    que juegues tú no cuenta): Rugwort juega en su ciudad la carta de la Pradera de ese espacio y después se rellena
+    la Pradera. Los espacios van del 1 arriba a la izquierda al 8 abajo a la derecha; puede elegir un espacio aunque
+    uno de sus trabajadores lo bloquee.
+  cards:
+    slot-1: { title: Espacio 1 de la Pradera, text: Rugwort juega la carta del espacio 1 (fila superior, izquierda). }
+    slot-2: { title: Espacio 2 de la Pradera, text: Rugwort juega la carta del espacio 2 (fila superior). }
+    slot-3: { title: Espacio 3 de la Pradera, text: Rugwort juega la carta del espacio 3 (fila superior). }
+    slot-4: { title: Espacio 4 de la Pradera, text: Rugwort juega la carta del espacio 4 (fila superior, derecha). }
+    slot-5: { title: Espacio 5 de la Pradera, text: Rugwort juega la carta del espacio 5 (fila inferior, izquierda). }
+    slot-6: { title: Espacio 6 de la Pradera, text: Rugwort juega la carta del espacio 6 (fila inferior). }
+    slot-7: { title: Espacio 7 de la Pradera, text: Rugwort juega la carta del espacio 7 (fila inferior). }
+    slot-8: { title: Espacio 8 de la Pradera, text: Rugwort juega la carta del espacio 8 (fila inferior, derecha). }

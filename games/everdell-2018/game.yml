@@ -1,0 +1,25 @@
+name: Everdell
+lang: en
+bggId: 199792
+players: { min: 1, max: 4 }
+duration: { min: 40, max: 80 }
+age: 10
+solo: true
+complexity: medium
+melodiceUrl: null
+description: >
+  Critters of the Everdell valley build a city of 15 cards over four seasons. Place workers to gather
+  twigs, resin, pebbles and berries, play constructions and critters that chain together, and celebrate
+  events for the most points. Designed by James A. Wilson, published by Starling Games in 2018.
+released: 2018
+designers: [James A. Wilson]
+artists: [Andrew Bosley, Cody Jones, Dann May]
+publishers: [Starling Games (II)]
+tags: [worker-placement, engine-building, card-game, set-collection, resource-management, hand-management, animals, fantasy]
+relations: []
+expansions:
+  - { slug: everdell-pearlbrook-2019, name: "Everdell: Pearlbrook", bggId: 259996 }
+  - { slug: everdell-spirecrest-2020, name: "Everdell: Spirecrest", bggId: 289056 }
+  - { slug: everdell-bellfaire-2019, name: "Everdell: Bellfaire", bggId: 289057, players: { min: 1, max: 6 } }
+  - { slug: everdell-newleaf-2022, name: "Everdell: Newleaf", bggId: 332390 }
+  - { slug: everdell-mistwood-2022, name: "Everdell: Mistwood", bggId: 332397 }

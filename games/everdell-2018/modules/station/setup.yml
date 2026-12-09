@@ -1,0 +1,9 @@
+# Newleaf Station module: steps grafted into the setup when it is chosen.
+steps:
+  - id: station
+    title: Newleaf Station
+    text: >
+      Place the Station board along the right side of the main board. Shuffle the Visitor cards, split them into
+      two roughly equal face-up stacks on the visitor platform. Deal 3 cards from the main deck face up on the
+      Station. Put the Train Car tiles in the bag and draw 3, one beside each Station card.
+    after: deck

@@ -1,0 +1,18 @@
+# Rugwort, the base game's solo rival. His only random part is an eight-sided die naming a Meadow slot:
+# every card reshuffles the deck, so each draw is a fair d8 roll.
+name: Rugwort
+players: { max: 1 }
+intro: >
+  Draw a card **each time you add a card to your city** (a Postal Pigeon play counts as 2, the Fool you play does
+  not): Rugwort plays the Meadow card in that slot into his city, then refill the Meadow. Slots go from 1 at the
+  top left to 8 at the bottom right; he may take a slot even if one of his workers blocks it.
+reshuffle: true
+cards:
+  - { id: slot-1, title: Meadow slot 1, text: Rugwort plays the card in slot 1 (top row, left)., reshuffle: true }
+  - { id: slot-2, title: Meadow slot 2, text: Rugwort plays the card in slot 2 (top row)., reshuffle: true }
+  - { id: slot-3, title: Meadow slot 3, text: Rugwort plays the card in slot 3 (top row)., reshuffle: true }
+  - { id: slot-4, title: Meadow slot 4, text: Rugwort plays the card in slot 4 (top row, right)., reshuffle: true }
+  - { id: slot-5, title: Meadow slot 5, text: Rugwort plays the card in slot 5 (bottom row, left)., reshuffle: true }
+  - { id: slot-6, title: Meadow slot 6, text: Rugwort plays the card in slot 6 (bottom row)., reshuffle: true }
+  - { id: slot-7, title: Meadow slot 7, text: Rugwort plays the card in slot 7 (bottom row)., reshuffle: true }
+  - { id: slot-8, title: Meadow slot 8, text: Rugwort plays the card in slot 8 (bottom row, right)., reshuffle: true }

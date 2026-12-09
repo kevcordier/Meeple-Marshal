@@ -1,0 +1,17 @@
+steps:
+  nightweave-setup:
+    title: Guarida de Nightweave
+    text: >
+      Usa a Nightweave **en lugar de Rugwort**: ignora la preparación de Rugwort. Prepara la partida como para 2
+      jugadores si juegas solo, como para 3 jugadores con 2 humanos, y retira el Evento especial *Everdell Games*.
+      Cada humano empieza con 5 cartas. Nightweave toma el dado de ocho caras (el de doce con Newleaf) y 1 carta
+      boca abajo como mano (2 con 2 humanos). Coloca su figura y 2 trabajadores araña en su guarida y los otros 6
+      bajo *Prepararse para la estación*.
+  nightweave-level:
+    title: Dificultad y mazo de Actividad
+    text: >
+      Elige un nivel de 0 (Dócil) a 4 (Aterrador) y toma su carta de Puntuación. Separa las cartas de Actividad por
+      estación (sin Pearlbrook, retira sus 2 cartas). Entre las 5 cartas de invierno que muestran un trabajador
+      araña, elige 2: devuelve 1 a la caja sin mirarla y aparta la otra. Baraja las otras 7 cartas de invierno y
+      pon encima la que apartaste: un mazo de 8 cartas. Apila las demás estaciones aparte y pon la ficha de
+      Estación por su cara de invierno. Nightweave juega primero.
