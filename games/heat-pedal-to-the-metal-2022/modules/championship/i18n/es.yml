@@ -1,0 +1,20 @@
+# Traducción al español de los pasos del módulo Campeonato, con las claves de modules/championship/setup.yml.
+steps:
+  season:
+    title: Temporada
+    text: >
+      Elige una temporada: sus cartas de Evento dan el orden de los circuitos. Los jugadores usan el tablero de
+      Campeonato, que contiene el mazo de Patrocinios, el mazo de Mejoras (Normales, Avanzadas o ambas) y las pilas de
+      Clima y de Condiciones de la carretera. Cada jugador recibe una hoja de puntuación de la temporada.
+  before-each-race:
+    title: Antes de cada carrera
+    text: >
+      Coloca la carta de Evento y la carta de Circuito de la carrera. La carrera 1 empieza en orden aleatorio; las
+      siguientes empiezan en el orden de la clasificación (empates: mejor resultado en la carrera anterior). Después
+      sigue los iconos de la carta de Evento de arriba abajo: **1. Construye tu coche**: revela tantas Mejoras como
+      jugadores más 3; elige desde el fondo de la parrilla hacia delante; el último jugador puede entonces cambiar una
+      de sus Mejoras por una sobrante. **2. Patrocinio**: roba las cartas indicadas. **3. Curva de prensa**: coloca una
+      figura junto a cada curva marcada en la carta de Circuito. **4. Clima y Condiciones de la carretera**. **5.
+      Evento**: lee en voz alta su regla especial. **6. Tablero individual**: baraja las cartas Básicas, las Mejoras,
+      los Patrocinios conservados de carreras anteriores y las cartas de Estrés; Calor en el Motor, marcha en 1.ª,
+      añade los nuevos Patrocinios a tu mano y después roba hasta tener 7 cartas.

@@ -1,0 +1,20 @@
+# Traduction française des étapes du module Championnat, indexées par les ids de modules/championship/setup.yml.
+steps:
+  season:
+    title: Saison
+    text: >
+      Choisissez une saison : ses cartes Événement donnent l'ordre des circuits. Les joueurs utilisent le tapis
+      Championnat, qui contient la pioche Sponsor, la pioche Amélioration (Normales, Avancées ou les deux) et les piles
+      Météo et Conditions de route. Chaque joueur reçoit une feuille de score pour la saison.
+  before-each-race:
+    title: Avant chaque course
+    text: >
+      Placez la carte Événement et la carte Circuit de la course. La course 1 démarre dans un ordre aléatoire ; les
+      suivantes partent selon le classement (égalité : meilleur résultat de la course précédente). Suivez ensuite les
+      icônes de la carte Événement de haut en bas : **1. Construisez votre voiture** : révélez autant d'Améliorations que
+      de joueurs plus 3 ; choisissez de l'arrière de la grille vers l'avant, puis le dernier joueur peut échanger l'une de
+      ses Améliorations contre une restante. **2. Sponsors** : piochez les cartes indiquées. **3. Virage presse** : posez
+      une figurine à chaque virage marqué sur la carte Circuit. **4. Météo et conditions de route**. **5. Événement** : lisez
+      sa règle spéciale à voix haute. **6. Tapis du joueur** : mélangez les cartes de base, les Améliorations, les Sponsors
+      conservés des courses précédentes et les cartes Stress ; Chaleur dans le Moteur, vitesse sur la 1re, ajoutez les
+      nouveaux Sponsors à votre main, puis piochez jusqu'à 7 cartes.

@@ -1,0 +1,21 @@
+# Traducción al español de los pasos del módulo Leyendas, con las claves de modules/legends/setup.yml.
+steps:
+  legends-deck:
+    title: Mazo de Leyendas
+    text: >
+      Coloca el tablero de Leyendas cerca del tablero y baraja sobre él las 10 cartas de Leyendas boca abajo. Añade
+      cualquier número de coches de Leyenda (se aconsejan al menos 2) a la parrilla de salida aleatoria junto con los
+      jugadores.
+  legends-expansion-deck:
+    title: Dificultad de las Leyendas (Heat Legends)
+    text: >
+      Aparta las cartas de Leyendas del juego base y elige un nivel. **1**: cualquier mazo de la expansión, ignorando
+      las Estrellas (como en el módulo base). **2**: mazo verde. **3**: verde + amarillo. **4**: amarillo. **5**:
+      amarillo + rojo. **6**: rojo. A partir del nivel 2, baraja el mazo de Potenciadores junto al mazo de Leyendas
+      (módulo Estrella). Añade cualquier número de coches de Leyenda a la parrilla de salida aleatoria.
+  rivals:
+    title: Rivales (Heat Legends, opcional)
+    text: >
+      Con nivel 2 o superior puedes añadir Rivales: en una carrera única, las dos Leyendas más adelantadas en la
+      parrilla toman sus cartas de Rival. En un Campeonato, no hay Rivales en la carrera 1; después, las dos Leyendas
+      mejor clasificadas son los Rivales.

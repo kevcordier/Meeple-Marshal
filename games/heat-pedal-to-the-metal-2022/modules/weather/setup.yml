@@ -1,0 +1,16 @@
+# Weather & Road Conditions module (Advanced Play booklet): steps grafted into the setup when it is chosen.
+steps:
+  - id: weather-token
+    title: Weather
+    text: >
+      Draw 1 Weather token for the whole race and place it on the Billboard space. Adjust each player's starting Heat
+      and Stress cards as it shows.
+    after: player-sets
+  - id: road-conditions
+    title: Road Conditions
+    text: >
+      Draw one Road Condition token per corner of the track and reveal them in race order. A token with the sector
+      symbol goes on the tent of the sector after that corner; any other token goes next to the corner itself. With
+      chicanes, draw only one token per chicane: a sector token affects the sector after it, any other token both
+      of its Corner Lines.
+    after: player-sets

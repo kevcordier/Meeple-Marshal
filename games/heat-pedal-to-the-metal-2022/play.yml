@@ -1,0 +1,52 @@
+rotateFirstPlayer: false
+
+turn:
+  - id: shift-gears
+    title: 1. Shift gears (everyone)
+    text: Stay in gear or move one gear up or down. Moving two gears at once costs 1 Heat.
+  - id: play-cards
+    title: 2. Play cards (everyone)
+    text: Play face down as many cards as your gear (1 to 4). Heat cards can never be played.
+  - id: order
+    title: Then car by car
+    text: Starting with the car in front, each car resolves steps 3 to 9 before the next one.
+  - id: reveal-move
+    title: 3. Reveal & move
+    text: >
+      Add up your cards: that is your Speed. Move exactly that many spaces. Each Stress card: flip cards from your
+      deck until a Basic card shows and add its value. A full space sends you to the first free spot behind.
+  - id: adrenaline
+    title: 4. Adrenaline
+    text: The last car (last two with 5+ cars at the start) may take +1 Speed and 1 space, and/or Cooldown 1.
+  - id: react
+    title: 5. React
+    text: Use your symbols in any order, such as the gear Cooldown, Boost (pay 1 Heat, flip to a Basic card, once a turn) and Upgrade symbols.
+  - id: slipstream
+    title: 6. Slipstream
+    text: Ending next to or just behind a car, you may move 2 more spaces. It does not count as Speed for corners.
+  - id: check-corner
+    title: 7. Check corner
+    text: >
+      For each Corner Line crossed, pay 1 Heat per point of Speed above its limit. Cannot pay? **Spin out**: pay all
+      your Heat, go back before the line, take 1 Stress (2 in 3rd/4th gear) into hand, gear to 1st.
+  - id: discard
+    title: 8. Discard
+    text: Discard any cards you want from your hand, except Heat and Stress.
+  - id: replenish
+    title: 9. Replenish
+    text: Discard your played cards and draw back up to 7.
+  - id: legends-move
+    title: Legends move
+    text: >
+      Reveal the top Legends card when the first Legend moves. Past the Legends Line: move the next corner's limit +
+      the diamond value (one corner at most). Before it: move its Top Speed, or stop on the numbered diamond space
+      before the corner if Top Speed would cross it.
+
+actions:
+  - { id: boost, title: Boost, tag: React, text: "Once per turn, pay 1 Heat from your Engine, flip cards to the first Basic card and move its value. It counts as Speed for corners." }
+  - { id: cooldown, title: Cooldown, tag: React, text: "Move that many Heat cards from your hand back to your Engine." }
+  - { id: cluttered-hand, title: Cluttered hand, tag: Rule, text: "Not enough playable cards for your gear: play them all and fill with Heat. Your car does not move, gear back to 1st." }
+  - { id: flooded, title: Flooded space, tag: Heavy Rain, text: "Starting the round on a flooded space, shifting down costs 1 extra Heat per gear.", when: { expansion: heat-heavy-rain-2024 } }
+  - { id: tunnel, title: Tunnel, tag: Tunnel Vision, text: "While in a tunnel, you cannot discard cards from your hand (Cooldown and Scrap still work).", when: { expansion: heat-tunnel-vision-2025 } }
+  - { id: draft, title: Draft, tag: Tunnel Vision, text: "Move up to N spaces through empty spaces only, ending right behind a car. Works across the finish line.", when: { expansion: heat-tunnel-vision-2025 } }
+  - { id: super-cool, title: Super Cool, tag: Heavy Rain, text: "Move up to N Heat cards from your discard pile back to your Engine.", when: { expansion: heat-heavy-rain-2024 } }

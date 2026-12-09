@@ -1,0 +1,20 @@
+# Traduction française des étapes du module Légendes, indexées par les ids de modules/legends/setup.yml.
+steps:
+  legends-deck:
+    title: Pioche Légendes
+    text: >
+      Placez le tapis Légendes près du plateau et mélangez dessus les 10 cartes Légendes face cachée. Ajoutez autant de
+      voitures Légendes que vous voulez (au moins 2 conseillées) à la grille de départ aléatoire avec les joueurs.
+  legends-expansion-deck:
+    title: Difficulté des Légendes (Heat Legends)
+    text: >
+      Mettez de côté les cartes Légendes de base et choisissez un niveau. **1** : n'importe quelle pioche de l'extension,
+      Étoiles ignorées (comme le module de base). **2** : pioche verte. **3** : verte + jaune. **4** : jaune. **5** :
+      jaune + rouge. **6** : rouge. À partir du niveau 2, mélangez la pioche Power Up à côté de la pioche Légendes (module
+      Étoile). Ajoutez autant de voitures Légendes que vous voulez à la grille de départ aléatoire.
+  rivals:
+    title: Rivaux (Heat Legends, facultatif)
+    text: >
+      Au niveau 2 ou plus, vous pouvez ajouter des Rivaux : lors d'une course unique, les deux Légendes les plus avancées
+      sur la grille prennent leurs cartes Rival. En Championnat, il n'y a pas de Rivaux à la course 1 ; ensuite, les deux
+      Légendes les mieux classées sont les Rivaux.

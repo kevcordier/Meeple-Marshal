@@ -1,0 +1,14 @@
+# Deutsche Übersetzung der Schritte des Wetter-Moduls, nach IDs aus modules/weather/setup.yml.
+steps:
+  weather-token:
+    title: Wetter
+    text: >
+      Ziehe 1 Wetter-Plättchen für das ganze Rennen und lege es auf das Feld Werbetafel. Passe die Start-Hitze- und
+      -Stresskarten jeder Person an, wie es zeigt.
+  road-conditions:
+    title: Straßenbedingungen
+    text: >
+      Ziehe pro Kurve der Strecke ein Straßenbedingungs-Plättchen und decke sie in Rennreihenfolge auf. Ein Plättchen mit
+      dem Abschnittssymbol kommt auf das Zelt des Abschnitts nach dieser Kurve; jedes andere Plättchen kommt neben die
+      Kurve selbst. Bei Schikanen ziehst du nur ein Plättchen pro Schikane: Ein Abschnitts-Plättchen betrifft den
+      Abschnitt danach, jedes andere beide ihrer Kurvenlinien.

@@ -1,0 +1,137 @@
+# Traducción al español, con las claves de los ids de los archivos en inglés.
+name: "Heat: Pedal to the Metal"
+description: >
+  Compite con monoplazas de Fórmula de los años 60 en circuitos famosos. Elige una marcha, juega esa cantidad de
+  cartas boca abajo y gestiona el Calor de tu motor: si tomas las curvas demasiado rápido quemas Calor, y si te
+  quedas sin él, trompeas. Las mejoras del taller, el clima, los pilotos Leyenda y los campeonatos completos añaden
+  profundidad.
+  De Asger Aleksandrov Granerud y Daniel Skjold Pedersen, publicado por Days of Wonder en 2022.
+expansions:
+  heat-heavy-rain-2024: "Heat: Heavy Rain"
+  heat-tunnel-vision-2025: "Heat: Tunnel Vision"
+  heat-legends-2026: "Heat: Legends"
+setup:
+  pools:
+    garage-choice:
+      no-garage: { name: Sin el Taller, description: "Solo las cartas de Mejora iniciales. Recomendado para tus primeras carreras." }
+      garage: { name: Con el módulo Taller, description: "Elige 3 cartas de Mejora en un draft para personalizar tu coche." }
+    legends-choice:
+      no-legends: { name: Sin Leyendas }
+      legends: { name: Con Leyendas, description: "Pilotos automatizados que se mueven con un mazo compartido: para jugar en solitario o con menos de 4 jugadores." }
+    weather-choice:
+      no-weather: { name: Sin clima }
+      weather: { name: Con Clima y Condiciones de la carretera, description: "Un clima para toda la carrera y una condición en cada curva o sector." }
+    championship-choice:
+      no-championship: { name: Carrera única }
+      championship: { name: Campeonato, description: "Una temporada de 3 o 4 carreras con cartas de Evento, Patrocinios y Curvas de prensa." }
+    track:
+      usa: { name: EE. UU. }
+      france: { name: Francia }
+      great-britain: { name: Gran Bretaña }
+      italy: { name: Italia }
+      japan: { name: Japón, description: "Casillas inundadas y chicanes." }
+      mexico: { name: México, description: "Chicanes." }
+      spain: { name: España, description: "Túneles y chicanes." }
+      netherlands: { name: Países Bajos, description: "Chicanes." }
+    season:
+      season-1961: { name: "Temporada de 1961", description: "3 carreras. La primera temporada recomendada." }
+      season-1962: { name: "Temporada de 1962", description: "3 carreras." }
+      season-1963: { name: "Temporada de 1963", description: "4 carreras." }
+      season-1964: { name: "Temporada de 1964", description: "4 carreras." }
+      season-1965: { name: "Temporada de 1965", description: "4 carreras." }
+      custom-season: { name: Temporada personalizada, description: "4 carreras: baraja las cartas de Circuito para decidir el orden y roba una carta de Evento al azar para cada una." }
+  steps:
+    garage-choice:
+      title: Módulo Taller
+      text: Módulo opcional del libreto de Juego avanzado. Déjalo fuera en tus primeras carreras.
+    legends-choice:
+      title: Módulo Leyendas
+      text: Módulo opcional. Necesario para jugar en solitario; recomendado con menos de 4 jugadores.
+    weather-choice:
+      title: Módulo Clima y Condiciones de la carretera
+      text: Módulo opcional que cambia cada carrera.
+    championship-choice:
+      title: Carrera única o Campeonato
+      text: Un Campeonato enlaza varias carreras; sus cartas de Evento deciden los circuitos.
+    track:
+      title: Circuito
+      text: >
+        Coloca el tablero con el circuito elegido boca arriba. El tablero indica el número de vueltas y las cartas de
+        Calor y de Estrés con las que empieza cada jugador. Para una primera carrera se recomienda el circuito de
+        EE. UU. con una sola vuelta.
+    flooded:
+      title: Casillas inundadas (Japón)
+      text: Recuerda a todos que reducir de marcha tras empezar la ronda en una casilla inundada cuesta 1 Calor adicional por marcha.
+    tunnels:
+      title: Túneles (España)
+      text: Recuerda a todos que no se puede descartar ninguna carta de la mano mientras su coche esté en un túnel.
+    player-sets:
+      title: Sets de jugador
+      text: >
+        Cada jugador toma el tablero individual, el coche, el marcador de marcha, las 12 cartas Básicas y las 3 cartas
+        de Mejora inicial de su color. (Con el Taller o en un Campeonato, las cartas de Mejora inicial se quedan en la
+        caja.)
+    reserves:
+      title: Calor y Estrés
+      text: >
+        Cada jugador coloca boca arriba, en el espacio Motor de su tablero, el número de cartas de Calor que indica el
+        tablero (normalmente 6). Deja el resto de las cartas de Calor y de Estrés junto al tablero como reservas.
+    decks:
+      title: Mazos de robo
+      text: >
+        Cada jugador baraja sus 12 cartas Básicas, sus 3 cartas de Mejora inicial y el número de cartas de Estrés que
+        indica el tablero (normalmente 3) para formar un mazo de robo boca abajo, y coloca el marcador de marcha en
+        la 1.ª marcha.
+    grid:
+      title: Parrilla de salida
+      text: >
+        Coloca los coches en la parrilla de salida en orden aleatorio, ocupando los puestos desde el 1 en adelante. El
+        orden de la parrilla es el orden de turno de la primera ronda.
+    hands:
+      title: Mano inicial
+      text: Cada jugador roba 7 cartas.
+score:
+  categories:
+    race-1: { label: Carrera 1, hint: "Puntos del puesto del Salón de la Fama en el que terminó tu coche." }
+    race-2: { label: Carrera 2, hint: "Puntos del puesto del Salón de la Fama en el que terminó tu coche." }
+    race-3: { label: Carrera 3, hint: "Puntos del puesto del Salón de la Fama en el que terminó tu coche." }
+    race-4: { label: Carrera 4, hint: "Solo en temporadas de 4 carreras." }
+  tiebreakRule: >
+    Gana el Campeonato el piloto empatado que haya terminado mejor en la **última carrera** de la temporada.
+play:
+  turn:
+    shift-gears: { title: "1. Cambiar de marcha (todos)", text: "Mantén la marcha o sube o baja una. Cambiar dos marchas de golpe cuesta 1 Calor." }
+    play-cards: { title: "2. Jugar cartas (todos)", text: "Juega boca abajo tantas cartas como tu marcha (de 1 a 4). Las cartas de Calor nunca se pueden jugar." }
+    order: { title: "Después, coche por coche", text: "Empezando por el coche que va en cabeza, cada coche resuelve los pasos 3 a 9 antes que el siguiente." }
+    reveal-move:
+      title: 3. Revelar y mover
+      text: >
+        Suma tus cartas: es tu Velocidad. Avanza exactamente esa cantidad de casillas. Por cada carta de Estrés: voltea
+        cartas de tu mazo hasta que salga una carta Básica y suma su valor. Si la casilla está llena, ocupas el primer
+        puesto libre por detrás.
+    adrenaline: { title: 4. Adrenalina, text: "El último coche (los dos últimos con 5 o más coches al inicio) puede tomar +1 de Velocidad y 1 casilla, y/o Enfriamiento 1." }
+    react: { title: 5. Reaccionar, text: "Usa tus símbolos en el orden que quieras, como el Enfriamiento de la marcha, el Impulso (paga 1 Calor, voltea hasta una carta Básica, una vez por turno) y los símbolos de Mejora." }
+    slipstream: { title: 6. Rebufo, text: "Si terminas al lado o justo detrás de un coche, puedes avanzar 2 casillas más. No cuenta como Velocidad para las curvas." }
+    check-corner:
+      title: 7. Comprobar curva
+      text: >
+        Por cada Línea de curva cruzada, paga 1 Calor por cada punto de Velocidad por encima de su límite. ¿No puedes
+        pagar? **Trompo**: paga todo tu Calor, retrocede antes de la línea, toma 1 carta de Estrés (2 en 3.ª/4.ª
+        marcha) en tu mano y vuelve a la 1.ª marcha.
+    discard: { title: 8. Descartar, text: "Descarta las cartas que quieras de tu mano, salvo las de Calor y Estrés." }
+    replenish: { title: 9. Reponer, text: Descarta tus cartas jugadas y roba hasta tener 7. }
+    legends-move:
+      title: Movimiento de las Leyendas
+      text: >
+        Revela la carta de Leyendas superior cuando se mueva la primera Leyenda. Pasada la Línea de Leyendas: avanza el
+        límite de la siguiente curva + el valor del diamante (como máximo una curva). Antes de ella: avanza su
+        Velocidad máxima, o se detiene en la casilla con diamante numerado antes de la curva si la Velocidad máxima la
+        hiciera cruzarla.
+  actions:
+    boost: { title: Impulso, tag: Reacción, text: "Una vez por turno, paga 1 Calor de tu Motor, voltea cartas hasta la primera carta Básica y avanza su valor. Cuenta como Velocidad para las curvas." }
+    cooldown: { title: Enfriamiento, tag: Reacción, text: "Mueve esa cantidad de cartas de Calor de tu mano de vuelta a tu Motor." }
+    cluttered-hand: { title: Mano saturada, tag: Regla, text: "No tienes suficientes cartas jugables para tu marcha: juégalas todas y completa con Calor. Tu coche no avanza y vuelves a la 1.ª marcha." }
+    flooded: { title: Casilla inundada, tag: Heavy Rain, text: "Si empiezas la ronda en una casilla inundada, reducir de marcha cuesta 1 Calor adicional por marcha." }
+    tunnel: { title: Túnel, tag: Tunnel Vision, text: "Mientras estés en un túnel, no puedes descartar cartas de tu mano (el Enfriamiento y el Desguace siguen funcionando)." }
+    draft: { title: Estela, tag: Tunnel Vision, text: "Avanza hasta N casillas solo por casillas vacías, terminando justo detrás de un coche. Funciona a través de la línea de meta." }
+    super-cool: { title: Superenfriamiento, tag: Heavy Rain, text: "Mueve hasta N cartas de Calor de tu pila de descarte de vuelta a tu Motor." }

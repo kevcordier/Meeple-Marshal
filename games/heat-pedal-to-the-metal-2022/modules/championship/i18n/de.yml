@@ -1,0 +1,20 @@
+# Deutsche Übersetzung der Schritte des Meisterschafts-Moduls, nach IDs aus modules/championship/setup.yml.
+steps:
+  season:
+    title: Saison
+    text: >
+      Wähle eine Saison: Ihre Ereigniskarten geben die Reihenfolge der Strecken vor. Ihr nutzt das Meisterschafts-Tableau
+      mit dem Sponsoring-Stapel, dem Upgrade-Stapel (normal, fortgeschritten oder beide) und den Stapeln für Wetter und
+      Straßenbedingungen. Jede Person erhält einen Wertungsblock für die Saison.
+  before-each-race:
+    title: Vor jedem Rennen
+    text: >
+      Lege die Ereigniskarte und die Streckenkarte des Rennens aus. Rennen 1 startet in zufälliger Reihenfolge; spätere
+      Rennen starten in der Reihenfolge der Wertung (bei Gleichstand: bestes Ergebnis im vorigen Rennen). Folge dann den
+      Symbolen auf der Ereigniskarte von oben nach unten: **1. Baue dein Auto**: Decke so viele Upgrades auf, wie es
+      Personen gibt, plus 3; wähle vom Ende der Aufstellung nach vorn; die letzte Person darf danach eines ihrer Upgrades
+      gegen ein übrig gebliebenes tauschen. **2. Sponsoring**: Ziehe die angegebenen Karten. **3. Presse-Kurve**: Stelle
+      an jeder auf der Streckenkarte markierten Kurve einen Aufsteller auf. **4. Wetter und Straßenbedingungen**.
+      **5. Ereignis**: Lies seine Sonderregel laut vor. **6. Spielertableau**: Mische Basiskarten, Upgrades, aus früheren
+      Rennen behaltene Sponsorings und Stresskarten; Hitze in den Motor, Gang auf 1, die neuen Sponsorings auf die Hand
+      nehmen, dann bis auf 7 Karten nachziehen.

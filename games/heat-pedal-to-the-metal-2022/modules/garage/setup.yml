@@ -1,0 +1,16 @@
+# Garage module (Advanced Play booklet): steps grafted into the setup when it is chosen.
+steps:
+  - id: upgrade-deck
+    title: Upgrade deck
+    text: >
+      Return the Starting Upgrade cards to the box. Shuffle the Regular Upgrade cards (recommended at first), the
+      Advanced ones, or both together.
+    after: player-sets
+  - id: upgrade-draft
+    title: Upgrade draft
+    text: >
+      After placing the cars on the grid, draft 3 rounds of Upgrades. Each round, reveal as many cards as players
+      plus 3; each player takes one. Round 1 picks from the back of the grid to the front, round 2 from the front to
+      the back, round 3 from the back again. Discard the leftovers after each round. Each player shuffles their 3
+      Upgrades into their draw deck. Quick start: deal 3 random Regular Upgrades to each player instead.
+    after: grid

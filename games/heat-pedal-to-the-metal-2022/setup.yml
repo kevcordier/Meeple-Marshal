@@ -1,0 +1,88 @@
+pools:
+  # Advanced Play modules of the base box: they can be combined, so each one is a yes/no choice.
+  garage-choice:
+    - { id: no-garage, name: Without the Garage, description: "Starting Upgrade cards only. Recommended for your first races." }
+    - { id: garage, name: With the Garage module, description: "Draft 3 Upgrade cards to customize your car." }
+  legends-choice:
+    - { id: no-legends, name: Without Legends }
+    - { id: legends, name: With Legends, description: "Automated drivers driven by one shared deck: for solo play, or with fewer than 4 players." }
+  weather-choice:
+    - { id: no-weather, name: Without weather }
+    - { id: weather, name: With Weather & Road Conditions, description: "A weather for the whole race and a condition on every corner or sector." }
+  championship-choice:
+    - { id: no-championship, name: Single race }
+    - { id: championship, name: Championship, description: "A season of 3 or 4 races with Event cards, Sponsorships and Press Corners." }
+  track:
+    - { id: usa, name: USA }
+    - { id: france, name: France }
+    - { id: great-britain, name: Great Britain }
+    - { id: italy, name: Italy }
+    - { id: japan, name: Japan, expansion: heat-heavy-rain-2024, description: "Flooded spaces and chicanes." }
+    - { id: mexico, name: Mexico, expansion: heat-heavy-rain-2024, description: "Chicanes." }
+    - { id: spain, name: Spain, expansion: heat-tunnel-vision-2025, description: "Tunnels and chicanes." }
+    - { id: netherlands, name: Netherlands, expansion: heat-tunnel-vision-2025, description: "Chicanes." }
+  season:
+    - { id: season-1961, name: "1961 season", description: "3 races. The recommended first season." }
+    - { id: season-1962, name: "1962 season", description: "3 races." }
+    - { id: season-1963, name: "1963 season", description: "4 races." }
+    - { id: season-1964, name: "1964 season", expansion: heat-heavy-rain-2024, description: "4 races." }
+    - { id: season-1965, name: "1965 season", expansion: heat-tunnel-vision-2025, description: "4 races." }
+    - { id: custom-season, name: Custom season, description: "4 races: shuffle the Track cards for the order and draw a random Event card for each." }
+
+steps:
+  - id: garage-choice
+    title: Garage module
+    text: Optional module from the Advanced Play booklet. Leave it out for your first races.
+    choose: { pool: garage-choice, count: 1 }
+  - id: legends-choice
+    title: Legends module
+    text: Optional module. Needed to play solo; recommended with fewer than 4 players.
+    choose: { pool: legends-choice, count: 1 }
+  - id: weather-choice
+    title: Weather & Road Conditions module
+    text: Optional module that changes every race.
+    choose: { pool: weather-choice, count: 1 }
+  - id: championship-choice
+    title: Single race or Championship
+    text: A Championship links several races; its Event cards decide the tracks.
+    choose: { pool: championship-choice, count: 1 }
+
+  - id: track
+    title: Track
+    text: >
+      Place the board with the chosen track face up. The board shows the number of laps and the Heat and Stress
+      cards each player starts with. For a first race, the USA track over a single lap is recommended.
+    choose: { pool: track, count: 1 }
+    when: { picked: { championship-choice: [no-championship] } }
+  - id: flooded
+    title: Flooded spaces (Japan)
+    text: Remind everyone that shifting down after starting a round on a flooded space costs 1 extra Heat per gear.
+    when: { picked: { track: [japan] } }
+  - id: tunnels
+    title: Tunnels (Spain)
+    text: Remind everyone that no card may be discarded from hand while their car is in a tunnel.
+    when: { picked: { track: [spain] } }
+
+  - id: player-sets
+    title: Player sets
+    text: >
+      Each player takes the mat, car, gear pawn, 12 Basic cards and 3 Starting Upgrade cards of their colour.
+      (With the Garage or in a Championship, Starting Upgrade cards stay in the box.)
+  - id: reserves
+    title: Heat and Stress
+    text: >
+      Each player places the number of Heat cards shown on the board (usually 6) face up on the Engine spot of their
+      mat. Put the remaining Heat and Stress cards next to the board as reserves.
+  - id: decks
+    title: Draw decks
+    text: >
+      Each player shuffles their 12 Basic cards, 3 Starting Upgrade cards and the number of Stress cards shown on the
+      board (usually 3) into a face-down draw deck, and puts the gear pawn on 1st gear.
+  - id: grid
+    title: Starting grid
+    text: >
+      Place the cars on the starting grid in random order, filling the spots from 1 upwards. The grid order is the
+      turn order of the first round.
+  - id: hands
+    title: Starting hand
+    text: Each player draws 7 cards.

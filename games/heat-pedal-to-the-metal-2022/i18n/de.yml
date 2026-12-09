@@ -1,0 +1,119 @@
+# Deutsche Übersetzung: nur Texte, nach IDs der englischen Dateien.
+name: "Heat: Pedal to the Metal"
+description: >
+  Rase mit Formel-Wagen der 1960er-Jahre über berühmte Rennstrecken. Wähle einen Gang, spiele so viele Karten verdeckt
+  aus und verwalte dann die Hitze deines Motors: Wer zu schnell in die Kurven fährt, verbrennt Hitze, und wer keine
+  mehr hat, bricht aus. Garage-Upgrades, Wetter, Legenden-Fahrer und komplette Meisterschaften sorgen für mehr Tiefe.
+  Von Asger Aleksandrov Granerud und Daniel Skjold Pedersen, erschienen 2022 bei Days of Wonder.
+expansions:
+  heat-heavy-rain-2024: "Heat: Heavy Rain"
+  heat-tunnel-vision-2025: "Heat: Tunnel Vision"
+  heat-legends-2026: "Heat: Legends"
+setup:
+  pools:
+    garage-choice:
+      no-garage: { name: Ohne die Garage, description: "Nur Start-Upgrade-Karten. Empfohlen für die ersten Rennen." }
+      garage: { name: Mit dem Garage-Modul, description: "Wähle im Draft 3 Upgrade-Karten, um dein Auto anzupassen." }
+    legends-choice:
+      no-legends: { name: Ohne Legenden }
+      legends: { name: Mit Legenden, description: "Automatisierte Fahrer, die von einem gemeinsamen Stapel gesteuert werden: für das Solospiel oder mit weniger als 4 Spielenden." }
+    weather-choice:
+      no-weather: { name: Ohne Wetter }
+      weather: { name: Mit Wetter und Straßenbedingungen, description: "Ein Wetter für das ganze Rennen und eine Bedingung für jede Kurve oder jeden Abschnitt." }
+    championship-choice:
+      no-championship: { name: Einzelrennen }
+      championship: { name: Meisterschaft, description: "Eine Saison mit 3 oder 4 Rennen, mit Ereigniskarten, Sponsoring und Presse-Kurven." }
+    track:
+      usa: { name: USA }
+      france: { name: Frankreich }
+      great-britain: { name: Großbritannien }
+      italy: { name: Italien }
+      japan: { name: Japan, description: "Überflutete Felder und Schikanen." }
+      mexico: { name: Mexiko, description: "Schikanen." }
+      spain: { name: Spanien, description: "Tunnel und Schikanen." }
+      netherlands: { name: Niederlande, description: "Schikanen." }
+    season:
+      season-1961: { name: "Saison 1961", description: "3 Rennen. Die empfohlene erste Saison." }
+      season-1962: { name: "Saison 1962", description: "3 Rennen." }
+      season-1963: { name: "Saison 1963", description: "4 Rennen." }
+      season-1964: { name: "Saison 1964", description: "4 Rennen." }
+      season-1965: { name: "Saison 1965", description: "4 Rennen." }
+      custom-season: { name: Eigene Saison, description: "4 Rennen: Mische die Streckenkarten für die Reihenfolge und ziehe für jedes Rennen eine zufällige Ereigniskarte." }
+  steps:
+    garage-choice:
+      title: Garage-Modul
+      text: Optionales Modul aus dem Heft für fortgeschrittenes Spiel. Lass es bei den ersten Rennen weg.
+    legends-choice:
+      title: Legenden-Modul
+      text: Optionales Modul. Nötig für das Solospiel; empfohlen mit weniger als 4 Spielenden.
+    weather-choice:
+      title: Modul Wetter und Straßenbedingungen
+      text: Optionales Modul, das jedes Rennen verändert.
+    championship-choice:
+      title: Einzelrennen oder Meisterschaft
+      text: Eine Meisterschaft verbindet mehrere Rennen; ihre Ereigniskarten bestimmen die Strecken.
+    track:
+      title: Strecke
+      text: >
+        Lege den Spielplan mit der gewählten Strecke nach oben aus. Der Plan zeigt die Anzahl der Runden sowie die
+        Hitze- und Stresskarten, mit denen jede Person startet. Für ein erstes Rennen empfehlen wir die USA-Strecke
+        über eine einzige Runde.
+    flooded:
+      title: Überflutete Felder (Japan)
+      text: Erinnere alle daran, dass das Runterschalten nach einem Rundenstart auf einem überfluteten Feld pro Gang 1 zusätzliche Hitze kostet.
+    tunnels:
+      title: Tunnel (Spanien)
+      text: Erinnere alle daran, dass keine Karte von der Hand abgeworfen werden darf, solange das Auto in einem Tunnel steht.
+    player-sets:
+      title: Spielersets
+      text: >
+        Jede Person nimmt sich Tableau, Auto, Ganganzeiger, 12 Basiskarten und 3 Start-Upgrade-Karten ihrer Farbe.
+        (Mit der Garage oder in einer Meisterschaft bleiben die Start-Upgrade-Karten in der Schachtel.)
+    reserves:
+      title: Hitze und Stress
+      text: >
+        Jede Person legt die auf dem Plan angegebene Anzahl Hitzekarten (meist 6) offen auf das Feld Motor ihres
+        Tableaus. Die übrigen Hitze- und Stresskarten kommen als Vorrat neben den Plan.
+    decks:
+      title: Nachziehstapel
+      text: >
+        Jede Person mischt ihre 12 Basiskarten, 3 Start-Upgrade-Karten und die auf dem Plan angegebene Anzahl
+        Stresskarten (meist 3) zu einem verdeckten Nachziehstapel und stellt den Ganganzeiger auf den 1. Gang.
+    grid:
+      title: Startaufstellung
+      text: >
+        Stelle die Autos in zufälliger Reihenfolge auf die Startaufstellung und fülle die Plätze ab 1 aufwärts. Die
+        Reihenfolge der Aufstellung ist die Zugreihenfolge der ersten Runde.
+    hands:
+      title: Starthand
+      text: Jede Person zieht 7 Karten.
+score:
+  categories:
+    race-1: { label: Rennen 1, hint: "Punkte des Ruhmeshallen-Platzes, auf dem dein Auto ins Ziel kam." }
+    race-2: { label: Rennen 2, hint: "Punkte des Ruhmeshallen-Platzes, auf dem dein Auto ins Ziel kam." }
+    race-3: { label: Rennen 3, hint: "Punkte des Ruhmeshallen-Platzes, auf dem dein Auto ins Ziel kam." }
+    race-4: { label: Rennen 4, hint: "Nur in Saisons mit 4 Rennen." }
+  tiebreakRule: >
+    Es gewinnt die Fahrerin oder der Fahrer mit Gleichstand, die oder der im **letzten Rennen** der Saison besser
+    platziert war, die Meisterschaft.
+play:
+  turn:
+    shift-gears: { title: "1. Schalten (alle)", text: "Bleibe im Gang oder schalte einen Gang hoch oder runter. Zwei Gänge auf einmal kosten 1 Hitze." }
+    play-cards: { title: "2. Karten spielen (alle)", text: "Spiele so viele Karten verdeckt aus, wie dein Gang angibt (1 bis 4). Hitzekarten dürfen nie gespielt werden." }
+    order: { title: Dann Auto für Auto, text: "Beginnend mit dem vordersten Auto handelt jedes Auto die Schritte 3 bis 9 ab, bevor das nächste dran ist." }
+    reveal-move: { title: "3. Aufdecken und fahren", text: "Zähle deine Karten zusammen: Das ist deine Geschwindigkeit. Fahre genau so viele Felder weit. Bei jeder Stresskarte: Decke Karten von deinem Stapel auf, bis eine Basiskarte erscheint, und addiere ihren Wert. Ein volles Feld schickt dich auf den ersten freien Platz dahinter." }
+    adrenaline: { title: "4. Adrenalin", text: "Das letzte Auto (bei 5 oder mehr Autos zu Beginn die letzten zwei) darf +1 Geschwindigkeit und 1 Feld nehmen und/oder 1 Abkühlen." }
+    react: { title: "5. Reagieren", text: "Nutze deine Symbole in beliebiger Reihenfolge, etwa das Abkühlen des Gangs, den Boost (zahle 1 Hitze, decke bis zu einer Basiskarte auf, einmal pro Zug) und Upgrade-Symbole." }
+    slipstream: { title: "6. Windschatten", text: "Endest du neben oder direkt hinter einem Auto, darfst du 2 weitere Felder fahren. Das zählt nicht als Geschwindigkeit für Kurven." }
+    check-corner: { title: "7. Kurve prüfen", text: "Zahle für jede überfahrene Kurvenlinie 1 Hitze pro Punkt Geschwindigkeit über ihrer Grenze. Kannst du nicht zahlen? **Ausbrechen**: Zahle all deine Hitze, fahre vor die Linie zurück, nimm 1 Stress (2 im 3. oder 4. Gang) auf die Hand und schalte in den 1. Gang." }
+    discard: { title: "8. Abwerfen", text: "Wirf beliebige Karten von deiner Hand ab, außer Hitze und Stress." }
+    replenish: { title: "9. Nachziehen", text: "Wirf deine gespielten Karten ab und ziehe wieder auf 7 Karten nach." }
+    legends-move: { title: Legenden fahren, text: "Decke die oberste Legendenkarte auf, wenn die erste Legende fährt. Hinter der Legendenlinie: Sie fährt die Grenze der nächsten Kurve + den Rautenwert (höchstens eine Kurve). Davor: Sie fährt ihre Höchstgeschwindigkeit oder hält auf dem Rautenfeld mit Zahl vor der Kurve, falls die Höchstgeschwindigkeit sie darüber hinausführen würde." }
+  actions:
+    boost: { title: Boost, tag: Reagieren, text: "Einmal pro Zug: Zahle 1 Hitze aus deinem Motor, decke Karten bis zur ersten Basiskarte auf und fahre ihren Wert. Es zählt als Geschwindigkeit für Kurven." }
+    cooldown: { title: Abkühlen, tag: Reagieren, text: "Lege so viele Hitzekarten von deiner Hand zurück in deinen Motor." }
+    cluttered-hand: { title: Verstopfte Hand, tag: Regel, text: "Zu wenige spielbare Karten für deinen Gang: Spiele alle aus und fülle mit Hitze auf. Dein Auto fährt nicht, schalte zurück in den 1. Gang." }
+    flooded: { title: Überflutetes Feld, tag: Heavy Rain, text: "Beginnst du die Runde auf einem überfluteten Feld, kostet das Runterschalten pro Gang 1 zusätzliche Hitze." }
+    tunnel: { title: Tunnel, tag: Tunnel Vision, text: "Im Tunnel darfst du keine Karten von der Hand abwerfen (Abkühlen und Ausschuss funktionieren weiterhin)." }
+    draft: { title: Windkanal, tag: Tunnel Vision, text: "Fahre bis zu N Felder, nur durch leere Felder, und halte direkt hinter einem Auto. Funktioniert auch über die Ziellinie." }
+    super-cool: { title: Superkühlung, tag: Heavy Rain, text: "Lege bis zu N Hitzekarten von deinem Ablagestapel zurück in deinen Motor." }

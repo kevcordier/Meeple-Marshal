@@ -1,0 +1,15 @@
+# Deutsche Übersetzung der Schritte des Garage-Moduls, nach IDs aus modules/garage/setup.yml.
+steps:
+  upgrade-deck:
+    title: Upgrade-Stapel
+    text: >
+      Lege die Start-Upgrade-Karten in die Schachtel zurück. Mische die normalen Upgrade-Karten (anfangs empfohlen), die
+      fortgeschrittenen oder beide zusammen.
+  upgrade-draft:
+    title: Upgrade-Draft
+    text: >
+      Nachdem du die Autos auf die Aufstellung gestellt hast, draftet ihr 3 Runden lang Upgrades. In jeder Runde deckst
+      du so viele Karten auf, wie es Personen gibt, plus 3; jede Person nimmt eine. In Runde 1 wählt ihr vom Ende der
+      Aufstellung nach vorn, in Runde 2 von vorn nach hinten, in Runde 3 wieder von hinten. Wirf die übrigen Karten nach
+      jeder Runde ab. Jede Person mischt ihre 3 Upgrades in ihren Nachziehstapel. Schnellstart: Teile stattdessen jeder
+      Person 3 zufällige normale Upgrades aus.

@@ -1,0 +1,15 @@
+# Traduction française des étapes du module Garage, indexées par les ids de modules/garage/setup.yml.
+steps:
+  upgrade-deck:
+    title: Pioche Amélioration
+    text: >
+      Remettez les cartes Amélioration de départ dans la boîte. Mélangez les cartes Amélioration Normales (recommandé au
+      début), les Avancées, ou les deux ensemble.
+  upgrade-draft:
+    title: Draft des Améliorations
+    text: >
+      Après avoir placé les voitures sur la grille, faites un draft de 3 tours d'Améliorations. À chaque tour, révélez
+      autant de cartes que de joueurs plus 3 ; chaque joueur en prend une. Au tour 1, on choisit de l'arrière de la grille
+      vers l'avant, au tour 2 de l'avant vers l'arrière, au tour 3 de nouveau de l'arrière. Défaussez les cartes restantes
+      après chaque tour. Chaque joueur mélange ses 3 Améliorations dans sa pioche. Démarrage rapide : distribuez plutôt 3
+      Améliorations Normales aléatoires à chaque joueur.

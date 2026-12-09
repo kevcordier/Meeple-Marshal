@@ -1,0 +1,20 @@
+# Deutsche Übersetzung der Schritte des Legenden-Moduls, nach IDs aus modules/legends/setup.yml.
+steps:
+  legends-deck:
+    title: Legendenstapel
+    text: >
+      Lege das Legenden-Tableau neben den Plan und mische die 10 Legendenkarten verdeckt darauf. Füge der zufälligen
+      Startaufstellung beliebig viele Legenden-Autos hinzu (mindestens 2 werden empfohlen), zusammen mit den Spielenden.
+  legends-expansion-deck:
+    title: Legenden-Schwierigkeit (Heat Legends)
+    text: >
+      Lege die Legendenkarten des Grundspiels beiseite und wähle eine Stufe. **1**: ein beliebiger einzelner
+      Erweiterungsstapel, Sterne ignoriert (wie im Basismodul). **2**: grüner Stapel. **3**: grün + gelb. **4**: gelb.
+      **5**: gelb + rot. **6**: rot. Mische ab Stufe 2 den Power-Up-Stapel neben den Legendenstapel (Sternmodul). Füge
+      der zufälligen Startaufstellung beliebig viele Legenden-Autos hinzu.
+  rivals:
+    title: Rivalen (Heat Legends, optional)
+    text: >
+      Ab Stufe 2 darfst du Rivalen hinzufügen: In einem Einzelrennen nehmen die zwei am weitesten vorn stehenden Legenden
+      der Aufstellung ihre Rivalenkarten. In einer Meisterschaft gibt es im Rennen 1 keine Rivalen; danach sind die zwei
+      bestplatzierten Legenden die Rivalen.

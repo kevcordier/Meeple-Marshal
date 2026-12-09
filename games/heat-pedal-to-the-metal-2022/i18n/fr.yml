@@ -1,0 +1,151 @@
+# Traduction française, textes uniquement, indexés par id.
+name: "Heat: Pedal to the Metal"
+description: >
+  Faites courir des voitures de Formule des années 1960 sur des circuits célèbres. Choisissez une vitesse, jouez
+  autant de cartes face cachée, puis gérez la Chaleur de votre moteur : prenez les virages trop vite et vous brûlez de
+  la Chaleur, à court de Chaleur, c'est le tête-à-queue. Améliorations de garage, météo, pilotes Légendes et
+  championnats complets donnent de la profondeur.
+  Par Asger Aleksandrov Granerud et Daniel Skjold Pedersen, publié par Days of Wonder en 2022.
+expansions:
+  heat-heavy-rain-2024: "Heat: Heavy Rain"
+  heat-tunnel-vision-2025: "Heat: Tunnel Vision"
+  heat-legends-2026: "Heat: Legends"
+setup:
+  pools:
+    garage-choice:
+      no-garage: { name: Sans le Garage, description: "Cartes Amélioration de départ uniquement. Recommandé pour vos premières courses." }
+      garage: { name: Avec le module Garage, description: "Draftez 3 cartes Amélioration pour personnaliser votre voiture." }
+    legends-choice:
+      no-legends: { name: Sans les Légendes }
+      legends: { name: Avec les Légendes, description: "Des pilotes automatisés menés par une pioche commune : pour jouer en solo ou à moins de 4 joueurs." }
+    weather-choice:
+      no-weather: { name: Sans météo }
+      weather: { name: Avec Météo et conditions de route, description: "Une météo pour toute la course et une condition sur chaque virage ou secteur." }
+    championship-choice:
+      no-championship: { name: Course unique }
+      championship: { name: Championnat, description: "Une saison de 3 ou 4 courses avec cartes Événement, Sponsors et Virages presse." }
+    track:
+      usa: { name: États-Unis }
+      france: { name: France }
+      great-britain: { name: Grande-Bretagne }
+      italy: { name: Italie }
+      japan: { name: Japon, description: "Cases inondées et chicanes." }
+      mexico: { name: Mexique, description: "Chicanes." }
+      spain: { name: Espagne, description: "Tunnels et chicanes." }
+      netherlands: { name: Pays-Bas, description: "Chicanes." }
+    season:
+      season-1961: { name: "Saison 1961", description: "3 courses. La première saison recommandée." }
+      season-1962: { name: "Saison 1962", description: "3 courses." }
+      season-1963: { name: "Saison 1963", description: "4 courses." }
+      season-1964: { name: "Saison 1964", description: "4 courses." }
+      season-1965: { name: "Saison 1965", description: "4 courses." }
+      custom-season: { name: Saison personnalisée, description: "4 courses : mélangez les cartes Circuit pour l'ordre et piochez une carte Événement au hasard pour chacune." }
+  steps:
+    garage-choice:
+      title: Module Garage
+      text: Module facultatif du livret Jeu avancé. Laissez-le de côté pour vos premières courses.
+    legends-choice:
+      title: Module Légendes
+      text: Module facultatif. Indispensable pour jouer en solo ; recommandé à moins de 4 joueurs.
+    weather-choice:
+      title: Module Météo et conditions de route
+      text: Module facultatif qui change chaque course.
+    championship-choice:
+      title: Course unique ou Championnat
+      text: Un Championnat enchaîne plusieurs courses ; ses cartes Événement décident des circuits.
+    track:
+      title: Circuit
+      text: >
+        Placez le plateau avec le circuit choisi face visible. Le plateau indique le nombre de tours ainsi que les cartes
+        Chaleur et Stress que chaque joueur reçoit au départ. Pour une première course, le circuit des États-Unis sur un
+        seul tour est recommandé.
+    flooded:
+      title: Cases inondées (Japon)
+      text: Rappelez à tous que rétrograder après avoir commencé la manche sur une case inondée coûte 1 Chaleur supplémentaire par vitesse.
+    tunnels:
+      title: Tunnels (Espagne)
+      text: Rappelez à tous qu'aucune carte de la main ne peut être défaussée tant que leur voiture est dans un tunnel.
+    player-sets:
+      title: Kits des joueurs
+      text: >
+        Chaque joueur prend le tapis, la voiture, le pion de vitesse, les 12 cartes de base et les 3 cartes Amélioration
+        de départ de sa couleur. (Avec le Garage ou en Championnat, les cartes Amélioration de départ restent dans la
+        boîte.)
+    reserves:
+      title: Chaleur et Stress
+      text: >
+        Chaque joueur place face visible sur l'emplacement Moteur de son tapis le nombre de cartes Chaleur indiqué sur le
+        plateau (en général 6). Posez les cartes Chaleur et Stress restantes à côté du plateau comme réserves.
+    decks:
+      title: Pioches
+      text: >
+        Chaque joueur mélange ses 12 cartes de base, ses 3 cartes Amélioration de départ et le nombre de cartes Stress
+        indiqué sur le plateau (en général 3) pour former une pioche face cachée, et place son pion de vitesse sur la 1re.
+    grid:
+      title: Grille de départ
+      text: >
+        Placez les voitures sur la grille de départ dans un ordre aléatoire, en remplissant les places à partir de la 1.
+        L'ordre de la grille est l'ordre de jeu de la première manche.
+    hands:
+      title: Main de départ
+      text: Chaque joueur pioche 7 cartes.
+score:
+  categories:
+    race-1: { label: Course 1, hint: "Points de la place du Panthéon où votre voiture a terminé." }
+    race-2: { label: Course 2, hint: "Points de la place du Panthéon où votre voiture a terminé." }
+    race-3: { label: Course 3, hint: "Points de la place du Panthéon où votre voiture a terminé." }
+    race-4: { label: Course 4, hint: "Uniquement dans les saisons de 4 courses." }
+  tiebreakRule: >
+    Le pilote à égalité qui a terminé mieux classé lors de la **dernière course** de la saison remporte le Championnat.
+play:
+  turn:
+    shift-gears:
+      title: 1. Changer de vitesse (tous)
+      text: Restez dans la même vitesse ou montez ou descendez d'un rapport. Changer de deux rapports d'un coup coûte 1 Chaleur.
+    play-cards:
+      title: 2. Jouer les cartes (tous)
+      text: Jouez face cachée autant de cartes que votre vitesse (1 à 4). Les cartes Chaleur ne peuvent jamais être jouées.
+    order:
+      title: Puis voiture par voiture
+      text: En commençant par la voiture en tête, chaque voiture résout les étapes 3 à 9 avant la suivante.
+    reveal-move:
+      title: 3. Révéler et avancer
+      text: >
+        Additionnez vos cartes : c'est votre Vitesse. Avancez d'exactement ce nombre de cases. Pour chaque carte Stress :
+        retournez des cartes de votre pioche jusqu'à ce qu'une carte de base apparaisse et ajoutez sa valeur. Une case
+        pleine vous envoie à la première place libre derrière.
+    adrenaline:
+      title: 4. Adrénaline
+      text: La dernière voiture (les deux dernières avec 5 voitures ou plus au départ) peut prendre +1 Vitesse et 1 case, et/ou un Refroidissement 1.
+    react:
+      title: 5. Réagir
+      text: Utilisez vos symboles dans l'ordre de votre choix, comme le Refroidissement de la vitesse, le Boost (payez 1 Chaleur, retournez une carte de base, une fois par tour) et les symboles Amélioration.
+    slipstream:
+      title: 6. Aspiration
+      text: Si vous terminez à côté d'une voiture ou juste derrière, vous pouvez avancer de 2 cases de plus. Cela ne compte pas comme Vitesse pour les virages.
+    check-corner:
+      title: 7. Contrôler le virage
+      text: >
+        Pour chaque ligne de virage franchie, payez 1 Chaleur par point de Vitesse au-dessus de sa limite. Impossible de
+        payer ? **Tête-à-queue** : payez toute votre Chaleur, reculez avant la ligne, prenez 1 carte Stress (2 en 3e/4e
+        vitesse) dans votre main, vitesse sur la 1re.
+    discard:
+      title: 8. Défausser
+      text: Défaussez les cartes de votre main que vous voulez, sauf Chaleur et Stress.
+    replenish:
+      title: 9. Repiocher
+      text: Défaussez vos cartes jouées et piochez jusqu'à 7.
+    legends-move:
+      title: Déplacement des Légendes
+      text: >
+        Révélez la carte Légendes du dessus quand la première Légende avance. Après la ligne des Légendes : avancez de la
+        limite du prochain virage + la valeur du losange (un seul virage au maximum). Avant : avancez de sa Vitesse
+        maximale, ou arrêtez-vous sur la case au losange numéroté avant le virage si la Vitesse maximale le ferait franchir.
+  actions:
+    boost: { title: Boost, tag: Réagir, text: "Une fois par tour, payez 1 Chaleur de votre Moteur, retournez des cartes jusqu'à la première carte de base et avancez de sa valeur. Cela compte comme Vitesse pour les virages." }
+    cooldown: { title: Refroidissement, tag: Réagir, text: "Remettez ce nombre de cartes Chaleur de votre main dans votre Moteur." }
+    cluttered-hand: { title: Main encombrée, tag: Règle, text: "Pas assez de cartes jouables pour votre vitesse : jouez-les toutes et complétez avec des cartes Chaleur. Votre voiture n'avance pas, vitesse retour sur la 1re." }
+    flooded: { title: Case inondée, tag: Heavy Rain, text: "Si vous commencez la manche sur une case inondée, rétrograder coûte 1 Chaleur supplémentaire par vitesse." }
+    tunnel: { title: Tunnel, tag: Tunnel Vision, text: "Dans un tunnel, vous ne pouvez pas défausser de cartes de votre main (Refroidissement et Rebut fonctionnent toujours)." }
+    draft: { title: Dépassement, tag: Tunnel Vision, text: "Avancez jusqu'à N cases par des cases vides uniquement, en terminant juste derrière une voiture. Fonctionne au-delà de la ligne d'arrivée." }
+    super-cool: { title: Super Refroidissement, tag: Heavy Rain, text: "Remettez jusqu'à N cartes Chaleur de votre défausse dans votre Moteur." }

@@ -1,0 +1,15 @@
+# Traducción al español de los pasos del módulo Taller, con las claves de modules/garage/setup.yml.
+steps:
+  upgrade-deck:
+    title: Mazo de Mejoras
+    text: >
+      Devuelve las cartas de Mejora inicial a la caja. Baraja las cartas de Mejora Normales (recomendado al
+      principio), las Avanzadas, o ambas juntas.
+  upgrade-draft:
+    title: Draft de Mejoras
+    text: >
+      Tras colocar los coches en la parrilla, haz 3 rondas de draft de Mejoras. En cada ronda, revela tantas cartas
+      como jugadores más 3; cada jugador toma una. En la ronda 1 se elige de atrás hacia delante de la parrilla, en la
+      ronda 2 de delante hacia atrás y en la ronda 3 de nuevo de atrás hacia delante. Descarta las sobrantes tras cada
+      ronda. Cada jugador baraja sus 3 Mejoras en su mazo de robo. Inicio rápido: reparte 3 Mejoras Normales al azar a
+      cada jugador en su lugar.

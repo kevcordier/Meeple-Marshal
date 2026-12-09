@@ -1,0 +1,25 @@
+# Legends module (Advanced Play booklet): steps grafted into the setup when it is chosen.
+steps:
+  - id: legends-deck
+    title: Legends deck
+    text: >
+      Place the Legends mat near the board and shuffle the 10 Legends cards face down on it. Add any number of Legend
+      cars (at least 2 is advised) to the random starting grid along with the players.
+    after: grid
+    when: { withoutExpansion: heat-legends-2026 }
+  - id: legends-expansion-deck
+    title: Legend difficulty (Heat Legends)
+    text: >
+      Set the base Legends cards aside and pick a level. **1**: any single expansion deck, Stars ignored (as the base
+      module). **2**: green deck. **3**: green + yellow. **4**: yellow. **5**: yellow + red. **6**: red. From level
+      2, shuffle the Power Up deck next to the Legend deck (Star module). Add any number of Legend cars to the random
+      starting grid.
+    after: grid
+    when: { expansion: heat-legends-2026 }
+  - id: rivals
+    title: Rivals (Heat Legends, optional)
+    text: >
+      At level 2 or more you may add Rivals: in a single race, the two Legends furthest forward on the grid take their
+      Rival cards. In a Championship, there are no Rivals in race 1; afterwards the two best-ranked Legends are Rivals.
+    after: grid
+    when: { expansion: heat-legends-2026 }

@@ -1,0 +1,10 @@
+# Championship scoresheet: one column per race. A single race needs no score: the first car across the line wins.
+categories:
+  - { id: race-1, label: Race 1, hint: "Points of the Hall of Fame spot where your car finished." }
+  - { id: race-2, label: Race 2, hint: "Points of the Hall of Fame spot where your car finished." }
+  - { id: race-3, label: Race 3, hint: "Points of the Hall of Fame spot where your car finished." }
+  - { id: race-4, label: Race 4, hint: "Only in 4-race seasons." }
+tiebreakers: [race-4, race-3]
+tiebreakRule: >
+  The tied driver who finished better in the **last race** of the season wins the Championship.
+lowestWins: false

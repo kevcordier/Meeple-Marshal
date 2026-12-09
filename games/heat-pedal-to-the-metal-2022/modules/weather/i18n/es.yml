@@ -1,0 +1,14 @@
+# Traducción al español de los pasos del módulo Clima y Condiciones de la carretera, con las claves de modules/weather/setup.yml.
+steps:
+  weather-token:
+    title: Clima
+    text: >
+      Roba 1 ficha de Clima para toda la carrera y colócala en el espacio de la Valla publicitaria. Ajusta las cartas
+      de Calor y de Estrés iniciales de cada jugador según lo que indique.
+  road-conditions:
+    title: Condiciones de la carretera
+    text: >
+      Roba una ficha de Condición de la carretera por cada curva del circuito y revélalas en el orden de la carrera.
+      Una ficha con el símbolo de sector va sobre la carpa del sector posterior a esa curva; cualquier otra ficha va
+      junto a la propia curva. Con chicanes, roba solo una ficha por chicane: una ficha de sector afecta al sector
+      posterior, cualquier otra afecta a ambas Líneas de curva.

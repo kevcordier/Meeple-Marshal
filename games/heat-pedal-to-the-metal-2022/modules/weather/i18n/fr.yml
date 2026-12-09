@@ -1,0 +1,14 @@
+# Traduction française des étapes du module Météo, indexées par les ids de modules/weather/setup.yml.
+steps:
+  weather-token:
+    title: Météo
+    text: >
+      Piochez 1 jeton Météo pour toute la course et placez-le sur l'emplacement Panneau d'affichage. Ajustez les cartes
+      Chaleur et Stress de départ de chaque joueur selon ce qu'il indique.
+  road-conditions:
+    title: Conditions de route
+    text: >
+      Piochez un jeton Condition de route par virage du circuit et révélez-les dans l'ordre de la course. Un jeton avec le
+      symbole de secteur va sur la tente du secteur après ce virage ; tout autre jeton se place à côté du virage lui-même.
+      Avec des chicanes, ne piochez qu'un jeton par chicane : un jeton de secteur affecte le secteur qui suit, tout autre
+      jeton les deux lignes de virage.

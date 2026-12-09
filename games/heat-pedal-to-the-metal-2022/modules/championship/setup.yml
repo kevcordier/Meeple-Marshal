@@ -1,0 +1,21 @@
+# Championship mode (Advanced Play booklet): steps grafted into the setup when it is chosen.
+steps:
+  - id: season
+    title: Season
+    text: >
+      Pick a season: its Event cards give the order of the tracks. Players use the Championship mat, which holds the
+      Sponsorship deck, the Upgrade deck (Regular, Advanced or both), and the Weather and Road Conditions piles.
+      Each player gets a scoresheet for the season.
+    choose: { pool: season, count: 1 }
+  - id: before-each-race
+    title: Before each race
+    text: >
+      Place the race's Event card and Track card. Race 1 starts in random order; later races start in order of the
+      standings (ties: best result in the previous race). Then follow the icons on the Event card from top to bottom:
+      **1. Build your car**: reveal as many Upgrades as players plus 3; pick from the back of the grid forwards; the
+      last player may then swap one of their Upgrades with a leftover. **2. Sponsorship**: draw the cards shown.
+      **3. Press Corner**: put a standee by each corner marked on the Track card. **4. Weather & Road Conditions**.
+      **5. Event**: read its special rule aloud. **6. Player mat**: shuffle Basic cards, Upgrades, Sponsorships kept
+      from earlier races and Stress cards; Heat in the Engine, gear on 1st, add the new Sponsorships to your hand,
+      then draw up to 7 cards.
+    after: grid
