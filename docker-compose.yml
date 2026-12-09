@@ -10,7 +10,9 @@ services:
     volumes:
       - db-data:/var/lib/postgresql/data
 
-  # The apps in Docker: docker compose --profile app up -d --build (tables: pnpm db:push from the host first)
+  # The apps in Docker: docker compose --profile app up -d --build (tables: pnpm db:push from the host first).
+  # Same limits as Cloud Run (512 MiB, 1 vCPU; Node then caps its heap near 256 MB): an out-of-memory shows up here
+  # first, as an `api` container exited with code 134 (`docker compose logs api`).
   api:
     build: { context: ., dockerfile: apps/api/Dockerfile }
     profiles: [app]
@@ -18,7 +20,12 @@ services:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgres://mm:mm@db:5432/mm
+      # The dev database seen from the container (host `db`), e.g. postgres://ubc:<password>@db:5432/ubc
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgres://mm:mm@db:5432/mm}
+      # Sign-in links point to the web container, not to the dev server of .env's WEB_URL
+      WEB_URL: ${DOCKER_WEB_URL:-http://localhost:3300}
+    mem_limit: 512m
+    cpus: 1
     depends_on: [db]
     ports:
       - "3310:3310"
@@ -28,10 +35,12 @@ services:
     profiles: [app]
     environment:
       API_URL: http://api:3310
-      ORIGIN: ${WEB_URL:-http://localhost:3000}
+      ORIGIN: ${DOCKER_WEB_URL:-http://localhost:3300}
+    mem_limit: 512m
+    cpus: 1
     depends_on: [api]
     ports:
-      - "3000:3000"
+      - "3300:3000" # host port 3000 is often taken
 
 volumes:
   db-data:

@@ -50,8 +50,15 @@ built from the repo root; the API image ships `games/`):
 
 ```sh
 pnpm db:up && pnpm db:push               # tables, from the host
-docker compose --profile app up -d --build
+pnpm db:pull-prod-games                  # optional: the production game tables in the dev database
+docker compose --profile app up -d --build   # web on http://localhost:3300
 ```
+
+The containers get the Cloud Run limits (512 MiB, 1 vCPU, so a ~256 MB Node heap) and use `DOCKER_DATABASE_URL`
+from `.env`: run this before a release to catch an out-of-memory locally (`docker compose ps` shows `api` exited,
+`docker compose logs api` the `heap out of memory`). `pnpm db:pull-prod-games` copies only the game tables
+(read-only on production, through the `DATABASE_URL` secret with gcloud); accounts, libraries, plays and popularity
+events stay in production.
 
 ## Adding a game
 

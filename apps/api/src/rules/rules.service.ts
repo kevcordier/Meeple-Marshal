@@ -44,45 +44,65 @@ function snippet(text: string, terms: string[], size = 160): string {
   return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
 }
 
+/**
+ * Search indexes kept at once. Every game and language indexed at start-up filled the 256 MB heap of production
+ * (BLK-058): an index is built on the first search of its game and language, the least recently used dropped.
+ */
+export const MAX_INDEXES = 20;
+
+type RulesIndex = { index: MiniSearch<RuleSection & { plain: string }>; sections: Map<string, RuleSection & { plain: string }> };
+
+function buildIndex(rules: RuleSection[], lang: Locale): RulesIndex {
+  const stopWords = STOP_WORDS[lang];
+  const index = new MiniSearch<RuleSection & { plain: string }>({
+    fields: ['title', 'plain'],
+    storeFields: ['id', 'module'],
+    processTerm: (term) => {
+      const t = normalize(term);
+      return stopWords.has(t) ? null : t;
+    },
+    searchOptions: { prefix: true, fuzzy: 0.2, boost: { title: 3 }, combineWith: 'AND' },
+  });
+  const docs = rules.map((r) => ({ ...r, plain: stripMarkdown(r.markdown) }));
+  index.addAll(docs);
+  return { index, sections: new Map(docs.map((d) => [d.id, d])) };
+}
+
 @Injectable()
 export class RulesService {
-  /** One index per game and language, key `<slug>:<lang>` */
-  private indexes = new Map<string, { index: MiniSearch<RuleSection & { plain: string }>; sections: Map<string, RuleSection & { plain: string }> }>();
+  /** Key `<slug>:<lang>`, least recently used first */
+  private indexes = new Map<string, RulesIndex>();
 
-  constructor(games: GamesService) {
-    games.onReload((all) => {
-      this.indexes.clear();
-      for (const [slug, versions] of all) {
-        for (const locale of LOCALES) {
-          const game = versions[locale];
-          this.indexGame(`${slug}:${locale}`, game.rules, game.rulesLocale);
-        }
-      }
-    });
+  constructor(private readonly games: GamesService) {
+    games.onReload(() => this.indexes.clear());
   }
 
-  private indexGame(key: string, rules: RuleSection[], lang: Locale) {
-    const stopWords = STOP_WORDS[lang];
-    const index = new MiniSearch<RuleSection & { plain: string }>({
-      fields: ['title', 'plain'],
-      storeFields: ['id', 'module'],
-      processTerm: (term) => {
-        const t = normalize(term);
-        return stopWords.has(t) ? null : t;
-      },
-      searchOptions: { prefix: true, fuzzy: 0.2, boost: { title: 3 }, combineWith: 'AND' },
-    });
-    const docs = rules.map((r) => ({ ...r, plain: stripMarkdown(r.markdown) }));
-    index.addAll(docs);
-    this.indexes.set(key, { index, sections: new Map(docs.map((d) => [d.id, d])) });
+  /** Indexes kept, least recently used first (for tests) */
+  indexedKeys(): string[] {
+    return [...this.indexes.keys()];
+  }
+
+  private indexOf(slug: string, locale: Locale): RulesIndex | undefined {
+    const key = `${slug}:${locale}`;
+    let entry = this.indexes.get(key);
+    if (entry) this.indexes.delete(key); // set again below: now the most recently used
+    else {
+      const game = this.games.all().get(slug)?.[locale];
+      if (!game) return undefined;
+      entry = buildIndex(game.rules, game.rulesLocale);
+      if (this.indexes.size >= MAX_INDEXES) this.indexes.delete(this.indexes.keys().next().value!);
+    }
+    this.indexes.set(key, entry);
+    return entry;
   }
 
   /**
    * `modules`: limits to the rules of the game and of these modules (absent = every module).
    */
   search(slug: string, query: string, limit = 10, locale: Locale = DEFAULT_LOCALE, modules?: string[]): RuleSearchHit[] {
-    const entry = this.indexes.get(`${slug}:${locale}`);
-    if (!entry || !query.trim()) return [];
+    if (!query.trim()) return [];
+    const entry = this.indexOf(slug, locale);
+    if (!entry) return [];
     const filter = modules && ((r: SearchResult) => !r.module || modules.includes(r.module as string));
     let results = entry.index.search(query, { filter });
     // When no result contains every word, widen to any of them

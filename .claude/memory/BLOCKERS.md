@@ -536,7 +536,7 @@
 ### BLK-057 — Production API out of memory: 503 on every page
 - Date: 2026-12-09
 - Domain: Library (API) / deployment
-- Status: resolved in code, not deployed yet ([LRN-049](LEARNINGS.md))
+- Status: resolved — the cause below was only part of it; the crashes went on in v0.9.1, real cause in [BLK-058](#blk-058--rules-search-indexes-fill-the-production-heap)
 - Symptom: `ubc-api` (Cloud Run, 512 MiB, max 1 instance) crashes with `JavaScript heap out of memory` (heap ~251 MB);
   while the only instance restarts, Cloud Run answers 503 (relayed by the web). 13 crashes on `ubc-api-00023-trd`
   (v0.9.0) between 16:09 and 16:47 UTC, already 2 on `00022` (v0.8.0): v0.9.0 has no code change, only more data.
@@ -544,3 +544,13 @@
   table with its tags, mechanics, categories, families, translations and expansions (`DrizzleLibraryStore.hydrate`),
   matching them with `filter` per row (quadratic CPU, 4–20 s answers). A few concurrent requests hold several full
   copies in the heap.
+
+### BLK-058 — Rules search indexes fill the production heap
+- Date: 2026-12-10
+- Domain: Rules (API)
+- Status: resolved in code, not deployed yet ([LRN-050](LEARNINGS.md))
+- Symptom: v0.9.1 (BLK-057 fix) still crashes with `heap out of memory`, even with no traffic (first crash 4 min
+  after start with only `/api/health` served). Locally, with or without a database, the API holds 258 MB live heap
+  at idle, games/ alone 85 MB.
+- Cause: `RulesService` built a MiniSearch index for every game × language at start-up (77 × 4); a heap snapshot
+  shows 712k `Map`s (MiniSearch's radix tree). Each new game raised the baseline until v0.9.0 crossed the 256 MB limit.

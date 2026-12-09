@@ -385,3 +385,15 @@
 - Lesson: a request that reads a whole table must not rebuild it per request on a 512 MiB, single-instance Cloud Run
   service; an OOM there is a full outage (503) until the restart. Watch `heap out of memory` in the API logs.
   Writes made outside the API process (`pnpm db:seed`) are seen after the next API restart only.
+
+### LRN-050 — Measure the idle heap before blaming a request ([BLK-058](BLOCKERS.md))
+- Fix: `RulesService` builds an index on the first search of a game and language and keeps the `MAX_INDEXES` (20)
+  most recently used. Live heap at idle: 258 MB → 99 MB (local, prod heap limit).
+- Lesson: BLK-057 was fixed from the requests seen around the crashes, without measuring; the cache was useful but
+  not the cause. Before an OOM fix, run the built API with `--max-old-space-size=256 --expose-gc`, read the live heap
+  after `gc()` at idle, and take a heap snapshot (`v8.writeHeapSnapshot`) to see what holds it. Anything built per
+  game at start-up grows with the catalogue: build it on demand and bound it.
+- Tooling added (2026-12-10): `docker compose --profile app up -d --build` now runs with the Cloud Run limits and
+  `pnpm db:pull-prod-games` copies the production game tables into the dev database. With both, v0.9.1 crashes
+  locally with the production OOM; the fix holds at ~128 MiB under the same load. Production is PostgreSQL 18: dump
+  with `postgres:18` tools (an older `pg_dump` refuses).

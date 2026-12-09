@@ -16,6 +16,7 @@
     "test": "pnpm -r test",
     "check": "pnpm --filter web check",
     "db:up": "docker compose up -d db",
+    "db:pull-prod-games": "sh scripts/pull-prod-games.sh",
     "db:push": "pnpm --filter api db:push",
     "db:seed": "pnpm --filter @meeple-marshal/shared build && pnpm --filter api db:seed",
     "db:compact-popularity": "pnpm --filter @meeple-marshal/shared build && pnpm --filter api db:compact-popularity",
