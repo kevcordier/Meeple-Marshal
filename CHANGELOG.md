@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.2 - 2026-12-10
+
+### Fixes
+- The rules search index uses less memory.
+
 ## v0.9.1 - 2026-12-09
 
 ### Fixes
