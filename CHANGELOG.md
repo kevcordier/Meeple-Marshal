@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.3 - 2026-12-10
+
+### Fixes
+- Large libraries load faster and use less memory (library page and game picker).
+
 ## v0.9.2 - 2026-12-10
 
 ### Fixes
