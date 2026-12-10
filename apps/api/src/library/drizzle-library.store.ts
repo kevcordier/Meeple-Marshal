@@ -196,7 +196,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
     await this.db.delete(libraries).where(eq(libraries.username, username));
   }
 
-  async findGames(query: GameQuery): Promise<GameRecord[]> {
+  async findGames(query: GameQuery, light = false): Promise<GameRecord[]> {
     const filters: SQL[] = [];
     if (query.ids?.length) filters.push(inArray(games.id, query.ids));
     if (query.bggIds?.length) filters.push(inArray(games.bggId, query.bggIds));
@@ -217,7 +217,7 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
       .select()
       .from(games)
       .where(or(...filters));
-    return this.hydrate(rows);
+    return this.hydrate(rows, !light, !light);
   }
 
   listBggGames(): Promise<GameRecord[]> {
@@ -257,7 +257,8 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
   }
 
   /** Adds the tags, mechanics, BGG categories and families, translations and expansions of the rows */
-  private async hydrate(rows: ItemRow[], withExpansions = true): Promise<GameRecord[]> {
+  /** `withBggLinks` false: no BGG categories and families (`bgg.categories` / `bgg.families` left empty) */
+  private async hydrate(rows: ItemRow[], withExpansions = true, withBggLinks = true): Promise<GameRecord[]> {
     if (!rows.length) return [];
     const ids = rows.map((r) => r.id);
     const [tagRows, mechanicRows, categoryRows, familyRows, textRows, linkRows] = await Promise.all([
@@ -267,16 +268,20 @@ export class DrizzleLibraryStore extends LibraryStore implements OnModuleDestroy
         .from(gamesMechanics)
         .innerJoin(mechanics, eq(mechanics.id, gamesMechanics.mechanicId))
         .where(inArray(gamesMechanics.itemId, ids)),
-      this.db
-        .select({ itemId: gamesCategories.itemId, id: categories.id, name: categories.name })
-        .from(gamesCategories)
-        .innerJoin(categories, eq(categories.id, gamesCategories.categoryId))
-        .where(inArray(gamesCategories.itemId, ids)),
-      this.db
-        .select({ itemId: gamesFamilies.itemId, id: families.id, name: families.name })
-        .from(gamesFamilies)
-        .innerJoin(families, eq(families.id, gamesFamilies.familyId))
-        .where(inArray(gamesFamilies.itemId, ids)),
+      withBggLinks
+        ? this.db
+            .select({ itemId: gamesCategories.itemId, id: categories.id, name: categories.name })
+            .from(gamesCategories)
+            .innerJoin(categories, eq(categories.id, gamesCategories.categoryId))
+            .where(inArray(gamesCategories.itemId, ids))
+        : [],
+      withBggLinks
+        ? this.db
+            .select({ itemId: gamesFamilies.itemId, id: families.id, name: families.name })
+            .from(gamesFamilies)
+            .innerJoin(families, eq(families.id, gamesFamilies.familyId))
+            .where(inArray(gamesFamilies.itemId, ids))
+        : [],
       this.db.select().from(gamesTranslations).where(inArray(gamesTranslations.itemId, ids)),
       withExpansions
         ? this.db

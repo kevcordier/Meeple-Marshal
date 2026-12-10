@@ -1,10 +1,21 @@
 import { DrizzleLibraryStore, groupBy } from './drizzle-library.store.js';
 
-/** Chainable stand-in for drizzle: every builder call returns itself, awaiting it gives no rows */
-function fakeDb(): unknown {
+/**
+ * Chainable stand-in for drizzle: every builder call returns itself; each await gives the next of `results` (then no
+ * rows). `calls` counts the builder methods used.
+ */
+function fakeDb(results: unknown[][] = [], calls = new Map<string, number>()): unknown {
+  let last = '';
   const q: unknown = new Proxy(function () {}, {
-    get: (_, key) => (key === 'then' ? (resolve: (rows: unknown[]) => void) => resolve([]) : q),
-    apply: () => q,
+    get: (_, key) => {
+      if (key === 'then') return (resolve: (rows: unknown[]) => void) => resolve(results.shift() ?? []);
+      last = String(key);
+      return q;
+    },
+    apply: () => {
+      calls.set(last, (calls.get(last) ?? 0) + 1);
+      return q;
+    },
   });
   return q;
 }
@@ -54,5 +65,22 @@ describe('groupBy', () => {
     expect(groups.get(1)?.map((r) => r.v)).toEqual(['a', 'c']);
     expect(groups.get(2)?.map((r) => r.v)).toEqual(['b']);
     expect(groups.get(3)).toBeUndefined();
+  });
+});
+
+describe('DrizzleLibraryStore.findGames light (BLK-059)', () => {
+  const row = { id: 1, slug: 'a-game', name: 'A game', kind: 'game', bggId: 1, lang: null };
+  const joins = async (light: boolean) => {
+    const calls = new Map<string, number>();
+    const s = new DrizzleLibraryStore('postgres://test@localhost:1/none');
+    Object.assign(s, { db: fakeDb([[row]], calls) });
+    const [game] = await s.findGames({ slugs: ['a-game'] }, light);
+    expect(game.slug).toBe('a-game');
+    return calls.get('innerJoin');
+  };
+
+  it('reads the mechanics but neither the BGG categories nor the families', async () => {
+    expect(await joins(false)).toBe(3);
+    expect(await joins(true)).toBe(1);
   });
 });

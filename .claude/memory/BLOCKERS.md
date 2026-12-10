@@ -554,3 +554,15 @@
   at idle, games/ alone 85 MB.
 - Cause: `RulesService` built a MiniSearch index for every game × language at start-up (77 × 4); a heap snapshot
   shows 712k `Map`s (MiniSearch's radix tree). Each new game raised the baseline until v0.9.0 crossed the 256 MB limit.
+
+### BLK-059 — Large libraries: ~90 ms CPU and ~5 MB heap per request
+- Date: 2026-12-10
+- Domain: Library / Picker (API)
+- Status: resolved, not deployed yet ([LRN-051](LEARNINGS.md))
+- Symptom (audit, Docker with the Cloud Run limits, production game data): with a 467-game library,
+  `GET /api/library/:username`, `POST /api/picker` and `GET /api/picker/options/:username` serve 11 req/s at 100% of
+  the vCPU (p50 ~900 ms at 10 concurrent requests); at 30 concurrent requests the heap peaks at 258–262 MB, the
+  256 MB production limit (live heap after GC stays at 103 MB: no leak).
+- Cause: each request reads 836 `games` rows with every column (1.4 MB, descriptions included), ~15k tag, mechanic,
+  category, family and translation rows, and fully hydrates the 369 expansions, in 13 queries, while `toLibraryItem`
+  uses neither the expansions nor the BGG categories, families and descriptions.

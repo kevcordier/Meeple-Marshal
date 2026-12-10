@@ -397,3 +397,13 @@
   `pnpm db:pull-prod-games` copies the production game tables into the dev database. With both, v0.9.1 crashes
   locally with the production OOM; the fix holds at ~128 MiB under the same load. Production is PostgreSQL 18: dump
   with `postgres:18` tools (an older `pg_dump` refuses).
+
+### LRN-051 — Read only what the response uses ([BLK-059](BLOCKERS.md))
+- Fix: `LibraryStore.findGames(query, light)`; light skips the expansion links and rows and the BGG categories and
+  families (4 queries instead of 13). Used by `LibraryService.get` (library page, picker, picker options) and
+  `items`, which only build `toLibraryItem`. Same JSON (en, fr) on the production data with a 467-game library.
+- Result (Docker, Cloud Run limits): 11 → 22–24 req/s, p50 ~900 → ~400 ms at 10 concurrent requests; heap peak at 30
+  concurrent requests 262 → 223 MB (limit 256).
+- Lesson: a generic "hydrate everything" read is fine for one game page, not for a list of hundreds. What remains is
+  drizzle building `inArray` with hundreds of parameters (~22% CPU) and postgres.js decoding rows; next lever if
+  needed: a single array parameter (`= any($1)`) and selecting only the columns a list needs.

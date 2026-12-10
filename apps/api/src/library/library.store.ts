@@ -157,8 +157,11 @@ export abstract class LibraryStore {
   abstract updateLists(username: string, change: (current: LibraryLists) => LibraryLists): Promise<void>;
   /** Deletes a library (its games and favourites) */
   abstract deleteLibrary(username: string): Promise<void>;
-  /** Games matching any of the given ids, BGG ids or slugs */
-  abstract findGames(query: GameQuery): Promise<GameRecord[]>;
+  /**
+   * Games matching any of the given ids, BGG ids or slugs. `light`: enough for `toLibraryItem` only, a store may then
+   * leave out the expansions and the BGG categories and families (large libraries, BLK-059).
+   */
+  abstract findGames(query: GameQuery, light?: boolean): Promise<GameRecord[]>;
   /** Every BGG game the app does not support (rows of kind `game` with a BGG id and no catalogue data) */
   abstract listBggGames(): Promise<GameRecord[]>;
   /** Every game the app supports (rows with catalogue data, written by the seed) */

@@ -506,7 +506,7 @@ export class LibraryService implements OnModuleInit {
     await this.catalogSync;
     const key = normalizeUsername(username);
     const lib = (await this.store.get(key)) ?? emptyLibrary(key);
-    const rows = await this.store.findGames({ slugs: lib.manual.games });
+    const rows = await this.store.findGames({ slugs: lib.manual.games }, true);
     const items = rows.map((r) => toLibraryItem(r, locale));
     const ownedExpansions: Record<string, string[]> = {};
     for (const r of rows) {
@@ -567,7 +567,7 @@ export class LibraryService implements OnModuleInit {
   async items(ids: string[], locale: Locale = DEFAULT_LOCALE): Promise<LibraryItem[]> {
     if (!ids.length) return [];
     await this.catalogSync;
-    return (await this.store.findGames({ slugs: ids })).map((r) => toLibraryItem(r, locale));
+    return (await this.store.findGames({ slugs: ids }, true)).map((r) => toLibraryItem(r, locale));
   }
 
   /**
