@@ -291,6 +291,7 @@ describe('LibraryService', () => {
         gameId: 'mist-lighthouses-2021',
         year: 2021,
         thumbnail: 'https://example.org/lighthouses.jpg',
+        players: { min: 1, max: 5 },
       },
     ]);
     // The page of the expansion links to its base game, named in the requested language

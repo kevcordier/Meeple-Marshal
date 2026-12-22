@@ -230,6 +230,14 @@ describe('API (e2e)', () => {
     expect(missing.body.message).toBe('Juego desconocido: nope');
   });
 
+  it('widens the setup player count with a selected expansion declaring players (BLK-060)', async () => {
+    const setup = (body: object) => request(app.getHttpServer()).post(`/api/games/${slug}/setup`).send(body);
+    await setup({ players: 5, expansions: [exp] }).expect(201);
+    await setup({ players: 5 }).expect(400);
+    const game = await request(app.getHttpServer()).get(`/api/games/${slug}`).expect(200);
+    expect(game.body.expansions[0].players).toEqual({ min: 1, max: 5 });
+  });
+
   it('records a play in the history then deletes it', async () => {
     const server = app.getHttpServer();
     const created = await request(server)

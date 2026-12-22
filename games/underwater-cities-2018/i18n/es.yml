@@ -1,0 +1,344 @@
+name: Underwater Cities
+description: >
+  Construye una red de ciudades con cúpula, túneles, granjas, desalinizadoras y laboratorios en el fondo del
+  océano. En cada turno reclamas un espacio de acción y juegas una carta: si coinciden en color, obtienes ambos
+  efectos. Alimenta tus ciudades en cada producción y puntúa la red submarina mejor conectada tras diez rondas.
+  Diseñado por Vladimír Suchý y publicado por Delicious Games en 2018.
+expansions:
+  underwater-cities-new-discoveries-2019: "Underwater Cities: Nuevos Descubrimientos"
+  underwater-cities-mini-expansion-2023: "Underwater Cities: Mini-expansión"
+  underwater-cities-data-era-2025: "Underwater Cities: Data Era"
+setup:
+  pools:
+    contracts-choice:
+      no-contracts: { name: Sin contratos gubernamentales }
+      contracts: { name: Contratos gubernamentales }
+    nd-variant:
+      standard: { name: Estándar }
+      metropolis-race: { name: Carrera de metrópolis }
+      metropolis-choice: { name: Elección de metrópolis }
+      museum: { name: Museo }
+    quick-start-choice:
+      no-quick-start: { name: Inicio normal }
+      quick-start: { name: Inicio rápido }
+    museum-side:
+      side-a: { name: "Museo, cara A" }
+      side-b: { name: "Museo, cara B" }
+    player-boards:
+      basic: { name: "Tableros de jugador básicos (caras 1–4)" }
+      advanced: { name: "Tableros de jugador avanzados (caras 5–8)" }
+  steps:
+    contracts-choice:
+      title: Contratos gubernamentales
+      text: >
+        Decidid si jugáis con los contratos gubernamentales opcionales (no disponibles en solitario).
+    nd-variant:
+      title: Variante de Nuevos Descubrimientos
+      text: >
+        Elegid una única variante. **Estándar** y **Carrera de metrópolis** se juegan con los tableros habituales,
+        **Elección de metrópolis** requiere los tableros de jugador 13–16 y **Museo** requiere los tableros de
+        jugador 9–12.
+    quick-start-choice:
+      title: Inicio rápido
+      text: >
+        Decidid si os saltáis la primera ronda con las reglas de Inicio rápido (funciona con todas las variantes).
+    museum-side:
+      title: Cara del museo
+      text: Elegid qué cara del tablero del museo vais a usar.
+    main-board:
+      title: Tablero principal
+      text: >
+        Colocad el tablero principal en el centro de la mesa: la **cara de 2 jugadores** para 1 o 2 jugadores, la
+        **cara de 3–4 jugadores** en los demás casos. Poned el marcador de era en la primera casilla del track de eras.
+    cover-tiles:
+      title: Losetas de cobertura
+      text: >
+        Colocad las losetas de cobertura de Data Era sobre los espacios de acción del tablero principal, como indica
+        la hoja de colocación para vuestro número de jugadores.
+    supply:
+      title: Reserva común
+      text: >
+        Formad una reserva de créditos, recursos (algas, plastiacero, ciencia, biomateria), túneles, edificios
+        (granjas, desalinizadoras, laboratorios) y cúpulas. Solo los túneles y las cúpulas son limitados: 17 cúpulas
+        blancas no simbióticas y 7 / 10 / 13 cúpulas moradas simbióticas para 2 / 3 / 4 jugadores (ilimitadas en
+        solitario). Los edificios nunca se agotan: usad otro color si hace falta.
+    supply-data-era:
+      title: Reserva común
+      text: >
+        Formad una reserva de créditos, recursos (algas, plastiacero, ciencia, biomateria), discos de datos, túneles,
+        edificios (granjas, desalinizadoras, laboratorios, centros de datos) y cúpulas. Siempre hay 17 cúpulas blancas
+        no simbióticas; cúpulas moradas simbióticas y cúpulas azules de datos: 5 + 5 para 2 jugadores, 8 + 8 para
+        3 jugadores, 11 + 11 para 4 jugadores. Las fichas mejoradas de una sola pieza son solo una comodidad.
+    expansion-cards:
+      title: Cartas de expansión
+      text: >
+        Barajad las cartas de expansión en los mazos correspondientes de las eras I, II y III y en los mazos de
+        cartas especiales correspondientes.
+    data-era-swaps:
+      title: Sustituciones de Data Era
+      text: >
+        Barajad las 7 nuevas losetas de metrópolis con las demás. Retirad los antiguos conjuntos de puntuación de la
+        metrópolis marrón de estructuras mejoradas (la nueva metrópolis marrón la sustituye) y la carta especial
+        base n.º 189 (Prioridad Federal).
+    era-decks:
+      title: Mazos de era
+      text: >
+        Separad las cartas en los mazos de las eras I, II y III. Barajad bien la era I (los colores no deben
+        quedar agrupados) y colocadla en el tablero; guardad las eras II y III por ahora.
+    specials:
+      title: Cartas especiales
+      text: >
+        Separad las cartas especiales en el mazo de 1–2 créditos y las cartas de 3 créditos. Barajad el mazo de
+        1–2 créditos, colocadlo en el tablero y girad boca arriba su primera carta. Barajad las cartas de 3 créditos,
+        colocad **6** boca arriba en el tablero y devolved el resto a la caja.
+    contracts:
+      title: Contratos gubernamentales
+      text: >
+        Barajad las cartas de contrato (con Data Era, también las 3 nuevas), colocad 3 al azar en los espacios de
+        contrato del tablero y devolved el resto a la caja.
+    player-components:
+      title: Componentes de jugador
+      text: >
+        Cada jugador toma un color: 3 losetas de acción, 3 marcadores (puntuación, orden de juego, Federación), una
+        carta de puntuación final y una carta de ayuda de jugador. Poned los marcadores de puntuación en 0.
+    player-boards:
+      title: Tableros de jugador
+      text: Repartid los tableros de jugador al azar; todos usan la misma cara.
+    player-boards-nd:
+      title: Tableros de jugador
+      text: >
+        Repartid los tableros de jugador al azar de un mismo conjunto; todos usan el mismo conjunto. La Carrera de
+        metrópolis también puede usar los tableros 9–12.
+    player-boards-choice:
+      title: Tableros de jugador
+      text: Repartid al azar los tableros de jugador 13–16.
+    player-boards-museum:
+      title: Tableros de jugador
+      text: Repartid al azar los tableros de jugador 9–12.
+    solo-board:
+      title: Tablero de jugador en solitario
+      text: Usa la cara avanzada (5–8) de un tablero de jugador.
+    solo-board-nd:
+      title: Tablero de jugador en solitario
+      text: Usa uno de los tableros de jugador 13–16; empezarás con las reglas de Inicio rápido.
+    starting-city:
+      title: Ciudad inicial
+      text: >
+        Cada jugador coloca una cúpula blanca en el emplazamiento de la ciudad inicial de su tablero (abajo a la
+        derecha).
+    assistant:
+      title: Asistente personal
+      text: >
+        Cada jugador toma una carta de Asistente personal, ya reclamada como una de vuestras cartas de acción.
+    assistant-nd:
+      title: Asistente personal
+      text: >
+        Cada jugador toma una carta de Asistente personal base, salvo que juguéis Inicio rápido (entonces los
+        jugadores eligen uno de dos asistentes nuevos, ver más abajo).
+    starting-resources:
+      title: Recursos iniciales
+      text: Cada jugador toma 1 alga, 1 plastiacero, 1 ciencia y 2 créditos.
+    starting-resources-nd:
+      title: Recursos iniciales
+      text: Cada jugador toma 1 alga, 1 plastiacero, 1 ciencia y 2 créditos.
+    solo-metropolis:
+      title: Metrópolis en solitario
+      text: >
+        Aparta la loseta de metrópolis que las reglas en solitario indican como no utilizada en solitario.
+    metropolises:
+      title: Metrópolis
+      text: >
+        Barajad por separado las losetas de metrópolis marrones y azules. Cada jugador recibe 1 loseta marrón al
+        azar (en el hexágono grande superior izquierdo) y 2 losetas azules al azar (en los otros dos hexágonos).
+    metropolises-nd:
+      title: Metrópolis
+      text: >
+        Barajad por separado las losetas de metrópolis marrones y azules. Cada jugador recibe 1 loseta marrón al
+        azar (en el hexágono grande superior izquierdo) y 2 losetas azules al azar (en los otros dos hexágonos).
+    metropolises-race:
+      title: Carrera de metrópolis
+      text: >
+        Cada jugador recibe 1 metrópolis marrón al azar, pero ninguna azul. Revelad {players} + 1 metrópolis azules y
+        {players} + 1 metrópolis verdes junto al tablero: cuando conectes por primera vez un espacio de metrópolis
+        tomas una azul de esta reserva, y la segunda vez una verde.
+    metropolises-choice:
+      title: Elección de metrópolis
+      text: >
+        Cada jugador roba al azar el número de metrópolis azules, verdes y marrones indicado abajo a la derecha de
+        su tablero. Antes de su primer turno, cada jugador elige una loseta del color correspondiente para cada
+        espacio de metrópolis.
+    metropolises-solo-nd:
+      title: Metrópolis
+      text: >
+        Roba las metrópolis azules, verdes y marrones indicadas abajo a la derecha de tu tablero y elige una por
+        espacio antes de tu primer turno.
+    museum:
+      title: Museo
+      text: >
+        Colocad el tablero del museo. Cada jugador baraja sus 5 losetas de descubrimiento boca abajo y el jugador a
+        su derecha las coloca en los emplazamientos de descubrimiento de su tablero.
+        **Cara A**: poned 1 metrópolis marrón al azar junto a la fila IV y 4 cartas especiales de 1–2 créditos al
+        azar junto a la columna III.
+        **Cara B**: poned 2 metrópolis verdes al azar junto a la columna III y 3 cartas especiales de 3 créditos al
+        azar junto a la fila IV.
+    turn-order:
+      title: Orden de juego y track de la Federación
+      text: >
+        Colocad al azar los marcadores de orden de juego en el track de orden de juego (la casilla 1 juega primero).
+        Colocad los marcadores de la Federación en orden inverso: el primer jugador debajo de la casilla 4, el
+        segundo en la casilla 4, el tercero en la casilla 3 (+1 crédito) y el cuarto en la casilla 2 (+1 crédito,
+        +1 plastiacero). Con 2 jugadores, nadie recibe bonificación.
+    turn-order-nd:
+      title: Orden de juego y track de la Federación
+      text: >
+        Colocad al azar los marcadores de orden de juego en el track de orden de juego (la casilla 1 juega primero).
+        Colocad los marcadores de la Federación en orden inverso: el primer jugador debajo de la casilla 4, el
+        segundo en la casilla 4, el tercero en la casilla 3 (+1 crédito) y el cuarto en la casilla 2 (+1 crédito,
+        +1 plastiacero). Con 2 jugadores, nadie recibe bonificación.
+    turn-order-quick-start:
+      title: Orden de juego y track de la Federación
+      text: >
+        Colocad al azar los marcadores de orden de juego en el track de orden de juego (la casilla 1 juega primero).
+        Todos los marcadores de la Federación empiezan debajo de la casilla 4, sin bonificación. Mueve el marcador
+        de era a la **segunda** casilla: se salta la ronda 1.
+    solo-blockers:
+      title: Bloqueadores en solitario
+      text: >
+        Pon tu marcador de la Federación debajo de la casilla 4 (no necesitas marcador de orden de juego). Toma
+        3 losetas de acción neutrales y cubre el primer espacio (en sentido horario) de cada uno de los tres colores.
+    hand:
+      title: Mano inicial
+      text: >
+        Cada jugador roba 6 cartas de la era I y se queda con 3 (consejo para una primera partida: una de cada
+        color).
+    hand-nd:
+      title: Mano inicial
+      text: >
+        Cada jugador roba 6 cartas de la era I y se queda con 3 (consejo para una primera partida: una de cada
+        color).
+    quick-start:
+      title: Inicio rápido
+      text: >
+        Repartid a cada jugador 2 asistentes nuevos al azar y revelad {players} + 1 losetas de Recursos iniciales
+        (con Data Era, barajad primero su loseta). Los jugadores no toman los recursos iniciales habituales. Cada
+        jugador roba 6 cartas de la era I; después, en orden de juego inverso, cada uno toma una loseta y su
+        contenido de inmediato (las ciudades y túneles gratuitos se colocan en emplazamientos legales; los
+        sobrecostes se siguen pagando). Antes del primer turno, cada jugador se queda con 3 cartas y con 1 de sus
+        2 asistentes.
+    quick-start-solo:
+      title: Inicio rápido
+      text: >
+        Roba 2 asistentes nuevos al azar y 2 losetas de Recursos iniciales al azar, y elige una de cada; toma el
+        contenido de la loseta en lugar de los recursos iniciales habituales. Mueve el marcador de era a la segunda
+        casilla (se salta la ronda 1), roba 6 cartas de la era I y quédate con 3.
+    data-assistant:
+      title: Asistente de datos
+      text: >
+        Cada jugador toma además el asistente de datos (no es una carta de acción y no cuenta para el límite de 4),
+        1 disco de datos y la carta de ayuda de doble cara de Data Era.
+    cloning-tile:
+      title: Loseta de clonación de acción
+      text: Colocad la loseta de clonación de acción en el tablero principal.
+score:
+  categories:
+    track:
+      label: Track de puntuación
+      hint: "Puntos en el track de puntuación al final de la última producción (mejoras, ciudades simbióticas, cartas, Federación…)"
+    metropolis:
+      label: Metrópolis marrón
+      hint: "Puntuación final de tu metrópolis marrón conectada (se duplica en algunos espacios de Nuevos Descubrimientos)"
+    cards:
+      label: Cartas de puntuación final
+      hint: "Puntos de tus cartas de puntuación final reclamadas (y de los recursos que convierten)"
+    cities:
+      label: Ciudades
+      hint: "Cada ciudad conectada según los tipos de edificio a su lado: ninguno 2, uno 3, dos 4, los tres 6 (Data Era: los cuatro 8)"
+    resources:
+      label: Recursos sobrantes
+      hint: "Cada biomateria se convierte en 2 créditos; después, 1 punto por cada 4 créditos, algas, plastiacero y ciencia (en cualquier combinación)"
+  tiebreakRule: >
+    Los jugadores empatados se clasifican según el **orden de juego final**, fijado al final de la ronda 10 a
+    partir del track de la Federación como de costumbre: gana el desempate el jugador más adelantado (encima de una
+    pila).
+play:
+  turn:
+    turn:
+      title: Tu turno (3 por ronda)
+      text: >
+        Descarta hasta quedarte con 3 cartas. Coloca una loseta de acción en un espacio de acción libre y juega
+        1 carta. Mismo color que el espacio: haz la acción del espacio **y** el efecto de la carta, en el orden que
+        quieras, completando uno antes de empezar el otro. Distinto color: solo la acción del espacio, y la carta se
+        descarta. Después roba 1 carta del mazo de la era actual.
+    end-of-round:
+      title: Fin de la ronda
+      text: >
+        Recoge las losetas de acción (y la loseta de clonación de acción). Nuevo orden de juego: primero el más
+        adelantado en el track de la Federación (primero el de encima de una pila); después devuelve los marcadores
+        de la Federación debajo de la casilla 4 y avanza el marcador de era.
+    solo-blockers:
+      title: Bloqueadores en solitario
+      text: >
+        Al final de la ronda, mueve las 3 losetas neutrales un espacio en sentido horario. Si no has avanzado en el
+        track de la Federación en esta ronda, coloca una cuarta para la ronda siguiente: revela la carta superior de
+        la era, suma sus dígitos y cuenta tantos espacios en sentido horario desde el primer espacio verde (el
+        siguiente espacio libre si está ocupado).
+    production:
+      title: Producción (tras las rondas 4, 7 y 10)
+      text: >
+        Todo lo conectado produce: túneles junto a una ciudad, granjas, desalinizadoras, laboratorios, ciudades
+        simbióticas (2 puntos), metrópolis azules y cartas de producción. Los edificios mejorados producen más y dan
+        una bonificación por cada pareja del mismo tipo en una ciudad.
+    data-production:
+      title: Producción de datos
+      text: >
+        Los centros de datos producen discos de datos, el asistente de datos da medio disco, y cada cúpula azul
+        puntúa tantos puntos como conjuntos completos de granja, desalinizadora, laboratorio y centro de datos
+        tengas.
+    feeding:
+      title: Alimentar tus ciudades
+      text: >
+        Cada ciudad conectada come 1 alga. Paga 1 biomateria por cada ciudad sin alimentar; pierde 3 puntos por cada
+        una que siga sin alimentar.
+    end-of-era:
+      title: Fin de la era
+      text: >
+        Endereza tus cartas de acción. Retira el mazo de la era anterior y su pila de descarte; baraja el mazo de la
+        siguiente era, roba 3 cartas y quédate con 3 de tu mano. (Tras la era III, pasad a la puntuación final.)
+  actions:
+    always-available:
+      title: Espacio siempre disponible
+      tag: En cualquier momento
+      text: "Obtén 2 cartas y 2 créditos. Nunca está ocupado y puede usarse de nuevo; la carta que juegues no tiene efecto."
+    action-cloning:
+      title: Loseta de clonación de acción
+      tag: 4 jugadores
+      text: "Una vez por ronda: paga 1 crédito para poner tu loseta de acción en un espacio ocupado por otro jugador."
+    build-city:
+      title: Construir una ciudad
+      text: "En un emplazamiento de ciudad vacío junto a una ciudad existente. Cúpula blanca: 2 plastiacero, 1 alga, 1 crédito. Cúpula morada: 1 plastiacero, 1 alga, 1 biomateria, 2 créditos."
+    build-tunnel:
+      title: Construir un túnel
+      text: "1 plastiacero + 1 crédito. Debe enlazar con tu ciudad inicial mediante túneles y ciudades."
+    build-building:
+      title: Construir un edificio
+      text: "Granja 1 alga, desalinizadora 1 crédito, laboratorio 1 plastiacero, junto a una ciudad existente o a un emplazamiento de ciudad legal."
+    upgrade:
+      title: Mejorar una estructura
+      text: "Paga 1 ciencia para mejorar un túnel o un edificio (da la vuelta al túnel, apila una segunda ficha)."
+    action-card:
+      title: Usar una carta de acción
+      text: "Solo mediante un espacio o efecto que muestre el símbolo de carta de acción; cada carta de acción una vez por era (gírala de lado)."
+    special-card:
+      title: Tomar una carta especial
+      text: "Una carta de 3 créditos boca arriba, o la carta superior de 1–2 créditos, o pon la carta superior al fondo y quédate con 1 de las 3 siguientes. Paga su coste en créditos cuando la juegues en un espacio del mismo color."
+    federation:
+      title: Avanzar en el track de la Federación
+      text: "Obtén cada bonificación que pases; en la casilla 1, cada paso adicional vale 1 punto. Fija el orden de juego de la ronda siguiente."
+    biomatter:
+      title: Biomateria
+      tag: Regla
+      text: "La biomateria puede sustituir cualquier alga o plastiacero en el coste de una construcción (no en los sobrecostes)."
+    data-extra:
+      title: Acción extra con discos de datos
+      tag: Data Era
+      text: "Una vez por turno, una de estas opciones: ½ disco para robar 2 cartas más, cambiar un recurso o construir en un emplazamiento de expansión; o jugar una carta extra sin acción de espacio por 1½ / 1 / ½ disco (verde / roja / amarilla)."

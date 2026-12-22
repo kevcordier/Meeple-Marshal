@@ -566,3 +566,16 @@
 - Cause: each request reads 836 `games` rows with every column (1.4 MB, descriptions included), ~15k tag, mechanic,
   category, family and translation rows, and fully hydrates the 369 expansions, in 13 queries, while `toLibraryItem`
   uses neither the expansions nor the BGG categories, families and descriptions.
+
+### BLK-060 — An expansion cannot raise the game's player count
+- Date: 2026-12-16
+- Domain: Games format / Setup (API + web)
+- Status: resolved ([LRN-052](LEARNINGS.md))
+- Symptom: Food Chain Magnate's Ketchup Mechanism adds a 6th player, but `POST /api/games/food-chain-magnate-2015/setup`
+  with 6 players and the expansion returns 400 `playerCount` ("plays with 2 to 5 players"). Same gap for Everdell's
+  Bellfaire (5–6) and Heat's 7th player (the ITERATION_LOG entries for those cited BLK-057 by mistake, now corrected).
+- Cause: the `players` of an `expansions:` entry in `game.yml` is only metadata of the expansion row; the setup
+  service and the game form check the base game's `players` only.
+- Workaround: the expansion's extra-player steps are written with `when: { players: { min: 6 } }` and stay hidden.
+- Proposed fix (generic, via the orchestrator + ADR): the allowed range = base range widened by the `players` of the
+  selected expansions, in the setup service and the web form.

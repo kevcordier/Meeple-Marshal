@@ -1,0 +1,268 @@
+pools:
+  # Yes/no variant: the item with a modules/<id>/ folder brings its steps and rules.
+  game-mode:
+    - { id: standard-game, name: Standard game, description: "Full rules: milestones, salaries, reserve cards, game ends at the second bank break." }
+    - { id: introductory-game, name: Introductory game, description: "Recommended for a first play: no reserve cards, no salaries, no milestones, game ends at the first bank break." }
+
+  # The Ketchup Mechanism & Other Ideas: each module is a yes/no choice (they can be combined).
+  new-districts-choice:
+    - { id: no-new-districts, name: Without New districts, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: new-districts, name: New districts, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "5 new map tiles (6 with Lobbyists): pre-built roads, a triple lemonade tile and apartment buildings that take double demand." }
+  lobbyists-choice:
+    - { id: no-lobbyists, name: Without Lobbyists, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: lobbyists, name: Lobbyists, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Employees who build roads and parks; parks make nearby houses pay double." }
+  new-milestones-choice:
+    - { id: no-new-milestones, name: Without New milestones, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: new-milestones, name: New milestones, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "A whole new milestone set replacing the base one." }
+  coffee-choice:
+    - { id: no-coffee, name: Without Coffee, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: coffee, name: Coffee, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Baristas and coffee shops sell coffee to houses passing by on their way to dinner." }
+  kimchi-choice:
+    - { id: no-kimchi, name: Without Kimchi, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: kimchi, name: Kimchi, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Kimchi masters make a side dish houses prefer with their meal." }
+  sushi-choice:
+    - { id: no-sushi, name: Without Sushi, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: sushi, name: Sushi, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Sushi replaces all the demand of houses with a garden." }
+  noodles-choice:
+    - { id: no-noodles, name: Without Noodles, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: noodles, name: Noodles, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Noodles feed houses no one else can serve." }
+  ketchup-choice:
+    - { id: no-ketchup, name: Without Ketchup, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: ketchup, name: Ketchup, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Catch-up milestone when a rival sells to a house you marketed." }
+  fry-chefs-choice:
+    - { id: no-fry-chefs, name: Without Fry chefs, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: fry-chefs, name: Fry chefs, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Cooks train into fry chefs: +$10 per house served." }
+  night-shift-managers-choice:
+    - { id: no-night-shift-managers, name: Without Night shift managers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: night-shift-managers, name: Night shift managers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Unsalaried employees work twice." }
+  mass-marketeers-choice:
+    - { id: no-mass-marketeers, name: Without Mass marketeers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: mass-marketeers, name: Mass marketeers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Extra marketing campaign phases." }
+  rural-marketeers-choice:
+    - { id: no-rural-marketeers, name: Without Rural marketeers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: rural-marketeers, name: Rural marketeers, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "A big rural area marketed with giant billboards, reached by freeway." }
+  gourmet-food-critics-choice:
+    - { id: no-gourmet-food-critics, name: Without Gourmet food critics, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: gourmet-food-critics, name: Gourmet food critics, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Marketing to every house with a garden." }
+  movie-stars-choice:
+    - { id: no-movie-stars, name: Without Movie stars, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: movie-stars, name: Movie stars, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Waitresses become movie stars who pick turn order first." }
+  reserve-prices-choice:
+    - { id: no-reserve-prices, name: Without Reserve prices, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: reserve-prices, name: Reserve prices, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "New reserve cards set the base price after the first bank break." }
+  hard-choices-choice:
+    - { id: no-hard-choices, name: Without Hard choices, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+    - { id: hard-choices, name: Hard choices, expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, description: "Some base milestones disappear after turn 2 or 3." }
+
+steps:
+  - id: game-mode
+    title: Introductory game
+    text: The rulebook strongly recommends a simplified first game. Tick it to learn the game.
+    choose: { pool: game-mode, count: 1 }
+
+  - id: ketchup-modules
+    title: The Ketchup Mechanism & Other Ideas
+    text: >
+      The expansion is a box of modules to combine freely. For a first game, the rulebook suggests *New milestones*
+      alone, then *Coffee*. Suggested mixes: **Korean city** (New districts + Kimchi), **Nightlife** (New milestones +
+      Night shift managers), **Sustenance** (Coffee + Fry chefs), **Asian fusion** (Sushi + Kimchi + Noodles +
+      Ketchup), **City builder** (Lobbyists + New districts + Rural marketeers).
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: new-districts-choice
+    title: "New districts (Ketchup Mechanism)"
+    text: "5 new map tiles (6 with Lobbyists): pre-built roads, a triple lemonade tile and apartment buildings that take double demand. Required with 6 players."
+    choose: { pool: new-districts-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: lobbyists-choice
+    title: "Lobbyists (Ketchup Mechanism)"
+    text: "Employees who build roads and parks; parks make nearby houses pay double."
+    choose: { pool: lobbyists-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: new-milestones-choice
+    title: "New milestones (Ketchup Mechanism)"
+    text: "A whole new milestone set replacing the base one. Recommended for your first game with the expansion."
+    choose: { pool: new-milestones-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: coffee-choice
+    title: "Coffee (Ketchup Mechanism)"
+    text: "Baristas and coffee shops sell coffee to houses passing by on their way to dinner."
+    choose: { pool: coffee-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: kimchi-choice
+    title: "Kimchi (Ketchup Mechanism)"
+    text: "Kimchi masters make a side dish houses prefer with their meal."
+    choose: { pool: kimchi-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: sushi-choice
+    title: "Sushi (Ketchup Mechanism)"
+    text: "Sushi replaces all the demand of houses with a garden."
+    choose: { pool: sushi-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: noodles-choice
+    title: "Noodles (Ketchup Mechanism)"
+    text: "Noodles feed houses no one else can serve."
+    choose: { pool: noodles-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: ketchup-choice
+    title: "Ketchup (Ketchup Mechanism)"
+    text: "Catch-up milestone when a rival sells to a house you marketed."
+    choose: { pool: ketchup-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: fry-chefs-choice
+    title: "Fry chefs (Ketchup Mechanism)"
+    text: "Cooks train into fry chefs: +$10 per house served."
+    choose: { pool: fry-chefs-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: night-shift-managers-choice
+    title: "Night shift managers (Ketchup Mechanism)"
+    text: "Unsalaried employees work twice."
+    choose: { pool: night-shift-managers-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: mass-marketeers-choice
+    title: "Mass marketeers (Ketchup Mechanism)"
+    text: "Extra marketing campaign phases."
+    choose: { pool: mass-marketeers-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: rural-marketeers-choice
+    title: "Rural marketeers (Ketchup Mechanism)"
+    text: "A big rural area marketed with giant billboards, reached by freeway."
+    choose: { pool: rural-marketeers-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: gourmet-food-critics-choice
+    title: "Gourmet food critics (Ketchup Mechanism)"
+    text: "Marketing to every house with a garden."
+    choose: { pool: gourmet-food-critics-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: movie-stars-choice
+    title: "Movie stars (Ketchup Mechanism)"
+    text: "Waitresses become movie stars who pick turn order first."
+    choose: { pool: movie-stars-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: reserve-prices-choice
+    title: "Reserve prices (Ketchup Mechanism)"
+    text: "New reserve cards set the base price after the first bank break."
+    choose: { pool: reserve-prices-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: hard-choices-choice
+    title: "Hard choices (Ketchup Mechanism)"
+    text: "Some base milestones disappear after turn 2 or 3. Needs the base milestones: do not combine with New milestones."
+    choose: { pool: hard-choices-choice, count: 1 }
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+
+  - id: cards
+    title: Employee and milestone cards
+    text: >
+      Sort the employee cards by type and lay them out along their training paths, then lay out the milestone
+      cards next to them. This shows at a glance what each card can become and which stacks are running low.
+
+  - id: top-positions-2
+    title: Limited employee cards
+    text: >
+      For every employee card marked **1×** (top positions), keep **1 copy** and return the others to the box.
+      Return billboard tiles **#12, #15 and #16** to the box.
+    when: { players: { max: 2 } }
+  - id: top-positions-3
+    title: Limited employee cards
+    text: >
+      For every employee card marked **1×** (top positions), keep **1 copy** and return the others to the box.
+      Return billboard tiles **#15 and #16** to the box.
+    when: { players: { min: 3, max: 3 } }
+  - id: top-positions-4
+    title: Limited employee cards
+    text: >
+      For every employee card marked **1×** (top positions), keep **2 copies** and return the others to the box.
+      Return billboard tile **#16** to the box.
+    when: { players: { min: 4, max: 4 } }
+  - id: top-positions-5
+    title: Limited employee cards
+    text: For every employee card marked **1×** (top positions), keep **3 copies**. All billboards are used.
+    when: { players: { min: 5 } }
+
+  - id: map-2
+    title: Map (3×3)
+    text: Draw **9** map tiles at random, rotate each one randomly and assemble them in a 3×3 grid.
+    when: { players: { max: 2 } }
+  - id: map-3
+    title: Map (3×4)
+    text: Draw **12** map tiles at random, rotate each one randomly and assemble them in a 3×4 grid.
+    when: { players: { min: 3, max: 3 } }
+  - id: map-4
+    title: Map (4×4)
+    text: Draw **16** map tiles at random, rotate each one randomly and assemble them in a 4×4 grid.
+    when: { players: { min: 4, max: 4 } }
+  - id: map-5
+    title: Map (5×4)
+    text: Draw **20** map tiles at random, rotate each one randomly and assemble them in a 5×4 grid.
+    when: { players: { min: 5, max: 5 } }
+  - id: map-6
+    title: Map (4×6)
+    text: >
+      With 6 players the *New districts* tiles are required: shuffle them in, draw **24** map tiles at random,
+      rotate each one randomly and assemble them in a 4×6 grid.
+    when: { players: { min: 6 } }
+
+  - id: supply
+    title: General supply
+    text: >
+      Put the marketing tiles, the numbered busy chips, the house and garden tiles and the wooden food and drinks
+      (burgers, pizzas, soft drinks, beers, lemonades) within reach of everyone.
+
+  - id: expansion-supply
+    title: Expansion pieces
+    text: >
+      Add the expansion's wooden pieces to the supply. A **large** wooden piece is worth **5** of that item. For
+      each module in play, swap in the reprinted employee cards whose career paths it uses.
+    when: { expansion: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019 }
+  - id: sixth-chain
+    title: Sixth chain
+    text: With 6 players, use the expansion's sixth restaurant chain and its 6-player turn order track.
+    when: { players: { min: 6 } }
+
+  - id: bank
+    title: Bank
+    text: >
+      Put **$50 per player** in the bank, in small bills. Players start with **no money**: cash only comes from
+      selling food and drinks.
+    when: { picked: { game-mode: [standard-game] } }
+
+  - id: chains
+    title: Restaurant chains
+    text: >
+      Each player picks a restaurant chain and takes its **CEO card**, its **3 restaurants**, its **3 bank reserve
+      cards** and its turn order marker. The CEO card is your starting hand: in the first round you play only your
+      CEO.
+
+  - id: turn-order
+    title: Initial turn order
+    text: Shuffle the turn order markers and place them on the turn order track in the order they are drawn.
+
+  - id: first-restaurants
+    title: First restaurants
+    text: >
+      Starting with the **last** player in turn order and going backwards, each player places one restaurant
+      (WELCOME side up) or passes. Players who passed then place theirs in turn order. A restaurant covers 4 empty
+      squares (no road, house, drink or other restaurant), its entrance must touch a road, and no two entrances may
+      be on the same map tile.
+
+  - id: reserve-cards
+    title: Bank reserve card
+    text: >
+      Each player secretly picks **one** of their 3 reserve cards and puts it face down near the bank; the other
+      two go back to the box unseen. They will refill the bank and set the CEO's size at the first bank break.
+    when: { picked: { game-mode: [standard-game] } }

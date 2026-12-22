@@ -1,0 +1,22 @@
+name: Food Chain Magnate
+lang: en
+bggId: 175914
+players: { min: 2, max: 5 }
+duration: { min: 120, max: 240 }
+age: 14
+solo: false
+complexity: hard
+melodiceUrl: null
+description: >
+  Build a fast-food empire in a 1950s American town. Hire and train staff through a card-driven company
+  structure, launch marketing campaigns to create demand, and undercut your rivals at dinnertime. No dice,
+  no luck: the richest player when the bank breaks for the second time wins.
+  By Jeroen Doumen and Joris Wiersinga, published by Splotter Spellen, 2015.
+released: 2015
+designers: [Jeroen Doumen, Joris Wiersinga]
+artists: [Ynze Moedt, Iris de Haan, Snow Conrad, Sarah Kelly, Victor Maristane, Matt Paquette & Co., Kwanchai Moriya]
+publishers: [Splotter Spellen]
+tags: [economic, engine-building, strategy, tile-placement, resource-management]
+relations: []
+expansions:
+  - { slug: food-chain-magnate-the-ketchup-mechanism-other-ideas-2019, name: "Food Chain Magnate: The Ketchup Mechanism & Other Ideas", bggId: 261526, players: { min: 2, max: 6 } }

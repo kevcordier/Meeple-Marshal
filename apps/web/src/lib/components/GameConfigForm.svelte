@@ -13,6 +13,7 @@
 		available,
 		choiceSlots,
 		playerCounts,
+		playerRange,
 		conditionExpansions,
 		matches,
 		hasDifficulty,
@@ -76,6 +77,8 @@
 	/** Human players only: the automa seats do not count for the setup nor the automa */
 	const humanNames = $derived(names.filter((_, i) => !bots[i]));
 	const players = $derived(humanNames.length);
+	/** Player counts allowed: the game's, widened by the selected expansions */
+	const playerLimits = $derived(playerRange(game, expansions));
 	/** Rank of a row of the turn order among the human players */
 	const humanIndex = (row: number) => names.slice(0, row).filter((_, i) => !bots[i]).length;
 
@@ -450,7 +453,7 @@
 				<p class="error" role="alert">{c.step.title} — {t('setup.poolTooSmall', { available: c.pool.length, wanted: c.slots })}</p>
 			{/if}
 		{/each}
-		<PlayerOrder bind:players={names} bind:colors bind:bots {known} onreorder={followPlayers} min={game.players.min} max={game.players.max}>
+		<PlayerOrder bind:players={names} bind:colors bind:bots {known} onreorder={followPlayers} min={playerLimits.min} max={playerLimits.max}>
 			{#snippet extra(row)}
 				{@const p = humanIndex(row)}
 				{#each bots[row] ? [] : perPlayerSteps as c (c.step.id)}

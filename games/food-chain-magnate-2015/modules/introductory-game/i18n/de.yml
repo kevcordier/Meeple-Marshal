@@ -1,0 +1,11 @@
+steps:
+  bank:
+    title: Bank (Einführungsspiel)
+    text: >
+      Legt **75 $ pro Spieler** in kleinen Scheinen in die Bank. Die Spieler beginnen **ohne Geld**. Es werden keine
+      Reservekarten verwendet: Legt sie alle in die Schachtel zurück.
+  no-milestones:
+    title: Keine Meilensteine
+    text: >
+      Lasst die Meilensteinkarten für eure erste Partie in der Schachtel. Spielt in der zweiten Partie wieder die
+      Einführungsregeln, aber **mit** Meilensteinen.

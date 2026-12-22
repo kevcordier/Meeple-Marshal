@@ -1,0 +1,6 @@
+steps:
+  - id: reserve-price-cards
+    title: "Reserve prices"
+    text: >
+      Use the new reserve cards instead of the base ones: each player gets **3** (one each of **$5, $10 and $20** base price), secretly keeps one face down by the bank and returns the others to the box.
+    after: reserve-cards

@@ -93,6 +93,14 @@ describe('SetupService (Lost Ruins of Arnak)', () => {
     await expect(setup.resolve(slug, { players: 6 })).rejects.toThrow(/1 to 4 players/);
   });
 
+  it('widens the player count with a selected expansion declaring players (BLK-060)', async () => {
+    const everdell = 'everdell-2018';
+    const r = await setup.resolve(everdell, { players: 6, expansions: ['everdell-bellfaire-2019'] });
+    expect(r.players).toBe(6);
+    await expect(setup.resolve(everdell, { players: 6 })).rejects.toThrow(/1 to 4 players/);
+    await expect(setup.resolve(everdell, { players: 7, expansions: ['everdell-bellfaire-2019'] })).rejects.toThrow(/1 to 6 players/);
+  });
+
   it('reads the player count and the expansions from the database, not from game.yml', async () => {
     const library = new LibraryService(new MemoryLibraryStore(), {} as BggClient, games, new PopularityService(new MemoryPopularityStore()));
     const db = new SetupService(games, library);

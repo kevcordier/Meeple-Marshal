@@ -1,0 +1,273 @@
+name: Food Chain Magnate
+description: >
+  Bâtissez un empire de fast-food dans une ville américaine des années 1950. Recrutez et formez votre personnel grâce à
+  une structure d'entreprise pilotée par des cartes, lancez des campagnes marketing pour créer de la demande et cassez les
+  prix de vos rivaux à l'heure du dîner. Pas de dés, pas de chance : le joueur le plus riche quand la banque fait faillite
+  pour la deuxième fois l'emporte.
+  De Jeroen Doumen et Joris Wiersinga, publié par Splotter Spellen en 2015.
+expansions:
+  food-chain-magnate-the-ketchup-mechanism-other-ideas-2019: "Food Chain Magnate : The Ketchup Mechanism & Other Ideas"
+setup:
+  pools:
+    game-mode:
+      standard-game: { name: Partie standard, description: "Règles complètes : objectifs, salaires, cartes de réserve, la partie se termine à la deuxième faillite de la banque." }
+      introductory-game: { name: Partie d'initiation, description: "Recommandée pour une première partie : pas de cartes de réserve, pas de salaires, pas d'objectifs, la partie se termine à la première faillite de la banque." }
+    new-districts-choice:
+      no-new-districts: { name: Sans Nouveaux quartiers }
+      new-districts: { name: Nouveaux quartiers, description: "5 nouvelles tuiles de carte (6 avec Lobbyistes) : routes déjà construites, une tuile à triple limonade et des immeubles qui acceptent une demande double." }
+    lobbyists-choice:
+      no-lobbyists: { name: Sans Lobbyistes }
+      lobbyists: { name: Lobbyistes, description: "Des employés qui construisent routes et parcs ; les parcs font payer le double aux maisons voisines." }
+    new-milestones-choice:
+      no-new-milestones: { name: Sans Nouveaux objectifs }
+      new-milestones: { name: Nouveaux objectifs, description: "Un tout nouvel ensemble d'objectifs qui remplace celui de base." }
+    coffee-choice:
+      no-coffee: { name: Sans Café }
+      coffee: { name: Café, description: "Des baristas et des cafés vendent du café aux maisons qui passent devant en allant dîner." }
+    kimchi-choice:
+      no-kimchi: { name: Sans Kimchi }
+      kimchi: { name: Kimchi, description: "Des maîtres du kimchi préparent un accompagnement que les maisons préfèrent avec leur repas." }
+    sushi-choice:
+      no-sushi: { name: Sans Sushi }
+      sushi: { name: Sushi, description: "Les sushis remplacent toute la demande des maisons avec jardin." }
+    noodles-choice:
+      no-noodles: { name: Sans Nouilles }
+      noodles: { name: Nouilles, description: "Les nouilles nourrissent les maisons que personne d'autre ne peut servir." }
+    ketchup-choice:
+      no-ketchup: { name: Sans Ketchup }
+      ketchup: { name: Ketchup, description: "Un objectif de rattrapage quand un rival vend à une maison que vous avez ciblée par marketing." }
+    fry-chefs-choice:
+      no-fry-chefs: { name: Sans Chefs friteurs }
+      fry-chefs: { name: Chefs friteurs, description: "Les cuisiniers se forment en chefs friteurs : +10 $ par maison servie." }
+    night-shift-managers-choice:
+      no-night-shift-managers: { name: Sans Responsables d'équipe de nuit }
+      night-shift-managers: { name: Responsables d'équipe de nuit, description: "Les employés sans salaire travaillent deux fois." }
+    mass-marketeers-choice:
+      no-mass-marketeers: { name: Sans Marketeurs de masse }
+      mass-marketeers: { name: Marketeurs de masse, description: "Des phases de campagne marketing supplémentaires." }
+    rural-marketeers-choice:
+      no-rural-marketeers: { name: Sans Marketeurs ruraux }
+      rural-marketeers: { name: Marketeurs ruraux, description: "Une vaste zone rurale ciblée par des panneaux géants, accessible par l'autoroute." }
+    gourmet-food-critics-choice:
+      no-gourmet-food-critics: { name: Sans Critiques gastronomiques }
+      gourmet-food-critics: { name: Critiques gastronomiques, description: "Du marketing vers toutes les maisons avec jardin." }
+    movie-stars-choice:
+      no-movie-stars: { name: Sans Stars de cinéma }
+      movie-stars: { name: Stars de cinéma, description: "Les serveuses deviennent des stars de cinéma qui choisissent l'ordre du tour en premier." }
+    reserve-prices-choice:
+      no-reserve-prices: { name: Sans Prix de réserve }
+      reserve-prices: { name: Prix de réserve, description: "De nouvelles cartes de réserve fixent le prix de base après la première faillite de la banque." }
+    hard-choices-choice:
+      no-hard-choices: { name: Sans Choix difficiles }
+      hard-choices: { name: Choix difficiles, description: "Certains objectifs de base disparaissent après le tour 2 ou 3." }
+  steps:
+    game-mode:
+      title: Partie d'initiation
+      text: Le livret de règles recommande vivement une première partie simplifiée. Cochez cette option pour apprendre le jeu.
+    ketchup-modules:
+      title: "The Ketchup Mechanism & Other Ideas"
+      text: >
+        L'extension est une boîte de modules à combiner librement. Pour une première partie, le livret de règles
+        suggère *Nouveaux objectifs* seul, puis *Café*. Combinaisons suggérées : **Ville coréenne** (Nouveaux quartiers +
+        Kimchi), **Vie nocturne** (Nouveaux objectifs + Responsables d'équipe de nuit), **Subsistance** (Café + Chefs
+        friteurs), **Fusion asiatique** (Sushi + Kimchi + Nouilles + Ketchup), **Bâtisseur de ville** (Lobbyistes +
+        Nouveaux quartiers + Marketeurs ruraux).
+    new-districts-choice:
+      title: "Nouveaux quartiers (Ketchup Mechanism)"
+      text: "5 nouvelles tuiles de carte (6 avec Lobbyistes) : routes déjà construites, une tuile à triple limonade et des immeubles qui acceptent une demande double. Obligatoire à 6 joueurs."
+    lobbyists-choice:
+      title: "Lobbyistes (Ketchup Mechanism)"
+      text: "Des employés qui construisent routes et parcs ; les parcs font payer le double aux maisons voisines."
+    new-milestones-choice:
+      title: "Nouveaux objectifs (Ketchup Mechanism)"
+      text: "Un tout nouvel ensemble d'objectifs qui remplace celui de base. Recommandé pour votre première partie avec l'extension."
+    coffee-choice:
+      title: "Café (Ketchup Mechanism)"
+      text: "Des baristas et des cafés vendent du café aux maisons qui passent devant en allant dîner."
+    kimchi-choice:
+      title: "Kimchi (Ketchup Mechanism)"
+      text: "Des maîtres du kimchi préparent un accompagnement que les maisons préfèrent avec leur repas."
+    sushi-choice:
+      title: "Sushi (Ketchup Mechanism)"
+      text: "Les sushis remplacent toute la demande des maisons avec jardin."
+    noodles-choice:
+      title: "Nouilles (Ketchup Mechanism)"
+      text: "Les nouilles nourrissent les maisons que personne d'autre ne peut servir."
+    ketchup-choice:
+      title: "Ketchup (Ketchup Mechanism)"
+      text: "Un objectif de rattrapage quand un rival vend à une maison que vous avez ciblée par marketing."
+    fry-chefs-choice:
+      title: "Chefs friteurs (Ketchup Mechanism)"
+      text: "Les cuisiniers se forment en chefs friteurs : +10 $ par maison servie."
+    night-shift-managers-choice:
+      title: "Responsables d'équipe de nuit (Ketchup Mechanism)"
+      text: "Les employés sans salaire travaillent deux fois."
+    mass-marketeers-choice:
+      title: "Marketeurs de masse (Ketchup Mechanism)"
+      text: "Des phases de campagne marketing supplémentaires."
+    rural-marketeers-choice:
+      title: "Marketeurs ruraux (Ketchup Mechanism)"
+      text: "Une vaste zone rurale ciblée par des panneaux géants, accessible par l'autoroute."
+    gourmet-food-critics-choice:
+      title: "Critiques gastronomiques (Ketchup Mechanism)"
+      text: "Du marketing vers toutes les maisons avec jardin."
+    movie-stars-choice:
+      title: "Stars de cinéma (Ketchup Mechanism)"
+      text: "Les serveuses deviennent des stars de cinéma qui choisissent l'ordre du tour en premier."
+    reserve-prices-choice:
+      title: "Prix de réserve (Ketchup Mechanism)"
+      text: "De nouvelles cartes de réserve fixent le prix de base après la première faillite de la banque."
+    hard-choices-choice:
+      title: "Choix difficiles (Ketchup Mechanism)"
+      text: "Certains objectifs de base disparaissent après le tour 2 ou 3. Nécessite les objectifs de base : ne pas combiner avec Nouveaux objectifs."
+    cards:
+      title: Cartes employé et objectif
+      text: >
+        Triez les cartes employé par type et disposez-les le long de leurs filières de formation, puis placez les cartes
+        objectif à côté. Cela montre d'un coup d'œil ce que devient chaque carte et quelles piles s'épuisent.
+    top-positions-2:
+      title: Cartes employé limitées
+      text: >
+        Pour chaque carte employé marquée **1×** (postes de direction), gardez **1 exemplaire** et remettez les autres
+        dans la boîte. Remettez les panneaux publicitaires **n° 12, 15 et 16** dans la boîte.
+    top-positions-3:
+      title: Cartes employé limitées
+      text: >
+        Pour chaque carte employé marquée **1×** (postes de direction), gardez **1 exemplaire** et remettez les autres
+        dans la boîte. Remettez les panneaux publicitaires **n° 15 et 16** dans la boîte.
+    top-positions-4:
+      title: Cartes employé limitées
+      text: >
+        Pour chaque carte employé marquée **1×** (postes de direction), gardez **2 exemplaires** et remettez les autres
+        dans la boîte. Remettez le panneau publicitaire **n° 16** dans la boîte.
+    top-positions-5:
+      title: Cartes employé limitées
+      text: Pour chaque carte employé marquée **1×** (postes de direction), gardez **3 exemplaires**. Tous les panneaux publicitaires sont utilisés.
+    map-2:
+      title: Carte (3×3)
+      text: Piochez **9** tuiles de carte au hasard, orientez chacune au hasard et assemblez-les en une grille de 3×3.
+    map-3:
+      title: Carte (3×4)
+      text: Piochez **12** tuiles de carte au hasard, orientez chacune au hasard et assemblez-les en une grille de 3×4.
+    map-4:
+      title: Carte (4×4)
+      text: Piochez **16** tuiles de carte au hasard, orientez chacune au hasard et assemblez-les en une grille de 4×4.
+    map-5:
+      title: Carte (5×4)
+      text: Piochez **20** tuiles de carte au hasard, orientez chacune au hasard et assemblez-les en une grille de 5×4.
+    map-6:
+      title: Carte (4×6)
+      text: >
+        À 6 joueurs, les tuiles *Nouveaux quartiers* sont obligatoires : mélangez-les avec les autres, piochez **24**
+        tuiles de carte au hasard, orientez chacune au hasard et assemblez-les en une grille de 4×6.
+    supply:
+      title: Réserve générale
+      text: >
+        Placez à portée de tous les tuiles marketing, les jetons « occupé » numérotés, les tuiles maison et jardin et les
+        pièces en bois de nourriture et de boissons (burgers, pizzas, sodas, bières, limonades).
+    expansion-supply:
+      title: Pièces de l'extension
+      text: >
+        Ajoutez les pièces en bois de l'extension à la réserve. Une **grande** pièce en bois vaut **5** de cet élément.
+        Pour chaque module en jeu, remplacez les cartes employé par leurs versions réimprimées dont il utilise les filières.
+    sixth-chain:
+      title: Sixième chaîne
+      text: À 6 joueurs, utilisez la sixième chaîne de restaurants de l'extension et sa piste d'ordre du tour pour 6 joueurs.
+    bank:
+      title: Banque
+      text: >
+        Placez **50 $ par joueur** dans la banque, en petites coupures. Les joueurs commencent **sans argent** : l'argent
+        ne vient que de la vente de nourriture et de boissons.
+    chains:
+      title: Chaînes de restaurants
+      text: >
+        Chaque joueur choisit une chaîne de restaurants et prend sa **carte PDG**, ses **3 restaurants**, ses **3 cartes de
+        réserve de la banque** et son marqueur d'ordre du tour. La carte PDG est votre main de départ : au premier tour,
+        vous ne jouez que votre PDG.
+    turn-order:
+      title: Ordre du tour initial
+      text: Mélangez les marqueurs d'ordre du tour et placez-les sur la piste d'ordre du tour dans l'ordre où ils sont piochés.
+    first-restaurants:
+      title: Premiers restaurants
+      text: >
+        En commençant par le **dernier** joueur dans l'ordre du tour et en remontant, chaque joueur place un restaurant
+        (côté WELCOME visible) ou passe. Les joueurs qui ont passé placent ensuite le leur dans l'ordre du tour. Un
+        restaurant couvre 4 cases vides (ni route, ni maison, ni boisson, ni autre restaurant), son entrée doit toucher une
+        route, et deux entrées ne peuvent pas se trouver sur la même tuile de carte.
+    reserve-cards:
+      title: Carte de réserve de la banque
+      text: >
+        Chaque joueur choisit secrètement **une** de ses 3 cartes de réserve et la place face cachée près de la banque ; les
+        deux autres retournent dans la boîte sans être vues. Elles renfloueront la banque et fixeront la taille du PDG à la
+        première faillite de la banque.
+score:
+  categories:
+    cash: { label: Argent, hint: "Tout l'argent que vous détenez à la fin de la partie (reconnaissances de dette du dernier dîner comprises)." }
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui est **plus tôt dans l'ordre du tour** (lors du dernier tour) l'emporte.
+play:
+  turn:
+    restructuring:
+      title: 1. Restructuration
+      text: >
+        Tous en même temps, en secret : construisez votre pyramide d'entreprise. Le PDG est au sommet, avec autant de cartes
+        en dessous que de postes (3 au départ) ; les managers prennent des employés normaux dans leurs propres postes. Les
+        cartes inutilisées vont **en vacances**. Révélez ensemble. Trop de cartes dans une structure : tout sauf le PDG
+        part en vacances.
+    order-of-business:
+      title: 2. Ordre des affaires
+      text: >
+        Le joueur qui a le plus de **postes libres** (postes vides sur le PDG et les managers) choisit en premier une
+        place dans l'ordre du tour, et ainsi de suite. Égalité : celui qui était plus tôt dans l'ordre du tour choisit en premier.
+    working:
+      title: 3. Travail de 9 h à 17 h
+      text: >
+        Dans l'ordre du tour, chaque joueur utilise tous ses employés au travail, dans cet ordre fixe :
+        **recruter** → **former** → **lancer des campagnes marketing** → **se procurer nourriture et boissons** → **placer
+        maisons et jardins** → **placer ou déplacer des restaurants**. Les managers de prix, de remises et de luxe, le
+        directeur financier, les recruteurs et les serveuses sont obligatoires ; les autres employés sont facultatifs.
+    dinnertime:
+      title: 4. Heure du dîner
+      text: >
+        Les maisons avec demande sortent manger, le plus petit numéro de maison d'abord. Chacune choisit la chaîne qui peut
+        servir toute sa commande au plus bas **prix unitaire + distance** ; en cas d'égalité, la chaîne avec le plus de
+        serveuses l'emporte, puis celle qui est plus tôt dans l'ordre du tour. Ensuite, chaque serveuse rapporte 3 $ et le
+        directeur financier ajoute 50 %. Si la banque fait faillite, voir *Faillite de la banque*.
+    payday:
+      title: 5. Jour de paie
+      text: >
+        Licenciez qui vous voulez (pas les marketeurs occupés), puis payez **5 $ par employé avec une icône de salaire**,
+        dans votre structure ou en vacances, moins vos remises.
+    marketing:
+      title: 6. Campagnes marketing
+      text: >
+        Les campagnes placent de la demande sur les maisons, le plus petit numéro de campagne d'abord (3 jetons maximum par
+        maison, 5 avec un jardin). Ensuite, chaque campagne perd un élément publicitaire ; une campagne vide se termine et
+        libère son marketeur.
+    cleanup:
+      title: 7. Nettoyage
+      text: >
+        Jetez la nourriture et les boissons invendues (sauf si vous avez un congélateur), reprenez toutes vos cartes, retournez
+        les restaurants COMING SOON côté WELCOME et retirez les exemplaires restants de chaque objectif obtenu ce tour.
+  actions:
+    bank-break:
+      title: Faillite de la banque
+      tag: Banque
+      text: >
+        **Première faillite** : révélez les cartes de réserve et ajoutez leur argent à la banque. Le nombre de postes du PDG
+        le plus fréquent (égalité : le plus élevé) devient la taille de tous les PDG à partir du tour suivant. **Deuxième
+        faillite** : terminez de payer le dîner (avec des reconnaissances de dette), sautez la paie : la partie se termine et
+        le joueur le plus riche l'emporte.
+    unit-price:
+      title: Prix unitaire
+      tag: Heure du dîner
+      text: >
+        10 $, −1 $ par manager de prix, −3 $ par manager de remises, +10 $ par manager de luxe, −1 $ avec l'objectif *premier
+        à baisser les prix*. Une maison avec jardin paie **le double du prix unitaire** ; les bonus d'objectifs marketing
+        (+5 $) s'ajoutent ensuite et ne sont jamais doublés.
+    milestones:
+      title: Objectifs
+      tag: Règle
+      text: >
+        Obtenu dès que vous remplissez la condition, effet obligatoire et immédiat. Plusieurs joueurs peuvent obtenir le même
+        objectif au même tour ; au nettoyage, les exemplaires restants sont retirés.

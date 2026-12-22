@@ -1,0 +1,3 @@
+#!/bin/sh
+# Enforces the commit rules in CLAUDE.md ("Branches and commits").
+exec pnpm exec commitlint --edit "$1"

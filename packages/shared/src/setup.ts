@@ -1,9 +1,16 @@
-import type { AutomaChoice, Condition, PoolItem, SetupChoice, SetupFilter } from './game.js';
+import type { AutomaChoice, Condition, GameSummary, PoolItem, Range, SetupChoice, SetupFilter } from './game.js';
 
 /**
  * Setup rules shared by the API (draw) and the front end (choice form),
  * so that both offer exactly the same steps and the same pools.
  */
+
+/** Allowed player counts: the game's `players`, widened by the `players` of each selected expansion declaring them */
+export function playerRange(game: Pick<GameSummary, 'players' | 'expansions'>, expansions: string[]): Range {
+  return game.expansions
+    .filter((e) => e.players && expansions.includes(e.id))
+    .reduce((r, e) => ({ min: Math.min(r.min, e.players!.min), max: Math.max(r.max, e.players!.max) }), game.players);
+}
 
 /**
  * Does the step (or item) apply with this number of players, these expansions and these draws?

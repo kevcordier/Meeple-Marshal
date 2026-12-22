@@ -1,0 +1,6 @@
+steps:
+  - id: night-shift-cards
+    title: "Night shift managers"
+    text: >
+      Add the **night shift manager** cards (marked 1×) to the employee stock.
+    after: cards

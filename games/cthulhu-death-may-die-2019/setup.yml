@@ -1,0 +1,107 @@
+# Generic setup: each Episode's map, starting enemies and tokens are printed on the back of its Episode card and
+# are not reproduced here.
+pools:
+  elder-ones:
+    - { id: cthulhu, name: Cthulhu, description: "Comes with Star Spawn minions and R'lyeh tokens." }
+    - { id: hastur, name: Hastur, description: "Comes with Hastur Disciple minions and Yellow Sign tokens." }
+    - { id: black-goat-of-the-woods, name: Black Goat of the Woods, expansion: cthulhu-death-may-die-black-goat-of-the-woods-2019, description: "Comes with 6 Dark Young minions." }
+    - { id: yog-sothoth, name: Yog-Sothoth, expansion: cthulhu-death-may-die-yog-sothoth-2019, description: "Comes with a Wilbur Whateley figure and its own tokens." }
+  investigators:
+    - { id: borden, name: Borden }
+    - { id: fatima, name: Fatima }
+    - { id: the-kid, name: The Kid }
+    - { id: ahmed, name: Ahmed }
+    - { id: elizabeth, name: Elizabeth }
+    - { id: ian, name: Ian }
+    - { id: morgan, name: Morgan }
+    - { id: adam, name: Adam }
+    - { id: rasputin, name: Rasputin }
+    - { id: sister-beth, name: Sister Beth }
+    - { id: adilah-vidal, name: "Adilah Vidal", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: alex-parker, name: "Alex Parker", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: ariele-venturi, name: "Ariele Venturi", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: hailia-hovath, name: "Hailia Hovath", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: father-luke, name: "Father Luke", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: margarethe-richter, name: "Margarethe Richter", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: mario-braghieri, name: "Sergeant Mario Braghieri", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: mary-diaz, name: "Mary Diaz", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: sam-wood, name: "Sam Wood", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+    - { id: tony-boyle, name: "Machinist's Mate Tony Boyle", expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+
+steps:
+  - id: story-board
+    title: Story Board
+    text: Place the Story Board, the dice and the token supply (wounds, Fire, Gates, Staircases, Tunnels) within reach.
+
+  - id: elder-one
+    title: Elder One
+    text: >
+      Take the Elder One's box. Put its figure on the leftmost space of the Summoning track and its Minions
+      reference card on the Story Board. Stack its 4 Stage cards face up on the Story Board in order, Stage 1 on
+      top. Keep its 8 Mythos cards and its tokens at hand.
+    choose: { pool: elder-ones, count: 1 }
+
+  - id: episode
+    title: Episode
+    text: >
+      Choose one of the 6 Episodes of the box (they can be played in any order). Take its Episode card, its 8 Mythos
+      cards, its 15 Discovery cards, its tokens and its Monsters reference card, which goes on the Story Board. Never
+      mix in parts of another Episode or Elder One.
+
+  - id: season-2-episode
+    title: Season 2 Episodes
+    text: >
+      You may instead pick one of the 6 Episodes of Season 2. They use the Season 2 map tiles, and each Episode box
+      holds 2 Episode cards along with its Mythos and Discovery cards: follow its cards for the map and any new rules.
+      Season 2 Episodes can be played against any Elder One.
+    when: { expansion: cthulhu-death-may-die-season-2-expansion-2019 }
+
+  - id: enemies
+    title: Enemies
+    text: >
+      Take every figure of each enemy type named on the reference cards (Cultists, the Elder One's minions, the
+      Episode's monsters). They form the reserve; other monsters stay in the box.
+
+  - id: map
+    title: Map
+    text: >
+      Build the map shown on the back of the Episode card: tiles, Gates, starting enemies and tokens. Then flip the
+      Episode card face up onto the Story Board.
+
+  - id: decks
+    title: Mythos and Discovery decks
+    text: >
+      Shuffle the 16 Mythos cards (8 from the Episode, 8 from the Elder One) into one face-down deck. Shuffle the
+      Episode's Discovery cards into a separate face-down deck.
+
+  - id: investigators
+    title: Investigators
+    text: >
+      Each player takes an investigator board and figure, clips a coloured base on the figure and places it on the
+      Episode's starting space.
+    choose: { pool: investigators, perPlayer: 1 }
+    when: { players: { min: 2 } }
+
+  - id: solo-investigators
+    title: Investigators (solo)
+    text: >
+      Playing alone, you control **two** investigators and alternate their turns. Take both boards and figures, clip
+      a coloured base on each figure and place them on the Episode's starting space.
+    choose: { pool: investigators, count: 2 }
+    when: { players: { max: 1 } }
+
+  - id: tracks
+    title: Investigator boards
+    text: >
+      On each board, place the 6 tentacle markers of its colour: 3 on level 1 of the three skills, and 1 on the first
+      space of each of the wound, stress and sanity tracks.
+
+  - id: insanity
+    title: Insanity cards
+    text: Shuffle the 12 Insanity cards, deal 1 face up to each investigator and put the rest back in the box.
+
+  - id: first-player
+    title: First player
+    text: >
+      Pick the first player at random. They take the Mythos deck and start; play then goes clockwise and the
+      order never changes.

@@ -1,0 +1,6 @@
+steps:
+  - id: coffee-pieces
+    title: "Coffee"
+    text: >
+      Add the barista cards and the *first coffee sold* milestone, the wooden coffee, and give each chain its **3 coffee shop** counters. If Coffee, Kimchi, Sushi or Noodles are in play, add **one** extra luxuries manager to the stock (only one, however many of these modules you use).
+    after: supply

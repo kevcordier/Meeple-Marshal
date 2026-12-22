@@ -9,7 +9,7 @@
 	import { md } from '#lib/markdown.ts';
 	import { clearSession, durationMinutes, loadSession, trackerTotals } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { ScoreResult } from '@meeple-marshal/shared';
+	import { playerRange, type ScoreResult } from '@meeple-marshal/shared';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -154,7 +154,7 @@
 		</table>
 	</div>
 	<div class="row">
-		{#if players.length < game.players.max}
+		{#if players.length < playerRange(game, expansions).max}
 			<button class="ghost" onclick={() => players.push({ name: t('common.player', { n: players.length + 1 }), bot: false, values: {} })}>
 				{t('score.addPlayer')}
 			</button>

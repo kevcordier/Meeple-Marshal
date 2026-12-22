@@ -1,0 +1,322 @@
+name: Underwater Cities
+description: >
+  Baue auf dem Meeresboden ein Netzwerk aus Kuppelstädten, Tunneln, Farmen, Entsalzungsanlagen und Laboren.
+  In jedem Zug belegst du ein Aktionsfeld und spielst eine Karte: Passen die Farben zusammen, erhältst du beide
+  Effekte. Versorge deine Städte bei jeder Produktion und erziele nach zehn Runden mit dem bestvernetzten
+  Unterwassernetzwerk die meisten Punkte.
+  Entwickelt von Vladimír Suchý, 2018 bei Delicious Games erschienen.
+expansions:
+  underwater-cities-new-discoveries-2019: "Underwater Cities: Neue Entdeckungen"
+  underwater-cities-mini-expansion-2023: "Underwater Cities: Mini-Erweiterung"
+  underwater-cities-data-era-2025: "Underwater Cities: Data Era"
+setup:
+  pools:
+    contracts-choice:
+      no-contracts: { name: Ohne Regierungsaufträge }
+      contracts: { name: Mit Regierungsaufträgen }
+    nd-variant:
+      standard: { name: Standard }
+      metropolis-race: { name: Metropolen-Rennen }
+      metropolis-choice: { name: Metropolen-Auswahl }
+      museum: { name: Museum }
+    quick-start-choice:
+      no-quick-start: { name: Normaler Start }
+      quick-start: { name: Schnellstart }
+    museum-side:
+      side-a: { name: Museum Seite A }
+      side-b: { name: Museum Seite B }
+    player-boards:
+      basic: { name: Einfache Spielertableaus (Seiten 1–4) }
+      advanced: { name: Fortgeschrittene Spielertableaus (Seiten 5–8) }
+  steps:
+    contracts-choice:
+      title: Regierungsaufträge
+      text: Entscheidet, ob ihr mit den optionalen Regierungsaufträgen spielt (im Solospiel nicht verfügbar).
+    nd-variant:
+      title: Variante der Neuen Entdeckungen
+      text: >
+        Wählt genau eine Variante. **Standard** und **Metropolen-Rennen** werden mit den üblichen Tableaus gespielt,
+        **Metropolen-Auswahl** benötigt die Spielertableaus 13–16 und **Museum** die Spielertableaus 9–12.
+    quick-start-choice:
+      title: Schnellstart
+      text: Entscheidet, ob ihr die erste Runde mit den Schnellstart-Regeln überspringt (funktioniert mit jeder Variante).
+    museum-side:
+      title: Museumsseite
+      text: Wählt, welche Seite des Museumstableaus ihr verwendet.
+    main-board:
+      title: Hauptspielplan
+      text: >
+        Legt den Hauptspielplan in die Tischmitte: die **2-Spieler-Seite** für 1 oder 2 Spieler, sonst die
+        **3–4-Spieler-Seite**. Stellt den Epochenmarker auf das erste Feld der Epochenleiste.
+    cover-tiles:
+      title: Abdeckplättchen
+      text: Legt die Data-Era-Abdeckplättchen auf die Aktionsfelder des Hauptspielplans, wie auf dem Aufbaublatt für eure Spielerzahl gezeigt.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Bildet einen Vorrat aus Credits, Rohstoffen (Seetang, Stahlplast, Wissenschaft, Biomasse), Tunneln, Gebäuden
+        (Farmen, Entsalzungsanlagen, Laboren) und Kuppeln. Nur Tunnel und Kuppeln sind begrenzt: 17 weiße
+        nicht-symbiotische Kuppeln sowie 7 / 10 / 13 violette symbiotische Kuppeln bei 2 / 3 / 4 Spielern (im Solospiel
+        unbegrenzt). Gebäude gehen nie aus: Nehmt bei Bedarf eine andere Farbe.
+    supply-data-era:
+      title: Allgemeiner Vorrat
+      text: >
+        Bildet einen Vorrat aus Credits, Rohstoffen (Seetang, Stahlplast, Wissenschaft, Biomasse), Datenscheiben,
+        Tunneln, Gebäuden (Farmen, Entsalzungsanlagen, Laboren, Rechenzentren) und Kuppeln. Immer 17 weiße
+        nicht-symbiotische Kuppeln; violette symbiotische und blaue Datenkuppeln: je 5 bei 2 Spielern, je 8 bei
+        3 Spielern, je 11 bei 4 Spielern. Die einteiligen aufgewerteten Plättchen dienen nur der Bequemlichkeit.
+    expansion-cards:
+      title: Erweiterungskarten
+      text: Mischt die Erweiterungskarten in die passenden Stapel der Epochen I, II und III sowie in die passenden Spezialkartenstapel.
+    data-era-swaps:
+      title: Ersetzungen durch Data Era
+      text: >
+        Mischt die 7 neuen Metropolenplättchen unter die übrigen. Entfernt die alten braunen Metropolen-Wertungen für
+        aufgewertete Strukturen (die neue braune Metropole ersetzt sie) sowie die Basis-Spezialkarte Nr. 189
+        (Föderale Priorität).
+    era-decks:
+      title: Epochenstapel
+      text: >
+        Sortiert die Karten in die Stapel der Epochen I, II und III. Mischt Epoche I gründlich (die Farben dürfen
+        nicht klumpen) und legt sie auf den Spielplan; Epoche II und III legt ihr vorerst beiseite.
+    specials:
+      title: Spezialkarten
+      text: >
+        Teilt die Spezialkarten in den Stapel der 1–2-Credit-Karten und die 3-Credit-Karten. Mischt den Stapel der
+        1–2-Credit-Karten, legt ihn auf den Spielplan und deckt die oberste Karte auf. Mischt die 3-Credit-Karten,
+        legt **6** davon offen auf den Spielplan und legt den Rest zurück in die Schachtel.
+    contracts:
+      title: Regierungsaufträge
+      text: >
+        Mischt die Auftragskarten (mit Data Era auch die 3 neuen), legt 3 zufällig auf die Auftragsfelder des
+        Spielplans und legt den Rest zurück in die Schachtel.
+    player-components:
+      title: Spielermaterial
+      text: >
+        Jeder Spieler nimmt eine Farbe: 3 Aktionsplättchen, 3 Marker (Punkte, Spielreihenfolge, Föderation), eine
+        Schlusswertungskarte und eine Spielerhilfe. Stellt die Punktemarker auf 0.
+    player-boards:
+      title: Spielertableaus
+      text: Verteilt die Spielertableaus zufällig; alle verwenden dieselbe Seite.
+    player-boards-nd:
+      title: Spielertableaus
+      text: >
+        Verteilt die Spielertableaus zufällig aus einem Set; alle verwenden dasselbe Set. Beim Metropolen-Rennen
+        dürfen auch die Tableaus 9–12 verwendet werden.
+    player-boards-choice:
+      title: Spielertableaus
+      text: Verteilt die Spielertableaus 13–16 zufällig.
+    player-boards-museum:
+      title: Spielertableaus
+      text: Verteilt die Spielertableaus 9–12 zufällig.
+    solo-board:
+      title: Solo-Spielertableau
+      text: Verwende die fortgeschrittene Seite (5–8) eines Spielertableaus.
+    solo-board-nd:
+      title: Solo-Spielertableau
+      text: Verwende eines der Spielertableaus 13–16; du beginnst mit den Schnellstart-Regeln.
+    starting-city:
+      title: Startstadt
+      text: Jeder Spieler setzt eine weiße Kuppel auf das Startstadtfeld seines Tableaus (unten rechts).
+    assistant:
+      title: Persönlicher Assistent
+      text: Jeder Spieler nimmt eine Karte Persönlicher Assistent, die bereits als eine deiner Aktionskarten gilt.
+    assistant-nd:
+      title: Persönlicher Assistent
+      text: >
+        Jeder Spieler nimmt eine Basis-Karte Persönlicher Assistent, außer ihr spielt den Schnellstart (dann wählen
+        die Spieler einen von zwei neuen Assistenten, siehe unten).
+    starting-resources:
+      title: Startrohstoffe
+      text: Jeder Spieler nimmt 1 Seetang, 1 Stahlplast, 1 Wissenschaft und 2 Credits.
+    starting-resources-nd:
+      title: Startrohstoffe
+      text: Jeder Spieler nimmt 1 Seetang, 1 Stahlplast, 1 Wissenschaft und 2 Credits.
+    solo-metropolis:
+      title: Solo-Metropole
+      text: Legt das Metropolenplättchen beiseite, das laut Solo-Regeln im Solospiel nicht verwendet wird.
+    metropolises:
+      title: Metropolen
+      text: >
+        Mischt die braunen und die blauen Metropolenplättchen getrennt. Jeder Spieler erhält 1 zufälliges braunes
+        Plättchen (auf das große Sechseck oben links) und 2 zufällige blaue Plättchen (auf die beiden anderen Sechsecke).
+    metropolises-nd:
+      title: Metropolen
+      text: >
+        Mischt die braunen und die blauen Metropolenplättchen getrennt. Jeder Spieler erhält 1 zufälliges braunes
+        Plättchen (auf das große Sechseck oben links) und 2 zufällige blaue Plättchen (auf die beiden anderen Sechsecke).
+    metropolises-race:
+      title: Metropolen-Rennen
+      text: >
+        Jeder Spieler erhält 1 zufällige braune Metropole, aber keine blauen. Legt {players} + 1 blaue und
+        {players} + 1 grüne Metropolen neben den Spielplan: Wenn du erstmals ein Metropolenfeld anschließt, nimmst du
+        eine blaue aus diesem Vorrat, beim zweiten Mal eine grüne.
+    metropolises-choice:
+      title: Metropolen-Auswahl
+      text: >
+        Jeder Spieler zieht zufällig so viele blaue, grüne und braune Metropolen, wie unten rechts auf seinem Tableau
+        angegeben. Vor seinem ersten Zug wählt jeder Spieler für jedes Metropolenfeld ein Plättchen der passenden Farbe.
+    metropolises-solo-nd:
+      title: Metropolen
+      text: Ziehe die blauen, grünen und braunen Metropolen, die unten rechts auf deinem Tableau angegeben sind, und wähle vor deinem ersten Zug eine pro Feld.
+    museum:
+      title: Museum
+      text: >
+        Legt das Museumstableau bereit. Jeder Spieler mischt seine 5 Entdeckungsplättchen verdeckt und der Spieler zu
+        seiner Rechten legt sie auf die Entdeckungsfelder seines Tableaus.
+        **Seite A**: Legt 1 zufällige braune Metropole neben Reihe IV und 4 zufällige 1–2-Credit-Spezialkarten neben Spalte III.
+        **Seite B**: Legt 2 zufällige grüne Metropolen neben Spalte III und 3 zufällige 3-Credit-Spezialkarten neben Reihe IV.
+    turn-order:
+      title: Spielreihenfolge und Föderationsleiste
+      text: >
+        Legt die Reihenfolgemarker zufällig auf die Reihenfolgeleiste (Feld 1 spielt zuerst). Setzt die
+        Föderationsmarker in umgekehrter Reihenfolge ein: der erste Spieler unter Feld 4, der zweite auf Feld 4, der
+        dritte auf Feld 3 (+1 Credit), der vierte auf Feld 2 (+1 Credit, +1 Stahlplast). Bei 2 Spielern erhält niemand
+        einen Bonus.
+    turn-order-nd:
+      title: Spielreihenfolge und Föderationsleiste
+      text: >
+        Legt die Reihenfolgemarker zufällig auf die Reihenfolgeleiste (Feld 1 spielt zuerst). Setzt die
+        Föderationsmarker in umgekehrter Reihenfolge ein: der erste Spieler unter Feld 4, der zweite auf Feld 4, der
+        dritte auf Feld 3 (+1 Credit), der vierte auf Feld 2 (+1 Credit, +1 Stahlplast). Bei 2 Spielern erhält niemand
+        einen Bonus.
+    turn-order-quick-start:
+      title: Spielreihenfolge und Föderationsleiste
+      text: >
+        Legt die Reihenfolgemarker zufällig auf die Reihenfolgeleiste (Feld 1 spielt zuerst). Alle Föderationsmarker
+        beginnen unter Feld 4, ohne Bonus. Setzt den Epochenmarker auf das **zweite** Feld: Runde 1 wird übersprungen.
+    solo-blockers:
+      title: Solo-Blocker
+      text: >
+        Stelle deinen Föderationsmarker unter Feld 4 (ein Reihenfolgemarker ist nicht nötig). Nimm 3 neutrale
+        Aktionsplättchen und decke das erste Feld (im Uhrzeigersinn) jeder der drei Farben ab.
+    hand:
+      title: Starthand
+      text: Jeder Spieler zieht 6 Karten der Epoche I und behält 3 (Tipp für die erste Partie - je eine von jeder Farbe).
+    hand-nd:
+      title: Starthand
+      text: Jeder Spieler zieht 6 Karten der Epoche I und behält 3 (Tipp für die erste Partie - je eine von jeder Farbe).
+    quick-start:
+      title: Schnellstart
+      text: >
+        Teilt jedem Spieler 2 zufällige neue Assistenten aus und deckt {players} + 1 Startrohstoff-Plättchen auf (mit
+        Data Era mischt zuerst dessen Plättchen dazu). Die Spieler nehmen nicht die üblichen Startrohstoffe. Jeder
+        Spieler zieht 6 Karten der Epoche I; danach nimmt jeder in umgekehrter Spielreihenfolge ein Plättchen und
+        erhält sofort dessen Inhalt (kostenlose Städte und Tunnel kommen auf zulässige Felder, Aufpreise gelten
+        weiterhin). Vor dem ersten Zug behält jeder Spieler 3 Karten und 1 seiner 2 Assistenten.
+    quick-start-solo:
+      title: Schnellstart
+      text: >
+        Ziehe 2 zufällige neue Assistenten und 2 zufällige Startrohstoff-Plättchen und wähle von jedem eines; nimm den
+        Inhalt des Plättchens anstelle der üblichen Startrohstoffe. Setze den Epochenmarker auf das zweite Feld
+        (Runde 1 wird übersprungen), ziehe 6 Karten der Epoche I und behalte 3.
+    data-assistant:
+      title: Daten-Assistent
+      text: >
+        Jeder Spieler nimmt außerdem den Daten-Assistenten (er ist keine Aktionskarte und zählt nicht für die Grenze
+        von 4), 1 Datenscheibe und die doppelseitige Data-Era-Hilfskarte.
+    cloning-tile:
+      title: Aktions-Klonplättchen
+      text: Legt das Aktions-Klonplättchen auf den Hauptspielplan.
+score:
+  categories:
+    track:
+      label: Punkteleiste
+      hint: "Punkte auf der Punkteleiste am Ende der letzten Produktion (Aufwertungen, symbiotische Städte, Karten, Föderation…)"
+    metropolis:
+      label: Braune Metropole
+      hint: "Schlusswertung deiner angeschlossenen braunen Metropole (auf einigen Feldern der Neuen Entdeckungen verdoppelt)"
+    cards:
+      label: Schlusswertungskarten
+      hint: "Punkte deiner ausgespielten Schlusswertungskarten (und der Rohstoffe, die sie umwandeln)"
+    cities:
+      label: Städte
+      hint: "Jede angeschlossene Stadt nach den angrenzenden Gebäudearten - keine 2, eine 3, zwei 4, alle drei 6 (Data Era: alle vier 8)"
+    resources:
+      label: Übrige Rohstoffe
+      hint: "Jede Biomasse wird zu 2 Credits, dann 1 Punkt je 4 Credits, Seetang, Stahlplast und Wissenschaft (beliebig gemischt)"
+  tiebreakRule: >
+    Gleichstand wird durch die **endgültige Spielreihenfolge** entschieden, die am Ende von Runde 10 wie üblich anhand
+    der Föderationsleiste festgelegt wird: Wer weiter vorn liegt (oben auf einem Stapel), gewinnt.
+play:
+  turn:
+    turn:
+      title: Dein Zug (3 pro Runde)
+      text: >
+        Wirf bis auf 3 Karten ab. Lege ein Aktionsplättchen auf ein freies Aktionsfeld und spiele 1 Karte. Gleiche
+        Farbe wie das Feld: Führe die Feldaktion **und** den Karteneffekt aus, in beliebiger Reihenfolge, einen
+        vollständig vor dem anderen. Andere Farbe: nur die Feldaktion, die Karte wird abgeworfen. Ziehe dann 1 Karte
+        vom aktuellen Epochenstapel.
+    end-of-round:
+      title: Ende der Runde
+      text: >
+        Nimm die Aktionsplättchen (und das Aktions-Klonplättchen) zurück. Neue Spielreihenfolge: Wer auf der
+        Föderationsleiste am weitesten vorn liegt, spielt zuerst (oberster Marker eines Stapels zuerst); setze dann
+        die Föderationsmarker unter Feld 4 zurück und rücke den Epochenmarker vor.
+    solo-blockers:
+      title: Solo-Blocker
+      text: >
+        Versetze am Ende der Runde die 3 neutralen Plättchen um ein Feld im Uhrzeigersinn. Bist du in dieser Runde auf
+        der Föderationsleiste nicht vorgerückt, lege ein viertes für die nächste Runde: Decke die oberste Epochenkarte
+        auf, addiere ihre Ziffern und zähle so viele Felder im Uhrzeigersinn ab dem ersten grünen Feld (ist es belegt,
+        das nächste freie Feld).
+    production:
+      title: Produktion (nach den Runden 4, 7 und 10)
+      text: >
+        Alles Angeschlossene produziert: Tunnel neben einer Stadt, Farmen, Entsalzungsanlagen, Labore, symbiotische
+        Städte (2 Punkte), blaue Metropolen und Produktionskarten. Aufgewertete Gebäude produzieren mehr und geben
+        einen Bonus für jedes Paar gleicher Art in einer Stadt.
+    data-production:
+      title: Datenproduktion
+      text: >
+        Rechenzentren produzieren Datenscheiben, der Daten-Assistent gibt eine halbe Scheibe, und jede blaue Kuppel
+        bringt so viele Punkte, wie du vollständige Sets aus Farm, Entsalzungsanlage, Labor und Rechenzentrum hast.
+    feeding:
+      title: Städte versorgen
+      text: >
+        Jede angeschlossene Stadt isst 1 Seetang. Zahle 1 Biomasse für jede unversorgte Stadt; verliere 3 Punkte für
+        jede, die weiterhin unversorgt bleibt.
+    end-of-era:
+      title: Ende der Epoche
+      text: >
+        Drehe deine Aktionskarten wieder aufrecht. Entferne den alten Epochenstapel samt Ablagestapel; mische den
+        nächsten Epochenstapel, ziehe 3 Karten und behalte 3 deiner Handkarten. (Nach Epoche III folgt die
+        Schlusswertung.)
+  actions:
+    always-available:
+      title: Immer verfügbares Feld
+      tag: Jederzeit
+      text: "Erhalte 2 Karten und 2 Credits. Nie besetzt, kann wiederholt genutzt werden; die gespielte Karte hat keinen Effekt."
+    action-cloning:
+      title: Aktions-Klonplättchen
+      tag: 4 Spieler
+      text: "Einmal pro Runde: Zahle 1 Credit, um dein Aktionsplättchen auf ein Feld zu legen, das ein anderer Spieler besetzt."
+    build-city:
+      title: Eine Stadt bauen
+      text: "Auf einem leeren Stadtfeld neben einer bestehenden Stadt. Weiße Kuppel - 2 Stahlplast, 1 Seetang, 1 Credit. Violette Kuppel - 1 Stahlplast, 1 Seetang, 1 Biomasse, 2 Credits."
+    build-tunnel:
+      title: Einen Tunnel bauen
+      text: "1 Stahlplast + 1 Credit. Er muss über Tunnel und Städte mit deiner Startstadt verbunden sein."
+    build-building:
+      title: Ein Gebäude bauen
+      text: "Farm 1 Seetang, Entsalzungsanlage 1 Credit, Labor 1 Stahlplast, neben einer bestehenden Stadt oder einem zulässigen Stadtfeld."
+    upgrade:
+      title: Eine Struktur aufwerten
+      text: "Zahle 1 Wissenschaft, um einen Tunnel oder ein Gebäude aufzuwerten (Tunnel umdrehen, zweites Plättchen daraufstapeln)."
+    action-card:
+      title: Eine Aktionskarte nutzen
+      text: "Nur über ein Feld oder einen Effekt mit dem Aktionskarten-Symbol; jede Aktionskarte einmal pro Epoche (seitlich drehen)."
+    special-card:
+      title: Eine Spezialkarte nehmen
+      text: "Eine offene 3-Credit-Karte, oder die oberste 1–2-Credit-Karte, oder die oberste Karte unter den Stapel legen und 1 der nächsten 3 behalten. Zahle ihre Credit-Kosten, wenn du sie auf einem passenden Feld spielst."
+    federation:
+      title: Auf der Föderationsleiste vorrücken
+      text: "Erhalte jeden Bonus, den du passierst; ab Feld 1 bringt jeder weitere Schritt 1 Punkt. Legt die Reihenfolge der nächsten Runde fest."
+    biomatter:
+      title: Biomasse
+      tag: Regel
+      text: "Biomasse kann jeden Seetang oder jedes Stahlplast in den Baukosten ersetzen (nicht bei Aufpreisen)."
+    data-extra:
+      title: Zusatzaktion mit Datenscheiben
+      tag: Data Era
+      text: "Einmal pro Zug eine davon - ½ Scheibe, um 2 weitere Karten zu ziehen, einen Rohstoff zu tauschen oder auf einem Erweiterungsfeld zu bauen; oder eine zusätzliche Karte ohne Feldaktion spielen für 1½ / 1 / ½ Scheibe (grün / rot / gelb)."

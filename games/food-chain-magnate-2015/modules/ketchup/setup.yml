@@ -1,0 +1,6 @@
+steps:
+  - id: ketchup-milestone
+    title: "Ketchup milestone"
+    text: >
+      Add the *Someone sells your demand* milestone to the milestones.
+    after: cards

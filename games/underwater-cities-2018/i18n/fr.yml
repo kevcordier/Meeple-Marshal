@@ -1,0 +1,326 @@
+name: Underwater Cities
+description: >
+  Bâtissez un réseau de cités sous dôme, de tunnels, de fermes, d'usines de dessalement et de laboratoires sur le
+  fond de l'océan. À chaque tour, vous choisissez un emplacement d'action et jouez une carte : si leurs couleurs
+  correspondent, vous cumulez les deux effets. Nourrissez vos cités à chaque production et marquez des points avec
+  le réseau sous-marin le mieux connecté au bout de dix manches.
+  Conçu par Vladimír Suchý, publié par Delicious Games en 2018.
+expansions:
+  underwater-cities-new-discoveries-2019: "Underwater Cities : Nouvelles Découvertes"
+  underwater-cities-mini-expansion-2023: "Underwater Cities : Mini-extension"
+  underwater-cities-data-era-2025: "Underwater Cities : Data Era"
+setup:
+  pools:
+    contracts-choice:
+      no-contracts: { name: Sans contrats gouvernementaux }
+      contracts: { name: Avec contrats gouvernementaux }
+    nd-variant:
+      standard: { name: Standard }
+      metropolis-race: { name: Course aux métropoles }
+      metropolis-choice: { name: Choix des métropoles }
+      museum: { name: Musée }
+    quick-start-choice:
+      no-quick-start: { name: Départ normal }
+      quick-start: { name: Départ rapide }
+    museum-side:
+      side-a: { name: "Musée, face A" }
+      side-b: { name: "Musée, face B" }
+    player-boards:
+      basic: { name: "Plateaux joueur de base (faces 1–4)" }
+      advanced: { name: "Plateaux joueur avancés (faces 5–8)" }
+  steps:
+    contracts-choice:
+      title: Contrats gouvernementaux
+      text: Décidez si vous jouez avec les contrats gouvernementaux optionnels (non disponibles en solo).
+    nd-variant:
+      title: Variante Nouvelles Découvertes
+      text: >
+        Choisissez une seule variante. **Standard** et **Course aux métropoles** se jouent sur les plateaux habituels,
+        **Choix des métropoles** nécessite les plateaux joueur 13–16 et **Musée** les plateaux joueur 9–12.
+    quick-start-choice:
+      title: Départ rapide
+      text: Décidez si vous sautez la première manche avec les règles du départ rapide (compatible avec toutes les variantes).
+    museum-side:
+      title: Face du musée
+      text: Choisissez la face du plateau du musée à utiliser.
+    main-board:
+      title: Plateau principal
+      text: >
+        Placez le plateau principal au centre de la table : la **face 2 joueurs** pour 1 ou 2 joueurs, la
+        **face 3–4 joueurs** sinon. Posez le marqueur d'ère sur la première case de la piste des ères.
+    cover-tiles:
+      title: Tuiles de recouvrement
+      text: Placez les tuiles de recouvrement de Data Era sur les emplacements d'action du plateau principal, comme indiqué sur la feuille de placement correspondant à votre nombre de joueurs.
+    supply:
+      title: Réserve commune
+      text: >
+        Constituez une réserve de crédits, de ressources (algues, plastacier, science, biomatière), de tunnels, de
+        bâtiments (fermes, usines de dessalement, laboratoires) et de dômes. Seuls les tunnels et les dômes sont
+        limités : 17 dômes blancs non symbiotiques, et 7 / 10 / 13 dômes violets symbiotiques pour 2 / 3 / 4 joueurs
+        (illimités en solo). Les bâtiments ne manquent jamais : utilisez une autre couleur si besoin.
+    supply-data-era:
+      title: Réserve commune
+      text: >
+        Constituez une réserve de crédits, de ressources (algues, plastacier, science, biomatière), de disques de données,
+        de tunnels, de bâtiments (fermes, usines de dessalement, laboratoires, centres de données) et de dômes. Toujours
+        17 dômes blancs non symbiotiques ; dômes violets symbiotiques et dômes bleus de données : 5 + 5 pour 2 joueurs,
+        8 + 8 pour 3 joueurs, 11 + 11 pour 4 joueurs. Les jetons améliorés d'une seule pièce ne sont qu'un confort.
+    expansion-cards:
+      title: Cartes des extensions
+      text: Mélangez les cartes des extensions dans les pioches des ères I, II et III correspondantes, ainsi que dans les pioches de cartes spéciales correspondantes.
+    data-era-swaps:
+      title: Remplacements de Data Era
+      text: >
+        Mélangez les 7 nouvelles tuiles métropole avec les autres. Retirez les anciens ensembles de score de la
+        métropole marron portant sur les structures améliorées (la nouvelle métropole marron la remplace) ainsi que la
+        carte spéciale de base n° 189 (Priorité fédérale).
+    era-decks:
+      title: Pioches d'ères
+      text: >
+        Triez les cartes en pioches des ères I, II et III. Mélangez bien l'ère I (les couleurs ne doivent pas se
+        regrouper) et placez-la sur le plateau ; gardez les ères II et III de côté pour l'instant.
+    specials:
+      title: Cartes spéciales
+      text: >
+        Séparez les cartes spéciales en une pioche de cartes à 1–2 crédits et les cartes à 3 crédits. Mélangez la pioche
+        à 1–2 crédits, placez-la sur le plateau et retournez sa première carte face visible. Mélangez les cartes à 3 crédits,
+        posez-en **6** face visible sur le plateau et remettez les autres dans la boîte.
+    contracts:
+      title: Contrats gouvernementaux
+      text: >
+        Mélangez les cartes contrat (avec Data Era, les 3 nouvelles aussi), placez-en 3 au hasard sur les emplacements
+        contrat du plateau et remettez les autres dans la boîte.
+    player-components:
+      title: Matériel des joueurs
+      text: >
+        Chaque joueur prend une couleur : 3 tuiles d'action, 3 marqueurs (score, ordre du tour, Fédération), une carte
+        de score final et une carte d'aide de joueur. Placez les marqueurs de score sur 0.
+    player-boards:
+      title: Plateaux joueur
+      text: Distribuez les plateaux joueur au hasard ; tout le monde utilise la même face.
+    player-boards-nd:
+      title: Plateaux joueur
+      text: >
+        Distribuez les plateaux joueur au hasard parmi un seul ensemble ; tout le monde utilise le même ensemble. La
+        Course aux métropoles peut aussi utiliser les plateaux 9–12.
+    player-boards-choice:
+      title: Plateaux joueur
+      text: Distribuez au hasard les plateaux joueur 13–16.
+    player-boards-museum:
+      title: Plateaux joueur
+      text: Distribuez au hasard les plateaux joueur 9–12.
+    solo-board:
+      title: Plateau joueur solo
+      text: Utilisez la face avancée (5–8) d'un plateau joueur.
+    solo-board-nd:
+      title: Plateau joueur solo
+      text: Utilisez l'un des plateaux joueur 13–16 ; vous commencerez avec les règles du départ rapide.
+    starting-city:
+      title: Cité de départ
+      text: Chaque joueur place un dôme blanc sur l'emplacement de la cité de départ de son plateau (en bas à droite).
+    assistant:
+      title: Assistant personnel
+      text: Chaque joueur prend une carte Assistant personnel, déjà acquise comme l'une de vos cartes d'action.
+    assistant-nd:
+      title: Assistant personnel
+      text: >
+        Chaque joueur prend une carte Assistant personnel de base, sauf si vous jouez le départ rapide (les joueurs
+        choisissent alors l'un de deux nouveaux assistants, voir plus bas).
+    starting-resources:
+      title: Ressources de départ
+      text: Chaque joueur prend 1 algue, 1 plastacier, 1 science et 2 crédits.
+    starting-resources-nd:
+      title: Ressources de départ
+      text: Chaque joueur prend 1 algue, 1 plastacier, 1 science et 2 crédits.
+    solo-metropolis:
+      title: Métropole solo
+      text: Mettez de côté la tuile métropole que les règles solo indiquent comme inutilisée en solo.
+    metropolises:
+      title: Métropoles
+      text: >
+        Mélangez séparément les tuiles métropole marron et bleues. Chaque joueur reçoit 1 tuile marron au hasard (sur le
+        grand hexagone en haut à gauche) et 2 tuiles bleues au hasard (sur les deux autres hexagones).
+    metropolises-nd:
+      title: Métropoles
+      text: >
+        Mélangez séparément les tuiles métropole marron et bleues. Chaque joueur reçoit 1 tuile marron au hasard (sur le
+        grand hexagone en haut à gauche) et 2 tuiles bleues au hasard (sur les deux autres hexagones).
+    metropolises-race:
+      title: Course aux métropoles
+      text: >
+        Chaque joueur reçoit 1 métropole marron au hasard, mais aucune bleue. Révélez {players} + 1 métropoles bleues et
+        {players} + 1 métropoles vertes à côté du plateau : la première fois que vous connectez un emplacement de
+        métropole, vous prenez une bleue de cette réserve, la deuxième fois une verte.
+    metropolises-choice:
+      title: Choix des métropoles
+      text: >
+        Chaque joueur pioche au hasard le nombre de métropoles bleues, vertes et marron indiqué en bas à droite de son
+        plateau. Avant son premier tour, chaque joueur choisit une tuile de la couleur correspondante pour chaque
+        emplacement de métropole.
+    metropolises-solo-nd:
+      title: Métropoles
+      text: Piochez les métropoles bleues, vertes et marron indiquées en bas à droite de votre plateau et choisissez-en une par emplacement avant votre premier tour.
+    museum:
+      title: Musée
+      text: >
+        Placez le plateau du musée. Chaque joueur mélange ses 5 tuiles découverte face cachée et le joueur à sa droite les
+        place sur les emplacements découverte de son plateau.
+        **Face A** : posez 1 métropole marron au hasard à côté de la rangée IV et 4 cartes spéciales à 1–2 crédits au hasard
+        à côté de la colonne III.
+        **Face B** : posez 2 métropoles vertes au hasard à côté de la colonne III et 3 cartes spéciales à 3 crédits au hasard
+        à côté de la rangée IV.
+    turn-order:
+      title: Ordre du tour et piste de la Fédération
+      text: >
+        Placez les marqueurs d'ordre du tour au hasard sur la piste d'ordre du tour (la case 1 joue en premier). Placez les
+        marqueurs de Fédération dans l'ordre inverse : le premier joueur sous la case 4, le deuxième sur la case 4, le
+        troisième sur la case 3 (+1 crédit), le quatrième sur la case 2 (+1 crédit, +1 plastacier). À 2 joueurs,
+        personne ne reçoit de bonus.
+    turn-order-nd:
+      title: Ordre du tour et piste de la Fédération
+      text: >
+        Placez les marqueurs d'ordre du tour au hasard sur la piste d'ordre du tour (la case 1 joue en premier). Placez les
+        marqueurs de Fédération dans l'ordre inverse : le premier joueur sous la case 4, le deuxième sur la case 4, le
+        troisième sur la case 3 (+1 crédit), le quatrième sur la case 2 (+1 crédit, +1 plastacier). À 2 joueurs,
+        personne ne reçoit de bonus.
+    turn-order-quick-start:
+      title: Ordre du tour et piste de la Fédération
+      text: >
+        Placez les marqueurs d'ordre du tour au hasard sur la piste d'ordre du tour (la case 1 joue en premier). Tous les
+        marqueurs de Fédération commencent sous la case 4, sans bonus. Déplacez le marqueur d'ère sur la **deuxième**
+        case : la manche 1 est sautée.
+    solo-blockers:
+      title: Bloqueurs solo
+      text: >
+        Placez votre marqueur de Fédération sous la case 4 (aucun marqueur d'ordre du tour nécessaire). Prenez 3 tuiles
+        d'action neutres et recouvrez le premier emplacement (dans le sens horaire) de chacune des trois couleurs.
+    hand:
+      title: Main de départ
+      text: >
+        Chaque joueur pioche 6 cartes de l'ère I et en garde 3 (conseil pour une première partie : une de chaque couleur).
+    hand-nd:
+      title: Main de départ
+      text: >
+        Chaque joueur pioche 6 cartes de l'ère I et en garde 3 (conseil pour une première partie : une de chaque couleur).
+    quick-start:
+      title: Départ rapide
+      text: >
+        Distribuez à chaque joueur 2 nouveaux assistants au hasard et révélez {players} + 1 tuiles Ressources de départ
+        (avec Data Era, mélangez d'abord sa tuile). Les joueurs ne prennent pas les ressources de départ habituelles.
+        Chaque joueur pioche 6 cartes de l'ère I ; puis, dans l'ordre inverse du tour, chacun prend une tuile et son
+        contenu immédiatement (les cités et tunnels gratuits se placent sur des emplacements légaux, les surcoûts
+        s'appliquent toujours). Avant le premier tour, chaque joueur garde 3 cartes et 1 de ses 2 assistants.
+    quick-start-solo:
+      title: Départ rapide
+      text: >
+        Piochez 2 nouveaux assistants au hasard et 2 tuiles Ressources de départ au hasard, et choisissez-en une de chaque ;
+        prenez le contenu de la tuile à la place des ressources de départ habituelles. Déplacez le marqueur d'ère sur la
+        deuxième case (la manche 1 est sautée), piochez 6 cartes de l'ère I et gardez-en 3.
+    data-assistant:
+      title: Assistant de données
+      text: >
+        Chaque joueur prend aussi l'assistant de données (ce n'est pas une carte d'action et il ne compte pas dans la
+        limite de 4) ainsi que 1 disque de données, et l'aide de jeu recto verso de Data Era.
+    cloning-tile:
+      title: Tuile de clonage d'action
+      text: Placez la tuile de clonage d'action sur le plateau principal.
+score:
+  categories:
+    track:
+      label: Piste de score
+      hint: "Points sur la piste de score à la fin de la dernière production (améliorations, cités symbiotiques, cartes, Fédération…)"
+    metropolis:
+      label: Métropole marron
+      hint: "Score final de votre métropole marron connectée (doublé sur certaines cases de Nouvelles Découvertes)"
+    cards:
+      label: Cartes de score final
+      hint: "Points de vos cartes de score final acquises (et des ressources qu'elles convertissent)"
+    cities:
+      label: Cités
+      hint: "Chaque cité connectée selon les types de bâtiments adjacents : aucun 2, un 3, deux 4, les trois 6 (Data Era : les quatre 8)"
+    resources:
+      label: Ressources restantes
+      hint: "Chaque biomatière devient 2 crédits, puis 1 point par 4 crédits, algues, plastacier et science (toute combinaison)"
+  tiebreakRule: >
+    Les joueurs à égalité sont départagés par l'**ordre du tour final**, déterminé à la fin de la manche 10 d'après la
+    piste de la Fédération comme d'habitude : le joueur le plus avancé (au-dessus d'une pile) gagne l'égalité.
+play:
+  turn:
+    turn:
+      title: Votre tour (3 par manche)
+      text: >
+        Défaussez jusqu'à n'avoir que 3 cartes. Placez une tuile d'action sur un emplacement d'action libre et jouez 1
+        carte. Même couleur que l'emplacement : effectuez l'action de l'emplacement **et** l'effet de la carte, dans
+        l'ordre de votre choix, l'un entièrement avant l'autre. Couleur différente : seulement l'action de
+        l'emplacement, la carte est défaussée. Puis piochez 1 carte de la pioche de l'ère en cours.
+    end-of-round:
+      title: Fin de la manche
+      text: >
+        Reprenez les tuiles d'action (et la tuile de clonage d'action). Nouvel ordre du tour : le plus avancé sur la piste
+        de la Fédération en premier (le dessus d'une pile d'abord) ; puis replacez les marqueurs de Fédération sous la
+        case 4 et avancez le marqueur d'ère.
+    solo-blockers:
+      title: Bloqueurs solo
+      text: >
+        À la fin de la manche, déplacez les 3 tuiles neutres d'un emplacement dans le sens horaire. Si vous n'avez pas
+        avancé sur la piste de la Fédération pendant cette manche, placez-en une quatrième pour la manche suivante :
+        révélez la première carte d'ère, additionnez ses chiffres et comptez autant d'emplacements dans le sens horaire
+        à partir du premier emplacement vert (l'emplacement libre suivant s'il est pris).
+    production:
+      title: Production (après les manches 4, 7 et 10)
+      text: >
+        Tout ce qui est connecté produit : tunnels adjacents à une cité, fermes, usines de dessalement, laboratoires,
+        cités symbiotiques (2 points), métropoles bleues et cartes de production. Les bâtiments améliorés produisent
+        davantage et donnent un bonus par paire du même type dans une cité.
+    data-production:
+      title: Production de données
+      text: >
+        Les centres de données produisent des disques de données, l'assistant de données donne un demi-disque, et chaque
+        dôme bleu rapporte autant de points que vos ensembles complets de ferme, usine de dessalement, laboratoire et
+        centre de données.
+    feeding:
+      title: Nourrissez vos cités
+      text: Chaque cité connectée mange 1 algue. Payez 1 biomatière pour chaque cité non nourrie ; perdez 3 points pour chacune qui reste non nourrie.
+    end-of-era:
+      title: Fin de l'ère
+      text: >
+        Redressez vos cartes d'action. Retirez l'ancienne pioche d'ère et sa défausse ; mélangez la pioche de l'ère
+        suivante, piochez 3 cartes et gardez-en 3 de votre main. (Après l'ère III, passez au score final.)
+  actions:
+    always-available:
+      title: Emplacement toujours disponible
+      tag: À tout moment
+      text: "Gagnez 2 cartes et 2 crédits. Jamais occupé, peut être réutilisé ; la carte que vous jouez n'a aucun effet."
+    action-cloning:
+      title: Tuile de clonage d'action
+      tag: 4 joueurs
+      text: "Une fois par manche : payez 1 crédit pour placer votre tuile d'action sur un emplacement occupé par un autre joueur."
+    build-city:
+      title: Construire une cité
+      text: "Sur un emplacement de cité vide adjacent à une cité existante. Dôme blanc : 2 plastacier, 1 algue, 1 crédit. Dôme violet : 1 plastacier, 1 algue, 1 biomatière, 2 crédits."
+    build-tunnel:
+      title: Construire un tunnel
+      text: "1 plastacier + 1 crédit. Il doit être relié à votre cité de départ par des tunnels et des cités."
+    build-building:
+      title: Construire un bâtiment
+      text: "Ferme 1 algue, usine de dessalement 1 crédit, laboratoire 1 plastacier, à côté d'une cité existante ou d'un emplacement de cité légal."
+    upgrade:
+      title: Améliorer une structure
+      text: "Payez 1 science pour améliorer un tunnel ou un bâtiment (retournez le tunnel, empilez un second jeton)."
+    action-card:
+      title: Utiliser une carte d'action
+      text: "Uniquement via un emplacement ou un effet portant le symbole de carte d'action ; chaque carte d'action une fois par ère (couchez-la)."
+    special-card:
+      title: Prendre une carte spéciale
+      text: "Une carte à 3 crédits face visible, ou la première carte à 1–2 crédits, ou mettez la première carte sous la pioche et gardez 1 des 3 suivantes. Payez son coût en crédits quand vous la jouez sur un emplacement correspondant."
+    federation:
+      title: Avancer sur la piste de la Fédération
+      text: "Gagnez chaque bonus dépassé ; à partir de la case 1, chaque pas supplémentaire vaut 1 point. Détermine l'ordre du tour de la manche suivante."
+    biomatter:
+      title: Biomatière
+      tag: Règle
+      text: "La biomatière peut remplacer n'importe quelle algue ou plastacier dans un coût de construction (pas dans les surcoûts)."
+    data-extra:
+      title: Action supplémentaire avec disque de données
+      tag: Data Era
+      text: "Une fois par tour, au choix : ½ disque pour piocher 2 cartes de plus, échanger une ressource ou construire sur un emplacement d'extension ; ou jouer une carte supplémentaire sans action d'emplacement pour 1½ / 1 / ½ disque (verte / rouge / jaune)."

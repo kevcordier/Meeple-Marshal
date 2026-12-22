@@ -1,0 +1,6 @@
+[data-game='cthulhu-death-may-die-2019'] {
+  --game-accent: #0d4740;           /* deep eldritch teal of the box art */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef3ef;          /* pale sea-mist */
+  --game-font-title: 'Georgia', 'Times New Roman', serif;
+}

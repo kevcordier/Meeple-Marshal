@@ -1,0 +1,289 @@
+pools:
+  contracts-choice:
+    - { id: no-contracts, name: Without Government Contracts }
+    - { id: contracts, name: Government Contracts }
+  nd-variant:
+    - { id: standard, name: Standard, expansion: underwater-cities-new-discoveries-2019 }
+    - { id: metropolis-race, name: Metropolis Race, expansion: underwater-cities-new-discoveries-2019 }
+    - { id: metropolis-choice, name: Metropolis Choice, expansion: underwater-cities-new-discoveries-2019 }
+    - { id: museum, name: Museum, expansion: underwater-cities-new-discoveries-2019 }
+  quick-start-choice:
+    - { id: no-quick-start, name: Normal start, expansion: underwater-cities-new-discoveries-2019 }
+    - { id: quick-start, name: Quick Start, expansion: underwater-cities-new-discoveries-2019 }
+  museum-side:
+    - { id: side-a, name: Museum side A, expansion: underwater-cities-new-discoveries-2019 }
+    - { id: side-b, name: Museum side B, expansion: underwater-cities-new-discoveries-2019 }
+  player-boards:
+    - { id: basic, name: Basic player boards (sides 1–4) }
+    - { id: advanced, name: Advanced player boards (sides 5–8) }
+
+steps:
+  - id: contracts-choice
+    title: Government Contracts
+    text: Decide whether to play with the optional Government Contracts (not available in solo).
+    choose: { pool: contracts-choice, count: 1 }
+    when: { players: { min: 2 } }
+
+  - id: nd-variant
+    title: New Discoveries variant
+    text: >
+      Choose exactly one variant. **Standard** and **Metropolis Race** play on the usual boards,
+      **Metropolis Choice** needs player boards 13–16 and **Museum** needs player boards 9–12.
+    choose: { pool: nd-variant, count: 1 }
+    when: { expansion: underwater-cities-new-discoveries-2019, players: { min: 2 } }
+
+  - id: quick-start-choice
+    title: Quick Start
+    text: Decide whether to skip the first round with the Quick Start rules (works with every variant).
+    choose: { pool: quick-start-choice, count: 1 }
+    when: { expansion: underwater-cities-new-discoveries-2019, players: { min: 2 } }
+
+  - id: museum-side
+    title: Museum side
+    text: Choose which side of the museum board to use.
+    choose: { pool: museum-side, count: 1 }
+    when: { picked: { nd-variant: [museum] } }
+
+  - id: main-board
+    title: Main board
+    text: >
+      Place the main board in the middle of the table: the **2-player side** for 1 or 2 players, the
+      **3–4 player side** otherwise. Put the era marker on the first space of the era track.
+
+  - id: cover-tiles
+    title: Cover tiles
+    text: Place the Data Era cover tiles on the action slots of the main board as shown on the placement sheet for your player count.
+    when: { expansion: underwater-cities-data-era-2025 }
+
+  - id: supply
+    title: Common supply
+    text: >
+      Make a supply of credits, resources (kelp, steelplast, science, biomatter), tunnels, buildings (farms,
+      desalination plants, laboratories) and domes. Only tunnels and domes are limited: 17 white nonsymbiotic
+      domes, and 7 / 10 / 13 purple symbiotic domes for 2 / 3 / 4 players (unlimited in solo).
+      Buildings never run out: use another colour if needed.
+    when: { withoutExpansion: underwater-cities-data-era-2025 }
+
+  - id: supply-data-era
+    title: Common supply
+    text: >
+      Make a supply of credits, resources (kelp, steelplast, science, biomatter), data discs, tunnels, buildings
+      (farms, desalination plants, laboratories, data centres) and domes. Always 17 white nonsymbiotic domes;
+      purple symbiotic and blue data domes: 5 + 5 for 2 players, 8 + 8 for 3 players, 11 + 11 for 4 players.
+      The single-piece upgraded tokens are only a convenience.
+    when: { expansion: underwater-cities-data-era-2025 }
+
+  - id: expansion-cards
+    title: Expansion cards
+    text: Shuffle the expansion cards into the matching Era I, II and III decks and into the matching Special card decks.
+    when: { expansion: [underwater-cities-new-discoveries-2019, underwater-cities-mini-expansion-2023, underwater-cities-data-era-2025] }
+
+  - id: data-era-swaps
+    title: Data Era replacements
+    text: >
+      Shuffle the 7 new metropolis tiles into the others. Remove the old brown metropolis scoring sets of
+      upgraded structures (the new brown one replaces it) and the base Special card no. 189 (Federal Priority).
+    when: { expansion: underwater-cities-data-era-2025 }
+
+  - id: era-decks
+    title: Era decks
+    text: >
+      Sort the cards into Era I, II and III decks. Shuffle Era I well (colours must not clump) and place it on
+      the board; keep Era II and III aside for now.
+
+  - id: specials
+    title: Special cards
+    text: >
+      Split the Special cards into the 1–2 credit deck and the 3-credit cards. Shuffle the 1–2 credit deck, place it
+      on the board and turn its top card face up. Shuffle the 3-credit cards, lay **6** face up on the board and return
+      the rest to the box.
+
+  - id: contracts
+    title: Government Contracts
+    text: >
+      Shuffle the contract cards (with Data Era, the 3 new ones too), place 3 at random on the contract spaces of the
+      board and return the rest to the box.
+    when: { picked: { contracts-choice: [contracts] } }
+
+  - id: player-components
+    title: Player components
+    text: >
+      Each player takes a colour: 3 action tiles, 3 markers (score, play order, Federation), a final scoring card and a
+      player info card. Put the score markers on 0.
+
+  - id: player-boards
+    title: Player boards
+    text: Deal the player boards at random; everyone uses the same side.
+    choose: { pool: player-boards, count: 1 }
+    when: { withoutExpansion: underwater-cities-new-discoveries-2019, players: { min: 2 } }
+
+  - id: player-boards-nd
+    title: Player boards
+    text: >
+      Deal the player boards at random from one set; everyone uses the same set. Metropolis Race may also use
+      boards 9–12.
+    choose: { pool: player-boards, count: 1 }
+    when: { picked: { nd-variant: [standard, metropolis-race] } }
+
+  - id: player-boards-choice
+    title: Player boards
+    text: Deal player boards 13–16 at random.
+    when: { picked: { nd-variant: [metropolis-choice] } }
+
+  - id: player-boards-museum
+    title: Player boards
+    text: Deal player boards 9–12 at random.
+    when: { picked: { nd-variant: [museum] } }
+
+  - id: solo-board
+    title: Solo player board
+    text: Use the advanced side (5–8) of a player board.
+    when: { players: { max: 1 }, withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: solo-board-nd
+    title: Solo player board
+    text: Use one of the player boards 13–16; you will start with the Quick Start rules.
+    when: { players: { max: 1 }, expansion: underwater-cities-new-discoveries-2019 }
+
+  - id: starting-city
+    title: Starting city
+    text: Each player places a white dome on the starting city site of their board (lower right).
+
+  - id: assistant
+    title: Personal Assistant
+    text: Each player takes a Personal Assistant card, already claimed as one of your action cards.
+    when: { withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: assistant-nd
+    title: Personal Assistant
+    text: >
+      Each player takes a base Personal Assistant card, unless you play Quick Start (then players pick one of two
+      new assistants, see below).
+    when: { picked: { quick-start-choice: [no-quick-start] } }
+
+  - id: starting-resources
+    title: Starting resources
+    text: Each player takes 1 kelp, 1 steelplast, 1 science and 2 credits.
+    when: { withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: starting-resources-nd
+    title: Starting resources
+    text: Each player takes 1 kelp, 1 steelplast, 1 science and 2 credits.
+    when: { picked: { quick-start-choice: [no-quick-start] } }
+
+  - id: solo-metropolis
+    title: Solo metropolis
+    text: Set aside the metropolis tile that the solo rules show as unused in solo.
+    when: { players: { max: 1 } }
+
+  - id: metropolises
+    title: Metropolises
+    text: >
+      Shuffle the brown and blue metropolis tiles separately. Each player gets 1 random brown tile (on the large
+      upper-left hexagon) and 2 random blue tiles (on the other two hexagons).
+    when: { withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: metropolises-nd
+    title: Metropolises
+    text: >
+      Shuffle the brown and blue metropolis tiles separately. Each player gets 1 random brown tile (on the large
+      upper-left hexagon) and 2 random blue tiles (on the other two hexagons).
+    when: { picked: { nd-variant: [standard, museum] } }
+
+  - id: metropolises-race
+    title: Metropolis Race
+    text: >
+      Each player gets 1 random brown metropolis, but no blue ones. Reveal {players} + 1 blue and {players} + 1 green
+      metropolises beside the board: when you first connect a metropolis space you take a blue one from this pool,
+      the second time a green one.
+    when: { picked: { nd-variant: [metropolis-race] } }
+
+  - id: metropolises-choice
+    title: Metropolis Choice
+    text: >
+      Each player draws at random the number of blue, green and brown metropolises shown at the lower right of their
+      board. Before their first turn, each player chooses one tile of the matching colour for each metropolis space.
+    when: { picked: { nd-variant: [metropolis-choice] } }
+
+  - id: metropolises-solo-nd
+    title: Metropolises
+    text: Draw the blue, green and brown metropolises shown at the lower right of your board and choose one per space before your first turn.
+    when: { players: { max: 1 }, expansion: underwater-cities-new-discoveries-2019 }
+
+  - id: museum
+    title: Museum
+    text: >
+      Place the museum board. Each player shuffles their 5 discovery tiles face down and the player on their right
+      places them on the discovery sites of their board.
+      **Side A**: put 1 random brown metropolis next to row IV and 4 random 1–2 credit Special cards beside column III.
+      **Side B**: put 2 random green metropolises next to column III and 3 random 3-credit Special cards beside row IV.
+    when: { picked: { nd-variant: [museum] } }
+
+  - id: turn-order
+    title: Turn order and Federation track
+    text: >
+      Place the play-order markers at random on the play-order track (space 1 plays first). Place the Federation
+      markers in reverse order: the first player below space 4, the second on space 4, the third on space 3 (+1
+      credit), the fourth on space 2 (+1 credit, +1 steelplast). With 2 players, nobody gets a bonus.
+    when: { players: { min: 2 }, withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: turn-order-nd
+    title: Turn order and Federation track
+    text: >
+      Place the play-order markers at random on the play-order track (space 1 plays first). Place the Federation
+      markers in reverse order: the first player below space 4, the second on space 4, the third on space 3 (+1
+      credit), the fourth on space 2 (+1 credit, +1 steelplast). With 2 players, nobody gets a bonus.
+    when: { picked: { quick-start-choice: [no-quick-start] } }
+
+  - id: turn-order-quick-start
+    title: Turn order and Federation track
+    text: >
+      Place the play-order markers at random on the play-order track (space 1 plays first). All Federation markers
+      start below space 4, with no bonus. Move the era marker to the **second** space: round 1 is skipped.
+    when: { picked: { quick-start-choice: [quick-start] } }
+
+  - id: solo-blockers
+    title: Solo blockers
+    text: >
+      Put your Federation marker below space 4 (no play-order marker needed). Take 3 neutral action tiles and cover the
+      first slot (clockwise) of each of the three colours.
+    when: { players: { max: 1 } }
+
+  - id: hand
+    title: Starting hand
+    text: Each player draws 6 Era I cards and keeps 3 (tip for a first game - one of each colour).
+    when: { withoutExpansion: underwater-cities-new-discoveries-2019 }
+
+  - id: hand-nd
+    title: Starting hand
+    text: Each player draws 6 Era I cards and keeps 3 (tip for a first game - one of each colour).
+    when: { picked: { quick-start-choice: [no-quick-start] } }
+
+  - id: quick-start
+    title: Quick Start
+    text: >
+      Deal each player 2 random new assistants and reveal {players} + 1 Starting Resource tiles (with Data Era, shuffle
+      its tile in first). Players do not take the usual starting resources. Each player draws 6 Era I cards; then, in
+      reverse play order, each takes one tile and its contents at once (free cities and tunnels go on legal sites,
+      surcharges still apply). Before the first turn, each player keeps 3 cards and 1 of their 2 assistants.
+    when: { picked: { quick-start-choice: [quick-start] } }
+
+  - id: quick-start-solo
+    title: Quick Start
+    text: >
+      Draw 2 random new assistants and 2 random Starting Resource tiles, and choose one of each; take the tile's
+      contents instead of the usual starting resources. Move the era marker to the second space (round 1 is skipped),
+      draw 6 Era I cards and keep 3.
+    when: { players: { max: 1 }, expansion: underwater-cities-new-discoveries-2019 }
+
+  - id: data-assistant
+    title: Data assistant
+    text: >
+      Each player also takes the Data assistant (it is not an action card and does not count towards the limit of 4)
+      and 1 data disc, and the double-sided Data Era help card.
+    when: { expansion: underwater-cities-data-era-2025 }
+
+  - id: cloning-tile
+    title: Action-cloning tile
+    text: Place the action-cloning tile on the main board.
+    when: { players: { min: 4 } }

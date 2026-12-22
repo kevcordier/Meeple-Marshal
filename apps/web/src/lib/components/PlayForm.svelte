@@ -7,7 +7,7 @@
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { durationMinutes, type GameSession } from '#lib/session.ts';
 	import { user } from '#lib/user.svelte.ts';
-	import type { GameDetail, Play } from '@meeple-marshal/shared';
+	import { playerRange, type GameDetail, type Play } from '@meeple-marshal/shared';
 	import { untrack } from 'svelte';
 
 	/**
@@ -99,7 +99,7 @@
 		</tbody>
 	</table>
 	<div class="row">
-		{#if players.length < game.players.max}
+		{#if players.length < playerRange(game, expansions).max}
 			<button type="button" class="ghost" onclick={() => players.push(blank(players.length + 1))}>{t('score.addPlayer')}</button>
 		{/if}
 		{#if players.length > 1}

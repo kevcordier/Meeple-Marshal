@@ -1,0 +1,5 @@
+steps:
+  night-shift-cards:
+    title: "Gerentes de turno de noche"
+    text: >
+      Añade las cartas de **gerente de turno de noche** (marcadas 1×) a la reserva de empleados.

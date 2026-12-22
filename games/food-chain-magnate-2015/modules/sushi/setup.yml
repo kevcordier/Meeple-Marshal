@@ -1,0 +1,6 @@
+steps:
+  - id: sushi-pieces
+    title: "Sushi"
+    text: >
+      Add the **sushi cook** and **sushi chef** cards and the wooden sushi. If Coffee, Kimchi, Sushi or Noodles are in play, add **one** extra luxuries manager to the stock (only one, however many of these modules you use).
+    after: cards

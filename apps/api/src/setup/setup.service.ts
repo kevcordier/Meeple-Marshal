@@ -3,6 +3,7 @@ import {
   available,
   choiceSlots,
   playerCounts,
+  playerRange,
   type Locale,
   matches,
   passesFilters,
@@ -40,7 +41,7 @@ export class SetupService {
     const game = this.games.get(slug, locale);
     const { players } = req;
     const expansions = req.expansions ?? [];
-    const { min, max } = summary.players;
+    const { min, max } = playerRange(summary, expansions);
     if (players < min || players > max) {
       throw new AppException(HttpStatus.BAD_REQUEST, 'playerCount', { game: summary.name, min, max });
     }

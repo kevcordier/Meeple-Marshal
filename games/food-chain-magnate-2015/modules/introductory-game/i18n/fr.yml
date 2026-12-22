@@ -1,0 +1,11 @@
+steps:
+  bank:
+    title: Banque (partie d'initiation)
+    text: >
+      Placez **75 $ par joueur** dans la banque, en petites coupures. Les joueurs commencent **sans argent**. Aucune carte de
+      réserve n'est utilisée : remettez-les toutes dans la boîte.
+  no-milestones:
+    title: Pas d'objectifs
+    text: >
+      Laissez les cartes objectif dans la boîte pour votre première partie. Pour votre deuxième partie, rejouez les règles
+      d'initiation mais **avec** les objectifs.

@@ -1,0 +1,6 @@
+[data-game='underwater-cities-2018'] {
+  --game-accent: #0a4a5c;           /* deep ocean teal */
+  --game-accent-contrast: #ffffff;
+  --game-surface: #eef6f7;          /* pale sea foam */
+  --game-font-title: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}

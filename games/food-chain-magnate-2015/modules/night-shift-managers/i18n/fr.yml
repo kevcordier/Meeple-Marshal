@@ -1,0 +1,5 @@
+steps:
+  night-shift-cards:
+    title: "Responsables d'équipe de nuit"
+    text: >
+      Ajoutez les cartes **responsable d'équipe de nuit** (marquées 1×) à la réserve d'employés.

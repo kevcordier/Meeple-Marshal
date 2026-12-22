@@ -1,0 +1,144 @@
+# French translation: texts only, keyed by id.
+name: "Cthulhu: Death May Die"
+description: >
+  Un jeu d'horreur coopératif : 1 à 5 Investigateurs font irruption dans le rituel d'une secte, l'interrompent,
+  puis affrontent le Grand Ancien qu'elle a invoqué. Chaque partie associe un Épisode (plateau, rituel, monstres)
+  à un Grand Ancien, et sombrer dans la folie rend les Investigateurs plus forts, mais aussi plus proches de la
+  perte. Par Rob Daviau et Eric M. Lang (CMON, 2019).
+expansions:
+  cthulhu-death-may-die-season-2-expansion-2019: "Cthulhu: Death May Die – Extension Saison 2"
+  cthulhu-death-may-die-black-goat-of-the-woods-2019: "Cthulhu: Death May Die – Black Goat of the Woods"
+  cthulhu-death-may-die-yog-sothoth-2019: "Cthulhu: Death May Die – Yog-Sothoth"
+setup:
+  pools:
+    elder-ones:
+      cthulhu: { name: Cthulhu, description: "Fourni avec ses Serviteurs, les Rejetons stellaires, et ses pions R'lyeh." }
+      hastur: { name: Hastur, description: "Fourni avec ses Serviteurs, les Disciples de Hastur, et ses pions Signe Jaune." }
+      black-goat-of-the-woods: { name: "Black Goat of the Woods (la Chèvre Noire des Bois)", description: "Fournie avec ses 6 Serviteurs, les Sombres Rejetons." }
+      yog-sothoth: { name: Yog-Sothoth, description: "Fourni avec une figurine de Wilbur Whateley et ses propres pions." }
+    investigators:
+      borden: { name: Borden }
+      fatima: { name: Fatima }
+      the-kid: { name: The Kid }
+      ahmed: { name: Ahmed }
+      elizabeth: { name: Elizabeth }
+      ian: { name: Ian }
+      morgan: { name: Morgan }
+      adam: { name: Adam }
+      rasputin: { name: Rasputin }
+      sister-beth: { name: Sœur Beth }
+      father-luke: { name: Père Luke }
+      mario-braghieri: { name: Sergent Mario Braghieri }
+      tony-boyle: { name: "Second mécanicien Tony Boyle" }
+  steps:
+    story-board:
+      title: Plateau d'Histoire
+      text: Posez le Plateau d'Histoire, les dés et la réserve de pions (Blessures, Feu, Portails, Escaliers, Souterrains) à portée de main.
+    elder-one:
+      title: Grand Ancien
+      text: >
+        Prenez la boîte du Grand Ancien. Posez sa figurine sur la case la plus à gauche de la Piste d'Invocation et sa
+        carte de référence des Serviteurs sur le Plateau d'Histoire. Empilez ses 4 cartes Aspect face visible sur le
+        Plateau d'Histoire, dans l'ordre, l'Aspect I au-dessus. Gardez à portée ses 8 Cartes Mythe et ses pions.
+    episode:
+      title: Épisode
+      text: >
+        Choisissez l'un des 6 Épisodes de la boîte (ils se jouent dans n'importe quel ordre). Prenez sa Carte Épisode,
+        ses 8 Cartes Mythe, ses 15 Cartes Découverte, ses pions et sa carte de référence des Monstres, que vous posez
+        sur le Plateau d'Histoire. Ne mélangez jamais des éléments d'un autre Épisode ou d'un autre Grand Ancien.
+    season-2-episode:
+      title: Épisodes de la Saison 2
+      text: >
+        Vous pouvez aussi choisir l'un des 6 Épisodes de la Saison 2. Ils utilisent les tuiles de la Saison 2, et
+        chaque boîte d'Épisode contient 2 Cartes Épisode en plus de ses Cartes Mythe et Découverte : suivez ses cartes
+        pour le plateau et les éventuelles règles nouvelles. Les Épisodes de la Saison 2 se jouent contre n'importe
+        quel Grand Ancien.
+    enemies:
+      title: Ennemis
+      text: >
+        Prenez toutes les figurines de chaque type d'Ennemi cité sur les cartes de référence (Cultistes, Serviteurs du
+        Grand Ancien, Monstres de l'Épisode). Elles forment la Réserve ; les autres Monstres restent dans la boîte.
+    map:
+      title: Plateau de jeu
+      text: >
+        Construisez le plateau montré au dos de la Carte Épisode : tuiles, Portails, Ennemis de départ et pions. Retournez
+        ensuite la Carte Épisode face visible sur le Plateau d'Histoire.
+    decks:
+      title: Pioches Mythe et Découverte
+      text: >
+        Mélangez les 16 Cartes Mythe (8 de l'Épisode, 8 du Grand Ancien) en une seule pioche face cachée. Mélangez les
+        Cartes Découverte de l'Épisode en une pioche distincte, face cachée.
+    investigators:
+      title: Investigateurs
+      text: >
+        Chaque joueur prend une fiche et une figurine d'Investigateur, fixe un socle de couleur sous la figurine et la
+        place sur la Zone de départ de l'Épisode.
+    solo-investigators:
+      title: Investigateurs (solo)
+      text: >
+        Seul à jouer, vous contrôlez **deux** Investigateurs et jouez leurs tours en alternance. Prenez leurs deux fiches
+        et figurines, fixez un socle de couleur sous chaque figurine et placez-les sur la Zone de départ de l'Épisode.
+    tracks:
+      title: Fiches Investigateur
+      text: >
+        Sur chaque fiche, placez les 6 marqueurs Tentacule de sa couleur : 3 sur le niveau 1 des trois Compétences, et 1
+        sur la première case de chacune des pistes de Vitalité, de Stress et de Santé Mentale.
+    insanity:
+      title: Cartes Folie
+      text: >
+        Mélangez les 12 Cartes Folie, distribuez-en 1 face visible à chaque Investigateur et rangez le reste dans la boîte.
+    first-player:
+      title: Premier joueur
+      text: >
+        Désignez le premier joueur au hasard. Il prend la pioche Mythe et commence ; on joue ensuite en sens horaire et
+        l'ordre ne change jamais.
+play:
+  turn:
+    actions:
+      title: 1. Effectuer 3 actions
+      text: Effectuez jusqu'à 3 actions, dans l'ordre de votre choix ; une même action peut être répétée.
+    mythos:
+      title: 2. Piocher une Carte Mythe
+      text: >
+        Résolvez ses étapes de haut en bas (ignorez celles qui sont impossibles), puis défaussez-la face visible. Un
+        symbole d'Invocation n'a aucun effet pour l'instant. Les Invocations placent des Ennemis du type indiqué sur le
+        Portail indiqué, tant que la Réserve en contient.
+    investigate-or-fight:
+      title: 3. Enquêter ou Combattre !
+      text: >
+        Aucun Ennemi dans votre Zone : piochez une Carte Découverte et résolvez-la. Sinon, chaque Ennemi de votre Zone
+        vous attaque : lancez les dés de sa carte, 1 Blessure par Succès, 1 Santé Mentale perdue par Tentacule.
+    end-of-turn:
+      title: 4. Fin du tour
+      text: >
+        Dans l'ordre : autres effets de fin de tour ; **Feu !** (lancez 1 dé par pion Feu sur votre fiche, puis
+        défaussez-les) ; si la défausse Mythe montre **3 symboles d'Invocation**, le Grand Ancien progresse et la
+        défausse est remélangée ; invoquez le Grand Ancien s'il a atteint la case rouge ou si le Rituel a été interrompu
+        pendant ce tour ; enfin, effets de fin de tour du Grand Ancien, en commençant par l'Aspect I.
+  actions:
+    run:
+      title: Course
+      tag: Action
+      text: >
+        Déplacez-vous jusqu'à 3 Zones. Chaque Ennemi présent dans une Zone que vous quittez vous suit. Prenez 1 pion Feu
+        pour chaque pion Feu présent dans chaque Zone que vous quittez.
+    attack:
+      title: Attaque
+      tag: Action
+      text: Ciblez un Ennemi de votre Zone et lancez les dés ; chaque Succès lui inflige 1 Blessure. Le Grand Ancien ne peut être blessé qu'une fois le Rituel interrompu.
+    rest:
+      title: Repos
+      tag: Action
+      text: Dans une Zone sans Ennemi, récupérez jusqu'à 3 points de Blessures et/ou de Stress, au choix. La Santé Mentale ne se récupère jamais.
+    trade:
+      title: Échange
+      tag: Action
+      text: Échangez Objets et Compagnons avec les Investigateurs de votre Zone. Les Afflictions ne s'échangent pas.
+    episode-actions:
+      title: Actions d'Épisode
+      tag: Action
+      text: Les 2 actions imprimées sur la Carte Épisode, qui servent à interrompre le Rituel.
+    reroll:
+      title: Relance
+      tag: Gratuite
+      text: Après tout jet que vous effectuez ou contre lequel vous vous défendez, subissez 1 Stress pour relancer 1 dé. Répétez tant que votre piste de Stress le permet.

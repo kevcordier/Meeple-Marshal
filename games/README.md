@@ -80,6 +80,11 @@ of the game folders (BGG name in kebab-case + publication year, e.g. `lost-ruins
 declared in `game.yml` (`expansions: [{ slug, name, bggId }]`), and the game files and `i18n/<lang>.yml`
 (`expansions: { <slug>: <name> }`) reference it by that slug. Games declaring the same slug share the expansion row.
 
+An expansion that adds seats declares them with `players: { min, max }` on its `expansions:` entry, e.g.
+`{ slug: everdell-bellfaire-2019, name: "Everdell: Bellfaire", bggId: 289057, players: { min: 1, max: 6 } }`. When it
+is selected, the allowed player counts of the setup and the game form become the game's `players` widened by it
+(lowest `min`, highest `max` of the game and the selected expansions); without it, the game's `players` apply.
+
 Every expansion slug (in `when`, `expansion` and `withoutExpansion` alike, and the `expansion:` of pool items, score categories and automa cards) must be
 declared under `expansions:` in `game.yml`, otherwise the game fails to load (reported in the API logs). Pool items,
 score categories and automa cards take a single `expansion:` slug.
