@@ -1,0 +1,6 @@
+steps:
+  - id: hard-choice-markers
+    title: "Hard choices"
+    text: >
+      Put a **remove after turn 2** marker on the *first burger marketed*, *first pizza marketed*, *first drink marketed* and *first to train someone* piles, and a **remove after turn 3** marker on *first to hire 3 people in 1 turn*. Base milestones only.
+    after: cards

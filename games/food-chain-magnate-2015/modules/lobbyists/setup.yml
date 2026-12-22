@@ -1,0 +1,6 @@
+steps:
+  - id: lobbyist-pieces
+    title: "Lobbyist pieces"
+    text: >
+      Put the **lobbyist** cards in the employee stock and their milestone with the others. Put the **8 road tiles**, **4 parks** and **8 roadwork markers** in the supply. With 5 or 6 players, Lobbyists require the *New districts* tiles.
+    after: supply

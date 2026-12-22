@@ -1,0 +1,6 @@
+steps:
+  - id: kimchi-pieces
+    title: "Kimchi"
+    text: >
+      Add the **kimchi master** cards (marked 1×) and the 12 wooden kimchi. If Coffee, Kimchi, Sushi or Noodles are in play, add **one** extra luxuries manager to the stock (only one, however many of these modules you use).
+    after: cards

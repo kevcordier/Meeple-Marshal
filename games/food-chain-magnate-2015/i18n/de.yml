@@ -1,0 +1,334 @@
+name: Food Chain Magnate
+description: >
+  Baut ein Fast-Food-Imperium in einer amerikanischen Kleinstadt der 1950er-Jahre. Stellt Personal ein und bildet
+  es über eine kartengesteuerte Firmenstruktur weiter, startet Werbekampagnen, um Nachfrage zu erzeugen, und
+  unterbietet eure Rivalen zur Essenszeit. Kein Würfelglück, kein Zufall: Es gewinnt, wer reicher ist, wenn die
+  Bank zum zweiten Mal pleitegeht.
+  Von Jeroen Doumen und Joris Wiersinga, erschienen bei Splotter Spellen, 2015.
+expansions:
+  food-chain-magnate-the-ketchup-mechanism-other-ideas-2019: "Food Chain Magnate: The Ketchup Mechanism & Other Ideas"
+setup:
+  pools:
+    game-mode:
+      standard-game:
+        name: Standardspiel
+        description: "Vollständige Regeln: Meilensteine, Gehälter, Reservekarten, das Spiel endet beim zweiten Bankbruch."
+      introductory-game:
+        name: Einführungsspiel
+        description: "Empfohlen für die erste Partie: keine Reservekarten, keine Gehälter, keine Meilensteine, das Spiel endet beim ersten Bankbruch."
+    new-districts-choice:
+      no-new-districts:
+        name: Ohne Neue Stadtviertel
+      new-districts:
+        name: Neue Stadtviertel
+        description: "5 neue Kartenplättchen (6 mit Lobbyisten): fertig gebaute Straßen, ein Dreifach-Limonaden-Plättchen und Apartmenthäuser, die doppelte Nachfrage aufnehmen."
+    lobbyists-choice:
+      no-lobbyists:
+        name: Ohne Lobbyisten
+      lobbyists:
+        name: Lobbyisten
+        description: "Mitarbeiter, die Straßen und Parks bauen; Parks lassen nahe Häuser doppelt zahlen."
+    new-milestones-choice:
+      no-new-milestones:
+        name: Ohne Neue Meilensteine
+      new-milestones:
+        name: Neue Meilensteine
+        description: "Ein komplett neuer Satz Meilensteine, der den Grundspiel-Satz ersetzt."
+    coffee-choice:
+      no-coffee:
+        name: Ohne Kaffee
+      coffee:
+        name: Kaffee
+        description: "Baristas und Coffeeshops verkaufen Kaffee an Häuser, die auf dem Weg zum Essen vorbeikommen."
+    kimchi-choice:
+      no-kimchi:
+        name: Ohne Kimchi
+      kimchi:
+        name: Kimchi
+        description: "Kimchi-Meister stellen eine Beilage her, die Häuser zu ihrer Mahlzeit bevorzugen."
+    sushi-choice:
+      no-sushi:
+        name: Ohne Sushi
+      sushi:
+        name: Sushi
+        description: "Sushi ersetzt die gesamte Nachfrage von Häusern mit Garten."
+    noodles-choice:
+      no-noodles:
+        name: Ohne Nudeln
+      noodles:
+        name: Nudeln
+        description: "Nudeln versorgen Häuser, die sonst niemand bedienen kann."
+    ketchup-choice:
+      no-ketchup:
+        name: Ohne Ketchup
+      ketchup:
+        name: Ketchup
+        description: "Aufholer-Meilenstein, wenn ein Rivale an ein Haus verkauft, für das ihr geworben habt."
+    fry-chefs-choice:
+      no-fry-chefs:
+        name: Ohne Frittierköche
+      fry-chefs:
+        name: Frittierköche
+        description: "Köche werden zu Frittierköchen weitergebildet: +10 $ pro bedientem Haus."
+    night-shift-managers-choice:
+      no-night-shift-managers:
+        name: Ohne Nachtschichtleiter
+      night-shift-managers:
+        name: Nachtschichtleiter
+        description: "Mitarbeiter ohne Gehalt arbeiten zweimal."
+    mass-marketeers-choice:
+      no-mass-marketeers:
+        name: Ohne Massenwerber
+      mass-marketeers:
+        name: Massenwerber
+        description: "Zusätzliche Werbekampagnen-Phasen."
+    rural-marketeers-choice:
+      no-rural-marketeers:
+        name: Ohne Landwerber
+      rural-marketeers:
+        name: Landwerber
+        description: "Ein großes ländliches Gebiet, das mit Riesenplakaten beworben wird und über die Autobahn erreichbar ist."
+    gourmet-food-critics-choice:
+      no-gourmet-food-critics:
+        name: Ohne Gourmet-Kritiker
+      gourmet-food-critics:
+        name: Gourmet-Kritiker
+        description: "Werbung für jedes Haus mit Garten."
+    movie-stars-choice:
+      no-movie-stars:
+        name: Ohne Filmstars
+      movie-stars:
+        name: Filmstars
+        description: "Kellnerinnen werden zu Filmstars, die als Erste die Zugreihenfolge wählen."
+    reserve-prices-choice:
+      no-reserve-prices:
+        name: Ohne Reservepreise
+      reserve-prices:
+        name: Reservepreise
+        description: "Neue Reservekarten legen nach dem ersten Bankbruch den Grundpreis fest."
+    hard-choices-choice:
+      no-hard-choices:
+        name: Ohne Harte Entscheidungen
+      hard-choices:
+        name: Harte Entscheidungen
+        description: "Einige Grundspiel-Meilensteine verschwinden nach Runde 2 oder 3."
+  steps:
+    game-mode:
+      title: Einführungsspiel
+      text: Die Spielregel empfiehlt dringend eine vereinfachte erste Partie. Wählt sie, um das Spiel zu lernen.
+    ketchup-modules:
+      title: The Ketchup Mechanism & Other Ideas
+      text: >
+        Die Erweiterung ist eine Schachtel voller Module, die ihr frei kombinieren könnt. Für die erste Partie
+        empfiehlt die Spielregel *Neue Meilensteine* allein, danach *Kaffee*. Vorgeschlagene Kombinationen:
+        **Koreanische Stadt** (Neue Stadtviertel + Kimchi), **Nachtleben** (Neue Meilensteine +
+        Nachtschichtleiter), **Verpflegung** (Kaffee + Frittierköche), **Asiatische Fusion** (Sushi + Kimchi +
+        Nudeln + Ketchup), **Stadtplaner** (Lobbyisten + Neue Stadtviertel + Landwerber).
+    new-districts-choice:
+      title: "Neue Stadtviertel (Ketchup Mechanism)"
+      text: "5 neue Kartenplättchen (6 mit Lobbyisten): fertig gebaute Straßen, ein Dreifach-Limonaden-Plättchen und Apartmenthäuser, die doppelte Nachfrage aufnehmen. Erforderlich mit 6 Spielern."
+    lobbyists-choice:
+      title: "Lobbyisten (Ketchup Mechanism)"
+      text: "Mitarbeiter, die Straßen und Parks bauen; Parks lassen nahe Häuser doppelt zahlen."
+    new-milestones-choice:
+      title: "Neue Meilensteine (Ketchup Mechanism)"
+      text: "Ein komplett neuer Satz Meilensteine, der den Grundspiel-Satz ersetzt. Empfohlen für eure erste Partie mit der Erweiterung."
+    coffee-choice:
+      title: "Kaffee (Ketchup Mechanism)"
+      text: "Baristas und Coffeeshops verkaufen Kaffee an Häuser, die auf dem Weg zum Essen vorbeikommen."
+    kimchi-choice:
+      title: "Kimchi (Ketchup Mechanism)"
+      text: "Kimchi-Meister stellen eine Beilage her, die Häuser zu ihrer Mahlzeit bevorzugen."
+    sushi-choice:
+      title: "Sushi (Ketchup Mechanism)"
+      text: "Sushi ersetzt die gesamte Nachfrage von Häusern mit Garten."
+    noodles-choice:
+      title: "Nudeln (Ketchup Mechanism)"
+      text: "Nudeln versorgen Häuser, die sonst niemand bedienen kann."
+    ketchup-choice:
+      title: "Ketchup (Ketchup Mechanism)"
+      text: "Aufholer-Meilenstein, wenn ein Rivale an ein Haus verkauft, für das ihr geworben habt."
+    fry-chefs-choice:
+      title: "Frittierköche (Ketchup Mechanism)"
+      text: "Köche werden zu Frittierköchen weitergebildet: +10 $ pro bedientem Haus."
+    night-shift-managers-choice:
+      title: "Nachtschichtleiter (Ketchup Mechanism)"
+      text: "Mitarbeiter ohne Gehalt arbeiten zweimal."
+    mass-marketeers-choice:
+      title: "Massenwerber (Ketchup Mechanism)"
+      text: "Zusätzliche Werbekampagnen-Phasen."
+    rural-marketeers-choice:
+      title: "Landwerber (Ketchup Mechanism)"
+      text: "Ein großes ländliches Gebiet, das mit Riesenplakaten beworben wird und über die Autobahn erreichbar ist."
+    gourmet-food-critics-choice:
+      title: "Gourmet-Kritiker (Ketchup Mechanism)"
+      text: "Werbung für jedes Haus mit Garten."
+    movie-stars-choice:
+      title: "Filmstars (Ketchup Mechanism)"
+      text: "Kellnerinnen werden zu Filmstars, die als Erste die Zugreihenfolge wählen."
+    reserve-prices-choice:
+      title: "Reservepreise (Ketchup Mechanism)"
+      text: "Neue Reservekarten legen nach dem ersten Bankbruch den Grundpreis fest."
+    hard-choices-choice:
+      title: "Harte Entscheidungen (Ketchup Mechanism)"
+      text: "Einige Grundspiel-Meilensteine verschwinden nach Runde 2 oder 3. Benötigt die Grundspiel-Meilensteine: nicht mit Neuen Meilensteinen kombinieren."
+    cards:
+      title: Mitarbeiter- und Meilensteinkarten
+      text: >
+        Sortiert die Mitarbeiterkarten nach Typ und legt sie entlang ihrer Karrierewege aus, legt dann die
+        Meilensteinkarten daneben. So seht ihr auf einen Blick, was aus jeder Karte werden kann und welche
+        Stapel knapp werden.
+    top-positions-2:
+      title: Begrenzte Mitarbeiterkarten
+      text: >
+        Behaltet von jeder Mitarbeiterkarte mit der Markierung **1×** (Spitzenpositionen) **1 Exemplar** und legt
+        die übrigen in die Schachtel zurück. Legt die Plakatplättchen **Nr. 12, 15 und 16** in die Schachtel zurück.
+    top-positions-3:
+      title: Begrenzte Mitarbeiterkarten
+      text: >
+        Behaltet von jeder Mitarbeiterkarte mit der Markierung **1×** (Spitzenpositionen) **1 Exemplar** und legt
+        die übrigen in die Schachtel zurück. Legt die Plakatplättchen **Nr. 15 und 16** in die Schachtel zurück.
+    top-positions-4:
+      title: Begrenzte Mitarbeiterkarten
+      text: >
+        Behaltet von jeder Mitarbeiterkarte mit der Markierung **1×** (Spitzenpositionen) **2 Exemplare** und legt
+        die übrigen in die Schachtel zurück. Legt das Plakatplättchen **Nr. 16** in die Schachtel zurück.
+    top-positions-5:
+      title: Begrenzte Mitarbeiterkarten
+      text: Behaltet von jeder Mitarbeiterkarte mit der Markierung **1×** (Spitzenpositionen) **3 Exemplare**. Alle Plakate werden verwendet.
+    map-2:
+      title: Karte (3×3)
+      text: Zieht **9** Kartenplättchen zufällig, dreht jedes zufällig und legt sie zu einem 3×3-Raster zusammen.
+    map-3:
+      title: Karte (3×4)
+      text: Zieht **12** Kartenplättchen zufällig, dreht jedes zufällig und legt sie zu einem 3×4-Raster zusammen.
+    map-4:
+      title: Karte (4×4)
+      text: Zieht **16** Kartenplättchen zufällig, dreht jedes zufällig und legt sie zu einem 4×4-Raster zusammen.
+    map-5:
+      title: Karte (5×4)
+      text: Zieht **20** Kartenplättchen zufällig, dreht jedes zufällig und legt sie zu einem 5×4-Raster zusammen.
+    map-6:
+      title: Karte (4×6)
+      text: >
+        Mit 6 Spielern sind die Plättchen von *Neue Stadtviertel* Pflicht: Mischt sie unter, zieht **24**
+        Kartenplättchen zufällig, dreht jedes zufällig und legt sie zu einem 4×6-Raster zusammen.
+    supply:
+      title: Allgemeiner Vorrat
+      text: >
+        Legt die Werbeplättchen, die nummerierten Besetzt-Marker, die Haus- und Gartenplättchen sowie die
+        Holzteile für Speisen und Getränke (Burger, Pizzas, Softdrinks, Biere, Limonaden) für alle in
+        Reichweite bereit.
+    expansion-supply:
+      title: Teile der Erweiterung
+      text: >
+        Legt die Holzteile der Erweiterung in den Vorrat. Ein **großes** Holzteil zählt **5** Stück dieser
+        Ware. Tauscht für jedes verwendete Modul die neu aufgelegten Mitarbeiterkarten ein, deren Karrierewege
+        es nutzt.
+    sixth-chain:
+      title: Sechste Kette
+      text: Mit 6 Spielern verwendet ihr die sechste Restaurantkette der Erweiterung und deren Zugreihenfolge-Leiste für 6 Spieler.
+    bank:
+      title: Bank
+      text: >
+        Legt **50 $ pro Spieler** in kleinen Scheinen in die Bank. Die Spieler beginnen **ohne Geld**: Bargeld
+        kommt nur aus dem Verkauf von Speisen und Getränken.
+    chains:
+      title: Restaurantketten
+      text: >
+        Jeder Spieler wählt eine Restaurantkette und nimmt deren **Geschäftsführer-Karte (CEO)**, ihre **3 Restaurants**,
+        ihre **3 Bank-Reservekarten** und ihren Zugreihenfolge-Marker. Die CEO-Karte ist eure Starthand: In der
+        ersten Runde spielt ihr nur mit eurem CEO.
+    turn-order:
+      title: Anfängliche Zugreihenfolge
+      text: Mischt die Zugreihenfolge-Marker und legt sie in der gezogenen Reihenfolge auf die Zugreihenfolge-Leiste.
+    first-restaurants:
+      title: Erste Restaurants
+      text: >
+        Beginnend mit dem **letzten** Spieler der Zugreihenfolge und rückwärts gehend setzt jeder Spieler ein
+        Restaurant (Seite WELCOME oben) oder passt. Wer gepasst hat, setzt seines danach in Zugreihenfolge. Ein
+        Restaurant bedeckt 4 leere Felder (keine Straße, kein Haus, keine Getränkequelle, kein anderes
+        Restaurant), sein Eingang muss an eine Straße grenzen, und keine zwei Eingänge dürfen auf demselben
+        Kartenplättchen liegen.
+    reserve-cards:
+      title: Bank-Reservekarte
+      text: >
+        Jeder Spieler wählt heimlich **eine** seiner 3 Reservekarten und legt sie verdeckt neben die Bank; die
+        anderen beiden gehen ungesehen zurück in die Schachtel. Sie füllen beim ersten Bankbruch die Bank auf
+        und legen die Größe des CEO fest.
+score:
+  categories:
+    cash:
+      label: Bargeld
+      hint: "Das gesamte Geld, das ihr am Spielende besitzt (inklusive der bei der letzten Essenszeit notierten Schuldscheine)."
+  tiebreakRule: >
+    Unter den punktgleichen Spielern gewinnt, wer (in der letzten Runde) **früher in der Zugreihenfolge** steht.
+play:
+  turn:
+    restructuring:
+      title: 1. Umstrukturierung
+      text: >
+        Alle gleichzeitig und geheim: Baut eure Firmenpyramide. Der CEO steht oben, darunter so viele Karten, wie
+        er Plätze hat (zu Beginn 3); Manager nehmen normale Mitarbeiter auf ihren eigenen Plätzen auf. Nicht
+        verwendete Karten kommen **an den Strand**. Deckt gemeinsam auf. Zu viele Karten in einer Struktur:
+        Alles außer dem CEO kommt an den Strand.
+    order-of-business:
+      title: 2. Zugreihenfolge
+      text: >
+        Wer die meisten **offenen Plätze** hat (leere Plätze beim CEO und bei den Managern), wählt als Erster
+        einen Platz in der Zugreihenfolge, und so weiter. Gleichstand: Wer in der Zugreihenfolge früher war,
+        wählt zuerst.
+    working:
+      title: 3. Arbeiten von 9 bis 17 Uhr
+      text: >
+        In Zugreihenfolge setzt jeder Spieler alle seine arbeitenden Mitarbeiter ein, in dieser festen
+        Reihenfolge: **anwerben** → **ausbilden** → **Werbekampagnen starten** → **Speisen und Getränke
+        beschaffen** → **Häuser und Gärten platzieren** → **Restaurants platzieren oder versetzen**. Preis-,
+        Rabatt- und Luxusmanager, CFO, Personalanwerber und Kellnerinnen müssen eingesetzt werden; andere
+        Mitarbeiter sind optional.
+    dinnertime:
+      title: 4. Essenszeit
+      text: >
+        Häuser mit Nachfrage gehen essen, das Haus mit der niedrigsten Hausnummer zuerst. Jedes wählt die Kette,
+        die seine gesamte Bestellung bedienen kann, mit dem niedrigsten **Stückpreis + Entfernung**; bei Gleichstand
+        gewinnt die Kette mit mehr Kellnerinnen, dann die früher in der Zugreihenfolge. Danach verdient jede
+        Kellnerin 3 $, und der CFO addiert 50 %. Geht die Bank pleite, siehe *Bankbruch*.
+    payday:
+      title: 5. Zahltag
+      text: >
+        Entlasst, wen ihr wollt (keine beschäftigten Werber), und zahlt dann **5 $ pro Mitarbeiter mit
+        Gehaltssymbol**, in eurer Struktur oder am Strand, abzüglich eurer Rabatte.
+    marketing:
+      title: 6. Werbekampagnen
+      text: >
+        Kampagnen legen Nachfrage auf Häuser, die niedrigste Kampagnennummer zuerst (max. 3 Marker pro Haus, 5 mit
+        Garten). Danach verliert jede Kampagne ein Werbeteil; eine leere Kampagne endet und gibt ihren Werber frei.
+    cleanup:
+      title: 7. Aufräumen
+      text: >
+        Werft unverkaufte Speisen und Getränke weg (außer ihr habt einen Gefrierschrank), nehmt alle eure Karten
+        zurück, dreht COMING-SOON-Restaurants auf WELCOME und dreht die verbleibenden Exemplare jedes in dieser
+        Runde erreichten Meilensteins um.
+  actions:
+    bank-break:
+      title: Bankbruch
+      tag: Bank
+      text: >
+        **Erster Bruch**: Deckt die Reservekarten auf und legt ihr Geld in die Bank. Die am häufigsten gezeigte
+        Anzahl CEO-Plätze (bei Gleichstand die höhere) gilt ab der nächsten Runde für alle CEOs. **Zweiter
+        Bruch**: Zahlt die Essenszeit zu Ende (mit Schuldscheinen), der Zahltag entfällt: Das Spiel endet, und der
+        reichste Spieler gewinnt.
+    unit-price:
+      title: Stückpreis
+      tag: Essenszeit
+      text: >
+        10 $, −1 $ pro Preismanager, −3 $ pro Rabattmanager, +10 $ pro Luxusmanager, −1 $ mit dem Meilenstein
+        *Preise senken*. Ein Haus mit Garten zahlt den **doppelten Stückpreis**; Boni der Werbe-Meilensteine
+        (+5 $) kommen danach dazu und werden nie verdoppelt.
+    milestones:
+      title: Meilensteine
+      tag: Regel
+      text: >
+        Ihr erhaltet sie im Moment, in dem ihr die Bedingung erfüllt; die Wirkung ist Pflicht und sofort. Mehrere
+        Spieler können denselben Meilenstein in derselben Runde erreichen; beim Aufräumen werden die übrigen
+        Exemplare entfernt.

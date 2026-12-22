@@ -1,0 +1,51 @@
+rotateFirstPlayer: false   # play goes clockwise; each player takes a full turn, the order never changes
+
+turn:
+  - id: actions
+    title: 1. Take 3 actions
+    text: Take up to 3 actions, in any order; the same action can be repeated.
+  - id: mythos
+    title: 2. Draw a Mythos card
+    text: >
+      Resolve its steps from top to bottom (skip what cannot be done), then discard it face up. A Summoning symbol
+      does nothing now. Summons place enemies of the given type at the given Gate, as long as the reserve has some.
+  - id: investigate-or-fight
+    title: 3. Investigate or Fight!
+    text: >
+      No enemy in your space: draw a Discovery card and resolve it. Otherwise every enemy in your space attacks
+      you: roll the dice on its card, 1 wound per success, 1 sanity per tentacle.
+  - id: end-of-turn
+    title: 4. End of turn
+    text: >
+      In order: other end-of-turn effects; **Fire!** (roll 1 die per Fire token on your board, then discard them);
+      if the Mythos discard shows **3 Summoning symbols**, the Elder One advances and the discard is shuffled back;
+      summon the Elder One if it reached the red space or the ritual was disrupted this turn; then the Elder One's
+      end-of-turn effects, Stage 1 first.
+
+actions:
+  - id: run
+    title: Run
+    tag: Action
+    text: >
+      Move up to 3 spaces. Every enemy in a space you leave follows you. Take 1 Fire token for each Fire token in
+      each space you leave.
+  - id: attack
+    title: Attack
+    tag: Action
+    text: Pick one enemy in your space and roll; each success is 1 wound on it. The Elder One can only be hurt once the ritual is disrupted.
+  - id: rest
+    title: Rest
+    tag: Action
+    text: In a space with no enemy, heal up to 3 wounds and/or stress in any mix. Sanity never heals.
+  - id: trade
+    title: Trade
+    tag: Action
+    text: Swap any Items and Companions with investigators in your space. Conditions cannot be traded.
+  - id: episode-actions
+    title: Episode actions
+    tag: Action
+    text: The 2 actions printed on the Episode card, used to disrupt the ritual.
+  - id: reroll
+    title: Reroll
+    tag: Free
+    text: After any roll you make or defend against, take 1 stress to reroll 1 die. Repeat as long as your stress track allows.

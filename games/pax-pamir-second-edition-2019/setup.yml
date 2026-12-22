@@ -1,0 +1,113 @@
+pools:
+  wakhan-choice:
+    - { id: no-wakhan, name: Without Wakhan, description: "A regular two-player game." }
+    - { id: wakhan, name: With Wakhan, description: "Wakhan, the automated opponent, joins as a third player. Only one player wins." }
+
+steps:
+  - id: wakhan-opponent
+    title: Automated opponent
+    text: Two players may add Wakhan, the automated opponent, as a third seat.
+    choose: { pool: wakhan-choice, count: 1 }
+    when: { players: { min: 2, max: 2 } }
+
+  - id: favored-suit
+    title: Favored suit
+    text: Unroll the map and place the favored suit marker next to the **political** suit.
+
+  - id: court-piles-7
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 7 court cards**
+      (5 + 1 per player, Wakhan included). Put the unused court cards back in the box.
+    when: { players: { max: 1 } }
+  - id: court-piles-7-two
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 7 court cards**
+      (5 + 1 per player). Put the unused court cards back in the box.
+    when: { players: { min: 2, max: 2 }, picked: { wakhan-opponent: [no-wakhan] } }
+  - id: court-piles-8-wakhan
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 8 court cards**
+      (5 + 1 per player, Wakhan included). Put the unused court cards back in the box.
+    when: { players: { min: 2, max: 2 }, picked: { wakhan-opponent: [wakhan] } }
+  - id: court-piles-8
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 8 court cards**
+      (5 + 1 per player). Put the unused court cards back in the box.
+    when: { players: { min: 3, max: 3 } }
+  - id: court-piles-9
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 9 court cards**
+      (5 + 1 per player). Put the unused court cards back in the box.
+    when: { players: { min: 4, max: 4 } }
+  - id: court-piles-10
+    title: Court card piles
+    text: >
+      Shuffle the court cards (keep the event cards apart) and deal **six face-down piles of 10 court cards**
+      (5 + 1 per player). Put the unused court cards back in the box.
+    when: { players: { min: 5, max: 5 } }
+
+  - id: dominance-checks
+    title: Dominance Checks
+    text: Take the 4 Dominance Check cards out of the events and add one to each of the **four rightmost** piles.
+  - id: events
+    title: Events
+    text: >
+      Shuffle the 12 other event cards. Add **2** to the second pile from the left and **1** to each of the four
+      piles to its right. The leftmost pile gets none; the 6 remaining events go back in the box.
+  - id: draw-deck
+    title: Draw deck
+    text: >
+      Shuffle each pile on its own, then stack them so that the four piles with a Dominance Check are at the
+      bottom, the leftmost pile on top. Do not shuffle the stacked deck.
+  - id: market
+    title: Market
+    text: >
+      Deal the 12-card market in two rows of six: fill each column (top row first), starting with the leftmost
+      column. Put the draw deck to the right of the market.
+  - id: player-pieces
+    title: Player pieces
+    text: >
+      Each player takes 11 cylinders of their colour, a loyalty dial, a player board and **4 rupees**. Place one
+      cylinder on the 0 space of the victory point track and the other 10 on your player board.
+  - id: bank
+    title: Bank and blocks
+    text: Put the remaining rupees and the tray of coalition blocks (British, Russian, Afghan) within reach.
+
+  - id: wakhan-setup
+    title: Wakhan
+    text: >
+      Shuffle the 24 Wakhan AI cards into a face-down deck. Wakhan takes a spare set of 11 cylinders (one on the
+      0 space of the score track), her aid card (she has no loyalty dial: her gifts go on the aid card) and
+      **4 rupees**.
+    when: { players: { max: 1 } }
+  - id: wakhan-setup-two
+    title: Wakhan
+    text: >
+      Shuffle the 24 Wakhan AI cards into a face-down deck. Wakhan takes a spare set of 11 cylinders (one on the
+      0 space of the score track), her aid card (she has no loyalty dial: her gifts go on the aid card) and
+      **4 rupees**.
+    when: { players: { min: 2, max: 2 }, picked: { wakhan-opponent: [wakhan] } }
+
+  - id: starting-loyalty
+    title: Starting loyalty
+    text: >
+      Starting with a random player and going clockwise, each player turns their loyalty dial to the coalition
+      they choose (British, Russian or Afghan). The **last player to choose takes the first turn**.
+    when: { players: { min: 2 } }
+  - id: starting-loyalty-solo
+    title: Starting loyalty
+    text: >
+      Turn your loyalty dial to the coalition you choose (British, Russian or Afghan). Wakhan's pieces sit to your
+      right, and **Wakhan takes the first turn**.
+    when: { players: { max: 1 } }
+  - id: starting-loyalty-wakhan
+    title: Wakhan seat
+    text: >
+      Wakhan sits to the right of the player who chose their loyalty last, and **Wakhan takes the first turn**
+      (instead of that player).
+    when: { players: { min: 2, max: 2 }, picked: { wakhan-opponent: [wakhan] } }

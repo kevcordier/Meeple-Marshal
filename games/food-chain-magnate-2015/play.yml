@@ -1,0 +1,65 @@
+# Game aids for the Play page. The game ends when the bank breaks for the second time (no fixed number of rounds).
+rotateFirstPlayer: false
+
+turn:
+  - id: restructuring
+    title: 1. Restructuring
+    text: >
+      Everyone at once, in secret: build your company pyramid. The CEO is on top, with as many cards below as its
+      slots (3 at the start); managers take normal employees in their own slots. Cards not used go **on the beach**.
+      Reveal together. Too many cards in a structure: everything except the CEO goes to the beach.
+  - id: order-of-business
+    title: 2. Order of business
+    text: >
+      The player with the most **open slots** (empty slots on the CEO and managers) picks a turn order spot first,
+      and so on. Ties: whoever was earlier in turn order picks first.
+  - id: working
+    title: 3. Working 9 to 5
+    text: >
+      In turn order, each player uses all their working employees, in this fixed order:
+      **recruit** → **train** → **start marketing campaigns** → **get food and drinks** → **place houses and
+      gardens** → **place or move restaurants**. Price, discount, luxury managers, CFO, recruiters and waitresses
+      are mandatory; other employees are optional.
+  - id: dinnertime
+    title: 4. Dinnertime
+    text: >
+      Houses with demand go out to eat, lowest house number first. Each picks the chain that can serve its whole
+      order at the lowest **unit price + distance**; ties go to more waitresses, then earlier in turn order. Then
+      waitresses earn $3 each and the CFO adds 50%. If the bank breaks, see *Bank break*.
+  - id: payday
+    title: 5. Payday
+    text: >
+      Fire anyone you want (not busy marketeers), then pay **$5 per employee with a salary icon**, in your structure
+      or on the beach, minus your discounts.
+  - id: marketing
+    title: 6. Marketing campaigns
+    text: >
+      Campaigns place demand on houses, lowest campaign number first (max 3 tokens per house, 5 with a garden).
+      Then each campaign loses one advertising piece; an empty campaign ends and frees its marketeer.
+  - id: cleanup
+    title: 7. Cleanup
+    text: >
+      Throw away unsold food and drinks (unless you have a freezer), take all your cards back, flip COMING SOON
+      restaurants to WELCOME and flip the remaining copies of every milestone claimed this round.
+
+actions:
+  - id: bank-break
+    title: Bank break
+    tag: Bank
+    text: >
+      **First break**: reveal the reserve cards, add their money to the bank. The most common CEO slot count shown
+      (ties: the higher) becomes every CEO's size from the next round. **Second break**: finish paying dinnertime
+      (with IOUs), skip payday: the game ends and the richest player wins.
+  - id: unit-price
+    title: Unit price
+    tag: Dinnertime
+    text: >
+      $10, −$1 per pricing manager, −$3 per discount manager, +$10 per luxuries manager, −$1 with the *lower prices*
+      milestone. A house with a garden pays **double the unit price**; marketing milestone bonuses (+$5) are added
+      after and never doubled.
+  - id: milestones
+    title: Milestones
+    tag: Rule
+    text: >
+      Claimed the moment you meet the condition, effect mandatory and immediate. Several players may claim the same
+      milestone in the same round; at cleanup the remaining copies are removed.

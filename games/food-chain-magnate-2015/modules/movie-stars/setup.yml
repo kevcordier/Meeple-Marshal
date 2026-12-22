@@ -1,0 +1,6 @@
+steps:
+  - id: movie-star-cards
+    title: "Movie stars"
+    text: >
+      Add the **B-, C- and D-movie star** cards (marked 1×) to the employee stock.
+    after: cards

@@ -1,0 +1,11 @@
+steps:
+  bank:
+    title: Banco (partida introductoria)
+    text: >
+      Pon **75 $ por jugador** en el banco, en billetes pequeños. Los jugadores empiezan **sin dinero**. No se usan
+      cartas de reserva: devuélvelas todas a la caja.
+  no-milestones:
+    title: Sin hitos
+    text: >
+      Deja las cartas de hito en la caja en tu primera partida. En la segunda, juega de nuevo con las reglas
+      introductorias, pero **con** hitos.

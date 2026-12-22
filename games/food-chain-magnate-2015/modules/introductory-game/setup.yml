@@ -1,0 +1,14 @@
+# Introductory game: steps grafted into the setup when it is chosen.
+steps:
+  - id: bank
+    title: Bank (introductory game)
+    text: >
+      Put **$75 per player** in the bank, in small bills. Players start with **no money**. No reserve cards are
+      used: put them all back in the box.
+    after: supply
+  - id: no-milestones
+    title: No milestones
+    text: >
+      Leave the milestone cards in the box for your first game. For your second game, play the introductory rules
+      again but **with** milestones.
+    after: cards

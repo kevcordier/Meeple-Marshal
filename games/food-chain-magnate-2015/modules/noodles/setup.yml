@@ -1,0 +1,6 @@
+steps:
+  - id: noodles-pieces
+    title: "Noodles"
+    text: >
+      Add the **noodle cook** and **noodle chef** cards and the wooden noodles. If Coffee, Kimchi, Sushi or Noodles are in play, add **one** extra luxuries manager to the stock (only one, however many of these modules you use).
+    after: cards

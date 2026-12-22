@@ -358,7 +358,12 @@ export class GamesService implements OnModuleInit, OnModuleDestroy {
         website: meta.website ?? undefined,
         bggUrl: meta.bggId ? bggUrl(meta.bggId) : undefined,
         complexity: meta.complexity ?? undefined,
-        expansions: meta.expansions.map((e) => ({ id: e.slug, name: e.name, bggId: e.bggId ?? undefined })),
+        expansions: meta.expansions.map((e) => ({
+          id: e.slug,
+          name: e.name,
+          bggId: e.bggId ?? undefined,
+          ...(e.players && { players: e.players }),
+        })),
         hasTheme: !!themeCss,
         released: meta.released ?? undefined,
         tags: meta.tags,

@@ -1,0 +1,198 @@
+# Traduction française. Uniquement les textes, rangés par id des fichiers d'origine (en anglais).
+name: "Pax Pamir : Seconde Édition"
+description: >
+  Afghanistan, XIXe siècle : chefs locaux, les joueurs soutiennent la coalition britannique, russe ou
+  afghane, achètent et jouent des cartes de terrain pour bâtir des réseaux d'espions, de tribus, de routes
+  et d'armées, puis changent de camp quand leur coalition vacille. Les contrôles de domination
+  récompensent les partisans les plus loyaux de la coalition la plus forte. En solo, ou à deux joueurs
+  contre l'adversaire automatisé Wakhan.
+  Conçu par Cole Wehrle, édité par Wehrlegig Games (2019).
+
+setup:
+  pools:
+    wakhan-choice:
+      no-wakhan: { name: Sans Wakhan, description: "Une partie classique à deux joueurs." }
+      wakhan: { name: Avec Wakhan, description: "Wakhan, l'adversaire automatisé, participe comme troisième joueur. Un seul joueur l'emporte." }
+  steps:
+    wakhan-opponent: { title: Adversaire automatisé, text: "À deux joueurs, vous pouvez ajouter Wakhan, l'adversaire automatisé, comme troisième siège." }
+    favored-suit: { title: Régime privilégié, text: "Dépliez la carte et placez le marqueur de régime privilégié à côté du régime **politique**." }
+    court-piles-7:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        7 cartes de terrain** (5 + 1 par joueur, Wakhan compris). Remettez les cartes de terrain inutilisées dans la boîte.
+    court-piles-7-two:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        7 cartes de terrain** (5 + 1 par joueur). Remettez les cartes de terrain inutilisées dans la boîte.
+    court-piles-8-wakhan:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        8 cartes de terrain** (5 + 1 par joueur, Wakhan compris). Remettez les cartes de terrain inutilisées dans la boîte.
+    court-piles-8:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        8 cartes de terrain** (5 + 1 par joueur). Remettez les cartes de terrain inutilisées dans la boîte.
+    court-piles-9:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        9 cartes de terrain** (5 + 1 par joueur). Remettez les cartes de terrain inutilisées dans la boîte.
+    court-piles-10:
+      title: Piles de cartes de terrain
+      text: >
+        Mélangez les cartes de terrain (les cartes d'événement restent à part) et formez **six piles face cachée de
+        10 cartes de terrain** (5 + 1 par joueur). Remettez les cartes de terrain inutilisées dans la boîte.
+    dominance-checks:
+      title: Contrôles de domination
+      text: "Sortez les 4 cartes Contrôle de domination des événements et ajoutez-en une à chacune des **quatre piles les plus à droite**."
+    events:
+      title: Événements
+      text: >
+        Mélangez les 12 autres cartes d'événement. Ajoutez-en **2** à la deuxième pile en partant de la gauche et **1** à
+        chacune des quatre piles situées à sa droite. La pile la plus à gauche n'en reçoit aucune ; les 6 événements
+        restants retournent dans la boîte.
+    draw-deck:
+      title: Pioche
+      text: >
+        Mélangez chaque pile séparément, puis empilez-les de sorte que les quatre piles contenant un contrôle de
+        domination soient en bas, la pile la plus à gauche au sommet. Ne mélangez pas la pioche ainsi constituée.
+    market:
+      title: Marché
+      text: >
+        Formez le marché de 12 cartes sur deux rangées de six : remplissez chaque colonne (rangée du haut d'abord), en
+        commençant par la colonne la plus à gauche. Placez la pioche à droite du marché.
+    player-pieces:
+      title: Matériel des joueurs
+      text: >
+        Chaque joueur prend 11 cylindres de sa couleur, un cadran de loyauté, un plateau de joueur et **4 roupies**.
+        Placez un cylindre sur la case 0 de la piste de points de victoire et les 10 autres sur votre plateau de joueur.
+    bank:
+      title: Banque et blocs
+      text: "Gardez les roupies restantes et le plateau de blocs de coalition (britannique, russe, afghan) à portée de main."
+    wakhan-setup:
+      title: Wakhan
+      text: >
+        Mélangez les 24 cartes IA de Wakhan en une pioche face cachée. Wakhan prend un jeu de 11 cylindres de réserve (un
+        sur la case 0 de la piste de score), sa carte d'aide (elle n'a pas de cadran de loyauté : ses cadeaux se posent
+        sur la carte d'aide) et **4 roupies**.
+    wakhan-setup-two:
+      title: Wakhan
+      text: >
+        Mélangez les 24 cartes IA de Wakhan en une pioche face cachée. Wakhan prend un jeu de 11 cylindres de réserve (un
+        sur la case 0 de la piste de score), sa carte d'aide (elle n'a pas de cadran de loyauté : ses cadeaux se posent
+        sur la carte d'aide) et **4 roupies**.
+    starting-loyalty:
+      title: Loyauté de départ
+      text: >
+        En commençant par un joueur au hasard, puis dans le sens horaire, chaque joueur tourne son cadran de loyauté sur la
+        coalition de son choix (britannique, russe ou afghane). Le **dernier joueur à choisir joue en premier**.
+    starting-loyalty-solo:
+      title: Loyauté de départ
+      text: >
+        Tournez votre cadran de loyauté sur la coalition de votre choix (britannique, russe ou afghane). Les pièces de Wakhan
+        se trouvent à votre droite, et **Wakhan joue en premier**.
+    starting-loyalty-wakhan:
+      title: Place de Wakhan
+      text: >
+        Wakhan s'assoit à la droite du joueur qui a choisi sa loyauté en dernier, et **Wakhan joue en premier** (à la
+        place de ce joueur).
+
+score:
+  categories:
+    victory-points: { label: Points de victoire, hint: "Votre position sur la piste de points de victoire. Les points ne sont marqués que lors des contrôles de domination." }
+    military-stars: { label: Étoiles militaires du terrain (départage), hint: "Sert uniquement au départage, sans points : étoiles rouges (militaires) des cartes de votre terrain" }
+    rupees: { label: Roupies restantes (départage), hint: "Sert uniquement au départage, sans points : roupies que vous possédez" }
+  tiebreakRule: >
+    Parmi les joueurs à égalité, celui qui a le plus d'**étoiles militaires** dans son terrain l'emporte. Si l'égalité
+    persiste, celui qui a le plus de **roupies** gagne. S'ils sont toujours à égalité, le livret de règles suggère
+    avec humour de les départager autour d'un repas partagé.
+
+play:
+  turn:
+    actions:
+      title: Effectuez jusqu'à deux actions
+      text: >
+        Effectuez 0, 1 ou 2 actions, dans l'ordre de votre choix. **Achat** et **jeu** sont toujours disponibles ; les
+        autres actions viennent des cartes de votre terrain, chaque carte ne servant qu'à une action par tour. Les
+        actions des cartes du **régime privilégié** sont des actions bonus : elles ne comptent pas dans vos deux actions.
+    wakhan-turn:
+      title: "Tour de Wakhan (si vous jouez avec Wakhan)"
+      text: >
+        Piochez une carte IA face visible sur la défausse IA (remélangez tout si la pioche est vide). Lisez sa liste
+        d'actions depuis le haut, en effectuant chaque action valide jusqu'à ce qu'elle en ait fait deux, en recommençant
+        si besoin ; utilisez le verso de la carte IA suivante (flèche rouge : rangée du marché, flèche noire : colonne)
+        pour choisir les cartes. Elle effectue ensuite des actions bonus avec ses cartes de terrain non utilisées, de
+        gauche à droite.
+    court-limit:
+      title: Nettoyage — limite du terrain
+      text: "Gardez au plus **3 + vos étoiles politiques (violettes)** cartes dans votre terrain ; défaussez les cartes en trop."
+    hand-limit:
+      title: Nettoyage — limite de la main
+      text: "Gardez au plus **2 + vos étoiles de renseignement (bleues)** cartes en main ; défaussez les cartes en trop."
+    events:
+      title: Nettoyage — événements
+      text: >
+        Défaussez les cartes d'événement de la colonne du marché la plus à gauche (celle du haut d'abord) ; leur effet du
+        haut s'applique à tous. Les roupies qu'elles portent restent sur cet emplacement.
+    refill:
+      title: Nettoyage — remplir le marché
+      text: >
+        Faites glisser les cartes de chaque rangée vers la gauche pour combler les vides (les roupies suivent), puis piochez
+        pour remplir le côté droit. Si un second contrôle de domination est révélé alors qu'il y en a déjà un sur le
+        marché, un contrôle a lieu immédiatement (instabilité).
+  actions:
+    purchase:
+      title: Achat
+      tag: Base
+      text: >
+        Prenez une carte du marché. Coût selon la colonne, de 0 à 5 en partant de la gauche : posez 1 roupie sur chaque
+        carte située à sa gauche dans la même rangée (2 chacune si le régime **militaire** est privilégié). Prenez les
+        roupies qui se trouvent sur la carte. Un événement applique immédiatement son effet du bas.
+    play:
+      title: Jouer
+      tag: Base
+      text: >
+        Placez une carte de votre main à l'une des deux extrémités de votre terrain. Si un autre joueur dirige sa région,
+        versez-lui un pot-de-vin égal à ses tribus dans cette région. Résolvez ensuite ses icônes d'impact de haut en bas.
+    tax:
+      title: Impôts
+      tag: Carte
+      text: >
+        Prenez jusqu'au rang de la carte en roupies, sur des cartes du marché et/ou auprès des joueurs qui ont une carte
+        de terrain d'une région que vous dirigez. Vos étoiles économiques (dorées) protègent autant de vos roupies (abri fiscal).
+    gift:
+      title: Cadeau
+      tag: Carte
+      text: "Payez 2, 4 ou 6 roupies pour poser un cylindre sur l'espace cadeau correspondant de votre cadran (+1 influence)."
+    build:
+      title: Construire
+      tag: Carte
+      text: "Payez 2 roupies par pièce pour placer jusqu'à 3 armées/routes de votre coalition dans ou autour des régions que vous dirigez."
+    move:
+      title: Se déplacer
+      tag: Carte
+      text: >
+        Déplacez jusqu'à rang armées et/ou espions d'un pas chacun (une pièce peut se déplacer plusieurs fois). Les armées ne
+        franchissent une frontière que par une route de leur coalition ; les espions circulent autour du cercle des terrains.
+    betray:
+      title: Trahir
+      tag: Carte
+      text: "Payez 2 roupies pour défausser une carte où se trouve votre espion ; vous pouvez la garder comme récompense (cela peut changer votre loyauté)."
+    battle:
+      title: Combattre
+      tag: Carte
+      text: >
+        Dans une région ou sur une carte de terrain, retirez jusqu'à rang pièces ennemies, sans dépasser le nombre de vos
+        armées (région) ou de vos espions (carte) présents.
+    dominance-check:
+      title: Contrôle de domination
+      tag: Score
+      text: >
+        Réussi si une coalition a au moins **4 blocs de plus** que chacune des autres : ses joueurs loyaux marquent
+        **5 / 3 / 1** selon leur influence, puis tous les blocs sont retirés. Sinon, les joueurs marquent **3 / 1** selon
+        leurs cylindres en jeu. Le dernier contrôle compte double ; après tout contrôle, une avance de 4 points ou plus
+        donne la victoire immédiate.

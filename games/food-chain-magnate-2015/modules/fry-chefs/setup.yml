@@ -1,0 +1,6 @@
+steps:
+  - id: fry-chef-cards
+    title: "Fry chefs"
+    text: >
+      Add the **fry chef** cards to the kitchen employees.
+    after: cards

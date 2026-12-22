@@ -1,0 +1,6 @@
+steps:
+  - id: new-milestones-setup
+    title: "New milestones"
+    text: >
+      Put the base milestones back in the box and use the new set instead. Leave out the *Ketchup*, *first coffee*, *first rural marketeer* and *first lobbyist* milestones unless their module is in play. Put a **remove after turn 2** marker on the *first marketeer used*, *first trainer used* and *first recruiting girl used* piles. Use the double airplane tiles.
+    after: cards

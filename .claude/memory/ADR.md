@@ -940,3 +940,32 @@
   from the setup step only); a saved target no longer listed in the file is still used as is.
 - Rejected alternatives: storing it in `SetupProgress` (games without setup.yml have none); a select instead of
   radios (two or three values read better as radios).
+
+### ADR-063 — Expansions widen the player count (`expansions[].players`)
+- Date: 2026-12-16
+- Status: accepted
+- Context: some expansions add seats (Food Chain Magnate's Ketchup Mechanism: 6th player; Everdell's Bellfaire: 5–6).
+  game.yml accepted `players` on an `expansions:` entry, but the schema dropped it and the setup rejected any count
+  outside the base game's `players` (BLK-060).
+- Decision: `players?: Range` on the shared `Expansion` (parsed from game.yml), and a shared pure helper
+  `playerRange(game, expansions)` = the game's `players` widened by the `players` of each selected expansion (lowest
+  min, highest max). The setup API validates against it (the `playerCount` error reports the effective range); the
+  new-game form passes it to `PlayerOrder`, recomputed as expansions are ticked. Unticking leaves extra players in
+  place (PlayerOrder only hides "add" at its max), the setup API then refuses the count. The value comes from the
+  loaded game folder in `toGameSummary`, not from the expansion's `games` row: no schema change, and the row's
+  `min/max_players` stay BGG data.
+- Consequences: + data-only, no migration. − only the setup checks it: the score sheet, play form and the play page's
+  initial clamp still use the game's `players`; library/browse player filters stay on the base range.
+- Rejected alternatives: writing it to the expansion row's `min_players` / `max_players` (a BGG sync of the expansion
+  would overwrite it, and BGG values of undeclared expansions would widen ranges unintentionally).
+
+### ADR-064 — commitlint through a versioned `commit-msg` git hook
+- Date: 2026-12-22
+- Status: accepted
+- Context: branch and commit naming rules were added to CLAUDE.md; commit messages need a local check.
+- Decision: `@commitlint/cli` + `@commitlint/config-conventional` (root dev dependencies), rules in
+  `commitlint.config.js` (allowed types, kebab-case scope, header ≤ 72). The hook lives in `.githooks/commit-msg`;
+  the root `prepare` script sets `core.hooksPath` to `.githooks` on `pnpm install` (no-op without git, e.g. Docker).
+- Consequences: + no hook manager dependency, hook is versioned. − local only: `--no-verify` bypasses it and branch
+  names are not checked.
+- Rejected alternatives: husky / simple-git-hooks (an extra dependency for one hook).

@@ -54,9 +54,12 @@ export const gameYml = z.object({
     .array(id)
     .nullish()
     .transform((x) => [...new Set(x ?? [])]),
-  /** `slug`: game id of the expansion's own `games` row (`<bgg-name>-<year>`), referenced by the content conditions */
+  /**
+   * `slug`: game id of the expansion's own `games` row (`<bgg-name>-<year>`), referenced by the content conditions;
+   * `players`: counts it allows, widening the game's `players` when selected
+   */
   expansions: z
-    .array(z.object({ slug: id, name: z.string(), bggId: z.number().int().nullish() }))
+    .array(z.object({ slug: id, name: z.string(), bggId: z.number().int().nullish(), players: range.nullish() }))
     .nullish()
     .transform((x) => x ?? []),
   /** Re-edition of this game folder: its files are inherited, the re-edition's own files override them */

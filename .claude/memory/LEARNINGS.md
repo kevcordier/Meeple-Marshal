@@ -407,3 +407,12 @@
 - Lesson: a generic "hydrate everything" read is fine for one game page, not for a list of hundreds. What remains is
   drizzle building `inArray` with hundreds of parameters (~22% CPU) and postgres.js decoding rows; next lever if
   needed: a single array parameter (`= any($1)`) and selecting only the columns a list needs.
+
+### LRN-052 — An expansion's `players` widens the allowed counts ([BLK-060](BLOCKERS.md), ADR-063)
+- Fix: `game.yml` `expansions[].players` is now parsed (the schema silently dropped it), exposed on the shared
+  `Expansion` type, and combined by the shared `playerRange(game, expansions)` (lowest min, highest max over the
+  selected expansions). Used by the setup service, the game form, the score sheet and the play form "add player".
+- The value comes from the game folder, not from the expansion's `games` row: those columns hold BGG data, which a
+  sync would overwrite and which would widen the range for expansions that never declared it.
+- Lesson: a YAML field documented by example (Everdell's Bellfaire) is not proof it is read: zod objects strip
+  unknown keys silently. Check the schema before relying on a field.

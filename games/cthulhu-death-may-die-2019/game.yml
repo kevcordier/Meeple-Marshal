@@ -1,0 +1,27 @@
+name: "Cthulhu: Death May Die"
+lang: en
+bggId: 253344
+players: { min: 1, max: 5 }
+duration: { min: 90, max: 120 }
+age: 14
+solo: true           # fully cooperative; a solo player controls two investigators (no automa)
+complexity: medium   # BGG weight 2.49
+melodiceUrl: null
+description: >
+  A cooperative horror game: 1 to 5 investigators break into a cult's ritual, disrupt it and then face the Elder
+  One it summoned. Each game combines one Episode (map, ritual, monsters) with one Elder One, and going insane
+  makes investigators stronger as well as closer to doom. By Rob Daviau and Eric M. Lang (CMON, 2019).
+# Facts from the BGG XML API (thing 253344). Publishers: original publisher only.
+# Rules source: the official rulebook PDF linked from rulespal.com/cthulhu-death-may-die/rulebook, plus its FAQ.
+# Episode maps and texts, Elder One stage values and investigator boards are printed on the components and are
+# not reproduced here (generic setup and rules only).
+released: 2019
+designers: [Rob Daviau, Eric M. Lang]
+artists: [Nicolas Fructus, Karl Kopinski, Thierry Masson, Adrian Smith, Richard Wright]
+publishers: [CMON Global Limited]
+tags: [cooperative, solo, horror, dice, adventure]
+relations: []
+expansions:
+  - { slug: cthulhu-death-may-die-season-2-expansion-2019, name: "Cthulhu: Death May Die – Season 2 Expansion", bggId: 256972 }
+  - { slug: cthulhu-death-may-die-black-goat-of-the-woods-2019, name: "Cthulhu: Death May Die – Black Goat of the Woods", bggId: 256988 }
+  - { slug: cthulhu-death-may-die-yog-sothoth-2019, name: "Cthulhu: Death May Die – Yog-Sothoth", bggId: 256985 }

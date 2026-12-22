@@ -1,0 +1,84 @@
+rotateFirstPlayer: false
+
+turn:
+  - id: actions
+    title: Take up to two actions
+    text: >
+      Take 0, 1 or 2 actions, in any order. **Purchase** and **play** are always available; the other actions
+      come from cards in your court, each card used for at most one action per turn. Actions of cards in the
+      **favored suit** are bonus actions: they do not count against your two.
+  - id: wakhan-turn
+    title: "Wakhan's turn (when playing with Wakhan)"
+    text: >
+      Draw an AI card face up onto the AI discard pile (reshuffle everything if the deck is empty). Read its
+      action list from the top, doing each valid action until she has taken two, looping if needed; use the back
+      of the next AI card (red arrow: market row, black arrow: column) to pick cards. Then she takes bonus
+      actions from her unused court cards, left to right.
+    when: { players: { max: 2 } }
+  - id: court-limit
+    title: Cleanup — court limit
+    text: Keep at most **3 + your political (purple) stars** cards in court; discard the extra ones.
+  - id: hand-limit
+    title: Cleanup — hand limit
+    text: Keep at most **2 + your intelligence (blue) stars** cards in hand; discard the extra ones.
+  - id: events
+    title: Cleanup — events
+    text: >
+      Discard the event cards in the leftmost market column (top first); their top effect applies to everyone.
+      Rupees on them stay on that space.
+  - id: refill
+    title: Cleanup — refill the market
+    text: >
+      Slide the cards of each row left to fill gaps (rupees move with them), then draw to fill the right side.
+      A second Dominance Check revealed while one is in the market triggers an immediate check (instability).
+
+actions:
+  - id: purchase
+    title: Purchase
+    tag: Core
+    text: >
+      Take a market card. Column cost 0 to 5 from the left: put 1 rupee on each card to its left in the same row
+      (2 each if **military** is favored). Take the rupees on the card. An event resolves its bottom effect at once.
+  - id: play
+    title: Play
+    tag: Core
+    text: >
+      Put a hand card at either end of your court. If another player rules its region, pay them a bribe equal
+      to their tribes there. Then resolve its impact icons from top to bottom.
+  - id: tax
+    title: Tax
+    tag: Card
+    text: >
+      Take up to the card's rank in rupees from market cards and/or from players with a court card of a region
+      you rule. Your economic (gold) stars shelter that many of your rupees.
+  - id: gift
+    title: Gift
+    tag: Card
+    text: Pay 2, 4 or 6 rupees to put a cylinder on the matching gift space of your dial (+1 influence).
+  - id: build
+    title: Build
+    tag: Card
+    text: Pay 2 rupees per piece to place up to 3 armies/roads of your coalition in or around regions you rule.
+  - id: move
+    title: Move
+    tag: Card
+    text: >
+      Move up to rank armies and/or spies one step each (a piece may move several times). Armies cross a border
+      only along a road of their coalition; spies move around the circle of courts.
+  - id: betray
+    title: Betray
+    tag: Card
+    text: Pay 2 rupees to discard a card holding your spy; you may keep it as a prize (may change your loyalty).
+  - id: battle
+    title: Battle
+    tag: Card
+    text: >
+      In one region or on one court card, remove up to rank enemy pieces, but no more than your armies (region)
+      or spies (card) there.
+  - id: dominance-check
+    title: Dominance Check
+    tag: Scoring
+    text: >
+      Success if a coalition has at least **4 more blocks** than each other one: its loyal players score
+      **5 / 3 / 1** by influence, then all blocks are removed. Otherwise players score **3 / 1** by cylinders in
+      play. The last check scores double; after any check, a lead of 4+ points wins at once.

@@ -1,0 +1,6 @@
+steps:
+  reserve-price-cards:
+    title: "Precios de reserva"
+    text: >
+      Usa las nuevas cartas de reserva en lugar de las base: cada jugador recibe **3** (una de precio base de **5 $,
+      10 $ y 20 $**), se queda en secreto una boca abajo junto al banco y devuelve las demás a la caja.

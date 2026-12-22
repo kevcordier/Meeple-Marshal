@@ -1,0 +1,12 @@
+# Final score = points scored during the game + the four steps of the final scoring card.
+categories:
+  - { id: track, label: Score track, hint: "Points on the score track at the end of the last production (upgrades, symbiotic cities, cards, Federation…)" }
+  - { id: metropolis, label: Brown metropolis, hint: "Final scoring of your connected brown metropolis (doubled on some New Discoveries spaces)" }
+  - { id: cards, label: End-scoring cards, hint: "Points from your claimed end-scoring cards (and resources they convert)" }
+  - { id: cities, label: Cities, hint: "Each connected city by building types next to it - none 2, one 3, two 4, all three 6 (Data Era: all four 8)" }
+  - { id: resources, label: Leftover resources, hint: "Each biomatter becomes 2 credits, then 1 point per 4 credits, kelp, steelplast and science (any mix)" }
+tiebreakers: []
+tiebreakRule: >
+  Tied players are ranked by the **final play order**, set at the end of round 10 from the Federation track as
+  usual: the player furthest ahead (on top of a stack) wins the tie.
+lowestWins: false

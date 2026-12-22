@@ -1,10 +1,29 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { conditionExpansions, excludedExpansions, matches } from '@meeple-marshal/shared';
+import { conditionExpansions, excludedExpansions, matches, playerRange } from '@meeple-marshal/shared';
 import { SetupService } from '../setup/setup.service.js';
 import { GamesService, undeclaredExpansions } from './games.service.js';
 import { seededLibrary, servedList } from '../../test/served.js';
+
+describe('playerRange — selected expansions widen the player counts', () => {
+  const game = {
+    players: { min: 2, max: 5 },
+    expansions: [
+      { id: 'six', name: 'Six', players: { min: 2, max: 6 } },
+      { id: 'solo', name: 'Solo', players: { min: 1, max: 4 } },
+      { id: 'plain', name: 'Plain' },
+    ],
+  };
+  it('keeps the base range without a selected expansion declaring players', () => {
+    expect(playerRange(game, [])).toEqual({ min: 2, max: 5 });
+    expect(playerRange(game, ['plain'])).toEqual({ min: 2, max: 5 });
+  });
+  it('takes the lowest min and the highest max of the selected ones', () => {
+    expect(playerRange(game, ['six'])).toEqual({ min: 2, max: 6 });
+    expect(playerRange(game, ['six', 'solo'])).toEqual({ min: 1, max: 6 });
+  });
+});
 
 describe('when.pickCount — number of items an earlier step drew', () => {
   it('holds within the bounds (included), counts random slots, and treats a skipped step as 0', () => {

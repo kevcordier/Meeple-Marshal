@@ -1,0 +1,6 @@
+steps:
+  - id: mass-marketeer-cards
+    title: "Mass marketeers"
+    text: >
+      Add the **mass marketeer** cards to the marketing employees.
+    after: cards

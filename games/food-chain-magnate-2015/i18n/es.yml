@@ -1,0 +1,330 @@
+name: Food Chain Magnate
+description: >
+  Construye un imperio de comida rápida en una ciudad estadounidense de los años 50. Contrata y forma personal
+  mediante una estructura de empresa basada en cartas, lanza campañas de marketing para crear demanda y deja
+  atrás a tus rivales a la hora de la cena. Sin dados, sin azar: gana el jugador más rico cuando el banco quiebra
+  por segunda vez.
+  De Jeroen Doumen y Joris Wiersinga, publicado por Splotter Spellen en 2015.
+expansions:
+  food-chain-magnate-the-ketchup-mechanism-other-ideas-2019: "Food Chain Magnate: The Ketchup Mechanism & Other Ideas"
+setup:
+  pools:
+    game-mode:
+      standard-game:
+        name: Partida estándar
+        description: "Reglas completas: hitos, salarios, cartas de reserva; la partida termina en la segunda quiebra del banco."
+      introductory-game:
+        name: Partida introductoria
+        description: "Recomendada para una primera partida: sin cartas de reserva, sin salarios, sin hitos; la partida termina en la primera quiebra del banco."
+    new-districts-choice:
+      no-new-districts:
+        name: Sin Nuevos distritos
+      new-districts:
+        name: Nuevos distritos
+        description: "5 losetas de mapa nuevas (6 con Lobistas): carreteras ya construidas, una loseta de triple limonada y edificios de apartamentos que admiten el doble de demanda."
+    lobbyists-choice:
+      no-lobbyists:
+        name: Sin Lobistas
+      lobbyists:
+        name: Lobistas
+        description: "Empleados que construyen carreteras y parques; los parques hacen que las casas cercanas paguen el doble."
+    new-milestones-choice:
+      no-new-milestones:
+        name: Sin Nuevos hitos
+      new-milestones:
+        name: Nuevos hitos
+        description: "Un conjunto de hitos totalmente nuevo que sustituye al del juego base."
+    coffee-choice:
+      no-coffee:
+        name: Sin Café
+      coffee:
+        name: Café
+        description: "Baristas y cafeterías venden café a las casas que pasan por delante de camino a cenar."
+    kimchi-choice:
+      no-kimchi:
+        name: Sin Kimchi
+      kimchi:
+        name: Kimchi
+        description: "Los maestros del kimchi preparan un acompañamiento que las casas prefieren con su comida."
+    sushi-choice:
+      no-sushi:
+        name: Sin Sushi
+      sushi:
+        name: Sushi
+        description: "El sushi sustituye toda la demanda de las casas con jardín."
+    noodles-choice:
+      no-noodles:
+        name: Sin Fideos
+      noodles:
+        name: Fideos
+        description: "Los fideos alimentan a las casas a las que nadie más puede servir."
+    ketchup-choice:
+      no-ketchup:
+        name: Sin Kétchup
+      ketchup:
+        name: Kétchup
+        description: "Hito para ponerse al día cuando un rival vende a una casa que tú has promocionado."
+    fry-chefs-choice:
+      no-fry-chefs:
+        name: Sin Chefs de fritura
+      fry-chefs:
+        name: Chefs de fritura
+        description: "Los cocineros se forman como chefs de fritura: +10 $ por casa servida."
+    night-shift-managers-choice:
+      no-night-shift-managers:
+        name: Sin Gerentes de turno de noche
+      night-shift-managers:
+        name: Gerentes de turno de noche
+        description: "Los empleados sin salario trabajan dos veces."
+    mass-marketeers-choice:
+      no-mass-marketeers:
+        name: Sin Publicistas de masas
+      mass-marketeers:
+        name: Publicistas de masas
+        description: "Fases de campaña de marketing adicionales."
+    rural-marketeers-choice:
+      no-rural-marketeers:
+        name: Sin Publicistas rurales
+      rural-marketeers:
+        name: Publicistas rurales
+        description: "Una gran zona rural promocionada con vallas gigantes, a la que se llega por autopista."
+    gourmet-food-critics-choice:
+      no-gourmet-food-critics:
+        name: Sin Críticos gastronómicos
+      gourmet-food-critics:
+        name: Críticos gastronómicos
+        description: "Marketing dirigido a todas las casas con jardín."
+    movie-stars-choice:
+      no-movie-stars:
+        name: Sin Estrellas de cine
+      movie-stars:
+        name: Estrellas de cine
+        description: "Las camareras se convierten en estrellas de cine que eligen el orden del turno en primer lugar."
+    reserve-prices-choice:
+      no-reserve-prices:
+        name: Sin Precios de reserva
+      reserve-prices:
+        name: Precios de reserva
+        description: "Nuevas cartas de reserva fijan el precio base tras la primera quiebra del banco."
+    hard-choices-choice:
+      no-hard-choices:
+        name: Sin Decisiones difíciles
+      hard-choices:
+        name: Decisiones difíciles
+        description: "Algunos hitos base desaparecen tras el turno 2 o 3."
+  steps:
+    game-mode:
+      title: Partida introductoria
+      text: El reglamento recomienda encarecidamente una primera partida simplificada. Márcala para aprender el juego.
+    ketchup-modules:
+      title: "The Ketchup Mechanism & Other Ideas"
+      text: >
+        La expansión es una caja de módulos que se pueden combinar libremente. Para una primera partida, el reglamento
+        sugiere *Nuevos hitos* solo, y después *Café*. Combinaciones sugeridas: **Ciudad coreana** (Nuevos distritos +
+        Kimchi), **Vida nocturna** (Nuevos hitos + Gerentes de turno de noche), **Sustento** (Café + Chefs de
+        fritura), **Fusión asiática** (Sushi + Kimchi + Fideos + Kétchup), **Constructor de ciudades** (Lobistas +
+        Nuevos distritos + Publicistas rurales).
+    new-districts-choice:
+      title: "Nuevos distritos (Ketchup Mechanism)"
+      text: "5 losetas de mapa nuevas (6 con Lobistas): carreteras ya construidas, una loseta de triple limonada y edificios de apartamentos que admiten el doble de demanda. Obligatorio con 6 jugadores."
+    lobbyists-choice:
+      title: "Lobistas (Ketchup Mechanism)"
+      text: "Empleados que construyen carreteras y parques; los parques hacen que las casas cercanas paguen el doble."
+    new-milestones-choice:
+      title: "Nuevos hitos (Ketchup Mechanism)"
+      text: "Un conjunto de hitos totalmente nuevo que sustituye al del juego base. Recomendado para tu primera partida con la expansión."
+    coffee-choice:
+      title: "Café (Ketchup Mechanism)"
+      text: "Baristas y cafeterías venden café a las casas que pasan por delante de camino a cenar."
+    kimchi-choice:
+      title: "Kimchi (Ketchup Mechanism)"
+      text: "Los maestros del kimchi preparan un acompañamiento que las casas prefieren con su comida."
+    sushi-choice:
+      title: "Sushi (Ketchup Mechanism)"
+      text: "El sushi sustituye toda la demanda de las casas con jardín."
+    noodles-choice:
+      title: "Fideos (Ketchup Mechanism)"
+      text: "Los fideos alimentan a las casas a las que nadie más puede servir."
+    ketchup-choice:
+      title: "Kétchup (Ketchup Mechanism)"
+      text: "Hito para ponerse al día cuando un rival vende a una casa que tú has promocionado."
+    fry-chefs-choice:
+      title: "Chefs de fritura (Ketchup Mechanism)"
+      text: "Los cocineros se forman como chefs de fritura: +10 $ por casa servida."
+    night-shift-managers-choice:
+      title: "Gerentes de turno de noche (Ketchup Mechanism)"
+      text: "Los empleados sin salario trabajan dos veces."
+    mass-marketeers-choice:
+      title: "Publicistas de masas (Ketchup Mechanism)"
+      text: "Fases de campaña de marketing adicionales."
+    rural-marketeers-choice:
+      title: "Publicistas rurales (Ketchup Mechanism)"
+      text: "Una gran zona rural promocionada con vallas gigantes, a la que se llega por autopista."
+    gourmet-food-critics-choice:
+      title: "Críticos gastronómicos (Ketchup Mechanism)"
+      text: "Marketing dirigido a todas las casas con jardín."
+    movie-stars-choice:
+      title: "Estrellas de cine (Ketchup Mechanism)"
+      text: "Las camareras se convierten en estrellas de cine que eligen el orden del turno en primer lugar."
+    reserve-prices-choice:
+      title: "Precios de reserva (Ketchup Mechanism)"
+      text: "Nuevas cartas de reserva fijan el precio base tras la primera quiebra del banco."
+    hard-choices-choice:
+      title: "Decisiones difíciles (Ketchup Mechanism)"
+      text: "Algunos hitos base desaparecen tras el turno 2 o 3. Necesita los hitos base: no se combina con Nuevos hitos."
+    cards:
+      title: Cartas de empleado y de hito
+      text: >
+        Clasifica las cartas de empleado por tipo y colócalas siguiendo sus rutas de formación; después coloca junto a
+        ellas las cartas de hito. Así se ve de un vistazo en qué puede convertirse cada carta y qué montones se están
+        agotando.
+    top-positions-2:
+      title: Cartas de empleado limitadas
+      text: >
+        Por cada carta de empleado marcada con **1×** (puestos de dirección), conserva **1 copia** y devuelve las demás
+        a la caja. Devuelve a la caja las losetas de valla **n.º 12, 15 y 16**.
+    top-positions-3:
+      title: Cartas de empleado limitadas
+      text: >
+        Por cada carta de empleado marcada con **1×** (puestos de dirección), conserva **1 copia** y devuelve las demás
+        a la caja. Devuelve a la caja las losetas de valla **n.º 15 y 16**.
+    top-positions-4:
+      title: Cartas de empleado limitadas
+      text: >
+        Por cada carta de empleado marcada con **1×** (puestos de dirección), conserva **2 copias** y devuelve las
+        demás a la caja. Devuelve a la caja la loseta de valla **n.º 16**.
+    top-positions-5:
+      title: Cartas de empleado limitadas
+      text: Por cada carta de empleado marcada con **1×** (puestos de dirección), conserva **3 copias**. Se usan todas las vallas.
+    map-2:
+      title: Mapa (3×3)
+      text: Roba **9** losetas de mapa al azar, gira cada una al azar y móntalas formando una cuadrícula de 3×3.
+    map-3:
+      title: Mapa (3×4)
+      text: Roba **12** losetas de mapa al azar, gira cada una al azar y móntalas formando una cuadrícula de 3×4.
+    map-4:
+      title: Mapa (4×4)
+      text: Roba **16** losetas de mapa al azar, gira cada una al azar y móntalas formando una cuadrícula de 4×4.
+    map-5:
+      title: Mapa (5×4)
+      text: Roba **20** losetas de mapa al azar, gira cada una al azar y móntalas formando una cuadrícula de 5×4.
+    map-6:
+      title: Mapa (4×6)
+      text: >
+        Con 6 jugadores son obligatorias las losetas de *Nuevos distritos*: mézclalas, roba **24** losetas de mapa al
+        azar, gira cada una al azar y móntalas formando una cuadrícula de 4×6.
+    supply:
+      title: Reserva general
+      text: >
+        Pon al alcance de todos las losetas de marketing, las fichas numeradas de ocupado, las losetas de casa y de
+        jardín y las piezas de madera de comida y bebida (hamburguesas, pizzas, refrescos, cervezas, limonadas).
+    expansion-supply:
+      title: Piezas de la expansión
+      text: >
+        Añade las piezas de madera de la expansión a la reserva. Una pieza de madera **grande** vale **5** unidades de
+        ese artículo. Por cada módulo en juego, sustituye las cartas de empleado por las reimpresas cuyas rutas de
+        carrera usa.
+    sixth-chain:
+      title: Sexta cadena
+      text: Con 6 jugadores, usa la sexta cadena de restaurantes de la expansión y su track de orden del turno para 6 jugadores.
+    bank:
+      title: Banco
+      text: >
+        Pon **50 $ por jugador** en el banco, en billetes pequeños. Los jugadores empiezan **sin dinero**: el dinero
+        solo se obtiene vendiendo comida y bebidas.
+    chains:
+      title: Cadenas de restaurantes
+      text: >
+        Cada jugador elige una cadena de restaurantes y toma su **carta de CEO**, sus **3 restaurantes**, sus **3
+        cartas de reserva del banco** y su marcador de orden del turno. La carta de CEO es tu mano inicial: en la
+        primera ronda solo juegas a tu CEO.
+    turn-order:
+      title: Orden del turno inicial
+      text: Mezcla los marcadores de orden del turno y colócalos en el track de orden del turno en el orden en que salgan.
+    first-restaurants:
+      title: Primeros restaurantes
+      text: >
+        Empezando por el **último** jugador en el orden del turno y retrocediendo, cada jugador coloca un restaurante
+        (con la cara WELCOME hacia arriba) o pasa. Los jugadores que pasaron colocan después el suyo en el orden del
+        turno. Un restaurante cubre 4 casillas vacías (sin carretera, casa, bebida ni otro restaurante), su entrada
+        debe tocar una carretera y no puede haber dos entradas en la misma loseta de mapa.
+    reserve-cards:
+      title: Carta de reserva del banco
+      text: >
+        Cada jugador elige en secreto **una** de sus 3 cartas de reserva y la deja boca abajo junto al banco; las otras
+        dos vuelven a la caja sin mirarlas. Rellenarán el banco y fijarán el tamaño del CEO en la primera quiebra del
+        banco.
+score:
+  categories:
+    cash:
+      label: Dinero
+      hint: "Todo el dinero que tienes al final de la partida (incluidos los pagarés anotados en la última hora de la cena)."
+  tiebreakRule: >
+    Entre los jugadores empatados, gana el que esté **antes en el orden del turno** (en la última ronda).
+play:
+  turn:
+    restructuring:
+      title: 1. Reestructuración
+      text: >
+        Todos a la vez y en secreto: construid vuestra pirámide de empresa. El CEO está arriba, con tantas cartas debajo
+        como huecos tenga (3 al principio); los gerentes toman empleados normales en sus propios huecos. Las cartas
+        que no uséis van **a la playa**. Revelad a la vez. Si hay demasiadas cartas en una estructura: todo salvo el
+        CEO va a la playa.
+    order-of-business:
+      title: 2. Orden de negocios
+      text: >
+        El jugador con más **huecos libres** (huecos vacíos en el CEO y los gerentes) elige primero un puesto en el
+        orden del turno, y así sucesivamente. Empates: elige primero quien estuviera antes en el orden del turno.
+    working:
+      title: 3. Trabajo de 9 a 5
+      text: >
+        Por orden del turno, cada jugador usa a todos sus empleados que trabajan, en este orden fijo:
+        **reclutar** → **formar** → **iniciar campañas de marketing** → **conseguir comida y bebidas** → **colocar
+        casas y jardines** → **colocar o mover restaurantes**. Los gerentes de precios, de descuentos y de lujos, el
+        CFO, los reclutadores y las camareras son obligatorios; los demás empleados son opcionales.
+    dinnertime:
+      title: 4. Hora de la cena
+      text: >
+        Las casas con demanda salen a comer, empezando por el número de casa más bajo. Cada una elige la cadena que
+        pueda servir todo su pedido al **precio unitario + distancia** más bajo; los empates los gana quien tenga más
+        camareras y, después, quien esté antes en el orden del turno. Luego cada camarera gana 3 $ y el CFO añade un
+        50 %. Si el banco quiebra, consulta *Quiebra del banco*.
+    payday:
+      title: 5. Día de pago
+      text: >
+        Despide a quien quieras (no a los publicistas ocupados) y paga después **5 $ por empleado con icono de
+        salario**, esté en tu estructura o en la playa, menos tus descuentos.
+    marketing:
+      title: 6. Campañas de marketing
+      text: >
+        Las campañas colocan demanda en las casas, empezando por el número de campaña más bajo (máx. 3 fichas por
+        casa, 5 con jardín). Después cada campaña pierde una pieza publicitaria; una campaña vacía termina y libera a
+        su publicista.
+    cleanup:
+      title: 7. Limpieza
+      text: >
+        Tira la comida y las bebidas sin vender (salvo que tengas un congelador), recupera todas tus cartas, da la
+        vuelta a los restaurantes COMING SOON para mostrar WELCOME y retira las copias restantes de cada hito
+        reclamado en esta ronda.
+  actions:
+    bank-break:
+      title: Quiebra del banco
+      tag: Banco
+      text: >
+        **Primera quiebra**: revela las cartas de reserva y añade su dinero al banco. El número de huecos de CEO que
+        más se repita (empate: el mayor) pasa a ser el tamaño de todos los CEO a partir de la ronda siguiente.
+        **Segunda quiebra**: termina de pagar la hora de la cena (con pagarés), omite el día de pago: la partida
+        termina y gana el jugador más rico.
+    unit-price:
+      title: Precio unitario
+      tag: Hora de la cena
+      text: >
+        10 $, −1 $ por gerente de precios, −3 $ por gerente de descuentos, +10 $ por gerente de lujos, −1 $ con el
+        hito *bajar precios*. Una casa con jardín paga el **doble del precio unitario**; las bonificaciones de los
+        hitos de marketing (+5 $) se suman después y nunca se duplican.
+    milestones:
+      title: Hitos
+      tag: Regla
+      text: >
+        Se reclaman en el momento en que cumples la condición, con efecto obligatorio e inmediato. Varios jugadores
+        pueden reclamar el mismo hito en la misma ronda; en la limpieza se retiran las copias restantes.

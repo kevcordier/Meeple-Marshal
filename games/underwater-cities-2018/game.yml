@@ -1,0 +1,24 @@
+name: Underwater Cities
+lang: en
+bggId: 247763
+players: { min: 1, max: 4 }
+duration: { min: 80, max: 150 }
+age: 12
+solo: true
+complexity: hard
+melodiceUrl: null
+description: >
+  Build a network of domed cities, tunnels, farms, desalination plants and laboratories on the ocean floor.
+  Each turn you claim an action slot and play a card: match their colours to get both effects. Feed your
+  cities at each production and score the best-connected undersea network after ten rounds.
+  Designed by Vladimír Suchý, published by Delicious Games in 2018.
+released: 2018
+designers: [Vladimír Suchý]
+artists: [Milan Vavroň, Uildrim]
+publishers: [Delicious Games]
+tags: [worker-placement, card-game, hand-management, engine-building, resource-management, route-building, sci-fi, solo, strategy]
+relations: []
+expansions:
+  - { slug: underwater-cities-new-discoveries-2019, name: "Underwater Cities: New Discoveries", bggId: 276104 }
+  - { slug: underwater-cities-mini-expansion-2023, name: "Underwater Cities: Mini-expansion", bggId: 392844 }
+  - { slug: underwater-cities-data-era-2025, name: "Underwater Cities: Data Era", bggId: 440715 }

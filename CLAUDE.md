@@ -56,6 +56,23 @@ with the output — never "it should work".
 - **Public content**: do not copy copyrighted rulebook text; rephrase and summarize.
 - Ask before any irreversible action (deletion, data migration, push, publishing).
 
+## Branches and commits
+
+- **Never commit directly to `main`**: work on a branch, merged through a pull request
+  (only exception: the `chore(release)` commit made by the `release` skill).
+- **Branch name**: `<type>/<short-kebab-description>`, or `<type>/<scope>/<short-kebab-description>`
+  when a scope helps (e.g. `feat/favorites-library`, `fix/rules-index-memory`, `chore/game/add-terraforming-mars`).
+- **Commit message**: [Conventional Commits](https://www.conventionalcommits.org/) —
+  `<type>(<scope>): <imperative summary>`, lowercase, no final period, summary ≤ 72 chars
+  (e.g. `feat(setup): add solo setup variant`, `fix(perf): read less data for large libraries`).
+  Body optional, explains the why. Breaking change: `<type>(<scope>)!:` plus a `BREAKING CHANGE:` footer.
+- **Types**: `feat` (new feature), `fix` (bug fix), `perf`, `refactor`, `test`, `docs`, `style`, `build`, `ci`,
+  `chore` (tooling, game content: `chore(game)`, releases: `chore(release)` via the `release` skill).
+- **Scope**: the domain or area touched (`setup`, `rules`, `library`, `game`, `a11y`…), one word, kebab-case.
+- One logical change per commit; the commit must build and pass tests.
+- Commit messages are checked by commitlint (`commitlint.config.js`) in the `.githooks/commit-msg` hook,
+  enabled by `pnpm install`.
+
 ## Project memory (registers)
 
 Keep the registers in [.claude/memory/](.claude/memory/) up to date:

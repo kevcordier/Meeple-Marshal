@@ -22,6 +22,8 @@ export interface Expansion {
   year?: number;
   /** BGG thumbnail of the expansion */
   thumbnail?: string;
+  /** Player counts it allows (game.yml): widens the game's `players` when selected, see `playerRange` */
+  players?: Range;
 }
 
 /**

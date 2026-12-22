@@ -1,0 +1,6 @@
+categories:
+  - { id: cash, label: Cash, hint: "All the money you hold at the end of the game (IOUs written at the last dinnertime included)." }
+tiebreakers: []
+tiebreakRule: >
+  Among the tied players, the one **earlier in turn order** (in the last round) wins.
+lowestWins: false

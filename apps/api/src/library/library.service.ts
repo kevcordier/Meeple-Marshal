@@ -241,7 +241,11 @@ export function toGameSummary(r: GameRecord, files: LoadedGame | undefined, loca
     bggUrl: r.bggId ? bggUrl(r.bggId) : undefined,
     bggRank: r.rank,
     complexity: r.weight,
-    expansions: c.expansions.map((e) => toExpansion(e, locale)),
+    // Their player counts come from the game folder (not stored on the expansion rows)
+    expansions: c.expansions.map((e) => {
+      const players = f?.expansions.find((x) => x.id === e.slug)?.players;
+      return { ...toExpansion(e, locale), ...(players && { players }) };
+    }),
     hasTheme: f?.hasTheme ?? false,
     thumbnail: r.thumbnail,
     released: c.released,

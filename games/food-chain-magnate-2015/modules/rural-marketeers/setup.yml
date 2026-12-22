@@ -1,0 +1,6 @@
+steps:
+  - id: rural-pieces
+    title: "Rural area"
+    text: >
+      Place the **rural area** tile beside the map. Put the **4 giant billboards** and **3 freeway offramps** in the supply, and add the **rural marketeer** cards and their milestone.
+    after: supply

@@ -1,0 +1,6 @@
+steps:
+  - id: new-tiles
+    title: "New map tiles"
+    text: >
+      Shuffle the **5 new map tiles** into the map tile stack before building the map. With *Lobbyists*, also add the tile with two parks.
+    after: cards

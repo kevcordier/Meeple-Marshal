@@ -1,0 +1,8 @@
+steps:
+  new-milestones-setup:
+    title: "Nuevos hitos"
+    text: >
+      Devuelve los hitos base a la caja y usa el nuevo conjunto en su lugar. Deja fuera los hitos *Kétchup*, *primer
+      café*, *primer publicista rural* y *primer lobista* salvo que su módulo esté en juego. Pon un marcador de
+      **retirar tras el turno 2** en los montones *primer publicista usado*, *primer entrenador usado* y *primera
+      chica de reclutamiento usada*. Usa las losetas de avión doble.

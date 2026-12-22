@@ -1,0 +1,56 @@
+rounds: 10
+rotateFirstPlayer: false   # play order follows the Federation track each round
+
+turn:
+  - id: turn
+    title: Your turn (3 per round)
+    text: >
+      Discard down to 3 cards. Place one action tile on a free action slot and play 1 card. Same colour as the
+      slot: do the slot action **and** the card effect, in either order, one fully before the other. Different
+      colour: only the slot action, the card is discarded. Then draw 1 card from the current era deck.
+  - id: end-of-round
+    title: End of the round
+    text: >
+      Take back the action tiles (and the action-cloning tile). New play order: furthest ahead on the Federation
+      track first (top of a stack first); then move the Federation markers back below space 4 and advance the era
+      marker.
+  - id: solo-blockers
+    title: Solo blockers
+    text: >
+      At the end of the round, move the 3 neutral tiles one slot clockwise. If you did not advance on the Federation
+      track this round, place a fourth one for the next round: reveal the top era card, add its digits and count that
+      many slots clockwise from the first green slot (next free slot if taken).
+    when: { players: { max: 1 } }
+  - id: production
+    title: Production (after rounds 4, 7 and 10)
+    text: >
+      Everything connected produces: tunnels next to a city, farms, desalination plants, laboratories, symbiotic
+      cities (2 points), blue metropolises and production cards. Upgraded buildings produce more and give a bonus
+      per pair of the same type in one city.
+  - id: data-production
+    title: Data production
+    text: >
+      Data centres produce data discs, the Data assistant gives half a disc, and each blue dome scores as many points
+      as your complete sets of farm, desalination plant, laboratory and data centre.
+    when: { expansion: underwater-cities-data-era-2025 }
+  - id: feeding
+    title: Feed your cities
+    text: Each connected city eats 1 kelp. Pay 1 biomatter for each unfed city; lose 3 points for each one still unfed.
+  - id: end-of-era
+    title: End of the era
+    text: >
+      Turn your action cards upright. Remove the old era deck and its discard pile; shuffle the next era deck, draw
+      3 cards and keep 3 of your hand. (After era III, go to final scoring.)
+
+actions:
+  - { id: always-available, title: Always-available slot, tag: Any time, text: "Gain 2 cards and 2 credits. Never occupied, can be used again; the card you play has no effect." }
+  - { id: action-cloning, title: Action-cloning tile, tag: 4 players, text: "Once per round: pay 1 credit to put your action tile on a slot another player occupies.", when: { players: { min: 4 } } }
+  - { id: build-city, title: Build a city, text: "On an empty city site next to an existing city. White dome - 2 steelplast, 1 kelp, 1 credit. Purple dome - 1 steelplast, 1 kelp, 1 biomatter, 2 credits." }
+  - { id: build-tunnel, title: Build a tunnel, text: "1 steelplast + 1 credit. It must link to your starting city through tunnels and cities." }
+  - { id: build-building, title: Build a building, text: "Farm 1 kelp, desalination plant 1 credit, laboratory 1 steelplast, next to an existing or legal city site." }
+  - { id: upgrade, title: Upgrade a structure, text: "Pay 1 science to upgrade a tunnel or building (flip the tunnel, stack a second token)." }
+  - { id: action-card, title: Use an action card, text: "Only through a slot or effect showing the action-card symbol; each action card once per era (turn it sideways)." }
+  - { id: special-card, title: Take a Special card, text: "One face-up 3-credit card, or the top 1–2 credit card, or bury the top card and keep 1 of the next 3. Pay its credit cost when you play it on a matching slot." }
+  - { id: federation, title: Advance on the Federation track, text: "Gain each bonus you pass; on space 1, each further step is 1 point. Sets next round's play order." }
+  - { id: biomatter, title: Biomatter, tag: Rule, text: "Biomatter can replace any kelp or steelplast in a build cost (not in surcharges)." }
+  - { id: data-extra, title: Data disc extra action, tag: Data Era, text: "Once per turn, one of - ½ disc to draw 2 more cards, swap a resource, or build on an expansion site; or play an extra card without slot action for 1½ / 1 / ½ disc (green / red / yellow).", when: { expansion: underwater-cities-data-era-2025 } }

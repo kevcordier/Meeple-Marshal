@@ -1,0 +1,24 @@
+name: "Pax Pamir: Second Edition"
+lang: en
+bggId: 256960
+players: { min: 1, max: 5 }
+duration: { min: 45, max: 120 }
+age: 13
+solo: true
+complexity: hard
+melodiceUrl: null
+website: https://wehrlegig.com/products/pax-pamir-second-edition
+description: >
+  Afghanistan, 19th century: as local leaders, the players back the British, Russian or Afghan
+  coalition, buy and play court cards to build networks of spies, tribes, roads and armies, and
+  shift their loyalty when a coalition falters. Dominance checks reward the strongest coalition's
+  most loyal supporters. Solo or with two players against the Wakhan automated opponent.
+  Designed by Cole Wehrle, published by Wehrlegig Games (2019).
+released: 2019
+designers: [Cole Wehrle]
+artists: [Cole Wehrle]
+publishers: [Wehrlegig Games]
+tags: [strategy, historical, area-control, hand-management, negotiation, economic, card-game, solo]
+relations:
+  - { type: reimplementation, bggId: 155255 }
+expansions: []

@@ -1,0 +1,6 @@
+steps:
+  - id: gourmet-pieces
+    title: "Gourmet food critics"
+    text: >
+      Add the **gourmet food critic** cards and put the 4 **gourmet guide** tiles in the supply.
+    after: supply

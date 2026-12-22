@@ -1,0 +1,10 @@
+categories:
+  - { id: victory-points, label: Victory points, hint: "Your position on the victory point track. Points are only scored at Dominance Checks." }
+  - { id: military-stars, label: Military stars in court (tiebreaker), multiplier: 0, hint: "Tiebreaker only, no points: red (military) stars on the cards in your court" }
+  - { id: rupees, label: Rupees left (tiebreaker), multiplier: 0, hint: "Tiebreaker only, no points: rupees you hold" }
+tiebreakers: [military-stars, rupees]
+tiebreakRule: >
+  Among the tied players, the one with the most **military stars** in their court wins. If still tied, the player
+  with the most **rupees** wins. If they are still tied, the rulebook jokingly suggests settling it over a shared
+  meal.
+lowestWins: false
