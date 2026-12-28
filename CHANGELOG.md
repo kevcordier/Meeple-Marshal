@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.10.0 - 2026-12-28
+
+### Features
+- Expansions can raise the number of players a game supports.
+
+### Fixes
+- Negative scores can be entered from a phone keyboard (score sheet and round tracker).
+
+### Games
+- Added On Mars.
+- Added Age of Innovation.
+- Added Food Chain Magnate, with its expansion.
+- Added Underwater Cities, with its expansions.
+- Added Cthulhu: Death May Die, with its expansions.
+- Added Pax Pamir: Second Edition.
+
 ## v0.9.3 - 2026-12-10
 
 ### Fixes
