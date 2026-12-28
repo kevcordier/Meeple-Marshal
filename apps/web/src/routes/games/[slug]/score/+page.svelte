@@ -133,7 +133,7 @@
 						</th>
 						{#each players as player, i (i)}
 							<td>
-								<input type="number" inputmode="numeric" bind:value={player.values[cat.id]} aria-label="{cat.label}, {player.name}" />
+								<input type="number" bind:value={player.values[cat.id]} aria-label="{cat.label}, {player.name}" />
 								{#if cat.multiplier || cat.table}
 									<span class="muted">= {scoreOf(player.name)?.breakdown[cat.id] ?? 0}</span>
 								{/if}
