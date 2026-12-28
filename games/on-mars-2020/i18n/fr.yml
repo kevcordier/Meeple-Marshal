@@ -1,0 +1,230 @@
+name: On Mars
+description: >
+  Bâtissez la première colonie permanente sur Mars. Faites la navette entre la station orbitale et la surface
+  de la planète, construisez et améliorez des bâtiments, développez des technologies, recrutez des
+  Scientifiques et accomplissez des Missions à mesure que la Colonie monte de niveau. Un jeu de Vital Lacerda,
+  publié par Eagle-Gryphon Games en 2020.
+setup:
+  pools:
+    modes:
+      short: { name: "Partie courte (2 Missions courtes + 1 longue)" }
+      long: { name: "Partie longue (1 Mission courte + 2 longues)" }
+      first-colonists: { name: "Première partie : variante Premiers Colons" }
+  steps:
+    mode:
+      title: Durée de la partie
+      text: >
+        Choisissez comment les Missions sont piochées. La variante Premiers Colons est recommandée pour une
+        première partie : elle utilise des Missions fixes et donne des tâches de départ à chaque joueur.
+    discovery:
+      title: Tuiles Découverte
+      text: Mélangez les tuiles Découverte en une pile face cachée et révélez-en 2 sur la case Exploration.
+    warehouse-small:
+      title: Entrepôt
+      text: Placez 2 Cristaux, 2 Batteries, 2 Eau, 2 Plantes et 2 Oxygène dans l'Entrepôt.
+    warehouse:
+      title: Entrepôt
+      text: Placez 3 Cristaux, 3 Batteries, 3 Eau, 3 Plantes et 3 Oxygène dans l'Entrepôt.
+    tech-small:
+      title: Tuiles Technologie
+      text: >
+        Mettez de côté les 4 tuiles Technologie d'Abri. Séparez les 16 autres tuiles Technologie en leurs
+        2 séries de 8 (selon la couleur de leur dos). Mélangez une série et remplissez-en la grille Technologie,
+        face visible. Rangez l'autre série dans la boîte : la grille Technologie n'est jamais réapprovisionnée
+        dans cette partie.
+    tech:
+      title: Tuiles Technologie
+      text: >
+        Mettez de côté les 4 tuiles Technologie d'Abri. Séparez les 16 autres tuiles Technologie en leurs
+        2 séries de 8 (selon la couleur de leur dos). Mélangez une série et remplissez-en la grille Technologie,
+        face visible. Mélangez l'autre série et placez-la en 2 piles face cachée à côté de la grille, pour les
+        réapprovisionnements.
+    blueprints:
+      title: Plans
+      text: >
+        Mélangez séparément les Plans de niveau 1 et de niveau 3, puis posez la pioche de niveau 1 sur celle de
+        niveau 3. Révélez les 6 premières cartes pour former la rangée de Plans.
+    scientists:
+      title: Scientifiques et Contrats terrestres
+      text: >
+        Sur le plateau des Scientifiques, placez les 6 Scientifiques dans cet ordre : Géologue, Ingénieur R&D,
+        Hydrologue, Biochimiste, Géochimiste, Ingénieur système, chacun avec son marqueur. Posez le paquet de
+        Contrats terrestres face cachée sur le plateau, sans le mélanger.
+    buildings:
+      title: Bâtiments de départ
+      text: >
+        Placez la Mine de départ (S au dos) sur l'hexagone central, et les 4 autres bâtiments de départ au
+        hasard sur les hexagones indiqués, tous dans la même orientation. Installez la réserve de bâtiments,
+        puis triez les autres bâtiments par type en piles mélangées face cachée.
+    research:
+      title: Tuiles Recherche
+      text: Placez les tuiles Recherche sur leurs hexagones indiqués, chaque type (couleur et lettre) regroupé dans un coin de la carte.
+    missions-short:
+      title: Missions
+      text: >
+        Mélangez séparément les paquets de Missions courtes et longues. Piochez 2 Missions courtes et 1 longue
+        et placez-les sur les emplacements A, B et C. Placez chaque marqueur Mission à côté de l'action de sa
+        Mission.
+    missions-long:
+      title: Missions
+      text: >
+        Mélangez séparément les paquets de Missions courtes et longues. Piochez 1 Mission courte et 2 longues
+        et placez-les sur les emplacements A, B et C. Placez chaque marqueur Mission à côté de l'action de sa
+        Mission.
+    missions-first:
+      title: Missions
+      text: >
+        Utilisez ces 3 Missions : Plans, Scientifiques et tuiles Recherche. Placez leurs marqueurs Mission à
+        côté des actions Obtenir un Plan, Recruter un Scientifique et Centre de contrôle.
+    mission-trackers:
+      title: Suivi des Missions
+      text: >
+        Placez un cube de suivi sur chaque Mission, sur la valeur correspondant au nombre de joueurs (solo : la
+        valeur à 2 joueurs). Placez le marqueur Missions restantes sur 3.
+    colony:
+      title: Niveau de la Colonie et SSV
+      text: >
+        Placez le marqueur Niveau de la Colonie sur la 2e rangée (niveau 1) et les 4 marqueurs de la piste SSV
+        sur la rangée du bas. Mélangez les 8 tuiles Récompense SSV et placez-en 4 au hasard face visible
+        au-dessus des colonnes SSV ; rangez les autres. Formez une réserve générale de Cristaux et de
+        Ressources.
+    players:
+      title: Plateaux joueur
+      text: >
+        Chaque joueur prend un plateau joueur à sa couleur, met son marqueur Joueur de côté et son marqueur PO
+        sur 0. Placez 1 de chaque Ressource dans le Stockage et 1 Cristal dans le Dépôt. Placez votre tuile
+        Technologie d'Abri sur l'emplacement central de la colonne 2 du Laboratoire, vos 5 Vaisseaux sur les
+        5 cases supérieures du Dépôt et un cube Progression sous chaque Ressource. Placez 3 Colons dans vos
+        Quartiers d'habitation (les 9 autres, votre Rover, 3 Robots et 8 marqueurs Bâtiment avancé restent de
+        côté).
+    shelters:
+      title: Abris de départ
+      text: >
+        Chaque joueur place 1 Abri sur la carte, sur la position de départ indiquée pour le nombre de joueurs
+        (solo : la disposition à 2 joueurs), avec 1 Robot dessus. Les 4 autres Abris vont sur le plateau joueur.
+    private-goals:
+      title: Objectifs privés
+      text: >
+        Mélangez les cartes Objectif privé et distribuez-en 3 face cachée à chaque joueur, à garder secrètes.
+        Rangez les autres dans la boîte. Un seul Objectif privé peut être accompli par partie.
+    first-colonist-cards:
+      title: Cartes Premier Colon
+      text: >
+        Distribuez à chaque joueur 1 carte Premier Colon « A » au hasard, à garder secrète, et rangez les autres
+        cartes « A ». Mélangez les cartes « B » en une pioche face cachée.
+    lacerda:
+      title: Lacerda
+      text: >
+        Préparez un second plateau joueur pour Lacerda, votre rival, comme pour une partie à 2 joueurs, mais il
+        ne reçoit pas d'Objectifs privés et son Robot va sur l'icône Mine de sa zone de Progression au lieu de
+        son Abri. Mélangez les 12 cartes solo en une pioche face cachée.
+    turn-order-solo:
+      title: Positions de départ
+      text: >
+        Piochez une tuile Premier Colon au hasard : c'est la case d'Ordre du tour de départ de Lacerda.
+        Choisissez ensuite la vôtre (ou piochez-en une) et prenez son bénéfice. Placez la Navette sur la case de
+        Voyage rouge du côté de Lacerda.
+    turn-order-first:
+      title: Positions de départ
+      text: >
+        Distribuez à chaque joueur une tuile Premier Colon au hasard : c'est sa case d'Ordre du tour de départ ;
+        prenez son bénéfice. Le joueur sur la case au numéro le plus élevé place la Navette sur la case de
+        Voyage rouge « 1 », du côté de son choix.
+    turn-order:
+      title: Positions de départ
+      text: >
+        Le premier joueur est celui qui a vu Seul sur Mars le plus souvent. En sens horaire à partir de lui,
+        chaque joueur place son marqueur sur une case d'Ordre du tour libre (1–4 Orbite, 5–8 Colonie) et peut
+        prendre son bénéfice. Le joueur sur la case au numéro le plus élevé place ensuite la Navette sur la case
+        de Voyage rouge « 1 », du côté de son choix.
+score:
+  categories:
+    track: { label: Piste des PO, hint: Points marqués pendant la partie (marqueur PO). }
+    progress: { label: Zone de Progression, hint: "Nombre de cubes Progression dans votre zone de Progression (0–5)." }
+    ships: { label: Vaisseaux au Hangar, hint: "Nombre de Vaisseaux dans votre Hangar (3 PO chacun)." }
+    colonists:
+      label: Colons
+      hint: >
+        Rangée occupée la plus haute de vos Quartiers d'habitation (0–5), après avoir rapatrié les Colons des
+        emplacements d'action de votre côté et de votre Zone de travail, remplis à partir du bas.
+    tech: { label: Tuiles Technologie, hint: "Par tuile de votre Laboratoire, selon la colonne : 1 / 2 / 3 / 4 / 5 / 9 PO." }
+    blueprints: { label: Plans, hint: "Construit : +3 (niveau 1) / +5 (niveau 3). Non construit : −3 / −5." }
+    scientists: { label: Scientifiques, hint: "3 PO par Bâtiment avancé du type que marque chacun de vos Scientifiques, quel qu'en soit le propriétaire." }
+    contracts: { label: Contrats terrestres, hint: "Accompli : +9 (Livraison) / +12 (Amélioration). Échoué : −4 / −6." }
+  tiebreakRule: >
+    En cas d'égalité, le joueur avec le plus de Cristaux l'emporte. Si l'égalité persiste : le plus de Bâtiments
+    avancés, puis le plus de cubes dans la zone de Progression. Sinon, la victoire est partagée.
+play:
+  turn:
+    colonization:
+      title: Phase de Colonisation
+      text: >
+        Dans l'Ordre du tour (cases 1 à 8), chaque joueur effectue 1 action principale de son côté (Orbite ou
+        Colonie), plus au maximum 1 action exécutive avant ou après. Au début de votre tour, déplacez dans votre
+        Dépôt les Cristaux situés en dessous.
+    lacerda:
+      title: Tour de Lacerda
+      text: >
+        Révélez une carte solo : Lacerda effectue l'action numérotée de son côté. À partir du 2e passage de la
+        pioche, faites aussi descendre le cube de suivi de la Mission indiquée par la carte.
+    end-of-turn:
+      title: Fin d'un tour
+      text: >
+        Les propriétaires d'une tuile Technologie empruntée la développent gratuitement (en rendant l'Oxygène)
+        ou gardent l'Oxygène. Remplissez un emplacement de Scientifique vide avec un Contrat. Ensuite, si les
+        4 marqueurs SSV ont atteint la rangée du niveau de la Colonie, la Colonie monte de niveau.
+    shuttle:
+      title: Phase Navette
+      text: >
+        Avancez la Navette de 1 case vers le milieu ; depuis la dernière case rouge, elle voyage à la place vers
+        l'autre côté. Dans l'ordre du tour, chaque joueur peut voyager : gratuitement s'il profite du voyage de
+        la Navette, sinon en rangeant 1 Vaisseau du Hangar dans la boîte.
+    travel-colony:
+      title: Voyage vers la Colonie
+      text: >
+        Placez une tuile Découverte à exactement 3 hexagones de votre Rover, récupérez vos Colons des
+        emplacements côté Colonie et de votre Zone de travail, puis choisissez une case d'Ordre du tour libre
+        côté Colonie et prenez son bénéfice.
+    travel-orbit:
+      title: Voyage vers l'Orbite
+      text: >
+        Produisez (1 Ressource par Bâtiment avancé que vous possédez, 1 Minéral par Colon sur une Mine),
+        récupérez vos Colons des emplacements côté Orbite et de votre Zone de travail, puis choisissez une case
+        d'Ordre du tour libre côté Orbite et prenez son bénéfice.
+    end:
+      title: Fin de la partie
+      text: >
+        Quand le marqueur Missions restantes atteint le bout (ou que la Colonie atteint le niveau 5), terminez
+        la manche, puis jouez 1 manche de plus sans phase Navette.
+  actions:
+    landing-pod: { title: Module d'atterrissage, tag: Orbite, text: "Voyagez immédiatement vers la Colonie (sans tuile Découverte)." }
+    obtain-blueprint: { title: Obtenir un Plan, tag: Orbite, text: "Prenez un Plan, gagnez son élément, posez dessus un marqueur Bâtiment avancé. Renfort : +1 Plan." }
+    learn-technology: { title: Acquérir une Technologie, tag: Orbite, text: "Prenez une tuile Technologie dans la colonne 1 du Laboratoire (rangée du bas gratuite, milieu 1 Batterie, haut 1 Batterie + 1 Ressource). Renfort : +1 tuile." }
+    research-development: { title: Recherche et développement, tag: Orbite, text: "Développez de 2 pas (une tuile deux fois ou deux tuiles une fois). Renfort : +1 pas." }
+    resupply: { title: Ravitaillement, tag: Orbite, text: "Prenez 1 élément de l'Entrepôt. Renfort : +1 élément." }
+    control-center: { title: Centre de contrôle, tag: Colonie, text: "2 déplacements de Robot et 2 déplacements de Rover, +1 déplacement par Cristal dépensé." }
+    construct: { title: Construire un bâtiment, tag: Colonie, text: "Payez le coût, construisez dans la zone d'un Robot (isolé à 2 hexagones du même type, ou connecté avec le bon niveau de Technologie), gagnez des Ressources égales à la taille du Complexe." }
+    upgrade: { title: Améliorer un bâtiment, tag: Colonie, text: "Payez 1 Minéral et déplacez un marqueur Bâtiment avancé d'un Plan sur un bâtiment correspondant dans la zone d'un Robot." }
+    welcome-ship: { title: Accueillir un Vaisseau, tag: Colonie, text: "Payez 1 Plante + 1 Eau, déplacez un Vaisseau au Hangar, gagnez 1 Colon + 1 Robot ou 2 Colons. Renfort : +1 Vaisseau." }
+    hire-scientist: { title: Recruter un Scientifique ou prendre un Contrat, tag: Colonie, text: Payez le coût et prenez la carte. }
+    executive: { title: Action exécutive, tag: Exécutive, text: "Une fois par tour, une rangée du Dépôt qui n'est plus couverte par un Vaisseau : payez ses Cristaux (2–4) pour son effet." }
+automa:
+  name: Lacerda
+  intro: >
+    À chaque tour de Lacerda, piochez une carte : il effectue l'action correspondant au numéro, du côté où se
+    trouve son marqueur. Quand la pioche est vide, remélangez-la. À partir du 2e passage de la pioche, il fait
+    aussi descendre d'une case le cube de suivi de la Mission indiquée (et gagne ses Cristaux). La dernière
+    carte piochée détermine s'il voyage lors de la phase Navette.
+  cards:
+    card-01: { title: "Action 2 · Mission A", text: "**Orbite :** Acquérir une Technologie. **Colonie :** Améliorer un bâtiment.\n\n**Mission A** (à partir du 2e passage). Voyage avec la Navette." }
+    card-02: { title: "Action 2 · Mission A · Pas de voyage", text: "**Orbite :** Acquérir une Technologie. **Colonie :** Améliorer un bâtiment.\n\n**Mission A** (à partir du 2e passage). **Ne voyage pas** cette manche." }
+    card-03: { title: "Action 1 · Mission A", text: "**Orbite :** Obtenir un Plan. **Colonie :** Construire un bâtiment.\n\n**Mission A** (à partir du 2e passage). Voyage avec la Navette." }
+    card-04: { title: "Action 3 · Mission A", text: "**Orbite :** Recherche et développement. **Colonie :** Recruter un Scientifique (ou prendre un Contrat terrestre une fois qu'il en a 2).\n\n**Mission A** (à partir du 2e passage). Voyage avec la Navette." }
+    card-05: { title: "Action 1 · Mission B", text: "**Orbite :** Obtenir un Plan. **Colonie :** Construire un bâtiment.\n\n**Mission B** (à partir du 2e passage). Voyage avec la Navette." }
+    card-06: { title: "Action 3 · Mission B · Pas de voyage", text: "**Orbite :** Recherche et développement. **Colonie :** Recruter un Scientifique (ou prendre un Contrat terrestre une fois qu'il en a 2).\n\n**Mission B** (à partir du 2e passage). **Ne voyage pas** cette manche." }
+    card-07: { title: "Action 1 · Mission B", text: "**Orbite :** Obtenir un Plan. **Colonie :** Construire un bâtiment.\n\n**Mission B** (à partir du 2e passage). Voyage avec la Navette." }
+    card-08: { title: "Action 2 · Mission B", text: "**Orbite :** Acquérir une Technologie. **Colonie :** Améliorer un bâtiment.\n\n**Mission B** (à partir du 2e passage). Voyage avec la Navette." }
+    card-09: { title: "Action 1 · Mission C · Pas de voyage", text: "**Orbite :** Obtenir un Plan. **Colonie :** Construire un bâtiment.\n\n**Mission C** (à partir du 2e passage). **Ne voyage pas** cette manche." }
+    card-10: { title: "Action 2 · Mission C", text: "**Orbite :** Acquérir une Technologie. **Colonie :** Améliorer un bâtiment.\n\n**Mission C** (à partir du 2e passage). Voyage avec la Navette." }
+    card-11: { title: "Action 1 · Mission C", text: "**Orbite :** Obtenir un Plan. **Colonie :** Construire un bâtiment.\n\n**Mission C** (à partir du 2e passage). Voyage avec la Navette." }
+    card-12: { title: "Action 3 · Mission C", text: "**Orbite :** Recherche et développement. **Colonie :** Recruter un Scientifique (ou prendre un Contrat terrestre une fois qu'il en a 2).\n\n**Mission C** (à partir du 2e passage). Voyage avec la Navette." }

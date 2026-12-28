@@ -1,0 +1,160 @@
+pools:
+  modes:
+    - { id: short, name: Short game (2 Short + 1 Long Mission) }
+    - { id: long, name: Long game (1 Short + 2 Long Missions) }
+    - { id: first-colonists, name: "First game: First Colonists variant" }
+
+steps:
+  - id: mode
+    title: Game length
+    text: >
+      Pick how the Missions are drawn. The First Colonists variant is recommended for a first game:
+      it uses fixed Missions and gives each player starting tasks.
+    choose: { pool: modes, count: 1 }
+
+  - id: discovery
+    title: Discovery tiles
+    text: Shuffle the Discovery tiles into a face-down stack and reveal 2 of them onto the Exploration space.
+
+  - id: warehouse-small
+    title: Warehouse
+    text: Put 2 Crystals, 2 Batteries, 2 Water, 2 Plants and 2 Oxygen in the Warehouse.
+    when: { players: { max: 2 } }
+
+  - id: warehouse
+    title: Warehouse
+    text: Put 3 Crystals, 3 Batteries, 3 Water, 3 Plants and 3 Oxygen in the Warehouse.
+    when: { players: { min: 3 } }
+
+  - id: tech-small
+    title: Tech tiles
+    text: >
+      Set the 4 Shelter Tech tiles aside. Split the other 16 Tech tiles into their 2 sets of 8 (by the colour
+      of their back). Shuffle one set and fill the Tech Grid with it, face up. Return the other set to the box:
+      the Tech Grid is never refilled in this game.
+    when: { players: { max: 2 } }
+
+  - id: tech
+    title: Tech tiles
+    text: >
+      Set the 4 Shelter Tech tiles aside. Split the other 16 Tech tiles into their 2 sets of 8 (by the colour
+      of their back). Shuffle one set and fill the Tech Grid with it, face up. Shuffle the other set and place
+      it as 2 face-down stacks next to the grid, for the refills.
+    when: { players: { min: 3 } }
+
+  - id: blueprints
+    title: Blueprints
+    text: >
+      Shuffle the level 1 and level 3 Blueprints separately, then stack the level 1 deck on top of the level 3
+      deck. Reveal the top 6 cards to form the Blueprint display.
+
+  - id: scientists
+    title: Scientists and Earth Contracts
+    text: >
+      On the Scientists board, place the 6 Scientists in this order: Geologist, R&D Engineer, Hydrologist,
+      Biochemist, Geochemist, Systems Engineer, each with its marker. Place the Earth Contract deck face down
+      on the board, without shuffling it.
+
+  - id: buildings
+    title: Starting buildings
+    text: >
+      Place the starting Mine (S on its back) on the central hex, and the 4 other starting buildings at random
+      on the marked hexes, all in the same orientation. Set up the building display, then sort the other
+      buildings by type into shuffled face-down stacks.
+
+  - id: research
+    title: Research tiles
+    text: Place the Research tiles on their marked hexes, each type (colour and letter) grouped in one corner of the map.
+
+  - id: missions-short
+    title: Missions
+    text: >
+      Shuffle the Short and Long Mission decks separately. Draw 2 Short and 1 Long Mission and place them on
+      spaces A, B and C. Put each Mission marker next to the action of its Mission.
+    when: { picked: { mode: [short] } }
+
+  - id: missions-long
+    title: Missions
+    text: >
+      Shuffle the Short and Long Mission decks separately. Draw 1 Short and 2 Long Missions and place them on
+      spaces A, B and C. Put each Mission marker next to the action of its Mission.
+    when: { picked: { mode: [long] } }
+
+  - id: missions-first
+    title: Missions
+    text: >
+      Use these 3 Missions: Blueprints, Scientists and Research tiles. Put their Mission markers next to the
+      Obtain Blueprint, Hire a Scientist and Control Center actions.
+    when: { picked: { mode: [first-colonists] } }
+
+  - id: mission-trackers
+    title: Mission trackers
+    text: >
+      Put a Mission tracker cube on each Mission, on the value for your player count (solo: the 2-player
+      value). Put the Remaining Missions marker on 3.
+
+  - id: colony
+    title: Colony level and LSS
+    text: >
+      Put the Colony level marker on the 2nd row (Colony level 1) and the 4 LSS track markers on the bottom row.
+      Shuffle the 8 LSS Reward tiles and place 4 at random face up above the LSS columns; return the others.
+      Form a general supply of Crystals and Resources.
+
+  - id: players
+    title: Player boards
+    text: >
+      Each player takes a player board in their colour, puts their Player marker aside and their OP marker on 0.
+      Put 1 of each Resource in Storage and 1 Crystal in the Depot. Place your Shelter Tech tile on the middle
+      space of Laboratory column 2, your 5 Ships on the top 5 Depot spaces and a Progress cube under each
+      Resource. Put 3 Colonists in your Living Quarters (the other 9, your Rover, 3 Bots and 8 Advanced
+      Building markers stay aside).
+
+  - id: shelters
+    title: Starting Shelters
+    text: >
+      Each player places 1 Shelter on the map, on the starting position shown for your player count (solo:
+      the 2-player layout), with 1 Bot on it. The other 4 Shelters go on the player board.
+
+  - id: private-goals
+    title: Private Goals
+    text: >
+      Shuffle the Private Goal cards and deal 3 face down to each player, kept secret. Return the rest to the
+      box. Only one Private Goal can be completed per game.
+
+  - id: first-colonist-cards
+    title: First Colonist cards
+    text: >
+      Deal each player 1 random First Colonist card "A", kept secret, and return the other "A" cards. Shuffle
+      the "B" cards into a face-down deck.
+    when: { picked: { mode: [first-colonists] } }
+
+  - id: lacerda
+    title: Lacerda
+    text: >
+      Set up a second player board for Lacerda, your rival, as for a 2-player game, but he gets no Private
+      Goals and his Bot goes on the Mine icon of his Progress area instead of on his Shelter. Shuffle the 12
+      solo cards into a face-down deck.
+    when: { players: { max: 1 } }
+
+  - id: turn-order-solo
+    title: Starting positions
+    text: >
+      Draw a random First Colonist tile: it is Lacerda's starting Turn Order space. Then choose yours (or draw
+      one) and take its benefit. Put the Shuttle on the red Travel space on Lacerda's side.
+    when: { players: { max: 1 } }
+
+  - id: turn-order-first
+    title: Starting positions
+    text: >
+      Deal each player a random First Colonist tile: it is their starting Turn Order space; take its benefit.
+      The player on the highest-numbered space puts the Shuttle on the red Travel space "1", on the side of
+      their choice.
+    when: { players: { min: 2 }, picked: { mode: [first-colonists] } }
+
+  - id: turn-order
+    title: Starting positions
+    text: >
+      The first player is whoever has watched The Martian the most. Clockwise from them, each player places
+      their marker on a free Turn Order space (1–4 Orbit, 5–8 Colony) and may take its benefit. The player on
+      the highest-numbered space then puts the Shuttle on the red Travel space "1", on the side of their choice.
+    when: { players: { min: 2 }, picked: { mode: [short, long] } }

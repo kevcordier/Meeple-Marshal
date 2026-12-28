@@ -1,0 +1,19 @@
+name: Lacerda
+players: { max: 1 }
+intro: >
+  On each of Lacerda's turns, draw a card: he takes the action of the number on the side where his marker is.
+  When the deck is empty, reshuffle it. From the 2nd pass through the deck, he also moves the shown Mission
+  tracker down 1 space (and gains its Crystals). The last card drawn decides whether he travels in the Shuttle phase.
+cards:
+  - { id: card-01, title: "Action 2 · Mission A", text: "**Orbit:** Learn new Technology. **Colony:** Upgrade a Building.\n\n**Mission A** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-02, title: "Action 2 · Mission A · No travel", text: "**Orbit:** Learn new Technology. **Colony:** Upgrade a Building.\n\n**Mission A** (from the 2nd pass). **Does not travel** this round." }
+  - { id: card-03, title: "Action 1 · Mission A", text: "**Orbit:** Obtain a Blueprint. **Colony:** Construct a Building.\n\n**Mission A** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-04, title: "Action 3 · Mission A", text: "**Orbit:** Research and Development. **Colony:** Hire a Scientist (or take an Earth Contract once he has 2).\n\n**Mission A** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-05, title: "Action 1 · Mission B", text: "**Orbit:** Obtain a Blueprint. **Colony:** Construct a Building.\n\n**Mission B** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-06, title: "Action 3 · Mission B · No travel", text: "**Orbit:** Research and Development. **Colony:** Hire a Scientist (or take an Earth Contract once he has 2).\n\n**Mission B** (from the 2nd pass). **Does not travel** this round." }
+  - { id: card-07, title: "Action 1 · Mission B", text: "**Orbit:** Obtain a Blueprint. **Colony:** Construct a Building.\n\n**Mission B** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-08, title: "Action 2 · Mission B", text: "**Orbit:** Learn new Technology. **Colony:** Upgrade a Building.\n\n**Mission B** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-09, title: "Action 1 · Mission C · No travel", text: "**Orbit:** Obtain a Blueprint. **Colony:** Construct a Building.\n\n**Mission C** (from the 2nd pass). **Does not travel** this round." }
+  - { id: card-10, title: "Action 2 · Mission C", text: "**Orbit:** Learn new Technology. **Colony:** Upgrade a Building.\n\n**Mission C** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-11, title: "Action 1 · Mission C", text: "**Orbit:** Obtain a Blueprint. **Colony:** Construct a Building.\n\n**Mission C** (from the 2nd pass). Travels with the Shuttle." }
+  - { id: card-12, title: "Action 3 · Mission C", text: "**Orbit:** Research and Development. **Colony:** Hire a Scientist (or take an Earth Contract once he has 2).\n\n**Mission C** (from the 2nd pass). Travels with the Shuttle." }

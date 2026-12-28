@@ -1,0 +1,26 @@
+categories:
+  - { id: track, label: OP track, hint: Points scored during the game (OP marker). }
+  - id: progress
+    label: Progress area
+    hint: Number of Progress cubes in your Progress area (0–5).
+    table: { "0": 0, "1": 1, "2": 2, "3": 4, "4": 7, "5": 11 }
+  - { id: ships, label: Ships in Hangar, multiplier: 3, hint: Number of Ships in your Hangar (3 OP each). }
+  - id: colonists
+    label: Colonists
+    hint: >
+      Highest occupied row of your Living Quarters (0–5), after returning the Colonists from the action slots of
+      your side and from your Working Area, filled from the bottom.
+    table: { "0": 0, "1": 3, "2": 6, "3": 10, "4": 15, "5": 21 }
+  - { id: tech, label: Tech tiles, hint: "Per tile in your Lab, by column: 1 / 2 / 3 / 4 / 5 / 9 OP." }
+  - id: blueprints
+    label: Blueprints
+    hint: "Built: +3 (level 1) / +5 (level 3). Not built: −3 / −5."
+  - { id: scientists, label: Scientists, hint: 3 OP per Advanced Building of the type each of your Scientists scores, whoever owns it. }
+  - id: contracts
+    label: Earth Contracts
+    hint: "Completed: +9 (Delivery) / +12 (Upgrade). Failed: −4 / −6."
+tiebreakers: []
+tiebreakRule: >
+  The tied player with the most Crystals wins. If still tied: the most Advanced Buildings, then the most cubes in
+  the Progress area. Otherwise the victory is shared.
+lowestWins: false

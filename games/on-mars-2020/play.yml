@@ -1,0 +1,52 @@
+rotateFirstPlayer: false   # turn order comes from the Turn Order spaces
+
+turn:
+  - id: colonization
+    title: Colonization phase
+    text: >
+      In Turn Order (space 1 to 8), each player takes 1 Main action of their side (Orbit or Colony), plus at most
+      1 Executive action before or after it. At the start of your turn, move the Crystals below your Depot into it.
+  - id: lacerda
+    title: Lacerda's turn
+    text: >
+      Reveal a solo card: Lacerda takes the numbered action of his side. From the 2nd pass through the deck, also
+      move down the tracker of the card's Mission.
+    when: { players: { max: 1 } }
+  - id: end-of-turn
+    title: End of a turn
+    text: >
+      Owners of a borrowed Tech tile develop it for free (returning the Oxygen) or keep the Oxygen. Refill an empty
+      Scientist slot with a Contract. Then, if all 4 LSS markers reached the Colony level row, the Colony levels up.
+  - id: shuttle
+    title: Shuttle phase
+    text: >
+      Move the Shuttle 1 space toward the middle; from the last red space it travels to the other side instead.
+      In turn order, each player may travel: free on the Shuttle's ride, otherwise return 1 Hangar Ship to the box.
+  - id: travel-colony
+    title: Travel to the Colony
+    text: >
+      Place a Discovery tile exactly 3 hexes from your Rover, retrieve your Colonists from the Colony-side slots
+      and your Working Area, then pick a free Colony-side Turn Order space and take its benefit.
+  - id: travel-orbit
+    title: Travel to Orbit
+    text: >
+      Produce (1 Resource per Advanced Building you own, 1 Mineral per Colonist on a Mine), retrieve your Colonists
+      from the Orbit-side slots and your Working Area, then pick a free Orbit-side Turn Order space and take its benefit.
+  - id: end
+    title: End of the game
+    text: >
+      When the Remaining Missions marker reaches the end (or the Colony reaches level 5), finish the round, then
+      play 1 more round without a Shuttle phase.
+
+actions:
+  - { id: landing-pod, title: Landing Pod, tag: Orbit, text: Travel to the Colony now (no Discovery tile). }
+  - { id: obtain-blueprint, title: Obtain Blueprint, tag: Orbit, text: "Take a Blueprint, gain its item, put an Advanced Building marker on it. Boost: +1 Blueprint." }
+  - { id: learn-technology, title: Learn new Technology, tag: Orbit, text: "Take a Tech tile into Lab column 1 (bottom row free, middle 1 Battery, top 1 Battery + 1 Resource). Boost: +1 tile." }
+  - { id: research-development, title: Research and Development, tag: Orbit, text: "Develop 2 steps (one tile twice or two tiles once). Boost: +1 step." }
+  - { id: resupply, title: Resupply, tag: Orbit, text: "Take 1 item from the Warehouse. Boost: +1 item." }
+  - { id: control-center, title: Control Center, tag: Colony, text: 2 Bot moves and 2 Rover moves, +1 move per Crystal spent. }
+  - { id: construct, title: Construct a Building, tag: Colony, text: "Pay the cost, build in a Bot's zone (standalone 2 hexes from the same type, or connected with the right Tech level), gain Resources equal to the Complex size." }
+  - { id: upgrade, title: Upgrade a Building, tag: Colony, text: Pay 1 Mineral and move an Advanced Building marker from a Blueprint onto a matching building in a Bot's zone. }
+  - { id: welcome-ship, title: Welcome a Ship, tag: Colony, text: "Pay 1 Plant + 1 Water, move a Ship to the Hangar, gain 1 Colonist + 1 Bot or 2 Colonists. Boost: +1 Ship." }
+  - { id: hire-scientist, title: Hire a Scientist or take a Contract, tag: Colony, text: Pay the cost and take the card. }
+  - { id: executive, title: Executive action, tag: Executive, text: "Once per turn, a Depot row no longer covered by a Ship: pay its Crystals (2–4) for its effect." }

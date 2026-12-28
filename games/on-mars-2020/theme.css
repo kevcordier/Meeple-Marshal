@@ -1,0 +1,6 @@
+[data-game='on-mars-2020'] {
+  --game-accent: #7a2a10;
+  --game-accent-contrast: #ffffff;
+  --game-surface: #fbf4ef;
+  --game-font-title: inherit;
+}
