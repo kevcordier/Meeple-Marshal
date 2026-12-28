@@ -1,0 +1,337 @@
+name: Age of Innovation
+description: >
+  Un jeu dans l'univers de Terra Mystica : douze factions, chacune liée à un terrain natal choisi à la mise en
+  place, transforment le terrain, améliorent leurs ateliers en guildes, écoles et palais, progressent dans quatre
+  disciplines de recherche et développent des innovations au fil de six manches.
+  Par Helge Ostertag (Feuerland Spiele, 2023).
+
+setup:
+  pools:
+    round-score:
+      workshop-law: { name: "Atelier 2 PV · Droit 3 : 1 érudit" }
+      workshop-banking: { name: "Atelier 2 PV · Économie 3 : 4 pouvoir" }
+      guild-law: { name: "Guilde 3 PV · Droit 3 : 1 livre" }
+      guild-medicine: { name: "Guilde 3 PV · Médecine 4 : 1 pelle" }
+      school-banking: { name: "École 4 PV · Économie 1 : 1 pièce" }
+      big-building-medicine: { name: "Palais/Université 5 PV · Médecine 2 : 1 outil" }
+      big-building-banking: { name: "Palais/Université 5 PV · Économie 2 : 1 outil" }
+      spade-engineering: { name: "Pelle 2 PV · Ingénierie 1 : 1 pièce", description: "Jamais à la manche 5 ou 6." }
+      level-medicine: { name: "Niveau de recherche 1 PV · Médecine 3 : 1 livre" }
+      city-engineering: { name: "Ville 5 PV · Ingénierie 4 : 1 pelle" }
+      step-engineering: { name: "Cran de navigation/transformation 3 PV · Ingénierie 3 : 1 érudit" }
+      innovation-law: { name: "Innovation 5 PV · Droit 2 : 3 pouvoir" }
+    final-round-score:
+      final-workshop: { name: "Atelier 2 PV" }
+      final-guild: { name: "Guilde 3 PV" }
+      final-school: { name: "École 4 PV" }
+      final-border-workshop: { name: "Atelier sur une case au bord 3 PV" }
+    book-actions:
+      book-power: { name: "1 livre : 5 pouvoir" }
+      book-levels: { name: "1 livre : +2 niveaux dans une discipline" }
+      book-coins: { name: "2 livres : 6 pièces" }
+      book-guild: { name: "2 livres : améliorer un atelier en guilde" }
+      book-guild-vp: { name: "2 livres : 2 PV par guilde" }
+      book-spades: { name: "3 livres : 3 pelles, puis construire" }
+    innovations:
+      deus-ex-machina: { name: "Deus Ex Machina" }
+      trading-routes: { name: "Routes commerciales" }
+      professors: { name: "Professeurs" }
+      architecture: { name: "Architecture" }
+      census: { name: "Recensement" }
+      colleges: { name: "Collèges" }
+      communications: { name: "Télécommunications" }
+      league-of-cities: { name: "Fédération" }
+      libraries: { name: "Bibliothèques" }
+      sewerage: { name: "Égouts" }
+      steam-power: { name: "Vapeur" }
+      steel: { name: "Aciéries" }
+      neutral-workshop: { name: "Atelier (bâtiment neutre)" }
+      neutral-guild: { name: "Guilde (bâtiment neutre)" }
+      neutral-school: { name: "École (bâtiment neutre)" }
+      neutral-university: { name: "Université (bâtiment neutre)" }
+      neutral-palace: { name: "Palais (bâtiment neutre)" }
+      monument: { name: "Monument" }
+    palaces:
+      palace-1: { name: "Palais 1", description: "Revenu : 5 pouvoir ; action : 2 outils." }
+      palace-2: { name: "Palais 2", description: "Action : 2 pelles, puis construire." }
+      palace-3: { name: "Palais 3", description: "Revenu : 2 pouvoir ; action : retransformer une école en guilde pour 3 PV et 1 outil." }
+      palace-4: { name: "Palais 4", description: "Revenu : 2 pouvoir ; action : améliorer gratuitement un atelier en guilde." }
+      palace-5: { name: "Palais 5", description: "Revenu : 4 pouvoir ; une fois : une tuile Compétence." }
+      palace-6: { name: "Palais 6", description: "Revenu : 2 pouvoir et 1 livre ; action : jusqu'à 2 niveaux dans une discipline." }
+      palace-7: { name: "Palais 7", description: "Revenu : 4 pouvoir ; quand vous passez, 3 PV par école." }
+      palace-8: { name: "Palais 8", description: "Revenu : 2 pièces, 2 pouvoir, 1 outil ; les villes ne demandent que 6 de valeur de pouvoir." }
+      palace-9: { name: "Palais 9", description: "Revenu : 1 érudit ; remettez un érudit dans votre réserve pour survoler 1 à 2 cases, 5 PV par survol." }
+      palace-10: { name: "Palais 10", description: "Revenu : 6 pièces ; une fois : 12 pouvoir et 2 livres." }
+      palace-11: { name: "Palais 11", description: "Revenu : 1 outil ; une fois : une tuile Ville." }
+      palace-12: { name: "Palais 12", description: "Revenu : 8 pouvoir ; 2 PV par atelier construit." }
+      palace-13: { name: "Palais 13", description: "Action : 1 livre et 3 pièces ; 3 PV par guilde construite." }
+      palace-14: { name: "Palais 14", description: "Revenu : 6 pouvoir ; une fois : 2 crans de navigation ; les villes peuvent ignorer 1 case de rivière." }
+      palace-15: { name: "Palais 15", description: "Revenu : 6 pouvoir ; une fois : 2 pelles et construire, 2 ponts, 2 livres." }
+      palace-16: { name: "Palais 16", description: "Revenu : 2 pouvoir et 1 livre ; une fois : une guilde gratuite sur une case libre de terrain natal." }
+    factions:
+      blessed: { name: "Bénis", description: "Les bonus de Recherche comptent 3 niveaux de plus." }
+      felines: { name: "Félins", description: "Chaque ville : 3 niveaux et 1 livre." }
+      goblins: { name: "Gobelins", description: "2 pièces par pelle utilisée." }
+      illusionists: { name: "Illusionnistes", description: "Les actions de pouvoir coûtent 1 pouvoir de moins et rapportent des PV." }
+      inventors: { name: "Inventeurs", description: "Commencent avec une tuile Compétence." }
+      lizards: { name: "Lézards", description: "Chaque ville : 1 pelle et un atelier gratuit." }
+      moles: { name: "Taupes", description: "Creusent un tunnel sous 1 case pour un outil ; ponts sur la terre ferme." }
+      monks: { name: "Moines", description: "Commencent avec une université au lieu de deux ateliers." }
+      navigators: { name: "Navigateurs", description: "PV pour les ateliers au bord de la rivière." }
+      omar: { name: "Prêtresses", description: "Commencent avec une tour neutre comme troisième bâtiment." }
+      philosophers: { name: "Philosophes", description: "Un livre avec chaque tuile Compétence ; action pour 1 livre." }
+      psychics: { name: "Psioniques", description: "Action : 5 pouvoir, puis faites une autre action." }
+
+  steps:
+    board:
+      title: Plateau principal
+      text: >
+        Placez le plateau principal sur le côté correspondant au nombre de joueurs : le côté 1–3 à 1–2 joueurs, le
+        côté 3–5 à 4–5 joueurs. À 3 joueurs, prenez le côté 3–5 pour vos premières parties, puis le côté 1–3 une
+        fois le jeu maîtrisé.
+    round-score:
+      title: Tuiles Pointage
+      text: >
+        Mélangez les 12 tuiles Pointage et posez ces 6 tuiles sur le plateau, de la manche 6 en haut à la manche 1,
+        dans l'ordre de la pioche. La tuile Pelle ne peut pas occuper la manche 5 ou 6, et les manches 1 à 5 ne
+        peuvent pas afficher 3 fois la même discipline de recherche : écartez la tuile fautive et repiochez.
+    final-round-score:
+      title: Tuile Pointage final
+      text: >
+        Placez cette tuile sur la moitié droite de la tuile de la manche 6 (son bonus de Recherche ne sert jamais).
+        Si elle récompense le même bâtiment que la tuile de la manche 6, piochez-en une autre.
+    automa-round-score:
+      title: Tuiles Pointage Automa
+      text: >
+        Utilisez les tuiles Pointage Automa et les tuiles Pointage final Automa du matériel solo à la place des
+        tuiles normales, avec les mêmes règles de placement (pas de tuile Pelle à la manche 5 ou 6).
+    book-actions:
+      title: Actions de livre
+      text: Placez ces 3 tuiles Action de livre sur les cases Action de livre du plateau.
+    displays:
+      title: Plateau Recherche et panneau Ordre du tour
+      text: Placez le plateau Recherche et le panneau Ordre du tour à côté du plateau principal.
+    innovation-display:
+      title: Plateau Innovation
+      text: >
+        Placez la section de base du plateau Innovation et ajoutez 1 ou 2 sections supplémentaires, du côté
+        indiquant votre nombre de joueurs. Répartissez au hasard les 12 tuiles Compétence différentes sur ses 12
+        cases Compétence, puis empilez les autres exemplaires dessus : 12 piles de 4 tuiles identiques.
+    innovations-2:
+      title: Tuiles Innovation
+      text: Placez ces tuiles Innovation, une par case Innovation du plateau.
+    innovations-3:
+      title: Tuiles Innovation
+      text: Placez ces tuiles Innovation, une par case Innovation du plateau.
+    innovations-4:
+      title: Tuiles Innovation
+      text: Placez ces tuiles Innovation, une par case Innovation du plateau.
+    innovations-5:
+      title: Tuiles Innovation
+      text: Placez ces tuiles Innovation, une par case Innovation du plateau.
+    supply:
+      title: Réserve générale
+      text: >
+        Formez la réserve générale avec les jetons X, les tuiles Ville, les livres, les jetons Pouvoir, les tuiles
+        Terrain, les outils et les pièces. Placez les bâtiments neutres à côté du plateau.
+    palaces-1:
+      title: Tuiles Palais
+      text: "Disposez la tuile Palais 17 (dos rouge), toujours disponible, et ces tuiles face visible."
+    palaces-2:
+      title: Tuiles Palais
+      text: "Disposez la tuile Palais 17 (dos rouge), toujours disponible, et ces tuiles face visible."
+    palaces-3:
+      title: Tuiles Palais
+      text: "Disposez la tuile Palais 17 (dos rouge), toujours disponible, et ces tuiles face visible."
+    palaces-4:
+      title: Tuiles Palais
+      text: "Disposez la tuile Palais 17 (dos rouge), toujours disponible, et ces tuiles face visible."
+    palaces-5:
+      title: Tuiles Palais
+      text: "Disposez la tuile Palais 17 (dos rouge), toujours disponible, et ces tuiles face visible."
+    factions:
+      title: Factions et terrains
+      text: >
+        Étalez les 7 cartes Terrain. Attribuez à chaque carte une de ces 7 factions et une tuile Bonus de manche au
+        hasard, pour former 7 ensembles. Placez les 3 tuiles Bonus de manche restantes à côté du plateau avec
+        1 pièce sur chacune.
+    pick-sets:
+      title: Choisissez votre ensemble
+      text: >
+        Désignez un premier joueur au hasard. En commençant par la personne à sa droite et dans le sens
+        antihoraire, chacun prend un ensemble (carte Terrain, faction, bonus de manche) et le plateau Joueur de ce
+        terrain, puis y pose la tuile Faction. Rangez dans la boîte les cartes, plateaux, factions et tuiles Bonus
+        de manche inutilisés. (Variante : le draft de la page 18 du livret remplace cette étape et la précédente.)
+    solo-factions:
+      title: Votre faction
+      text: >
+        Piochez 3 cartes Terrain et attribuez à chacune 2 de ces factions. Choisissez une carte et l'une de ses deux
+        factions, puis prenez le plateau Joueur correspondant. Vous êtes le premier joueur.
+    solo-automa:
+      title: Automa
+      text: >
+        Choisissez une faction Automa (celle recommandée pour une première partie) et une carte Niveau de
+        difficulté, et donnez à l'Automa un terrain différent du vôtre. Alignez les 5 tuiles Bonus de manche
+        restantes : l'Automa prend la plus à gauche, vous en choisissez une, placez 1 pièce sur chacune des 3
+        autres. Préparez la pioche Automa : mélangez les cartes 1 à 6 (ajustées selon la carte Niveau de
+        difficulté) et pivotez les 2 du dessous ; les autres cartes forment son paquet de réserve.
+    personal:
+      title: Votre plateau Joueur
+      text: >
+        Prenez les éléments de votre couleur et 12 jetons Pouvoir. Remplissez les rangées de bâtiments de votre
+        plateau, placez la tuile vierge temporaire à côté de votre palais, un cube en bas de la piste de navigation
+        et un autre en bas de la piste de transformation. Placez les jetons Pouvoir dans les bols I et II comme
+        indiqué sur votre plateau, et vos 7 érudits et 3 ponts dans votre réserve personnelle. Prenez les
+        ressources de départ indiquées sur votre tuile Faction et votre plateau. Placez un marqueur sur le 0 de
+        chaque discipline du plateau Recherche, puis montez-le d'un niveau par icône correspondante sur votre tuile
+        Faction et votre plateau. Placez votre marqueur de score sur 20 et votre marqueur Ordre du tour sur le
+        panneau Ordre du tour (premier joueur en haut, puis dans le sens horaire).
+    two-players:
+      title: Deux joueurs
+      text: >
+        Piochez face cachée 1 des 4 tuiles Décompte d'agglomérations, à révéler au début de la manche 6. Mettez en
+        place une faction neutre d'une couleur inutilisée : 1 érudit sur une case « 2 » de chaque discipline, des
+        marqueurs au niveau 2 des quatre disciplines, puis montés d'un niveau par icône de discipline des bonus de
+        Recherche des manches 1 à 5. Elle ne fait qu'occuper des places au décompte final.
+    first-workshops:
+      title: Premiers ateliers
+      text: >
+        Dans l'ordre du tour, chacun place un atelier sur une case de son terrain natal ; puis, dans l'ordre
+        inverse, un second. Les Moines placent à la place leur université après tous les autres ; les Prêtresses
+        placent aussi une tour neutre. Ces bâtiments sont placés, pas construits : ni pouvoir pour les voisins, ni
+        points.
+    solo-first-workshops:
+      title: Premiers ateliers
+      text: >
+        Placez votre premier atelier, puis l'Automa place ses deux ateliers (selon sa première carte de placement
+        des ateliers), puis vous placez votre second atelier.
+    setup-effects:
+      title: Effets de mise en place
+      text: >
+        Après tous les bâtiments de départ : un joueur du désert reçoit 1 pelle gratuite (sans construire
+        d'atelier avec) ; les Inventeurs et les Moines prennent leur tuile Compétence. Les niveaux de recherche
+        atteints pendant la mise en place donnent déjà leur pouvoir.
+
+score:
+  categories:
+    board-vp:
+      label: PV avant le décompte final
+      hint: "Votre position sur la piste de score après la manche 6 : 20 PV de départ plus tout ce qui a été marqué en cours de partie."
+    area:
+      label: Plus grande agglomération
+      hint: "Le plus de bâtiments dans un groupe à portée les uns des autres : 1er 18 PV, 2e 12, 3e 6. Les ex æquo additionnent les PV de leurs places et les partagent, arrondis à l'inférieur."
+    banking:
+      label: Économie
+      hint: "Niveau le plus haut 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondies à l'inférieur. Le niveau 0 ne rapporte rien."
+    law:
+      label: Droit
+      hint: "Niveau le plus haut 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondies à l'inférieur. Le niveau 0 ne rapporte rien."
+    engineering:
+      label: Ingénierie
+      hint: "Niveau le plus haut 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondies à l'inférieur. Le niveau 0 ne rapporte rien."
+    medicine:
+      label: Médecine
+      hint: "Niveau le plus haut 8 PV, 2e 4, 3e 2 ; égalités partagées, arrondies à l'inférieur. Le niveau 0 ne rapporte rien."
+    resources:
+      label: Ressources
+      hint: "Convertissez érudits, outils, livres et pouvoir en pièces, puis 1 PV par tranche de 5 pièces."
+  tiebreakRule: >
+    Age of Innovation n'a pas de départage : les joueurs à égalité partagent la victoire.
+
+play:
+  turn:
+    income:
+      title: I. Revenus
+      text: >
+        Prenez tout ce qui est découvert sur votre plateau Joueur, plus les revenus de votre tuile Bonus de manche,
+        de vos tuiles Compétence, innovations, palais et de chaque discipline au niveau 9 ou plus (Économie 3
+        pièces, Droit 6 pouvoir, Ingénierie 1 outil, Médecine 3 PV). La manche 1 a aussi des revenus.
+    actions:
+      title: II. Actions
+      text: >
+        Dans l'ordre du tour, faites exactement une action par tour jusqu'à ce que tout le monde ait passé. Les
+        conversions sont libres avant ou après votre action, jamais pendant.
+    automa-turn:
+      title: Tour de l'Automa
+      text: >
+        À son premier tour de la manche, piochez 2 cartes (action à gauche, soutien à droite) ; ensuite piochez-en
+        1. Effectuez les actions de la carte Action de haut en bas, en ignorant les impossibles. Il passe quand sa
+        pioche est vide ou qu'une carte pivotée montre l'icône Passer.
+    pass:
+      title: Passer
+      text: >
+        Prenez vos bonus liés au fait de passer, rendez votre tuile Bonus de manche et prenez-en une des 3 autres
+        (avec ses pièces), puis placez votre marqueur Ordre du tour sur la case libre la plus haute de la colonne de
+        la manche suivante. À la manche 6, prenez seulement vos bonus.
+    science-bonus:
+      title: III. Bonus de Recherche et ajustement
+      text: >
+        Manches 1 à 5 uniquement. Chacun gagne le bonus de Recherche de la tuile Pointage une fois par multiple
+        complet du niveau requis (les pelles s'utilisent dans l'ordre du tour de la manche suivante). Retirez les
+        jetons X, placez 1 pièce sur chaque tuile Bonus de manche non choisie, retournez votre tuile Bonus face
+        visible et retournez la tuile Pointage utilisée.
+  actions:
+    terraform-build:
+      title: Transformer et Construire
+      tag: Action
+      text: >
+        Transformez une case libre à portée en votre terrain natal (1 à 3 pelles selon la distance sur le cercle
+        des terrains ; le coût en outils par pelle dépend de votre piste de transformation), puis vous pouvez y
+        construire un atelier pour 1 outil et 2 pièces.
+    upgrade:
+      title: Améliorer un bâtiment
+      tag: Action
+      text: >
+        Atelier → guilde (2 outils, 6 pièces ; 3 pièces à côté d'un autre joueur). Guilde → palais (4 outils,
+        6 pièces, prenez une tuile Palais) ou école (3 outils, 5 pièces, prenez une tuile Compétence).
+        École → université (5 outils, 8 pièces, prenez une tuile Compétence).
+    sailing:
+      title: Augmenter la navigation
+      tag: Action
+      text: "1 érudit et 4 pièces par cran (0 à 3). Atteindre 1 / 2 / 3 : 2 PV / 2 livres / 4 PV."
+    terraforming:
+      title: Améliorer les outils de transformation
+      tag: Action
+      text: "1 érudit, 1 outil et 5 pièces (moins cher sur le plateau Plaine). Premier cran : 2 livres ; second cran : 6 PV."
+    innovation:
+      title: Développer une innovation
+      tag: Action
+      text: >
+        5 livres : 2 de la discipline de la colonne et 3 au choix. +5 pièces tant que votre palais n'est pas
+        construit. 3 innovations au maximum ; la deuxième coûte 1 livre de plus, la troisième 2 de plus.
+    send-scholar:
+      title: Envoyer un érudit
+      tag: Action
+      text: >
+        Placez un érudit sur une case Érudit libre d'une discipline : +3 niveaux sur la case 3, +2 sur une case 2 ;
+        il y reste. Ou renvoyez un érudit dans votre réserve pour +1 niveau.
+    power-book:
+      title: Action de pouvoir ou de livre
+      tag: Action
+      text: "Chaque case une fois par manche (jeton X). Pouvoir : pont 3, érudit 3, 2 outils 4, 7 pièces 4, 1 pelle 4, 2 pelles 6."
+    special:
+      title: Action spéciale
+      tag: Action
+      text: Une action de votre faction, de votre palais ou de vos tuiles, une fois par manche.
+    pass-action:
+      title: Passer
+      tag: Action
+      text: Arrêtez pour la manche, prenez une nouvelle tuile Bonus de manche et fixez votre place dans le prochain ordre du tour.
+    conversions:
+      title: Conversions
+      tag: Libre
+      text: >
+        Sacrifier : retirez 1 jeton du bol II pour en faire passer un autre au III. 5 pouvoir → 1 érudit ou
+        1 livre ; 3 pouvoir → 1 outil ; 1 pouvoir → 1 pièce ; 1 érudit → 1 outil ; 1 outil ou 1 livre → 1 pièce.
+    power-from-neighbors:
+      title: Pouvoir grâce aux voisins
+      tag: Libre
+      text: >
+        Quand un autre joueur construit ou améliore un bâtiment à côté des vôtres, vous pouvez gagner autant de
+        pouvoir que leur valeur de pouvoir totale, en payant ce montant moins 1 en PV.
+    city:
+      title: Fonder une ville
+      tag: Bonus
+      text: >
+        Au moins 4 bâtiments adjacents d'une valeur de pouvoir totale de 7 ou plus (3 avec votre université, 2 avec
+        le monument) : prenez une tuile Ville, ses PV, son bonus et sa clé.

@@ -1,0 +1,12 @@
+categories:
+  - { id: board-vp, label: VP before final scoring, hint: "Your position on the score track after round 6: 20 starting VP plus everything scored during the game." }
+  - { id: area, label: Largest group, hint: "Most buildings in one group within reach of each other: 1st 18 VP, 2nd 12, 3rd 6. Tied players add the VP of their places and split them, rounded down." }
+  - { id: banking, label: Banking, hint: "Highest level 8 VP, 2nd 4, 3rd 2; ties split, rounded down. Level 0 scores nothing." }
+  - { id: law, label: Law, hint: "Highest level 8 VP, 2nd 4, 3rd 2; ties split, rounded down. Level 0 scores nothing." }
+  - { id: engineering, label: Engineering, hint: "Highest level 8 VP, 2nd 4, 3rd 2; ties split, rounded down. Level 0 scores nothing." }
+  - { id: medicine, label: Medicine, hint: "Highest level 8 VP, 2nd 4, 3rd 2; ties split, rounded down. Level 0 scores nothing." }
+  - { id: resources, label: Resources, hint: "Convert scholars, tools, books and power into coins, then 1 VP per 5 coins." }
+tiebreakers: []
+tiebreakRule: >
+  Age of Innovation has no tiebreaker: all tied players share the victory.
+lowestWins: false

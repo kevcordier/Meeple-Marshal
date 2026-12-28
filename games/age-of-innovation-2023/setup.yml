@@ -1,0 +1,242 @@
+pools:
+  round-score:
+    - { id: workshop-law, name: "Workshop 2 VP · Law 3: 1 scholar" }
+    - { id: workshop-banking, name: "Workshop 2 VP · Banking 3: 4 power" }
+    - { id: guild-law, name: "Guild 3 VP · Law 3: 1 book" }
+    - { id: guild-medicine, name: "Guild 3 VP · Medicine 4: 1 spade" }
+    - { id: school-banking, name: "School 4 VP · Banking 1: 1 coin" }
+    - { id: big-building-medicine, name: "Palace/University 5 VP · Medicine 2: 1 tool" }
+    - { id: big-building-banking, name: "Palace/University 5 VP · Banking 2: 1 tool" }
+    - { id: spade-engineering, name: "Spade 2 VP · Engineering 1: 1 coin", description: Never on round 5 or 6. }
+    - { id: level-medicine, name: "Science level 1 VP · Medicine 3: 1 book" }
+    - { id: city-engineering, name: "City 5 VP · Engineering 4: 1 spade" }
+    - { id: step-engineering, name: "Sailing/terraforming step 3 VP · Engineering 3: 1 scholar" }
+    - { id: innovation-law, name: "Innovation 5 VP · Law 2: 3 power" }
+  final-round-score:
+    - { id: final-workshop, name: Workshop 2 VP }
+    - { id: final-guild, name: Guild 3 VP }
+    - { id: final-school, name: School 4 VP }
+    - { id: final-border-workshop, name: Workshop on a border hex 3 VP }
+  book-actions:
+    - { id: book-power, name: "1 book: 5 power" }
+    - { id: book-levels, name: "1 book: +2 levels in one discipline" }
+    - { id: book-coins, name: "2 books: 6 coins" }
+    - { id: book-guild, name: "2 books: upgrade a workshop to a guild" }
+    - { id: book-guild-vp, name: "2 books: 2 VP per guild" }
+    - { id: book-spades, name: "3 books: 3 spades, then build" }
+  innovations:
+    - { id: deus-ex-machina, name: Deus Ex Machina }
+    - { id: trading-routes, name: Trading Routes }
+    - { id: professors, name: Professors }
+    - { id: architecture, name: Architecture }
+    - { id: census, name: Census }
+    - { id: colleges, name: Colleges }
+    - { id: communications, name: Communications }
+    - { id: league-of-cities, name: League of Cities }
+    - { id: libraries, name: Libraries }
+    - { id: sewerage, name: Sewerage }
+    - { id: steam-power, name: Steam Power }
+    - { id: steel, name: Steel }
+    - { id: neutral-workshop, name: Workshop (neutral building) }
+    - { id: neutral-guild, name: Guild (neutral building) }
+    - { id: neutral-school, name: School (neutral building) }
+    - { id: neutral-university, name: University (neutral building) }
+    - { id: neutral-palace, name: Palace (neutral building) }
+    - { id: monument, name: Monument }
+  palaces:
+    - { id: palace-1, name: "Palace 1", description: "Income 5 power; action: 2 tools." }
+    - { id: palace-2, name: "Palace 2", description: "Action: 2 spades, then build." }
+    - { id: palace-3, name: "Palace 3", description: "Income 2 power; action: turn a school back into a guild for 3 VP and 1 tool." }
+    - { id: palace-4, name: "Palace 4", description: "Income 2 power; action: upgrade a workshop to a guild for free." }
+    - { id: palace-5, name: "Palace 5", description: "Income 4 power; once: a competency tile." }
+    - { id: palace-6, name: "Palace 6", description: "Income 2 power and 1 book; action: up to 2 levels in one discipline." }
+    - { id: palace-7, name: "Palace 7", description: "Income 4 power; when passing, 3 VP per school." }
+    - { id: palace-8, name: "Palace 8", description: "Income 2 coins, 2 power, 1 tool; cities need only 6 power." }
+    - { id: palace-9, name: "Palace 9", description: "Income 1 scholar; return a scholar to fly 1–2 hexes away, 5 VP per flight." }
+    - { id: palace-10, name: "Palace 10", description: "Income 6 coins; once: 12 power and 2 books." }
+    - { id: palace-11, name: "Palace 11", description: "Income 1 tool; once: a city tile." }
+    - { id: palace-12, name: "Palace 12", description: "Income 8 power; 2 VP per workshop built." }
+    - { id: palace-13, name: "Palace 13", description: "Action: 1 book and 3 coins; 3 VP per guild built." }
+    - { id: palace-14, name: "Palace 14", description: "Income 6 power; once: 2 sailing steps; cities may skip 1 river hex." }
+    - { id: palace-15, name: "Palace 15", description: "Income 6 power; once: 2 spades and build, 2 bridges, 2 books." }
+    - { id: palace-16, name: "Palace 16", description: "Income 2 power and 1 book; once: a free guild on an empty home-terrain hex." }
+  factions:
+    - { id: blessed, name: Blessed, description: Science bonuses count 3 more levels. }
+    - { id: felines, name: Felines, description: "Each city: 3 levels and 1 book." }
+    - { id: goblins, name: Goblins, description: 2 coins per spade used. }
+    - { id: illusionists, name: Illusionists, description: Power actions cost 1 less power and score VP. }
+    - { id: inventors, name: Inventors, description: Start with a competency tile. }
+    - { id: lizards, name: Lizards, description: "Each city: 1 spade and a free workshop." }
+    - { id: moles, name: Moles, description: Tunnel under 1 hex for a tool; bridges over land. }
+    - { id: monks, name: Monks, description: Start with a university instead of two workshops. }
+    - { id: navigators, name: Navigators, description: VP for workshops on river banks. }
+    - { id: omar, name: Omar, description: Start with a neutral tower as third building. }
+    - { id: philosophers, name: Philosophers, description: A book with each competency tile; action for 1 book. }
+    - { id: psychics, name: Psychics, description: "Action: 5 power, then take another action." }
+
+steps:
+  - id: board
+    title: Main board
+    text: >
+      Place the main board on the side matching the player count: the 1–3 side at 1–2 players, the 3–5 side at
+      4–5 players. At 3 players, use the 3–5 side for your first games and the 1–3 side once you know the game.
+
+  - id: round-score
+    title: Round score tiles
+    text: >
+      Shuffle the 12 round score tiles and lay these 6 on the board, from round 6 at the top down to round 1, in the
+      order drawn. The spade tile may not sit on round 5 or 6, and rounds 1 to 5 may not show the same science
+      discipline 3 times: set aside such a tile and redraw.
+    choose: { pool: round-score, count: 6 }
+    when: { players: { min: 2 } }
+  - id: final-round-score
+    title: Final round score tile
+    text: >
+      Place this tile over the right half of the round 6 tile (its science bonus is never used). If it rewards the
+      same building as the round 6 tile, draw another one.
+    choose: { pool: final-round-score, count: 1 }
+    when: { players: { min: 2 } }
+  - id: automa-round-score
+    title: Automa round score tiles
+    text: >
+      Use the Automa round score tiles and Automa final round tiles of the solo box instead of the normal ones,
+      with the same placement rules (no spade tile on round 5 or 6).
+    when: { players: { max: 1 } }
+
+  - id: book-actions
+    title: Book actions
+    text: Place these 3 book action tiles on the book action spaces of the board.
+    choose: { pool: book-actions, count: 3 }
+  - id: displays
+    title: Science and turn order displays
+    text: Put the science display and the turn order display next to the main board.
+
+  - id: innovation-display
+    title: Innovation display
+    text: >
+      Place the base section of the innovation display and add 1 or 2 extension sections, on the side showing your
+      player count. Spread the 12 different competency tiles at random on its 12 competency spaces, then stack the
+      other copies on them: 12 stacks of 4 identical tiles.
+  - id: innovations-2
+    title: Innovation tiles
+    text: Place these innovation tiles, one per innovation space of the display.
+    choose: { pool: innovations, count: 6 }
+    when: { players: { max: 2 } }
+  - id: innovations-3
+    title: Innovation tiles
+    text: Place these innovation tiles, one per innovation space of the display.
+    choose: { pool: innovations, count: 8 }
+    when: { players: { min: 3, max: 3 } }
+  - id: innovations-4
+    title: Innovation tiles
+    text: Place these innovation tiles, one per innovation space of the display.
+    choose: { pool: innovations, count: 10 }
+    when: { players: { min: 4, max: 4 } }
+  - id: innovations-5
+    title: Innovation tiles
+    text: Place these innovation tiles, one per innovation space of the display.
+    choose: { pool: innovations, count: 12 }
+    when: { players: { min: 5 } }
+
+  - id: supply
+    title: General supply
+    text: >
+      Form the general supply with the X-tokens, city tiles, books, power tokens, terrain tiles, tools and coins.
+      Put the neutral buildings next to the board.
+
+  - id: palaces-1
+    title: Palace tiles
+    text: Lay out palace tile 17 (red back), always available, and these tiles face up.
+    choose: { pool: palaces, count: 2 }
+    when: { players: { max: 1 } }
+  - id: palaces-2
+    title: Palace tiles
+    text: Lay out palace tile 17 (red back), always available, and these tiles face up.
+    choose: { pool: palaces, count: 3 }
+    when: { players: { min: 2, max: 2 } }
+  - id: palaces-3
+    title: Palace tiles
+    text: Lay out palace tile 17 (red back), always available, and these tiles face up.
+    choose: { pool: palaces, count: 4 }
+    when: { players: { min: 3, max: 3 } }
+  - id: palaces-4
+    title: Palace tiles
+    text: Lay out palace tile 17 (red back), always available, and these tiles face up.
+    choose: { pool: palaces, count: 5 }
+    when: { players: { min: 4, max: 4 } }
+  - id: palaces-5
+    title: Palace tiles
+    text: Lay out palace tile 17 (red back), always available, and these tiles face up.
+    choose: { pool: palaces, count: 6 }
+    when: { players: { min: 5 } }
+
+  - id: factions
+    title: Factions and terrains
+    text: >
+      Lay out the 7 terrain cards. Give each card one of these 7 factions and a random round bonus tile, forming
+      7 sets. Put the 3 remaining round bonus tiles next to the board with 1 coin on each.
+    choose: { pool: factions, count: 7 }
+    when: { players: { min: 2 } }
+  - id: pick-sets
+    title: Choose your set
+    text: >
+      Pick a first player at random. Starting with the player on their right and going counterclockwise, each
+      player takes one set (terrain card, faction, round bonus) and the player board of that terrain, and puts the
+      faction tile on it. Return the unused cards, boards, factions and round bonus tiles to the box.
+      (Variant: the draft on the rulebook's page 18 replaces this step and the previous one.)
+    when: { players: { min: 2 } }
+  - id: solo-factions
+    title: Your faction
+    text: >
+      Draw 3 terrain cards and give each 2 of these factions. Choose one card and one of its two factions, and take
+      the matching player board. You are the first player.
+    choose: { pool: factions, count: 6 }
+    when: { players: { max: 1 } }
+  - id: solo-automa
+    title: Automa
+    text: >
+      Choose an Automa faction (the recommended one for a first game) and a difficulty card, and give the Automa a
+      terrain other than yours. Lay out the 5 remaining round bonus tiles in a row: the Automa takes the leftmost,
+      you choose one, put 1 coin on each of the other 3. Prepare the Automa deck: cards 1 to 6 (adjusted by the
+      difficulty card) shuffled, the bottom 2 turned sideways; the other cards form its reserve.
+    when: { players: { max: 1 } }
+
+  - id: personal
+    title: Your player board
+    text: >
+      Take the pieces of your color and 12 power tokens. Fill the building rows of your board, put the blank
+      placeholder next to your palace, a cube at the bottom of the sailing track and one at the bottom of the
+      terraforming track. Put power tokens in bowls I and II as shown on your board, and your 7 scholars and
+      3 bridges in your personal supply. Take the starting resources shown on your faction tile and board. Put a
+      marker on 0 of each discipline of the science display, then move it up once per matching icon on your faction
+      tile and board. Put your score marker on 20 and your turn order marker on the turn order display (first player
+      at the top, then clockwise).
+
+  - id: two-players
+    title: Two players
+    text: >
+      Draw 1 of the 4 area score tiles face down, revealed at the start of round 6. Set up a non-player faction in
+      an unused color: 1 scholar on a "2" space of each discipline, markers on level 2 of the four disciplines, then
+      moved up once per discipline icon on the science bonuses of rounds 1 to 5. It only takes places at final
+      scoring.
+    when: { players: { min: 2, max: 2 } }
+
+  - id: first-workshops
+    title: First workshops
+    text: >
+      In turn order, each player places a workshop on a hex of their home terrain; then, in reverse order, a second
+      one. Monks place their university after everyone else instead; Omar also places a neutral tower. These
+      buildings are placed, not built: no power for neighbors and no scoring.
+    when: { players: { min: 2 } }
+  - id: solo-first-workshops
+    title: First workshops
+    text: >
+      Place your first workshop, then the Automa places both of its own (from its first workshop card), then you
+      place your second one.
+    when: { players: { max: 1 } }
+
+  - id: setup-effects
+    title: Setup effects
+    text: >
+      After all starting buildings: a desert player takes 1 free spade (no workshop with it); Inventors and Monks
+      take their competency tile. Science levels reached during setup already give their power.

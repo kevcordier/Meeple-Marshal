@@ -1,0 +1,23 @@
+name: Age of Innovation
+lang: en             # language of the files below; translations in i18n/<lang>.yml and rules/<lang>/
+bggId: 383179
+players: { min: 1, max: 5 }
+duration: { min: 40, max: 200 }
+age: 14
+solo: true
+complexity: hard     # BGG weight 4.26
+melodiceUrl: null
+description: >
+  A Terra Mystica game: twelve factions, each tied to a home terrain chosen at setup,
+  terraform the land, raise workshops into guilds, schools and palaces, push four
+  disciplines of science and develop innovations over six rounds.
+  By Helge Ostertag (Feuerland Spiele, 2023).
+# Facts from the BGG XML API (thing 383179). Publishers: original publisher only.
+released: 2023
+designers: [Helge Ostertag]
+artists: [Álvaro Calvo Escudero, Lukas Siegmon]
+publishers: [Feuerland Spiele]
+tags: [strategy, economic, fantasy, engine-building, resource-management, solo]
+relations:
+  - { type: reimplementation, slug: terra-mystica-2012 }
+expansions: []
