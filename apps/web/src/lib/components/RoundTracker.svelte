@@ -189,7 +189,6 @@
 								{:else}
 									<input
 										type="number"
-										inputmode="numeric"
 										value={tracker.draft[i]?.points ?? ''}
 										oninput={(e) => setPoints(i, e.currentTarget.value)}
 										aria-label={t('tracker.pointsOf', { name })}
