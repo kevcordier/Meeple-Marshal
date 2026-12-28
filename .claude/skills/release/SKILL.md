@@ -36,12 +36,12 @@ Deploy is not triggered by the tag: it runs when a **GitHub release is published
    `### Games` (`chore(game)`) and `### Other` (the rest), each line rewritten as a short user-facing sentence
    without the type prefix. Drop empty groups. Show the section to the user before committing.
    Write the same section, without its `##` heading, to `$TMPDIR/release-notes.md` for step 7.
-5. **Registers**: one line in [.claude/memory/EVALS.md](../../memory/EVALS.md) with the verification results of step 2.
-6. **Commit and tag** (the tag message is the patch notes):
+5. **Registers**: one line in [.claude/memory/EVALS.md](../../memory/EVALS.md) with the verification results of step 2 (git-ignored, stays local).
+6. **Commit and tag** (the tag message is the patch notes; `verbatim` keeps the `###` headings, which git strips as comments):
    ```sh
-   git add apps/api/package.json apps/web/package.json packages/shared/package.json CHANGELOG.md .claude/memory/EVALS.md
+   git add apps/api/package.json apps/web/package.json packages/shared/package.json CHANGELOG.md
    git commit -m "chore(release): vX.Y.Z"
-   git tag -a vX.Y.Z -F "$TMPDIR/release-notes.md"
+   git tag -a vX.Y.Z --cleanup=verbatim -F "$TMPDIR/release-notes.md"
    ```
 7. **Push - ask first** (irreversible). Only on the user's explicit yes:
    ```sh
